@@ -54,7 +54,7 @@ class MainView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final AuthState authState = context.watch<AuthBloc>().state;
-    return Stack(
+    final Widget threadView = Stack(
       children: <Widget>[
         Positioned.fill(
           child: BlocBuilder<CommentsCubit, CommentsState>(
@@ -289,6 +289,10 @@ class MainView extends StatelessWidget {
           ),
       ],
     );
+    return NotificationListener<ScrollNotification>(
+      onNotification: context.read<CommentsCubit>().onThreadScrollNotification,
+      child: threadView,
+    );
   }
 
   Future<void> onUpvoteTapped(BuildContext context, Item item) async {
@@ -403,6 +407,10 @@ class MainView extends StatelessWidget {
           if (parent != null) {
             unawaited(commentsCubit.scrollToComment(parent));
           }
+        }
+      case SlideAction.goToRoot:
+        if (item is Comment) {
+          unawaited(context.read<CommentsCubit>().scrollToRootComment(item));
         }
       case SlideAction.viewProfile:
         _showProfileDialog(context, item.by);
@@ -562,6 +570,7 @@ class _ParentItemSection extends StatelessWidget {
                 SlideAction.timeMachine,
                 SlideAction.viewInSeparateThread,
                 if (item is Story) SlideAction.goToParent,
+                if (item is Story) SlideAction.goToRoot,
               },
               onLeadingActionTapped: () => onSlideActionTapped(
                 item,

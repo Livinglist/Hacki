@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -26,6 +27,7 @@ extension ContextExtension on BuildContext {
     final bool isJobWithLink = story.isJob && story.url.isNotEmpty;
 
     if (isJobWithLink) {
+      unawaited(read<HistoryCubit>().recordStory(story));
       read<ReminderCubit>().removeLastReadStoryId();
     } else {
       final bool shouldMarkNewComment =
@@ -70,6 +72,18 @@ extension ContextExtension on BuildContext {
   }
 
   void removeSnackBar() => ScaffoldMessenger.of(this).removeCurrentSnackBar();
+
+  void showPinSnackBar({required bool isPinned}) {
+    final GoRouter router = GoRouter.of(this);
+    showSnackBar(
+      content: isPinned
+          ? SnackBarMessages.storyPinned
+          : SnackBarMessages.storyUnpinned,
+      label: 'See all pins',
+      action: () => router.push(Paths.pins.landing),
+      persist: false,
+    );
+  }
 
   void showSnackBar({
     required String content,

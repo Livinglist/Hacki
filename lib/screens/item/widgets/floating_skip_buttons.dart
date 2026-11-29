@@ -1,5 +1,6 @@
 import 'package:feature_discovery/feature_discovery.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:hacki/config/constants.dart';
 import 'package:hacki/cubits/cubits.dart';
 import 'package:hacki/extensions/context_extension.dart';
 import 'package:hacki/models/discoverable_feature.dart';
@@ -16,6 +17,11 @@ class FloatingSkipButtons extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final bool areSkipButtonsEnabled = context.select<PreferenceCubit, bool>(
+      (PreferenceCubit cubit) => cubit.state.areSkipButtonsEnabled,
+    );
+    if (!areSkipButtonsEnabled) return const SizedBox.shrink();
+
     final bool isWebViewBottomSheetEnabled = context
         .select<PreferenceCubit, bool>(
           (PreferenceCubit cubit) => cubit.state.isWebViewBottomSheetEnabled,
@@ -55,7 +61,10 @@ class FloatingSkipButtons extends StatelessWidget {
                   enableFeedback: false,
                   onLongPress: () {
                     HapticFeedbackUtils.light();
-                    context.read<CommentsCubit>().scrollTo(index: 0);
+                    context.read<CommentsCubit>().scrollTo(
+                      index: 0,
+                      recordNavigation: true,
+                    );
                   },
                   child: FloatingActionButton(
                     enableFeedback: false,
@@ -69,7 +78,12 @@ class FloatingSkipButtons extends StatelessWidget {
                     heroTag: UniqueKey().hashCode,
                     onPressed: () {
                       HapticFeedbackUtils.selection();
-                      context.read<CommentsCubit>().scrollToPreviousRoot();
+                      context.read<CommentsCubit>().scrollToPreviousRoot(
+                        onNoPreviousRoot: () async {
+                          await Future<void>.delayed(AppDurations.ms100);
+                          HapticFeedbackUtils.success();
+                        },
+                      );
                     },
                     materialTapTargetSize: MaterialTapTargetSize.padded,
                     child: Icon(
@@ -98,7 +112,10 @@ class FloatingSkipButtons extends StatelessWidget {
                   onLongPress: () {
                     HapticFeedbackUtils.light();
                     final CommentsCubit cubit = context.read<CommentsCubit>();
-                    cubit.scrollTo(index: cubit.state.comments.length - 1);
+                    cubit.scrollTo(
+                      index: cubit.state.comments.length,
+                      recordNavigation: true,
+                    );
                   },
                   child: FloatingActionButton(
                     enableFeedback: false,
@@ -136,8 +153,8 @@ class FloatingSkipButtons extends StatelessWidget {
   }
 }
 
-/// The back and forward buttons as their own group, shown when the user has
-/// chosen not to combine them with [FloatingSkipButtons]. The group can be
+/// The back and forward buttons as their own group, shown when skip buttons
+/// are disabled or the user has chosen not to combine them. The group can be
 /// dragged around and remembers where it was left.
 class FloatingHistoryButtons extends StatelessWidget {
   const FloatingHistoryButtons({super.key});

@@ -6,6 +6,7 @@ import 'package:collection/collection.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/rendering.dart' show ScrollDirection;
 import 'package:flutter/scheduler.dart';
 import 'package:hacki/config/constants.dart';
 import 'package:hacki/config/locator.dart';
@@ -28,7 +29,7 @@ import 'package:scrollable_positioned_list/scrollable_positioned_list.dart';
 
 part 'comments_state.dart';
 
-final Map<int, Map<int, Comment>> _globalStoryIdToPreviousCollapseStates =
+final Map<int, Map<int, Comment>> _globalItemIdToPreviousCollapseStates =
     <int, Map<int, Comment>>{};
 
 final Map<int, Story> _globalIdToStoryCache = <int, Story>{};
@@ -72,6 +73,12 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
     _appStateSubscription = _appLifecycleService.stream
         .where((AppLifecycleState s) => s == AppLifecycleState.inactive)
         .listen(_onAppHidden);
+    final bool initialHistoryEnabled = _isNavigationHistoryEnabled;
+    _historyPreferenceSubscription = _preferenceCubit.stream
+        .map((PreferenceState state) => state.areHistoryButtonsEnabled)
+        .skipWhile((bool enabled) => enabled == initialHistoryEnabled)
+        .distinct()
+        .listen(_onHistoryButtonsChanged);
   }
 
   /// Global keys mapped to comment ids, this is used primarily in
@@ -95,6 +102,7 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
   final CollapseStateCacheRepository _collapseStateCacheRepository;
   final AppLifecycleService _appLifecycleService;
   late final StreamSubscription<AppLifecycleState> _appStateSubscription;
+  late final StreamSubscription<bool> _historyPreferenceSubscription;
   void Function()? openInThreadSearch;
 
   final ItemScrollController itemScrollController = ItemScrollController();
@@ -125,6 +133,61 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
   /// superseded scroll does not [ItemScrollController.jumpTo] after a newer
   /// one has already begun.
   int _scrollGeneration = 0;
+  int? _activeScrollGeneration;
+  int _historyTrackingGeneration = 0;
+  NavigationAnchor? _navigationViewport;
+  int? _navigationViewportIndex;
+  bool _isUserScrolling = false;
+  bool _isManualScrollCheckScheduled = false;
+
+  // Consecutive root jumps follow their targets even when a different root
+  // remains visible behind the app bar. Resolve by id as comments can move.
+  int? _lastRootJumpId;
+
+  int? get _lastRootJumpIndex {
+    if (_lastRootJumpId == null) return null;
+    final int index = state.comments.indexWhere(
+      (Comment comment) => comment.id == _lastRootJumpId && comment.isRoot,
+    );
+    if (index >= 0) return index;
+    _lastRootJumpId = null;
+    return null;
+  }
+
+  bool get _isNavigationHistoryEnabled =>
+      _preferenceCubit.state.areHistoryButtonsEnabled;
+
+  void _onHistoryButtonsChanged(bool enabled) {
+    if (isClosed) return;
+    _resetManualScrollTracking();
+    if (enabled) _establishCurrentHistoryPosition();
+  }
+
+  /// Re-enabling history starts from where the user is now, keeping any
+  /// positions saved before the controls were disabled.
+  void _establishCurrentHistoryPosition() {
+    if (!_isNavigationHistoryEnabled ||
+        !itemScrollController.isAttached ||
+        _activeScrollGeneration != null) {
+      return;
+    }
+    final NavigationAnchor? position = _currentAnchor;
+    if (position == null) return;
+    if (state.navigationIndex < 0) {
+      emit(
+        state.copyWith(
+          navigationStack: <NavigationAnchor>[position],
+          navigationIndex: 0,
+        ),
+      );
+    } else if (!_isAtNavigationAnchor(
+      state.navigationStack.elementAt(state.navigationIndex),
+    )) {
+      emit(state.copyWith(hasScrolledFromNavigation: true));
+      _recordScrolledPosition();
+    }
+    _rememberNavigationViewport();
+  }
 
   bool get hasNewComment => state.comments.any((Comment c) => c.isNew);
 
@@ -162,14 +225,10 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
   }
 
   Future<void> _initializeCollapseStateCache() async {
-    if (state.item is Comment) {
-      return;
-    }
-
     /// Make sure the global cache is initialized.
     if (_preferenceCubit.state.shouldPersistCollapseStateAcrossSessions &&
-        _globalStoryIdToPreviousCollapseStates.isEmpty) {
-      _globalStoryIdToPreviousCollapseStates.addAll(
+        _globalItemIdToPreviousCollapseStates.isEmpty) {
+      _globalItemIdToPreviousCollapseStates.addAll(
         _collapseStateCacheRepository.cachedItemIdToPreviousStates,
       );
     }
@@ -177,9 +236,9 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
     /// Make sure the local cache is initialized.
     if (_preferenceCubit.state.shouldPreserveCollapseStateAfterScreenExit) {
       _previousCommentStates =
-          _globalStoryIdToPreviousCollapseStates[state.item.id];
+          _globalItemIdToPreviousCollapseStates[state.item.id];
     } else {
-      _globalStoryIdToPreviousCollapseStates.clear();
+      _globalItemIdToPreviousCollapseStates.clear();
     }
   }
 
@@ -194,9 +253,8 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
 
     final Item item = state.item;
 
-    if (_preferenceCubit.state.shouldPreserveCollapseStateAfterScreenExit &&
-        item is Story) {
-      _previousCommentStates = _globalStoryIdToPreviousCollapseStates[item.id];
+    if (_preferenceCubit.state.shouldPreserveCollapseStateAfterScreenExit) {
+      _previousCommentStates = _globalItemIdToPreviousCollapseStates[item.id];
     }
 
     if (shouldOnlyShowTargetComment && (targetAncestors?.isNotEmpty ?? false)) {
@@ -226,6 +284,7 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
       return;
     }
 
+    _lastRootJumpId = null;
     emit(
       state.copyWith(
         status: CommentsStatus.inProgress,
@@ -404,6 +463,7 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
     }
     _streamSubscriptions.clear();
 
+    _lastRootJumpId = null;
     emit(state.copyWith(comments: <Comment>[], currentPage: 0));
 
     final List<int> kids = _sortKids(updatedItem.kids);
@@ -739,6 +799,7 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
   Future<void> _revealPendingReply(Comment reply) async {
     if (!itemScrollController.isAttached) return;
 
+    _lastRootJumpId = null;
     final int generation = ++_scrollGeneration;
     final Set<int> ancestors = <int>{};
     Comment? ancestor = state.comments.firstWhereOrNull(
@@ -770,6 +831,7 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
     // An animated offscreen scroll builds a second copy of the list, which
     // cannot share the comment GlobalKeys. Jump using the updated list instead.
     // Index zero is the thread header.
+    if (_isNavigationHistoryEnabled) _resetManualScrollTracking();
     itemScrollController.jumpTo(index: index + 1, alignment: _jumpAlignment);
 
     await SchedulerBinding.instance.endOfFrame;
@@ -778,6 +840,8 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
         !itemScrollController.isAttached) {
       return;
     }
+
+    if (_isNavigationHistoryEnabled) _rememberNavigationViewport();
 
     final GlobalKey? key = globalKeys[reply.id];
     final BuildContext? context = key?.currentContext;
@@ -897,6 +961,7 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
     if (order == null) return;
     if (state.order == order) return;
     if (state.status == CommentsStatus.inProgress) return;
+    _lastRootJumpId = null;
     HapticFeedbackUtils.selection();
     _streamSubscription?.cancel();
     for (final StreamSubscription<Comment> s in _streamSubscriptions.values) {
@@ -944,38 +1009,45 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
     init();
   }
 
-  bool _isCommentOnScreen(Comment comment) {
-    final Iterable<Comment> onScreenComments = itemPositionsListener
-        .itemPositions
-        .value
-        // The header is also a part of the list view,
-        // thus ignoring it here.
-        .where(
-          (ItemPosition e) =>
-              e.index >= 1 &&
-              ((e.itemLeadingEdge > 0.12 && e.itemLeadingEdge < 0.48) ||
-                  (e.itemLeadingEdge >= 0.48 && e.itemTrailingEdge < 1)),
-        )
-        .map(
-          (ItemPosition e) => e.index <= state.comments.length
-              ? state.comments.elementAt(e.index - 1)
-              : null,
-        )
-        .nonNulls;
-    if (kDebugMode) {
-      debugPrint(
-        '''on screen comments are ${onScreenComments.map((Comment e) => e.id)}''',
+  bool _isCommentOnScreen(Comment comment, {required double alignment}) {
+    return itemPositionsListener.itemPositions.value.any(
+      (ItemPosition position) =>
+          position.index >= 1 &&
+          position.index <= state.comments.length &&
+          state.comments.elementAt(position.index - 1).id == comment.id &&
+          !state.comments.elementAt(position.index - 1).isHiddenByUser &&
+          (position.itemLeadingEdge - alignment).abs() <=
+              NavigationAnchor.alignmentTolerance,
+    );
+  }
+
+  /// Jumps to the top comment in [comment]'s branch of the current thread.
+  Future<void> scrollToRootComment(Comment comment) async {
+    Comment root = comment;
+    Comment? parent = state.comments.singleWhereOrNull(
+      (Comment c) => c.id == root.parent,
+    );
+    while (parent != null) {
+      root = parent;
+      parent = state.comments.singleWhereOrNull(
+        (Comment c) => c.id == root.parent,
       );
     }
-    final bool isTargetCommentInRange = onScreenComments.any(
-      (Comment c) => c.id == comment.id,
-    );
-    return isTargetCommentInRange;
+
+    // In a separate comment thread, the root is the header at index zero.
+    if (state.item is Comment &&
+        (root.id == state.item.id || root.parent == state.item.id)) {
+      await scrollTo(index: 0, recordNavigation: true);
+    } else {
+      await scrollToComment(root);
+    }
   }
 
   Future<void> scrollToComment(
     Comment comment, {
     bool isRetrying = false,
+    bool recordNavigation = true,
+    double alignment = _jumpAlignment,
   }) async {
     /// Find out the index of the comment in the thread.
     final Comment? matchedComment = state.comments.singleWhereOrNull(
@@ -984,27 +1056,57 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
     if (matchedComment == null) return;
     final int index = state.comments.indexOf(matchedComment);
 
-    if (!isRetrying) {
-      _recordNavigationTo(matchedComment);
+    if (!isRetrying && recordNavigation) {
+      _recordNavigationTo(matchedComment, alignment: alignment);
     }
 
-    /// If index if found, scroll to the comment.
-    if (index != -1) {
-      await scrollTo(index: index, duration: AppDurations.ms300);
-    }
+    final Future<void> initialScroll = scrollTo(
+      index: index + 1,
+      alignment: alignment,
+      duration: AppDurations.ms300,
+    );
+    int generation = _scrollGeneration;
+    await initialScroll;
+    if (isClosed || generation != _scrollGeneration) return;
 
     /// Find out all of its ancestors, uncollapse them if they
     /// are collapsed.
-    Comment? curComment = matchedComment;
+    Comment? curComment = state.comments.singleWhereOrNull(
+      (Comment current) => current.id == matchedComment.id,
+    );
+    if (curComment == null) return;
+    bool unfolded = false;
     while (curComment != null) {
       if (curComment.isCollapsedByUser) {
         uncollapse(curComment);
+        unfolded = true;
       }
       curComment = state.comments.singleWhereOrNull(
         (Comment c) => c.id == curComment?.parent,
       );
 
       if (curComment == null) break;
+    }
+
+    if (unfolded) {
+      await SchedulerBinding.instance.endOfFrame;
+      if (isClosed || generation != _scrollGeneration) return;
+      if (!_isCommentOnScreen(comment, alignment: alignment)) {
+        // Unfolding ancestors can move the target. Resolve it again by id;
+        // positioning must also work before a rendered GlobalKey exists.
+        final int targetIndex = state.comments.indexWhere(
+          (Comment target) => target.id == matchedComment.id,
+        );
+        if (targetIndex < 0) return;
+        final Future<void> correction = scrollTo(
+          index: targetIndex + 1,
+          alignment: alignment,
+          duration: AppDurations.ms300,
+        );
+        generation = _scrollGeneration;
+        await correction;
+        if (isClosed || generation != _scrollGeneration) return;
+      }
     }
 
     final GlobalKey<State<StatefulWidget>>? targetCommentGlobalKey =
@@ -1014,14 +1116,19 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
 
     /// After uncollapsing all the ancestors,
     /// once again, ensure the target comment is visible.
-    /// Then create a shine effect on the widget to
+    /// Then gently flash the widget to
     /// briefly highlight the target comment tile.
     if (targetCommentContext != null) {
       /// Delay here so `itemPositionsListener` can be up to date.
       await Future<void>.delayed(AppDurations.ms300, () async {
+        if (isClosed || generation != _scrollGeneration) return;
+
         /// Make sure the comment tile's leading edge is within an
         /// acceptable view point.
-        final bool isCommentOnScreen = _isCommentOnScreen(comment);
+        final bool isCommentOnScreen = _isCommentOnScreen(
+          comment,
+          alignment: alignment,
+        );
 
         if (kDebugMode) {
           debugPrint('''
@@ -1033,52 +1140,45 @@ comments length is ${state.comments.length}
         }
 
         if (!isCommentOnScreen) {
-          if (index != -1) {
-            if (kDebugMode) {
-              debugPrint('scrolling another time to ${index + 1}');
-            }
-            await scrollTo(
-              index: index + 1,
-              alignment: 0.2,
-              duration: AppDurations.ms300,
-            );
+          final int targetIndex = state.comments.indexWhere(
+            (Comment target) => target.id == matchedComment.id,
+          );
+          if (targetIndex < 0) return;
+          final Future<void> correction = scrollTo(
+            index: targetIndex + 1,
+            alignment: alignment,
+            duration: AppDurations.ms300,
+          );
+          generation = _scrollGeneration;
+          await correction;
+          if (isClosed || generation != _scrollGeneration) return;
 
-            final bool isCommentOnScreen = _isCommentOnScreen(comment);
-            if (!isCommentOnScreen && !isRetrying) {
-              await scrollToComment(comment, isRetrying: true);
-              return;
-            }
-          } else {
-            if (kDebugMode) {
-              debugPrint('attempting to ensure visible');
-            }
-            final BuildContext? newTargetCommentContext =
-                targetCommentGlobalKey?.currentContext;
-            if (newTargetCommentContext != null &&
-                newTargetCommentContext.mounted) {
-              if (kDebugMode) {
-                debugPrint('ensure visible');
-              }
-              await Scrollable.ensureVisible(
-                newTargetCommentContext,
-                alignment: 0.15,
-                duration: AppDurations.ms300,
-                alignmentPolicy:
-                    ScrollPositionAlignmentPolicy.keepVisibleAtStart,
-              );
-            }
+          final bool isCommentOnScreen = _isCommentOnScreen(
+            comment,
+            alignment: alignment,
+          );
+          if (!isCommentOnScreen && !isRetrying) {
+            await scrollToComment(
+              comment,
+              isRetrying: true,
+              recordNavigation: recordNavigation,
+              alignment: alignment,
+            );
+            return;
           }
+
+          // Keep the same pause after the final corrective scroll.
+          await Future<void>.delayed(AppDurations.ms300);
         }
 
-        await Future<void>.delayed(AppDurations.ms300, () {
-          final BuildContext? newTargetCommentContext =
-              targetCommentGlobalKey?.currentContext;
-          if (targetCommentGlobalKey != null &&
-              newTargetCommentContext != null &&
-              newTargetCommentContext.mounted) {
-            _startShine(newTargetCommentContext, targetCommentGlobalKey);
-          }
-        });
+        if (isClosed || generation != _scrollGeneration) return;
+        final BuildContext? newTargetCommentContext =
+            targetCommentGlobalKey?.currentContext;
+        if (targetCommentGlobalKey != null &&
+            newTargetCommentContext != null &&
+            newTargetCommentContext.mounted) {
+          _startShine(newTargetCommentContext, targetCommentGlobalKey);
+        }
       });
     }
   }
@@ -1086,6 +1186,7 @@ comments length is ${state.comments.length}
   Future<void> scrollTo({
     required int index,
     double alignment = 0.0,
+    bool recordNavigation = false,
     Duration? duration,
     Curve curve = Curves.linear,
     List<double> opacityAnimationWeights = const <double>[40, 20, 40],
@@ -1094,19 +1195,57 @@ comments length is ${state.comments.length}
       return;
     }
 
-    final int generation = ++_scrollGeneration;
-    debugPrint('scrolling to: $index, alignment: $alignment');
-    await itemScrollController.scrollTo(
-      index: index,
-      alignment: alignment,
-      duration: duration ?? AppDurations.ms400,
-      curve: curve,
-      opacityAnimationWeights: opacityAnimationWeights,
-    );
-    if (generation != _scrollGeneration || isClosed) {
-      return;
+    _lastRootJumpId = null;
+
+    // Only user-initiated jumps opt in; history replay and layout corrections
+    // must not add new stops. Index zero is the thread header.
+    if (_isNavigationHistoryEnabled &&
+        recordNavigation &&
+        index >= 0 &&
+        index <= state.comments.length) {
+      _recordJump(
+        index == 0
+            ? NavigationAnchor(itemId: state.item.id, alignment: alignment)
+            : NavigationAnchor.forComment(
+                state.comments.elementAt(index - 1),
+                alignment: alignment,
+              ),
+      );
     }
-    await _reanchorToTopMostVisibleItem(generation);
+
+    if (_isNavigationHistoryEnabled) _resetManualScrollTracking();
+    final int historyGeneration = _historyTrackingGeneration;
+    final int generation = ++_scrollGeneration;
+    _activeScrollGeneration = generation;
+    debugPrint('scrolling to: $index, alignment: $alignment');
+    try {
+      await itemScrollController.scrollTo(
+        index: index,
+        alignment: alignment,
+        duration: duration ?? AppDurations.ms400,
+        curve: curve,
+        opacityAnimationWeights: opacityAnimationWeights,
+      );
+      if (generation != _scrollGeneration || isClosed) return;
+      await _reanchorToTopMostVisibleItem(generation);
+    } finally {
+      if (_activeScrollGeneration == generation) {
+        _activeScrollGeneration = null;
+      }
+    }
+    if (!_isNavigationHistoryEnabled) return;
+    await SchedulerBinding.instance.endOfFrame;
+    if (generation == _scrollGeneration &&
+        _isNavigationHistoryEnabled &&
+        !isClosed) {
+      // Store the measured landing viewport: a short reply above the target
+      // can anchor the same position as the target comment itself.
+      if (historyGeneration != _historyTrackingGeneration) {
+        _establishCurrentHistoryPosition();
+      } else {
+        _rememberNavigationViewport();
+      }
+    }
   }
 
   /// After [ItemScrollController.scrollTo], [ScrollablePositionedList] may
@@ -1176,11 +1315,14 @@ comments length is ${state.comments.length}
 
   /// Where the user currently is in the thread, or null if nothing is laid
   /// out yet.
-  NavigationAnchor? get _currentAnchor {
-    final ItemPosition? position = currentAnchorItem(
+  NavigationAnchor? get _currentAnchor => _anchorAt(
+    currentAnchorItem(
       itemPositionsListener.itemPositions.value,
       lastIndex: state.comments.length,
-    );
+    ),
+  );
+
+  NavigationAnchor? _anchorAt(ItemPosition? position) {
     if (position == null || !position.itemLeadingEdge.isFinite) {
       return null;
     }
@@ -1193,56 +1335,288 @@ comments length is ${state.comments.length}
     );
   }
 
+  void _rememberNavigationViewport() {
+    if (!_isNavigationHistoryEnabled) return;
+    final ItemPosition? position = currentAnchorItem(
+      itemPositionsListener.itemPositions.value,
+      lastIndex: state.comments.length,
+    );
+    _navigationViewport = _anchorAt(position);
+    _navigationViewportIndex = position?.index;
+  }
+
   /// Records the user's current position and [comment], which they are
   /// about to jump to, so that they can navigate back and forward between
   /// the two.
-  void _recordNavigationTo(Comment comment) {
+  void _recordNavigationTo(
+    Comment comment, {
+    double alignment = _jumpAlignment,
+  }) {
+    if (!_isNavigationHistoryEnabled) return;
+    _recordJump(NavigationAnchor.forComment(comment, alignment: alignment));
+  }
+
+  void _recordJump(NavigationAnchor destination) {
+    if (!_isNavigationHistoryEnabled) return;
+    _recordScrolledPosition();
     emit(
       state.copyWithNavigation(
-        from: _currentAnchor,
-        to: NavigationAnchor(itemId: comment.id, alignment: _jumpAlignment),
+        // Different comments can describe the same viewport. A jump that is
+        // already at its destination retains that target without another stop.
+        from: _isAtNavigationAnchor(destination) ? destination : _currentAnchor,
+        to: destination,
       ),
     );
+  }
+
+  /// Observes manual thread scrolling without treating animated jumps or
+  /// layout corrections as new reading positions.
+  bool onThreadScrollNotification(ScrollNotification notification) {
+    if (notification.depth != 0 || notification.metrics.axis != Axis.vertical) {
+      return false;
+    }
+
+    if ((notification is ScrollStartNotification &&
+            notification.dragDetails != null) ||
+        (notification is ScrollUpdateNotification &&
+            notification.dragDetails != null) ||
+        (notification is UserScrollNotification &&
+            notification.direction != ScrollDirection.idle)) {
+      _lastRootJumpId = null;
+      _isUserScrolling = true;
+    }
+
+    if (_isUserScrolling && state.navigationIndex >= 0) {
+      _scheduleManualScrollCheck();
+    }
+
+    if (notification is ScrollEndNotification ||
+        (notification is UserScrollNotification &&
+            notification.direction == ScrollDirection.idle)) {
+      _isUserScrolling = false;
+    }
+    return false;
+  }
+
+  void _scheduleManualScrollCheck() {
+    if (!_isNavigationHistoryEnabled ||
+        _isManualScrollCheckScheduled ||
+        _navigationViewport == null) {
+      return;
+    }
+    _isManualScrollCheckScheduled = true;
+    final int generation = _scrollGeneration;
+    final int historyGeneration = _historyTrackingGeneration;
+    unawaited(
+      SchedulerBinding.instance.endOfFrame.then((_) {
+        if (historyGeneration != _historyTrackingGeneration) return;
+        _isManualScrollCheckScheduled = false;
+        if (isClosed ||
+            !_isNavigationHistoryEnabled ||
+            generation != _scrollGeneration) {
+          return;
+        }
+        final NavigationAnchor? viewport = _navigationViewport;
+        if (viewport == null) return;
+
+        int? index = _navigationViewportIndex;
+        // Appending comments leaves this index valid. Only search again if
+        // an insertion or removal has moved the saved comment.
+        if (viewport.itemId == state.item.id) {
+          index = 0;
+        } else if (index == null ||
+            index < 1 ||
+            index > state.comments.length ||
+            state.comments.elementAt(index - 1).id != viewport.itemId) {
+          final int commentIndex = state.comments.indexWhere(
+            (Comment comment) => comment.id == viewport.itemId,
+          );
+          if (commentIndex < 0) {
+            _resetManualScrollTracking();
+            return;
+          }
+          index = commentIndex + 1;
+        }
+        _navigationViewportIndex = index;
+        final ItemPosition? position = itemPositionsListener.itemPositions.value
+            .firstWhereOrNull(
+              (ItemPosition position) => position.index == index,
+            );
+        final bool hasScrolled =
+            position == null ||
+            (position.itemLeadingEdge - viewport.alignment).abs() >
+                NavigationAnchor.alignmentTolerance;
+        if (hasScrolled != state.hasScrolledFromNavigation) {
+          emit(state.copyWith(hasScrolledFromNavigation: hasScrolled));
+        }
+      }),
+    );
+  }
+
+  void _resetManualScrollTracking() {
+    _historyTrackingGeneration++;
+    _isManualScrollCheckScheduled = false;
+    _isUserScrolling = false;
+    _navigationViewport = null;
+    _navigationViewportIndex = null;
+    if (state.hasScrolledFromNavigation) {
+      emit(state.copyWith(hasScrolledFromNavigation: false));
+    }
+  }
+
+  /// Preserve the stop the user scrolled away from as well as where they
+  /// scrolled to, retaining any existing forward positions.
+  bool _recordScrolledPosition() {
+    if (!_isNavigationHistoryEnabled ||
+        !state.hasScrolledFromNavigation ||
+        state.navigationIndex < 0) {
+      return false;
+    }
+    final NavigationAnchor? position = _currentAnchor;
+    if (position == null) return false;
+
+    final List<NavigationAnchor> stack = List<NavigationAnchor>.of(
+      state.navigationStack,
+    );
+    final int index = state.navigationIndex + 1;
+    if (index == stack.length ||
+        !_isAtNavigationAnchor(stack.elementAt(index))) {
+      stack.insert(index, position);
+    }
+    emit(
+      state.copyWith(
+        navigationStack: stack,
+        navigationIndex: index,
+        hasScrolledFromNavigation: false,
+      ),
+    );
+    return true;
   }
 
   /// Jumps to the comment at [index] in [CommentsState.comments].
   void _jumpToComment(int index) {
+    if (!itemScrollController.isAttached) return;
     _recordNavigationTo(state.comments.elementAt(index));
-    unawaited(
-      scrollTo(
-        index: index + 1,
-        alignment: _jumpAlignment,
-        duration: AppDurations.ms400,
-      ),
+    final Future<void> jump = scrollTo(
+      index: index + 1,
+      alignment: _jumpAlignment,
+      duration: AppDurations.ms400,
     );
+    // scrollTo clears the previous target; remember this one immediately so
+    // another button tap can use it before the animation has finished.
+    _lastRootJumpId = state.comments.elementAt(index).id;
+    unawaited(jump);
   }
 
   /// Go back to where the user was before their last jump.
   void navigateBack() {
+    if (!_isNavigationHistoryEnabled) return;
+    if (state.hasScrolledFromNavigation && !_recordScrolledPosition()) {
+      // The footer may be the only visible item, with no comment to anchor it.
+      _navigateTo(state.navigationIndex);
+      return;
+    }
     if (state.canNavigateBack) {
-      _navigateTo(state.navigationIndex - 1);
+      _navigateHistory(-1);
     }
   }
 
-  /// Redo the jump undone by [navigateBack].
+  /// Go to the next recorded position.
   void navigateForward() {
+    if (!_isNavigationHistoryEnabled) return;
+    _recordScrolledPosition();
     if (state.canNavigateForward) {
-      _navigateTo(state.navigationIndex + 1);
+      _navigateHistory(1);
+    }
+  }
+
+  /// Resolves saved comment ids after the thread has changed.
+  int? _indexOfNavigationAnchor(NavigationAnchor anchor) {
+    if (anchor.itemId == state.item.id) return 0;
+    final int index = state.comments.indexWhere(
+      (Comment comment) => comment.id == anchor.itemId,
+    );
+    return index < 0 ? null : index + 1;
+  }
+
+  bool _isAtNavigationAnchor(NavigationAnchor anchor, {int? index}) {
+    // A new navigation action must supersede an in-flight jump, even if its
+    // destination still happens to be visible at the start of that animation.
+    if (_activeScrollGeneration != null) return false;
+    index ??= _indexOfNavigationAnchor(anchor);
+    if (index == null) return false;
+    if (anchor.targetComment != null && index > 0) {
+      final Comment target = state.comments.elementAt(index - 1);
+      if (target.isHiddenByUser || target.isCollapsedByUser) return false;
+    }
+    final ItemPosition? position = itemPositionsListener.itemPositions.value
+        .firstWhereOrNull((ItemPosition position) => position.index == index);
+    return position != null &&
+        (position.itemLeadingEdge - anchor.alignment).abs() <=
+            NavigationAnchor.alignmentTolerance;
+  }
+
+  /// Skip entries that would leave the viewport unchanged, including a
+  /// different comment anchoring the same reading position.
+  void _navigateHistory(int direction) {
+    List<NavigationAnchor> stack = state.navigationStack;
+    int currentIndex = state.navigationIndex;
+    int index = currentIndex + direction;
+    int lastSkipped = currentIndex;
+    bool removedMissing = false;
+    while (index >= 0 && index < stack.length) {
+      final NavigationAnchor anchor = stack.elementAt(index);
+      final int? itemIndex = _indexOfNavigationAnchor(anchor);
+      if (itemIndex == null) {
+        // A refreshed thread can remove every remaining candidate. Discard
+        // these unusable stops while keeping the cursor on a valid anchor.
+        if (!removedMissing) stack = List<NavigationAnchor>.of(stack);
+        removedMissing = true;
+        stack.removeAt(index);
+        if (index < currentIndex) currentIndex--;
+        if (index < lastSkipped) lastSkipped--;
+        if (direction < 0) index--;
+        continue;
+      }
+      if (!_isAtNavigationAnchor(anchor, index: itemIndex)) {
+        if (removedMissing) {
+          emit(
+            state.copyWith(
+              navigationStack: stack,
+              navigationIndex: currentIndex,
+            ),
+          );
+        }
+        _navigateTo(index);
+        return;
+      }
+      lastSkipped = index;
+      index += direction;
+    }
+    if (removedMissing || lastSkipped != state.navigationIndex) {
+      emit(
+        state.copyWith(navigationStack: stack, navigationIndex: lastSkipped),
+      );
     }
   }
 
   void _navigateTo(int navigationIndex) {
-    emit(state.copyWith(navigationIndex: navigationIndex));
-
     final NavigationAnchor anchor = state.navigationStack.elementAt(
       navigationIndex,
     );
-    final int index = anchor.itemId == state.item.id
-        ? 0
-        : state.comments.indexWhere((Comment c) => c.id == anchor.itemId) + 1;
+    final int? index = _indexOfNavigationAnchor(anchor);
+    if (index == null) return;
+    emit(state.copyWith(navigationIndex: navigationIndex));
 
-    /// The comment may be gone after a refresh.
-    if (index == 0 && anchor.itemId != state.item.id) {
+    final Comment? target = anchor.targetComment;
+    if (target != null && index > 0) {
+      unawaited(
+        scrollToComment(
+          target,
+          recordNavigation: false,
+          alignment: anchor.alignment,
+        ),
+      );
       return;
     }
 
@@ -1258,42 +1632,52 @@ comments length is ${state.comments.length}
   /// Scroll to next root level comment.
   void scrollToNextRoot({VoidCallback? onError}) {
     final int totalComments = state.comments.length;
-    final List<Comment> onScreenComments = itemPositionsListener
-        .itemPositions
-        .value
-        // The header is also a part of the list view,
-        // thus ignoring it here.
-        .where((ItemPosition e) => e.index >= 1 && e.itemLeadingEdge > 0.1)
-        .sorted((ItemPosition a, ItemPosition b) => a.index.compareTo(b.index))
-        .map(
-          (ItemPosition e) => e.index <= state.comments.length
-              ? state.comments.elementAt(e.index - 1)
-              : null,
-        )
-        .nonNulls
-        .toList();
-
-    if (onScreenComments.isEmpty && state.comments.isNotEmpty) {
-      _jumpToComment(0);
+    if (totalComments == 0) {
+      if (state.status == CommentsStatus.allLoaded) onError?.call();
       return;
     }
+    final int? lastRootIndex = _lastRootJumpIndex;
+    final int startIndex;
+    if (lastRootIndex != null) {
+      startIndex = lastRootIndex + 1;
+    } else {
+      final List<Comment> onScreenComments = itemPositionsListener
+          .itemPositions
+          .value
+          // The header is also a part of the list view,
+          // thus ignoring it here.
+          .where((ItemPosition e) => e.index >= 1 && e.itemLeadingEdge > 0.1)
+          .sorted(
+            (ItemPosition a, ItemPosition b) => a.index.compareTo(b.index),
+          )
+          .map(
+            (ItemPosition e) => e.index <= state.comments.length
+                ? state.comments.elementAt(e.index - 1)
+                : null,
+          )
+          .nonNulls
+          .toList();
 
-    final Comment? firstVisibleRootComment = onScreenComments.firstWhereOrNull(
-      (Comment e) => e.isRoot,
-    );
-    late int startIndex;
+      if (onScreenComments.isEmpty) {
+        _jumpToComment(0);
+        return;
+      }
 
-    if (firstVisibleRootComment != null) {
-      /// The index of first root level comment visible on screen.
-      final int firstVisibleRootCommentIndex = state.comments.indexOf(
-        firstVisibleRootComment,
-      );
-      startIndex = min(firstVisibleRootCommentIndex + 1, totalComments);
-    } else if (onScreenComments.isNotEmpty) {
-      final int lastVisibleCommentIndex = state.comments.indexOf(
-        onScreenComments.last,
-      );
-      startIndex = min(lastVisibleCommentIndex + 1, totalComments);
+      final Comment? firstVisibleRootComment = onScreenComments
+          .firstWhereOrNull((Comment e) => e.isRoot);
+
+      if (firstVisibleRootComment != null) {
+        /// The index of first root level comment visible on screen.
+        final int firstVisibleRootCommentIndex = state.comments.indexOf(
+          firstVisibleRootComment,
+        );
+        startIndex = min(firstVisibleRootCommentIndex + 1, totalComments);
+      } else {
+        final int lastVisibleCommentIndex = state.comments.indexOf(
+          onScreenComments.last,
+        );
+        startIndex = min(lastVisibleCommentIndex + 1, totalComments);
+      }
     }
 
     for (int i = startIndex; i < totalComments; i++) {
@@ -1313,27 +1697,42 @@ comments length is ${state.comments.length}
   }
 
   /// Scroll to previous root level comment.
-  void scrollToPreviousRoot() {
-    final List<Comment> onScreenComments = itemPositionsListener
-        .itemPositions
-        .value
-        // The header is also a part of the list view,
-        // thus ignoring it here.
-        .where((ItemPosition e) => e.index >= 1 && e.itemLeadingEdge > 0)
-        .sorted((ItemPosition a, ItemPosition b) => a.index.compareTo(b.index))
-        .map(
-          (ItemPosition e) => e.index <= state.comments.length
-              ? state.comments.elementAt(e.index - 1)
-              : null,
-        )
-        .nonNulls
-        .toList();
+  ///
+  /// Calls [onNoPreviousRoot] when there is no eligible root comment above.
+  void scrollToPreviousRoot({VoidCallback? onNoPreviousRoot}) {
+    if (state.comments.isEmpty) {
+      onNoPreviousRoot?.call();
+      return;
+    }
 
-    /// The index of first comment visible on screen.
-    final int firstVisibleIndex = state.comments.indexOf(
-      onScreenComments.firstOrNull ?? state.comments.last,
-    );
-    final int startIndex = max(0, firstVisibleIndex - 1);
+    final int? lastRootIndex = _lastRootJumpIndex;
+    final int firstVisibleIndex;
+    if (lastRootIndex != null) {
+      firstVisibleIndex = lastRootIndex;
+    } else {
+      final List<Comment> onScreenComments = itemPositionsListener
+          .itemPositions
+          .value
+          // The header is also a part of the list view,
+          // thus ignoring it here.
+          .where((ItemPosition e) => e.index >= 1 && e.itemLeadingEdge > 0)
+          .sorted(
+            (ItemPosition a, ItemPosition b) => a.index.compareTo(b.index),
+          )
+          .map(
+            (ItemPosition e) => e.index <= state.comments.length
+                ? state.comments.elementAt(e.index - 1)
+                : null,
+          )
+          .nonNulls
+          .toList();
+
+      /// The index of first comment visible on screen.
+      firstVisibleIndex = state.comments.indexOf(
+        onScreenComments.firstOrNull ?? state.comments.last,
+      );
+    }
+    final int startIndex = firstVisibleIndex - 1;
 
     for (int i = startIndex; i >= 0; i--) {
       final Comment cmt = state.comments.elementAt(i);
@@ -1345,6 +1744,8 @@ comments length is ${state.comments.length}
         return;
       }
     }
+
+    onNoPreviousRoot?.call();
   }
 
   Future<void> search(
@@ -1443,8 +1844,8 @@ comments length is ${state.comments.length}
       _previousCommentStates?[e.id] = e.copyWithOnlyCollapseState();
     }
 
-    if (_previousCommentStates != null && state.item is Story) {
-      _globalStoryIdToPreviousCollapseStates
+    if (_previousCommentStates != null) {
+      _globalItemIdToPreviousCollapseStates
           .putIfAbsent(state.item.id, () => <int, Comment>{})
           .addAll(_previousCommentStates ?? <int, Comment>{});
 
@@ -1458,7 +1859,7 @@ comments length is ${state.comments.length}
       }
 
       if (!_preferenceCubit.state.shouldPreserveCollapseStateAfterScreenExit) {
-        _globalStoryIdToPreviousCollapseStates.clear();
+        _globalItemIdToPreviousCollapseStates.clear();
       }
     }
   }
@@ -1481,7 +1882,7 @@ comments length is ${state.comments.length}
     logInfo('loading of ${state.item.id} is complete.');
     emit(state.copyWith(status: CommentsStatus.allLoaded));
 
-    final bool isFirstTimeReading = !_globalStoryIdToPreviousCollapseStates
+    final bool isFirstTimeReading = !_globalItemIdToPreviousCollapseStates
         .containsKey(state.item.id);
     if (isCompletionSnackBarEnabled && !isFirstTimeReading) {
       final int newCommentsCount = state.comments
@@ -1589,6 +1990,8 @@ comments length is ${state.comments.length}
 
   @override
   Future<void> close() async {
+    _historyTrackingGeneration++;
+    await _historyPreferenceSubscription.cancel();
     await _streamSubscription?.cancel();
     for (final StreamSubscription<Comment> s in _streamSubscriptions.values) {
       await s.cancel();
@@ -1601,26 +2004,18 @@ comments length is ${state.comments.length}
     await super.close();
   }
 
-  static Rect? _getWidgetRect(GlobalKey targetGlobalKey) {
-    final RenderBox? renderBox =
-        targetGlobalKey.currentContext?.findRenderObject() as RenderBox?;
-    if (renderBox == null) return null;
-
-    final Offset offset = renderBox.localToGlobal(Offset.zero);
-    final Size size = renderBox.size;
-    return offset & size;
-  }
-
   static void _startShine(
     BuildContext targetContext,
     GlobalKey targetGlobalKey,
   ) {
-    final Rect? rect = _getWidgetRect(targetGlobalKey);
-    if (rect == null) return;
-
     late OverlayEntry entry;
     entry = OverlayEntry(
-      builder: (_) => ShineOverlay(rect: rect, onDone: () => entry.remove()),
+      builder: (_) => ShineOverlay(
+        targetKey: targetGlobalKey,
+        onDone: () => entry
+          ..remove()
+          ..dispose(),
+      ),
     );
 
     Overlay.of(targetContext).insert(entry);
