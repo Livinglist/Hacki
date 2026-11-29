@@ -93,7 +93,7 @@ dependencies:
   workmanager: ^0.10.10
 
 dev_dependencies:
-  bloc_test: ^10.0.0
+  bloc_test: ^10.0.1
   flutter_driver:
     sdk: flutter
   flutter_test:
