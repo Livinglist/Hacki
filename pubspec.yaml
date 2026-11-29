@@ -12,7 +12,7 @@ dependencies:
   animations: ^3.0.0
   badges: ^4.0.1
   bloc: ^9.2.2
-  bloc_concurrency: ^0.3.0
+  bloc_concurrency: ^0.3.1
   cached_network_image: ^4.0.7
   collection: ^1.19.1
   connectivity_plus: ^7.3.2
