@@ -87,6 +87,7 @@ abstract final class Preference<T> extends Equatable with SettingsDisplayable {
         const CollapseModePreference(),
         const CustomTabPreference(),
         const WebViewBottomSheetPreference(),
+        const IncludeTitleWhenSharingLinksPreference(),
         const DividerPlaceholder(label: 'Thread Navigation'),
         const SkipButtonsPreference(),
         const HistoryButtonsPreference(),
@@ -191,6 +192,26 @@ final class DevMode extends BooleanPreference {
 
   @override
   bool get isDisplayable => false;
+}
+
+final class IncludeTitleWhenSharingLinksPreference extends BooleanPreference {
+  const IncludeTitleWhenSharingLinksPreference({bool? val})
+    : super(val: val ?? false);
+
+  @override
+  IncludeTitleWhenSharingLinksPreference copyWith({required bool? val}) =>
+      IncludeTitleWhenSharingLinksPreference(val: val);
+
+  @override
+  String get key => 'includeTitleWhenSharingLinks';
+
+  @override
+  String get title => 'Include Title when Copying or Sharing Links';
+
+  @override
+  String get subtitle =>
+      'use "title - URL" for article and HN links, '
+      'including Copy in the share sheet.';
 }
 
 final class SkipButtonsPreference extends BooleanPreference {

@@ -7,6 +7,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hacki/config/constants.dart';
 import 'package:hacki/cubits/cubits.dart';
 import 'package:hacki/extensions/context_extension.dart';
+import 'package:hacki/extensions/item_link_extension.dart';
 import 'package:hacki/models/models.dart';
 import 'package:hacki/screens/widgets/widgets.dart';
 import 'package:hacki/styles/styles.dart';
@@ -291,15 +292,25 @@ class _ShareScreenState extends State<ShareScreen> {
         '${Constants.hackerNewsItemLinkPrefix}$itemId',
       );
 
+      if (!mounted) return;
+
+      final String linkText = widget.args.item.linkText(
+        itemUrl.toString(),
+        includeTitle: context
+            .read<PreferenceCubit>()
+            .state
+            .shouldIncludeTitleWhenSharingLinks,
+      );
+
       final ShareParams shareParams = ShareParams(
         files: <XFile>[XFile(file.path, mimeType: 'image/png')],
-        text: itemUrl.toString(),
+        text: linkText,
         sharePositionOrigin:
             rect ?? const Rect.fromLTWH(0, 0, 100, 100), // Tablet support
       );
 
       if (_shouldCopyHnLink) {
-        await Clipboard.setData(ClipboardData(text: itemUrl.toString()));
+        await Clipboard.setData(ClipboardData(text: linkText));
       }
 
       await SharePlus.instance.share(shareParams);

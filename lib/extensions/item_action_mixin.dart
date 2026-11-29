@@ -151,14 +151,28 @@ mixin ItemActionMixin<T extends StatefulWidget> on State<T> {
       },
     );
 
-    if (linkToShare == 'image' && mounted) {
+    if (!mounted) return;
+
+    if (linkToShare == 'image') {
       await context.push(
         Paths.share.landing,
         extra: ShareScreenArgs(item: item, parent: parent),
       );
     } else if (linkToShare != null) {
+      final String text = item.linkText(
+        linkToShare,
+        includeTitle: context
+            .read<PreferenceCubit>()
+            .state
+            .shouldIncludeTitleWhenSharingLinks,
+      );
       await SharePlus.instance.share(
-        ShareParams(uri: Uri.parse(linkToShare), sharePositionOrigin: rect),
+        text == linkToShare
+            ? ShareParams(
+                uri: Uri.parse(linkToShare),
+                sharePositionOrigin: rect,
+              )
+            : ShareParams(text: text, sharePositionOrigin: rect),
       );
     }
   }

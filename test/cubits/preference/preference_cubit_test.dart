@@ -29,6 +29,22 @@ void main() {
     return cubit;
   }
 
+  test('persists and resets the shared link title preference', () async {
+    final PreferenceCubit original = await loadCubit();
+    expect(original.state.shouldIncludeTitleWhenSharingLinks, isFalse);
+
+    original.update(const IncludeTitleWhenSharingLinksPreference(val: true));
+    final PreferenceCubit restored = await loadCubit();
+    expect(restored.state.shouldIncludeTitleWhenSharingLinks, isTrue);
+
+    restored.restoreDefaultSettings();
+    expect(restored.state.shouldIncludeTitleWhenSharingLinks, isFalse);
+    expect(
+      (await loadCubit()).state.shouldIncludeTitleWhenSharingLinks,
+      isFalse,
+    );
+  });
+
   test('persists order and visibility across preference reloads', () async {
     final PreferenceCubit original = await loadCubit();
     final List<ItemMenuAction> order = ItemMenuAction.values.reversed.toList();
