@@ -644,7 +644,15 @@ class _ParentItemSection extends StatelessWidget {
                               onLongPress: () {
                                 if (item.url.isNotEmpty) {
                                   Clipboard.setData(
-                                    ClipboardData(text: item.url),
+                                    ClipboardData(
+                                      text: item.linkText(
+                                        item.url,
+                                        includeTitle: context
+                                            .read<PreferenceCubit>()
+                                            .state
+                                            .shouldIncludeTitleWhenSharingLinks,
+                                      ),
+                                    ),
                                   ).whenComplete(() {
                                     HapticFeedbackUtils.selection();
                                     if (context.mounted) {

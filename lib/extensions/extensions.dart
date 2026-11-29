@@ -3,6 +3,7 @@ export 'context_extension.dart';
 export 'date_time_extension.dart';
 export 'int_extension.dart';
 export 'item_action_mixin.dart';
+export 'item_link_extension.dart';
 export 'list_extension.dart';
 export 'loggable.dart';
 export 'set_extension.dart';

@@ -107,6 +107,9 @@ class PreferenceState extends Equatable {
 
   bool get isWebViewBottomSheetEnabled => _isOn<WebViewBottomSheetPreference>();
 
+  bool get shouldIncludeTitleWhenSharingLinks =>
+      _isOn<IncludeTitleWhenSharingLinksPreference>();
+
   bool get isManualPaginationEnabled => _isOn<ManualPaginationPreference>();
 
   bool get isTrueDarkModeEnabled => _isOn<TrueDarkModePreference>();
