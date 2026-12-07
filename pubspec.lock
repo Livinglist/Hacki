@@ -821,10 +821,10 @@ packages:
     dependency: "direct main"
     description:
       name: hydrated_bloc
-      sha256: "1444375ee775d25e1c2ad175f8fe3b2041b3d5db63b27ca939a927020c90a208"
+      sha256: "5369a5cc41808d692b745816b14deb26d0a6f2aa0f5811377a2578718acd293c"
       url: "https://pub.dev"
     source: hosted
-    version: "11.0.0"
+    version: "11.0.1"
   image:
     dependency: transitive
     description:
