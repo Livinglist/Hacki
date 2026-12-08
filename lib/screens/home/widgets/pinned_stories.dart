@@ -22,8 +22,10 @@ class PinnedStories extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    L10n.watch(context);
     return BlocBuilder<PinCubit, PinState>(
       builder: (BuildContext context, PinState state) {
+        L10n.watch(context);
         return Column(
           children: <Widget>[
             for (final Item item in state.pinnedItems)
@@ -49,7 +51,7 @@ class PinnedStories extends StatelessWidget {
                             if (preferenceState.isRichStoryTileEnabled)
                               const Icon(Icons.close, size: Dimens.pt24),
                             Text(
-                              context.l10n.screenUnpin,
+                              'screenUnpin'.i18n,
                               style: TextStyle(
                                 fontFamily: Theme.of(
                                   context,

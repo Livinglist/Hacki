@@ -39,19 +39,19 @@ enum SlideAction {
   ];
 
   String get description => switch (this) {
-    upvote => L10n.current.modelSlideActionUpvote,
-    downvote => L10n.current.modelSlideActionDownvote,
-    timeMachine => L10n.current.modelSlideActionTimeMachine,
-    goToParent => L10n.current.modelSlideActionGoToParent,
-    viewProfile => L10n.current.modelSlideActionViewProfile,
-    searchOnHackerNews => L10n.current.modelSlideActionSearchOnHackerNews,
-    searchInThread => L10n.current.modelSlideActionSearchInThread,
-    favorite => L10n.current.modelSlideActionFavorite,
-    share => L10n.current.modelSlideActionShare,
-    viewInBrowser => L10n.current.modelSlideActionViewInBrowser,
-    reply => L10n.current.modelSlideActionReply,
-    viewInSeparateThread => L10n.current.modelSlideActionViewInSeparateThread,
-    goToRoot => L10n.current.modelSlideActionGoToRoot,
+    upvote => 'modelSlideActionUpvote'.i18n,
+    downvote => 'modelSlideActionDownvote'.i18n,
+    timeMachine => 'modelSlideActionTimeMachine'.i18n,
+    goToParent => 'modelSlideActionGoToParent'.i18n,
+    viewProfile => 'modelSlideActionViewProfile'.i18n,
+    searchOnHackerNews => 'modelSlideActionSearchOnHackerNews'.i18n,
+    searchInThread => 'modelSlideActionSearchInThread'.i18n,
+    favorite => 'modelSlideActionFavorite'.i18n,
+    share => 'modelSlideActionShare'.i18n,
+    viewInBrowser => 'modelSlideActionViewInBrowser'.i18n,
+    reply => 'modelSlideActionReply'.i18n,
+    viewInSeparateThread => 'modelSlideActionViewInSeparateThread'.i18n,
+    goToRoot => 'modelSlideActionGoToRoot'.i18n,
   };
   final IconData icon;
 

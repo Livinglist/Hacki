@@ -46,6 +46,5 @@ class ParsingException extends AppException {
 }
 
 class GenericException extends AppException {
-  GenericException({super.error})
-    : super(message: L10n.current.modelGenericError);
+  GenericException({super.error}) : super(message: 'modelGenericError'.i18n);
 }

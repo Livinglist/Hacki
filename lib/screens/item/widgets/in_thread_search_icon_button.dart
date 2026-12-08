@@ -19,6 +19,7 @@ class InThreadSearchIconButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    L10n.watch(context);
     return OpenContainer(
       closedColor: Palette.transparent,
       openColor: Theme.of(context).canvasColor,
@@ -37,7 +38,7 @@ class InThreadSearchIconButton extends StatelessWidget {
           feature: DiscoverableFeature.searchInThread,
           contentLocation: ContentLocation.below,
           child: IconButton(
-            tooltip: context.l10n.screenSearchInThread,
+            tooltip: 'screenSearchInThread'.i18n,
             icon: Icon(
               Icons.search,
               color: Theme.of(context).colorScheme.onSurface,
@@ -112,6 +113,7 @@ class _InThreadSearchViewState extends State<_InThreadSearchView> {
 
   @override
   Widget build(BuildContext context) {
+    L10n.watch(context);
     return BlocProvider<CommentsCubit>.value(
       value: widget.commentsCubit,
       child: BlocBuilder<CommentsCubit, CommentsState>(
@@ -121,6 +123,7 @@ class _InThreadSearchViewState extends State<_InThreadSearchView> {
             previous.inThreadSearchStatus != current.inThreadSearchStatus ||
             previous.isNewInSearchSelected != current.isNewInSearchSelected,
         builder: (BuildContext context, CommentsState state) {
+          L10n.watch(context);
           final AuthState authState = context.read<AuthBloc>().state;
           return Scaffold(
             resizeToAvoidBottomInset: true,
@@ -143,8 +146,8 @@ class _InThreadSearchViewState extends State<_InThreadSearchView> {
                         cursorColor: Theme.of(context).colorScheme.primary,
                         autocorrect: false,
                         decoration: InputDecoration(
-                          hintText: context.l10n.screenSearchInThisThread,
-                          suffixText: context.l10n.screenResultsCount(
+                          hintText: 'screenSearchInThisThread'.i18n,
+                          suffixText: L10n.current.screenResultsCount(
                             state.matchedComments.length,
                           ),
                         ),
@@ -177,7 +180,7 @@ class _InThreadSearchViewState extends State<_InThreadSearchView> {
                     const SizedBox(width: Dimens.pt12),
                     CustomChip(
                       selected: state.inThreadSearchAuthor == state.item.by,
-                      label: context.l10n.screenByOP,
+                      label: 'screenByOP'.i18n,
                       onSelected: (bool value) {
                         if (value) {
                           widget.commentsCubit.search(
@@ -198,7 +201,7 @@ class _InThreadSearchViewState extends State<_InThreadSearchView> {
                       CustomChip(
                         selected:
                             state.inThreadSearchAuthor == authState.username,
-                        label: context.l10n.screenByMe,
+                        label: 'screenByMe'.i18n,
                         onSelected: (bool value) {
                           if (value) {
                             widget.commentsCubit.search(
@@ -219,7 +222,7 @@ class _InThreadSearchViewState extends State<_InThreadSearchView> {
                       const SizedBox(width: Dimens.pt12),
                       CustomChip(
                         selected: state.isNewInSearchSelected,
-                        label: context.l10n.screenNew,
+                        label: 'screenNew'.i18n,
                         onSelected: (bool value) {
                           if (value) {
                             widget.commentsCubit.search(
@@ -240,7 +243,7 @@ class _InThreadSearchViewState extends State<_InThreadSearchView> {
                     const SizedBox(width: Dimens.pt12),
                     CustomChip(
                       selected: false,
-                      label: context.l10n.screenClear,
+                      label: 'screenClear'.i18n,
                       onSelected: (_) {
                         HapticFeedbackUtils.selection();
                         if (textEditingController.text.isNotEmpty) {
@@ -264,7 +267,7 @@ class _InThreadSearchViewState extends State<_InThreadSearchView> {
                         height: Dimens.pt200,
                         child: Center(
                           child: Text(
-                            context.l10n.screenNothingFound,
+                            'screenNothingFound'.i18n,
                             style: TextStyle(
                               color: Theme.of(context).disabledColor,
                             ),

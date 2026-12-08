@@ -27,6 +27,7 @@ class ItemMenuSettingsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    L10n.watch(context);
     return Scaffold(
       backgroundColor: isInBottomSheet ? Palette.transparent : null,
       appBar: AppBar(
@@ -35,10 +36,10 @@ class ItemMenuSettingsScreen extends StatelessWidget {
             : Theme.of(context).canvasColor,
         forceMaterialTransparency: isInBottomSheet,
         leading: isInBottomSheet ? const CloseButton() : null,
-        title: Text(context.l10n.settingsItemActions),
+        title: Text('settingsItemActions'.i18n),
         actions: <Widget>[
           IconButton(
-            tooltip: context.l10n.settingsResetItemActions,
+            tooltip: 'settingsResetItemActions'.i18n,
             icon: const Icon(Icons.restore),
             onPressed: () {
               HapticFeedbackUtils.selection();
@@ -50,6 +51,7 @@ class ItemMenuSettingsScreen extends StatelessWidget {
       body: SafeArea(
         child: BlocBuilder<PreferenceCubit, PreferenceState>(
           builder: (BuildContext context, PreferenceState state) {
+            L10n.watch(context);
             final List<ItemMenuAction> actions = state.itemMenuActions;
             return ReorderableListView.builder(
               buildDefaultDragHandles: false,
@@ -58,7 +60,7 @@ class ItemMenuSettingsScreen extends StatelessWidget {
                 child: Center(
                   child: ElevatedButton(
                     onPressed: () => _showPreview(context),
-                    child: Text(context.l10n.settingsPreview),
+                    child: Text('settingsPreview'.i18n),
                   ),
                 ),
               ),
@@ -74,6 +76,7 @@ class ItemMenuSettingsScreen extends StatelessWidget {
                 );
               },
               itemBuilder: (BuildContext context, int index) {
+                L10n.watch(context);
                 final ItemMenuAction action = actions[index];
                 return ListTile(
                   key: ValueKey<ItemMenuAction>(action),
@@ -105,7 +108,7 @@ class ItemMenuSettingsScreen extends StatelessWidget {
                       ReorderableDelayedDragStartListener(
                         index: index,
                         child: Semantics(
-                          label: context.l10n.settingsReorderAction(
+                          label: L10n.current.settingsReorderAction(
                             action.description,
                           ),
                           child: Container(

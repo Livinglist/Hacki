@@ -31,6 +31,7 @@ class _PinsScreenState extends State<PinsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    L10n.watch(context);
     final List<Item> pinnedItems = context.watch<PinCubit>().state.pinnedItems;
     final PreferenceState preferenceState = context
         .watch<PreferenceCubit>()
@@ -39,7 +40,7 @@ class _PinsScreenState extends State<PinsScreen> {
       appBar: AppBar(
         backgroundColor: Theme.of(context).canvasColor,
         elevation: Dimens.zero,
-        title: Text(context.l10n.screenPins),
+        title: Text('screenPins'.i18n),
         actions: <Widget>[
           IconButton(
             icon: Icon(
@@ -51,16 +52,17 @@ class _PinsScreenState extends State<PinsScreen> {
               final bool? isConfirmed = await showDialog<bool>(
                 context: context,
                 builder: (BuildContext context) {
+                  L10n.watch(context);
                   return AlertDialog(
-                    title: Text(context.l10n.screenRemoveAllPins),
+                    title: Text('screenRemoveAllPins'.i18n),
                     actions: <Widget>[
                       TextButton(
                         onPressed: () => context.pop(false),
-                        child: Text(context.l10n.screenCancel),
+                        child: Text('screenCancel'.i18n),
                       ),
                       TextButton(
                         onPressed: () => context.pop(true),
-                        child: Text(context.l10n.screenYes),
+                        child: Text('screenYes'.i18n),
                       ),
                     ],
                   );
@@ -90,7 +92,7 @@ class _PinsScreenState extends State<PinsScreen> {
                   .join('\n\n');
               final ShareParams params = ShareParams(
                 text: urls,
-                subject: context.l10n.screenPinnedItemsOnHackerNews,
+                subject: 'screenPinnedItemsOnHackerNews'.i18n,
               );
               await SharePlus.instance.share(params);
             },
@@ -98,7 +100,7 @@ class _PinsScreenState extends State<PinsScreen> {
         ],
       ),
       body: pinnedItems.isEmpty
-          ? CenteredText(text: context.l10n.screenNoPinsHere)
+          ? CenteredText(text: 'screenNoPinsHere'.i18n)
           : ListView(
               children: <Widget>[
                 for (final Item item in pinnedItems)
@@ -120,7 +122,7 @@ class _PinsScreenState extends State<PinsScreen> {
                                 if (preferenceState.isRichStoryTileEnabled)
                                   const Icon(Icons.close, size: Dimens.pt24),
                                 Text(
-                                  context.l10n.screenUnpin,
+                                  'screenUnpin'.i18n,
                                   style: TextStyle(
                                     fontFamily: Theme.of(
                                       context,

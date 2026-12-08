@@ -1900,10 +1900,8 @@ comments length is ${state.comments.length}
         rootContext.showSnackBar(
           persist: false,
           duration: AppDurations.fiveSeconds,
-          content: rootContext.l10n.modelAuxCommentsFetched(newCommentsCount),
-          label: openInThreadSearch == null
-              ? null
-              : rootContext.l10n.modelAuxSearch,
+          content: L10n.current.modelAuxCommentsFetched(newCommentsCount),
+          label: openInThreadSearch == null ? null : 'modelAuxSearch'.i18n,
           isFloating: isWebViewBottomSheetEnabled,
           bottomPadding: isWebViewBottomSheetEnabled
               ? MediaQuery.of(rootContext).size.height - Dimens.pt240

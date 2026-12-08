@@ -41,6 +41,7 @@ class _StoriesListViewState extends State<StoriesListView>
 
   @override
   Widget build(BuildContext context) {
+    L10n.watch(context);
     final StoryType storyType = widget.storyType;
     final Widget header = widget.header;
     final ValueChanged<Story> onStoryTapped = widget.onStoryTapped;
@@ -62,6 +63,7 @@ class _StoriesListViewState extends State<StoriesListView>
             current.isPreviewImageLeftAligned,
           ),
       builder: (BuildContext context, PreferenceState preferenceState) {
+        L10n.watch(context);
         return BlocConsumer<StoriesBloc, StoriesState>(
           listenWhen: (StoriesState previous, StoriesState current) =>
               previous.statusByType[storyType] !=
@@ -83,6 +85,7 @@ class _StoriesListViewState extends State<StoriesListView>
               (previous.statusByType[widget.storyType] !=
                   current.statusByType[widget.storyType]),
           builder: (BuildContext context, StoriesState state) {
+            L10n.watch(context);
             return ItemsListView<Story>(
               shouldShowDivider: preferenceState.isDividerEnabled,
               shouldShowOfflineBanner: true,
@@ -162,7 +165,7 @@ class _StoriesListViewState extends State<StoriesListView>
                             ),
                           ),
                           child: Text(
-                            context.l10n.widgetLoadPage(
+                            L10n.current.widgetLoadPage(
                               (state.currentPageByType[widget.storyType] ?? 0) +
                                   1,
                             ),
@@ -206,7 +209,7 @@ class _StoriesListViewState extends State<StoriesListView>
                               ),
                             if (!preferenceState.isRichStoryTileEnabled)
                               Text(
-                                context.l10n.widgetPin,
+                                'widgetPin'.i18n,
                                 style: TextStyle(
                                   fontFamily: Theme.of(
                                     context,
@@ -231,7 +234,7 @@ class _StoriesListViewState extends State<StoriesListView>
                               const Icon(Icons.more_horiz, size: Dimens.pt24),
                             if (!preferenceState.isRichStoryTileEnabled)
                               Text(
-                                context.l10n.widgetMore,
+                                'widgetMore'.i18n,
                                 style: TextStyle(
                                   fontFamily: Theme.of(
                                     context,
@@ -341,7 +344,7 @@ class _StoriesListViewState extends State<StoriesListView>
         storiesBloc.add(StoryRead(story: story));
       }
     } else {
-      context.showSnackBar(content: context.l10n.widgetReadMarkingDisabled);
+      context.showSnackBar(content: 'widgetReadMarkingDisabled'.i18n);
     }
   }
 

@@ -1,5 +1,7 @@
 import 'package:hacki/config/constants.dart';
 
+export 'package:hacki/l10n/l10n.dart' show StringI18n;
+
 extension StringExtension on String {
   int? get itemId {
     final RegExp regex = RegExp(RegExpConstants.number);

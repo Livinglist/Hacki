@@ -85,6 +85,7 @@ class CommentTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    L10n.watch(context);
     return BlocBuilder2<
       PreferenceCubit,
       PreferenceState,
@@ -97,6 +98,7 @@ class CommentTile extends StatelessWidget {
             PreferenceState prefState,
             BlocklistState blocklistState,
           ) {
+            L10n.watch(context);
             final bool isDarkModeEnabled =
                 Theme.of(context).brightness == Brightness.dark;
             final (Color, Color) slidableColors = level > 0
@@ -190,7 +192,7 @@ class CommentTile extends StatelessWidget {
                                   ),
                                   SizedBoxes.pt6,
                                   Text(
-                                    context.l10n.widgetOriginalPoster,
+                                    'widgetOriginalPoster'.i18n,
                                     style: TextStyle(
                                       color: Theme.of(
                                         context,
@@ -327,7 +329,7 @@ class CommentTile extends StatelessWidget {
                                       ),
                                       SizedBoxes.pt6,
                                       CenteredText(
-                                        text: context.l10n.widgetCollapsed(
+                                        text: L10n.current.widgetCollapsed(
                                           hiddenCommentsCount,
                                           newCommentsCount,
                                         ),
@@ -349,7 +351,7 @@ class CommentTile extends StatelessWidget {
                                   child: SizedBox(
                                     width: double.infinity,
                                     child: Semantics(
-                                      label: context.l10n.widgetCommentLevel(
+                                      label: L10n.current.widgetCommentLevel(
                                         comment.level,
                                       ),
                                       child: () {

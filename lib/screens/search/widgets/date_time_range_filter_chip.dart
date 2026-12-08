@@ -22,6 +22,7 @@ class DateTimeRangeFilterChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    L10n.watch(context);
     return CustomChip(
       onSelected: (bool value) {
         showDateRangePicker(
@@ -48,11 +49,11 @@ class DateTimeRangeFilterChip extends StatelessWidget {
     final DateTime? start = filter?.startTime;
     final DateTime? end = filter?.endTime;
     if (start == null && end == null) {
-      return context.l10n.screenDateRange;
+      return 'screenDateRange'.i18n;
     } else if (start == end) {
-      return context.l10n.screenDateFrom(_formatDateTime(start, context));
+      return L10n.current.screenDateFrom(_formatDateTime(start, context));
     } else {
-      return context.l10n.screenDateFromTo(
+      return L10n.current.screenDateFromTo(
         _formatDateTime(start, context),
         _formatDateTime(end, context),
       );

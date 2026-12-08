@@ -10,14 +10,16 @@ class EnterOfflineModeListTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    L10n.watch(context);
     return BlocBuilder<StoriesBloc, StoriesState>(
       buildWhen: (StoriesState previous, StoriesState current) =>
           previous.isOfflineReading != current.isOfflineReading,
       builder: (BuildContext context, StoriesState state) {
+        L10n.watch(context);
         return SwitchListTile(
           value: state.isOfflineReading,
           activeThumbColor: Theme.of(context).colorScheme.primary,
-          title: Text(context.l10n.settingsOfflineMode),
+          title: Text('settingsOfflineMode'.i18n),
           onChanged: (bool value) {
             HapticFeedbackUtils.light();
             context.read<StoriesBloc>().add(
@@ -25,11 +27,11 @@ class EnterOfflineModeListTile extends StatelessWidget {
             );
             if (value) {
               context.showSnackBar(
-                content: context.l10n.settingsOfflineModeActivated,
+                content: 'settingsOfflineModeActivated'.i18n,
               );
             } else {
               context.showSnackBar(
-                content: context.l10n.settingsOfflineModeDeactivated,
+                content: 'settingsOfflineModeDeactivated'.i18n,
               );
             }
           },

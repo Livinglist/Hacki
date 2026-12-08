@@ -186,6 +186,7 @@ class _LinkPreviewState extends State<LinkPreview> {
         return LayoutBuilder(
           key: ValueKey<int>(widget.story.id),
           builder: (BuildContext context, BoxConstraints constraints) {
+            L10n.watch(context);
             final double availableWidth = constraints.maxWidth;
 
             return SizedBox(
@@ -224,7 +225,7 @@ class _LinkPreviewState extends State<LinkPreview> {
         url: widget.link,
         readableUrl: widget.story.readableUrl,
         title: widget.story.title,
-        description: desc ?? title ?? context.l10n.widgetNoComments,
+        description: desc ?? title ?? 'widgetNoComments'.i18n,
         imageUri: imageUri,
         iconUri: iconUri,
         imagePath: Constants.hackerNewsLogoPath,
@@ -244,6 +245,7 @@ class _LinkPreviewState extends State<LinkPreview> {
 
   @override
   Widget build(BuildContext context) {
+    L10n.watch(context);
     final Widget loadingWidget =
         widget.placeholderWidget ??
         Container(
@@ -256,7 +258,7 @@ class _LinkPreviewState extends State<LinkPreview> {
             color: Palette.grey[200],
           ),
           alignment: Alignment.center,
-          child: Text(context.l10n.widgetFetchingData),
+          child: Text('widgetFetchingData'.i18n),
         );
 
     Widget loadedWidget;
@@ -266,7 +268,7 @@ class _LinkPreviewState extends State<LinkPreview> {
         ? _buildLinkContainer(
             context.storyTileHeight,
             title: widget.errorTitle ?? Constants.errorMessage,
-            desc: widget.errorBody ?? context.l10n.widgetUrlParseError,
+            desc: widget.errorBody ?? 'widgetUrlParseError'.i18n,
             imageUri: null,
             iconUri: null,
           )
@@ -275,7 +277,7 @@ class _LinkPreviewState extends State<LinkPreview> {
             title: widget.errorTitle ?? Constants.errorMessage,
             desc: WebAnalyzer.isNotEmpty(info!.description)
                 ? info.description
-                : widget.errorBody ?? context.l10n.widgetUrlParseError,
+                : widget.errorBody ?? 'widgetUrlParseError'.i18n,
             imageUri: widget.shouldShowMultimedia ? info.image : null,
             iconUri: widget.shouldShowMultimedia ? info.icon : null,
           );

@@ -27,7 +27,7 @@ class Story extends Item {
         descendants: 0,
         time: 1171872000,
         by: 'Y Combinator',
-        title: L10n.current.modelHackerNewsGuidelines,
+        title: 'modelHackerNewsGuidelines'.i18n,
         url: Constants.guidelineLink,
         kids: <int>[],
         dead: false,

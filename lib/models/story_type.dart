@@ -20,15 +20,15 @@ enum StoryType {
   String get label {
     switch (this) {
       case StoryType.top:
-        return L10n.current.modelStoryTypeTop;
+        return 'modelStoryTypeTop'.i18n;
       case StoryType.best:
-        return L10n.current.modelStoryTypeBest;
+        return 'modelStoryTypeBest'.i18n;
       case StoryType.latest:
-        return L10n.current.modelStoryTypeLatest;
+        return 'modelStoryTypeLatest'.i18n;
       case StoryType.ask:
-        return L10n.current.modelStoryTypeAsk;
+        return 'modelStoryTypeAsk'.i18n;
       case StoryType.show:
-        return L10n.current.modelStoryTypeShow;
+        return 'modelStoryTypeShow'.i18n;
     }
   }
 

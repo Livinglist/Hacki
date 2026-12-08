@@ -35,6 +35,7 @@ class MorePopupMenu extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    L10n.watch(context);
     return BlocProvider<VoteCubit>(
       create: (BuildContext context) =>
           VoteCubit(item: item, authBloc: context.read<AuthBloc>()),
@@ -57,7 +58,7 @@ class MorePopupMenu extends StatelessWidget {
               content: SnackBarMessages.notLoggedInNoVoting,
               persist: false,
               action: onLoginTapped,
-              label: context.l10n.screenLogIn,
+              label: 'screenLogIn'.i18n,
             );
           } else if (voteState.status == VoteStatus.failureBeHumble) {
             context.showSnackBar(
@@ -68,10 +69,12 @@ class MorePopupMenu extends StatelessWidget {
           context.pop(MenuAction.upvote);
         },
         builder: (BuildContext context, VoteState voteState) {
+          L10n.watch(context);
           final bool upvoted = voteState.vote == Vote.up;
           final bool downvoted = voteState.vote == Vote.down;
           return BlocBuilder<PreferenceCubit, PreferenceState>(
             builder: (BuildContext context, PreferenceState preferenceState) {
+              L10n.watch(context);
               final Map<ItemMenuAction, Widget>
               actions = <ItemMenuAction, Widget>{
                 ItemMenuAction.viewProfile: BlocProvider<UserCubit>(
@@ -79,6 +82,7 @@ class MorePopupMenu extends StatelessWidget {
                       UserCubit()..init(userId: item.by),
                   child: BlocBuilder<UserCubit, UserState>(
                     builder: (BuildContext context, UserState state) {
+                      L10n.watch(context);
                       return Semantics(
                         excludeSemantics: state.status == Status.inProgress,
                         child: ListTile(
@@ -109,57 +113,63 @@ class MorePopupMenu extends StatelessWidget {
                                 .fontSize;
                             showDialog<void>(
                               context: context,
-                              builder: (BuildContext context) => AlertDialog(
-                                semanticLabel: context.l10n
-                                    .screenAboutUserDescription(
-                                      state.user.id,
-                                      state.user.about,
-                                    ),
-                                title: Text(
-                                  context.l10n.screenAboutUser(state.user.id),
-                                ),
-                                content: state.user.about.isEmpty
-                                    ? Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.center,
-                                        children: <Widget>[
-                                          Text(
-                                            context.l10n.screenEmpty,
-                                            style: const TextStyle(
-                                              color: Palette.grey,
-                                            ),
-                                          ),
-                                        ],
-                                      )
-                                    : SelectableLinkify(
-                                        text: HtmlUtils.parseHtml(
-                                          state.user.about,
-                                        ),
-                                        style: TextStyle(fontSize: fontSize),
-                                        linkStyle: TextStyle(
-                                          fontSize: fontSize,
-                                          color: Theme.of(
-                                            context,
-                                          ).colorScheme.primary,
-                                        ),
-                                        onOpen: (LinkableElement link) =>
-                                            LinkUtils.launch(link.url, context),
-                                        semanticsLabel: state.user.about,
+                              builder: (BuildContext context) {
+                                L10n.watch(context);
+                                return AlertDialog(
+                                  semanticLabel: L10n.current
+                                      .screenAboutUserDescription(
+                                        state.user.id,
+                                        state.user.about,
                                       ),
-                                actions: <Widget>[
-                                  TextButton(
-                                    onPressed: () {
-                                      context.pop();
-                                      onSearchUserTapped(context);
-                                    },
-                                    child: Text(context.l10n.screenSearch),
+                                  title: Text(
+                                    L10n.current.screenAboutUser(state.user.id),
                                   ),
-                                  TextButton(
-                                    onPressed: context.pop,
-                                    child: Text(context.l10n.screenOkay),
-                                  ),
-                                ],
-                              ),
+                                  content: state.user.about.isEmpty
+                                      ? Row(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.center,
+                                          children: <Widget>[
+                                            Text(
+                                              'screenEmpty'.i18n,
+                                              style: const TextStyle(
+                                                color: Palette.grey,
+                                              ),
+                                            ),
+                                          ],
+                                        )
+                                      : SelectableLinkify(
+                                          text: HtmlUtils.parseHtml(
+                                            state.user.about,
+                                          ),
+                                          style: TextStyle(fontSize: fontSize),
+                                          linkStyle: TextStyle(
+                                            fontSize: fontSize,
+                                            color: Theme.of(
+                                              context,
+                                            ).colorScheme.primary,
+                                          ),
+                                          onOpen: (LinkableElement link) =>
+                                              LinkUtils.launch(
+                                                link.url,
+                                                context,
+                                              ),
+                                          semanticsLabel: state.user.about,
+                                        ),
+                                  actions: <Widget>[
+                                    TextButton(
+                                      onPressed: () {
+                                        context.pop();
+                                        onSearchUserTapped(context);
+                                      },
+                                      child: Text('screenSearch'.i18n),
+                                    ),
+                                    TextButton(
+                                      onPressed: context.pop,
+                                      child: Text('screenOkay'.i18n),
+                                    ),
+                                  ],
+                                );
+                              },
                             );
                           },
                         ),
@@ -169,7 +179,7 @@ class MorePopupMenu extends StatelessWidget {
                 ),
                 ItemMenuAction.searchOnHackerNews: ListTile(
                   leading: const Icon(Icons.search),
-                  title: Text(context.l10n.screenSearchOnHN),
+                  title: Text('screenSearchOnHN'.i18n),
                   onTap: () {
                     context.pop();
                     onSearchUserTapped(context);
@@ -178,13 +188,13 @@ class MorePopupMenu extends StatelessWidget {
                 if (onSearchInThreadTapped != null)
                   ItemMenuAction.searchInThread: ListTile(
                     leading: const Icon(Icons.manage_search),
-                    title: Text(context.l10n.screenSearchInThread),
+                    title: Text('screenSearchInThread'.i18n),
                     onTap: onSearchInThreadTapped,
                   ),
                 if (onReplyTapped != null)
                   ItemMenuAction.reply: ListTile(
                     leading: const Icon(Icons.message),
-                    title: Text(context.l10n.screenReply),
+                    title: Text('screenReply'.i18n),
                     onTap: () {
                       context.pop();
                       onReplyTapped?.call();
@@ -200,9 +210,7 @@ class MorePopupMenu extends StatelessWidget {
                         : null,
                   ),
                   title: Text(
-                    upvoted
-                        ? context.l10n.screenUpvoted
-                        : context.l10n.screenUpvote,
+                    upvoted ? 'screenUpvoted'.i18n : 'screenUpvote'.i18n,
                     style: upvoted
                         ? TextStyle(
                             color: Theme.of(context).colorScheme.primary,
@@ -222,9 +230,7 @@ class MorePopupMenu extends StatelessWidget {
                         : null,
                   ),
                   title: Text(
-                    downvoted
-                        ? context.l10n.screenDownvoted
-                        : context.l10n.screenDownvote,
+                    downvoted ? 'screenDownvoted'.i18n : 'screenDownvote'.i18n,
                     style: downvoted
                         ? TextStyle(
                             color: Theme.of(context).colorScheme.primary,
@@ -235,6 +241,7 @@ class MorePopupMenu extends StatelessWidget {
                 ),
                 ItemMenuAction.favorite: BlocBuilder<FavCubit, FavState>(
                   builder: (BuildContext context, FavState state) {
+                    L10n.watch(context);
                     final bool isFav = state.favIds.contains(item.id);
                     return ListTile(
                       leading: Icon(
@@ -244,9 +251,7 @@ class MorePopupMenu extends StatelessWidget {
                             : null,
                       ),
                       title: Text(
-                        isFav
-                            ? context.l10n.screenUnfavorite
-                            : context.l10n.screenFavorite,
+                        isFav ? 'screenUnfavorite'.i18n : 'screenFavorite'.i18n,
                       ),
                       onTap: () => context.pop(MenuAction.fav),
                     );
@@ -254,12 +259,12 @@ class MorePopupMenu extends StatelessWidget {
                 ),
                 ItemMenuAction.share: ListTile(
                   leading: const Icon(FeatherIcons.share),
-                  title: Text(context.l10n.screenShare),
+                  title: Text('screenShare'.i18n),
                   onTap: () => context.pop(MenuAction.share),
                 ),
                 ItemMenuAction.flag: ListTile(
                   leading: const Icon(Icons.local_police),
-                  title: Text(context.l10n.screenFlag),
+                  title: Text('screenFlag'.i18n),
                   onTap: () => context.pop(MenuAction.flag),
                 ),
                 ItemMenuAction.block: ListTile(
@@ -267,16 +272,14 @@ class MorePopupMenu extends StatelessWidget {
                     isBlocked ? Icons.visibility : Icons.visibility_off,
                   ),
                   title: Text(
-                    isBlocked
-                        ? context.l10n.screenUnblock
-                        : context.l10n.screenBlock,
+                    isBlocked ? 'screenUnblock'.i18n : 'screenBlock'.i18n,
                   ),
                   onTap: () => context.pop(MenuAction.block),
                 ),
                 if (onViewInSeparateThreadTapped != null && item is Comment)
                   ItemMenuAction.viewInSeparateThread: ListTile(
                     leading: const Icon(Icons.list),
-                    title: Text(context.l10n.screenViewInSeparateThread),
+                    title: Text('screenViewInSeparateThread'.i18n),
                     onTap: () {
                       context.pop();
                       onViewInSeparateThreadTapped?.call();
@@ -284,7 +287,7 @@ class MorePopupMenu extends StatelessWidget {
                   ),
                 ItemMenuAction.viewInBrowser: ListTile(
                   leading: const Icon(Icons.open_in_browser),
-                  title: Text(context.l10n.screenViewInBrowser),
+                  title: Text('screenViewInBrowser'.i18n),
                   onTap: () {
                     context.pop();
                     final String url =
@@ -315,12 +318,14 @@ class MorePopupMenu extends StatelessWidget {
       isScrollControlled: true,
       showDragHandle: true,
       builder: (BuildContext context) {
+        L10n.watch(context);
         return DraggableScrollableSheet(
           expand: false,
           initialChildSize: 0.9,
           maxChildSize: 0.9,
           minChildSize: 0.7,
           builder: (BuildContext context, ScrollController scrollController) {
+            L10n.watch(context);
             return BlocProvider<SearchCubit>(
               create: (_) =>
                   SearchCubit()..addFilter(PostedByFilter(author: item.by)),

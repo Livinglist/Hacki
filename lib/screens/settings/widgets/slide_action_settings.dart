@@ -41,8 +41,10 @@ class SlideActionSettings extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    L10n.watch(context);
     return BlocBuilder<PreferenceCubit, PreferenceState>(
       builder: (BuildContext context, PreferenceState preferenceState) {
+        L10n.watch(context);
         final bool swapped = preferenceState.areSlidePanesSwapped;
 
         return Column(
@@ -96,9 +98,8 @@ class SlideActionSettings extends StatelessWidget {
                                   ),
                                   SizedBoxes.pt4,
                                   IconButton(
-                                    tooltip: context
-                                        .l10n
-                                        .settingsCustomizeItemActions,
+                                    tooltip:
+                                        'settingsCustomizeItemActions'.i18n,
                                     color: Theme.of(
                                       context,
                                     ).colorScheme.primary,
@@ -146,7 +147,7 @@ class SlideActionSettings extends StatelessWidget {
                         mainAxisSize: .min,
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: <Widget>[
-                          Text(context.l10n.settingsLeadingSlideAction),
+                          Text('settingsLeadingSlideAction'.i18n),
                         ],
                       ),
                       Expanded(
@@ -154,7 +155,7 @@ class SlideActionSettings extends StatelessWidget {
                           heightFactor: 1,
                           child: IconButton(
                             icon: const Icon(Icons.swap_horiz),
-                            tooltip: context.l10n.settingsSwapSlidePanes,
+                            tooltip: 'settingsSwapSlidePanes'.i18n,
                             constraints: const BoxConstraints.tightFor(
                               width: Dimens.pt48,
                               height: Dimens.pt48,
@@ -175,7 +176,7 @@ class SlideActionSettings extends StatelessWidget {
                         mainAxisSize: .min,
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: <Widget>[
-                          Text(context.l10n.settingsTrailingSlideAction),
+                          Text('settingsTrailingSlideAction'.i18n),
                         ],
                       ),
                       SizedBoxes.pt16,
@@ -199,6 +200,7 @@ class _SlideActionMenu extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    L10n.watch(context);
     final ColorScheme colorScheme = Theme.of(context).colorScheme;
     final InputBorder? enabledBorder = Theme.of(
       context,

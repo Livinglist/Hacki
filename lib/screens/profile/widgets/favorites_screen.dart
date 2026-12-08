@@ -27,6 +27,7 @@ class FavoritesScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    L10n.watch(context);
     return BlocConsumer<FavCubit, FavState>(
       listener: (BuildContext context, FavState favState) {
         if (favState.status == Status.success) {
@@ -39,18 +40,20 @@ class FavoritesScreen extends StatelessWidget {
           previous.favItems.length != current.favItems.length ||
           previous.isDisplayingStories != current.isDisplayingStories,
       builder: (BuildContext context, FavState favState) {
+        L10n.watch(context);
         Widget? header() => Column(
           children: <Widget>[
             if (authState.isLoggedIn)
               BlocSelector<FavCubit, FavState, Status>(
                 selector: (FavState state) => state.mergeStatus,
                 builder: (BuildContext context, Status status) {
+                  L10n.watch(context);
                   return TextButton(
                     onPressed: () => context.read<FavCubit>().merge(
                       onError: (AppException e) =>
                           context.showErrorSnackBar(e.message),
                       onSuccess: () => context.showSnackBar(
-                        content: context.l10n.screenSyncCompleted,
+                        content: 'screenSyncCompleted'.i18n,
                       ),
                     ),
                     child: status == Status.inProgress
@@ -61,7 +64,7 @@ class FavoritesScreen extends StatelessWidget {
                               strokeWidth: Dimens.pt2,
                             ),
                           )
-                        : Text(context.l10n.screenSyncFromHackerNews),
+                        : Text('screenSyncFromHackerNews'.i18n),
                   );
                 },
               ),
@@ -70,13 +73,13 @@ class FavoritesScreen extends StatelessWidget {
                 const SizedBox(width: Dimens.pt12),
                 CustomChip(
                   selected: favState.isDisplayingStories,
-                  label: context.l10n.screenStory,
+                  label: 'screenStory'.i18n,
                   onSelected: (_) => context.read<FavCubit>().switchTab(),
                 ),
                 const SizedBox(width: Dimens.pt12),
                 CustomChip(
                   selected: !favState.isDisplayingStories,
-                  label: context.l10n.screenComment,
+                  label: 'screenComment'.i18n,
                   onSelected: (_) => context.read<FavCubit>().switchTab(),
                 ),
               ],
@@ -88,7 +91,7 @@ class FavoritesScreen extends StatelessWidget {
           return Column(
             children: <Widget>[
               header() ?? const SizedBox.shrink(),
-              CenteredMessageView(content: context.l10n.screenFavoritesEmpty),
+              CenteredMessageView(content: 'screenFavoritesEmpty'.i18n),
             ],
           );
         } else {
@@ -96,9 +99,7 @@ class FavoritesScreen extends StatelessWidget {
             return Column(
               children: <Widget>[
                 header() ?? const SizedBox.shrink(),
-                CenteredMessageView(
-                  content: context.l10n.screenNoFavoriteStory,
-                ),
+                CenteredMessageView(content: 'screenNoFavoriteStory'.i18n),
               ],
             );
           } else if (!favState.isDisplayingStories &&
@@ -106,9 +107,7 @@ class FavoritesScreen extends StatelessWidget {
             return Column(
               children: <Widget>[
                 header() ?? const SizedBox.shrink(),
-                CenteredMessageView(
-                  content: context.l10n.screenNoFavoriteComment,
-                ),
+                CenteredMessageView(content: 'screenNoFavoriteComment'.i18n),
               ],
             );
           }
@@ -121,6 +120,7 @@ class FavoritesScreen extends StatelessWidget {
               previous.isMetadataEnabled != current.isMetadataEnabled ||
               previous.isUrlEnabled != current.isUrlEnabled,
           builder: (BuildContext context, PreferenceState prefState) {
+            L10n.watch(context);
             return ItemsListView<Item>(
               shouldShowWebPreviewOnStoryTile: prefState.isRichStoryTileEnabled,
               shouldShowMetadataOnStoryTile: prefState.isMetadataEnabled,

@@ -10,19 +10,21 @@ class TextScaleFactorSettings extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    L10n.watch(context);
     return BlocBuilder<PreferenceCubit, PreferenceState>(
       buildWhen: (PreferenceState previous, PreferenceState current) =>
           previous.textScaleFactor != current.textScaleFactor,
       builder: (BuildContext context, PreferenceState state) {
+        L10n.watch(context);
         final String label = state.textScaleFactor == 1
-            ? context.l10n.settingsSystemDefault
+            ? 'settingsSystemDefault'.i18n
             : state.textScaleFactor.toString();
         return Column(
           children: <Widget>[
             Row(
               children: <Widget>[
                 const SizedBox(width: Dimens.pt16),
-                Text(context.l10n.settingsTextScaleFactor(label)),
+                Text(L10n.current.settingsTextScaleFactor(label)),
                 const Spacer(),
               ],
             ),

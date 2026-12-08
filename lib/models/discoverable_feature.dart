@@ -14,23 +14,23 @@ enum DiscoverableFeature {
   /// Feature ids for feature discovery.
   final String featureId;
   String get title => switch (this) {
-    addStoryToFavList => L10n.current.modelFeatureAddStoryToFavListTitle,
+    addStoryToFavList => 'modelFeatureAddStoryToFavListTitle'.i18n,
     settingsShortcutOnItemScreen =>
-      L10n.current.modelFeatureSettingsShortcutOnItemScreenTitle,
-    login => L10n.current.modelFeatureLoginTitle,
-    pinToTop => L10n.current.modelFeaturePinToTopTitle,
-    jumpUpButton => L10n.current.modelFeatureJumpUpButtonTitle,
-    jumpDownButton => L10n.current.modelFeatureJumpDownButtonTitle,
-    searchInThread => L10n.current.modelFeatureSearchInThreadTitle,
+      'modelFeatureSettingsShortcutOnItemScreenTitle'.i18n,
+    login => 'modelFeatureLoginTitle'.i18n,
+    pinToTop => 'modelFeaturePinToTopTitle'.i18n,
+    jumpUpButton => 'modelFeatureJumpUpButtonTitle'.i18n,
+    jumpDownButton => 'modelFeatureJumpDownButtonTitle'.i18n,
+    searchInThread => 'modelFeatureSearchInThreadTitle'.i18n,
   };
   String get description => switch (this) {
-    addStoryToFavList => L10n.current.modelFeatureAddStoryToFavListDescription,
+    addStoryToFavList => 'modelFeatureAddStoryToFavListDescription'.i18n,
     settingsShortcutOnItemScreen =>
-      L10n.current.modelFeatureSettingsShortcutOnItemScreenDescription,
-    login => L10n.current.modelFeatureLoginDescription,
-    pinToTop => L10n.current.modelFeaturePinToTopDescription,
-    jumpUpButton => L10n.current.modelFeatureJumpUpButtonDescription,
-    jumpDownButton => L10n.current.modelFeatureJumpDownButtonDescription,
-    searchInThread => L10n.current.modelFeatureSearchInThreadDescription,
+      'modelFeatureSettingsShortcutOnItemScreenDescription'.i18n,
+    login => 'modelFeatureLoginDescription'.i18n,
+    pinToTop => 'modelFeaturePinToTopDescription'.i18n,
+    jumpUpButton => 'modelFeatureJumpUpButtonDescription'.i18n,
+    jumpDownButton => 'modelFeatureJumpDownButtonDescription'.i18n,
+    searchInThread => 'modelFeatureSearchInThreadDescription'.i18n,
   };
 }

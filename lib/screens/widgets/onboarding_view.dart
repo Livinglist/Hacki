@@ -21,6 +21,7 @@ class _OnboardingViewState extends State<OnboardingView> {
 
   @override
   Widget build(BuildContext context) {
+    L10n.watch(context);
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Palette.transparent,
@@ -49,15 +50,15 @@ class _OnboardingViewState extends State<OnboardingView> {
                 children: <Widget>[
                   _PageViewChild(
                     path: Constants.commentTileRightSlidePath,
-                    description: context.l10n.widgetSwipeRight,
+                    description: 'widgetSwipeRight'.i18n,
                   ),
                   _PageViewChild(
                     path: Constants.commentTileLeftSlidePath,
-                    description: context.l10n.widgetSwipeLeft,
+                    description: 'widgetSwipeLeft'.i18n,
                   ),
                   _PageViewChild(
                     path: Constants.commentTileTopTapPath,
-                    description: context.l10n.widgetCollapseTip,
+                    description: 'widgetCollapseTip'.i18n,
                   ),
                 ],
               ),
@@ -108,6 +109,7 @@ class _PageViewChild extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    L10n.watch(context);
     return Column(
       children: <Widget>[
         Material(

@@ -40,6 +40,7 @@ class _ReplyBoxState extends State<ReplyBox> with ItemActionMixin {
 
   @override
   Widget build(BuildContext context) {
+    L10n.watch(context);
     expandedHeight = MediaQuery.of(context).size.height;
     final bool isSplitViewEnabled = context
         .read<SplitViewCubit>()
@@ -60,8 +61,10 @@ class _ReplyBoxState extends State<ReplyBox> with ItemActionMixin {
           previous.itemBeingEdited != current.itemBeingEdited ||
           previous.replyingTo != current.replyingTo,
       builder: (BuildContext context, EditState editState) {
+        L10n.watch(context);
         return BlocBuilder<PostCubit, PostState>(
           builder: (BuildContext context, PostState postState) {
+            L10n.watch(context);
             final Item? replyingTo = editState.replyingTo;
             final bool isLoading = postState.status.isLoading;
             return Padding(
@@ -110,8 +113,8 @@ class _ReplyBoxState extends State<ReplyBox> with ItemActionMixin {
                               ),
                               child: Text(
                                 replyingTo == null
-                                    ? context.l10n.screenEditing
-                                    : context.l10n.screenReplyingTo(
+                                    ? 'screenEditing'.i18n
+                                    : L10n.current.screenReplyingTo(
                                         replyingTo.by,
                                       ),
                                 style: const TextStyle(color: Palette.grey),
@@ -129,7 +132,7 @@ class _ReplyBoxState extends State<ReplyBox> with ItemActionMixin {
                                       : NumSwitch.off,
                                   duration: AppDurations.ms300,
                                   child: IconButton(
-                                    key: Key(context.l10n.screenQuote),
+                                    key: Key('screenQuote'.i18n),
                                     icon: Icon(
                                       FeatherIcons.code,
                                       color: Theme.of(
@@ -141,7 +144,7 @@ class _ReplyBoxState extends State<ReplyBox> with ItemActionMixin {
                                   ),
                                 ),
                               IconButton(
-                                key: Key(context.l10n.screenExpand),
+                                key: Key('screenExpand'.i18n),
                                 icon: Icon(
                                   expanded
                                       ? FeatherIcons.minimize2
@@ -157,7 +160,7 @@ class _ReplyBoxState extends State<ReplyBox> with ItemActionMixin {
                               ),
                             ],
                             IconButton(
-                              key: Key(context.l10n.screenClose),
+                              key: Key('screenClose'.i18n),
                               icon: Icon(
                                 Icons.close,
                                 color: Theme.of(context).colorScheme.primary,
@@ -175,32 +178,30 @@ class _ReplyBoxState extends State<ReplyBox> with ItemActionMixin {
                                   showDialog<void>(
                                     context: context,
                                     barrierDismissible: false,
-                                    builder: (BuildContext context) =>
-                                        AlertDialog(
-                                          title: Text(
-                                            context.l10n.screenAbortEditing,
+                                    builder: (BuildContext context) {
+                                      L10n.watch(context);
+                                      return AlertDialog(
+                                        title: Text('screenAbortEditing'.i18n),
+                                        actions: <Widget>[
+                                          TextButton(
+                                            onPressed: context.pop,
+                                            child: Text(
+                                              'screenNo'.i18n,
+                                              style: const TextStyle(
+                                                color: Palette.red,
+                                              ),
+                                            ),
                                           ),
-                                          actions: <Widget>[
-                                            TextButton(
-                                              onPressed: context.pop,
-                                              child: Text(
-                                                context.l10n.screenNo,
-                                                style: const TextStyle(
-                                                  color: Palette.red,
-                                                ),
-                                              ),
-                                            ),
-                                            TextButton(
-                                              onPressed: () {
-                                                context.pop();
-                                                onCloseTapped();
-                                              },
-                                              child: Text(
-                                                context.l10n.screenYes,
-                                              ),
-                                            ),
-                                          ],
-                                        ),
+                                          TextButton(
+                                            onPressed: () {
+                                              context.pop();
+                                              onCloseTapped();
+                                            },
+                                            child: Text('screenYes'.i18n),
+                                          ),
+                                        ],
+                                      );
+                                    },
                                   );
                                 } else {
                                   onCloseTapped();
@@ -225,7 +226,7 @@ class _ReplyBoxState extends State<ReplyBox> with ItemActionMixin {
                             )
                           else
                             IconButton(
-                              key: Key(context.l10n.screenSend),
+                              key: Key('screenSend'.i18n),
                               icon: Icon(
                                 Icons.send,
                                 color: Theme.of(context).colorScheme.primary,
@@ -290,7 +291,8 @@ class _ReplyBoxState extends State<ReplyBox> with ItemActionMixin {
 
     showDialog<void>(
       context: context,
-      builder: (_) {
+      builder: (BuildContext context) {
+        L10n.watch(context);
         return AlertDialog(
           insetPadding: const EdgeInsets.symmetric(
             horizontal: Dimens.pt12,
@@ -318,7 +320,7 @@ class _ReplyBoxState extends State<ReplyBox> with ItemActionMixin {
                       const Spacer(),
                       TextButton(
                         child: Text(
-                          context.l10n.screenViewThread,
+                          'screenViewThread'.i18n,
                           style: const TextStyle(fontSize: TextDimens.pt14),
                         ),
                         onPressed: () {
@@ -337,7 +339,7 @@ class _ReplyBoxState extends State<ReplyBox> with ItemActionMixin {
                       ),
                       TextButton(
                         child: Text(
-                          context.l10n.screenCopyAll,
+                          'screenCopyAll'.i18n,
                           style: const TextStyle(fontSize: TextDimens.pt14),
                         ),
                         onPressed: () => Clipboard.setData(

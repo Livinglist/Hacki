@@ -45,12 +45,14 @@ class _ProfileScreenState extends State<ProfileScreen>
 
   @override
   Widget build(BuildContext context) {
+    L10n.watch(context);
     pageType ??= context.read<AuthBloc>().state.isLoggedIn
         ? PageType.notification
         : PageType.fav;
     super.build(context);
     return BlocBuilder<AuthBloc, AuthState>(
       builder: (BuildContext context, AuthState authState) {
+        L10n.watch(context);
         return BlocConsumer<NotificationCubit, NotificationState>(
           listenWhen: (NotificationState previous, NotificationState current) =>
               previous.status != current.status,
@@ -63,6 +65,7 @@ class _ProfileScreenState extends State<ProfileScreen>
                 }
               },
           builder: (BuildContext context, NotificationState notificationState) {
+            L10n.watch(context);
             final double topPadding =
                 context.watch<PreferenceCubit>().state.isHackerNewsThemeEnabled
                 ? Dimens.pt64
@@ -90,11 +93,12 @@ class _ProfileScreenState extends State<ProfileScreen>
                             BuildContext context,
                             SubmittedState submittedState,
                           ) {
+                            L10n.watch(context);
                             if ((!authState.isLoggedIn ||
                                     submittedState.submittedItems.isEmpty) &&
                                 submittedState.status != Status.inProgress) {
                               return CenteredMessageView(
-                                content: context.l10n.screenSubmittedEmpty,
+                                content: 'screenSubmittedEmpty'.i18n,
                               );
                             }
 
@@ -169,9 +173,7 @@ class _ProfileScreenState extends State<ProfileScreen>
                   child: Visibility(
                     visible: pageType == PageType.notification,
                     child: notificationState.comments.isEmpty
-                        ? CenteredMessageView(
-                            content: context.l10n.screenInboxEmpty,
-                          )
+                        ? CenteredMessageView(content: 'screenInboxEmpty'.i18n)
                         : InboxView(
                             refreshController: refreshControllerNotification,
                             unreadCommentsIds:
@@ -233,16 +235,15 @@ class _ProfileScreenState extends State<ProfileScreen>
                           const SizedBox(width: Dimens.pt12),
                           if (authState.isLoggedIn) ...<Widget>[
                             CustomChip(
-                              label: context.l10n.screenSubmit,
+                              label: 'screenSubmit'.i18n,
                               selected: false,
                               onSelected: (bool val) {
                                 if (authState.isLoggedIn) {
                                   context.push(Paths.item.submit);
                                 } else {
                                   showSnackBar(
-                                    content:
-                                        context.l10n.screenYouNeedToLogInFirst,
-                                    label: context.l10n.screenLogIn,
+                                    content: 'screenYouNeedToLogInFirst'.i18n,
+                                    label: 'screenLogIn'.i18n,
                                     action: onLoginTapped,
                                   );
                                 }
@@ -250,7 +251,7 @@ class _ProfileScreenState extends State<ProfileScreen>
                             ),
                             const SizedBox(width: Dimens.pt12),
                             CustomChip(
-                              label: context.l10n.screenInboxCount(
+                              label: L10n.current.screenInboxCount(
                                 notificationState.unreadCommentsIds.length,
                               ),
                               selected: pageType == PageType.notification,
@@ -265,7 +266,7 @@ class _ProfileScreenState extends State<ProfileScreen>
                             const SizedBox(width: Dimens.pt12),
                           ],
                           CustomChip(
-                            label: context.l10n.screenFavorite,
+                            label: 'screenFavorite'.i18n,
                             selected: pageType == PageType.fav,
                             onSelected: (bool val) {
                               if (val) {
@@ -277,7 +278,7 @@ class _ProfileScreenState extends State<ProfileScreen>
                           ),
                           const SizedBox(width: Dimens.pt12),
                           CustomChip(
-                            label: context.l10n.screenHistory,
+                            label: 'screenHistory'.i18n,
                             selected: pageType == PageType.history,
                             onSelected: (bool val) {
                               if (val) {
@@ -290,7 +291,7 @@ class _ProfileScreenState extends State<ProfileScreen>
                           const SizedBox(width: Dimens.pt12),
                           if (authState.isLoggedIn) ...<Widget>[
                             CustomChip(
-                              label: context.l10n.screenSubmitted,
+                              label: 'screenSubmitted'.i18n,
                               selected: pageType == PageType.submitted,
                               onSelected: (bool val) {
                                 if (val) {
@@ -303,7 +304,7 @@ class _ProfileScreenState extends State<ProfileScreen>
                             const SizedBox(width: Dimens.pt12),
                           ],
                           CustomChip(
-                            label: context.l10n.screenSearch,
+                            label: 'screenSearch'.i18n,
                             selected: pageType == PageType.search,
                             onSelected: (bool val) {
                               if (val) {
@@ -315,7 +316,7 @@ class _ProfileScreenState extends State<ProfileScreen>
                           ),
                           const SizedBox(width: Dimens.pt12),
                           CustomChip(
-                            label: context.l10n.screenSettings,
+                            label: 'screenSettings'.i18n,
                             selected: pageType == PageType.settings,
                             onSelected: (bool val) {
                               if (val) {

@@ -25,6 +25,7 @@ class _ReviewRequestBottomSheetState extends State<ReviewRequestBottomSheet> {
 
   @override
   Widget build(BuildContext context) {
+    L10n.watch(context);
     final Color highlightColor = Theme.of(context).colorScheme.primary;
     return Container(
       height: 360,
@@ -42,7 +43,7 @@ class _ReviewRequestBottomSheetState extends State<ReviewRequestBottomSheet> {
                   horizontal: Dimens.pt12,
                 ),
                 child: Text(
-                  context.l10n.screenHowWouldYouRateHackiSoFar,
+                  'screenHowWouldYouRateHackiSoFar'.i18n,
                   style: const TextStyle(fontSize: TextDimens.pt20),
                   textAlign: .center,
                 ),
@@ -119,7 +120,7 @@ class _ReviewRequestBottomSheetState extends State<ReviewRequestBottomSheet> {
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: Dimens.pt12),
                 child: Text(
-                  context.l10n.screenWouldYouLikeToLeaveAReview,
+                  'screenWouldYouLikeToLeaveAReview'.i18n,
                   style: const TextStyle(fontSize: TextDimens.pt20),
                   textAlign: .center,
                 ),
@@ -137,7 +138,7 @@ class _ReviewRequestBottomSheetState extends State<ReviewRequestBottomSheet> {
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: Dimens.pt12),
                 child: Text(
-                  context.l10n.screenReviewMotivation,
+                  'screenReviewMotivation'.i18n,
                   style: const TextStyle(fontSize: TextDimens.pt16),
                   textAlign: .center,
                 ),
@@ -178,7 +179,7 @@ class _ReviewRequestBottomSheetState extends State<ReviewRequestBottomSheet> {
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: Dimens.pt12),
                 child: Text(
-                  context.l10n.screenWouldYouLikeToShareSomeFeedback,
+                  'screenWouldYouLikeToShareSomeFeedback'.i18n,
                   style: const TextStyle(fontSize: TextDimens.pt20),
                   textAlign: .center,
                 ),
@@ -187,7 +188,7 @@ class _ReviewRequestBottomSheetState extends State<ReviewRequestBottomSheet> {
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: Dimens.pt12),
                 child: Text(
-                  context.l10n.screenFeedbackMotivation,
+                  'screenFeedbackMotivation'.i18n,
                   style: const TextStyle(fontSize: TextDimens.pt16),
                   textAlign: .center,
                 ),

@@ -5,7 +5,7 @@ enum HackerNewsDataSource {
   web;
 
   String get description => switch (this) {
-    api => L10n.current.modelHackerNewsDataSourceApi,
-    web => L10n.current.modelHackerNewsDataSourceWeb,
+    api => 'modelHackerNewsDataSourceApi'.i18n,
+    web => 'modelHackerNewsDataSourceWeb'.i18n,
   };
 }

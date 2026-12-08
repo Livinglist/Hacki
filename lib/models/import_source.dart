@@ -5,7 +5,7 @@ enum ImportSource {
   file;
 
   String get uiLabel => switch (this) {
-    qrCode => L10n.current.settingsQrCode,
-    file => L10n.current.settingsFromFile,
+    qrCode => 'settingsQrCode'.i18n,
+    file => 'settingsFromFile'.i18n,
   };
 }

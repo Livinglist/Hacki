@@ -19,6 +19,7 @@ class PointsFilterChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    L10n.watch(context);
     return CustomChip(
       onSelected: (_) async {
         final PointsFilter? filter = await onChipTapped(context);
@@ -26,8 +27,8 @@ class PointsFilterChip extends StatelessWidget {
       },
       selected: filter != null,
       label: filter == null
-          ? context.l10n.screenPoints
-          : context.l10n.screenFilteredPoints(
+          ? 'screenPoints'.i18n
+          : L10n.current.screenFilteredPoints(
               filter!.condition.operator,
               filter!.points,
             ),
@@ -39,6 +40,7 @@ class PointsFilterChip extends StatelessWidget {
       context: context,
       barrierDismissible: false,
       builder: (BuildContext context) {
+        L10n.watch(context);
         return _PointsDialog(filter: filter);
       },
     );
@@ -72,6 +74,7 @@ class _PointsDialogState extends State<_PointsDialog> {
 
   @override
   Widget build(BuildContext context) {
+    L10n.watch(context);
     return SimpleDialog(
       children: <Widget>[
         Padding(
@@ -102,7 +105,7 @@ class _PointsDialogState extends State<_PointsDialog> {
             cursorColor: Theme.of(context).colorScheme.primary,
             keyboardType: TextInputType.number,
             autocorrect: false,
-            decoration: InputDecoration(hintText: context.l10n.screenPoints),
+            decoration: InputDecoration(hintText: 'screenPoints'.i18n),
             inputFormatters: <TextInputFormatter>[
               FilteringTextInputFormatter.digitsOnly,
             ],
@@ -116,11 +119,11 @@ class _PointsDialogState extends State<_PointsDialog> {
             children: <Widget>[
               TextButton(
                 onPressed: () => context.pop(widget.filter),
-                child: Text(context.l10n.screenCancel),
+                child: Text('screenCancel'.i18n),
               ),
               TextButton(
                 onPressed: () => context.pop(),
-                child: Text(context.l10n.screenRemove),
+                child: Text('screenRemove'.i18n),
               ),
               ElevatedButton(
                 onPressed: () {
@@ -134,7 +137,7 @@ class _PointsDialogState extends State<_PointsDialog> {
                   );
                   context.pop(filter);
                 },
-                child: Text(context.l10n.screenConfirm),
+                child: Text('screenConfirm'.i18n),
               ),
             ],
           ),

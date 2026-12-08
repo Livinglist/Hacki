@@ -8,8 +8,8 @@ enum ExportDestination {
   const ExportDestination({required this.icon});
 
   String get label => switch (this) {
-    qrCode => L10n.current.modelExportDestinationQrCode,
-    clipBoard => L10n.current.modelExportDestinationClipBoard,
+    qrCode => 'modelExportDestinationQrCode'.i18n,
+    clipBoard => 'modelExportDestinationClipBoard'.i18n,
   };
   final IconData icon;
 }

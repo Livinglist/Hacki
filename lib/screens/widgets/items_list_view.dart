@@ -76,6 +76,7 @@ class ItemsListView<T extends Item> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    L10n.watch(context);
     final ListView child = ListView(
       children: <Widget>[
         if (shouldShowOfflineBanner)
@@ -133,7 +134,7 @@ class ItemsListView<T extends Item> extends StatelessWidget {
                                 children: <Widget>[
                                   Text(
                                     shouldShowAuthor
-                                        ? context.l10n.modelCommentMetadata(
+                                        ? L10n.current.modelCommentMetadata(
                                             e.by,
                                             e.timeAgo,
                                           )
@@ -214,7 +215,7 @@ class ItemsListView<T extends Item> extends StatelessWidget {
                                     top: Dimens.pt6,
                                   ),
                                   child: Text(
-                                    context.l10n.widgetDeleted,
+                                    'widgetDeleted'.i18n,
                                     style: const TextStyle(color: Palette.grey),
                                   ),
                                 ),
@@ -227,7 +228,7 @@ class ItemsListView<T extends Item> extends StatelessWidget {
                                   children: <Widget>[
                                     Text(
                                       shouldShowAuthor
-                                          ? context.l10n.modelCommentMetadata(
+                                          ? L10n.current.modelCommentMetadata(
                                               e.by,
                                               e.timeAgo,
                                             )
@@ -286,13 +287,14 @@ class ItemsListView<T extends Item> extends StatelessWidget {
       footer: CustomFooter(
         loadStyle: loadStyle,
         builder: (BuildContext context, LoadStatus? mode) {
+          L10n.watch(context);
           const double height = 55;
           late final Widget body;
 
           if (mode == LoadStatus.loading) {
             body = const CustomCircularProgressIndicator();
           } else if (mode == LoadStatus.failed) {
-            body = Text(context.l10n.widgetLoadingFailed);
+            body = Text('widgetLoadingFailed'.i18n);
           } else {
             body = const SizedBox.shrink();
           }

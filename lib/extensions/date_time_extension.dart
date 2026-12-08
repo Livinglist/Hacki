@@ -25,6 +25,6 @@ extension DateTimeExtension on DateTime {
           ? L10n.current.modelSecondsAgoShort(diff.inSeconds)
           : L10n.current.modelSecondsAgo(diff.inSeconds);
     }
-    return L10n.current.modelJustNow;
+    return 'modelJustNow'.i18n;
   }
 }

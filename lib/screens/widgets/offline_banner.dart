@@ -14,17 +14,19 @@ class OfflineBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    L10n.watch(context);
     return BlocBuilder<StoriesBloc, StoriesState>(
       buildWhen: (StoriesState previous, StoriesState current) =>
           previous.isOfflineReading != current.isOfflineReading,
       builder: (BuildContext context, StoriesState state) {
+        L10n.watch(context);
         if (state.isOfflineReading) {
           return MaterialBanner(
             dividerColor: Palette.transparent,
             content: Text(
               shouldShowExitButton
-                  ? context.l10n.widgetOfflineWithExit
-                  : context.l10n.widgetOfflineMessage,
+                  ? 'widgetOfflineWithExit'.i18n
+                  : 'widgetOfflineMessage'.i18n,
               textAlign: shouldShowExitButton
                   ? TextAlign.left
                   : TextAlign.center,
@@ -40,17 +42,18 @@ class OfflineBanner extends StatelessWidget {
                       context: context,
                       barrierDismissible: false,
                       builder: (BuildContext context) {
+                        L10n.watch(context);
                         return AlertDialog(
-                          title: Text(context.l10n.widgetExitOffline),
+                          title: Text('widgetExitOffline'.i18n),
                           actions: <Widget>[
                             TextButton(
                               onPressed: () => context.pop(false),
-                              child: Text(context.l10n.widgetCancel),
+                              child: Text('widgetCancel'.i18n),
                             ),
                             TextButton(
                               onPressed: () => context.pop(true),
                               child: Text(
-                                context.l10n.widgetYes,
+                                'widgetYes'.i18n,
                                 style: const TextStyle(color: Palette.red),
                               ),
                             ),
@@ -68,7 +71,7 @@ class OfflineBanner extends StatelessWidget {
                       }
                     });
                   },
-                  child: Text(context.l10n.widgetExit),
+                  child: Text('widgetExit'.i18n),
                 )
               else
                 Container(),

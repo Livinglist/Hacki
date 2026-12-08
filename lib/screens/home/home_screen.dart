@@ -107,6 +107,7 @@ class _HomeScreenState extends State<HomeScreen>
           context: context,
           isDismissible: false,
           builder: (BuildContext context) {
+            L10n.watch(context);
             return const ReviewRequestBottomSheet();
           },
         );
@@ -126,6 +127,7 @@ class _HomeScreenState extends State<HomeScreen>
 
   @override
   Widget build(BuildContext context) {
+    L10n.watch(context);
     final BlocBuilder<PreferenceCubit, PreferenceState>
     homeScreen = BlocBuilder<PreferenceCubit, PreferenceState>(
       buildWhen: (PreferenceState previous, PreferenceState current) =>
@@ -137,6 +139,7 @@ class _HomeScreenState extends State<HomeScreen>
               current.isStoryTilePreviewImageEnabled ||
           previous.isHackerNewsThemeEnabled != current.isHackerNewsThemeEnabled,
       builder: (BuildContext context, PreferenceState preferenceState) {
+        L10n.watch(context);
         final PinState pinState = context.watch<PinCubit>().state;
         final bool hasPins = pinState.pinnedItems.isNotEmpty;
         return DefaultTabController(
@@ -161,6 +164,7 @@ class _HomeScreenState extends State<HomeScreen>
             ),
             body: BlocBuilder<TabCubit, TabState>(
               builder: (BuildContext context, TabState state) {
+                L10n.watch(context);
                 return TabBarView(
                   physics: preferenceState.isSwipeGestureEnabled
                       ? const PageScrollPhysics()
@@ -177,7 +181,7 @@ class _HomeScreenState extends State<HomeScreen>
                               ? ListTile(
                                   leading: const Icon(Icons.push_pin),
                                   title: Text(
-                                    context.l10n.screenPinCount(
+                                    L10n.current.screenPinCount(
                                       pinState.pinnedItems.length,
                                     ),
                                   ),
@@ -232,14 +236,14 @@ class _HomeScreenState extends State<HomeScreen>
         context: context,
         barrierDismissible: false,
         builder: (BuildContext context) => AlertDialog(
-          title: Text(context.l10n.screenWelcomeToHacki),
-          content: Text(context.l10n.screenTakeAQuickTourToSeeWhatHacki),
+          title: Text('screenWelcomeToHacki'.i18n),
+          content: Text('screenTakeAQuickTourToSeeWhatHacki'.i18n),
           actions: <Widget>[
             TextButton(
               onPressed: () {
                 context.pop();
               },
-              child: Text(context.l10n.screenNo),
+              child: Text('screenNo'.i18n),
             ),
             TextButton(
               onPressed: () {
@@ -254,7 +258,7 @@ class _HomeScreenState extends State<HomeScreen>
                   DiscoverableFeature.jumpDownButton.featureId,
                 });
               },
-              child: Text(context.l10n.screenYes),
+              child: Text('screenYes'.i18n),
             ),
           ],
         ),
