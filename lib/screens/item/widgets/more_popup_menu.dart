@@ -5,6 +5,7 @@ import 'package:hacki/blocs/blocs.dart';
 import 'package:hacki/config/constants.dart';
 import 'package:hacki/cubits/cubits.dart';
 import 'package:hacki/extensions/extensions.dart';
+import 'package:hacki/l10n/l10n.dart';
 import 'package:hacki/models/models.dart';
 import 'package:hacki/screens/item/models/models.dart';
 import 'package:hacki/screens/screens.dart';
@@ -56,7 +57,7 @@ class MorePopupMenu extends StatelessWidget {
               content: SnackBarMessages.notLoggedInNoVoting,
               persist: false,
               action: onLoginTapped,
-              label: 'Log in',
+              label: context.l10n.screenLogIn,
             );
           } else if (voteState.status == VoteStatus.failureBeHumble) {
             context.showSnackBar(
@@ -109,17 +110,22 @@ class MorePopupMenu extends StatelessWidget {
                             showDialog<void>(
                               context: context,
                               builder: (BuildContext context) => AlertDialog(
-                                semanticLabel:
-                                    '''About ${state.user.id}. ${state.user.about}''',
-                                title: Text('About ${state.user.id}'),
+                                semanticLabel: context.l10n
+                                    .screenAboutUserDescription(
+                                      state.user.id,
+                                      state.user.about,
+                                    ),
+                                title: Text(
+                                  context.l10n.screenAboutUser(state.user.id),
+                                ),
                                 content: state.user.about.isEmpty
-                                    ? const Row(
+                                    ? Row(
                                         mainAxisAlignment:
                                             MainAxisAlignment.center,
                                         children: <Widget>[
                                           Text(
-                                            'empty',
-                                            style: TextStyle(
+                                            context.l10n.screenEmpty,
+                                            style: const TextStyle(
                                               color: Palette.grey,
                                             ),
                                           ),
@@ -146,11 +152,11 @@ class MorePopupMenu extends StatelessWidget {
                                       context.pop();
                                       onSearchUserTapped(context);
                                     },
-                                    child: const Text('Search'),
+                                    child: Text(context.l10n.screenSearch),
                                   ),
                                   TextButton(
                                     onPressed: context.pop,
-                                    child: const Text('Okay'),
+                                    child: Text(context.l10n.screenOkay),
                                   ),
                                 ],
                               ),
@@ -163,7 +169,7 @@ class MorePopupMenu extends StatelessWidget {
                 ),
                 ItemMenuAction.searchOnHackerNews: ListTile(
                   leading: const Icon(Icons.search),
-                  title: const Text('Search on HN'),
+                  title: Text(context.l10n.screenSearchOnHN),
                   onTap: () {
                     context.pop();
                     onSearchUserTapped(context);
@@ -172,13 +178,13 @@ class MorePopupMenu extends StatelessWidget {
                 if (onSearchInThreadTapped != null)
                   ItemMenuAction.searchInThread: ListTile(
                     leading: const Icon(Icons.manage_search),
-                    title: const Text('Search in thread'),
+                    title: Text(context.l10n.screenSearchInThread),
                     onTap: onSearchInThreadTapped,
                   ),
                 if (onReplyTapped != null)
                   ItemMenuAction.reply: ListTile(
                     leading: const Icon(Icons.message),
-                    title: const Text('Reply'),
+                    title: Text(context.l10n.screenReply),
                     onTap: () {
                       context.pop();
                       onReplyTapped?.call();
@@ -194,7 +200,9 @@ class MorePopupMenu extends StatelessWidget {
                         : null,
                   ),
                   title: Text(
-                    upvoted ? 'Upvoted' : 'Upvote',
+                    upvoted
+                        ? context.l10n.screenUpvoted
+                        : context.l10n.screenUpvote,
                     style: upvoted
                         ? TextStyle(
                             color: Theme.of(context).colorScheme.primary,
@@ -214,7 +222,9 @@ class MorePopupMenu extends StatelessWidget {
                         : null,
                   ),
                   title: Text(
-                    downvoted ? 'Downvoted' : 'Downvote',
+                    downvoted
+                        ? context.l10n.screenDownvoted
+                        : context.l10n.screenDownvote,
                     style: downvoted
                         ? TextStyle(
                             color: Theme.of(context).colorScheme.primary,
@@ -233,32 +243,40 @@ class MorePopupMenu extends StatelessWidget {
                             ? Theme.of(context).colorScheme.primary
                             : null,
                       ),
-                      title: Text(isFav ? 'Unfavorite' : 'Favorite'),
+                      title: Text(
+                        isFav
+                            ? context.l10n.screenUnfavorite
+                            : context.l10n.screenFavorite,
+                      ),
                       onTap: () => context.pop(MenuAction.fav),
                     );
                   },
                 ),
                 ItemMenuAction.share: ListTile(
                   leading: const Icon(FeatherIcons.share),
-                  title: const Text('Share'),
+                  title: Text(context.l10n.screenShare),
                   onTap: () => context.pop(MenuAction.share),
                 ),
                 ItemMenuAction.flag: ListTile(
                   leading: const Icon(Icons.local_police),
-                  title: const Text('Flag'),
+                  title: Text(context.l10n.screenFlag),
                   onTap: () => context.pop(MenuAction.flag),
                 ),
                 ItemMenuAction.block: ListTile(
                   leading: Icon(
                     isBlocked ? Icons.visibility : Icons.visibility_off,
                   ),
-                  title: Text(isBlocked ? 'Unblock' : 'Block'),
+                  title: Text(
+                    isBlocked
+                        ? context.l10n.screenUnblock
+                        : context.l10n.screenBlock,
+                  ),
                   onTap: () => context.pop(MenuAction.block),
                 ),
                 if (onViewInSeparateThreadTapped != null && item is Comment)
                   ItemMenuAction.viewInSeparateThread: ListTile(
                     leading: const Icon(Icons.list),
-                    title: const Text('View In Separate Thread'),
+                    title: Text(context.l10n.screenViewInSeparateThread),
                     onTap: () {
                       context.pop();
                       onViewInSeparateThreadTapped?.call();
@@ -266,7 +284,7 @@ class MorePopupMenu extends StatelessWidget {
                   ),
                 ItemMenuAction.viewInBrowser: ListTile(
                   leading: const Icon(Icons.open_in_browser),
-                  title: const Text('View in Browser'),
+                  title: Text(context.l10n.screenViewInBrowser),
                   onTap: () {
                     context.pop();
                     final String url =

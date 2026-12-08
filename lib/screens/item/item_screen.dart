@@ -10,6 +10,7 @@ import 'package:hacki/config/constants.dart';
 import 'package:hacki/config/locator.dart';
 import 'package:hacki/cubits/cubits.dart';
 import 'package:hacki/extensions/extensions.dart';
+import 'package:hacki/l10n/l10n.dart';
 import 'package:hacki/models/models.dart';
 import 'package:hacki/repositories/repositories.dart';
 import 'package:hacki/screens/item/widgets/widgets.dart';
@@ -265,11 +266,10 @@ class _ItemScreenState extends State<ItemScreen>
         BlocListener<PostCubit, PostState>(
           listener: (BuildContext context, PostState postState) {
             if (postState.status == Status.success) {
-              final String verb =
+              final String msg =
                   context.read<EditCubit>().state.replyingTo == null
-                  ? 'updated'
-                  : 'submitted';
-              final String msg = 'Comment $verb! ${Constants.happyFace}';
+                  ? context.l10n.screenCommentUpdated(Constants.happyFace)
+                  : context.l10n.screenCommentSubmitted(Constants.happyFace);
               HapticFeedbackUtils.success();
               showSnackBar(content: msg);
 

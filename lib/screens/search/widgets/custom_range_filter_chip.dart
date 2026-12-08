@@ -1,18 +1,24 @@
+import 'package:hacki/l10n/l10n.dart';
 import 'package:hacki/screens/widgets/widgets.dart';
 import 'package:material_ui/material_ui.dart';
 
 typedef DateRangeCallback = void Function(DateTime, DateTime);
 
 enum CustomDateTimeRange {
-  pastDay(Duration(days: 1), label: 'past day'),
-  pastWeek(Duration(days: 7), label: 'past week'),
-  pastMonth(Duration(days: 31), label: 'past month'),
-  pastYear(Duration(days: 365), label: 'past year');
+  pastDay(Duration(days: 1)),
+  pastWeek(Duration(days: 7)),
+  pastMonth(Duration(days: 31)),
+  pastYear(Duration(days: 365));
 
-  const CustomDateTimeRange(this.duration, {required this.label});
+  const CustomDateTimeRange(this.duration);
 
   final Duration duration;
-  final String label;
+  String label(BuildContext context) => switch (this) {
+    pastDay => context.l10n.screenPastDay,
+    pastWeek => context.l10n.screenPastWeek,
+    pastMonth => context.l10n.screenPastMonth,
+    pastYear => context.l10n.screenPastYear,
+  };
 }
 
 class CustomRangeFilterChip extends StatelessWidget {
@@ -61,7 +67,7 @@ class CustomRangeFilterChip extends StatelessWidget {
         onTap(now.subtract(range.duration), now);
       },
       selected: false,
-      label: range.label,
+      label: range.label(context),
     );
   }
 }

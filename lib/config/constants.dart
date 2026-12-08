@@ -1,4 +1,5 @@
 import 'package:hacki/extensions/extensions.dart';
+import 'package:hacki/l10n/l10n.dart';
 
 abstract class Constants {
   static const String hackiFirstCommitLink =
@@ -55,20 +56,25 @@ abstract class Constants {
   static const String androidUserAgent =
       'Mozilla/5.0 (Linux; Android 16) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.7680.178 Mobile Safari/537.36';
 
-  static String get tips => <String>[
-    'Swipe right on story title to vote or share',
-    'Long press on story title to copy its article URL',
-    'Long press on any link in comment or story to copy',
-    'Long press and select text in comment to search on HN',
-    'Text preview on collapsed comment can be turned off in settings',
-    'Use lazy fetching to fetch only the root level comments',
-    'Turn on True Dark Mode in settings to use black background',
-    'Download stories in settings to read stories offline',
-    'Open any Hacker News links in Hacki via the system share menu',
-    '''Swipe right on a comment and tap the dots icon to search for the poster within the thread or across HN''',
-    '''Disabling `Mark Read Stories` in settings will clear your existing read history''',
-    "What's beyond the universe?",
-  ].randomlyPicked!;
+  static String get tips => tipAt(null);
+
+  static String tipAt(int? index) {
+    final List<String> tips = <String>[
+      L10n.current.modelTip1,
+      L10n.current.modelTip2,
+      L10n.current.modelTip3,
+      L10n.current.modelTip4,
+      L10n.current.modelTip5,
+      L10n.current.modelTip6,
+      L10n.current.modelTip7,
+      L10n.current.modelTip8,
+      L10n.current.modelTip9,
+      L10n.current.modelTip10,
+      L10n.current.modelTip11,
+      L10n.current.modelTip12,
+    ];
+    return index == null ? tips.randomlyPicked! : tips[index];
+  }
 
   static final String happyFace = <String>[
     '(๑•̀ㅂ•́)و✧',
@@ -91,23 +97,28 @@ abstract class Constants {
     '(ㆆ_ㆆ)',
   ].randomlyPicked!;
 
-  static final String magicWord = <String>[
-    'Seek The Light',
+  static final int _magicWordIndex = List<int>.generate(
+    11,
+    (int index) => index,
+  ).randomlyPicked!;
+
+  static String get magicWord => <String>[
+    L10n.current.quoteSeekLight,
     '1577712900',
     '37.83195° N, 122.47774° W',
-    '1 Corinthians 13:4-8',
-    'Get Everybody Moving',
-    'WALK ON WATER',
-    '天空沒有極限',
-    '''就算一刻洩氣別要捨棄 人若沒有夢這生似死''',
-    'Enjoy it while it lasts',
-    'There is no fear in love',
-    'Life is too short, carpe diem',
-  ].randomlyPicked!;
+    L10n.current.quoteCorinthians,
+    L10n.current.quoteEverybodyMoving,
+    L10n.current.quoteWalkOnWater,
+    L10n.current.quoteSkyLimit,
+    L10n.current.quoteKeepDreaming,
+    L10n.current.quoteEnjoy,
+    L10n.current.quoteLove,
+    L10n.current.quoteLife,
+  ][_magicWordIndex];
 
-  static final String errorMessage = 'Something went wrong...$sadFace';
-  static final String loginErrorMessage =
-      '''Failed to log in $sadFace, this could happen if your account requires a CAPTCHA, please try logging in inside a browser to see if this is the case, if so, you may try logging in here again later after CAPTCHA is no longer needed.''';
+  static String get errorMessage => L10n.current.modelErrorMessage(sadFace);
+  static String get loginErrorMessage =>
+      L10n.current.modelLoginErrorMessage(sadFace);
 
   static String favicon(String url, {int size = 32}) {
     final Uri uri = Uri.parse(url);
@@ -151,15 +162,14 @@ abstract class HeroTags {
 }
 
 abstract class SnackBarMessages {
-  static const String storyPinned = 'Added to Pins.';
-  static const String storyUnpinned = 'Removed from Pins.';
+  static String get storyPinned => L10n.current.modelSnackStoryPinned;
+  static String get storyUnpinned => L10n.current.modelSnackStoryUnpinned;
 
-  static const String notLoggedInNoVoting =
-      '''Not logged in, no voting! (;｀O´)o''';
-  static const String noVotingOnYourOwnComment =
-      '''No voting on your own post! (;｀O´)o''';
-  static const String karmalyBroke =
-      '''You can't downvote because you are karmaly broke.''';
-  static const String voteSubmitted = 'Vote submitted.';
-  static const String voteCanceled = 'Vote canceled.';
+  static String get notLoggedInNoVoting =>
+      L10n.current.modelSnackNotLoggedInNoVoting;
+  static String get noVotingOnYourOwnComment =>
+      L10n.current.modelSnackNoVotingOnYourOwnComment;
+  static String get karmalyBroke => L10n.current.modelSnackKarmalyBroke;
+  static String get voteSubmitted => L10n.current.modelSnackVoteSubmitted;
+  static String get voteCanceled => L10n.current.modelSnackVoteCanceled;
 }

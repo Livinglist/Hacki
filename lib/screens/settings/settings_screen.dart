@@ -21,9 +21,11 @@ import 'package:hacki/config/paths.dart';
 import 'package:hacki/config/router.dart';
 import 'package:hacki/cubits/cubits.dart';
 import 'package:hacki/extensions/extensions.dart';
+import 'package:hacki/l10n/l10n.dart';
 import 'package:hacki/models/models.dart';
 import 'package:hacki/repositories/repositories.dart';
 import 'package:hacki/screens/home/home_screen.dart';
+import 'package:hacki/screens/settings/widgets/language_settings.dart';
 import 'package:hacki/screens/settings/widgets/widgets.dart';
 import 'package:hacki/screens/widgets/widgets.dart';
 import 'package:hacki/styles/styles.dart';
@@ -48,7 +50,7 @@ class _SettingsScreenState extends State<SettingsScreen> with ItemActionMixin {
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Theme.of(context).canvasColor,
-        title: const Text('Settings'),
+        title: Text(context.l10n.settingsTitle),
       ),
       body: const SettingsView(),
     );
@@ -79,8 +81,9 @@ class _SettingsViewState extends State<SettingsView>
                 listener: (BuildContext context, AuthState state) {
                   if (ModalRoute.of(context)?.isCurrent ?? false) {
                     showSnackBar(
-                      content:
-                          'Logged out successfully! ${Constants.happyFace}',
+                      content: context.l10n.settingsLoggedOut(
+                        Constants.happyFace,
+                      ),
                     );
                     HapticFeedbackUtils.success();
                   }
@@ -92,7 +95,11 @@ class _SettingsViewState extends State<SettingsView>
                         ? Theme.of(context).colorScheme.primary
                         : null,
                   ),
-                  title: Text(isLoggedIn ? 'Log Out' : 'Log In'),
+                  title: Text(
+                    isLoggedIn
+                        ? context.l10n.settingsLogOut
+                        : context.l10n.settingsLogIn,
+                  ),
                   subtitle: isLoggedIn
                       ? Text(context.read<AuthBloc>().state.username)
                       : null,
@@ -105,6 +112,7 @@ class _SettingsViewState extends State<SettingsView>
                   },
                 ),
               ),
+              const LanguageSettings(),
               const EnterOfflineModeListTile(),
               const OfflineListTile(),
               const SizedBox(height: Dimens.pt8),
@@ -117,7 +125,7 @@ class _SettingsViewState extends State<SettingsView>
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: <Widget>[
-                        const Text('Default fetch mode'),
+                        Text(context.l10n.settingsDefaultFetchMode),
                         DropdownMenu<FetchMode>(
                           initialSelection: preferenceState.fetchMode,
                           dropdownMenuEntries: FetchMode.values
@@ -148,7 +156,7 @@ class _SettingsViewState extends State<SettingsView>
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: <Widget>[
-                        const Text('Default comments order'),
+                        Text(context.l10n.settingsDefaultCommentsOrder),
                         DropdownMenu<CommentsOrder>(
                           initialSelection: preferenceState.order,
                           dropdownMenuEntries: CommentsOrder.values
@@ -184,7 +192,7 @@ class _SettingsViewState extends State<SettingsView>
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: <Widget>[
-                        const Text('Date time display of comments'),
+                        Text(context.l10n.settingsCommentsDateDisplay),
                         DropdownMenu<DateDisplayFormat>(
                           initialSelection: preferenceState.displayDateFormat,
                           dropdownMenuEntries: DateDisplayFormat.values
@@ -217,7 +225,7 @@ class _SettingsViewState extends State<SettingsView>
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: <Widget>[
-                        const Text('Data source'),
+                        Text(context.l10n.settingsDataSource),
                         BlocSelector<StoriesBloc, StoriesState, bool>(
                           selector: (StoriesState state) =>
                               state.statusByType.values.any(
@@ -305,11 +313,14 @@ class _SettingsViewState extends State<SettingsView>
                       title: Text(preference.title),
                       trailing: SegmentedButton<bool>(
                         showSelectedIcon: false,
-                        segments: const <ButtonSegment<bool>>[
-                          ButtonSegment<bool>(value: true, label: Text('Left')),
+                        segments: <ButtonSegment<bool>>[
+                          ButtonSegment<bool>(
+                            value: true,
+                            label: Text(context.l10n.settingsLeft),
+                          ),
                           ButtonSegment<bool>(
                             value: false,
-                            label: Text('Right'),
+                            label: Text(context.l10n.settingsRight),
                           ),
                         ],
                         selected: <bool>{
@@ -385,7 +396,10 @@ class _SettingsViewState extends State<SettingsView>
                     ),
                   ),
                 if (preference is DividerPlaceholder &&
-                    preference.label == 'Thread')
+                    preference ==
+                        Preference.allPreferences
+                            .whereType<DividerPlaceholder>()
+                            .first)
                   const SlideActionSettings(),
                 if (preference is MarkReadStoriesModePreference) ...<Widget>[
                   Padding(
@@ -429,49 +443,52 @@ class _SettingsViewState extends State<SettingsView>
                 if (preference is DividerPreference) const Divider(),
               ],
               ListTile(
-                title: const Text('Accent Color'),
+                title: Text(context.l10n.settingsAccentColor),
                 onTap: showColorPicker,
               ),
-              ListTile(title: const Text('Font'), onTap: showFontSettingDialog),
               ListTile(
-                title: const Text('Theme'),
+                title: Text(context.l10n.settingsFont),
+                onTap: showFontSettingDialog,
+              ),
+              ListTile(
+                title: Text(context.l10n.settingsTheme),
                 onTap: showThemeSettingDialog,
               ),
               const Divider(),
               ListTile(
-                title: const Text('Filter Keywords'),
+                title: Text(context.l10n.settingsFilterKeywords),
                 onTap: onFilterKeywordsTapped,
               ),
               ListTile(
-                title: const Text('Export Favorites'),
+                title: Text(context.l10n.settingsExportFavorites),
                 onTap: onExportFavoritesTapped,
               ),
               ListTile(
-                title: const Text('Import Favorites'),
+                title: Text(context.l10n.settingsImportFavorites),
                 onTap: () => onImportFavoritesTapped(context.read<FavCubit>()),
               ),
               ListTile(
-                title: const Text('Clear Favorites'),
+                title: Text(context.l10n.settingsClearFavorites),
                 onTap: showClearFavoritesDialog,
               ),
               ListTile(
-                title: const Text('Clear Cache'),
+                title: Text(context.l10n.settingsClearCache),
                 onTap: showClearCacheDialog,
               ),
               ListTile(
-                title: const Text('Restore Default Settings'),
+                title: Text(context.l10n.settingsRestoreDefaultSettings),
                 onTap: showRestoreDefaultSettingsDialog,
               ),
               const ProxyListTile(),
               if (preferenceState.isDevModeEnabled) ...<Widget>[
                 ListTile(
-                  title: const Text('Logs'),
+                  title: Text(context.l10n.settingsLogs),
                   onTap: () {
                     context.go(Paths.logs.landing);
                   },
                 ),
                 ListTile(
-                  title: const Text('Reset Feature Discovery'),
+                  title: Text(context.l10n.settingsResetFeatureDiscovery),
                   onTap: () {
                     HapticFeedbackUtils.light();
                     locator.get<PreferenceRepository>().resetTourStatus();
@@ -484,14 +501,14 @@ class _SettingsViewState extends State<SettingsView>
                   },
                 ),
                 ListTile(
-                  title: const Text('Reset Feedback Request'),
+                  title: Text(context.l10n.settingsResetFeedbackRequest),
                   onTap: () {
                     HapticFeedbackUtils.light();
                     context.read<ReviewRequestCubit>().reset();
                   },
                 ),
                 ListTile(
-                  title: const Text('Reset Tips'),
+                  title: Text(context.l10n.settingsResetTips),
                   onTap: () {
                     HapticFeedbackUtils.light();
                     context.read<TipsCubit>().reset();
@@ -500,11 +517,11 @@ class _SettingsViewState extends State<SettingsView>
               ],
               const Divider(),
               ListTile(
-                title: const Text('Feature Request'),
+                title: Text(context.l10n.settingsFeatureRequest),
                 onTap: () => LinkUtils.launch(Constants.githubLink, context),
               ),
               ListTile(
-                title: const Text('Rate Hacki : )'),
+                title: Text(context.l10n.settingsRateHacki),
                 onTap: () {
                   LinkUtils.launch(
                     Platform.isIOS
@@ -515,7 +532,7 @@ class _SettingsViewState extends State<SettingsView>
                 },
               ),
               ListTile(
-                title: const Text('About'),
+                title: Text(context.l10n.settingsAbout),
                 subtitle: Text(Constants.magicWord),
                 onTap: showAboutHackiDialog,
                 onLongPress: () {
@@ -526,9 +543,9 @@ class _SettingsViewState extends State<SettingsView>
                   context.read<PreferenceCubit>().update(updatedDevMode);
                   HapticFeedbackUtils.heavy();
                   if (updatedDevMode.val) {
-                    showSnackBar(content: 'You are a dev now.');
+                    showSnackBar(content: context.l10n.settingsDevModeEnabled);
                   } else {
-                    showSnackBar(content: 'Dev mode disabled.');
+                    showSnackBar(content: context.l10n.settingsDevModeDisabled);
                   }
                 },
               ),
@@ -549,13 +566,13 @@ class _SettingsViewState extends State<SettingsView>
       builder: (BuildContext context) {
         return AlertDialog(
           content: Text(
-            'Log out as ${authBloc.state.username}?',
+            context.l10n.settingsLogOutQuestion(authBloc.state.username),
             style: const TextStyle(fontSize: TextDimens.pt16),
           ),
           actions: <Widget>[
             TextButton(
               onPressed: () => context.pop(),
-              child: const Text('Cancel'),
+              child: Text(context.l10n.settingsCancel),
             ),
             TextButton(
               onPressed: () {
@@ -563,7 +580,7 @@ class _SettingsViewState extends State<SettingsView>
                 context.read<AuthBloc>().add(AuthLogout());
                 context.read<SubmittedCubit>().reset();
               },
-              child: const Text('Log out'),
+              child: Text(context.l10n.settingsLogOutAction),
             ),
           ],
         );
@@ -649,20 +666,20 @@ class _SettingsViewState extends State<SettingsView>
           content: RadioGroup<AdaptiveThemeMode>(
             groupValue: themeMode,
             onChanged: updateThemeSetting,
-            child: const Column(
+            child: Column(
               mainAxisSize: MainAxisSize.min,
               children: <Widget>[
                 RadioListTile<AdaptiveThemeMode>(
                   value: AdaptiveThemeMode.light,
-                  title: Text('Light'),
+                  title: Text(context.l10n.settingsLight),
                 ),
                 RadioListTile<AdaptiveThemeMode>(
                   value: AdaptiveThemeMode.dark,
-                  title: Text('Dark'),
+                  title: Text(context.l10n.settingsDark),
                 ),
                 RadioListTile<AdaptiveThemeMode>(
                   value: AdaptiveThemeMode.system,
-                  title: Text('System'),
+                  title: Text(context.l10n.settingsSystem),
                 ),
               ],
             ),
@@ -730,12 +747,12 @@ class _SettingsViewState extends State<SettingsView>
       context: context,
       builder: (_) {
         return AlertDialog(
-          title: const Text('Restore default settings?'),
-          content: const Text('Your existing settings will be wiped out.'),
+          title: Text(context.l10n.settingsRestoreDefaultSettingsTitle),
+          content: Text(context.l10n.settingsRestoreDefaultSettingsBody),
           actions: <Widget>[
             TextButton(
               onPressed: () => context.pop(),
-              child: const Text('Cancel'),
+              child: Text(context.l10n.settingsCancel),
             ),
             TextButton(
               onPressed: () {
@@ -744,9 +761,12 @@ class _SettingsViewState extends State<SettingsView>
                 context.read<PreferenceCubit>().restoreDefaultSettings();
 
                 HapticFeedbackUtils.success();
-                showSnackBar(content: 'Default settings restored.');
+                showSnackBar(content: context.l10n.settingsDefaultsRestored);
               },
-              child: const Text('Yes', style: TextStyle(color: Palette.red)),
+              child: Text(
+                context.l10n.settingsYes,
+                style: const TextStyle(color: Palette.red),
+              ),
             ),
           ],
         );
@@ -759,12 +779,12 @@ class _SettingsViewState extends State<SettingsView>
       context: context,
       builder: (_) {
         return AlertDialog(
-          title: const Text('Clear cache?'),
-          content: const Text('Clear all cached images, stories and comments.'),
+          title: Text(context.l10n.settingsClearCacheTitle),
+          content: Text(context.l10n.settingsClearCacheBody),
           actions: <Widget>[
             TextButton(
               onPressed: () => context.pop(),
-              child: const Text('Cancel'),
+              child: Text(context.l10n.settingsCancel),
             ),
             TextButton(
               onPressed: () {
@@ -779,9 +799,12 @@ class _SettingsViewState extends State<SettingsView>
                 locator.get<CollapseStateCacheRepository>().clear();
 
                 HapticFeedbackUtils.success();
-                showSnackBar(content: 'Cache cleared!');
+                showSnackBar(content: context.l10n.settingsCacheCleared);
               },
-              child: const Text('Yes', style: TextStyle(color: Palette.red)),
+              child: Text(
+                context.l10n.settingsYes,
+                style: const TextStyle(color: Palette.red),
+              ),
             ),
           ],
         );
@@ -809,21 +832,21 @@ class _SettingsViewState extends State<SettingsView>
         children: <Widget>[
           ElevatedButton(
             onPressed: () => LinkUtils.launch(Constants.portfolioLink, context),
-            child: const Row(
+            child: Row(
               children: <Widget>[
-                FaIcon(FontAwesomeIcons.addressCard),
-                SizedBox(width: Dimens.pt12),
-                Text('Developer'),
+                const FaIcon(FontAwesomeIcons.addressCard),
+                const SizedBox(width: Dimens.pt12),
+                Text(context.l10n.settingsDeveloper),
               ],
             ),
           ),
           ElevatedButton(
             onPressed: () => LinkUtils.launch(Constants.githubLink, context),
-            child: const Row(
+            child: Row(
               children: <Widget>[
-                FaIcon(FontAwesomeIcons.github),
-                SizedBox(width: Dimens.pt12),
-                Text('Source code'),
+                const FaIcon(FontAwesomeIcons.github),
+                const SizedBox(width: Dimens.pt12),
+                Text(context.l10n.settingsSourceCode),
               ],
             ),
           ),
@@ -834,42 +857,42 @@ class _SettingsViewState extends State<SettingsView>
                   : Constants.googlePlayLink,
               context,
             ),
-            child: const Row(
+            child: Row(
               children: <Widget>[
-                Icon(Icons.thumb_up),
-                SizedBox(width: Dimens.pt12),
-                Text('Like this app?'),
+                const Icon(Icons.thumb_up),
+                const SizedBox(width: Dimens.pt12),
+                Text(context.l10n.settingsLikeThisApp),
               ],
             ),
           ),
           ElevatedButton(
             onPressed: () => LinkUtils.launch(Constants.spotifyLink, context),
-            child: const Row(
+            child: Row(
               children: <Widget>[
-                Icon(FeatherIcons.music),
-                SizedBox(width: Dimens.pt12),
-                Text('Music I listen to'),
+                const Icon(FeatherIcons.music),
+                const SizedBox(width: Dimens.pt12),
+                Text(context.l10n.settingsMusic),
               ],
             ),
           ),
           ElevatedButton(
             onPressed: () =>
                 LinkUtils.launch(Constants.privacyPolicyLink, context),
-            child: const Row(
+            child: Row(
               children: <Widget>[
-                Icon(Icons.privacy_tip_outlined),
-                SizedBox(width: Dimens.pt12),
-                Text('Privacy policy'),
+                const Icon(Icons.privacy_tip_outlined),
+                const SizedBox(width: Dimens.pt12),
+                Text(context.l10n.settingsPrivacyPolicy),
               ],
             ),
           ),
           ElevatedButton(
             onPressed: onReportIssueTapped,
-            child: const Row(
+            child: Row(
               children: <Widget>[
-                Icon(Icons.bug_report_outlined),
-                SizedBox(width: Dimens.pt12),
-                Text('Report issue'),
+                const Icon(Icons.bug_report_outlined),
+                const SizedBox(width: Dimens.pt12),
+                Text(context.l10n.settingsReportIssue),
               ],
             ),
           ),
@@ -887,11 +910,11 @@ class _SettingsViewState extends State<SettingsView>
           actions: <Widget>[
             ElevatedButton(
               onPressed: onSendEmailTapped,
-              child: const Row(
+              child: Row(
                 children: <Widget>[
-                  Icon(Icons.email),
-                  SizedBox(width: Dimens.pt12),
-                  Text('Email'),
+                  const Icon(Icons.email),
+                  const SizedBox(width: Dimens.pt12),
+                  Text(context.l10n.settingsEmail),
                 ],
               ),
             ),
@@ -913,6 +936,8 @@ class _SettingsViewState extends State<SettingsView>
 
   /// Send an email with log attached.
   Future<void> onSendEmailTapped() async {
+    final String body = context.l10n.settingsBugReportBody;
+    final String subject = context.l10n.settingsBugReportSubject;
     final Directory tempDir = await getTemporaryDirectory();
     final String previousLogPath =
         '${tempDir.path}/${Constants.previousLogFileName}';
@@ -920,9 +945,8 @@ class _SettingsViewState extends State<SettingsView>
     await LogUtils.exportLogs();
 
     final Email email = Email(
-      body:
-          '''Please describe how to reproduce the bug or what you have down before the bug occurred:''',
-      subject: 'Found a bug in Hacki',
+      body: body,
+      subject: subject,
       recipients: <String>[Constants.supportEmail],
       attachmentPaths: <String>[previousLogPath],
     );
@@ -956,9 +980,9 @@ class _SettingsViewState extends State<SettingsView>
       context: context,
       builder: (BuildContext context) {
         return AlertDialog(
-          title: const Text(
-            'Filter Keywords',
-            style: TextStyle(fontSize: TextDimens.pt16),
+          title: Text(
+            context.l10n.settingsFilterKeywords,
+            style: const TextStyle(fontSize: TextDimens.pt16),
           ),
           content: BlocBuilder<FilterCubit, FilterState>(
             builder: (BuildContext context, FilterState state) {
@@ -966,10 +990,7 @@ class _SettingsViewState extends State<SettingsView>
                 mainAxisSize: MainAxisSize.min,
                 children: <Widget>[
                   if (state.keywords.isEmpty)
-                    const CenteredText(
-                      text:
-                          '''story or comment that contains keywords here will be hidden.''',
-                    ),
+                    CenteredText(text: context.l10n.settingsFilterKeywordsHelp),
                   Wrap(
                     spacing: Dimens.pt4,
                     children: <Widget>[
@@ -993,11 +1014,11 @@ class _SettingsViewState extends State<SettingsView>
           actions: <Widget>[
             TextButton(
               onPressed: onAddKeywordTapped,
-              child: const Text('Add keyword'),
+              child: Text(context.l10n.settingsAddKeyword),
             ),
             TextButton(
               onPressed: () => context.pop(),
-              child: const Text('Okay'),
+              child: Text(context.l10n.settingsOkay),
             ),
           ],
         );
@@ -1015,7 +1036,7 @@ class _SettingsViewState extends State<SettingsView>
           actions: <Widget>[
             TextButton(
               onPressed: () => context.pop(),
-              child: const Text('Cancel'),
+              child: Text(context.l10n.settingsCancel),
             ),
             TextButton(
               onPressed: () {
@@ -1024,7 +1045,7 @@ class _SettingsViewState extends State<SettingsView>
                 context.read<FilterCubit>().addKeyword(keyword.toLowerCase());
                 context.pop();
               },
-              child: const Text('Confirm'),
+              child: Text(context.l10n.settingsConfirm),
             ),
           ],
         );
@@ -1067,12 +1088,12 @@ class _SettingsViewState extends State<SettingsView>
             children: <Widget>[
               ListTile(
                 leading: const Icon(Icons.qr_code_scanner),
-                title: const Text('QR Code'),
+                title: Text(context.l10n.settingsQrCode),
                 onTap: () => context.pop(ImportSource.qrCode),
               ),
               ListTile(
                 leading: const Icon(Icons.file_open_outlined),
-                title: const Text('From File'),
+                title: Text(context.l10n.settingsFromFile),
                 onTap: () => context.pop(ImportSource.file),
               ),
             ],
@@ -1092,8 +1113,9 @@ class _SettingsViewState extends State<SettingsView>
         final PlatformFile? result = await FilePicker.pickFile();
         if (result == null) return;
         final List<int> bytes = await result.readAsBytes();
+        if (!mounted) return;
         if (bytes.isEmpty) {
-          showSnackBar(content: 'Could not read file.');
+          showSnackBar(content: context.l10n.settingsCouldNotReadFile);
           return;
         }
         data = String.fromCharCodes(bytes).trim();
@@ -1109,7 +1131,8 @@ class _SettingsViewState extends State<SettingsView>
     for (final int id in ids) {
       await favCubit.addFav(id);
     }
-    showSnackBar(content: 'Favorites imported successfully.');
+    if (!mounted) return;
+    showSnackBar(content: context.l10n.settingsFavoritesImported);
   }
 
   Future<void> exportFavorites({required ExportDestination? to}) async {
@@ -1118,7 +1141,7 @@ class _SettingsViewState extends State<SettingsView>
 
     final List<int> allFavorites = context.read<FavCubit>().state.favIds;
     if (allFavorites.isEmpty) {
-      showSnackBar(content: "You don't have any favorite item.");
+      showSnackBar(content: context.l10n.settingsNoFavorites);
       return;
     }
     final String allFavoritesStr = allFavorites.take(100).join('\n');
@@ -1131,9 +1154,8 @@ class _SettingsViewState extends State<SettingsView>
           await Clipboard.setData(
             ClipboardData(text: allFavoritesStr),
           ).whenComplete(HapticFeedbackUtils.selection);
-          showSnackBar(
-            content: 'Ids of favorites have been copied to clipboard.',
-          );
+          if (!mounted) return;
+          showSnackBar(content: context.l10n.settingsFavoriteIdsCopied);
         } catch (error, stackTrace) {
           logError(error, stackTrace: stackTrace);
         }
@@ -1145,28 +1167,26 @@ class _SettingsViewState extends State<SettingsView>
       context: context,
       builder: (BuildContext context) {
         return AlertDialog(
-          title: const Text('Remove all favorites?'),
-          content: const Text(
-            '''This will not effect favorites saved in your Hacker News account.''',
-          ),
+          title: Text(context.l10n.settingsRemoveFavoritesTitle),
+          content: Text(context.l10n.settingsRemoveFavoritesBody),
           actions: <Widget>[
             TextButton(
               onPressed: () => context.pop(),
-              child: const Text('Cancel'),
+              child: Text(context.l10n.settingsCancel),
             ),
             TextButton(
               onPressed: () {
                 context.pop();
                 try {
                   context.read<FavCubit>().removeAll();
-                  showSnackBar(content: 'All favorites have been removed.');
+                  showSnackBar(content: context.l10n.settingsFavoritesRemoved);
                 } catch (error, stackTrace) {
                   logError(error, stackTrace: stackTrace);
                 }
               },
-              child: const Text(
-                'Confirm',
-                style: TextStyle(color: Palette.red),
+              child: Text(
+                context.l10n.settingsConfirm,
+                style: const TextStyle(color: Palette.red),
               ),
             ),
           ],

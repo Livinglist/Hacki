@@ -11,6 +11,7 @@ import 'package:hacki/config/constants.dart';
 import 'package:hacki/config/paths.dart';
 import 'package:hacki/cubits/cubits.dart';
 import 'package:hacki/extensions/extensions.dart';
+import 'package:hacki/l10n/l10n.dart';
 import 'package:hacki/models/models.dart';
 import 'package:hacki/screens/item/item_screen.dart' show ItemScreenArgs;
 import 'package:hacki/screens/item/widgets/widgets.dart';
@@ -153,7 +154,7 @@ class MainView extends StatelessWidget {
                                     )
                                   else if (DateUtils.isMidnight)
                                     Text(
-                                      'Time for bed',
+                                      context.l10n.screenTimeForBed,
                                       style: TextStyle(
                                         color: Theme.of(context).hintColor,
                                         fontSize: TextDimens.pt10,
@@ -163,7 +164,9 @@ class MainView extends StatelessWidget {
                                     )
                                   else if (DateUtils.isTodayAnniversary)
                                     Text(
-                                      '''Hacki turns ${DateUtils.yearsSinceFirstCommit} today!''',
+                                      context.l10n.screenHackiBirthday(
+                                        DateUtils.yearsSinceFirstCommit,
+                                      ),
                                       style: TextStyle(
                                         color: Theme.of(context).hintColor,
                                         fontSize: TextDimens.pt10,
@@ -321,7 +324,7 @@ class MainView extends StatelessWidget {
             },
           );
         },
-        label: 'Log in',
+        label: context.l10n.screenLogIn,
       );
     }
   }
@@ -367,7 +370,7 @@ class MainView extends StatelessWidget {
             },
           );
         },
-        label: 'Log in',
+        label: context.l10n.screenLogIn,
       );
     }
   }
@@ -449,10 +452,10 @@ class MainView extends StatelessWidget {
     final bool isFav = favCubit.state.favIds.contains(item.id);
     if (isFav) {
       favCubit.removeFav(item.id);
-      context.showSnackBar(content: 'Removed from favorites.');
+      context.showSnackBar(content: context.l10n.screenRemovedFromFavorites);
     } else {
       favCubit.addFav(item.id);
-      context.showSnackBar(content: 'Added to favorites.');
+      context.showSnackBar(content: context.l10n.screenAddedToFavorites);
     }
     HapticFeedbackUtils.success();
   }
@@ -471,17 +474,20 @@ class MainView extends StatelessWidget {
                   .fontSize
                   .fontSize;
               return AlertDialog(
-                title: Text('About $username'),
+                title: Text(context.l10n.screenAboutUser(username)),
                 content: state.status == Status.inProgress
                     ? const SizedBox(
                         height: Dimens.pt40,
                         child: Center(child: CustomCircularProgressIndicator()),
                       )
                     : state.user.about.isEmpty
-                    ? const Row(
+                    ? Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: <Widget>[
-                          Text('empty', style: TextStyle(color: Palette.grey)),
+                          Text(
+                            context.l10n.screenEmpty,
+                            style: const TextStyle(color: Palette.grey),
+                          ),
                         ],
                       )
                     : SelectableLinkify(
@@ -496,7 +502,10 @@ class MainView extends StatelessWidget {
                         semanticsLabel: state.user.about,
                       ),
                 actions: <Widget>[
-                  TextButton(onPressed: context.pop, child: const Text('Okay')),
+                  TextButton(
+                    onPressed: context.pop,
+                    child: Text(context.l10n.screenOkay),
+                  ),
                 ],
               );
             },
@@ -552,8 +561,12 @@ class _ParentItemSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final Item item = state.item;
     return Semantics(
-      label:
-          '''Posted by ${item.by} ${item.timeAgo}, ${item.title}. ${item.text}''',
+      label: context.l10n.screenPostedByDescription(
+        item.by,
+        item.timeAgo,
+        item.title,
+        item.text,
+      ),
       child: Column(
         children: <Widget>[
           if (!splitViewEnabled)
@@ -649,7 +662,7 @@ class _ParentItemSection extends StatelessWidget {
                                     HapticFeedbackUtils.selection();
                                     if (context.mounted) {
                                       context.showSnackBar(
-                                        content: 'Link copied.',
+                                        content: context.l10n.screenLinkCopied,
                                       );
                                     }
                                   });
@@ -738,7 +751,7 @@ class _ParentItemSection extends StatelessWidget {
             Center(
               child: TextButton(
                 onPressed: () => context.read<CommentsCubit>().loadAll(item),
-                child: const Text('View all comments'),
+                child: Text(context.l10n.screenViewAllComments),
               ),
             ),
             const Divider(height: Dimens.zero),
@@ -750,7 +763,10 @@ class _ParentItemSection extends StatelessWidget {
                   if (item is Story) ...<Widget>[
                     const SizedBox(width: Dimens.pt12),
                     Text(
-                      '''${item.score} karma, ${item.descendants} cmt${item.descendants > 1 ? 's' : ''}''',
+                      context.l10n.screenKarmaComments(
+                        item.score,
+                        item.descendants,
+                      ),
                       style: Theme.of(context).textTheme.labelLarge,
                       textScaler: MediaQuery.of(context).clampedTextScaler,
                     ),
@@ -774,7 +790,7 @@ class _ParentItemSection extends StatelessWidget {
                                   ),
                                 )
                               : Text(
-                                  'View Parent',
+                                  context.l10n.screenViewParent,
                                   style: Theme.of(context).textTheme.labelLarge
                                       ?.copyWith(
                                         color: Theme.of(
@@ -804,7 +820,7 @@ class _ParentItemSection extends StatelessWidget {
                                   ),
                                 )
                               : Text(
-                                  'View Root',
+                                  context.l10n.screenViewRoot,
                                   style: Theme.of(context).textTheme.labelLarge
                                       ?.copyWith(
                                         color: Theme.of(
@@ -841,8 +857,11 @@ class _ParentItemSection extends StatelessWidget {
           if (state.comments.isEmpty &&
               state.status == CommentsStatus.allLoaded) ...<Widget>[
             const SizedBox(height: 240),
-            const Center(
-              child: Text('Nothing yet', style: TextStyle(color: Palette.grey)),
+            Center(
+              child: Text(
+                context.l10n.screenNothingYet,
+                style: const TextStyle(color: Palette.grey),
+              ),
             ),
             SizedBox(height: MediaQuery.of(context).size.height - 240),
           ],

@@ -6,6 +6,7 @@ import 'package:hacki/blocs/auth/auth_bloc.dart';
 import 'package:hacki/config/constants.dart';
 import 'package:hacki/cubits/cubits.dart';
 import 'package:hacki/extensions/context_extension.dart';
+import 'package:hacki/l10n/l10n.dart';
 import 'package:hacki/models/models.dart';
 import 'package:hacki/screens/widgets/widgets.dart';
 import 'package:hacki/styles/styles.dart';
@@ -36,7 +37,7 @@ class InThreadSearchIconButton extends StatelessWidget {
           feature: DiscoverableFeature.searchInThread,
           contentLocation: ContentLocation.below,
           child: IconButton(
-            tooltip: 'Search in thread',
+            tooltip: context.l10n.screenSearchInThread,
             icon: Icon(
               Icons.search,
               color: Theme.of(context).colorScheme.onSurface,
@@ -142,8 +143,10 @@ class _InThreadSearchViewState extends State<_InThreadSearchView> {
                         cursorColor: Theme.of(context).colorScheme.primary,
                         autocorrect: false,
                         decoration: InputDecoration(
-                          hintText: 'Search in this thread',
-                          suffixText: '${state.matchedComments.length} results',
+                          hintText: context.l10n.screenSearchInThisThread,
+                          suffixText: context.l10n.screenResultsCount(
+                            state.matchedComments.length,
+                          ),
                         ),
                         onChanged: (String text) => debouncer.run(
                           () => widget.commentsCubit.search(
@@ -174,7 +177,7 @@ class _InThreadSearchViewState extends State<_InThreadSearchView> {
                     const SizedBox(width: Dimens.pt12),
                     CustomChip(
                       selected: state.inThreadSearchAuthor == state.item.by,
-                      label: 'by OP',
+                      label: context.l10n.screenByOP,
                       onSelected: (bool value) {
                         if (value) {
                           widget.commentsCubit.search(
@@ -195,7 +198,7 @@ class _InThreadSearchViewState extends State<_InThreadSearchView> {
                       CustomChip(
                         selected:
                             state.inThreadSearchAuthor == authState.username,
-                        label: 'by me',
+                        label: context.l10n.screenByMe,
                         onSelected: (bool value) {
                           if (value) {
                             widget.commentsCubit.search(
@@ -216,7 +219,7 @@ class _InThreadSearchViewState extends State<_InThreadSearchView> {
                       const SizedBox(width: Dimens.pt12),
                       CustomChip(
                         selected: state.isNewInSearchSelected,
-                        label: 'new',
+                        label: context.l10n.screenNew,
                         onSelected: (bool value) {
                           if (value) {
                             widget.commentsCubit.search(
@@ -237,7 +240,7 @@ class _InThreadSearchViewState extends State<_InThreadSearchView> {
                     const SizedBox(width: Dimens.pt12),
                     CustomChip(
                       selected: false,
-                      label: 'clear',
+                      label: context.l10n.screenClear,
                       onSelected: (_) {
                         HapticFeedbackUtils.selection();
                         if (textEditingController.text.isNotEmpty) {
@@ -261,7 +264,7 @@ class _InThreadSearchViewState extends State<_InThreadSearchView> {
                         height: Dimens.pt200,
                         child: Center(
                           child: Text(
-                            'Nothing found...',
+                            context.l10n.screenNothingFound,
                             style: TextStyle(
                               color: Theme.of(context).disabledColor,
                             ),

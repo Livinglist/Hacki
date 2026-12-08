@@ -4,6 +4,7 @@ import 'package:collection/collection.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_material_color_picker/flutter_material_color_picker.dart';
 import 'package:hacki/config/router.dart';
+import 'package:hacki/l10n/l10n.dart';
 import 'package:hacki/models/models.dart';
 import 'package:hacki/styles/palette.dart';
 import 'package:material_ui/material_ui.dart';
@@ -53,6 +54,7 @@ abstract final class Preference<T> extends Equatable with SettingsDisplayable {
         TrailingActionPreference(),
         const SwappedSlidePanesPreference(),
         const ItemMenuActionsPreference(),
+        const LanguagePreference(),
 
         ///
         /// !!! NOTE !!!
@@ -106,9 +108,18 @@ abstract final class Preference<T> extends Equatable with SettingsDisplayable {
 }
 
 final class DividerPlaceholder extends Preference<void> {
-  const DividerPlaceholder({required this.label}) : super(val: null);
+  const DividerPlaceholder({required String label})
+    : _label = label,
+      super(val: null);
 
-  final String label;
+  final String _label;
+
+  String get label => switch (_label) {
+    'Thread' => L10n.current.modelThreadSection,
+    'Thread Navigation' => L10n.current.modelThreadNavigationSection,
+    'Look And Feel' => L10n.current.modelLookAndFeelSection,
+    _ => _label,
+  };
 
   @override
   Preference<void> copyWith({required void val}) {
@@ -122,7 +133,7 @@ final class DividerPlaceholder extends Preference<void> {
   String get title => throw UnimplementedError();
 
   @override
-  List<Object?> get props => <Object?>[label];
+  List<Object?> get props => <Object?>[_label];
 }
 
 abstract final class BooleanPreference extends Preference<bool> {
@@ -137,8 +148,11 @@ abstract final class BooleanPreference extends Preference<bool> {
             (Preference<dynamic> pref) => pref.key == dependency.key,
           );
       if (concreteDependency?.val != dependency.val) {
-        final String action = dependency.val == true ? 'enable' : 'disable';
-        unmetDependencies.add('$action ${dependency.title}');
+        unmetDependencies.add(
+          dependency.val == true
+              ? L10n.current.modelEnablePreference(dependency.title)
+              : L10n.current.modelDisablePreference(dependency.title),
+        );
       }
     }
 
@@ -146,15 +160,11 @@ abstract final class BooleanPreference extends Preference<bool> {
       return null;
     }
 
-    final String precedingDependencies = unmetDependencies
-        .sublist(0, unmetDependencies.length - 1)
-        .join(', ');
-    final String dependencyList = switch (unmetDependencies.length) {
-      1 => unmetDependencies.single,
-      2 => '${unmetDependencies.first} and ${unmetDependencies.last}',
-      _ => '$precedingDependencies, and ${unmetDependencies.last}',
-    };
-    return 'Please $dependencyList first.';
+    final String dependencyList = unmetDependencies.reduce(
+      (String previous, String next) =>
+          L10n.current.modelDependencyList(previous, next),
+    );
+    return L10n.current.modelDependencyRequirement(dependencyList);
   }
 }
 
@@ -184,7 +194,7 @@ final class DevMode extends BooleanPreference {
   String get key => 'devMode';
 
   @override
-  String get title => 'Dev Mode';
+  String get title => L10n.current.modelDevModeTitle;
 
   @override
   String get subtitle => '';
@@ -208,11 +218,10 @@ final class SkipButtonsPreference extends BooleanPreference {
   String get key => 'skipButtonsPreference';
 
   @override
-  String get title => 'Skip Buttons';
+  String get title => L10n.current.modelSkipButtonsPreferenceTitle;
 
   @override
-  String get subtitle =>
-      '''show floating buttons on the thread screen to navigate to the previous or next root comment.''';
+  String get subtitle => L10n.current.modelSkipButtonsPreferenceSubtitle;
 }
 
 final class HistoryButtonsPreference extends BooleanPreference {
@@ -230,11 +239,10 @@ final class HistoryButtonsPreference extends BooleanPreference {
   String get key => 'historyButtonsPreference';
 
   @override
-  String get title => 'Back and Forward Buttons';
+  String get title => L10n.current.modelHistoryButtonsPreferenceTitle;
 
   @override
-  String get subtitle =>
-      '''show floating buttons on the thread screen to go back or forward between the positions you jumped from.''';
+  String get subtitle => L10n.current.modelHistoryButtonsPreferenceSubtitle;
 }
 
 final class CombineHistoryButtonsPreference extends BooleanPreference {
@@ -258,11 +266,11 @@ final class CombineHistoryButtonsPreference extends BooleanPreference {
   String get key => 'combineHistoryButtonsPreference';
 
   @override
-  String get title => 'Combine Navigation Buttons';
+  String get title => L10n.current.modelCombineHistoryButtonsPreferenceTitle;
 
   @override
   String get subtitle =>
-      '''keep the back and forward buttons together with the skip buttons. If disabled, they can be dragged around on their own.''';
+      L10n.current.modelCombineHistoryButtonsPreferenceSubtitle;
 }
 
 final class SkipButtonsIgnoreCollapsedCommentsPreference
@@ -284,10 +292,12 @@ final class SkipButtonsIgnoreCollapsedCommentsPreference
   String get key => 'skipButtonsIgnoreCollapsedCommentsPreference';
 
   @override
-  String get title => 'Skip over Collapsed Comments';
+  String get title =>
+      L10n.current.modelSkipButtonsIgnoreCollapsedCommentsPreferenceTitle;
 
   @override
-  String get subtitle => '''skip over collapsed comments during navigation.''';
+  String get subtitle =>
+      L10n.current.modelSkipButtonsIgnoreCollapsedCommentsPreferenceSubtitle;
 }
 
 final class SplitViewPreference extends BooleanPreference {
@@ -306,11 +316,10 @@ final class SplitViewPreference extends BooleanPreference {
   String get key => 'splitViewPreference';
 
   @override
-  String get title => 'Split View';
+  String get title => L10n.current.modelSplitViewPreferenceTitle;
 
   @override
-  String get subtitle =>
-      '''enable split view on large screen. Relaunch the app to see effect.''';
+  String get subtitle => L10n.current.modelSplitViewPreferenceSubtitle;
 
   static bool? _cachedDisplayableResult;
 
@@ -349,10 +358,10 @@ final class EyeCandyPreference extends BooleanPreference {
   String get key => 'eyeCandyPreference_2.0';
 
   @override
-  String get title => 'Eye Candy';
+  String get title => L10n.current.modelEyeCandyPreferenceTitle;
 
   @override
-  String get subtitle => '''get everybody moving.''';
+  String get subtitle => L10n.current.modelEyeCandyPreferenceSubtitle;
 }
 
 final class HackerNewsThemePreference extends BooleanPreference {
@@ -375,10 +384,10 @@ final class HackerNewsThemePreference extends BooleanPreference {
   String get key => 'hackerNewsThemePreference';
 
   @override
-  String get title => 'Hacker News Theme';
+  String get title => L10n.current.modelHackerNewsThemePreferenceTitle;
 
   @override
-  String get subtitle => '''experimental.''';
+  String get subtitle => L10n.current.modelHackerNewsThemePreferenceSubtitle;
 }
 
 final class SwipeGesturePreference extends BooleanPreference {
@@ -396,11 +405,10 @@ final class SwipeGesturePreference extends BooleanPreference {
   String get key => 'swipeGestureMode';
 
   @override
-  String get title => 'Swipe Gesture for Switching Tabs';
+  String get title => L10n.current.modelSwipeGesturePreferenceTitle;
 
   @override
-  String get subtitle =>
-      '''enable swipe gesture for switching between tabs. If enabled, long press on Story tile to trigger the action menu and double tap to open the URL (if rich tile is disabled).''';
+  String get subtitle => L10n.current.modelSwipeGesturePreferenceSubtitle;
 }
 
 final class NotificationModePreference extends BooleanPreference {
@@ -418,11 +426,10 @@ final class NotificationModePreference extends BooleanPreference {
   String get key => 'notificationMode';
 
   @override
-  String get title => 'Notification on New Reply';
+  String get title => L10n.current.modelNotificationModePreferenceTitle;
 
   @override
-  String get subtitle =>
-      '''Hacki scans for new replies to your 15 most recent comments or stories every 5 minutes while the app is running in the foreground.''';
+  String get subtitle => L10n.current.modelNotificationModePreferenceSubtitle;
 }
 
 final class CollapseModePreference extends BooleanPreference {
@@ -440,11 +447,10 @@ final class CollapseModePreference extends BooleanPreference {
   String get key => 'collapseMode';
 
   @override
-  String get title => 'Tap Anywhere to Collapse';
+  String get title => L10n.current.modelCollapseModePreferenceTitle;
 
   @override
-  String get subtitle =>
-      '''if disabled, tap on the top of comment tile to collapse.''';
+  String get subtitle => L10n.current.modelCollapseModePreferenceSubtitle;
 }
 
 final class IndexedStoryTilePreference extends BooleanPreference {
@@ -462,10 +468,10 @@ final class IndexedStoryTilePreference extends BooleanPreference {
   String get key => 'indexedStoryTilePreference';
 
   @override
-  String get title => 'Indexed Story Tile';
+  String get title => L10n.current.modelIndexedStoryTilePreferenceTitle;
 
   @override
-  String get subtitle => 'show index on story tile.';
+  String get subtitle => L10n.current.modelIndexedStoryTilePreferenceSubtitle;
 }
 
 /// The value deciding whether or not the story
@@ -485,10 +491,10 @@ final class RichStoryTilePreference extends BooleanPreference {
   String get key => 'displayMode';
 
   @override
-  String get title => 'Rich Story Tile';
+  String get title => L10n.current.modelRichStoryTilePreferenceTitle;
 
   @override
-  String get subtitle => 'show web preview on story tile.';
+  String get subtitle => L10n.current.modelRichStoryTilePreferenceSubtitle;
 }
 
 final class PreviewImageAlignmentPreference extends BooleanPreference {
@@ -513,7 +519,7 @@ final class PreviewImageAlignmentPreference extends BooleanPreference {
   String get key => 'previewImageAlignmentPreference';
 
   @override
-  String get title => 'Image Alignment';
+  String get title => L10n.current.modelPreviewImageAlignmentPreferenceTitle;
 
   @override
   String get subtitle => '';
@@ -541,10 +547,11 @@ final class ExpandTileForLongerTextPreference extends BooleanPreference {
   String get key => 'expandTileForLongerTextPreference';
 
   @override
-  String get title => 'Expand Tile for Longer Text';
+  String get title => L10n.current.modelExpandTileForLongerTextPreferenceTitle;
 
   @override
-  String get subtitle => '''more space for more text on rich story tile.''';
+  String get subtitle =>
+      L10n.current.modelExpandTileForLongerTextPreferenceSubtitle;
 }
 
 final class RichStoryTileImageDisplayPreference extends BooleanPreference {
@@ -567,10 +574,12 @@ final class RichStoryTileImageDisplayPreference extends BooleanPreference {
   String get key => 'largeStoryTileImageDisplayPreference';
 
   @override
-  String get title => 'Show Preview Image';
+  String get title =>
+      L10n.current.modelRichStoryTileImageDisplayPreferenceTitle;
 
   @override
-  String get subtitle => 'show preview image on rich story tile.';
+  String get subtitle =>
+      L10n.current.modelRichStoryTileImageDisplayPreferenceSubtitle;
 }
 
 final class FaviconModePreference extends BooleanPreference {
@@ -593,10 +602,10 @@ final class FaviconModePreference extends BooleanPreference {
   String get key => 'faviconMode';
 
   @override
-  String get title => 'Show Favicon';
+  String get title => L10n.current.modelFaviconModePreferenceTitle;
 
   @override
-  String get subtitle => 'show favicon on simple story tile.';
+  String get subtitle => L10n.current.modelFaviconModePreferenceSubtitle;
 }
 
 final class MetadataModePreference extends BooleanPreference {
@@ -614,11 +623,10 @@ final class MetadataModePreference extends BooleanPreference {
   String get key => 'metadataMode';
 
   @override
-  String get title => 'Show Metadata';
+  String get title => L10n.current.modelMetadataModePreferenceTitle;
 
   @override
-  String get subtitle =>
-      '''show number of comments and post date on story tile.''';
+  String get subtitle => L10n.current.modelMetadataModePreferenceSubtitle;
 }
 
 final class StoryUrlModePreference extends BooleanPreference {
@@ -636,10 +644,10 @@ final class StoryUrlModePreference extends BooleanPreference {
   String get key => 'storyUrlMode';
 
   @override
-  String get title => 'Show URL';
+  String get title => L10n.current.modelStoryUrlModePreferenceTitle;
 
   @override
-  String get subtitle => '''show URL on story tile.''';
+  String get subtitle => L10n.current.modelStoryUrlModePreferenceSubtitle;
 }
 
 final class DividerPreference extends BooleanPreference {
@@ -657,10 +665,10 @@ final class DividerPreference extends BooleanPreference {
   String get key => 'dividerPreference';
 
   @override
-  String get title => 'Divider';
+  String get title => L10n.current.modelDividerPreferenceTitle;
 
   @override
-  String get subtitle => '''show divider between story tiles.''';
+  String get subtitle => L10n.current.modelDividerPreferenceSubtitle;
 }
 
 final class ReaderModePreference extends BooleanPreference {
@@ -678,11 +686,10 @@ final class ReaderModePreference extends BooleanPreference {
   String get key => 'readerMode';
 
   @override
-  String get title => 'Safari Reader';
+  String get title => L10n.current.modelReaderModePreferenceTitle;
 
   @override
-  String get subtitle =>
-      '''enter reader mode in Safari directly when it is available.''';
+  String get subtitle => L10n.current.modelReaderModePreferenceSubtitle;
 
   @override
   bool get isDisplayable => Platform.isIOS;
@@ -703,10 +710,11 @@ final class MarkReadStoriesModePreference extends BooleanPreference {
   String get key => 'markReadStoriesMode';
 
   @override
-  String get title => 'Gray Out Read Stories';
+  String get title => L10n.current.modelMarkReadStoriesModePreferenceTitle;
 
   @override
-  String get subtitle => 'grey out stories you have read.';
+  String get subtitle =>
+      L10n.current.modelMarkReadStoriesModePreferenceSubtitle;
 }
 
 /// Swipe left on home screen story tiles to hide the story instead of
@@ -726,11 +734,11 @@ final class HideStoryInsteadOfMarkingGray extends BooleanPreference {
   String get key => 'hideStoryInsteadOfMarkingGray';
 
   @override
-  String get title => 'Hide Read Stories';
+  String get title => L10n.current.modelHideStoryInsteadOfMarkingGrayTitle;
 
   @override
   String get subtitle =>
-      '''swipe left on story tile or tap on the trash can icon to hide the story instead of marking it gray.''';
+      L10n.current.modelHideStoryInsteadOfMarkingGraySubtitle;
 }
 
 final class ManualPaginationPreference extends BooleanPreference {
@@ -748,10 +756,10 @@ final class ManualPaginationPreference extends BooleanPreference {
   String get key => 'paginationMode';
 
   @override
-  String get title => 'Manual Pagination';
+  String get title => L10n.current.modelManualPaginationPreferenceTitle;
 
   @override
-  String get subtitle => '''so you can get stuff done.''';
+  String get subtitle => L10n.current.modelManualPaginationPreferenceSubtitle;
 }
 
 /// Option to keep collapse state in local persistence.
@@ -775,11 +783,11 @@ final class PersistCollapseStateAcrossSessions extends BooleanPreference {
   String get key => 'persistCollapseStateAcrossSessions';
 
   @override
-  String get title => 'Persist Collapse State';
+  String get title => L10n.current.modelPersistCollapseStateAcrossSessionsTitle;
 
   @override
   String get subtitle =>
-      '''persist collapse state of comments upon leaving the app.''';
+      L10n.current.modelPersistCollapseStateAcrossSessionsSubtitle;
 }
 
 /// Option to keep collapse state in memory.
@@ -798,11 +806,12 @@ final class PreserveCollapseStateAfterScreenExit extends BooleanPreference {
   String get key => 'preserveCollapseStateAfterScreenExit';
 
   @override
-  String get title => 'Preserve Collapse State';
+  String get title =>
+      L10n.current.modelPreserveCollapseStateAfterScreenExitTitle;
 
   @override
   String get subtitle =>
-      '''preserve collapse state of comments upon leaving a thread.''';
+      L10n.current.modelPreserveCollapseStateAfterScreenExitSubtitle;
 }
 
 /// If enabled, collapsed comment tile won't show any comment text preview.
@@ -820,10 +829,10 @@ final class CompactCollapsedTile extends BooleanPreference {
   String get key => 'compactCollapsedTile';
 
   @override
-  String get title => 'Hide Preview on Collapse';
+  String get title => L10n.current.modelCompactCollapsedTileTitle;
 
   @override
-  String get subtitle => '''no preview text for collapsed comments.''';
+  String get subtitle => L10n.current.modelCompactCollapsedTileSubtitle;
 }
 
 final class HighlightNewComments extends BooleanPreference {
@@ -840,10 +849,10 @@ final class HighlightNewComments extends BooleanPreference {
   String get key => 'highlightNewComments';
 
   @override
-  String get title => 'Highlight New Comments';
+  String get title => L10n.current.modelHighlightNewCommentsTitle;
 
   @override
-  String get subtitle => '''highlight new comments since your last visit.''';
+  String get subtitle => L10n.current.modelHighlightNewCommentsSubtitle;
 }
 
 /// Whether or not to use Custom Tabs for launching URLs.
@@ -865,11 +874,10 @@ final class CustomTabPreference extends BooleanPreference {
   String get key => 'customTabPreference';
 
   @override
-  String get title => 'Use Custom Tabs';
+  String get title => L10n.current.modelCustomTabPreferenceTitle;
 
   @override
-  String get subtitle =>
-      '''use Custom tabs for URLs. If disabled, default browser is used instead.''';
+  String get subtitle => L10n.current.modelCustomTabPreferenceSubtitle;
 
   @override
   bool get isDisplayable => Platform.isAndroid;
@@ -890,11 +898,10 @@ final class WebViewBottomSheetPreference extends BooleanPreference {
   String get key => 'webViewBottomSheetPreference';
 
   @override
-  String get title => 'Web View Bottom Sheet';
+  String get title => L10n.current.modelWebViewBottomSheetPreferenceTitle;
 
   @override
-  String get subtitle =>
-      '''display story's URL in a draggable bottom sheet. (experimental)''';
+  String get subtitle => L10n.current.modelWebViewBottomSheetPreferenceSubtitle;
 }
 
 final class TrueDarkModePreference extends BooleanPreference {
@@ -912,10 +919,10 @@ final class TrueDarkModePreference extends BooleanPreference {
   String get key => 'trueDarkMode';
 
   @override
-  String get title => 'True Dark Mode';
+  String get title => L10n.current.modelTrueDarkModePreferenceTitle;
 
   @override
-  String get subtitle => 'real dark.';
+  String get subtitle => L10n.current.modelTrueDarkModePreferenceSubtitle;
 }
 
 final class DynamicColorPreference extends BooleanPreference {
@@ -938,10 +945,10 @@ final class DynamicColorPreference extends BooleanPreference {
   String get key => 'dynamicColor';
 
   @override
-  String get title => 'Dynamic Colors';
+  String get title => L10n.current.modelDynamicColorPreferenceTitle;
 
   @override
-  String get subtitle => 'wallpaper colors.';
+  String get subtitle => L10n.current.modelDynamicColorPreferenceSubtitle;
 
   @override
   bool get isDisplayable => Platform.isAndroid;
@@ -962,7 +969,7 @@ final class HapticFeedbackPreference extends BooleanPreference {
   String get key => 'hapticFeedbackMode';
 
   @override
-  String get title => 'Haptic Feedback';
+  String get title => L10n.current.modelHapticFeedbackPreferenceTitle;
 
   @override
   String get subtitle => '';
@@ -982,7 +989,7 @@ final class FetchModePreference extends IntPreference {
   String get key => 'fetchMode';
 
   @override
-  String get title => 'Default fetch mode';
+  String get title => L10n.current.modelFetchModePreferenceTitle;
 }
 
 final class CommentsOrderPreference extends IntPreference {
@@ -1000,7 +1007,7 @@ final class CommentsOrderPreference extends IntPreference {
   String get key => 'commentsOrder';
 
   @override
-  String get title => 'Default comments order';
+  String get title => L10n.current.modelCommentsOrderPreferenceTitle;
 }
 
 final class FontPreference extends IntPreference {
@@ -1017,7 +1024,7 @@ final class FontPreference extends IntPreference {
   String get key => 'font';
 
   @override
-  String get title => 'Default font';
+  String get title => L10n.current.modelFontPreferenceTitle;
 }
 
 final class FontSizePreference extends IntPreference {
@@ -1034,7 +1041,7 @@ final class FontSizePreference extends IntPreference {
   String get key => 'fontSize';
 
   @override
-  String get title => 'Default font size';
+  String get title => L10n.current.modelFontSizePreferenceTitle;
 }
 
 final class TabOrderPreference extends IntPreference {
@@ -1053,7 +1060,7 @@ final class TabOrderPreference extends IntPreference {
   String get key => 'tabOrder';
 
   @override
-  String get title => 'Tab order';
+  String get title => L10n.current.modelTabOrderPreferenceTitle;
 }
 
 final class StoryMarkingModePreference extends IntPreference {
@@ -1072,7 +1079,7 @@ final class StoryMarkingModePreference extends IntPreference {
   String get key => 'storyMarkingMode';
 
   @override
-  String get title => 'Mark as Read on';
+  String get title => L10n.current.modelStoryMarkingModePreferenceTitle;
 }
 
 final class AppColorPreference extends IntPreference {
@@ -1091,7 +1098,7 @@ final class AppColorPreference extends IntPreference {
   String get key => 'appColor';
 
   @override
-  String get title => 'Accent Color';
+  String get title => L10n.current.modelAppColorPreferenceTitle;
 }
 
 final class TextScaleFactorPreference extends DoublePreference {
@@ -1109,7 +1116,7 @@ final class TextScaleFactorPreference extends DoublePreference {
   String get key => 'appTextScaleFactor';
 
   @override
-  String get title => 'Default text scale factor';
+  String get title => L10n.current.modelTextScaleFactorPreferenceTitle;
 }
 
 final class DateFormatPreference extends IntPreference {
@@ -1126,7 +1133,7 @@ final class DateFormatPreference extends IntPreference {
   String get key => 'dateFormat';
 
   @override
-  String get title => 'Date Format';
+  String get title => L10n.current.modelDateFormatPreferenceTitle;
 }
 
 final class HackerNewsDataSourcePreference extends IntPreference {
@@ -1145,7 +1152,7 @@ final class HackerNewsDataSourcePreference extends IntPreference {
   String get key => 'hackerNewsDataSource';
 
   @override
-  String get title => 'Date Source';
+  String get title => L10n.current.modelHackerNewsDataSourcePreferenceTitle;
 }
 
 final class LeadingActionPreference extends IntPreference {
@@ -1163,7 +1170,7 @@ final class LeadingActionPreference extends IntPreference {
   String get key => 'leadingAction';
 
   @override
-  String get title => 'Leading slide action';
+  String get title => L10n.current.modelLeadingActionPreferenceTitle;
 }
 
 final class SecondaryActionPreference extends IntPreference {
@@ -1181,7 +1188,7 @@ final class SecondaryActionPreference extends IntPreference {
   String get key => 'secondaryAction';
 
   @override
-  String get title => 'Secondary slide action';
+  String get title => L10n.current.modelSecondaryActionPreferenceTitle;
 }
 
 final class TrailingActionPreference extends IntPreference {
@@ -1199,7 +1206,7 @@ final class TrailingActionPreference extends IntPreference {
   String get key => 'trailingAction';
 
   @override
-  String get title => 'Trailing slide action';
+  String get title => L10n.current.modelTrailingActionPreferenceTitle;
 }
 
 /// Whether the leading/secondary pane and the trailing pane on a comment
@@ -1221,7 +1228,7 @@ final class SwappedSlidePanesPreference extends BooleanPreference {
   String get key => 'swappedSlidePanes';
 
   @override
-  String get title => 'Swap slidable panes';
+  String get title => L10n.current.modelSwappedSlidePanesPreferenceTitle;
 
   @override
   String get subtitle => '';
@@ -1242,8 +1249,26 @@ final class ItemMenuActionsPreference extends StringPreference {
   String get key => 'itemMenuActions';
 
   @override
-  String get title => 'Item Menu Actions';
+  String get title => L10n.current.modelItemMenuActionsPreferenceTitle;
 
   @override
   bool get isDisplayable => false;
+}
+
+/// An empty value follows the phone's preferred languages.
+final class LanguagePreference extends StringPreference {
+  const LanguagePreference({String? val}) : super(val: val ?? '');
+
+  @override
+  String get key => 'languagePreference';
+
+  @override
+  String get title => L10n.current.modelLanguage;
+
+  @override
+  bool get isDisplayable => false;
+
+  @override
+  LanguagePreference copyWith({required String? val}) =>
+      LanguagePreference(val: val);
 }

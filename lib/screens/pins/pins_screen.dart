@@ -7,6 +7,7 @@ import 'package:hacki/config/constants.dart';
 import 'package:hacki/config/paths.dart';
 import 'package:hacki/cubits/cubits.dart';
 import 'package:hacki/extensions/extensions.dart';
+import 'package:hacki/l10n/l10n.dart';
 import 'package:hacki/models/models.dart';
 import 'package:hacki/screens/item/item_screen.dart';
 import 'package:hacki/screens/widgets/widgets.dart';
@@ -38,7 +39,7 @@ class _PinsScreenState extends State<PinsScreen> {
       appBar: AppBar(
         backgroundColor: Theme.of(context).canvasColor,
         elevation: Dimens.zero,
-        title: const Text('Pins'),
+        title: Text(context.l10n.screenPins),
         actions: <Widget>[
           IconButton(
             icon: Icon(
@@ -51,15 +52,15 @@ class _PinsScreenState extends State<PinsScreen> {
                 context: context,
                 builder: (BuildContext context) {
                   return AlertDialog(
-                    title: const Text('Remove all pins?'),
+                    title: Text(context.l10n.screenRemoveAllPins),
                     actions: <Widget>[
                       TextButton(
                         onPressed: () => context.pop(false),
-                        child: const Text('Cancel'),
+                        child: Text(context.l10n.screenCancel),
                       ),
                       TextButton(
                         onPressed: () => context.pop(true),
-                        child: const Text('Yes'),
+                        child: Text(context.l10n.screenYes),
                       ),
                     ],
                   );
@@ -89,7 +90,7 @@ class _PinsScreenState extends State<PinsScreen> {
                   .join('\n\n');
               final ShareParams params = ShareParams(
                 text: urls,
-                subject: 'Pinned Items on Hacker News',
+                subject: context.l10n.screenPinnedItemsOnHackerNews,
               );
               await SharePlus.instance.share(params);
             },
@@ -97,7 +98,7 @@ class _PinsScreenState extends State<PinsScreen> {
         ],
       ),
       body: pinnedItems.isEmpty
-          ? const CenteredText(text: 'No pins here')
+          ? CenteredText(text: context.l10n.screenNoPinsHere)
           : ListView(
               children: <Widget>[
                 for (final Item item in pinnedItems)
@@ -119,7 +120,7 @@ class _PinsScreenState extends State<PinsScreen> {
                                 if (preferenceState.isRichStoryTileEnabled)
                                   const Icon(Icons.close, size: Dimens.pt24),
                                 Text(
-                                  'Unpin',
+                                  context.l10n.screenUnpin,
                                   style: TextStyle(
                                     fontFamily: Theme.of(
                                       context,

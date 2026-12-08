@@ -8,6 +8,7 @@ import 'package:flutter/foundation.dart';
 import 'package:hacki/config/constants.dart';
 import 'package:hacki/config/locator.dart';
 import 'package:hacki/extensions/extensions.dart';
+import 'package:hacki/l10n/l10n.dart';
 import 'package:hacki/models/models.dart';
 import 'package:hacki/repositories/repositories.dart';
 import 'package:hacki/utils/proxy_http_overrides.dart';
@@ -311,7 +312,7 @@ ${info.toJson()}
       final String? commentText = await _fetchInfoFromStory(ids);
       shouldRetry = commentText == null;
       description = commentText.isNullOrEmpty
-          ? 'no comment yet'
+          ? L10n.current.modelAuxNoComment
           : (commentText ?? '');
     } else {
       shouldRetry = false;

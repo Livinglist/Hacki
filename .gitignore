@@ -49,3 +49,6 @@ app.*.map.json
 /android/.kotlin/
 /android/app/.cxx/
 /android/app/build/
+
+# Generated from lib/l10n/app_*.arb by flutter gen-l10n.
+lib/l10n/app_localizations*.dart

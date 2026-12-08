@@ -2,6 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hacki/blocs/blocs.dart';
 import 'package:hacki/cubits/cubits.dart';
+import 'package:hacki/l10n/l10n.dart';
 import 'package:hacki/services/services.dart';
 import 'package:hacki/styles/styles.dart';
 import 'package:material_ui/material_ui.dart';
@@ -21,8 +22,9 @@ class OfflineBanner extends StatelessWidget {
           return MaterialBanner(
             dividerColor: Palette.transparent,
             content: Text(
-              'You are currently in offline mode. '
-              '${shouldShowExitButton ? 'Exit to fetch latest stories.' : ''}',
+              shouldShowExitButton
+                  ? context.l10n.widgetOfflineWithExit
+                  : context.l10n.widgetOfflineMessage,
               textAlign: shouldShowExitButton
                   ? TextAlign.left
                   : TextAlign.center,
@@ -39,17 +41,17 @@ class OfflineBanner extends StatelessWidget {
                       barrierDismissible: false,
                       builder: (BuildContext context) {
                         return AlertDialog(
-                          title: const Text('Exit offline mode?'),
+                          title: Text(context.l10n.widgetExitOffline),
                           actions: <Widget>[
                             TextButton(
                               onPressed: () => context.pop(false),
-                              child: const Text('Cancel'),
+                              child: Text(context.l10n.widgetCancel),
                             ),
                             TextButton(
                               onPressed: () => context.pop(true),
-                              child: const Text(
-                                'Yes',
-                                style: TextStyle(color: Palette.red),
+                              child: Text(
+                                context.l10n.widgetYes,
+                                style: const TextStyle(color: Palette.red),
                               ),
                             ),
                           ],
@@ -66,7 +68,7 @@ class OfflineBanner extends StatelessWidget {
                       }
                     });
                   },
-                  child: const Text('Exit'),
+                  child: Text(context.l10n.widgetExit),
                 )
               else
                 Container(),

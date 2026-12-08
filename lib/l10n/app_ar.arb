@@ -1,0 +1,1039 @@
+{
+  "@@locale": "ar",
+  "settingsReorderAction": "إعادة ترتيب {action}",
+  "@settingsReorderAction": {
+    "placeholders": {
+      "action": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsTitle": "الإعدادات",
+  "settingsItemActions": "إجراءات العناصر",
+  "settingsResetItemActions": "إعادة ضبط إجراءات العناصر",
+  "settingsPreview": "معاينة",
+  "settingsLoggedOut": "تم تسجيل الخروج بنجاح! {face}",
+  "@settingsLoggedOut": {
+    "placeholders": {
+      "face": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsLogOutQuestion": "تسجيل خروج {username}؟",
+  "@settingsLogOutQuestion": {
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsLogOut": "تسجيل الخروج",
+  "settingsLogIn": "تسجيل الدخول",
+  "settingsDefaultFetchMode": "وضع الجلب الافتراضي",
+  "settingsDefaultCommentsOrder": "ترتيب التعليقات الافتراضي",
+  "settingsCommentsDateDisplay": "عرض تاريخ التعليقات ووقتها",
+  "settingsDataSource": "مصدر البيانات",
+  "settingsLeft": "اليسار",
+  "settingsRight": "اليمين",
+  "settingsAccentColor": "اللون المميز",
+  "settingsFont": "الخط",
+  "settingsTheme": "المظهر",
+  "settingsFilterKeywords": "تصفية الكلمات المفتاحية",
+  "settingsExportFavorites": "تصدير المفضلة",
+  "settingsImportFavorites": "استيراد المفضلة",
+  "settingsClearFavorites": "مسح المفضلة",
+  "settingsClearCache": "مسح ذاكرة التخزين المؤقت",
+  "settingsRestoreDefaultSettings": "استعادة الإعدادات الافتراضية",
+  "settingsLogs": "السجلات",
+  "settingsResetFeatureDiscovery": "إعادة ضبط استكشاف الميزات",
+  "settingsResetFeedbackRequest": "إعادة ضبط طلب الملاحظات",
+  "settingsResetTips": "إعادة ضبط النصائح",
+  "settingsFeatureRequest": "طلب ميزة",
+  "settingsRateHacki": "قيّم Hacki : )",
+  "settingsAbout": "حول التطبيق",
+  "settingsDevModeEnabled": "أصبحت مطورًا الآن.",
+  "settingsDevModeDisabled": "تم تعطيل وضع المطور.",
+  "settingsCancel": "إلغاء",
+  "settingsLogOutAction": "تسجيل الخروج",
+  "settingsLight": "فاتح",
+  "settingsDark": "داكن",
+  "settingsSystem": "النظام",
+  "settingsRestoreDefaultSettingsTitle": "استعادة الإعدادات الافتراضية؟",
+  "settingsRestoreDefaultSettingsBody": "ستُحذف إعداداتك الحالية.",
+  "settingsDefaultsRestored": "تمت استعادة الإعدادات الافتراضية.",
+  "settingsYes": "نعم",
+  "settingsClearCacheTitle": "مسح ذاكرة التخزين المؤقت؟",
+  "settingsClearCacheBody": "مسح جميع الصور والمواضيع والتعليقات المخزنة مؤقتًا.",
+  "settingsCacheCleared": "تم مسح ذاكرة التخزين المؤقت!",
+  "settingsDeveloper": "المطور",
+  "settingsSourceCode": "الشيفرة المصدرية",
+  "settingsLikeThisApp": "هل أعجبك التطبيق؟",
+  "settingsMusic": "الموسيقى التي أستمع إليها",
+  "settingsPrivacyPolicy": "سياسة الخصوصية",
+  "settingsReportIssue": "الإبلاغ عن مشكلة",
+  "settingsEmail": "البريد الإلكتروني",
+  "settingsAddKeyword": "إضافة كلمة مفتاحية",
+  "settingsOkay": "حسنًا",
+  "settingsConfirm": "تأكيد",
+  "settingsQrCode": "رمز الاستجابة السريعة",
+  "settingsFromFile": "من ملف",
+  "settingsCouldNotReadFile": "تعذرت قراءة الملف.",
+  "settingsFavoritesImported": "تم استيراد المفضلة بنجاح.",
+  "settingsNoFavorites": "ليس لديك أي عناصر في المفضلة.",
+  "settingsFavoriteIdsCopied": "تم نسخ معرّفات عناصر المفضلة إلى الحافظة.",
+  "settingsRemoveFavoritesTitle": "إزالة جميع عناصر المفضلة؟",
+  "settingsRemoveFavoritesBody": "لن يؤثر هذا على المفضلة المحفوظة في حسابك على Hacker News.",
+  "settingsFavoritesRemoved": "تمت إزالة جميع عناصر المفضلة.",
+  "settingsBugReportBody": "يرجى وصف كيفية تكرار الخطأ أو ما فعلته قبل حدوثه:",
+  "settingsBugReportSubject": "عثرت على خطأ في Hacki",
+  "settingsFilterKeywordsHelp": "ستُخفى المواضيع أو التعليقات التي تحتوي على هذه الكلمات المفتاحية.",
+  "settingsProxyPortError": "أدخل منفذًا من 1 إلى {maxPort}.",
+  "@settingsProxyPortError": {
+    "placeholders": {
+      "maxPort": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsProxyApplied": "تمر الاتصالات الآن عبر {address}.",
+  "@settingsProxyApplied": {
+    "placeholders": {
+      "address": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsProxyAppliedExceptWebViews": "تمر الاتصالات الآن عبر {address}، باستثناء عروض الويب التي لا يمكنها استخدام خادم وكيل على هذا الجهاز.",
+  "@settingsProxyAppliedExceptWebViews": {
+    "placeholders": {
+      "address": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsProxy": "الخادم الوكيل",
+  "settingsUseProxy": "استخدام خادم وكيل",
+  "settingsProxyHost": "المضيف",
+  "settingsProxyPort": "المنفذ",
+  "settingsSave": "حفظ",
+  "settingsProxyHostError": "أدخل اسم مضيف أو عنوان IP.",
+  "settingsProxyOff": "الخادم الوكيل متوقف.",
+  "settingsProxyHelp": "خادم وكيل HTTP لجميع اتصالات Hacki، بما فيها عروض الويب. لا يوجد اتصال بديل: إذا تعذر الوصول إلى الخادم الوكيل، فلن يُحمّل أي محتوى. تستخدم الروابط المفتوحة في متصفح اتصال ذلك المتصفح.",
+  "settingsOfflineMode": "وضع عدم الاتصال",
+  "settingsOfflineModeActivated": "تم تفعيل وضع عدم الاتصال.",
+  "settingsOfflineModeDeactivated": "تم إيقاف وضع عدم الاتصال.",
+  "settingsDefaultTabBar": "شريط علامات التبويب الافتراضي",
+  "settingsDownloadStoriesHelp": "تنزيل أحدث المواضيع التي تحتوي على تعليق واحد على الأقل لقراءتها دون اتصال. (يرجى إبقاء Hacki مفتوحًا في المقدمة أثناء التنزيل.)",
+  "settingsDownloadingStories": "جارٍ تنزيل المواضيع ({downloaded}/{total})",
+  "@settingsDownloadingStories": {
+    "placeholders": {
+      "downloaded": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsStoriesDownloaded": "{count, plural, zero{لم يُنزّل أي موضوع.} one{تم تنزيل موضوع واحد.} two{تم تنزيل موضوعين.} few{تم تنزيل {count} مواضيع.} many{تم تنزيل {count} موضوعًا.} other{تم تنزيل {count} موضوع.}}",
+  "@settingsStoriesDownloaded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsLastDownloaded": "آخر تنزيل في {dateTime}",
+  "@settingsLastDownloaded": {
+    "placeholders": {
+      "dateTime": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsDownloadStories": "تنزيل المواضيع",
+  "settingsDownloadCountQuestion": "كم موضوعًا تريد تنزيله؟",
+  "settingsDownloadPagesTitle": "هل تريد تنزيل صفحات الويب أيضًا؟",
+  "settingsDownloadPagesBody": "سيستغرق ذلك وقتًا أطول.",
+  "settingsNo": "لا",
+  "settingsTextScaleFactor": "معامل تكبير النص: {label}",
+  "@settingsTextScaleFactor": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsSystemDefault": "الإعداد الافتراضي للنظام",
+  "settingsCustomizeItemActions": "تخصيص إجراءات العناصر",
+  "settingsLeadingSlideAction": "إجراء السحب عند البداية",
+  "settingsSwapSlidePanes": "تبديل لوحتي البداية والنهاية",
+  "settingsTrailingSlideAction": "إجراء السحب عند النهاية",
+  "settingsLanguage": "اللغة",
+  "settingsFollowSystem": "الإعداد الافتراضي للنظام (لغة الهاتف)",
+  "modelDevModeTitle": "وضع المطور",
+  "modelSkipButtonsPreferenceTitle": "أزرار التخطي",
+  "modelSkipButtonsPreferenceSubtitle": "عرض أزرار عائمة في شاشة النقاش للانتقال إلى التعليق الرئيسي السابق أو التالي.",
+  "modelHistoryButtonsPreferenceTitle": "أزرار الرجوع والتقدم",
+  "modelHistoryButtonsPreferenceSubtitle": "عرض أزرار عائمة في شاشة النقاش للرجوع أو التقدم بين المواضع التي انتقلت منها.",
+  "modelCombineHistoryButtonsPreferenceTitle": "دمج أزرار التنقل",
+  "modelCombineHistoryButtonsPreferenceSubtitle": "إبقاء أزرار الرجوع والتقدم مع أزرار التخطي. عند التعطيل، يمكن سحبها بشكل مستقل.",
+  "modelSkipButtonsIgnoreCollapsedCommentsPreferenceTitle": "تجاوز التعليقات المطوية",
+  "modelSkipButtonsIgnoreCollapsedCommentsPreferenceSubtitle": "تجاوز التعليقات المطوية أثناء التنقل.",
+  "modelSplitViewPreferenceTitle": "العرض المقسّم",
+  "modelSplitViewPreferenceSubtitle": "تفعيل العرض المقسّم على الشاشات الكبيرة. أعد تشغيل التطبيق لتطبيق التغيير.",
+  "modelEyeCandyPreferenceTitle": "تأثيرات بصرية",
+  "modelEyeCandyPreferenceSubtitle": "اجعل كل شيء يتحرك.",
+  "modelHackerNewsThemePreferenceTitle": "مظهر Hacker News",
+  "modelHackerNewsThemePreferenceSubtitle": "تجريبي.",
+  "modelSwipeGesturePreferenceTitle": "السحب للتبديل بين علامات التبويب",
+  "modelSwipeGesturePreferenceSubtitle": "تفعيل السحب للتبديل بين علامات التبويب. عند التفعيل، اضغط مطولًا على بطاقة الموضوع لفتح قائمة الإجراءات، وانقر مرتين لفتح الرابط (إذا كانت البطاقة الغنية معطلة).",
+  "modelNotificationModePreferenceTitle": "إشعار عند وصول رد جديد",
+  "modelNotificationModePreferenceSubtitle": "يتحقق Hacki من وجود ردود جديدة على آخر 15 تعليقًا أو موضوعًا لك كل 5 دقائق أثناء تشغيل التطبيق في المقدمة.",
+  "modelCollapseModePreferenceTitle": "النقر في أي موضع للطي",
+  "modelCollapseModePreferenceSubtitle": "عند التعطيل، انقر على أعلى بطاقة التعليق لطيه.",
+  "modelIndexedStoryTilePreferenceTitle": "ترقيم بطاقات المواضيع",
+  "modelIndexedStoryTilePreferenceSubtitle": "عرض رقم على بطاقة الموضوع.",
+  "modelRichStoryTilePreferenceTitle": "بطاقة موضوع غنية",
+  "modelRichStoryTilePreferenceSubtitle": "عرض معاينة لصفحة الويب على بطاقة الموضوع.",
+  "modelPreviewImageAlignmentPreferenceTitle": "محاذاة الصورة",
+  "modelExpandTileForLongerTextPreferenceTitle": "توسيع البطاقة للنصوص الطويلة",
+  "modelExpandTileForLongerTextPreferenceSubtitle": "مساحة أكبر للنصوص الطويلة على بطاقة الموضوع الغنية.",
+  "modelRichStoryTileImageDisplayPreferenceTitle": "عرض صورة المعاينة",
+  "modelRichStoryTileImageDisplayPreferenceSubtitle": "عرض صورة المعاينة على بطاقة الموضوع الغنية.",
+  "modelFaviconModePreferenceTitle": "عرض أيقونة الموقع",
+  "modelFaviconModePreferenceSubtitle": "عرض أيقونة الموقع على بطاقة الموضوع البسيطة.",
+  "modelMetadataModePreferenceTitle": "عرض البيانات الوصفية",
+  "modelMetadataModePreferenceSubtitle": "عرض عدد التعليقات وتاريخ النشر على بطاقة الموضوع.",
+  "modelStoryUrlModePreferenceTitle": "عرض الرابط",
+  "modelStoryUrlModePreferenceSubtitle": "عرض الرابط على بطاقة الموضوع.",
+  "modelDividerPreferenceTitle": "الفاصل",
+  "modelDividerPreferenceSubtitle": "عرض فاصل بين بطاقات المواضيع.",
+  "modelReaderModePreferenceTitle": "قارئ Safari",
+  "modelReaderModePreferenceSubtitle": "الدخول مباشرة إلى وضع القارئ في Safari عند توفره.",
+  "modelMarkReadStoriesModePreferenceTitle": "تعتيم المواضيع المقروءة",
+  "modelMarkReadStoriesModePreferenceSubtitle": "عرض المواضيع التي قرأتها باللون الرمادي.",
+  "modelHideStoryInsteadOfMarkingGrayTitle": "إخفاء المواضيع المقروءة",
+  "modelHideStoryInsteadOfMarkingGraySubtitle": "اسحب بطاقة الموضوع إلى اليسار أو انقر على أيقونة سلة المهملات لإخفاء الموضوع بدلًا من عرضه باللون الرمادي.",
+  "modelManualPaginationPreferenceTitle": "تحميل الصفحات يدويًا",
+  "modelManualPaginationPreferenceSubtitle": "لتتمكن من إنجاز أعمالك.",
+  "modelPersistCollapseStateAcrossSessionsTitle": "تثبيت حالة الطي",
+  "modelPersistCollapseStateAcrossSessionsSubtitle": "الاحتفاظ بحالة طي التعليقات عند مغادرة التطبيق.",
+  "modelPreserveCollapseStateAfterScreenExitTitle": "الاحتفاظ بحالة الطي",
+  "modelPreserveCollapseStateAfterScreenExitSubtitle": "الاحتفاظ بحالة طي التعليقات عند مغادرة النقاش.",
+  "modelCompactCollapsedTileTitle": "إخفاء المعاينة عند الطي",
+  "modelCompactCollapsedTileSubtitle": "عدم عرض نص المعاينة للتعليقات المطوية.",
+  "modelHighlightNewCommentsTitle": "تمييز التعليقات الجديدة",
+  "modelHighlightNewCommentsSubtitle": "تمييز التعليقات المضافة منذ زيارتك الأخيرة.",
+  "modelCustomTabPreferenceTitle": "استخدام علامات التبويب المخصصة",
+  "modelCustomTabPreferenceSubtitle": "استخدام علامات تبويب مخصصة لفتح الروابط. عند التعطيل، يُستخدم المتصفح الافتراضي.",
+  "modelWebViewBottomSheetPreferenceTitle": "عرض الويب في لوحة سفلية",
+  "modelWebViewBottomSheetPreferenceSubtitle": "عرض رابط الموضوع في لوحة سفلية قابلة للسحب. (تجريبي)",
+  "modelTrueDarkModePreferenceTitle": "الوضع الداكن الحقيقي",
+  "modelTrueDarkModePreferenceSubtitle": "داكن حقًا.",
+  "modelDynamicColorPreferenceTitle": "ألوان ديناميكية",
+  "modelDynamicColorPreferenceSubtitle": "ألوان الخلفية.",
+  "modelHapticFeedbackPreferenceTitle": "استجابة لمسية",
+  "modelFetchModePreferenceTitle": "وضع الجلب الافتراضي",
+  "modelCommentsOrderPreferenceTitle": "ترتيب التعليقات الافتراضي",
+  "modelFontPreferenceTitle": "الخط الافتراضي",
+  "modelFontSizePreferenceTitle": "حجم الخط الافتراضي",
+  "modelTabOrderPreferenceTitle": "ترتيب علامات التبويب",
+  "modelStoryMarkingModePreferenceTitle": "وضع علامة مقروء عند",
+  "modelAppColorPreferenceTitle": "اللون المميز",
+  "modelTextScaleFactorPreferenceTitle": "معامل تكبير النص الافتراضي",
+  "modelDateFormatPreferenceTitle": "تنسيق التاريخ",
+  "modelHackerNewsDataSourcePreferenceTitle": "مصدر البيانات",
+  "modelLeadingActionPreferenceTitle": "إجراء السحب عند البداية",
+  "modelSecondaryActionPreferenceTitle": "إجراء السحب الثانوي",
+  "modelTrailingActionPreferenceTitle": "إجراء السحب عند النهاية",
+  "modelSwappedSlidePanesPreferenceTitle": "تبديل لوحتي السحب",
+  "modelItemMenuActionsPreferenceTitle": "إجراءات قائمة العناصر",
+  "modelThreadSection": "النقاش",
+  "modelThreadNavigationSection": "التنقل في النقاش",
+  "modelLookAndFeelSection": "المظهر",
+  "modelEnablePreference": "تفعيل {preference}",
+  "@modelEnablePreference": {
+    "placeholders": {
+      "preference": {
+        "type": "String"
+      }
+    }
+  },
+  "modelDisablePreference": "تعطيل {preference}",
+  "@modelDisablePreference": {
+    "placeholders": {
+      "preference": {
+        "type": "String"
+      }
+    }
+  },
+  "modelDependencyList": "{previous} و{next}",
+  "@modelDependencyList": {
+    "placeholders": {
+      "previous": {
+        "type": "String"
+      },
+      "next": {
+        "type": "String"
+      }
+    }
+  },
+  "modelDependencyRequirement": "يرجى {dependencies} أولًا.",
+  "@modelDependencyRequirement": {
+    "placeholders": {
+      "dependencies": {
+        "type": "String"
+      }
+    }
+  },
+  "modelExportDestinationQrCode": "رمز الاستجابة السريعة",
+  "modelExportDestinationClipBoard": "الحافظة",
+  "modelFontSizeSmall": "صغير",
+  "modelFontSizeRegular": "عادي",
+  "modelFontSizeLarge": "كبير",
+  "modelFontSizeXlarge": "كبير جدًا",
+  "modelFontSizeXxlarge": "كبير للغاية",
+  "modelStoryMarkingModeScrollPast": "التمرير بعد الموضوع",
+  "modelStoryMarkingModeTap": "النقر",
+  "modelStoryMarkingModeScrollPastOrTap": "التمرير بعد الموضوع أو النقر",
+  "modelStoryMarkingModeSwipeGestureOnly": "السحب فقط",
+  "modelCommentsOrderNatural": "طبيعي",
+  "modelCommentsOrderNewestFirst": "الأحدث أولًا",
+  "modelCommentsOrderOldestFirst": "الأقدم أولًا",
+  "modelFetchModeLazy": "عند الحاجة",
+  "modelFetchModeEager": "مسبقًا",
+  "modelSlideActionUpvote": "تصويت إيجابي",
+  "modelSlideActionDownvote": "تصويت سلبي",
+  "modelSlideActionTimeMachine": "آلة الزمن",
+  "modelSlideActionGoToParent": "الانتقال إلى التعليق الأب",
+  "modelSlideActionViewProfile": "عرض الملف الشخصي",
+  "modelSlideActionSearchOnHackerNews": "البحث في HN",
+  "modelSlideActionSearchInThread": "البحث في النقاش",
+  "modelSlideActionFavorite": "إضافة إلى المفضلة",
+  "modelSlideActionShare": "مشاركة",
+  "modelSlideActionViewInBrowser": "عرض في المتصفح",
+  "modelSlideActionReply": "رد",
+  "modelSlideActionViewInSeparateThread": "عرض في نقاش منفصل",
+  "modelSlideActionGoToRoot": "الانتقال إلى أصل النقاش",
+  "modelHackerNewsDataSourceApi": "API",
+  "modelHackerNewsDataSourceWeb": "الويب",
+  "modelMaxOfflineStoriesCountAll": "الكل",
+  "modelItemMenuActionViewProfile": "عرض الملف الشخصي",
+  "modelItemMenuActionSearchOnHackerNews": "البحث في HN",
+  "modelItemMenuActionSearchInThread": "البحث في النقاش",
+  "modelItemMenuActionReply": "رد",
+  "modelItemMenuActionUpvote": "تصويت إيجابي",
+  "modelItemMenuActionDownvote": "تصويت سلبي",
+  "modelItemMenuActionFavorite": "إضافة إلى المفضلة",
+  "modelItemMenuActionShare": "مشاركة",
+  "modelItemMenuActionFlag": "إبلاغ",
+  "modelItemMenuActionBlock": "حظر",
+  "modelItemMenuActionViewInSeparateThread": "عرض في نقاش منفصل",
+  "modelItemMenuActionViewInBrowser": "عرض في المتصفح",
+  "modelStoryTypeTop": "الرائجة",
+  "modelStoryTypeBest": "الأفضل",
+  "modelStoryTypeLatest": "الجديدة",
+  "modelStoryTypeAsk": "أسئلة",
+  "modelStoryTypeShow": "عروض",
+  "modelFeatureAddStoryToFavListTitle": "أضف موضوعًا إلى المفضلة",
+  "modelFeatureSettingsShortcutOnItemScreenTitle": "الانتقال إلى الإعدادات",
+  "modelFeatureLoginTitle": "سجّل الدخول للمزيد",
+  "modelFeaturePinToTopTitle": "تثبيت نقاش",
+  "modelFeatureJumpUpButtonTitle": "اختصار",
+  "modelFeatureJumpDownButtonTitle": "اختصار",
+  "modelFeatureSearchInThreadTitle": "البحث في النقاش",
+  "modelFeatureAddStoryToFavListDescription": "أضفه إلى مفضلتك.",
+  "modelFeatureSettingsShortcutOnItemScreenDescription": "انقر لضبط مظهر النقاش في الإعدادات.",
+  "modelFeatureLoginDescription": "سجّل الدخول بحسابك على Hacker News لعرض مواضيعك وتعليقاتك السابقة وتلقي إشعارات داخل التطبيق عندما يرد عليها أحد.",
+  "modelFeaturePinToTopDescription": "احفظ هذا الموضوع أو سلسلة التعليقات في قسم المثبتات على الشاشة الرئيسية.",
+  "modelFeatureJumpUpButtonDescription": "انقر على هذا الزر للانتقال إلى التعليق الرئيسي السابق.\n\nاضغط مطولًا للانتقال إلى بداية النقاش.\n\nاسحب لتحريك الزر.",
+  "modelFeatureJumpDownButtonDescription": "انقر على هذا الزر للانتقال إلى التعليق الرئيسي التالي.\n\nاضغط مطولًا للانتقال إلى نهاية النقاش.\n\nاسحب لتحريك الزر.",
+  "modelFeatureSearchInThreadDescription": "ابحث عن التعليقات في هذا النقاش.",
+  "modelUserDescription": "{karma} كارما، أُنشئ في {date}",
+  "@modelUserDescription": {
+    "placeholders": {
+      "karma": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "modelYearsAgo": "{count, plural, zero{قبل {count} سنة} one{قبل سنة} two{قبل سنتين} few{قبل {count} سنوات} many{قبل {count} سنة} other{قبل {count} سنة}}",
+  "@modelYearsAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "modelMonthsAgo": "{count, plural, zero{قبل {count} شهر} one{قبل شهر} two{قبل شهرين} few{قبل {count} أشهر} many{قبل {count} شهرًا} other{قبل {count} شهر}}",
+  "@modelMonthsAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "modelDaysAgo": "{count, plural, zero{قبل {count} يوم} one{قبل يوم} two{قبل يومين} few{قبل {count} أيام} many{قبل {count} يومًا} other{قبل {count} يوم}}",
+  "@modelDaysAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "modelHoursAgo": "{count, plural, zero{قبل {count} ساعة} one{قبل ساعة} two{قبل ساعتين} few{قبل {count} ساعات} many{قبل {count} ساعة} other{قبل {count} ساعة}}",
+  "@modelHoursAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "modelMinutesAgo": "{count, plural, zero{قبل {count} دقيقة} one{قبل دقيقة} two{قبل دقيقتين} few{قبل {count} دقائق} many{قبل {count} دقيقة} other{قبل {count} دقيقة}}",
+  "@modelMinutesAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "modelSecondsAgo": "{count, plural, zero{قبل {count} ثانية} one{قبل ثانية} two{قبل ثانيتين} few{قبل {count} ثوانٍ} many{قبل {count} ثانية} other{قبل {count} ثانية}}",
+  "@modelSecondsAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "modelHoursAgoShort": "قبل {count} س",
+  "@modelHoursAgoShort": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "modelMinutesAgoShort": "قبل {count} د",
+  "@modelMinutesAgoShort": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "modelSecondsAgoShort": "قبل {count} ث",
+  "@modelSecondsAgoShort": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "modelJustNow": "الآن",
+  "modelHackerNewsGuidelines": "إرشادات Hacker News",
+  "modelStoryMetadata": "{score, plural, zero{{score} نقطة} one{نقطة واحدة} two{نقطتان} few{{score} نقاط} many{{score} نقطة} other{{score} نقطة}} / {comments, plural, zero{{comments} تعليق} one{تعليق واحد} two{تعليقان} few{{comments} تعليقات} many{{comments} تعليقًا} other{{comments} تعليق}} / {author} / {time}",
+  "@modelStoryMetadata": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      },
+      "comments": {
+        "type": "int"
+      },
+      "author": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "modelStoryScreenReader": "{title}، على {url}، بقلم {author} {time}. لهذا الموضوع {score, plural, zero{{score} نقطة} one{نقطة واحدة} two{نقطتان} few{{score} نقاط} many{{score} نقطة} other{{score} نقطة}} و{comments, plural, zero{{comments} تعليق} one{تعليق واحد} two{تعليقان} few{{comments} تعليقات} many{{comments} تعليقًا} other{{comments} تعليق}}.",
+  "@modelStoryScreenReader": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "url": {
+        "type": "String"
+      },
+      "author": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      },
+      "score": {
+        "type": "int"
+      },
+      "comments": {
+        "type": "int"
+      }
+    }
+  },
+  "modelStorySimpleMetadata": "{score, plural, zero{{score} نقطة} one{نقطة واحدة} two{نقطتان} few{{score} نقاط} many{{score} نقطة} other{{score} نقطة}} {comments, plural, zero{{comments} تعليق} one{تعليق واحد} two{تعليقان} few{{comments} تعليقات} many{{comments} تعليقًا} other{{comments} تعليق}} {time}",
+  "@modelStorySimpleMetadata": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      },
+      "comments": {
+        "type": "int"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "modelCommentMetadata": "بقلم {author} {time}",
+  "@modelCommentMetadata": {
+    "placeholders": {
+      "author": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "modelRateLimited": "تم بلوغ حد الطلبات ({statusCode})...",
+  "@modelRateLimited": {
+    "placeholders": {
+      "statusCode": {
+        "type": "String"
+      }
+    }
+  },
+  "modelRateLimitedFallback": "تم بلوغ حد الطلبات ({statusCode})، جارٍ الجلب من API بدلًا من ذلك...",
+  "@modelRateLimitedFallback": {
+    "placeholders": {
+      "statusCode": {
+        "type": "String"
+      }
+    }
+  },
+  "modelTooManyRequests": "طلبات كثيرة جدًا (429)، أعد المحاولة بعد {retryAfter}، جارٍ الجلب من API بدلًا من ذلك...",
+  "@modelTooManyRequests": {
+    "placeholders": {
+      "retryAfter": {
+        "type": "String"
+      }
+    }
+  },
+  "modelParsingFailure": "قد يكون تحليل العنصر ذي المعرّف {itemId} قد فشل...",
+  "@modelParsingFailure": {
+    "placeholders": {
+      "itemId": {
+        "type": "int"
+      }
+    }
+  },
+  "modelGenericError": "حدث خطأ ما...",
+  "modelTip1": "اسحب عنوان الموضوع إلى اليمين للتصويت أو المشاركة",
+  "modelTip2": "اضغط مطولًا على عنوان الموضوع لنسخ رابط المقال",
+  "modelTip3": "اضغط مطولًا على أي رابط في تعليق أو موضوع لنسخه",
+  "modelTip4": "اضغط مطولًا وحدد نصًا في التعليق للبحث عنه في HN",
+  "modelTip5": "يمكن إيقاف معاينة النص في التعليقات المطوية من الإعدادات",
+  "modelTip6": "استخدم الجلب عند الحاجة لجلب التعليقات الرئيسية فقط",
+  "modelTip7": "فعّل الوضع الداكن الحقيقي في الإعدادات لاستخدام خلفية سوداء",
+  "modelTip8": "نزّل المواضيع من الإعدادات لقراءتها دون اتصال",
+  "modelTip9": "افتح أي رابط من Hacker News في Hacki عبر قائمة المشاركة في النظام",
+  "modelTip10": "اسحب تعليقًا إلى اليمين وانقر على أيقونة النقاط للبحث عن كاتبه في النقاش أو في HN بأكمله",
+  "modelTip11": "سيؤدي تعطيل «تمييز المواضيع المقروءة» في الإعدادات إلى مسح سجل القراءة الحالي",
+  "modelTip12": "ماذا يوجد خارج الكون؟",
+  "modelErrorMessage": "حدث خطأ ما...{face}",
+  "@modelErrorMessage": {
+    "placeholders": {
+      "face": {
+        "type": "String"
+      }
+    }
+  },
+  "modelLoginErrorMessage": "فشل تسجيل الدخول {face}، قد يحدث هذا إذا كان حسابك يتطلب اختبار CAPTCHA. حاول تسجيل الدخول في متصفح للتحقق من ذلك. إذا كان الأمر كذلك، يمكنك إعادة المحاولة هنا لاحقًا عندما لا يعود الاختبار مطلوبًا.",
+  "@modelLoginErrorMessage": {
+    "placeholders": {
+      "face": {
+        "type": "String"
+      }
+    }
+  },
+  "modelSnackStoryPinned": "تمت الإضافة إلى المثبتات.",
+  "modelSnackStoryUnpinned": "تمت الإزالة من المثبتات.",
+  "modelSnackNotLoggedInNoVoting": "سجّل الدخول أولًا للتصويت! (;｀O´)o",
+  "modelSnackNoVotingOnYourOwnComment": "لا يمكنك التصويت على منشورك! (;｀O´)o",
+  "modelSnackKarmalyBroke": "لا يمكنك التصويت سلبيًا لأن رصيد الكارما لديك غير كافٍ.",
+  "modelSnackVoteSubmitted": "تم إرسال التصويت.",
+  "modelSnackVoteCanceled": "تم إلغاء التصويت.",
+  "modelLanguage": "اللغة",
+  "modelAuxRemovedFavorite": "تمت الإزالة من المفضلة.",
+  "modelAuxAddedFavorite": "تمت الإضافة إلى المفضلة.",
+  "modelAuxShareImage": "مشاركة كصورة",
+  "modelAuxArticleLink": "رابط المقال",
+  "modelAuxHnLink": "رابط HN",
+  "modelAuxFlagComment": "الإبلاغ عن هذا التعليق؟",
+  "modelAuxCancel": "إلغاء",
+  "modelAuxYes": "نعم",
+  "modelAuxCommentFlagged": "تم الإبلاغ عن التعليق!",
+  "modelAuxFlagCommentBy": "الإبلاغ عن هذا التعليق الذي كتبه {author}؟",
+  "@modelAuxFlagCommentBy": {
+    "placeholders": {
+      "author": {
+        "type": "String"
+      }
+    }
+  },
+  "modelAuxUnblockUser": "إلغاء حظر هذا المستخدم؟",
+  "modelAuxBlockUser": "حظر هذا المستخدم؟",
+  "modelAuxUnblockUserExplanation": "هل تريد إلغاء حظر {author} وعرض تعليقاته؟",
+  "@modelAuxUnblockUserExplanation": {
+    "placeholders": {
+      "author": {
+        "type": "String"
+      }
+    }
+  },
+  "modelAuxBlockUserExplanation": "هل تريد حظر {author} وإخفاء تعليقاته؟",
+  "@modelAuxBlockUserExplanation": {
+    "placeholders": {
+      "author": {
+        "type": "String"
+      }
+    }
+  },
+  "modelAuxUserUnblocked": "تم إلغاء حظر المستخدم!",
+  "modelAuxUserBlocked": "تم حظر المستخدم!",
+  "modelAuxSeePins": "عرض جميع المثبتات",
+  "modelAuxSearchHn": "البحث في HN",
+  "modelAuxWikipedia": "ويكيبيديا",
+  "modelAuxWiktionary": "ويكاموس",
+  "modelAuxAbortDownload": "إلغاء التنزيل؟",
+  "modelAuxDownloadCompleted": "اكتمل التنزيل",
+  "modelAuxDownloadNice": "رائع!",
+  "modelAuxNo": "لا",
+  "modelAuxCommentsFetched": "{count, plural, zero{لم يُجلب أي تعليق جديد.} =1{تم جلب تعليق جديد واحد.} two{تم جلب تعليقين جديدين.} few{تم جلب {count} تعليقات جديدة.} many{تم جلب {count} تعليقًا جديدًا.} other{تم جلب {count} تعليق جديد.}}",
+  "@modelAuxCommentsFetched": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "modelAuxSearch": "بحث",
+  "modelAuxNewReply": "لديك رد جديد! {face}",
+  "@modelAuxNewReply": {
+    "placeholders": {
+      "face": {
+        "type": "String"
+      }
+    }
+  },
+  "modelAuxNoComment": "لا توجد تعليقات بعد",
+  "modelAuxDownloadTimeout": "انتهت مهلة التنزيل.",
+  "modelAuxDownloadFailed": "صفحة الويب غير متاحة.",
+  "widgetLinkCopied": "تم نسخ الرابط.",
+  "widgetOfflineMessage": "أنت الآن في وضع عدم الاتصال.",
+  "widgetOfflineWithExit": "أنت الآن في وضع عدم الاتصال. اخرج منه لجلب أحدث المواضيع.",
+  "widgetCancel": "إلغاء",
+  "widgetExitOffline": "الخروج من وضع عدم الاتصال؟",
+  "widgetYes": "نعم",
+  "widgetExit": "خروج",
+  "widgetDismissHint": "انقر في أي موضع داخل النافذة لإغلاقها",
+  "widgetDeleted": "محذوف",
+  "widgetTips": "نصائح",
+  "widgetDismiss": "إغلاق",
+  "widgetThreadTip": "إذا وصلت إلى عمق كبير في نقاش، يمكنك سحب تعليق إلى اليسار لرؤية جميع التعليقات التي تسبقه وصولًا إلى الموضوع أو التعليق الرئيسي.",
+  "widgetLooksGood": "يبدو جيدًا",
+  "widgetShareTip": "يمكنك تحديد نص في التعليق قبل النقر على زر المشاركة، وسيُميّز النص في لقطة الشاشة الناتجة.",
+  "widgetInteresting": "مثير للاهتمام",
+  "widgetDownloadingStories": "جارٍ تنزيل المواضيع ({downloaded}/{total})",
+  "@widgetDownloadingStories": {
+    "placeholders": {
+      "downloaded": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "widgetLoadingFailed": "فشل التحميل.",
+  "widgetContinueReading": "تابع القراءة من حيث توقفت",
+  "widgetSwipeRight": "اسحب إلى اليمين للرد والتصويت والمزيد.",
+  "widgetSwipeLeft": "اسحب إلى اليسار لعرض جميع التعليقات السابقة في التسلسل.",
+  "widgetCollapseTip": "انقر في أي موضع على تعليق لطيه. اضغط مطولًا على أي رابط لنسخه.",
+  "widgetOriginalPoster": "كاتب الموضوع",
+  "widgetCollapsed": "{newCount, plural, =0{مطوي ({hiddenCount})} other{مطوي ({hiddenCount} + {newCount} جديد)}}",
+  "@widgetCollapsed": {
+    "placeholders": {
+      "hiddenCount": {
+        "type": "int"
+      },
+      "newCount": {
+        "type": "int"
+      }
+    }
+  },
+  "widgetCommentLevel": "في المستوى {level}.",
+  "@widgetCommentLevel": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "widgetLoadPage": "تحميل الصفحة {page}",
+  "@widgetLoadPage": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      }
+    }
+  },
+  "widgetPin": "تثبيت",
+  "widgetMore": "المزيد",
+  "widgetReadMarkingDisabled": "تمييز المواضيع المقروءة معطل.",
+  "widgetUrlParseError": "T_T عفوًا... تعذر تحليل الرابط، يرجى إعادة المحاولة لاحقًا.",
+  "widgetNoComments": "لا توجد تعليقات بعد.",
+  "widgetFetchingData": "جارٍ جلب البيانات...",
+  "widgetHidden": "مخفي",
+  "widgetDead": "مستبعد",
+  "widgetBlocked": "محظور",
+  "widgetEmpty": "فارغ",
+  "screenWelcomeToHacki": "مرحبًا بك في Hacki!",
+  "screenTakeAQuickTourToSeeWhatHacki": "هل تريد جولة سريعة للتعرف على ما يمكن أن يقدمه Hacki؟",
+  "screenNo": "لا",
+  "screenYes": "نعم",
+  "screenShareAsImage": "مشاركة كصورة",
+  "screenFromHackerNews": "من Hacker News:",
+  "screenSharedFromHackiAnOpenSourceHackerNews": "تمت المشاركة من Hacki، تطبيق مفتوح المصدر لتصفح Hacker News.",
+  "screenSaveToAlbum": "حفظ في الألبوم",
+  "screenShare": "مشاركة",
+  "screenShowRichStoryTile": "عرض بطاقة موضوع غنية",
+  "screenShowParentStory": "عرض الموضوع الأصلي",
+  "screenShowSharedFromHackiBanner": "عرض شعار «تمت المشاركة من Hacki»",
+  "screenCopyLinkToHNOnSharing": "نسخ رابط HN عند المشاركة",
+  "screenTextScaling": "تكبير النص",
+  "screenImageSaved": "تم حفظ الصورة.",
+  "screenFailedToSaveImage": "فشل حفظ الصورة.",
+  "screenPostSubmitted": "تم إرسال المنشور.",
+  "screenQuitEditing": "الخروج من التحرير؟",
+  "screenCancel": "إلغاء",
+  "screenSubmit": "إرسال",
+  "screenTitle": "العنوان",
+  "screenUrl": "الرابط",
+  "screenOr": "أو",
+  "screenText": "النص",
+  "screenPins": "المثبتات",
+  "screenRemoveAllPins": "إزالة جميع المثبتات؟",
+  "screenPinnedItemsOnHackerNews": "العناصر المثبتة على Hacker News",
+  "screenNoPinsHere": "لا توجد مثبتات هنا",
+  "screenUnpin": "إلغاء التثبيت",
+  "screenYouNeedToLogInFirst": "عليك تسجيل الدخول أولًا.",
+  "screenLogIn": "تسجيل الدخول",
+  "screenFavorite": "المفضلة",
+  "screenHistory": "السجل",
+  "screenSubmitted": "المنشورات",
+  "screenSearch": "بحث",
+  "screenSettings": "الإعدادات",
+  "screenSubmittedEmpty": "ستظهر تعليقاتك ومواضيعك السابقة هنا.",
+  "screenScanThisQRCodeUsingHackiOnThe": "امسح رمز الاستجابة السريعة هذا باستخدام Hacki على الجهاز الآخر، بالنقر على «استيراد المفضلة» في شاشة الإعدادات.",
+  "screenLoadingFailed": "فشل التحميل.",
+  "screenSearchHackerNews": "البحث في Hacker News",
+  "screenReset": "إعادة ضبط",
+  "screenNewestFirst": "الأحدث أولًا",
+  "screenExactMatch": "تطابق تام",
+  "screenNothingFound": "لم يُعثر على شيء...",
+  "screenLogsCopied": "تم نسخ السجلات.",
+  "screenLogsWonTShowUpHereInDebug": "لن تظهر السجلات هنا في وضع تصحيح الأخطاء.\nيمكنك تعديل `LogUtil.logOutput()` لتفعيل ذلك.",
+  "screenHowWouldYouRateHackiSoFar": "كيف تقيّم Hacki حتى الآن؟",
+  "screenWouldYouLikeToLeaveAReview": "هل ترغب في كتابة مراجعة؟",
+  "screenWouldYouLikeToShareSomeFeedback": "هل ترغب في مشاركة بعض الملاحظات؟",
+  "screenReviewMotivation": "Hacki مجاني تمامًا ومفتوح المصدر. ملاحظاتك تحفزني على مواصلة تحسينه.",
+  "screenFeedbackMotivation": "Hacki مجاني تمامًا ومفتوح المصدر. ملاحظاتك تحفزني على مواصلة تحسينه.\n\nسيؤدي النقر على «نعم» إلى فتح صفحة Hacki على GitHub.",
+  "screenTapOnStoryTileToViewItsComments": "انقر على بطاقة الموضوع لعرض تعليقاته.",
+  "screenEmpty": "فارغ",
+  "screenOkay": "حسنًا",
+  "screenSearchOnHN": "البحث في HN",
+  "screenSearchInThread": "البحث في النقاش",
+  "screenReply": "رد",
+  "screenUpvoted": "تم التصويت إيجابيًا",
+  "screenUpvote": "تصويت إيجابي",
+  "screenDownvoted": "تم التصويت سلبيًا",
+  "screenDownvote": "تصويت سلبي",
+  "screenUnfavorite": "إزالة من المفضلة",
+  "screenFlag": "إبلاغ",
+  "screenUnblock": "إلغاء الحظر",
+  "screenBlock": "حظر",
+  "screenViewInSeparateThread": "عرض في نقاش منفصل",
+  "screenViewInBrowser": "عرض في المتصفح",
+  "screenUsername": "اسم المستخدم",
+  "screenPassword": "كلمة المرور",
+  "screenIAgreeTo": "أوافق على ",
+  "screenEndUserAgreement": "اتفاقية المستخدم النهائي",
+  "screenAncestors": "التعليقات السابقة في التسلسل:",
+  "screenSearchInThisThread": "البحث في هذا النقاش",
+  "screenByOP": "بواسطة كاتب الموضوع",
+  "screenByMe": "بواسطتي",
+  "screenNew": "جديد",
+  "screenClear": "مسح",
+  "screenTimeForBed": "حان وقت النوم",
+  "screenRemovedFromFavorites": "تمت الإزالة من المفضلة.",
+  "screenAddedToFavorites": "تمت الإضافة إلى المفضلة.",
+  "screenLinkCopied": "تم نسخ الرابط.",
+  "screenViewAllComments": "عرض جميع التعليقات",
+  "screenViewParent": "عرض التعليق الأب",
+  "screenViewRoot": "عرض أصل النقاش",
+  "screenNothingYet": "لا شيء بعد",
+  "screenAddToFavorites": "إضافة إلى المفضلة",
+  "screenGoToSettings": "الانتقال إلى الإعدادات",
+  "screenPinToHomeScreen": "تثبيت على الشاشة الرئيسية",
+  "screenEditing": "تحرير",
+  "screenQuote": "اقتباس",
+  "screenExpand": "توسيع",
+  "screenClose": "إغلاق",
+  "screenAbortEditing": "إلغاء التحرير؟",
+  "screenSend": "إرسال",
+  "screenViewThread": "عرض النقاش",
+  "screenCopyAll": "نسخ الكل",
+  "screenNoMoreRootLevelCommentBelow": "لا توجد تعليقات رئيسية أخرى في الأسفل.",
+  "screenBackToPreviousPosition": "الرجوع إلى الموضع السابق",
+  "screenForwardToNextPosition": "التقدم إلى الموضع التالي",
+  "screenYourLatest50VisitedStoriesWillShowUp": "ستظهر هنا آخر 50 موضوعًا زرتها.",
+  "screenSyncCompleted": "اكتملت المزامنة.",
+  "screenSyncFromHackerNews": "المزامنة من Hacker News",
+  "screenStory": "موضوع",
+  "screenComment": "تعليق",
+  "screenNoFavoriteStory": "لا توجد مواضيع في المفضلة.",
+  "screenNoFavoriteComment": "لا توجد تعليقات في المفضلة.",
+  "screenFavoritesEmpty": "ستظهر مواضيعك المفضلة هنا.\nستتم مزامنتها مع حسابك على Hacker News إذا كنت مسجلًا للدخول.",
+  "screenMarkAllAsRead": "وضع علامة مقروء على الكل",
+  "screenConfirm": "تأكيد",
+  "screenNumberOfComments": "عدد التعليقات",
+  "screenRemove": "إزالة",
+  "screenPoints": "النقاط",
+  "screenPinCount": "{count, plural, zero{لا توجد مثبتات} one{عنصر مثبت واحد} two{عنصران مثبتان} few{{count} عناصر مثبتة} many{{count} عنصرًا مثبتًا} other{{count} عنصر مثبت}}",
+  "@screenPinCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "screenCommentUpdated": "تم تحديث التعليق! {face}",
+  "@screenCommentUpdated": {
+    "placeholders": {
+      "face": {
+        "type": "String"
+      }
+    }
+  },
+  "screenCommentSubmitted": "تم إرسال التعليق! {face}",
+  "@screenCommentSubmitted": {
+    "placeholders": {
+      "face": {
+        "type": "String"
+      }
+    }
+  },
+  "screenInboxCount": "الوارد: {count}",
+  "@screenInboxCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "screenReplyFrom": "{time} من {author}:",
+  "@screenReplyFrom": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "author": {
+        "type": "String"
+      }
+    }
+  },
+  "screenTotalVotes": "إجمالي الأصوات: {count}",
+  "@screenTotalVotes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "screenVoteCount": "{count, plural, zero{{count} صوت} one{صوت واحد} two{صوتان} few{{count} أصوات} many{{count} صوتًا} other{{count} صوت}}",
+  "@screenVoteCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "screenReplyCount": "{count, plural, zero{{count} رد} one{رد واحد} two{ردان} few{{count} ردود} many{{count} ردًا} other{{count} رد}}",
+  "@screenReplyCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "screenLoggedIn": "تم تسجيل الدخول بنجاح! {face}",
+  "@screenLoggedIn": {
+    "placeholders": {
+      "face": {
+        "type": "String"
+      }
+    }
+  },
+  "screenResultsCount": "{count, plural, zero{لا توجد نتائج} one{نتيجة واحدة} two{نتيجتان} few{{count} نتائج} many{{count} نتيجة} other{{count} نتيجة}}",
+  "@screenResultsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "screenHackiBirthday": "يبلغ Hacki عامه الـ{years} اليوم!",
+  "@screenHackiBirthday": {
+    "placeholders": {
+      "years": {
+        "type": "int"
+      }
+    }
+  },
+  "screenAboutUser": "حول {username}",
+  "@screenAboutUser": {
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "screenAboutUserDescription": "حول {username}. {about}",
+  "@screenAboutUserDescription": {
+    "placeholders": {
+      "username": {
+        "type": "String"
+      },
+      "about": {
+        "type": "String"
+      }
+    }
+  },
+  "screenPostedByDescription": "نشره {author} {time}، {title}. {text}",
+  "@screenPostedByDescription": {
+    "placeholders": {
+      "author": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      },
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "screenKarmaComments": "{score} كارما، {count, plural, zero{{count} تعليق} one{تعليق واحد} two{تعليقان} few{{count} تعليقات} many{{count} تعليقًا} other{{count} تعليق}}",
+  "@screenKarmaComments": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "screenReplyingTo": "الرد على {author}",
+  "@screenReplyingTo": {
+    "placeholders": {
+      "author": {
+        "type": "String"
+      }
+    }
+  },
+  "screenFilteredPoints": "{operator} {count, plural, zero{{count} نقطة} one{نقطة واحدة} two{نقطتان} few{{count} نقاط} many{{count} نقطة} other{{count} نقطة}}",
+  "@screenFilteredPoints": {
+    "placeholders": {
+      "operator": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "screenFilteredComments": "{operator} {count, plural, zero{{count} تعليق} one{تعليق واحد} two{تعليقان} few{{count} تعليقات} many{{count} تعليقًا} other{{count} تعليق}}",
+  "@screenFilteredComments": {
+    "placeholders": {
+      "operator": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "screenPostedBy": "نشره {author}",
+  "@screenPostedBy": {
+    "placeholders": {
+      "author": {
+        "type": "String"
+      }
+    }
+  },
+  "screenInboxEmpty": "ستظهر هنا الردود الجديدة على تعليقاتك أو مواضيعك.",
+  "screenDateRange": "نطاق التاريخ",
+  "screenDateFrom": "من {date}",
+  "@screenDateFrom": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "screenDateFromTo": "من {start} إلى {end}",
+  "@screenDateFromTo": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "screenPastDay": "اليوم الماضي",
+  "screenPastWeek": "الأسبوع الماضي",
+  "screenPastMonth": "الشهر الماضي",
+  "screenPastYear": "العام الماضي",
+  "screenDayBefore": "− يوم",
+  "screenDayAfter": "+ يوم",
+  "screenWeekBefore": "− أسبوع",
+  "screenWeekAfter": "+ أسبوع",
+  "screenMonthBefore": "− 30 يومًا",
+  "screenMonthAfter": "+ 30 يومًا",
+  "screenYearAfter": "+ سنة واحدة",
+  "screenYearBefore": "− سنة واحدة",
+  "screenSubmitQuestion": "إرسال؟",
+  "quoteSeekLight": "ابحث عن النور",
+  "quoteCorinthians": "كورنثوس الأولى ١٣:٤–٨",
+  "quoteEverybodyMoving": "لنجعل الجميع يتحركون",
+  "quoteWalkOnWater": "امشِ على الماء",
+  "quoteSkyLimit": "لا حدود للسماء",
+  "quoteKeepDreaming": "حتى عندما تشعر بالإحباط، لا تستسلم أبدًا. الحياة بلا أحلام كالموت.",
+  "quoteEnjoy": "استمتع ما دام ذلك ممكنًا",
+  "quoteLove": "لا خوف في المحبة",
+  "quoteLife": "الحياة قصيرة، اغتنم يومك",
+  "screenPoll": "استطلاع"
+}

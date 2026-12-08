@@ -1,0 +1,1039 @@
+{
+  "@@locale": "en",
+  "settingsReorderAction": "Reorder {action}",
+  "@settingsReorderAction": {
+    "placeholders": {
+      "action": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsTitle": "Settings",
+  "settingsItemActions": "Item Actions",
+  "settingsResetItemActions": "Reset item actions",
+  "settingsPreview": "Preview",
+  "settingsLoggedOut": "Logged out successfully! {face}",
+  "@settingsLoggedOut": {
+    "placeholders": {
+      "face": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsLogOutQuestion": "Log out as {username}?",
+  "@settingsLogOutQuestion": {
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsLogOut": "Log Out",
+  "settingsLogIn": "Log In",
+  "settingsDefaultFetchMode": "Default fetch mode",
+  "settingsDefaultCommentsOrder": "Default comments order",
+  "settingsCommentsDateDisplay": "Date time display of comments",
+  "settingsDataSource": "Data source",
+  "settingsLeft": "Left",
+  "settingsRight": "Right",
+  "settingsAccentColor": "Accent Color",
+  "settingsFont": "Font",
+  "settingsTheme": "Theme",
+  "settingsFilterKeywords": "Filter Keywords",
+  "settingsExportFavorites": "Export Favorites",
+  "settingsImportFavorites": "Import Favorites",
+  "settingsClearFavorites": "Clear Favorites",
+  "settingsClearCache": "Clear Cache",
+  "settingsRestoreDefaultSettings": "Restore Default Settings",
+  "settingsLogs": "Logs",
+  "settingsResetFeatureDiscovery": "Reset Feature Discovery",
+  "settingsResetFeedbackRequest": "Reset Feedback Request",
+  "settingsResetTips": "Reset Tips",
+  "settingsFeatureRequest": "Feature Request",
+  "settingsRateHacki": "Rate Hacki : )",
+  "settingsAbout": "About",
+  "settingsDevModeEnabled": "You are a dev now.",
+  "settingsDevModeDisabled": "Dev mode disabled.",
+  "settingsCancel": "Cancel",
+  "settingsLogOutAction": "Log out",
+  "settingsLight": "Light",
+  "settingsDark": "Dark",
+  "settingsSystem": "System",
+  "settingsRestoreDefaultSettingsTitle": "Restore default settings?",
+  "settingsRestoreDefaultSettingsBody": "Your existing settings will be wiped out.",
+  "settingsDefaultsRestored": "Default settings restored.",
+  "settingsYes": "Yes",
+  "settingsClearCacheTitle": "Clear cache?",
+  "settingsClearCacheBody": "Clear all cached images, stories and comments.",
+  "settingsCacheCleared": "Cache cleared!",
+  "settingsDeveloper": "Developer",
+  "settingsSourceCode": "Source code",
+  "settingsLikeThisApp": "Like this app?",
+  "settingsMusic": "Music I listen to",
+  "settingsPrivacyPolicy": "Privacy policy",
+  "settingsReportIssue": "Report issue",
+  "settingsEmail": "Email",
+  "settingsAddKeyword": "Add keyword",
+  "settingsOkay": "Okay",
+  "settingsConfirm": "Confirm",
+  "settingsQrCode": "QR Code",
+  "settingsFromFile": "From File",
+  "settingsCouldNotReadFile": "Could not read file.",
+  "settingsFavoritesImported": "Favorites imported successfully.",
+  "settingsNoFavorites": "You don't have any favorite item.",
+  "settingsFavoriteIdsCopied": "Ids of favorites have been copied to clipboard.",
+  "settingsRemoveFavoritesTitle": "Remove all favorites?",
+  "settingsRemoveFavoritesBody": "This will not affect favorites saved in your Hacker News account.",
+  "settingsFavoritesRemoved": "All favorites have been removed.",
+  "settingsBugReportBody": "Please describe how to reproduce the bug or what you did before the bug occurred:",
+  "settingsBugReportSubject": "Found a bug in Hacki",
+  "settingsFilterKeywordsHelp": "Stories or comments containing these keywords will be hidden.",
+  "settingsProxyPortError": "Enter a port from 1 to {maxPort}.",
+  "@settingsProxyPortError": {
+    "placeholders": {
+      "maxPort": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsProxyApplied": "Connections now go through {address}.",
+  "@settingsProxyApplied": {
+    "placeholders": {
+      "address": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsProxyAppliedExceptWebViews": "Connections now go through {address}, except for web views, which can't use a proxy on this device.",
+  "@settingsProxyAppliedExceptWebViews": {
+    "placeholders": {
+      "address": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsProxy": "Proxy",
+  "settingsUseProxy": "Use Proxy",
+  "settingsProxyHost": "Host",
+  "settingsProxyPort": "Port",
+  "settingsSave": "Save",
+  "settingsProxyHostError": "Enter a host name or an IP address.",
+  "settingsProxyOff": "Proxy is off.",
+  "settingsProxyHelp": "HTTP proxy for every connection Hacki makes, web views included. There is no fallback: if the proxy can't be reached, nothing loads. Links opened in a browser use the connection of that browser.",
+  "settingsOfflineMode": "Offline Mode",
+  "settingsOfflineModeActivated": "Offline mode activated.",
+  "settingsOfflineModeDeactivated": "Offline mode deactivated.",
+  "settingsDefaultTabBar": "Default tab bar",
+  "settingsDownloadStoriesHelp": "Download latest stories that have at least one comment for offline reading. (Please keep Hacki in the foreground while downloading.)",
+  "settingsDownloadingStories": "Downloading stories ({downloaded}/{total})",
+  "@settingsDownloadingStories": {
+    "placeholders": {
+      "downloaded": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsStoriesDownloaded": "{count, plural, one{1 story downloaded.} other{{count} stories downloaded.}}",
+  "@settingsStoriesDownloaded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsLastDownloaded": "Last downloaded at {dateTime}",
+  "@settingsLastDownloaded": {
+    "placeholders": {
+      "dateTime": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsDownloadStories": "Download Stories",
+  "settingsDownloadCountQuestion": "How many stories do you want to download?",
+  "settingsDownloadPagesTitle": "Download web pages as well?",
+  "settingsDownloadPagesBody": "It will take longer time.",
+  "settingsNo": "No",
+  "settingsTextScaleFactor": "Text scale factor: {label}",
+  "@settingsTextScaleFactor": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsSystemDefault": "system default",
+  "settingsCustomizeItemActions": "Customize item actions",
+  "settingsLeadingSlideAction": "Leading slide action",
+  "settingsSwapSlidePanes": "Swap leading and trailing panes",
+  "settingsTrailingSlideAction": "Trailing slide action",
+  "settingsLanguage": "Language",
+  "settingsFollowSystem": "System default (phone language)",
+  "modelDevModeTitle": "Dev Mode",
+  "modelSkipButtonsPreferenceTitle": "Skip Buttons",
+  "modelSkipButtonsPreferenceSubtitle": "show floating buttons on the thread screen to navigate to the previous or next root comment.",
+  "modelHistoryButtonsPreferenceTitle": "Back and Forward Buttons",
+  "modelHistoryButtonsPreferenceSubtitle": "show floating buttons on the thread screen to go back or forward between the positions you jumped from.",
+  "modelCombineHistoryButtonsPreferenceTitle": "Combine Navigation Buttons",
+  "modelCombineHistoryButtonsPreferenceSubtitle": "keep the back and forward buttons together with the skip buttons. If disabled, they can be dragged around on their own.",
+  "modelSkipButtonsIgnoreCollapsedCommentsPreferenceTitle": "Skip over Collapsed Comments",
+  "modelSkipButtonsIgnoreCollapsedCommentsPreferenceSubtitle": "skip over collapsed comments during navigation.",
+  "modelSplitViewPreferenceTitle": "Split View",
+  "modelSplitViewPreferenceSubtitle": "enable split view on large screen. Relaunch the app to see effect.",
+  "modelEyeCandyPreferenceTitle": "Eye Candy",
+  "modelEyeCandyPreferenceSubtitle": "get everybody moving.",
+  "modelHackerNewsThemePreferenceTitle": "Hacker News Theme",
+  "modelHackerNewsThemePreferenceSubtitle": "experimental.",
+  "modelSwipeGesturePreferenceTitle": "Swipe Gesture for Switching Tabs",
+  "modelSwipeGesturePreferenceSubtitle": "enable swipe gesture for switching between tabs. If enabled, long press on Story tile to trigger the action menu and double tap to open the URL (if rich tile is disabled).",
+  "modelNotificationModePreferenceTitle": "Notification on New Reply",
+  "modelNotificationModePreferenceSubtitle": "Hacki scans for new replies to your 15 most recent comments or stories every 5 minutes while the app is running in the foreground.",
+  "modelCollapseModePreferenceTitle": "Tap Anywhere to Collapse",
+  "modelCollapseModePreferenceSubtitle": "if disabled, tap on the top of comment tile to collapse.",
+  "modelIndexedStoryTilePreferenceTitle": "Indexed Story Tile",
+  "modelIndexedStoryTilePreferenceSubtitle": "show index on story tile.",
+  "modelRichStoryTilePreferenceTitle": "Rich Story Tile",
+  "modelRichStoryTilePreferenceSubtitle": "show web preview on story tile.",
+  "modelPreviewImageAlignmentPreferenceTitle": "Image Alignment",
+  "modelExpandTileForLongerTextPreferenceTitle": "Expand Tile for Longer Text",
+  "modelExpandTileForLongerTextPreferenceSubtitle": "more space for more text on rich story tile.",
+  "modelRichStoryTileImageDisplayPreferenceTitle": "Show Preview Image",
+  "modelRichStoryTileImageDisplayPreferenceSubtitle": "show preview image on rich story tile.",
+  "modelFaviconModePreferenceTitle": "Show Favicon",
+  "modelFaviconModePreferenceSubtitle": "show favicon on simple story tile.",
+  "modelMetadataModePreferenceTitle": "Show Metadata",
+  "modelMetadataModePreferenceSubtitle": "show number of comments and post date on story tile.",
+  "modelStoryUrlModePreferenceTitle": "Show URL",
+  "modelStoryUrlModePreferenceSubtitle": "show URL on story tile.",
+  "modelDividerPreferenceTitle": "Divider",
+  "modelDividerPreferenceSubtitle": "show divider between story tiles.",
+  "modelReaderModePreferenceTitle": "Safari Reader",
+  "modelReaderModePreferenceSubtitle": "enter reader mode in Safari directly when it is available.",
+  "modelMarkReadStoriesModePreferenceTitle": "Gray Out Read Stories",
+  "modelMarkReadStoriesModePreferenceSubtitle": "grey out stories you have read.",
+  "modelHideStoryInsteadOfMarkingGrayTitle": "Hide Read Stories",
+  "modelHideStoryInsteadOfMarkingGraySubtitle": "swipe left on story tile or tap on the trash can icon to hide the story instead of marking it gray.",
+  "modelManualPaginationPreferenceTitle": "Manual Pagination",
+  "modelManualPaginationPreferenceSubtitle": "so you can get stuff done.",
+  "modelPersistCollapseStateAcrossSessionsTitle": "Persist Collapse State",
+  "modelPersistCollapseStateAcrossSessionsSubtitle": "persist collapse state of comments upon leaving the app.",
+  "modelPreserveCollapseStateAfterScreenExitTitle": "Preserve Collapse State",
+  "modelPreserveCollapseStateAfterScreenExitSubtitle": "preserve collapse state of comments upon leaving a thread.",
+  "modelCompactCollapsedTileTitle": "Hide Preview on Collapse",
+  "modelCompactCollapsedTileSubtitle": "no preview text for collapsed comments.",
+  "modelHighlightNewCommentsTitle": "Highlight New Comments",
+  "modelHighlightNewCommentsSubtitle": "highlight new comments since your last visit.",
+  "modelCustomTabPreferenceTitle": "Use Custom Tabs",
+  "modelCustomTabPreferenceSubtitle": "use Custom tabs for URLs. If disabled, default browser is used instead.",
+  "modelWebViewBottomSheetPreferenceTitle": "Web View Bottom Sheet",
+  "modelWebViewBottomSheetPreferenceSubtitle": "display story's URL in a draggable bottom sheet. (experimental)",
+  "modelTrueDarkModePreferenceTitle": "True Dark Mode",
+  "modelTrueDarkModePreferenceSubtitle": "real dark.",
+  "modelDynamicColorPreferenceTitle": "Dynamic Colors",
+  "modelDynamicColorPreferenceSubtitle": "wallpaper colors.",
+  "modelHapticFeedbackPreferenceTitle": "Haptic Feedback",
+  "modelFetchModePreferenceTitle": "Default fetch mode",
+  "modelCommentsOrderPreferenceTitle": "Default comments order",
+  "modelFontPreferenceTitle": "Default font",
+  "modelFontSizePreferenceTitle": "Default font size",
+  "modelTabOrderPreferenceTitle": "Tab order",
+  "modelStoryMarkingModePreferenceTitle": "Mark as Read on",
+  "modelAppColorPreferenceTitle": "Accent Color",
+  "modelTextScaleFactorPreferenceTitle": "Default text scale factor",
+  "modelDateFormatPreferenceTitle": "Date Format",
+  "modelHackerNewsDataSourcePreferenceTitle": "Date Source",
+  "modelLeadingActionPreferenceTitle": "Leading slide action",
+  "modelSecondaryActionPreferenceTitle": "Secondary slide action",
+  "modelTrailingActionPreferenceTitle": "Trailing slide action",
+  "modelSwappedSlidePanesPreferenceTitle": "Swap slidable panes",
+  "modelItemMenuActionsPreferenceTitle": "Item Menu Actions",
+  "modelThreadSection": "Thread",
+  "modelThreadNavigationSection": "Thread Navigation",
+  "modelLookAndFeelSection": "Look And Feel",
+  "modelEnablePreference": "enable {preference}",
+  "@modelEnablePreference": {
+    "placeholders": {
+      "preference": {
+        "type": "String"
+      }
+    }
+  },
+  "modelDisablePreference": "disable {preference}",
+  "@modelDisablePreference": {
+    "placeholders": {
+      "preference": {
+        "type": "String"
+      }
+    }
+  },
+  "modelDependencyList": "{previous} and {next}",
+  "@modelDependencyList": {
+    "placeholders": {
+      "previous": {
+        "type": "String"
+      },
+      "next": {
+        "type": "String"
+      }
+    }
+  },
+  "modelDependencyRequirement": "Please {dependencies} first.",
+  "@modelDependencyRequirement": {
+    "placeholders": {
+      "dependencies": {
+        "type": "String"
+      }
+    }
+  },
+  "modelExportDestinationQrCode": "QR code",
+  "modelExportDestinationClipBoard": "ClipBoard",
+  "modelFontSizeSmall": "Small",
+  "modelFontSizeRegular": "Regular",
+  "modelFontSizeLarge": "Large",
+  "modelFontSizeXlarge": "XLarge",
+  "modelFontSizeXxlarge": "XXLarge",
+  "modelStoryMarkingModeScrollPast": "scrolling past",
+  "modelStoryMarkingModeTap": "tapping",
+  "modelStoryMarkingModeScrollPastOrTap": "scrolling past or tapping",
+  "modelStoryMarkingModeSwipeGestureOnly": "swipe gesture only",
+  "modelCommentsOrderNatural": "Natural",
+  "modelCommentsOrderNewestFirst": "Newest first",
+  "modelCommentsOrderOldestFirst": "Oldest first",
+  "modelFetchModeLazy": "Lazy",
+  "modelFetchModeEager": "Eager",
+  "modelSlideActionUpvote": "Upvote",
+  "modelSlideActionDownvote": "Downvote",
+  "modelSlideActionTimeMachine": "Time Machine",
+  "modelSlideActionGoToParent": "Go To Parent",
+  "modelSlideActionViewProfile": "View Profile",
+  "modelSlideActionSearchOnHackerNews": "Search on HN",
+  "modelSlideActionSearchInThread": "Search in Thread",
+  "modelSlideActionFavorite": "Favorite",
+  "modelSlideActionShare": "Share",
+  "modelSlideActionViewInBrowser": "View in Browser",
+  "modelSlideActionReply": "Reply",
+  "modelSlideActionViewInSeparateThread": "View In Separate Thread",
+  "modelSlideActionGoToRoot": " Go To Root",
+  "modelHackerNewsDataSourceApi": "API",
+  "modelHackerNewsDataSourceWeb": "Web",
+  "modelMaxOfflineStoriesCountAll": "All",
+  "modelItemMenuActionViewProfile": "View Profile",
+  "modelItemMenuActionSearchOnHackerNews": "Search on HN",
+  "modelItemMenuActionSearchInThread": "Search in thread",
+  "modelItemMenuActionReply": "Reply",
+  "modelItemMenuActionUpvote": "Upvote",
+  "modelItemMenuActionDownvote": "Downvote",
+  "modelItemMenuActionFavorite": "Favorite",
+  "modelItemMenuActionShare": "Share",
+  "modelItemMenuActionFlag": "Flag",
+  "modelItemMenuActionBlock": "Block",
+  "modelItemMenuActionViewInSeparateThread": "View In Separate Thread",
+  "modelItemMenuActionViewInBrowser": "View in Browser",
+  "modelStoryTypeTop": "TOP",
+  "modelStoryTypeBest": "BEST",
+  "modelStoryTypeLatest": "NEW",
+  "modelStoryTypeAsk": "ASK",
+  "modelStoryTypeShow": "SHOW",
+  "modelFeatureAddStoryToFavListTitle": "Fav a Story",
+  "modelFeatureSettingsShortcutOnItemScreenTitle": "Go to Settings",
+  "modelFeatureLoginTitle": "Log in for more",
+  "modelFeaturePinToTopTitle": "Pin a Thread",
+  "modelFeatureJumpUpButtonTitle": "Shortcut",
+  "modelFeatureJumpDownButtonTitle": "Shortcut",
+  "modelFeatureSearchInThreadTitle": "Search in Thread",
+  "modelFeatureAddStoryToFavListDescription": "Add it to your favorites.",
+  "modelFeatureSettingsShortcutOnItemScreenDescription": "Tap to adjust thread appearance in Settings.",
+  "modelFeatureLoginDescription": "Log in with your Hacker News account to view your past stories and comments and receive in-app notifications when someone replies to them.",
+  "modelFeaturePinToTopDescription": "Save this story or comment thread to Pins on your home screen.",
+  "modelFeatureJumpUpButtonDescription": "Tap this button to go to the previous root-level comment.\n\nLong press to jump to the beginning of the thread.\n\nDrag to move the button around.",
+  "modelFeatureJumpDownButtonDescription": "Tap this button to go to the next root-level comment.\n\nLong press to jump to the end of the thread.\n\nDrag to move the button around.",
+  "modelFeatureSearchInThreadDescription": "Search for comments in this thread.",
+  "modelUserDescription": "{karma} karma, created on {date}",
+  "@modelUserDescription": {
+    "placeholders": {
+      "karma": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "modelYearsAgo": "{count, plural, one{1 year ago} other{{count} years ago}}",
+  "@modelYearsAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "modelMonthsAgo": "{count, plural, one{1 month ago} other{{count} months ago}}",
+  "@modelMonthsAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "modelDaysAgo": "{count, plural, one{1 day ago} other{{count} days ago}}",
+  "@modelDaysAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "modelHoursAgo": "{count, plural, one{1 hour ago} other{{count} hours ago}}",
+  "@modelHoursAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "modelMinutesAgo": "{count, plural, one{1 minute ago} other{{count} minutes ago}}",
+  "@modelMinutesAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "modelSecondsAgo": "{count, plural, one{1 second ago} other{{count} seconds ago}}",
+  "@modelSecondsAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "modelHoursAgoShort": "{count} hr ago",
+  "@modelHoursAgoShort": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "modelMinutesAgoShort": "{count} min ago",
+  "@modelMinutesAgoShort": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "modelSecondsAgoShort": "{count} sec ago",
+  "@modelSecondsAgoShort": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "modelJustNow": "just now",
+  "modelHackerNewsGuidelines": "Hacker News Guidelines",
+  "modelStoryMetadata": "{score, plural, one{1 pt} other{{score} pts}} / {comments, plural, one{1 cmt} other{{comments} cmts}} / {author} / {time}",
+  "@modelStoryMetadata": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      },
+      "comments": {
+        "type": "int"
+      },
+      "author": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "modelStoryScreenReader": "{title}, at {url}, by {author} {time}. This story has {score, plural, one{1 point} other{{score} points}} and {comments, plural, one{1 comment} other{{comments} comments}}.",
+  "@modelStoryScreenReader": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "url": {
+        "type": "String"
+      },
+      "author": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      },
+      "score": {
+        "type": "int"
+      },
+      "comments": {
+        "type": "int"
+      }
+    }
+  },
+  "modelStorySimpleMetadata": "{score, plural, one{1 point} other{{score} points}} {comments, plural, one{1 comment} other{{comments} comments}} {time}",
+  "@modelStorySimpleMetadata": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      },
+      "comments": {
+        "type": "int"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "modelCommentMetadata": "by {author} {time}",
+  "@modelCommentMetadata": {
+    "placeholders": {
+      "author": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "modelRateLimited": "Rate limited ({statusCode})...",
+  "@modelRateLimited": {
+    "placeholders": {
+      "statusCode": {
+        "type": "String"
+      }
+    }
+  },
+  "modelRateLimitedFallback": "Rate limited ({statusCode}), fetching from API instead...",
+  "@modelRateLimitedFallback": {
+    "placeholders": {
+      "statusCode": {
+        "type": "String"
+      }
+    }
+  },
+  "modelTooManyRequests": "Too many requests (429), retry after {retryAfter}, fetching from API instead...",
+  "@modelTooManyRequests": {
+    "placeholders": {
+      "retryAfter": {
+        "type": "String"
+      }
+    }
+  },
+  "modelParsingFailure": "Possible parsing failure for item with id {itemId}...",
+  "@modelParsingFailure": {
+    "placeholders": {
+      "itemId": {
+        "type": "int"
+      }
+    }
+  },
+  "modelGenericError": "Something went wrong...",
+  "modelTip1": "Swipe right on story title to vote or share",
+  "modelTip2": "Long press on story title to copy its article URL",
+  "modelTip3": "Long press on any link in comment or story to copy",
+  "modelTip4": "Long press and select text in comment to search on HN",
+  "modelTip5": "Text preview on collapsed comment can be turned off in settings",
+  "modelTip6": "Use lazy fetching to fetch only the root level comments",
+  "modelTip7": "Turn on True Dark Mode in settings to use black background",
+  "modelTip8": "Download stories in settings to read stories offline",
+  "modelTip9": "Open any Hacker News links in Hacki via the system share menu",
+  "modelTip10": "Swipe right on a comment and tap the dots icon to search for the poster within the thread or across HN",
+  "modelTip11": "Disabling `Mark Read Stories` in settings will clear your existing read history",
+  "modelTip12": "What's beyond the universe?",
+  "modelErrorMessage": "Something went wrong...{face}",
+  "@modelErrorMessage": {
+    "placeholders": {
+      "face": {
+        "type": "String"
+      }
+    }
+  },
+  "modelLoginErrorMessage": "Failed to log in {face}, this could happen if your account requires a CAPTCHA, please try logging in inside a browser to see if this is the case, if so, you may try logging in here again later after CAPTCHA is no longer needed.",
+  "@modelLoginErrorMessage": {
+    "placeholders": {
+      "face": {
+        "type": "String"
+      }
+    }
+  },
+  "modelSnackStoryPinned": "Added to Pins.",
+  "modelSnackStoryUnpinned": "Removed from Pins.",
+  "modelSnackNotLoggedInNoVoting": "Not logged in, no voting! (;｀O´)o",
+  "modelSnackNoVotingOnYourOwnComment": "No voting on your own post! (;｀O´)o",
+  "modelSnackKarmalyBroke": "You can't downvote because you are karmaly broke.",
+  "modelSnackVoteSubmitted": "Vote submitted.",
+  "modelSnackVoteCanceled": "Vote canceled.",
+  "modelLanguage": "Language",
+  "modelAuxRemovedFavorite": "Removed from favorites.",
+  "modelAuxAddedFavorite": "Added to favorites.",
+  "modelAuxShareImage": "Share as image",
+  "modelAuxArticleLink": "Link to article",
+  "modelAuxHnLink": "Link to HN",
+  "modelAuxFlagComment": "Flag this comment?",
+  "modelAuxCancel": "Cancel",
+  "modelAuxYes": "Yes",
+  "modelAuxCommentFlagged": "Comment flagged!",
+  "modelAuxFlagCommentBy": "Flag this comment posted by {author}?",
+  "@modelAuxFlagCommentBy": {
+    "placeholders": {
+      "author": {
+        "type": "String"
+      }
+    }
+  },
+  "modelAuxUnblockUser": "Unblock this user?",
+  "modelAuxBlockUser": "Block this user?",
+  "modelAuxUnblockUserExplanation": "Do you want to unblock {author} and display comments posted by this user?",
+  "@modelAuxUnblockUserExplanation": {
+    "placeholders": {
+      "author": {
+        "type": "String"
+      }
+    }
+  },
+  "modelAuxBlockUserExplanation": "Do you want to block {author} and hide comments posted by this user?",
+  "@modelAuxBlockUserExplanation": {
+    "placeholders": {
+      "author": {
+        "type": "String"
+      }
+    }
+  },
+  "modelAuxUserUnblocked": "User unblocked!",
+  "modelAuxUserBlocked": "User blocked!",
+  "modelAuxSeePins": "See all pins",
+  "modelAuxSearchHn": "Search HN",
+  "modelAuxWikipedia": "Wikipedia",
+  "modelAuxWiktionary": "Wiktionary",
+  "modelAuxAbortDownload": "Abort downloading?",
+  "modelAuxDownloadCompleted": "Download completed",
+  "modelAuxDownloadNice": "Noooice!",
+  "modelAuxNo": "No",
+  "modelAuxCommentsFetched": "{count, plural, =1{1 new comment fetched.} other{{count} new comments fetched.}}",
+  "@modelAuxCommentsFetched": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "modelAuxSearch": "Search",
+  "modelAuxNewReply": "You have a new reply! {face}",
+  "@modelAuxNewReply": {
+    "placeholders": {
+      "face": {
+        "type": "String"
+      }
+    }
+  },
+  "modelAuxNoComment": "no comment yet",
+  "modelAuxDownloadTimeout": "Download timed out.",
+  "modelAuxDownloadFailed": "Web page not available.",
+  "widgetLinkCopied": "Link copied.",
+  "widgetOfflineMessage": "You are currently in offline mode.",
+  "widgetOfflineWithExit": "You are currently in offline mode. Exit to fetch latest stories.",
+  "widgetCancel": "Cancel",
+  "widgetExitOffline": "Exit offline mode?",
+  "widgetYes": "Yes",
+  "widgetExit": "Exit",
+  "widgetDismissHint": "Tap anywhere inside to dismiss",
+  "widgetDeleted": "deleted",
+  "widgetTips": "Tips",
+  "widgetDismiss": "Dismiss",
+  "widgetThreadTip": "When you find yourself too deep in a thread, you can swipe left on a comment to see all its ancestors including the root story (or comment).",
+  "widgetLooksGood": "LGTM",
+  "widgetShareTip": "You can select text in the comment before tapping on Share button and the text will be highlighted in the resulting screenshot.",
+  "widgetInteresting": "Interesting",
+  "widgetDownloadingStories": "Downloading stories ({downloaded}/{total})",
+  "@widgetDownloadingStories": {
+    "placeholders": {
+      "downloaded": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "widgetLoadingFailed": "loading failed.",
+  "widgetContinueReading": "Pick up where you left off",
+  "widgetSwipeRight": "Swipe right to reply, vote, and more.",
+  "widgetSwipeLeft": "Swipe left to view all ancestor comments.",
+  "widgetCollapseTip": "Tap anywhere on a comment to collapse it. Long press any link to copy it.",
+  "widgetOriginalPoster": "OP",
+  "widgetCollapsed": "{newCount, plural, =0 {collapsed ({hiddenCount})} other {collapsed ({hiddenCount} + {newCount} new)}}",
+  "@widgetCollapsed": {
+    "placeholders": {
+      "hiddenCount": {
+        "type": "int"
+      },
+      "newCount": {
+        "type": "int"
+      }
+    }
+  },
+  "widgetCommentLevel": "At level {level}.",
+  "@widgetCommentLevel": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "widgetLoadPage": "Load Page {page}",
+  "@widgetLoadPage": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      }
+    }
+  },
+  "widgetPin": "Pin",
+  "widgetMore": "More",
+  "widgetReadMarkingDisabled": "Read story marking is disabled.",
+  "widgetUrlParseError": "T_T Oops... Unable to parse the URL, please try again later.",
+  "widgetNoComments": "no comment yet.",
+  "widgetFetchingData": "Fetching data...",
+  "widgetHidden": "hidden",
+  "widgetDead": "dead",
+  "widgetBlocked": "blocked",
+  "widgetEmpty": "empty",
+  "screenWelcomeToHacki": "Welcome to Hacki!",
+  "screenTakeAQuickTourToSeeWhatHacki": "Take a quick tour to see what Hacki can do?",
+  "screenNo": "No",
+  "screenYes": "Yes",
+  "screenShareAsImage": "Share as image",
+  "screenFromHackerNews": "From Hacker News:",
+  "screenSharedFromHackiAnOpenSourceHackerNews": "Shared from Hacki, an open-source Hacker News client.",
+  "screenSaveToAlbum": "Save to album",
+  "screenShare": "Share",
+  "screenShowRichStoryTile": "Show Rich Story Tile",
+  "screenShowParentStory": "Show Parent Story",
+  "screenShowSharedFromHackiBanner": "Show Shared from Hacki Banner",
+  "screenCopyLinkToHNOnSharing": "Copy Link to HN on Sharing",
+  "screenTextScaling": "Text Scaling",
+  "screenImageSaved": "Image saved.",
+  "screenFailedToSaveImage": "Failed to save image.",
+  "screenPostSubmitted": "Post submitted.",
+  "screenQuitEditing": "Quit editing?",
+  "screenCancel": "Cancel",
+  "screenSubmit": "Submit",
+  "screenTitle": "Title",
+  "screenUrl": "Url",
+  "screenOr": "or",
+  "screenText": "Text",
+  "screenPins": "Pins",
+  "screenRemoveAllPins": "Remove all pins?",
+  "screenPinnedItemsOnHackerNews": "Pinned Items on Hacker News",
+  "screenNoPinsHere": "No pins here",
+  "screenUnpin": "Unpin",
+  "screenYouNeedToLogInFirst": "You need to log in first.",
+  "screenLogIn": "Log in",
+  "screenFavorite": "Favorite",
+  "screenHistory": "History",
+  "screenSubmitted": "Submitted",
+  "screenSearch": "Search",
+  "screenSettings": "Settings",
+  "screenSubmittedEmpty": "Your past comments and stories will show up here.",
+  "screenScanThisQRCodeUsingHackiOnThe": "Scan this QR code using Hacki on the other device by tapping on Import Favorites on Settings screen.",
+  "screenLoadingFailed": "loading failed.",
+  "screenSearchHackerNews": "Search Hacker News",
+  "screenReset": "reset",
+  "screenNewestFirst": "newest first",
+  "screenExactMatch": "exact match",
+  "screenNothingFound": "Nothing found...",
+  "screenLogsCopied": "Logs copied.",
+  "screenLogsWonTShowUpHereInDebug": "Logs won't show up here in debug mode.\nYou can modify `LogUtil.logOutput()` to enable it.",
+  "screenHowWouldYouRateHackiSoFar": "How would you rate Hacki so far?",
+  "screenWouldYouLikeToLeaveAReview": "Would you like to leave a review?",
+  "screenWouldYouLikeToShareSomeFeedback": "Would you like to share some feedback?",
+  "screenReviewMotivation": "Hacki is completely free and open source. Your feedback keeps me motivated to make it even better.",
+  "screenFeedbackMotivation": "Hacki is completely free and open source. Your feedback keeps me motivated to make it even better.\n\nTapping YES will take you to Hacki's GitHub page.",
+  "screenTapOnStoryTileToViewItsComments": "Tap on story tile to view its comments.",
+  "screenEmpty": "empty",
+  "screenOkay": "Okay",
+  "screenSearchOnHN": "Search on HN",
+  "screenSearchInThread": "Search in thread",
+  "screenReply": "Reply",
+  "screenUpvoted": "Upvoted",
+  "screenUpvote": "Upvote",
+  "screenDownvoted": "Downvoted",
+  "screenDownvote": "Downvote",
+  "screenUnfavorite": "Unfavorite",
+  "screenFlag": "Flag",
+  "screenUnblock": "Unblock",
+  "screenBlock": "Block",
+  "screenViewInSeparateThread": "View In Separate Thread",
+  "screenViewInBrowser": "View in Browser",
+  "screenUsername": "Username",
+  "screenPassword": "Password",
+  "screenIAgreeTo": "I agree to ",
+  "screenEndUserAgreement": "End User Agreement",
+  "screenAncestors": "Ancestors:",
+  "screenSearchInThisThread": "Search in this thread",
+  "screenByOP": "by OP",
+  "screenByMe": "by me",
+  "screenNew": "new",
+  "screenClear": "Clear",
+  "screenTimeForBed": "Time for bed",
+  "screenRemovedFromFavorites": "Removed from favorites.",
+  "screenAddedToFavorites": "Added to favorites.",
+  "screenLinkCopied": "Link copied.",
+  "screenViewAllComments": "View all comments",
+  "screenViewParent": "View Parent",
+  "screenViewRoot": "View Root",
+  "screenNothingYet": "Nothing yet",
+  "screenAddToFavorites": "Add to favorites",
+  "screenGoToSettings": "Go to settings",
+  "screenPinToHomeScreen": "Pin to home screen",
+  "screenEditing": "Editing",
+  "screenQuote": "quote",
+  "screenExpand": "expand",
+  "screenClose": "close",
+  "screenAbortEditing": "Abort editing?",
+  "screenSend": "send",
+  "screenViewThread": "View thread",
+  "screenCopyAll": "Copy all",
+  "screenNoMoreRootLevelCommentBelow": "No more root level comment below.",
+  "screenBackToPreviousPosition": "Back to previous position",
+  "screenForwardToNextPosition": "Forward to next position",
+  "screenYourLatest50VisitedStoriesWillShowUp": "Your latest 50 visited stories will show up here.",
+  "screenSyncCompleted": "Sync completed.",
+  "screenSyncFromHackerNews": "Sync from Hacker News",
+  "screenStory": "Story",
+  "screenComment": "Comment",
+  "screenNoFavoriteStory": "No favorite story.",
+  "screenNoFavoriteComment": "No favorite comment.",
+  "screenFavoritesEmpty": "Your favorite stories will show up here.\nThey will be synced to your Hacker News account if you are logged in.",
+  "screenMarkAllAsRead": "Mark all as read",
+  "screenConfirm": "Confirm",
+  "screenNumberOfComments": "Number of comments",
+  "screenRemove": "Remove",
+  "screenPoints": "Points",
+  "screenPinCount": "{count, plural, one{{count} Pin} other{{count} Pins}}",
+  "@screenPinCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "screenCommentUpdated": "Comment updated! {face}",
+  "@screenCommentUpdated": {
+    "placeholders": {
+      "face": {
+        "type": "String"
+      }
+    }
+  },
+  "screenCommentSubmitted": "Comment submitted! {face}",
+  "@screenCommentSubmitted": {
+    "placeholders": {
+      "face": {
+        "type": "String"
+      }
+    }
+  },
+  "screenInboxCount": "Inbox: {count}",
+  "@screenInboxCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "screenReplyFrom": "{time} from {author}:",
+  "@screenReplyFrom": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "author": {
+        "type": "String"
+      }
+    }
+  },
+  "screenTotalVotes": "Total votes: {count}",
+  "@screenTotalVotes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "screenVoteCount": "{count, plural, one{{count} vote} other{{count} votes}}",
+  "@screenVoteCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "screenReplyCount": "{count, plural, one{{count} reply} other{{count} replies}}",
+  "@screenReplyCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "screenLoggedIn": "Logged in successfully! {face}",
+  "@screenLoggedIn": {
+    "placeholders": {
+      "face": {
+        "type": "String"
+      }
+    }
+  },
+  "screenResultsCount": "{count, plural, one{{count} result} other{{count} results}}",
+  "@screenResultsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "screenHackiBirthday": "Hacki turns {years} today!",
+  "@screenHackiBirthday": {
+    "placeholders": {
+      "years": {
+        "type": "int"
+      }
+    }
+  },
+  "screenAboutUser": "About {username}",
+  "@screenAboutUser": {
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "screenAboutUserDescription": "About {username}. {about}",
+  "@screenAboutUserDescription": {
+    "placeholders": {
+      "username": {
+        "type": "String"
+      },
+      "about": {
+        "type": "String"
+      }
+    }
+  },
+  "screenPostedByDescription": "Posted by {author} {time}, {title}. {text}",
+  "@screenPostedByDescription": {
+    "placeholders": {
+      "author": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      },
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "screenKarmaComments": "{score} karma, {count, plural, one{{count} comment} other{{count} comments}}",
+  "@screenKarmaComments": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "screenReplyingTo": "Replying to {author}",
+  "@screenReplyingTo": {
+    "placeholders": {
+      "author": {
+        "type": "String"
+      }
+    }
+  },
+  "screenFilteredPoints": "{operator} {count, plural, one{{count} point} other{{count} points}}",
+  "@screenFilteredPoints": {
+    "placeholders": {
+      "operator": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "screenFilteredComments": "{operator} {count, plural, one{{count} comment} other{{count} comments}}",
+  "@screenFilteredComments": {
+    "placeholders": {
+      "operator": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "screenPostedBy": "Posted by {author}",
+  "@screenPostedBy": {
+    "placeholders": {
+      "author": {
+        "type": "String"
+      }
+    }
+  },
+  "screenInboxEmpty": "New replies to your comments or stories will show up here.",
+  "screenDateRange": "Date range",
+  "screenDateFrom": "From {date}",
+  "@screenDateFrom": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "screenDateFromTo": "From {start} to {end}",
+  "@screenDateFromTo": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "screenPastDay": "Past day",
+  "screenPastWeek": "Past week",
+  "screenPastMonth": "Past month",
+  "screenPastYear": "Past year",
+  "screenDayBefore": "− day",
+  "screenDayAfter": "+ day",
+  "screenWeekBefore": "− week",
+  "screenWeekAfter": "+ week",
+  "screenMonthBefore": "− 30 days",
+  "screenMonthAfter": "+ 30 days",
+  "screenYearAfter": "+ 1 year",
+  "screenYearBefore": "− 1 year",
+  "screenSubmitQuestion": "Submit?",
+  "quoteSeekLight": "Seek The Light",
+  "quoteCorinthians": "1 Corinthians 13:4–8",
+  "quoteEverybodyMoving": "Get Everybody Moving",
+  "quoteWalkOnWater": "WALK ON WATER",
+  "quoteSkyLimit": "The sky has no limits",
+  "quoteKeepDreaming": "Even when discouraged, never give up. Without dreams, life is like death.",
+  "quoteEnjoy": "Enjoy it while it lasts",
+  "quoteLove": "There is no fear in love",
+  "quoteLife": "Life is too short, seize the day",
+  "screenPoll": "Poll"
+}

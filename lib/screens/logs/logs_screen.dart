@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:hacki/extensions/context_extension.dart';
+import 'package:hacki/l10n/l10n.dart';
 import 'package:hacki/styles/styles.dart';
 import 'package:hacki/utils/haptic_feedback_utils.dart';
 import 'package:hacki/utils/log_utils.dart';
@@ -57,7 +58,7 @@ class _LogsScreenState extends State<LogsScreen> {
               Clipboard.setData(
                 ClipboardData(text: data),
               ).whenComplete(HapticFeedbackUtils.selection);
-              context.showSnackBar(content: 'Logs copied.');
+              context.showSnackBar(content: context.l10n.screenLogsCopied);
             },
             icon: Icon(
               Icons.copy,
@@ -70,11 +71,11 @@ class _LogsScreenState extends State<LogsScreen> {
       ),
       body: Scrollbar(
         child: kDebugMode
-            ? const Column(
+            ? Column(
                 children: <Widget>[
                   SizedBoxes.pt48,
                   Text(
-                    '''Logs won't show up here in debug mode.\nYou can modify `LogUtil.logOutput()` to enable it.''',
+                    context.l10n.screenLogsWonTShowUpHereInDebug,
                     textAlign: TextAlign.center,
                   ),
                 ],
