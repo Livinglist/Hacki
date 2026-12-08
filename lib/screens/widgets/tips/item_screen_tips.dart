@@ -37,6 +37,7 @@ class _ItemScreenTipsState extends State<ItemScreenTips> {
 
   @override
   Widget build(BuildContext context) {
+    L10n.watch(context);
     return OpenContainer(
       closedElevation: Dimens.zero,
       closedColor: Palette.transparent,
@@ -51,7 +52,7 @@ class _ItemScreenTipsState extends State<ItemScreenTips> {
         _controller.play();
         context.read<TipsCubit>().completeTips(Tips.itemScreen);
         return Scaffold(
-          appBar: AppBar(title: Text(context.l10n.widgetTips)),
+          appBar: AppBar(title: Text('widgetTips'.i18n)),
           body: Padding(
             padding: const EdgeInsets.symmetric(horizontal: Dimens.pt12),
             child: Column(
@@ -86,7 +87,7 @@ class _ItemScreenTipsState extends State<ItemScreenTips> {
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: Dimens.pt12),
                   child: Text(
-                    context.l10n.widgetThreadTip,
+                    'widgetThreadTip'.i18n,
                     style: TextStyle(
                       color: Theme.of(context).colorScheme.onSecondaryContainer,
                       fontSize: TextDimens.pt16,
@@ -100,14 +101,14 @@ class _ItemScreenTipsState extends State<ItemScreenTips> {
                     TextButton(
                       onPressed: action,
                       child: Text(
-                        context.l10n.widgetDismiss,
+                        'widgetDismiss'.i18n,
                         style: const TextStyle(fontSize: TextDimens.pt16),
                       ),
                     ),
                     TextButton(
                       onPressed: action,
                       child: Text(
-                        context.l10n.widgetLooksGood,
+                        'widgetLooksGood'.i18n,
                         style: const TextStyle(
                           fontSize: TextDimens.pt16,
                           fontWeight: FontWeight.bold,

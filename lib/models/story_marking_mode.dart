@@ -12,10 +12,10 @@ enum StoryMarkingMode {
   swipeGestureOnly;
 
   String get label => switch (this) {
-    scrollPast => L10n.current.modelStoryMarkingModeScrollPast,
-    tap => L10n.current.modelStoryMarkingModeTap,
-    scrollPastOrTap => L10n.current.modelStoryMarkingModeScrollPastOrTap,
-    swipeGestureOnly => L10n.current.modelStoryMarkingModeSwipeGestureOnly,
+    scrollPast => 'modelStoryMarkingModeScrollPast'.i18n,
+    tap => 'modelStoryMarkingModeTap'.i18n,
+    scrollPastOrTap => 'modelStoryMarkingModeScrollPastOrTap'.i18n,
+    swipeGestureOnly => 'modelStoryMarkingModeSwipeGestureOnly'.i18n,
   };
 
   bool get shouldDetectScrollingPast =>

@@ -5,8 +5,8 @@ enum FetchMode {
   eager;
 
   String get description => switch (this) {
-    lazy => L10n.current.modelFetchModeLazy,
-    eager => L10n.current.modelFetchModeEager,
+    lazy => 'modelFetchModeLazy'.i18n,
+    eager => 'modelFetchModeEager'.i18n,
   };
 
   @override

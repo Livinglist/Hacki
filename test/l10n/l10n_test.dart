@@ -20,13 +20,13 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   setUp(() {
-    L10n.languageCode = '';
+    L10n.reset();
     locator.registerSingleton<Logger>(MockLogger());
     SharedPreferences.setMockInitialValues(<String, Object>{});
   });
 
   tearDown(() async {
-    L10n.languageCode = '';
+    L10n.reset();
     await locator.reset();
   });
 
@@ -229,7 +229,7 @@ Widget _testApp(PreferenceCubit cubit) => BlocProvider<PreferenceCubit>.value(
       return MaterialApp(
         locale: L10n.localeForLanguageCode(state.languageCode),
         supportedLocales: AppLocalizations.supportedLocales,
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        localizationsDelegates: L10n.localizationsDelegates,
         home: const Scaffold(
           body: Column(
             children: <Widget>[LanguageSettings(), CenteredText.empty()],

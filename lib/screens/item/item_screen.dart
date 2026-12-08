@@ -245,6 +245,7 @@ class _ItemScreenState extends State<ItemScreen>
 
   @override
   Widget build(BuildContext context) {
+    L10n.watch(context);
     final bool isOfflineReading = context
         .read<CommentsCubit>()
         .state
@@ -268,8 +269,8 @@ class _ItemScreenState extends State<ItemScreen>
             if (postState.status == Status.success) {
               final String msg =
                   context.read<EditCubit>().state.replyingTo == null
-                  ? context.l10n.screenCommentUpdated(Constants.happyFace)
-                  : context.l10n.screenCommentSubmitted(Constants.happyFace);
+                  ? L10n.current.screenCommentUpdated(Constants.happyFace)
+                  : L10n.current.screenCommentSubmitted(Constants.happyFace);
               HapticFeedbackUtils.success();
               showSnackBar(content: msg);
 
@@ -371,6 +372,7 @@ class _ItemScreenState extends State<ItemScreen>
                         (SplitViewState previous, SplitViewState current) =>
                             previous.expanded != current.expanded,
                     builder: (BuildContext context, SplitViewState state) {
+                      L10n.watch(context);
                       return Positioned(
                         top: Dimens.zero,
                         left: Dimens.zero,

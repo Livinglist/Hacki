@@ -16,6 +16,7 @@ class OfflineListTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    L10n.watch(context);
     return BlocConsumer<StoriesBloc, StoriesState>(
       listenWhen: (StoriesState previous, StoriesState current) =>
           previous.downloadStatus != current.downloadStatus,
@@ -31,6 +32,7 @@ class OfflineListTile extends StatelessWidget {
           previous.storiesToBeDownloaded != current.storiesToBeDownloaded ||
           previous.downloadTimestamp != current.downloadTimestamp,
       builder: (BuildContext context, StoriesState state) {
+        L10n.watch(context);
         final bool downloading =
             state.downloadStatus == StoriesDownloadStatus.downloading;
         final bool downloaded =
@@ -58,26 +60,26 @@ class OfflineListTile extends StatelessWidget {
         return ListTile(
           title: Text(() {
             if (downloading) {
-              return context.l10n.settingsDownloadingStories(
+              return L10n.current.settingsDownloadingStories(
                 state.storiesDownloaded,
                 state.storiesToBeDownloaded,
               );
             } else if (state.storiesDownloaded != 0) {
-              return context.l10n.settingsStoriesDownloaded(
+              return L10n.current.settingsStoriesDownloaded(
                 state.storiesDownloaded,
               );
             }
-            return context.l10n.settingsDownloadStories;
+            return 'settingsDownloadStories'.i18n;
           }()),
           subtitle: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
-              Text(context.l10n.settingsDownloadStoriesHelp),
+              Text('settingsDownloadStoriesHelp'.i18n),
               if (state.downloadStatus != StoriesDownloadStatus.downloading &&
                   state.downloadTimestamp != null)
                 Text(
-                  context.l10n.settingsLastDownloaded(state.downloadDateTime!),
+                  L10n.current.settingsLastDownloaded(state.downloadDateTime!),
                   style: TextStyle(
                     fontSize: TextDimens.pt12,
                     color: Theme.of(
@@ -101,12 +103,13 @@ class OfflineListTile extends StatelessWidget {
                   showModalBottomSheet<void>(
                     context: context,
                     builder: (BuildContext context) {
+                      L10n.watch(context);
                       return SafeArea(
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
                           children: <Widget>[
                             SizedBoxes.pt12,
-                            Text(context.l10n.settingsDownloadCountQuestion),
+                            Text('settingsDownloadCountQuestion'.i18n),
                             for (final MaxOfflineStoriesCount count
                                 in MaxOfflineStoriesCount.values)
                               ListTile(
@@ -141,24 +144,27 @@ class OfflineListTile extends StatelessWidget {
   void showConfirmationDialog(BuildContext context, StoriesBloc storiesBloc) {
     showDialog<bool>(
       context: context,
-      builder: (BuildContext context) => AlertDialog(
-        title: Text(context.l10n.settingsDownloadPagesTitle),
-        content: Text(context.l10n.settingsDownloadPagesBody),
-        actions: <Widget>[
-          TextButton(
-            onPressed: () => context.pop(),
-            child: Text(context.l10n.settingsCancel),
-          ),
-          TextButton(
-            onPressed: () => context.pop(false),
-            child: Text(context.l10n.settingsNo),
-          ),
-          TextButton(
-            onPressed: () => context.pop(true),
-            child: Text(context.l10n.settingsYes),
-          ),
-        ],
-      ),
+      builder: (BuildContext context) {
+        L10n.watch(context);
+        return AlertDialog(
+          title: Text('settingsDownloadPagesTitle'.i18n),
+          content: Text('settingsDownloadPagesBody'.i18n),
+          actions: <Widget>[
+            TextButton(
+              onPressed: () => context.pop(),
+              child: Text('settingsCancel'.i18n),
+            ),
+            TextButton(
+              onPressed: () => context.pop(false),
+              child: Text('settingsNo'.i18n),
+            ),
+            TextButton(
+              onPressed: () => context.pop(true),
+              child: Text('settingsYes'.i18n),
+            ),
+          ],
+        );
+      },
     ).then((bool? includeWebPage) {
       if (includeWebPage != null) {
         WakelockPlus.enable();

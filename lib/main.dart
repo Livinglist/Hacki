@@ -346,7 +346,7 @@ class HackiApp extends StatelessWidget {
                                     supportedLocales:
                                         AppLocalizations.supportedLocales,
                                     localizationsDelegates:
-                                        AppLocalizations.localizationsDelegates,
+                                        L10n.localizationsDelegates,
                                     debugShowCheckedModeBanner: false,
                                     darkTheme: state.isHackerNewsThemeEnabled
                                         ? HackerNewsDarkTheme.theme

@@ -52,8 +52,9 @@ class _ShareScreenState extends State<ShareScreen> {
 
   @override
   Widget build(BuildContext context) {
+    L10n.watch(context);
     final String shareAttribution =
-        context.l10n.screenSharedFromHackiAnOpenSourceHackerNews;
+        'screenSharedFromHackiAnOpenSourceHackerNews'.i18n;
     final Item item = widget.args.item;
     final Item? parent = widget.args.parent;
     final bool isPreviewImageLeftAligned = context
@@ -101,7 +102,7 @@ class _ShareScreenState extends State<ShareScreen> {
           );
     return Scaffold(
       appBar: AppBar(
-        title: Text(context.l10n.screenShareAsImage),
+        title: Text('screenShareAsImage'.i18n),
         actions: const <Widget>[ShareScreenTips()],
       ),
       backgroundColor: Theme.of(context).colorScheme.surface,
@@ -135,7 +136,7 @@ class _ShareScreenState extends State<ShareScreen> {
                                 ),
                                 SizedBoxes.pt8,
                                 Text(
-                                  context.l10n.screenFromHackerNews,
+                                  'screenFromHackerNews'.i18n,
                                   style: TextStyle(
                                     fontSize: TextDimens.pt16,
                                     color: Theme.of(
@@ -186,13 +187,13 @@ class _ShareScreenState extends State<ShareScreen> {
                     ElevatedButton.icon(
                       onPressed: _save,
                       icon: const Icon(Icons.save),
-                      label: Text(context.l10n.screenSaveToAlbum),
+                      label: Text('screenSaveToAlbum'.i18n),
                     ),
                     SizedBoxes.pt24,
                     ElevatedButton.icon(
                       onPressed: _share,
                       icon: const Icon(Icons.share),
-                      label: Text(context.l10n.screenShare),
+                      label: Text('screenShare'.i18n),
                     ),
                   ],
                 ),
@@ -200,7 +201,7 @@ class _ShareScreenState extends State<ShareScreen> {
                 if (item is Story)
                   SwitchListTile(
                     value: _shouldUseRichStoryTile,
-                    title: Text(context.l10n.screenShowRichStoryTile),
+                    title: Text('screenShowRichStoryTile'.i18n),
                     onChanged: (_) {
                       setState(() {
                         _shouldUseRichStoryTile = !_shouldUseRichStoryTile;
@@ -210,7 +211,7 @@ class _ShareScreenState extends State<ShareScreen> {
                 if (item is Comment && parent != null && parent is Story)
                   SwitchListTile(
                     value: _shouldShowParent,
-                    title: Text(context.l10n.screenShowParentStory),
+                    title: Text('screenShowParentStory'.i18n),
                     onChanged: (_) {
                       setState(() {
                         _shouldShowParent = !_shouldShowParent;
@@ -219,7 +220,7 @@ class _ShareScreenState extends State<ShareScreen> {
                   ),
                 SwitchListTile(
                   value: _shouldShowHackiBanner,
-                  title: Text(context.l10n.screenShowSharedFromHackiBanner),
+                  title: Text('screenShowSharedFromHackiBanner'.i18n),
                   onChanged: (_) {
                     setState(() {
                       _shouldShowHackiBanner = !_shouldShowHackiBanner;
@@ -228,7 +229,7 @@ class _ShareScreenState extends State<ShareScreen> {
                 ),
                 SwitchListTile(
                   value: _shouldCopyHnLink,
-                  title: Text(context.l10n.screenCopyLinkToHNOnSharing),
+                  title: Text('screenCopyLinkToHNOnSharing'.i18n),
                   onChanged: (_) {
                     setState(() {
                       _shouldCopyHnLink = !_shouldCopyHnLink;
@@ -237,7 +238,7 @@ class _ShareScreenState extends State<ShareScreen> {
                 ),
                 SwitchListTile(
                   value: _shouldScaleText,
-                  title: Text(context.l10n.screenTextScaling),
+                  title: Text('screenTextScaling'.i18n),
                   onChanged: (_) {
                     setState(() {
                       _shouldScaleText = !_shouldScaleText;
@@ -268,9 +269,9 @@ class _ShareScreenState extends State<ShareScreen> {
     if (mounted) {
       HapticFeedbackUtils.light();
       if (result) {
-        context.showSnackBar(content: context.l10n.screenImageSaved);
+        context.showSnackBar(content: 'screenImageSaved'.i18n);
       } else {
-        context.showErrorSnackBar(context.l10n.screenFailedToSaveImage);
+        context.showErrorSnackBar('screenFailedToSaveImage'.i18n);
       }
     }
   }

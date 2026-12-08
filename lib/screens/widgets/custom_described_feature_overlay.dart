@@ -25,6 +25,7 @@ class CustomDescribedFeatureOverlay extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    L10n.watch(context);
     return DescribedFeatureOverlay(
       enablePulsingAnimation: !MediaQuery.of(context).disableAnimations,
       barrierDismissible: false,
@@ -54,7 +55,7 @@ class CustomDescribedFeatureOverlay extends StatelessWidget {
           ),
           SizedBoxes.pt6,
           Text(
-            context.l10n.widgetDismissHint,
+            'widgetDismissHint'.i18n,
             style: TextStyle(
               fontSize: TextDimens.pt12,
               color: Theme.of(context).hintColor,

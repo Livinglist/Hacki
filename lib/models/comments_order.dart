@@ -6,9 +6,9 @@ enum CommentsOrder {
   oldestFirst;
 
   String get description => switch (this) {
-    natural => L10n.current.modelCommentsOrderNatural,
-    newestFirst => L10n.current.modelCommentsOrderNewestFirst,
-    oldestFirst => L10n.current.modelCommentsOrderOldestFirst,
+    natural => 'modelCommentsOrderNatural'.i18n,
+    newestFirst => 'modelCommentsOrderNewestFirst'.i18n,
+    oldestFirst => 'modelCommentsOrderOldestFirst'.i18n,
   };
 
   @override

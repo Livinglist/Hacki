@@ -29,8 +29,10 @@ class _HistoryViewState extends State<HistoryView> {
 
   @override
   Widget build(BuildContext context) {
+    L10n.watch(context);
     return BlocBuilder<HistoryCubit, HistoryState>(
       builder: (BuildContext context, HistoryState historyState) {
+        L10n.watch(context);
         if (historyState.stories.isEmpty) {
           if (historyState.status == Status.inProgress) {
             return const Center(child: CustomCircularProgressIndicator());
@@ -39,8 +41,7 @@ class _HistoryViewState extends State<HistoryView> {
           return Column(
             children: <Widget>[
               CenteredMessageView(
-                content:
-                    context.l10n.screenYourLatest50VisitedStoriesWillShowUp,
+                content: 'screenYourLatest50VisitedStoriesWillShowUp'.i18n,
               ),
             ],
           );
@@ -48,6 +49,7 @@ class _HistoryViewState extends State<HistoryView> {
 
         return BlocBuilder<PreferenceCubit, PreferenceState>(
           builder: (BuildContext context, PreferenceState prefState) {
+            L10n.watch(context);
             return ItemsListView<Story>(
               shouldShowWebPreviewOnStoryTile: prefState.isRichStoryTileEnabled,
               shouldShowMetadataOnStoryTile: prefState.isMetadataEnabled,

@@ -11,11 +11,11 @@ enum FontSize {
   const FontSize(this.fontSize);
 
   String get description => switch (this) {
-    small => L10n.current.modelFontSizeSmall,
-    regular => L10n.current.modelFontSizeRegular,
-    large => L10n.current.modelFontSizeLarge,
-    xlarge => L10n.current.modelFontSizeXlarge,
-    xxlarge => L10n.current.modelFontSizeXxlarge,
+    small => 'modelFontSizeSmall'.i18n,
+    regular => 'modelFontSizeRegular'.i18n,
+    large => 'modelFontSizeLarge'.i18n,
+    xlarge => 'modelFontSizeXlarge'.i18n,
+    xxlarge => 'modelFontSizeXxlarge'.i18n,
   };
   final double fontSize;
 }

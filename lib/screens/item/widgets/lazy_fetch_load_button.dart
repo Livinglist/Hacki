@@ -13,6 +13,7 @@ class LazyFetchLoadButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    L10n.watch(context);
     return Center(
       child: Padding(
         padding: const EdgeInsets.symmetric(
@@ -36,7 +37,7 @@ class LazyFetchLoadButton extends StatelessWidget {
                       size: Dimens.pt28,
                     ),
                     Text(
-                      context.l10n.screenReplyCount(comment.kids.length),
+                      L10n.current.screenReplyCount(comment.kids.length),
                       textAlign: TextAlign.center,
                     ),
                   ],

@@ -32,6 +32,7 @@ class _SubmitScreenState extends State<SubmitScreen> with ItemActionMixin {
 
   @override
   Widget build(BuildContext context) {
+    L10n.watch(context);
     return BlocConsumer<SubmitCubit, SubmitState>(
       listenWhen: (SubmitState previous, SubmitState current) =>
           previous.status != current.status,
@@ -39,12 +40,13 @@ class _SubmitScreenState extends State<SubmitScreen> with ItemActionMixin {
         if (state.status == Status.success) {
           context.pop();
           HapticFeedbackUtils.light();
-          showSnackBar(content: context.l10n.screenPostSubmitted);
+          showSnackBar(content: 'screenPostSubmitted'.i18n);
         } else if (state.status == Status.failure) {
           showErrorSnackBar();
         }
       },
       builder: (BuildContext context, SubmitState state) {
+        L10n.watch(context);
         return Scaffold(
           appBar: AppBar(
             backgroundColor: Theme.of(context).canvasColor,
@@ -67,17 +69,18 @@ class _SubmitScreenState extends State<SubmitScreen> with ItemActionMixin {
                   context: context,
                   barrierDismissible: false,
                   builder: (BuildContext context) {
+                    L10n.watch(context);
                     return AlertDialog(
-                      title: Text(context.l10n.screenQuitEditing),
+                      title: Text('screenQuitEditing'.i18n),
                       actions: <Widget>[
                         TextButton(
                           onPressed: () => context.pop(false),
-                          child: Text(context.l10n.screenCancel),
+                          child: Text('screenCancel'.i18n),
                         ),
                         TextButton(
                           onPressed: () => context.pop(true),
                           child: Text(
-                            context.l10n.screenYes,
+                            'screenYes'.i18n,
                             style: const TextStyle(color: Palette.red),
                           ),
                         ),
@@ -92,7 +95,7 @@ class _SubmitScreenState extends State<SubmitScreen> with ItemActionMixin {
               },
             ),
             title: Text(
-              context.l10n.screenSubmit,
+              'screenSubmit'.i18n,
               style: TextStyle(color: Theme.of(context).colorScheme.onSurface),
             ),
             actions: <Widget>[
@@ -122,17 +125,18 @@ class _SubmitScreenState extends State<SubmitScreen> with ItemActionMixin {
                       context: context,
                       barrierDismissible: false,
                       builder: (BuildContext context) {
+                        L10n.watch(context);
                         return AlertDialog(
-                          title: Text(context.l10n.screenSubmitQuestion),
+                          title: Text('screenSubmitQuestion'.i18n),
                           actions: <Widget>[
                             TextButton(
                               onPressed: () => context.pop(false),
-                              child: Text(context.l10n.screenCancel),
+                              child: Text('screenCancel'.i18n),
                             ),
                             TextButton(
                               onPressed: () => context.pop(true),
                               child: Text(
-                                context.l10n.screenYes,
+                                'screenYes'.i18n,
                                 style: const TextStyle(color: Palette.red),
                               ),
                             ),
@@ -162,9 +166,7 @@ class _SubmitScreenState extends State<SubmitScreen> with ItemActionMixin {
                   cursorColor: Theme.of(context).colorScheme.primary,
                   autocorrect: false,
                   maxLength: 80,
-                  decoration: InputDecoration(
-                    hintText: context.l10n.screenTitle,
-                  ),
+                  decoration: InputDecoration(hintText: 'screenTitle'.i18n),
                   onChanged: context.read<SubmitCubit>().onTitleChanged,
                 ),
               ),
@@ -175,13 +177,13 @@ class _SubmitScreenState extends State<SubmitScreen> with ItemActionMixin {
                   controller: urlEditingController,
                   cursorColor: Theme.of(context).colorScheme.primary,
                   autocorrect: false,
-                  decoration: InputDecoration(hintText: context.l10n.screenUrl),
+                  decoration: InputDecoration(hintText: 'screenUrl'.i18n),
                   onChanged: context.read<SubmitCubit>().onUrlChanged,
                 ),
               ),
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: Dimens.pt12),
-                child: Center(child: Text(context.l10n.screenOr)),
+                child: Center(child: Text('screenOr'.i18n)),
               ),
               Expanded(
                 child: Padding(
@@ -192,7 +194,7 @@ class _SubmitScreenState extends State<SubmitScreen> with ItemActionMixin {
                     cursorColor: Theme.of(context).colorScheme.primary,
                     maxLines: 200,
                     decoration: InputDecoration(
-                      hintText: context.l10n.screenText,
+                      hintText: 'screenText'.i18n,
                       enabledBorder: .none,
                       disabledBorder: .none,
                       errorBorder: .none,

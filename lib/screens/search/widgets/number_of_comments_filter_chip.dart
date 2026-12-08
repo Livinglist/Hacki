@@ -20,6 +20,7 @@ class NumberOfCommentsFilterChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    L10n.watch(context);
     return CustomChip(
       onSelected: (_) async {
         final CommentsNumberFilter? filter = await onChipTapped(context);
@@ -27,8 +28,8 @@ class NumberOfCommentsFilterChip extends StatelessWidget {
       },
       selected: filter != null,
       label: filter == null
-          ? context.l10n.screenNumberOfComments
-          : context.l10n.screenFilteredComments(
+          ? 'screenNumberOfComments'.i18n
+          : L10n.current.screenFilteredComments(
               filter!.condition.operator,
               filter!.commentsNumber,
             ),
@@ -41,6 +42,7 @@ class NumberOfCommentsFilterChip extends StatelessWidget {
           context: context,
           barrierDismissible: false,
           builder: (BuildContext context) {
+            L10n.watch(context);
             return _NumberOfCommentsDialog(filter: filter);
           },
         );
@@ -75,6 +77,7 @@ class _NumberOfCommentsDialogState extends State<_NumberOfCommentsDialog> {
 
   @override
   Widget build(BuildContext context) {
+    L10n.watch(context);
     return SimpleDialog(
       children: <Widget>[
         Padding(
@@ -106,7 +109,7 @@ class _NumberOfCommentsDialogState extends State<_NumberOfCommentsDialog> {
             keyboardType: TextInputType.number,
             autocorrect: false,
             decoration: InputDecoration(
-              hintText: context.l10n.screenNumberOfComments,
+              hintText: 'screenNumberOfComments'.i18n,
             ),
             inputFormatters: <TextInputFormatter>[
               FilteringTextInputFormatter.digitsOnly,
@@ -121,11 +124,11 @@ class _NumberOfCommentsDialogState extends State<_NumberOfCommentsDialog> {
             children: <Widget>[
               TextButton(
                 onPressed: () => context.pop(widget.filter),
-                child: Text(context.l10n.screenCancel),
+                child: Text('screenCancel'.i18n),
               ),
               TextButton(
                 onPressed: () => context.pop(),
-                child: Text(context.l10n.screenRemove),
+                child: Text('screenRemove'.i18n),
               ),
               SizedBoxes.pt6,
               ElevatedButton(
@@ -140,7 +143,7 @@ class _NumberOfCommentsDialogState extends State<_NumberOfCommentsDialog> {
                   );
                   context.pop(filter);
                 },
-                child: Text(context.l10n.screenConfirm),
+                child: Text('screenConfirm'.i18n),
               ),
             ],
           ),

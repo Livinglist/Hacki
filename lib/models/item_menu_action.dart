@@ -22,19 +22,18 @@ enum ItemMenuAction {
   const ItemMenuAction({required this.icon});
 
   String get description => switch (this) {
-    viewProfile => L10n.current.modelItemMenuActionViewProfile,
-    searchOnHackerNews => L10n.current.modelItemMenuActionSearchOnHackerNews,
-    searchInThread => L10n.current.modelItemMenuActionSearchInThread,
-    reply => L10n.current.modelItemMenuActionReply,
-    upvote => L10n.current.modelItemMenuActionUpvote,
-    downvote => L10n.current.modelItemMenuActionDownvote,
-    favorite => L10n.current.modelItemMenuActionFavorite,
-    share => L10n.current.modelItemMenuActionShare,
-    flag => L10n.current.modelItemMenuActionFlag,
-    block => L10n.current.modelItemMenuActionBlock,
-    viewInSeparateThread =>
-      L10n.current.modelItemMenuActionViewInSeparateThread,
-    viewInBrowser => L10n.current.modelItemMenuActionViewInBrowser,
+    viewProfile => 'modelItemMenuActionViewProfile'.i18n,
+    searchOnHackerNews => 'modelItemMenuActionSearchOnHackerNews'.i18n,
+    searchInThread => 'modelItemMenuActionSearchInThread'.i18n,
+    reply => 'modelItemMenuActionReply'.i18n,
+    upvote => 'modelItemMenuActionUpvote'.i18n,
+    downvote => 'modelItemMenuActionDownvote'.i18n,
+    favorite => 'modelItemMenuActionFavorite'.i18n,
+    share => 'modelItemMenuActionShare'.i18n,
+    flag => 'modelItemMenuActionFlag'.i18n,
+    block => 'modelItemMenuActionBlock'.i18n,
+    viewInSeparateThread => 'modelItemMenuActionViewInSeparateThread'.i18n,
+    viewInBrowser => 'modelItemMenuActionViewInBrowser'.i18n,
   };
   final IconData icon;
 }

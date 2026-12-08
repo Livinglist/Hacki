@@ -20,6 +20,7 @@ class PinnedItemTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    L10n.watch(context);
     final Item item = this.item;
     if (item is Story) {
       return StoryTile(
@@ -46,11 +47,11 @@ class PinnedItemTile extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
             Text(
-              context.l10n.modelCommentMetadata(item.by, item.timeAgo),
+              L10n.current.modelCommentMetadata(item.by, item.timeAgo),
               style: TextStyle(color: Theme.of(context).metadataColor),
             ),
             Linkify(
-              text: item.deleted ? context.l10n.widgetDeleted : item.text,
+              text: item.deleted ? 'widgetDeleted'.i18n : item.text,
               maxLines: 4,
               style: const TextStyle(fontSize: TextDimens.pt16),
               linkStyle: TextStyle(

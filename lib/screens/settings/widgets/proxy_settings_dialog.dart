@@ -44,10 +44,11 @@ class _ProxySettingsDialogState extends State<ProxySettingsDialog> {
 
   @override
   Widget build(BuildContext context) {
+    L10n.watch(context);
     final Color primaryColor = Theme.of(context).colorScheme.primary;
 
     return AlertDialog(
-      title: Text(context.l10n.settingsProxy),
+      title: Text('settingsProxy'.i18n),
       content: SingleChildScrollView(
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -55,7 +56,7 @@ class _ProxySettingsDialogState extends State<ProxySettingsDialog> {
           children: <Widget>[
             SwitchListTile(
               contentPadding: EdgeInsets.zero,
-              title: Text(context.l10n.settingsUseProxy),
+              title: Text('settingsUseProxy'.i18n),
               value: _isEnabled,
               activeThumbColor: primaryColor,
               onChanged: (bool val) {
@@ -75,7 +76,7 @@ class _ProxySettingsDialogState extends State<ProxySettingsDialog> {
               keyboardType: TextInputType.url,
               textInputAction: TextInputAction.next,
               decoration: InputDecoration(
-                labelText: context.l10n.settingsProxyHost,
+                labelText: 'settingsProxyHost'.i18n,
                 hintText: '127.0.0.1',
                 errorText: _hostError,
               ),
@@ -91,14 +92,14 @@ class _ProxySettingsDialogState extends State<ProxySettingsDialog> {
               ],
               onSubmitted: (_) => _onSaveTapped(),
               decoration: InputDecoration(
-                labelText: context.l10n.settingsProxyPort,
+                labelText: 'settingsProxyPort'.i18n,
                 hintText: '8080',
                 errorText: _portError,
               ),
             ),
             SizedBoxes.pt16,
             Text(
-              context.l10n.settingsProxyHelp,
+              'settingsProxyHelp'.i18n,
               style: const TextStyle(
                 color: Palette.grey,
                 fontSize: TextDimens.pt12,
@@ -108,13 +109,10 @@ class _ProxySettingsDialogState extends State<ProxySettingsDialog> {
         ),
       ),
       actions: <Widget>[
-        TextButton(
-          onPressed: context.pop,
-          child: Text(context.l10n.settingsCancel),
-        ),
+        TextButton(onPressed: context.pop, child: Text('settingsCancel'.i18n)),
         TextButton(
           onPressed: _isSaving ? null : _onSaveTapped,
-          child: Text(context.l10n.settingsSave),
+          child: Text('settingsSave'.i18n),
         ),
       ],
     );
@@ -127,10 +125,10 @@ class _ProxySettingsDialogState extends State<ProxySettingsDialog> {
     if (_isEnabled) {
       final String? hostError = NetworkProxy.isValidHost(host)
           ? null
-          : context.l10n.settingsProxyHostError;
+          : 'settingsProxyHostError'.i18n;
       final String? portError = NetworkProxy.isValidPort(port)
           ? null
-          : context.l10n.settingsProxyPortError(NetworkProxy.maxPort);
+          : L10n.current.settingsProxyPortError(NetworkProxy.maxPort);
 
       if (hostError != null || portError != null) {
         setState(() {
@@ -156,10 +154,10 @@ class _ProxySettingsDialogState extends State<ProxySettingsDialog> {
       ..pop()
       ..showSnackBar(
         content: !state.proxy.isActive
-            ? context.l10n.settingsProxyOff
+            ? 'settingsProxyOff'.i18n
             : state.isAppliedToWebViews
-            ? context.l10n.settingsProxyApplied(state.proxy.address)
-            : context.l10n.settingsProxyAppliedExceptWebViews(
+            ? L10n.current.settingsProxyApplied(state.proxy.address)
+            : L10n.current.settingsProxyAppliedExceptWebViews(
                 state.proxy.address,
               ),
       );

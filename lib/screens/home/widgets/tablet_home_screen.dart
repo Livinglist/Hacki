@@ -19,8 +19,10 @@ class TabletHomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    L10n.watch(context);
     return ResponsiveBuilder(
       builder: (BuildContext context, SizingInformation sizeInfo) {
+        L10n.watch(context);
         context.read<SplitViewCubit>().enableSplitView();
         double homeScreenWidth = 428;
 
@@ -33,6 +35,7 @@ class TabletHomeScreen extends StatelessWidget {
               previous.expanded != current.expanded ||
               previous.submissionPanelWidth != current.submissionPanelWidth,
           builder: (BuildContext context, SplitViewState state) {
+            L10n.watch(context);
             double submissionPanelWidth =
                 state.submissionPanelWidth ?? homeScreenWidth;
 
@@ -151,10 +154,12 @@ class _TabletStoryView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    L10n.watch(context);
     return BlocBuilder<SplitViewCubit, SplitViewState>(
       buildWhen: (SplitViewState previous, SplitViewState current) =>
           previous.itemScreenArgs != current.itemScreenArgs,
       builder: (BuildContext context, SplitViewState state) {
+        L10n.watch(context);
         if (state.itemScreenArgs != null) {
           return ItemScreen.tablet(context, state.itemScreenArgs!);
         }
@@ -163,7 +168,7 @@ class _TabletStoryView extends StatelessWidget {
           child: ColoredBox(
             color: Theme.of(context).canvasColor,
             child: Center(
-              child: Text(context.l10n.screenTapOnStoryTileToViewItsComments),
+              child: Text('screenTapOnStoryTileToViewItsComments'.i18n),
             ),
           ),
         );

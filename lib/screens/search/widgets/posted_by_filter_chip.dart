@@ -17,6 +17,7 @@ class PostedByFilterChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    L10n.watch(context);
     return CustomChip(
       onSelected: (_) async {
         final String? username = await onChipTapped(context);
@@ -26,7 +27,7 @@ class PostedByFilterChip extends StatelessWidget {
         onChanged(username);
       },
       selected: filter != null,
-      label: context.l10n.screenPostedBy(filter?.author ?? '').trimRight(),
+      label: L10n.current.screenPostedBy(filter?.author ?? '').trimRight(),
     );
   }
 
@@ -41,6 +42,7 @@ class PostedByFilterChip extends StatelessWidget {
       context: context,
       barrierDismissible: false,
       builder: (BuildContext context) {
+        L10n.watch(context);
         return SimpleDialog(
           children: <Widget>[
             Padding(
@@ -49,9 +51,7 @@ class PostedByFilterChip extends StatelessWidget {
                 controller: usernameController,
                 cursorColor: Theme.of(context).colorScheme.primary,
                 autocorrect: false,
-                decoration: InputDecoration(
-                  hintText: context.l10n.screenUsername,
-                ),
+                decoration: InputDecoration(hintText: 'screenUsername'.i18n),
               ),
             ),
             const SizedBox(height: Dimens.pt16),
@@ -62,18 +62,18 @@ class PostedByFilterChip extends StatelessWidget {
                 children: <Widget>[
                   TextButton(
                     onPressed: () => context.pop(filter?.author),
-                    child: Text(context.l10n.screenCancel),
+                    child: Text('screenCancel'.i18n),
                   ),
                   TextButton(
                     onPressed: () => context.pop(),
-                    child: Text(context.l10n.screenClear),
+                    child: Text('screenClear'.i18n),
                   ),
                   ElevatedButton(
                     onPressed: () {
                       final String text = usernameController.text.trim();
                       context.pop(text.isEmpty ? null : text);
                     },
-                    child: Text(context.l10n.screenConfirm),
+                    child: Text('screenConfirm'.i18n),
                   ),
                 ],
               ),

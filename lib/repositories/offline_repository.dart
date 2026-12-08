@@ -1,7 +1,5 @@
 import 'package:hacki/config/constants.dart';
 import 'package:hacki/extensions/extensions.dart';
-import 'package:hacki/extensions/loggable.dart';
-import 'package:hacki/l10n/l10n.dart';
 import 'package:hacki/models/models.dart';
 import 'package:hacki/utils/proxy_http_overrides.dart';
 import 'package:hive/hive.dart';
@@ -87,12 +85,12 @@ class OfflineRepository with Loggable {
           AppDurations.tenSeconds,
           onTimeout: () {
             logInfo('failed to download URL due to timeout $url');
-            return L10n.current.modelAuxDownloadTimeout;
+            return 'modelAuxDownloadTimeout'.i18n;
           },
         )
         .catchError((dynamic e) {
           logError('failed to download URL $url: $e');
-          return L10n.current.modelAuxDownloadFailed;
+          return 'modelAuxDownloadFailed'.i18n;
         });
 
     return box.put(url, html);

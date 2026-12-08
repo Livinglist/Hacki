@@ -18,16 +18,36 @@ and are separate from the Flutter app's language selection.
    Use ICU plurals for counts; do not concatenate translated sentence fragments.
 2. Add the message to every other `app_<language>.arb`, preserving placeholder
    names and metadata. Translations are included for every English catalog key.
-3. Run `flutter gen-l10n`. The generated Dart files are ignored and are also
-   generated automatically by Flutter builds (`flutter.generate: true`).
+3. Run `flutter gen-l10n` and `dart tool/generate_i18n.dart`. Flutter generates
+   `app_localizations*.dart` automatically during builds; those files are ignored.
+   Commit the generated String lookup in `string_translations.g.dart`.
 4. Run `flutter test test/l10n test/models/localization_test.dart` to check catalog
    completeness, locale selection, persistence, live switching, RTL and dates.
 
-Widgets use `context.l10n` to register a dependency on the active locale. Models,
-notifications and code without a build context use `L10n.current`; avoid storing
-translated strings in fields or caches. Register a localization dependency in
-widgets that only display model labels. Date caches must include the locale.
-The background reply fetcher restores the saved language before notifying.
+Fixed messages use a context-free String getter:
+
+```dart
+import 'package:hacki/l10n/l10n.dart';
+
+Text('settingsLanguage'.i18n)
+```
+
+The extension is also exported by `extensions/string_extension.dart`. Keys are
+stable ARB message names. Unknown keys return the original string. A stored key
+resolves the current translation whenever `.i18n` is read; avoid caching the
+translated result in fields or `initState`.
+
+Widgets and dialog builders call `L10n.watch(context)` once per build to observe
+language changes. Individual `.i18n` calls need no context. The app registers
+`L10n.localizationsDelegates` to synchronize these lookups with Flutter's resolved
+locale, including device-language changes. This keeps routes and form state intact.
+The active language is app-wide, so nested apps with different locales should use
+the generated context-specific API instead.
+
+Messages with placeholders or ICU plurals retain generated methods, for example
+`L10n.current.modelMinutesAgo(count)`, so plural selection and argument types remain
+correct. Date caches include the locale. The background reply fetcher restores the
+saved language before notifying and can translate without a widget tree.
 
 For a new language, add its ARB catalog, native name in `L10n.languageNames`, iOS
 `CFBundleLocalizations` entry, and localized permission resources to the Xcode

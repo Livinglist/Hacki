@@ -53,6 +53,7 @@ class _DownloadProgressReminderState extends State<DownloadProgressReminder>
 
   @override
   Widget build(BuildContext context) {
+    L10n.watch(context);
     return BlocSelector<
       StoriesBloc,
       StoriesState,
@@ -187,7 +188,7 @@ class _DownloadProgressReminderState extends State<DownloadProgressReminder>
                           child: Material(
                             color: Palette.transparent,
                             child: Text(
-                              context.l10n.widgetDownloadingStories(
+                              L10n.current.widgetDownloadingStories(
                                 storiesDownloaded,
                                 storiesToBeDownloaded,
                               ),

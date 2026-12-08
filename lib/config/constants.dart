@@ -60,18 +60,18 @@ abstract class Constants {
 
   static String tipAt(int? index) {
     final List<String> tips = <String>[
-      L10n.current.modelTip1,
-      L10n.current.modelTip2,
-      L10n.current.modelTip3,
-      L10n.current.modelTip4,
-      L10n.current.modelTip5,
-      L10n.current.modelTip6,
-      L10n.current.modelTip7,
-      L10n.current.modelTip8,
-      L10n.current.modelTip9,
-      L10n.current.modelTip10,
-      L10n.current.modelTip11,
-      L10n.current.modelTip12,
+      'modelTip1'.i18n,
+      'modelTip2'.i18n,
+      'modelTip3'.i18n,
+      'modelTip4'.i18n,
+      'modelTip5'.i18n,
+      'modelTip6'.i18n,
+      'modelTip7'.i18n,
+      'modelTip8'.i18n,
+      'modelTip9'.i18n,
+      'modelTip10'.i18n,
+      'modelTip11'.i18n,
+      'modelTip12'.i18n,
     ];
     return index == null ? tips.randomlyPicked! : tips[index];
   }
@@ -103,17 +103,17 @@ abstract class Constants {
   ).randomlyPicked!;
 
   static String get magicWord => <String>[
-    L10n.current.quoteSeekLight,
+    'quoteSeekLight'.i18n,
     '1577712900',
     '37.83195° N, 122.47774° W',
-    L10n.current.quoteCorinthians,
-    L10n.current.quoteEverybodyMoving,
-    L10n.current.quoteWalkOnWater,
-    L10n.current.quoteSkyLimit,
-    L10n.current.quoteKeepDreaming,
-    L10n.current.quoteEnjoy,
-    L10n.current.quoteLove,
-    L10n.current.quoteLife,
+    'quoteCorinthians'.i18n,
+    'quoteEverybodyMoving'.i18n,
+    'quoteWalkOnWater'.i18n,
+    'quoteSkyLimit'.i18n,
+    'quoteKeepDreaming'.i18n,
+    'quoteEnjoy'.i18n,
+    'quoteLove'.i18n,
+    'quoteLife'.i18n,
   ][_magicWordIndex];
 
   static String get errorMessage => L10n.current.modelErrorMessage(sadFace);
@@ -162,14 +162,13 @@ abstract class HeroTags {
 }
 
 abstract class SnackBarMessages {
-  static String get storyPinned => L10n.current.modelSnackStoryPinned;
-  static String get storyUnpinned => L10n.current.modelSnackStoryUnpinned;
+  static String get storyPinned => 'modelSnackStoryPinned'.i18n;
+  static String get storyUnpinned => 'modelSnackStoryUnpinned'.i18n;
 
-  static String get notLoggedInNoVoting =>
-      L10n.current.modelSnackNotLoggedInNoVoting;
+  static String get notLoggedInNoVoting => 'modelSnackNotLoggedInNoVoting'.i18n;
   static String get noVotingOnYourOwnComment =>
-      L10n.current.modelSnackNoVotingOnYourOwnComment;
-  static String get karmalyBroke => L10n.current.modelSnackKarmalyBroke;
-  static String get voteSubmitted => L10n.current.modelSnackVoteSubmitted;
-  static String get voteCanceled => L10n.current.modelSnackVoteCanceled;
+      'modelSnackNoVotingOnYourOwnComment'.i18n;
+  static String get karmalyBroke => 'modelSnackKarmalyBroke'.i18n;
+  static String get voteSubmitted => 'modelSnackVoteSubmitted'.i18n;
+  static String get voteCanceled => 'modelSnackVoteCanceled'.i18n;
 }

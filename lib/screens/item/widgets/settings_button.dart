@@ -16,8 +16,9 @@ class SettingsButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    L10n.watch(context);
     return IconButton(
-      tooltip: context.l10n.screenGoToSettings,
+      tooltip: 'screenGoToSettings'.i18n,
       icon: CustomDescribedFeatureOverlay(
         tapTarget: Icon(
           Icons.stream,

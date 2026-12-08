@@ -11,15 +11,17 @@ class LanguageSettings extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    L10n.watch(context);
     return BlocBuilder<PreferenceCubit, PreferenceState>(
       buildWhen: (PreferenceState previous, PreferenceState current) =>
           previous.languageCode != current.languageCode,
       builder: (BuildContext context, PreferenceState state) {
+        L10n.watch(context);
         final String languageCode =
             L10n.localeForLanguageCode(state.languageCode)?.languageCode ?? '';
         return ListTile(
           leading: const Icon(Icons.language),
-          title: Text(context.l10n.settingsLanguage),
+          title: Text('settingsLanguage'.i18n),
           subtitle: DropdownButton<String>(
             key: const ValueKey<String>('settings-language-dropdown'),
             value: languageCode,
@@ -28,7 +30,7 @@ class LanguageSettings extends StatelessWidget {
               DropdownMenuItem<String>(
                 value: '',
                 child: Text(
-                  context.l10n.settingsFollowSystem,
+                  'settingsFollowSystem'.i18n,
                   overflow: TextOverflow.ellipsis,
                 ),
               ),

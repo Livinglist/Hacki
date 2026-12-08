@@ -13,11 +13,11 @@ enum CustomDateTimeRange {
   const CustomDateTimeRange(this.duration);
 
   final Duration duration;
-  String label(BuildContext context) => switch (this) {
-    pastDay => context.l10n.screenPastDay,
-    pastWeek => context.l10n.screenPastWeek,
-    pastMonth => context.l10n.screenPastMonth,
-    pastYear => context.l10n.screenPastYear,
+  String get label => switch (this) {
+    pastDay => 'screenPastDay'.i18n,
+    pastWeek => 'screenPastWeek'.i18n,
+    pastMonth => 'screenPastMonth'.i18n,
+    pastYear => 'screenPastYear'.i18n,
   };
 }
 
@@ -61,13 +61,14 @@ class CustomRangeFilterChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    L10n.watch(context);
     return CustomChip(
       onSelected: (bool value) {
         final DateTime now = DateTime.now();
         onTap(now.subtract(range.duration), now);
       },
       selected: false,
-      label: range.label(context),
+      label: range.label,
     );
   }
 }

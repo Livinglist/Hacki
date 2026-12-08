@@ -21,6 +21,7 @@ abstract final class DialogProxy {
       isScrollControlled: true,
       showDragHandle: true,
       builder: (BuildContext context) {
+        L10n.watch(context);
         return SizedBox(
           height: MediaQuery.of(context).size.height - Dimens.pt120,
           child: const Column(
@@ -40,12 +41,14 @@ abstract final class DialogProxy {
       isScrollControlled: true,
       showDragHandle: true,
       builder: (BuildContext context) {
+        L10n.watch(context);
         return DraggableScrollableSheet(
           expand: false,
           initialChildSize: 0.9,
           maxChildSize: 0.9,
           minChildSize: 0.7,
           builder: (BuildContext context, ScrollController scrollController) {
+            L10n.watch(context);
             return BlocProvider<SearchCubit>(
               create: (_) => SearchCubit()..search(text),
               child: SearchScreen(
@@ -71,12 +74,14 @@ abstract final class DialogProxy {
       isScrollControlled: true,
       showDragHandle: true,
       builder: (BuildContext context) {
+        L10n.watch(context);
         return DraggableScrollableSheet(
           expand: false,
           initialChildSize: 0.9,
           maxChildSize: 0.9,
           minChildSize: 0.7,
           builder: (BuildContext context, ScrollController scrollController) {
+            L10n.watch(context);
             return TimeMachineDialog(
               comment: comment,
               commentsCubit: commentsCubit,
@@ -94,23 +99,26 @@ abstract final class DialogProxy {
     if (context == null) return;
     showDialog<bool>(
       context: context,
-      builder: (BuildContext context) => AlertDialog(
-        title: Text(context.l10n.modelAuxAbortDownload),
-        actions: <Widget>[
-          TextButton(
-            onPressed: () => context.pop(),
-            child: Text(context.l10n.modelAuxCancel),
-          ),
-          TextButton(
-            onPressed: () => context.pop(false),
-            child: Text(context.l10n.modelAuxNo),
-          ),
-          TextButton(
-            onPressed: () => context.pop(true),
-            child: Text(context.l10n.modelAuxYes),
-          ),
-        ],
-      ),
+      builder: (BuildContext context) {
+        L10n.watch(context);
+        return AlertDialog(
+          title: Text('modelAuxAbortDownload'.i18n),
+          actions: <Widget>[
+            TextButton(
+              onPressed: () => context.pop(),
+              child: Text('modelAuxCancel'.i18n),
+            ),
+            TextButton(
+              onPressed: () => context.pop(false),
+              child: Text('modelAuxNo'.i18n),
+            ),
+            TextButton(
+              onPressed: () => context.pop(true),
+              child: Text('modelAuxYes'.i18n),
+            ),
+          ],
+        );
+      },
     ).then((bool? abortDownloading) {
       if (abortDownloading ?? false) {
         WakelockPlus.enable();
@@ -129,15 +137,18 @@ abstract final class DialogProxy {
     showDialog<bool>(
       context: context,
       barrierDismissible: false,
-      builder: (BuildContext context) => AlertDialog(
-        title: Text(context.l10n.modelAuxDownloadCompleted),
-        actions: <Widget>[
-          TextButton(
-            onPressed: context.pop,
-            child: Text(context.l10n.modelAuxDownloadNice),
-          ),
-        ],
-      ),
+      builder: (BuildContext context) {
+        L10n.watch(context);
+        return AlertDialog(
+          title: Text('modelAuxDownloadCompleted'.i18n),
+          actions: <Widget>[
+            TextButton(
+              onPressed: context.pop,
+              child: Text('modelAuxDownloadNice'.i18n),
+            ),
+          ],
+        );
+      },
     );
   }
 }

@@ -37,6 +37,7 @@ class _LogsScreenState extends State<LogsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    L10n.watch(context);
     return Scaffold(
       extendBodyBehindAppBar: true,
       appBar: AppBar(
@@ -58,7 +59,7 @@ class _LogsScreenState extends State<LogsScreen> {
               Clipboard.setData(
                 ClipboardData(text: data),
               ).whenComplete(HapticFeedbackUtils.selection);
-              context.showSnackBar(content: context.l10n.screenLogsCopied);
+              context.showSnackBar(content: 'screenLogsCopied'.i18n);
             },
             icon: Icon(
               Icons.copy,
@@ -75,7 +76,7 @@ class _LogsScreenState extends State<LogsScreen> {
                 children: <Widget>[
                   SizedBoxes.pt48,
                   Text(
-                    context.l10n.screenLogsWonTShowUpHereInDebug,
+                    'screenLogsWonTShowUpHereInDebug'.i18n,
                     textAlign: TextAlign.center,
                   ),
                 ],

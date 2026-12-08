@@ -29,10 +29,12 @@ class TimeMachineDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    L10n.watch(context);
     return BlocProvider<TimeMachineCubit>.value(
       value: TimeMachineCubit()..activateTimeMachine(comment, rootItem),
       child: BlocBuilder<TimeMachineCubit, TimeMachineState>(
         builder: (BuildContext context, TimeMachineState state) {
+          L10n.watch(context);
           return Material(
             color: Palette.transparent,
             child: Container(
@@ -45,7 +47,7 @@ class TimeMachineDialog extends StatelessWidget {
                     children: <Widget>[
                       const SizedBox(width: Dimens.pt12),
                       Text(
-                        context.l10n.screenAncestors,
+                        'screenAncestors'.i18n,
                         style: TextTheme.of(context).titleMedium,
                       ),
                       const Spacer(),

@@ -39,7 +39,7 @@ extension ContextMenuBuilder on Widget {
               context,
               selectedText,
             ),
-            label: context.l10n.modelAuxSearchHn,
+            label: 'modelAuxSearchHn'.i18n,
           ),
         )
         ..addAll(<ContextMenuButtonItem>[
@@ -48,14 +48,14 @@ extension ContextMenuBuilder on Widget {
               '''${Constants.wikipediaLink}$selectedText''',
               context,
             ),
-            label: context.l10n.modelAuxWikipedia,
+            label: 'modelAuxWikipedia'.i18n,
           ),
           ContextMenuButtonItem(
             onPressed: () => LinkUtils.launch(
               '''${Constants.wiktionaryLink}$selectedText''',
               context,
             ),
-            label: context.l10n.modelAuxWiktionary,
+            label: 'modelAuxWiktionary'.i18n,
           ),
         ]);
     }

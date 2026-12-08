@@ -72,6 +72,7 @@ mixin ItemActionMixin<T extends StatefulWidget> on State<T> {
       context: context,
       isScrollControlled: true,
       builder: (BuildContext context) {
+        L10n.watch(context);
         return SafeArea(
           child: MorePopupMenu(
             item: item,
@@ -113,11 +114,11 @@ mixin ItemActionMixin<T extends StatefulWidget> on State<T> {
     final bool isFav = favCubit.state.favIds.contains(item.id);
     if (isFav) {
       favCubit.removeFav(item.id);
-      showSnackBar(content: context.l10n.modelAuxRemovedFavorite);
+      showSnackBar(content: 'modelAuxRemovedFavorite'.i18n);
       HapticFeedbackUtils.success();
     } else {
       favCubit.addFav(item.id);
-      showSnackBar(content: context.l10n.modelAuxAddedFavorite);
+      showSnackBar(content: 'modelAuxAddedFavorite'.i18n);
       HapticFeedbackUtils.success();
     }
   }
@@ -127,24 +128,25 @@ mixin ItemActionMixin<T extends StatefulWidget> on State<T> {
     linkToShare = await showModalBottomSheet<String>(
       context: context,
       builder: (BuildContext context) {
+        L10n.watch(context);
         return SafeArea(
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: <Widget>[
               ListTile(
                 onTap: () => context.pop('image'),
-                title: Text(context.l10n.modelAuxShareImage),
+                title: Text('modelAuxShareImage'.i18n),
               ),
               if (item.url.isNotEmpty)
                 ListTile(
                   onTap: () => context.pop(item.url),
-                  title: Text(context.l10n.modelAuxArticleLink),
+                  title: Text('modelAuxArticleLink'.i18n),
                 ),
               ListTile(
                 onTap: () => context.pop(
                   '${Constants.hackerNewsItemLinkPrefix}${item.id}',
                 ),
-                title: Text(context.l10n.modelAuxHnLink),
+                title: Text('modelAuxHnLink'.i18n),
               ),
             ],
           ),
@@ -168,20 +170,21 @@ mixin ItemActionMixin<T extends StatefulWidget> on State<T> {
     showDialog<bool>(
       context: context,
       builder: (BuildContext context) {
+        L10n.watch(context);
         return AlertDialog(
-          title: Text(context.l10n.modelAuxFlagComment),
+          title: Text('modelAuxFlagComment'.i18n),
           content: Text(
-            context.l10n.modelAuxFlagCommentBy(item.by),
+            L10n.current.modelAuxFlagCommentBy(item.by),
             style: const TextStyle(color: Palette.grey),
           ),
           actions: <Widget>[
             TextButton(
               onPressed: () => context.pop(false),
-              child: Text(context.l10n.modelAuxCancel),
+              child: Text('modelAuxCancel'.i18n),
             ),
             TextButton(
               onPressed: () => context.pop(true),
-              child: Text(context.l10n.modelAuxYes),
+              child: Text('modelAuxYes'.i18n),
             ),
           ],
         );
@@ -189,7 +192,7 @@ mixin ItemActionMixin<T extends StatefulWidget> on State<T> {
     ).then((bool? yesTapped) {
       if (mounted && (yesTapped ?? false)) {
         context.read<AuthBloc>().add(AuthFlag(item: item));
-        showSnackBar(content: context.l10n.modelAuxCommentFlagged);
+        showSnackBar(content: 'modelAuxCommentFlagged'.i18n);
         HapticFeedbackUtils.success();
       }
     });
@@ -199,26 +202,25 @@ mixin ItemActionMixin<T extends StatefulWidget> on State<T> {
     showDialog<bool>(
       context: context,
       builder: (BuildContext context) {
+        L10n.watch(context);
         return AlertDialog(
           title: Text(
-            isBlocked
-                ? context.l10n.modelAuxUnblockUser
-                : context.l10n.modelAuxBlockUser,
+            isBlocked ? 'modelAuxUnblockUser'.i18n : 'modelAuxBlockUser'.i18n,
           ),
           content: Text(
             isBlocked
-                ? context.l10n.modelAuxUnblockUserExplanation(item.by)
-                : context.l10n.modelAuxBlockUserExplanation(item.by),
+                ? L10n.current.modelAuxUnblockUserExplanation(item.by)
+                : L10n.current.modelAuxBlockUserExplanation(item.by),
             style: const TextStyle(color: Palette.grey),
           ),
           actions: <Widget>[
             TextButton(
               onPressed: () => context.pop(false),
-              child: Text(context.l10n.modelAuxCancel),
+              child: Text('modelAuxCancel'.i18n),
             ),
             TextButton(
               onPressed: () => context.pop(true),
-              child: Text(context.l10n.modelAuxYes),
+              child: Text('modelAuxYes'.i18n),
             ),
           ],
         );
@@ -235,8 +237,8 @@ mixin ItemActionMixin<T extends StatefulWidget> on State<T> {
 
         showSnackBar(
           content: isBlocked
-              ? context.l10n.modelAuxUserUnblocked
-              : context.l10n.modelAuxUserBlocked,
+              ? 'modelAuxUserUnblocked'.i18n
+              : 'modelAuxUserBlocked'.i18n,
         );
         HapticFeedbackUtils.success();
       }
@@ -248,6 +250,7 @@ mixin ItemActionMixin<T extends StatefulWidget> on State<T> {
       context: context,
       barrierDismissible: false,
       builder: (BuildContext context) {
+        L10n.watch(context);
         return const LoginDialog();
       },
     );

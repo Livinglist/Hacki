@@ -31,6 +31,7 @@ class InboxView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    L10n.watch(context);
     return Column(
       children: <Widget>[
         if (context.read<NotificationCubit>().state.status !=
@@ -38,7 +39,7 @@ class InboxView extends StatelessWidget {
             unreadCommentsIds.isNotEmpty)
           TextButton(
             onPressed: onMarkAllAsReadTapped,
-            child: Text(context.l10n.screenMarkAllAsRead),
+            child: Text('screenMarkAllAsRead'.i18n),
           ),
         Expanded(
           child: SmartRefresher(
@@ -50,13 +51,14 @@ class InboxView extends StatelessWidget {
             footer: CustomFooter(
               loadStyle: LoadStyle.ShowWhenLoading,
               builder: (BuildContext context, LoadStatus? mode) {
+                L10n.watch(context);
                 const double height = 55;
                 late final Widget body;
 
                 if (mode == LoadStatus.loading) {
                   body = const CustomCircularProgressIndicator();
                 } else if (mode == LoadStatus.failed) {
-                  body = Text(context.l10n.screenLoadingFailed);
+                  body = Text('screenLoadingFailed'.i18n);
                 } else {
                   body = const SizedBox.shrink();
                 }
@@ -108,7 +110,7 @@ class InboxView extends StatelessWidget {
                                       Row(
                                         children: <Widget>[
                                           Text(
-                                            context.l10n.screenReplyFrom(
+                                            L10n.current.screenReplyFrom(
                                               e.timeAgo,
                                               e.by,
                                             ),

@@ -17,6 +17,7 @@ class ItemMenuSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    L10n.watch(context);
     return SingleChildScrollView(
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -25,7 +26,7 @@ class ItemMenuSheet extends StatelessWidget {
             if (actions[action] case final Widget widget) widget,
           ListTile(
             leading: const Icon(Icons.close),
-            title: Text(context.l10n.widgetCancel),
+            title: Text('widgetCancel'.i18n),
             onTap: onCancel,
           ),
         ],

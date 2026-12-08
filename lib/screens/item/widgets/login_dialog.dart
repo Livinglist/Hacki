@@ -23,16 +23,18 @@ class _LoginDialogState extends State<LoginDialog> with ItemActionMixin {
 
   @override
   Widget build(BuildContext context) {
+    L10n.watch(context);
     return BlocConsumer<AuthBloc, AuthState>(
       listener: (BuildContext context, AuthState state) {
         if (state.isLoggedIn) {
           context.pop();
           showSnackBar(
-            content: context.l10n.screenLoggedIn(Constants.happyFace),
+            content: L10n.current.screenLoggedIn(Constants.happyFace),
           );
         }
       },
       builder: (BuildContext context, AuthState state) {
+        L10n.watch(context);
         return SimpleDialog(
           children: <Widget>[
             if (state.status.isLoading)
@@ -53,9 +55,7 @@ class _LoginDialogState extends State<LoginDialog> with ItemActionMixin {
                   cursorColor: Theme.of(context).colorScheme.primary,
                   autocorrect: false,
                   autofillHints: const <String>[AutofillHints.username],
-                  decoration: InputDecoration(
-                    hintText: context.l10n.screenUsername,
-                  ),
+                  decoration: InputDecoration(hintText: 'screenUsername'.i18n),
                 ),
               ),
               const SizedBox(height: Dimens.pt16),
@@ -67,9 +67,7 @@ class _LoginDialogState extends State<LoginDialog> with ItemActionMixin {
                   obscureText: true,
                   autocorrect: false,
                   autofillHints: const <String>[AutofillHints.password],
-                  decoration: InputDecoration(
-                    hintText: context.l10n.screenPassword,
-                  ),
+                  decoration: InputDecoration(hintText: 'screenPassword'.i18n),
                 ),
               ),
               const SizedBox(height: Dimens.pt16),
@@ -108,7 +106,7 @@ class _LoginDialogState extends State<LoginDialog> with ItemActionMixin {
                       TextSpan(
                         children: <InlineSpan>[
                           TextSpan(
-                            text: context.l10n.screenIAgreeTo,
+                            text: 'screenIAgreeTo'.i18n,
                             style: const TextStyle(fontWeight: FontWeight.w500),
                           ),
                           WidgetSpan(
@@ -120,7 +118,7 @@ class _LoginDialogState extends State<LoginDialog> with ItemActionMixin {
                                   context,
                                 ),
                                 child: Text(
-                                  context.l10n.screenEndUserAgreement,
+                                  'screenEndUserAgreement'.i18n,
                                   style: TextStyle(
                                     color: Theme.of(
                                       context,
@@ -148,7 +146,7 @@ class _LoginDialogState extends State<LoginDialog> with ItemActionMixin {
                         context.pop();
                         context.read<AuthBloc>().add(AuthInitialize());
                       },
-                      child: Text(context.l10n.screenCancel),
+                      child: Text('screenCancel'.i18n),
                     ),
                     ElevatedButton(
                       onPressed: () {
@@ -170,7 +168,7 @@ class _LoginDialogState extends State<LoginDialog> with ItemActionMixin {
                         ),
                       ),
                       child: Text(
-                        context.l10n.screenLogIn,
+                        'screenLogIn'.i18n,
                         style: TextStyle(
                           fontWeight: FontWeight.bold,
                           color: Theme.of(context).colorScheme.onPrimary,

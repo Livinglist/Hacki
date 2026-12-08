@@ -102,20 +102,21 @@ class DateTimeShortcutChip extends StatelessWidget {
   final int? _shortcut;
 
   String _localizedLabel(BuildContext context) => switch (_shortcut) {
-    0 => context.l10n.screenDayBefore,
-    1 => context.l10n.screenDayAfter,
-    2 => context.l10n.screenWeekBefore,
-    3 => context.l10n.screenWeekAfter,
-    4 => context.l10n.screenMonthBefore,
-    5 => context.l10n.screenMonthAfter,
-    6 => context.l10n.screenYearAfter,
-    7 => context.l10n.screenYearBefore,
+    0 => 'screenDayBefore'.i18n,
+    1 => 'screenDayAfter'.i18n,
+    2 => 'screenWeekBefore'.i18n,
+    3 => 'screenWeekAfter'.i18n,
+    4 => 'screenMonthBefore'.i18n,
+    5 => 'screenMonthAfter'.i18n,
+    6 => 'screenYearAfter'.i18n,
+    7 => 'screenYearBefore'.i18n,
     _ => _label ?? '',
   };
   final Calculator _calculator;
 
   @override
   Widget build(BuildContext context) {
+    L10n.watch(context);
     return CustomChip(
       onSelected: (bool value) {
         if (startDate == null || endDate == null) return;
