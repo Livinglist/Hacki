@@ -4,6 +4,7 @@ import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:hacki/blocs/blocs.dart';
 import 'package:hacki/cubits/cubits.dart';
 import 'package:hacki/extensions/extensions.dart';
+import 'package:hacki/l10n/l10n.dart';
 import 'package:hacki/models/models.dart';
 import 'package:hacki/screens/widgets/widgets.dart';
 import 'package:hacki/styles/styles.dart';
@@ -161,7 +162,10 @@ class _StoriesListViewState extends State<StoriesListView>
                             ),
                           ),
                           child: Text(
-                            '''Load Page ${(state.currentPageByType[widget.storyType] ?? 0) + 1}''',
+                            context.l10n.widgetLoadPage(
+                              (state.currentPageByType[widget.storyType] ?? 0) +
+                                  1,
+                            ),
                           ),
                         ),
                       ),
@@ -202,7 +206,7 @@ class _StoriesListViewState extends State<StoriesListView>
                               ),
                             if (!preferenceState.isRichStoryTileEnabled)
                               Text(
-                                'Pin',
+                                context.l10n.widgetPin,
                                 style: TextStyle(
                                   fontFamily: Theme.of(
                                     context,
@@ -227,7 +231,7 @@ class _StoriesListViewState extends State<StoriesListView>
                               const Icon(Icons.more_horiz, size: Dimens.pt24),
                             if (!preferenceState.isRichStoryTileEnabled)
                               Text(
-                                'More',
+                                context.l10n.widgetMore,
                                 style: TextStyle(
                                   fontFamily: Theme.of(
                                     context,
@@ -337,7 +341,7 @@ class _StoriesListViewState extends State<StoriesListView>
         storiesBloc.add(StoryRead(story: story));
       }
     } else {
-      context.showSnackBar(content: 'Read story marking is disabled.');
+      context.showSnackBar(content: context.l10n.widgetReadMarkingDisabled);
     }
   }
 

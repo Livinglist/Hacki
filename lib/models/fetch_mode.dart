@@ -1,10 +1,13 @@
+import 'package:hacki/l10n/l10n.dart';
+
 enum FetchMode {
-  lazy('Lazy'),
-  eager('Eager');
+  lazy,
+  eager;
 
-  const FetchMode(this.description);
-
-  final String description;
+  String get description => switch (this) {
+    lazy => L10n.current.modelFetchModeLazy,
+    eager => L10n.current.modelFetchModeEager,
+  };
 
   @override
   String toString() => description;

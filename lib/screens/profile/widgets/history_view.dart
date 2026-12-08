@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hacki/cubits/cubits.dart';
+import 'package:hacki/l10n/l10n.dart';
 import 'package:hacki/models/models.dart';
 import 'package:hacki/screens/profile/widgets/centered_message_view.dart';
 import 'package:hacki/screens/widgets/widgets.dart';
@@ -35,10 +36,11 @@ class _HistoryViewState extends State<HistoryView> {
             return const Center(child: CustomCircularProgressIndicator());
           }
 
-          return const Column(
+          return Column(
             children: <Widget>[
               CenteredMessageView(
-                content: 'Your latest 50 visited stories will show up here.',
+                content:
+                    context.l10n.screenYourLatest50VisitedStoriesWillShowUp,
               ),
             ],
           );

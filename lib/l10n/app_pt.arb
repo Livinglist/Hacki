@@ -1,0 +1,1039 @@
+{
+  "@@locale": "pt",
+  "settingsReorderAction": "Reordenar {action}",
+  "@settingsReorderAction": {
+    "placeholders": {
+      "action": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsTitle": "Configurações",
+  "settingsItemActions": "Ações dos itens",
+  "settingsResetItemActions": "Redefinir ações dos itens",
+  "settingsPreview": "Prévia",
+  "settingsLoggedOut": "Sessão encerrada! {face}",
+  "@settingsLoggedOut": {
+    "placeholders": {
+      "face": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsLogOutQuestion": "Sair da conta {username}?",
+  "@settingsLogOutQuestion": {
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsLogOut": "Sair",
+  "settingsLogIn": "Entrar",
+  "settingsDefaultFetchMode": "Modo de carregamento padrão",
+  "settingsDefaultCommentsOrder": "Ordem padrão dos comentários",
+  "settingsCommentsDateDisplay": "Exibição de data e hora dos comentários",
+  "settingsDataSource": "Fonte de dados",
+  "settingsLeft": "Esquerda",
+  "settingsRight": "Direita",
+  "settingsAccentColor": "Cor de destaque",
+  "settingsFont": "Fonte",
+  "settingsTheme": "Tema",
+  "settingsFilterKeywords": "Filtrar palavras-chave",
+  "settingsExportFavorites": "Exportar favoritos",
+  "settingsImportFavorites": "Importar favoritos",
+  "settingsClearFavorites": "Limpar favoritos",
+  "settingsClearCache": "Limpar cache",
+  "settingsRestoreDefaultSettings": "Restaurar configurações padrão",
+  "settingsLogs": "Registros",
+  "settingsResetFeatureDiscovery": "Redefinir apresentação de recursos",
+  "settingsResetFeedbackRequest": "Redefinir pedido de avaliação",
+  "settingsResetTips": "Redefinir dicas",
+  "settingsFeatureRequest": "Sugerir recurso",
+  "settingsRateHacki": "Avaliar o Hacki : )",
+  "settingsAbout": "Sobre",
+  "settingsDevModeEnabled": "Agora você está no modo de desenvolvedor.",
+  "settingsDevModeDisabled": "Modo de desenvolvedor desativado.",
+  "settingsCancel": "Cancelar",
+  "settingsLogOutAction": "Sair",
+  "settingsLight": "Claro",
+  "settingsDark": "Escuro",
+  "settingsSystem": "Sistema",
+  "settingsRestoreDefaultSettingsTitle": "Restaurar configurações padrão?",
+  "settingsRestoreDefaultSettingsBody": "Suas configurações atuais serão apagadas.",
+  "settingsDefaultsRestored": "Configurações padrão restauradas.",
+  "settingsYes": "Sim",
+  "settingsClearCacheTitle": "Limpar cache?",
+  "settingsClearCacheBody": "Limpar todas as imagens, publicações e comentários em cache.",
+  "settingsCacheCleared": "Cache limpo!",
+  "settingsDeveloper": "Desenvolvedor",
+  "settingsSourceCode": "Código-fonte",
+  "settingsLikeThisApp": "Gostou deste aplicativo?",
+  "settingsMusic": "Músicas que eu ouço",
+  "settingsPrivacyPolicy": "Política de privacidade",
+  "settingsReportIssue": "Relatar problema",
+  "settingsEmail": "E-mail",
+  "settingsAddKeyword": "Adicionar palavra-chave",
+  "settingsOkay": "OK",
+  "settingsConfirm": "Confirmar",
+  "settingsQrCode": "Código QR",
+  "settingsFromFile": "De um arquivo",
+  "settingsCouldNotReadFile": "Não foi possível ler o arquivo.",
+  "settingsFavoritesImported": "Favoritos importados com sucesso.",
+  "settingsNoFavorites": "Você não tem nenhum item favorito.",
+  "settingsFavoriteIdsCopied": "Os IDs dos favoritos foram copiados para a área de transferência.",
+  "settingsRemoveFavoritesTitle": "Remover todos os favoritos?",
+  "settingsRemoveFavoritesBody": "Isso não afetará os favoritos salvos na sua conta do Hacker News.",
+  "settingsFavoritesRemoved": "Todos os favoritos foram removidos.",
+  "settingsBugReportBody": "Descreva como reproduzir o erro ou o que você fez antes de ele ocorrer:",
+  "settingsBugReportSubject": "Encontrei um erro no Hacki",
+  "settingsFilterKeywordsHelp": "Publicações ou comentários que contenham estas palavras-chave serão ocultados.",
+  "settingsProxyPortError": "Insira uma porta entre 1 e {maxPort}.",
+  "@settingsProxyPortError": {
+    "placeholders": {
+      "maxPort": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsProxyApplied": "As conexões agora passam por {address}.",
+  "@settingsProxyApplied": {
+    "placeholders": {
+      "address": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsProxyAppliedExceptWebViews": "As conexões agora passam por {address}, exceto as visualizações da web, que não podem usar um proxy neste dispositivo.",
+  "@settingsProxyAppliedExceptWebViews": {
+    "placeholders": {
+      "address": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsProxy": "Proxy",
+  "settingsUseProxy": "Usar proxy",
+  "settingsProxyHost": "Servidor",
+  "settingsProxyPort": "Porta",
+  "settingsSave": "Salvar",
+  "settingsProxyHostError": "Insira um nome de servidor ou um endereço IP.",
+  "settingsProxyOff": "O proxy está desativado.",
+  "settingsProxyHelp": "Proxy HTTP para todas as conexões do Hacki, incluindo as visualizações da web. Não há alternativa: se o proxy estiver inacessível, nada será carregado. Links abertos em um navegador usam a conexão desse navegador.",
+  "settingsOfflineMode": "Modo offline",
+  "settingsOfflineModeActivated": "Modo offline ativado.",
+  "settingsOfflineModeDeactivated": "Modo offline desativado.",
+  "settingsDefaultTabBar": "Barra de abas padrão",
+  "settingsDownloadStoriesHelp": "Baixe as publicações mais recentes com pelo menos um comentário para ler offline. (Mantenha o Hacki em primeiro plano durante o download.)",
+  "settingsDownloadingStories": "Baixando publicações ({downloaded}/{total})",
+  "@settingsDownloadingStories": {
+    "placeholders": {
+      "downloaded": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsStoriesDownloaded": "{count, plural, one{{count} publicação baixada.} other{{count} publicações baixadas.}}",
+  "@settingsStoriesDownloaded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsLastDownloaded": "Último download em {dateTime}",
+  "@settingsLastDownloaded": {
+    "placeholders": {
+      "dateTime": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsDownloadStories": "Baixar publicações",
+  "settingsDownloadCountQuestion": "Quantas publicações você deseja baixar?",
+  "settingsDownloadPagesTitle": "Baixar também as páginas da web?",
+  "settingsDownloadPagesBody": "Isso levará mais tempo.",
+  "settingsNo": "Não",
+  "settingsTextScaleFactor": "Escala do texto: {label}",
+  "@settingsTextScaleFactor": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsSystemDefault": "padrão do sistema",
+  "settingsCustomizeItemActions": "Personalizar ações dos itens",
+  "settingsLeadingSlideAction": "Ação ao deslizar no início",
+  "settingsSwapSlidePanes": "Trocar os painéis de início e fim",
+  "settingsTrailingSlideAction": "Ação ao deslizar no fim",
+  "settingsLanguage": "Idioma",
+  "settingsFollowSystem": "Padrão do sistema (idioma do telefone)",
+  "modelDevModeTitle": "Modo de desenvolvedor",
+  "modelSkipButtonsPreferenceTitle": "Botões de navegação entre comentários",
+  "modelSkipButtonsPreferenceSubtitle": "mostrar botões flutuantes na discussão para navegar até o comentário principal anterior ou seguinte.",
+  "modelHistoryButtonsPreferenceTitle": "Botões Voltar e Avançar",
+  "modelHistoryButtonsPreferenceSubtitle": "mostrar botões flutuantes na discussão para voltar ou avançar entre as posições de onde você saltou.",
+  "modelCombineHistoryButtonsPreferenceTitle": "Combinar botões de navegação",
+  "modelCombineHistoryButtonsPreferenceSubtitle": "manter os botões Voltar e Avançar junto aos botões de navegação entre comentários. Se desativado, eles podem ser arrastados separadamente.",
+  "modelSkipButtonsIgnoreCollapsedCommentsPreferenceTitle": "Pular comentários recolhidos",
+  "modelSkipButtonsIgnoreCollapsedCommentsPreferenceSubtitle": "pular os comentários recolhidos durante a navegação.",
+  "modelSplitViewPreferenceTitle": "Visualização dividida",
+  "modelSplitViewPreferenceSubtitle": "ativar a visualização dividida em telas grandes. Reinicie o aplicativo para aplicar.",
+  "modelEyeCandyPreferenceTitle": "Efeitos visuais",
+  "modelEyeCandyPreferenceSubtitle": "coloque todo mundo para dançar.",
+  "modelHackerNewsThemePreferenceTitle": "Tema do Hacker News",
+  "modelHackerNewsThemePreferenceSubtitle": "experimental.",
+  "modelSwipeGesturePreferenceTitle": "Deslizar para alternar abas",
+  "modelSwipeGesturePreferenceSubtitle": "ativar o gesto de deslizar para alternar entre abas. Se ativado, mantenha pressionado o cartão da publicação para abrir o menu de ações e toque duas vezes para abrir a URL (se o cartão detalhado estiver desativado).",
+  "modelNotificationModePreferenceTitle": "Notificar novas respostas",
+  "modelNotificationModePreferenceSubtitle": "O Hacki busca novas respostas aos seus 15 comentários ou publicações mais recentes a cada 5 minutos enquanto o aplicativo está em primeiro plano.",
+  "modelCollapseModePreferenceTitle": "Tocar em qualquer lugar para recolher",
+  "modelCollapseModePreferenceSubtitle": "se desativado, toque na parte superior do cartão do comentário para recolher.",
+  "modelIndexedStoryTilePreferenceTitle": "Numerar cartões de publicações",
+  "modelIndexedStoryTilePreferenceSubtitle": "mostrar o número no cartão da publicação.",
+  "modelRichStoryTilePreferenceTitle": "Cartão detalhado de publicação",
+  "modelRichStoryTilePreferenceSubtitle": "mostrar uma prévia da web no cartão da publicação.",
+  "modelPreviewImageAlignmentPreferenceTitle": "Alinhamento da imagem",
+  "modelExpandTileForLongerTextPreferenceTitle": "Expandir cartão para textos longos",
+  "modelExpandTileForLongerTextPreferenceSubtitle": "mais espaço para texto no cartão detalhado da publicação.",
+  "modelRichStoryTileImageDisplayPreferenceTitle": "Mostrar imagem de prévia",
+  "modelRichStoryTileImageDisplayPreferenceSubtitle": "mostrar uma imagem de prévia no cartão detalhado da publicação.",
+  "modelFaviconModePreferenceTitle": "Mostrar ícone do site",
+  "modelFaviconModePreferenceSubtitle": "mostrar o ícone do site no cartão simples da publicação.",
+  "modelMetadataModePreferenceTitle": "Mostrar metadados",
+  "modelMetadataModePreferenceSubtitle": "mostrar o número de comentários e a data no cartão da publicação.",
+  "modelStoryUrlModePreferenceTitle": "Mostrar URL",
+  "modelStoryUrlModePreferenceSubtitle": "mostrar a URL no cartão da publicação.",
+  "modelDividerPreferenceTitle": "Divisor",
+  "modelDividerPreferenceSubtitle": "mostrar um divisor entre os cartões de publicações.",
+  "modelReaderModePreferenceTitle": "Leitor do Safari",
+  "modelReaderModePreferenceSubtitle": "abrir diretamente no modo de leitura do Safari quando disponível.",
+  "modelMarkReadStoriesModePreferenceTitle": "Esmaecer publicações lidas",
+  "modelMarkReadStoriesModePreferenceSubtitle": "esmaecer as publicações que você já leu.",
+  "modelHideStoryInsteadOfMarkingGrayTitle": "Ocultar publicações lidas",
+  "modelHideStoryInsteadOfMarkingGraySubtitle": "deslize para a esquerda no cartão da publicação ou toque na lixeira para ocultar a publicação em vez de esmaecê-la.",
+  "modelManualPaginationPreferenceTitle": "Paginação manual",
+  "modelManualPaginationPreferenceSubtitle": "para você conseguir fazer outras coisas.",
+  "modelPersistCollapseStateAcrossSessionsTitle": "Salvar estado de recolhimento",
+  "modelPersistCollapseStateAcrossSessionsSubtitle": "salvar o estado de recolhimento dos comentários ao sair do aplicativo.",
+  "modelPreserveCollapseStateAfterScreenExitTitle": "Manter estado de recolhimento",
+  "modelPreserveCollapseStateAfterScreenExitSubtitle": "manter o estado de recolhimento dos comentários ao sair de uma discussão.",
+  "modelCompactCollapsedTileTitle": "Ocultar prévia ao recolher",
+  "modelCompactCollapsedTileSubtitle": "não mostrar a prévia do texto em comentários recolhidos.",
+  "modelHighlightNewCommentsTitle": "Destacar novos comentários",
+  "modelHighlightNewCommentsSubtitle": "destacar comentários novos desde sua última visita.",
+  "modelCustomTabPreferenceTitle": "Usar abas personalizadas",
+  "modelCustomTabPreferenceSubtitle": "usar abas personalizadas para URLs. Se desativado, usar o navegador padrão.",
+  "modelWebViewBottomSheetPreferenceTitle": "Painel inferior de navegação",
+  "modelWebViewBottomSheetPreferenceSubtitle": "mostrar a URL da publicação em um painel inferior arrastável. (experimental)",
+  "modelTrueDarkModePreferenceTitle": "Modo escuro absoluto",
+  "modelTrueDarkModePreferenceSubtitle": "escuro de verdade.",
+  "modelDynamicColorPreferenceTitle": "Cores dinâmicas",
+  "modelDynamicColorPreferenceSubtitle": "cores do papel de parede.",
+  "modelHapticFeedbackPreferenceTitle": "Resposta tátil",
+  "modelFetchModePreferenceTitle": "Modo de carregamento padrão",
+  "modelCommentsOrderPreferenceTitle": "Ordem padrão dos comentários",
+  "modelFontPreferenceTitle": "Fonte padrão",
+  "modelFontSizePreferenceTitle": "Tamanho de fonte padrão",
+  "modelTabOrderPreferenceTitle": "Ordem das abas",
+  "modelStoryMarkingModePreferenceTitle": "Marcar como lida ao",
+  "modelAppColorPreferenceTitle": "Cor de destaque",
+  "modelTextScaleFactorPreferenceTitle": "Escala de texto padrão",
+  "modelDateFormatPreferenceTitle": "Formato de data",
+  "modelHackerNewsDataSourcePreferenceTitle": "Fonte de dados",
+  "modelLeadingActionPreferenceTitle": "Ação ao deslizar no início",
+  "modelSecondaryActionPreferenceTitle": "Ação secundária ao deslizar",
+  "modelTrailingActionPreferenceTitle": "Ação ao deslizar no fim",
+  "modelSwappedSlidePanesPreferenceTitle": "Trocar painéis deslizantes",
+  "modelItemMenuActionsPreferenceTitle": "Ações do menu dos itens",
+  "modelThreadSection": "Discussão",
+  "modelThreadNavigationSection": "Navegação na discussão",
+  "modelLookAndFeelSection": "Aparência",
+  "modelEnablePreference": "ative {preference}",
+  "@modelEnablePreference": {
+    "placeholders": {
+      "preference": {
+        "type": "String"
+      }
+    }
+  },
+  "modelDisablePreference": "desative {preference}",
+  "@modelDisablePreference": {
+    "placeholders": {
+      "preference": {
+        "type": "String"
+      }
+    }
+  },
+  "modelDependencyList": "{previous} e {next}",
+  "@modelDependencyList": {
+    "placeholders": {
+      "previous": {
+        "type": "String"
+      },
+      "next": {
+        "type": "String"
+      }
+    }
+  },
+  "modelDependencyRequirement": "Primeiro, {dependencies}.",
+  "@modelDependencyRequirement": {
+    "placeholders": {
+      "dependencies": {
+        "type": "String"
+      }
+    }
+  },
+  "modelExportDestinationQrCode": "Código QR",
+  "modelExportDestinationClipBoard": "Área de transferência",
+  "modelFontSizeSmall": "Pequena",
+  "modelFontSizeRegular": "Normal",
+  "modelFontSizeLarge": "Grande",
+  "modelFontSizeXlarge": "Muito grande",
+  "modelFontSizeXxlarge": "Enorme",
+  "modelStoryMarkingModeScrollPast": "passar pela publicação",
+  "modelStoryMarkingModeTap": "tocar",
+  "modelStoryMarkingModeScrollPastOrTap": "passar pela publicação ou tocar",
+  "modelStoryMarkingModeSwipeGestureOnly": "apenas com gesto de deslizar",
+  "modelCommentsOrderNatural": "Natural",
+  "modelCommentsOrderNewestFirst": "Mais recentes primeiro",
+  "modelCommentsOrderOldestFirst": "Mais antigos primeiro",
+  "modelFetchModeLazy": "Sob demanda",
+  "modelFetchModeEager": "Antecipado",
+  "modelSlideActionUpvote": "Votar a favor",
+  "modelSlideActionDownvote": "Votar contra",
+  "modelSlideActionTimeMachine": "Máquina do tempo",
+  "modelSlideActionGoToParent": "Ir ao comentário pai",
+  "modelSlideActionViewProfile": "Ver perfil",
+  "modelSlideActionSearchOnHackerNews": "Buscar no HN",
+  "modelSlideActionSearchInThread": "Buscar na discussão",
+  "modelSlideActionFavorite": "Favorito",
+  "modelSlideActionShare": "Compartilhar",
+  "modelSlideActionViewInBrowser": "Ver no navegador",
+  "modelSlideActionReply": "Responder",
+  "modelSlideActionViewInSeparateThread": "Ver em discussão separada",
+  "modelSlideActionGoToRoot": "Ir ao início",
+  "modelHackerNewsDataSourceApi": "API",
+  "modelHackerNewsDataSourceWeb": "Web",
+  "modelMaxOfflineStoriesCountAll": "Todas",
+  "modelItemMenuActionViewProfile": "Ver perfil",
+  "modelItemMenuActionSearchOnHackerNews": "Buscar no HN",
+  "modelItemMenuActionSearchInThread": "Buscar na discussão",
+  "modelItemMenuActionReply": "Responder",
+  "modelItemMenuActionUpvote": "Votar a favor",
+  "modelItemMenuActionDownvote": "Votar contra",
+  "modelItemMenuActionFavorite": "Favorito",
+  "modelItemMenuActionShare": "Compartilhar",
+  "modelItemMenuActionFlag": "Denunciar",
+  "modelItemMenuActionBlock": "Bloquear",
+  "modelItemMenuActionViewInSeparateThread": "Ver em discussão separada",
+  "modelItemMenuActionViewInBrowser": "Ver no navegador",
+  "modelStoryTypeTop": "DESTAQUES",
+  "modelStoryTypeBest": "MELHORES",
+  "modelStoryTypeLatest": "NOVAS",
+  "modelStoryTypeAsk": "PERGUNTAS",
+  "modelStoryTypeShow": "PROJETOS",
+  "modelFeatureAddStoryToFavListTitle": "Adicionar publicação aos favoritos",
+  "modelFeatureSettingsShortcutOnItemScreenTitle": "Ir às configurações",
+  "modelFeatureLoginTitle": "Entre para acessar mais recursos",
+  "modelFeaturePinToTopTitle": "Fixar uma discussão",
+  "modelFeatureJumpUpButtonTitle": "Atalho",
+  "modelFeatureJumpDownButtonTitle": "Atalho",
+  "modelFeatureSearchInThreadTitle": "Buscar na discussão",
+  "modelFeatureAddStoryToFavListDescription": "Adicione aos seus favoritos.",
+  "modelFeatureSettingsShortcutOnItemScreenDescription": "Toque para ajustar a aparência das discussões nas configurações.",
+  "modelFeatureLoginDescription": "Entre com sua conta do Hacker News para ver suas publicações e comentários anteriores e receber notificações no aplicativo quando alguém responder.",
+  "modelFeaturePinToTopDescription": "Salve esta publicação ou discussão nos itens fixados da tela inicial.",
+  "modelFeatureJumpUpButtonDescription": "Toque neste botão para ir ao comentário principal anterior.\n\nMantenha pressionado para saltar ao início da discussão.\n\nArraste para mover o botão.",
+  "modelFeatureJumpDownButtonDescription": "Toque neste botão para ir ao comentário principal seguinte.\n\nMantenha pressionado para saltar ao fim da discussão.\n\nArraste para mover o botão.",
+  "modelFeatureSearchInThreadDescription": "Busque comentários nesta discussão.",
+  "modelUserDescription": "{karma} de karma, conta criada em {date}",
+  "@modelUserDescription": {
+    "placeholders": {
+      "karma": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "modelYearsAgo": "{count, plural, one{há 1 ano} other{há {count} anos}}",
+  "@modelYearsAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "modelMonthsAgo": "{count, plural, one{há 1 mês} other{há {count} meses}}",
+  "@modelMonthsAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "modelDaysAgo": "{count, plural, one{há 1 dia} other{há {count} dias}}",
+  "@modelDaysAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "modelHoursAgo": "{count, plural, one{há 1 hora} other{há {count} horas}}",
+  "@modelHoursAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "modelMinutesAgo": "{count, plural, one{há 1 minuto} other{há {count} minutos}}",
+  "@modelMinutesAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "modelSecondsAgo": "{count, plural, one{há 1 segundo} other{há {count} segundos}}",
+  "@modelSecondsAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "modelHoursAgoShort": "há {count} h",
+  "@modelHoursAgoShort": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "modelMinutesAgoShort": "há {count} min",
+  "@modelMinutesAgoShort": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "modelSecondsAgoShort": "há {count} s",
+  "@modelSecondsAgoShort": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "modelJustNow": "agora mesmo",
+  "modelHackerNewsGuidelines": "Diretrizes do Hacker News",
+  "modelStoryMetadata": "{score, plural, one{{score} pt} other{{score} pts}} / {comments, plural, one{{comments} com.} other{{comments} com.}} / {author} / {time}",
+  "@modelStoryMetadata": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      },
+      "comments": {
+        "type": "int"
+      },
+      "author": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "modelStoryScreenReader": "{title}, em {url}, por {author} {time}. Esta publicação tem {score, plural, one{{score} ponto} other{{score} pontos}} e {comments, plural, one{{comments} comentário} other{{comments} comentários}}.",
+  "@modelStoryScreenReader": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "url": {
+        "type": "String"
+      },
+      "author": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      },
+      "score": {
+        "type": "int"
+      },
+      "comments": {
+        "type": "int"
+      }
+    }
+  },
+  "modelStorySimpleMetadata": "{score, plural, one{{score} ponto} other{{score} pontos}} {comments, plural, one{{comments} comentário} other{{comments} comentários}} {time}",
+  "@modelStorySimpleMetadata": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      },
+      "comments": {
+        "type": "int"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "modelCommentMetadata": "por {author} {time}",
+  "@modelCommentMetadata": {
+    "placeholders": {
+      "author": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "modelRateLimited": "Limite de acesso atingido ({statusCode})...",
+  "@modelRateLimited": {
+    "placeholders": {
+      "statusCode": {
+        "type": "String"
+      }
+    }
+  },
+  "modelRateLimitedFallback": "Limite de acesso atingido ({statusCode}), buscando pela API...",
+  "@modelRateLimitedFallback": {
+    "placeholders": {
+      "statusCode": {
+        "type": "String"
+      }
+    }
+  },
+  "modelTooManyRequests": "Muitas solicitações (429), tente novamente após {retryAfter}, buscando pela API...",
+  "@modelTooManyRequests": {
+    "placeholders": {
+      "retryAfter": {
+        "type": "String"
+      }
+    }
+  },
+  "modelParsingFailure": "Possível falha de análise no item de ID {itemId}...",
+  "@modelParsingFailure": {
+    "placeholders": {
+      "itemId": {
+        "type": "int"
+      }
+    }
+  },
+  "modelGenericError": "Algo deu errado...",
+  "modelTip1": "Deslize para a direita no título da publicação para votar ou compartilhar",
+  "modelTip2": "Mantenha pressionado o título da publicação para copiar a URL do artigo",
+  "modelTip3": "Mantenha pressionado um link em um comentário ou publicação para copiá-lo",
+  "modelTip4": "Mantenha pressionado e selecione texto em um comentário para buscar no HN",
+  "modelTip5": "A prévia do texto em comentários recolhidos pode ser desativada nas configurações",
+  "modelTip6": "Use o carregamento sob demanda para buscar apenas os comentários principais",
+  "modelTip7": "Ative o modo escuro absoluto nas configurações para usar um fundo preto",
+  "modelTip8": "Baixe publicações nas configurações para lê-las offline",
+  "modelTip9": "Abra links do Hacker News no Hacki pelo menu de compartilhamento do sistema",
+  "modelTip10": "Deslize para a direita em um comentário e toque no ícone de reticências para buscar o autor na discussão ou em todo o HN",
+  "modelTip11": "Desativar `Marcar publicações lidas` nas configurações apagará seu histórico de leitura",
+  "modelTip12": "O que existe além do universo?",
+  "modelErrorMessage": "Algo deu errado...{face}",
+  "@modelErrorMessage": {
+    "placeholders": {
+      "face": {
+        "type": "String"
+      }
+    }
+  },
+  "modelLoginErrorMessage": "Não foi possível entrar {face}. Isso pode acontecer se sua conta exigir um CAPTCHA. Tente entrar em um navegador para verificar. Nesse caso, você poderá tentar entrar aqui novamente mais tarde, quando o CAPTCHA não for mais necessário.",
+  "@modelLoginErrorMessage": {
+    "placeholders": {
+      "face": {
+        "type": "String"
+      }
+    }
+  },
+  "modelSnackStoryPinned": "Adicionado aos itens fixados.",
+  "modelSnackStoryUnpinned": "Removido dos itens fixados.",
+  "modelSnackNotLoggedInNoVoting": "Entre na sua conta para votar! (;｀O´)o",
+  "modelSnackNoVotingOnYourOwnComment": "Você não pode votar na sua própria publicação! (;｀O´)o",
+  "modelSnackKarmalyBroke": "Você não tem karma suficiente para votar contra.",
+  "modelSnackVoteSubmitted": "Voto enviado.",
+  "modelSnackVoteCanceled": "Voto cancelado.",
+  "modelLanguage": "Idioma",
+  "modelAuxRemovedFavorite": "Removido dos favoritos.",
+  "modelAuxAddedFavorite": "Adicionado aos favoritos.",
+  "modelAuxShareImage": "Compartilhar como imagem",
+  "modelAuxArticleLink": "Link do artigo",
+  "modelAuxHnLink": "Link do HN",
+  "modelAuxFlagComment": "Denunciar este comentário?",
+  "modelAuxCancel": "Cancelar",
+  "modelAuxYes": "Sim",
+  "modelAuxCommentFlagged": "Comentário denunciado!",
+  "modelAuxFlagCommentBy": "Denunciar este comentário de {author}?",
+  "@modelAuxFlagCommentBy": {
+    "placeholders": {
+      "author": {
+        "type": "String"
+      }
+    }
+  },
+  "modelAuxUnblockUser": "Desbloquear este usuário?",
+  "modelAuxBlockUser": "Bloquear este usuário?",
+  "modelAuxUnblockUserExplanation": "Deseja desbloquear {author} e mostrar os comentários deste usuário?",
+  "@modelAuxUnblockUserExplanation": {
+    "placeholders": {
+      "author": {
+        "type": "String"
+      }
+    }
+  },
+  "modelAuxBlockUserExplanation": "Deseja bloquear {author} e ocultar os comentários deste usuário?",
+  "@modelAuxBlockUserExplanation": {
+    "placeholders": {
+      "author": {
+        "type": "String"
+      }
+    }
+  },
+  "modelAuxUserUnblocked": "Usuário desbloqueado!",
+  "modelAuxUserBlocked": "Usuário bloqueado!",
+  "modelAuxSeePins": "Ver todos os itens fixados",
+  "modelAuxSearchHn": "Buscar no HN",
+  "modelAuxWikipedia": "Wikipédia",
+  "modelAuxWiktionary": "Wikcionário",
+  "modelAuxAbortDownload": "Cancelar o download?",
+  "modelAuxDownloadCompleted": "Download concluído",
+  "modelAuxDownloadNice": "Muito bom!",
+  "modelAuxNo": "Não",
+  "modelAuxCommentsFetched": "{count, plural, =1{1 novo comentário carregado.} other{{count} novos comentários carregados.}}",
+  "@modelAuxCommentsFetched": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "modelAuxSearch": "Buscar",
+  "modelAuxNewReply": "Você recebeu uma nova resposta! {face}",
+  "@modelAuxNewReply": {
+    "placeholders": {
+      "face": {
+        "type": "String"
+      }
+    }
+  },
+  "modelAuxNoComment": "ainda sem comentários",
+  "modelAuxDownloadTimeout": "O tempo limite do download foi excedido.",
+  "modelAuxDownloadFailed": "Página da web indisponível.",
+  "widgetLinkCopied": "Link copiado.",
+  "widgetOfflineMessage": "Você está no modo offline.",
+  "widgetOfflineWithExit": "Você está no modo offline. Saia desse modo para buscar as publicações mais recentes.",
+  "widgetCancel": "Cancelar",
+  "widgetExitOffline": "Sair do modo offline?",
+  "widgetYes": "Sim",
+  "widgetExit": "Sair",
+  "widgetDismissHint": "Toque em qualquer lugar dentro para fechar",
+  "widgetDeleted": "excluído",
+  "widgetTips": "Dicas",
+  "widgetDismiss": "Fechar",
+  "widgetThreadTip": "Quando estiver muito fundo em uma discussão, deslize para a esquerda em um comentário para ver todos os comentários anteriores, incluindo a publicação ou o comentário inicial.",
+  "widgetLooksGood": "Tudo certo",
+  "widgetShareTip": "Você pode selecionar texto no comentário antes de tocar em Compartilhar. O texto ficará destacado na captura de tela gerada.",
+  "widgetInteresting": "Interessante",
+  "widgetDownloadingStories": "Baixando publicações ({downloaded}/{total})",
+  "@widgetDownloadingStories": {
+    "placeholders": {
+      "downloaded": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "widgetLoadingFailed": "falha ao carregar.",
+  "widgetContinueReading": "Continue de onde parou",
+  "widgetSwipeRight": "Deslize para a direita para responder, votar e mais.",
+  "widgetSwipeLeft": "Deslize para a esquerda para ver todos os comentários anteriores.",
+  "widgetCollapseTip": "Toque em qualquer lugar de um comentário para recolhê-lo. Mantenha pressionado um link para copiá-lo.",
+  "widgetOriginalPoster": "Autor",
+  "widgetCollapsed": "{newCount, plural, =0 {recolhido ({hiddenCount})} other {recolhido ({hiddenCount} + {newCount} novos)}}",
+  "@widgetCollapsed": {
+    "placeholders": {
+      "hiddenCount": {
+        "type": "int"
+      },
+      "newCount": {
+        "type": "int"
+      }
+    }
+  },
+  "widgetCommentLevel": "No nível {level}.",
+  "@widgetCommentLevel": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "widgetLoadPage": "Carregar página {page}",
+  "@widgetLoadPage": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      }
+    }
+  },
+  "widgetPin": "Fixar",
+  "widgetMore": "Mais",
+  "widgetReadMarkingDisabled": "A marcação de publicações lidas está desativada.",
+  "widgetUrlParseError": "T_T Ops... Não foi possível interpretar a URL. Tente novamente mais tarde.",
+  "widgetNoComments": "ainda sem comentários.",
+  "widgetFetchingData": "Carregando dados...",
+  "widgetHidden": "oculto",
+  "widgetDead": "removido",
+  "widgetBlocked": "bloqueado",
+  "widgetEmpty": "vazio",
+  "screenWelcomeToHacki": "Boas-vindas ao Hacki!",
+  "screenTakeAQuickTourToSeeWhatHacki": "Fazer um tour rápido para conhecer os recursos do Hacki?",
+  "screenNo": "Não",
+  "screenYes": "Sim",
+  "screenShareAsImage": "Compartilhar como imagem",
+  "screenFromHackerNews": "Do Hacker News:",
+  "screenSharedFromHackiAnOpenSourceHackerNews": "Compartilhado pelo Hacki, um cliente de código aberto para o Hacker News.",
+  "screenSaveToAlbum": "Salvar no álbum",
+  "screenShare": "Compartilhar",
+  "screenShowRichStoryTile": "Mostrar cartão detalhado da publicação",
+  "screenShowParentStory": "Mostrar publicação original",
+  "screenShowSharedFromHackiBanner": "Mostrar faixa Compartilhado pelo Hacki",
+  "screenCopyLinkToHNOnSharing": "Copiar link do HN ao compartilhar",
+  "screenTextScaling": "Escala do texto",
+  "screenImageSaved": "Imagem salva.",
+  "screenFailedToSaveImage": "Não foi possível salvar a imagem.",
+  "screenPostSubmitted": "Publicação enviada.",
+  "screenQuitEditing": "Sair da edição?",
+  "screenCancel": "Cancelar",
+  "screenSubmit": "Publicar",
+  "screenTitle": "Título",
+  "screenUrl": "URL",
+  "screenOr": "ou",
+  "screenText": "Texto",
+  "screenPins": "Itens fixados",
+  "screenRemoveAllPins": "Remover todos os itens fixados?",
+  "screenPinnedItemsOnHackerNews": "Itens fixados do Hacker News",
+  "screenNoPinsHere": "Nenhum item fixado aqui",
+  "screenUnpin": "Desafixar",
+  "screenYouNeedToLogInFirst": "Você precisa entrar na sua conta primeiro.",
+  "screenLogIn": "Entrar",
+  "screenFavorite": "Favorito",
+  "screenHistory": "Histórico",
+  "screenSubmitted": "Enviados",
+  "screenSearch": "Buscar",
+  "screenSettings": "Configurações",
+  "screenSubmittedEmpty": "Seus comentários e publicações anteriores aparecerão aqui.",
+  "screenScanThisQRCodeUsingHackiOnThe": "Leia este código QR no Hacki do outro dispositivo tocando em Importar favoritos na tela de configurações.",
+  "screenLoadingFailed": "falha ao carregar.",
+  "screenSearchHackerNews": "Buscar no Hacker News",
+  "screenReset": "redefinir",
+  "screenNewestFirst": "mais recentes primeiro",
+  "screenExactMatch": "correspondência exata",
+  "screenNothingFound": "Nada encontrado...",
+  "screenLogsCopied": "Registros copiados.",
+  "screenLogsWonTShowUpHereInDebug": "Os registros não aparecem aqui no modo de depuração.\nVocê pode modificar `LogUtil.logOutput()` para ativá-los.",
+  "screenHowWouldYouRateHackiSoFar": "Como você avalia o Hacki até agora?",
+  "screenWouldYouLikeToLeaveAReview": "Gostaria de deixar uma avaliação?",
+  "screenWouldYouLikeToShareSomeFeedback": "Gostaria de compartilhar sua opinião?",
+  "screenReviewMotivation": "O Hacki é totalmente gratuito e de código aberto. Sua opinião me motiva a torná-lo ainda melhor.",
+  "screenFeedbackMotivation": "O Hacki é totalmente gratuito e de código aberto. Sua opinião me motiva a torná-lo ainda melhor.\n\nTocar em SIM abrirá a página do Hacki no GitHub.",
+  "screenTapOnStoryTileToViewItsComments": "Toque no cartão da publicação para ver os comentários.",
+  "screenEmpty": "vazio",
+  "screenOkay": "OK",
+  "screenSearchOnHN": "Buscar no HN",
+  "screenSearchInThread": "Buscar na discussão",
+  "screenReply": "Responder",
+  "screenUpvoted": "Voto a favor enviado",
+  "screenUpvote": "Votar a favor",
+  "screenDownvoted": "Voto contra enviado",
+  "screenDownvote": "Votar contra",
+  "screenUnfavorite": "Remover dos favoritos",
+  "screenFlag": "Denunciar",
+  "screenUnblock": "Desbloquear",
+  "screenBlock": "Bloquear",
+  "screenViewInSeparateThread": "Ver em discussão separada",
+  "screenViewInBrowser": "Ver no navegador",
+  "screenUsername": "Nome de usuário",
+  "screenPassword": "Senha",
+  "screenIAgreeTo": "Concordo com o ",
+  "screenEndUserAgreement": "Contrato do usuário final",
+  "screenAncestors": "Comentários anteriores:",
+  "screenSearchInThisThread": "Buscar nesta discussão",
+  "screenByOP": "pelo autor da publicação",
+  "screenByMe": "por mim",
+  "screenNew": "novos",
+  "screenClear": "Limpar",
+  "screenTimeForBed": "Hora de dormir",
+  "screenRemovedFromFavorites": "Removido dos favoritos.",
+  "screenAddedToFavorites": "Adicionado aos favoritos.",
+  "screenLinkCopied": "Link copiado.",
+  "screenViewAllComments": "Ver todos os comentários",
+  "screenViewParent": "Ver comentário pai",
+  "screenViewRoot": "Ver início",
+  "screenNothingYet": "Ainda não há nada",
+  "screenAddToFavorites": "Adicionar aos favoritos",
+  "screenGoToSettings": "Ir às configurações",
+  "screenPinToHomeScreen": "Fixar na tela inicial",
+  "screenEditing": "Editando",
+  "screenQuote": "citar",
+  "screenExpand": "expandir",
+  "screenClose": "fechar",
+  "screenAbortEditing": "Cancelar edição?",
+  "screenSend": "enviar",
+  "screenViewThread": "Ver discussão",
+  "screenCopyAll": "Copiar tudo",
+  "screenNoMoreRootLevelCommentBelow": "Não há mais comentários principais abaixo.",
+  "screenBackToPreviousPosition": "Voltar à posição anterior",
+  "screenForwardToNextPosition": "Avançar à próxima posição",
+  "screenYourLatest50VisitedStoriesWillShowUp": "As últimas 50 publicações que você visitou aparecerão aqui.",
+  "screenSyncCompleted": "Sincronização concluída.",
+  "screenSyncFromHackerNews": "Sincronizar com o Hacker News",
+  "screenStory": "Publicação",
+  "screenComment": "Comentário",
+  "screenNoFavoriteStory": "Nenhuma publicação favorita.",
+  "screenNoFavoriteComment": "Nenhum comentário favorito.",
+  "screenFavoritesEmpty": "Suas publicações favoritas aparecerão aqui.\nElas serão sincronizadas com sua conta do Hacker News se você estiver conectado.",
+  "screenMarkAllAsRead": "Marcar tudo como lido",
+  "screenConfirm": "Confirmar",
+  "screenNumberOfComments": "Número de comentários",
+  "screenRemove": "Remover",
+  "screenPoints": "Pontos",
+  "screenPinCount": "{count, plural, one{{count} item fixado} other{{count} itens fixados}}",
+  "@screenPinCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "screenCommentUpdated": "Comentário atualizado! {face}",
+  "@screenCommentUpdated": {
+    "placeholders": {
+      "face": {
+        "type": "String"
+      }
+    }
+  },
+  "screenCommentSubmitted": "Comentário enviado! {face}",
+  "@screenCommentSubmitted": {
+    "placeholders": {
+      "face": {
+        "type": "String"
+      }
+    }
+  },
+  "screenInboxCount": "Caixa de entrada: {count}",
+  "@screenInboxCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "screenReplyFrom": "{time}, de {author}:",
+  "@screenReplyFrom": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "author": {
+        "type": "String"
+      }
+    }
+  },
+  "screenTotalVotes": "Total de votos: {count}",
+  "@screenTotalVotes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "screenVoteCount": "{count, plural, one{{count} voto} other{{count} votos}}",
+  "@screenVoteCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "screenReplyCount": "{count, plural, one{{count} resposta} other{{count} respostas}}",
+  "@screenReplyCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "screenLoggedIn": "Você entrou na sua conta! {face}",
+  "@screenLoggedIn": {
+    "placeholders": {
+      "face": {
+        "type": "String"
+      }
+    }
+  },
+  "screenResultsCount": "{count, plural, one{{count} resultado} other{{count} resultados}}",
+  "@screenResultsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "screenHackiBirthday": "O Hacki faz {years} anos hoje!",
+  "@screenHackiBirthday": {
+    "placeholders": {
+      "years": {
+        "type": "int"
+      }
+    }
+  },
+  "screenAboutUser": "Sobre {username}",
+  "@screenAboutUser": {
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "screenAboutUserDescription": "Sobre {username}. {about}",
+  "@screenAboutUserDescription": {
+    "placeholders": {
+      "username": {
+        "type": "String"
+      },
+      "about": {
+        "type": "String"
+      }
+    }
+  },
+  "screenPostedByDescription": "Publicado por {author} {time}, {title}. {text}",
+  "@screenPostedByDescription": {
+    "placeholders": {
+      "author": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      },
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "screenKarmaComments": "{score} de karma, {count, plural, one{{count} comentário} other{{count} comentários}}",
+  "@screenKarmaComments": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "screenReplyingTo": "Respondendo a {author}",
+  "@screenReplyingTo": {
+    "placeholders": {
+      "author": {
+        "type": "String"
+      }
+    }
+  },
+  "screenFilteredPoints": "{operator} {count, plural, one{{count} ponto} other{{count} pontos}}",
+  "@screenFilteredPoints": {
+    "placeholders": {
+      "operator": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "screenFilteredComments": "{operator} {count, plural, one{{count} comentário} other{{count} comentários}}",
+  "@screenFilteredComments": {
+    "placeholders": {
+      "operator": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "screenPostedBy": "Publicado por {author}",
+  "@screenPostedBy": {
+    "placeholders": {
+      "author": {
+        "type": "String"
+      }
+    }
+  },
+  "screenInboxEmpty": "Novas respostas aos seus comentários ou publicações aparecerão aqui.",
+  "screenDateRange": "Intervalo de datas",
+  "screenDateFrom": "De {date}",
+  "@screenDateFrom": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "screenDateFromTo": "De {start} a {end}",
+  "@screenDateFromTo": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "screenPastDay": "Último dia",
+  "screenPastWeek": "Última semana",
+  "screenPastMonth": "Último mês",
+  "screenPastYear": "Último ano",
+  "screenDayBefore": "− dia",
+  "screenDayAfter": "+ dia",
+  "screenWeekBefore": "− semana",
+  "screenWeekAfter": "+ semana",
+  "screenMonthBefore": "− 30 dias",
+  "screenMonthAfter": "+ 30 dias",
+  "screenYearAfter": "+ 1 ano",
+  "screenYearBefore": "− 1 ano",
+  "screenSubmitQuestion": "Publicar?",
+  "quoteSeekLight": "Busque a luz",
+  "quoteCorinthians": "1 Coríntios 13:4–8",
+  "quoteEverybodyMoving": "Coloque todo mundo em movimento",
+  "quoteWalkOnWater": "ANDE SOBRE AS ÁGUAS",
+  "quoteSkyLimit": "O céu não tem limites",
+  "quoteKeepDreaming": "Mesmo desanimado, nunca desista. Sem sonhos, a vida é como a morte.",
+  "quoteEnjoy": "Aproveite enquanto durar",
+  "quoteLove": "No amor não há medo",
+  "quoteLife": "A vida é curta demais, aproveite o dia",
+  "screenPoll": "Enquete"
+}

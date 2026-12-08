@@ -1,6 +1,7 @@
 import 'package:hacki/config/constants.dart';
 import 'package:hacki/extensions/extensions.dart';
 import 'package:hacki/extensions/loggable.dart';
+import 'package:hacki/l10n/l10n.dart';
 import 'package:hacki/models/models.dart';
 import 'package:hacki/utils/proxy_http_overrides.dart';
 import 'package:hive/hive.dart';
@@ -86,12 +87,12 @@ class OfflineRepository with Loggable {
           AppDurations.tenSeconds,
           onTimeout: () {
             logInfo('failed to download URL due to timeout $url');
-            return 'download timeout.';
+            return L10n.current.modelAuxDownloadTimeout;
           },
         )
         .catchError((dynamic e) {
           logError('failed to download URL $url: $e');
-          return 'failed to download URL $url: $e';
+          return L10n.current.modelAuxDownloadFailed;
         });
 
     return box.put(url, html);
@@ -279,15 +280,13 @@ class OfflineRepository with Loggable {
   }
 
   static Future<String> _downloadWebPage(String link) async {
+    final Client client = Client();
     try {
-      final Client client = Client();
       final Uri url = Uri.parse(link);
       final Response response = await client.get(url);
-      final String body = response.body;
+      return response.body;
+    } finally {
       client.close();
-      return body;
-    } catch (e) {
-      return '''Web page not available.''';
     }
   }
 

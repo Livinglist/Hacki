@@ -7,6 +7,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hacki/config/constants.dart';
 import 'package:hacki/cubits/cubits.dart';
 import 'package:hacki/extensions/context_extension.dart';
+import 'package:hacki/l10n/l10n.dart';
 import 'package:hacki/models/models.dart';
 import 'package:hacki/screens/widgets/widgets.dart';
 import 'package:hacki/styles/styles.dart';
@@ -51,6 +52,8 @@ class _ShareScreenState extends State<ShareScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final String shareAttribution =
+        context.l10n.screenSharedFromHackiAnOpenSourceHackerNews;
     final Item item = widget.args.item;
     final Item? parent = widget.args.parent;
     final bool isPreviewImageLeftAligned = context
@@ -98,7 +101,7 @@ class _ShareScreenState extends State<ShareScreen> {
           );
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Share as image'),
+        title: Text(context.l10n.screenShareAsImage),
         actions: const <Widget>[ShareScreenTips()],
       ),
       backgroundColor: Theme.of(context).colorScheme.surface,
@@ -132,7 +135,7 @@ class _ShareScreenState extends State<ShareScreen> {
                                 ),
                                 SizedBoxes.pt8,
                                 Text(
-                                  'From Hacker News:',
+                                  context.l10n.screenFromHackerNews,
                                   style: TextStyle(
                                     fontSize: TextDimens.pt16,
                                     color: Theme.of(
@@ -157,7 +160,7 @@ class _ShareScreenState extends State<ShareScreen> {
                               const Divider(height: Dimens.zero),
                               SizedBoxes.pt6,
                               Text(
-                                '''Shared from Hacki, an open-source Hacker News client.''',
+                                shareAttribution,
                                 style: TextStyle(
                                   fontSize: TextDimens.pt10,
                                   color: Theme.of(
@@ -183,13 +186,13 @@ class _ShareScreenState extends State<ShareScreen> {
                     ElevatedButton.icon(
                       onPressed: _save,
                       icon: const Icon(Icons.save),
-                      label: const Text('Save to album'),
+                      label: Text(context.l10n.screenSaveToAlbum),
                     ),
                     SizedBoxes.pt24,
                     ElevatedButton.icon(
                       onPressed: _share,
                       icon: const Icon(Icons.share),
-                      label: const Text('Share'),
+                      label: Text(context.l10n.screenShare),
                     ),
                   ],
                 ),
@@ -197,7 +200,7 @@ class _ShareScreenState extends State<ShareScreen> {
                 if (item is Story)
                   SwitchListTile(
                     value: _shouldUseRichStoryTile,
-                    title: const Text('Show Rich Story Tile'),
+                    title: Text(context.l10n.screenShowRichStoryTile),
                     onChanged: (_) {
                       setState(() {
                         _shouldUseRichStoryTile = !_shouldUseRichStoryTile;
@@ -207,7 +210,7 @@ class _ShareScreenState extends State<ShareScreen> {
                 if (item is Comment && parent != null && parent is Story)
                   SwitchListTile(
                     value: _shouldShowParent,
-                    title: const Text('Show Parent Story'),
+                    title: Text(context.l10n.screenShowParentStory),
                     onChanged: (_) {
                       setState(() {
                         _shouldShowParent = !_shouldShowParent;
@@ -216,7 +219,7 @@ class _ShareScreenState extends State<ShareScreen> {
                   ),
                 SwitchListTile(
                   value: _shouldShowHackiBanner,
-                  title: const Text('Show Shared from Hacki Banner'),
+                  title: Text(context.l10n.screenShowSharedFromHackiBanner),
                   onChanged: (_) {
                     setState(() {
                       _shouldShowHackiBanner = !_shouldShowHackiBanner;
@@ -225,7 +228,7 @@ class _ShareScreenState extends State<ShareScreen> {
                 ),
                 SwitchListTile(
                   value: _shouldCopyHnLink,
-                  title: const Text('Copy Link to HN on Sharing'),
+                  title: Text(context.l10n.screenCopyLinkToHNOnSharing),
                   onChanged: (_) {
                     setState(() {
                       _shouldCopyHnLink = !_shouldCopyHnLink;
@@ -234,7 +237,7 @@ class _ShareScreenState extends State<ShareScreen> {
                 ),
                 SwitchListTile(
                   value: _shouldScaleText,
-                  title: const Text('Text Scaling'),
+                  title: Text(context.l10n.screenTextScaling),
                   onChanged: (_) {
                     setState(() {
                       _shouldScaleText = !_shouldScaleText;
@@ -265,9 +268,9 @@ class _ShareScreenState extends State<ShareScreen> {
     if (mounted) {
       HapticFeedbackUtils.light();
       if (result) {
-        context.showSnackBar(content: 'Image saved.');
+        context.showSnackBar(content: context.l10n.screenImageSaved);
       } else {
-        context.showErrorSnackBar('Failed to save image.');
+        context.showErrorSnackBar(context.l10n.screenFailedToSaveImage);
       }
     }
   }

@@ -1,3 +1,5 @@
+import 'package:hacki/l10n/l10n.dart';
+
 enum StoryType {
   top('topstories', ''),
   best('beststories', 'best'),
@@ -18,15 +20,15 @@ enum StoryType {
   String get label {
     switch (this) {
       case StoryType.top:
-        return 'TOP';
+        return L10n.current.modelStoryTypeTop;
       case StoryType.best:
-        return 'BEST';
+        return L10n.current.modelStoryTypeBest;
       case StoryType.latest:
-        return 'NEW';
+        return L10n.current.modelStoryTypeLatest;
       case StoryType.ask:
-        return 'ASK';
+        return L10n.current.modelStoryTypeAsk;
       case StoryType.show:
-        return 'SHOW';
+        return L10n.current.modelStoryTypeShow;
     }
   }
 

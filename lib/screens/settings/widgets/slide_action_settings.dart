@@ -2,6 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hacki/config/constants.dart';
 import 'package:hacki/cubits/cubits.dart';
 import 'package:hacki/extensions/extensions.dart';
+import 'package:hacki/l10n/l10n.dart';
 import 'package:hacki/models/models.dart';
 import 'package:hacki/screens/settings/item_menu_settings_screen.dart';
 import 'package:hacki/styles/styles.dart';
@@ -95,7 +96,9 @@ class SlideActionSettings extends StatelessWidget {
                                   ),
                                   SizedBoxes.pt4,
                                   IconButton(
-                                    tooltip: 'Customize item actions',
+                                    tooltip: context
+                                        .l10n
+                                        .settingsCustomizeItemActions,
                                     color: Theme.of(
                                       context,
                                     ).colorScheme.primary,
@@ -139,17 +142,19 @@ class SlideActionSettings extends StatelessWidget {
                     mainAxisAlignment: .center,
                     children: <Widget>[
                       SizedBoxes.pt16,
-                      const Column(
+                      Column(
                         mainAxisSize: .min,
                         crossAxisAlignment: CrossAxisAlignment.start,
-                        children: <Widget>[Text('Leading slide action')],
+                        children: <Widget>[
+                          Text(context.l10n.settingsLeadingSlideAction),
+                        ],
                       ),
                       Expanded(
                         child: Center(
                           heightFactor: 1,
                           child: IconButton(
                             icon: const Icon(Icons.swap_horiz),
-                            tooltip: 'Swap leading and trailing panes',
+                            tooltip: context.l10n.settingsSwapSlidePanes,
                             constraints: const BoxConstraints.tightFor(
                               width: Dimens.pt48,
                               height: Dimens.pt48,
@@ -166,10 +171,12 @@ class SlideActionSettings extends StatelessWidget {
                           ),
                         ),
                       ),
-                      const Column(
+                      Column(
                         mainAxisSize: .min,
                         crossAxisAlignment: CrossAxisAlignment.start,
-                        children: <Widget>[Text('Trailing slide action')],
+                        children: <Widget>[
+                          Text(context.l10n.settingsTrailingSlideAction),
+                        ],
                       ),
                       SizedBoxes.pt16,
                     ],

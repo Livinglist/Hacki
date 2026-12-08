@@ -3,6 +3,7 @@ import 'package:flutter_fadein/flutter_fadein.dart';
 import 'package:hacki/config/constants.dart';
 import 'package:hacki/cubits/cubits.dart';
 import 'package:hacki/extensions/extensions.dart';
+import 'package:hacki/l10n/l10n.dart';
 import 'package:hacki/models/models.dart';
 import 'package:hacki/screens/screens.dart';
 import 'package:hacki/screens/search/widgets/widgets.dart';
@@ -107,7 +108,7 @@ class _SearchScreenState extends State<SearchScreen> with ItemActionMixin {
                         if (mode == LoadStatus.loading) {
                           body = const CustomCircularProgressIndicator();
                         } else if (mode == LoadStatus.failed) {
-                          body = const Text('loading failed.');
+                          body = Text(context.l10n.screenLoadingFailed);
                         } else {
                           body = const SizedBox.shrink();
                         }
@@ -143,8 +144,8 @@ class _SearchScreenState extends State<SearchScreen> with ItemActionMixin {
                                   context,
                                 ).colorScheme.primary,
                                 autocorrect: false,
-                                decoration: const InputDecoration(
-                                  hintText: 'Search Hacker News',
+                                decoration: InputDecoration(
+                                  hintText: context.l10n.screenSearchHackerNews,
                                 ),
                                 onChanged: (String val) {
                                   debouncer.run(() {
@@ -281,7 +282,7 @@ class _SearchScreenState extends State<SearchScreen> with ItemActionMixin {
                                                 DateTimeRangeFilter
                                               >(),
                                           selected: false,
-                                          label: '''reset''',
+                                          label: context.l10n.screenReset,
                                         ),
                                         const SizedBox(width: Dimens.pt8),
                                       ],
@@ -326,7 +327,7 @@ class _SearchScreenState extends State<SearchScreen> with ItemActionMixin {
                                         .read<SearchCubit>()
                                         .onSortToggled(),
                                     selected: state.params.sorted,
-                                    label: '''newest first''',
+                                    label: context.l10n.screenNewestFirst,
                                   ),
                                   SizedBoxes.pt8,
                                   CustomChip(
@@ -334,7 +335,7 @@ class _SearchScreenState extends State<SearchScreen> with ItemActionMixin {
                                         .read<SearchCubit>()
                                         .onExactMatchToggled(),
                                     selected: state.params.exactMatch,
-                                    label: '''exact match''',
+                                    label: context.l10n.screenExactMatch,
                                   ),
                                   SizedBoxes.pt8,
                                 ],
@@ -358,7 +359,20 @@ class _SearchScreenState extends State<SearchScreen> with ItemActionMixin {
                                               .params
                                               .get<TypeTagFilter>() ==
                                           filter,
-                                      label: filter.query,
+                                      label: switch (filter) {
+                                        StoryFilter() =>
+                                          context.l10n.screenStory,
+                                        PollFilter() => context.l10n.screenPoll,
+                                        CommentFilter() =>
+                                          context.l10n.screenComment,
+                                        FrontPageFilter() =>
+                                          context.l10n.modelStoryTypeTop,
+                                        AskHnFilter() =>
+                                          context.l10n.modelStoryTypeAsk,
+                                        ShowHnFilter() =>
+                                          context.l10n.modelStoryTypeShow,
+                                        _ => filter.query,
+                                      },
                                     ),
                                   ],
                                   SizedBoxes.pt8,
@@ -375,10 +389,10 @@ class _SearchScreenState extends State<SearchScreen> with ItemActionMixin {
                             if (state.status == SearchStatus.loaded &&
                                 state.results.isEmpty) ...<Widget>[
                               const SizedBox(height: Dimens.pt100),
-                              const Center(
+                              Center(
                                 child: Text(
-                                  'Nothing found...',
-                                  style: TextStyle(color: Palette.grey),
+                                  context.l10n.screenNothingFound,
+                                  style: const TextStyle(color: Palette.grey),
                                 ),
                               ),
                             ],

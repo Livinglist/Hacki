@@ -1,0 +1,4 @@
+// iOS permission prompts follow the system app language.
+"NSCameraUsageDescription" = "Hacki needs camera access to scan QR codes.";
+"NSPhotoLibraryAddUsageDescription" = "Hacki needs access to save images to your photo library.";
+"NSPhotoLibraryUsageDescription" = "Hacki needs access to get images from your photo library.";

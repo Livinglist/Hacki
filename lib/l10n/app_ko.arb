@@ -1,0 +1,1039 @@
+{
+  "@@locale": "ko",
+  "settingsReorderAction": "{action} 순서 변경",
+  "settingsTitle": "설정",
+  "settingsItemActions": "항목 동작",
+  "settingsResetItemActions": "항목 동작 초기화",
+  "settingsPreview": "미리 보기",
+  "settingsLoggedOut": "로그아웃했습니다! {face}",
+  "settingsLogOutQuestion": "{username} 계정에서 로그아웃할까요?",
+  "settingsLogOut": "로그아웃",
+  "settingsLogIn": "로그인",
+  "settingsDefaultFetchMode": "기본 불러오기 방식",
+  "settingsDefaultCommentsOrder": "기본 댓글 정렬",
+  "settingsCommentsDateDisplay": "댓글 날짜 및 시간 표시",
+  "settingsDataSource": "데이터 소스",
+  "settingsLeft": "왼쪽",
+  "settingsRight": "오른쪽",
+  "settingsAccentColor": "강조 색상",
+  "settingsFont": "글꼴",
+  "settingsTheme": "테마",
+  "settingsFilterKeywords": "키워드 필터",
+  "settingsExportFavorites": "즐겨찾기 내보내기",
+  "settingsImportFavorites": "즐겨찾기 가져오기",
+  "settingsClearFavorites": "즐겨찾기 비우기",
+  "settingsClearCache": "캐시 지우기",
+  "settingsRestoreDefaultSettings": "기본 설정 복원",
+  "settingsLogs": "로그",
+  "settingsResetFeatureDiscovery": "기능 안내 초기화",
+  "settingsResetFeedbackRequest": "피드백 요청 초기화",
+  "settingsResetTips": "도움말 초기화",
+  "settingsFeatureRequest": "기능 요청",
+  "settingsRateHacki": "Hacki 평가하기 : )",
+  "settingsAbout": "정보",
+  "settingsDevModeEnabled": "개발자 모드가 켜졌습니다.",
+  "settingsDevModeDisabled": "개발자 모드가 꺼졌습니다.",
+  "settingsCancel": "취소",
+  "settingsLogOutAction": "로그아웃",
+  "settingsLight": "라이트",
+  "settingsDark": "다크",
+  "settingsSystem": "시스템",
+  "settingsRestoreDefaultSettingsTitle": "기본 설정을 복원할까요?",
+  "settingsRestoreDefaultSettingsBody": "현재 설정이 모두 초기화됩니다.",
+  "settingsDefaultsRestored": "기본 설정을 복원했습니다.",
+  "settingsYes": "예",
+  "settingsClearCacheTitle": "캐시를 지울까요?",
+  "settingsClearCacheBody": "캐시된 이미지, 게시글, 댓글을 모두 지웁니다.",
+  "settingsCacheCleared": "캐시를 지웠습니다!",
+  "settingsDeveloper": "개발자",
+  "settingsSourceCode": "소스 코드",
+  "settingsLikeThisApp": "앱이 마음에 드시나요?",
+  "settingsMusic": "제가 듣는 음악",
+  "settingsPrivacyPolicy": "개인정보 처리방침",
+  "settingsReportIssue": "문제 신고",
+  "settingsEmail": "이메일",
+  "settingsAddKeyword": "키워드 추가",
+  "settingsOkay": "확인",
+  "settingsConfirm": "확인",
+  "settingsQrCode": "QR 코드",
+  "settingsFromFile": "파일에서 가져오기",
+  "settingsCouldNotReadFile": "파일을 읽을 수 없습니다.",
+  "settingsFavoritesImported": "즐겨찾기를 가져왔습니다.",
+  "settingsNoFavorites": "즐겨찾기에 추가한 항목이 없습니다.",
+  "settingsFavoriteIdsCopied": "즐겨찾기 항목의 ID를 클립보드에 복사했습니다.",
+  "settingsRemoveFavoritesTitle": "즐겨찾기를 모두 삭제할까요?",
+  "settingsRemoveFavoritesBody": "Hacker News 계정에 저장된 즐겨찾기에는 영향을 주지 않습니다.",
+  "settingsFavoritesRemoved": "즐겨찾기를 모두 삭제했습니다.",
+  "settingsBugReportBody": "문제를 재현하는 방법이나 문제가 발생하기 전에 수행한 작업을 설명해 주세요:",
+  "settingsBugReportSubject": "Hacki에서 버그를 발견했습니다",
+  "settingsFilterKeywordsHelp": "이 키워드가 포함된 게시글이나 댓글은 숨겨집니다.",
+  "settingsProxyPortError": "1~{maxPort} 범위의 포트 번호를 입력해 주세요.",
+  "settingsProxyApplied": "이제 {address}을(를) 통해 연결합니다.",
+  "settingsProxyAppliedExceptWebViews": "이제 {address}을(를) 통해 연결합니다. 단, 이 기기에서는 웹 보기에 프록시를 사용할 수 없어 웹 보기는 제외됩니다.",
+  "settingsProxy": "프록시",
+  "settingsUseProxy": "프록시 사용",
+  "settingsProxyHost": "호스트",
+  "settingsProxyPort": "포트",
+  "settingsSave": "저장",
+  "settingsProxyHostError": "호스트 이름이나 IP 주소를 입력해 주세요.",
+  "settingsProxyOff": "프록시가 꺼져 있습니다.",
+  "settingsProxyHelp": "웹 보기를 포함해 Hacki의 모든 연결에 HTTP 프록시를 사용합니다. 대체 연결은 사용하지 않으므로 프록시에 연결할 수 없으면 아무것도 불러오지 못합니다. 브라우저에서 여는 링크는 해당 브라우저의 연결을 사용합니다.",
+  "settingsOfflineMode": "오프라인 모드",
+  "settingsOfflineModeActivated": "오프라인 모드를 켰습니다.",
+  "settingsOfflineModeDeactivated": "오프라인 모드를 껐습니다.",
+  "settingsDefaultTabBar": "기본 탭 표시줄",
+  "settingsDownloadStoriesHelp": "댓글이 하나 이상 있는 최신 게시글을 다운로드하여 오프라인에서 읽을 수 있습니다. 다운로드하는 동안 Hacki를 화면에 띄워 두세요.",
+  "settingsDownloadingStories": "게시글 다운로드 중 ({downloaded}/{total})",
+  "settingsStoriesDownloaded": "{count, plural, other{게시글 {count}개를 다운로드했습니다.}}",
+  "settingsLastDownloaded": "마지막 다운로드: {dateTime}",
+  "settingsDownloadStories": "게시글 다운로드",
+  "settingsDownloadCountQuestion": "게시글을 몇 개 다운로드할까요?",
+  "settingsDownloadPagesTitle": "웹 페이지도 다운로드할까요?",
+  "settingsDownloadPagesBody": "시간이 더 걸립니다.",
+  "settingsNo": "아니요",
+  "settingsTextScaleFactor": "텍스트 배율: {label}",
+  "settingsSystemDefault": "시스템 기본값",
+  "settingsCustomizeItemActions": "항목 동작 맞춤 설정",
+  "settingsLeadingSlideAction": "시작 방향 스와이프 동작",
+  "settingsSwapSlidePanes": "시작 및 끝 방향 패널 바꾸기",
+  "settingsTrailingSlideAction": "끝 방향 스와이프 동작",
+  "settingsLanguage": "언어",
+  "settingsFollowSystem": "시스템 기본값 (휴대전화 언어)",
+  "modelDevModeTitle": "개발자 모드",
+  "modelSkipButtonsPreferenceTitle": "댓글 이동 버튼",
+  "modelSkipButtonsPreferenceSubtitle": "스레드 화면에 플로팅 버튼을 표시하여 이전 또는 다음 최상위 댓글로 이동합니다.",
+  "modelHistoryButtonsPreferenceTitle": "뒤로 및 앞으로 버튼",
+  "modelHistoryButtonsPreferenceSubtitle": "스레드 화면에 플로팅 버튼을 표시하여 이동하기 전 위치로 돌아가거나 다시 앞으로 이동합니다.",
+  "modelCombineHistoryButtonsPreferenceTitle": "탐색 버튼 합치기",
+  "modelCombineHistoryButtonsPreferenceSubtitle": "뒤로 및 앞으로 버튼을 댓글 이동 버튼과 함께 표시합니다. 끄면 각 버튼을 따로 드래그하여 이동할 수 있습니다.",
+  "modelSkipButtonsIgnoreCollapsedCommentsPreferenceTitle": "접힌 댓글 건너뛰기",
+  "modelSkipButtonsIgnoreCollapsedCommentsPreferenceSubtitle": "댓글 간 이동 시 접힌 댓글을 건너뜁니다.",
+  "modelSplitViewPreferenceTitle": "분할 보기",
+  "modelSplitViewPreferenceSubtitle": "큰 화면에서 분할 보기를 사용합니다. 적용하려면 앱을 다시 실행하세요.",
+  "modelEyeCandyPreferenceTitle": "화려한 효과",
+  "modelEyeCandyPreferenceSubtitle": "모두 함께 움직여요.",
+  "modelHackerNewsThemePreferenceTitle": "Hacker News 테마",
+  "modelHackerNewsThemePreferenceSubtitle": "실험적 기능입니다.",
+  "modelSwipeGesturePreferenceTitle": "스와이프로 탭 전환",
+  "modelSwipeGesturePreferenceSubtitle": "스와이프로 탭을 전환합니다. 켜면 게시글 타일을 길게 눌러 동작 메뉴를 열고, 두 번 탭하여 URL을 엽니다. 두 번 탭은 확장 타일을 끈 경우에 적용됩니다.",
+  "modelNotificationModePreferenceTitle": "새 답글 알림",
+  "modelNotificationModePreferenceSubtitle": "앱이 화면에 표시되는 동안 5분마다 최근 게시글 또는 댓글 15개에 새 답글이 있는지 확인합니다.",
+  "modelCollapseModePreferenceTitle": "어디든 탭하여 접기",
+  "modelCollapseModePreferenceSubtitle": "끄면 댓글 타일 상단을 탭해야 댓글이 접힙니다.",
+  "modelIndexedStoryTilePreferenceTitle": "게시글 번호 표시",
+  "modelIndexedStoryTilePreferenceSubtitle": "게시글 타일에 번호를 표시합니다.",
+  "modelRichStoryTilePreferenceTitle": "확장 게시글 타일",
+  "modelRichStoryTilePreferenceSubtitle": "게시글 타일에 웹 미리 보기를 표시합니다.",
+  "modelPreviewImageAlignmentPreferenceTitle": "이미지 정렬",
+  "modelExpandTileForLongerTextPreferenceTitle": "긴 텍스트를 위해 타일 확장",
+  "modelExpandTileForLongerTextPreferenceSubtitle": "확장 게시글 타일에 더 많은 텍스트를 표시합니다.",
+  "modelRichStoryTileImageDisplayPreferenceTitle": "미리 보기 이미지 표시",
+  "modelRichStoryTileImageDisplayPreferenceSubtitle": "확장 게시글 타일에 미리 보기 이미지를 표시합니다.",
+  "modelFaviconModePreferenceTitle": "파비콘 표시",
+  "modelFaviconModePreferenceSubtitle": "기본 게시글 타일에 파비콘을 표시합니다.",
+  "modelMetadataModePreferenceTitle": "메타데이터 표시",
+  "modelMetadataModePreferenceSubtitle": "게시글 타일에 댓글 수와 게시 날짜를 표시합니다.",
+  "modelStoryUrlModePreferenceTitle": "URL 표시",
+  "modelStoryUrlModePreferenceSubtitle": "게시글 타일에 URL을 표시합니다.",
+  "modelDividerPreferenceTitle": "구분선",
+  "modelDividerPreferenceSubtitle": "게시글 타일 사이에 구분선을 표시합니다.",
+  "modelReaderModePreferenceTitle": "Safari 읽기 도구",
+  "modelReaderModePreferenceSubtitle": "가능한 경우 Safari에서 바로 읽기 모드로 엽니다.",
+  "modelMarkReadStoriesModePreferenceTitle": "읽은 게시글 회색 처리",
+  "modelMarkReadStoriesModePreferenceSubtitle": "이미 읽은 게시글을 회색으로 표시합니다.",
+  "modelHideStoryInsteadOfMarkingGrayTitle": "읽은 게시글 숨기기",
+  "modelHideStoryInsteadOfMarkingGraySubtitle": "게시글 타일을 왼쪽으로 스와이프하거나 휴지통 아이콘을 탭하면 회색 처리하는 대신 게시글을 숨깁니다.",
+  "modelManualPaginationPreferenceTitle": "수동 페이지 넘김",
+  "modelManualPaginationPreferenceSubtitle": "잠시 쉬어 가며 다른 일도 해 보세요.",
+  "modelPersistCollapseStateAcrossSessionsTitle": "접기 상태 저장",
+  "modelPersistCollapseStateAcrossSessionsSubtitle": "앱을 종료해도 댓글 접기 상태를 저장합니다.",
+  "modelPreserveCollapseStateAfterScreenExitTitle": "접기 상태 유지",
+  "modelPreserveCollapseStateAfterScreenExitSubtitle": "스레드를 나가도 댓글 접기 상태를 유지합니다.",
+  "modelCompactCollapsedTileTitle": "접힌 댓글 미리 보기 숨기기",
+  "modelCompactCollapsedTileSubtitle": "접힌 댓글의 미리 보기 텍스트를 표시하지 않습니다.",
+  "modelHighlightNewCommentsTitle": "새 댓글 강조",
+  "modelHighlightNewCommentsSubtitle": "마지막 방문 이후 작성된 새 댓글을 강조합니다.",
+  "modelCustomTabPreferenceTitle": "맞춤 탭 사용",
+  "modelCustomTabPreferenceSubtitle": "URL을 맞춤 탭에서 엽니다. 끄면 기본 브라우저를 사용합니다.",
+  "modelWebViewBottomSheetPreferenceTitle": "웹 보기 하단 시트",
+  "modelWebViewBottomSheetPreferenceSubtitle": "게시글의 URL을 드래그할 수 있는 하단 시트에서 엽니다. (실험적 기능)",
+  "modelTrueDarkModePreferenceTitle": "완전한 다크 모드",
+  "modelTrueDarkModePreferenceSubtitle": "진정한 검은색 배경을 사용합니다.",
+  "modelDynamicColorPreferenceTitle": "동적 색상",
+  "modelDynamicColorPreferenceSubtitle": "배경화면의 색상을 사용합니다.",
+  "modelHapticFeedbackPreferenceTitle": "햅틱 피드백",
+  "modelFetchModePreferenceTitle": "기본 불러오기 방식",
+  "modelCommentsOrderPreferenceTitle": "기본 댓글 정렬",
+  "modelFontPreferenceTitle": "기본 글꼴",
+  "modelFontSizePreferenceTitle": "기본 글자 크기",
+  "modelTabOrderPreferenceTitle": "탭 순서",
+  "modelStoryMarkingModePreferenceTitle": "읽음으로 표시하는 조건",
+  "modelAppColorPreferenceTitle": "강조 색상",
+  "modelTextScaleFactorPreferenceTitle": "기본 텍스트 배율",
+  "modelDateFormatPreferenceTitle": "날짜 형식",
+  "modelHackerNewsDataSourcePreferenceTitle": "데이터 소스",
+  "modelLeadingActionPreferenceTitle": "시작 방향 스와이프 동작",
+  "modelSecondaryActionPreferenceTitle": "보조 스와이프 동작",
+  "modelTrailingActionPreferenceTitle": "끝 방향 스와이프 동작",
+  "modelSwappedSlidePanesPreferenceTitle": "스와이프 패널 바꾸기",
+  "modelItemMenuActionsPreferenceTitle": "항목 메뉴 동작",
+  "modelThreadSection": "스레드",
+  "modelThreadNavigationSection": "스레드 탐색",
+  "modelLookAndFeelSection": "화면 및 효과",
+  "modelEnablePreference": "{preference} 켜기",
+  "modelDisablePreference": "{preference} 끄기",
+  "modelDependencyList": "{previous}, {next}",
+  "modelDependencyRequirement": "먼저 다음 설정을 변경해 주세요: {dependencies}.",
+  "modelExportDestinationQrCode": "QR 코드",
+  "modelExportDestinationClipBoard": "클립보드",
+  "modelFontSizeSmall": "작게",
+  "modelFontSizeRegular": "보통",
+  "modelFontSizeLarge": "크게",
+  "modelFontSizeXlarge": "아주 크게",
+  "modelFontSizeXxlarge": "매우 크게",
+  "modelStoryMarkingModeScrollPast": "스크롤하여 지나갈 때",
+  "modelStoryMarkingModeTap": "탭할 때",
+  "modelStoryMarkingModeScrollPastOrTap": "스크롤하여 지나가거나 탭할 때",
+  "modelStoryMarkingModeSwipeGestureOnly": "스와이프할 때만",
+  "modelCommentsOrderNatural": "기본 순서",
+  "modelCommentsOrderNewestFirst": "최신순",
+  "modelCommentsOrderOldestFirst": "오래된순",
+  "modelFetchModeLazy": "필요할 때만",
+  "modelFetchModeEager": "모두 미리",
+  "modelSlideActionUpvote": "추천",
+  "modelSlideActionDownvote": "비추천",
+  "modelSlideActionTimeMachine": "타임머신",
+  "modelSlideActionGoToParent": "상위 댓글로 이동",
+  "modelSlideActionViewProfile": "프로필 보기",
+  "modelSlideActionSearchOnHackerNews": "HN에서 검색",
+  "modelSlideActionSearchInThread": "스레드에서 검색",
+  "modelSlideActionFavorite": "즐겨찾기",
+  "modelSlideActionShare": "공유",
+  "modelSlideActionViewInBrowser": "브라우저에서 보기",
+  "modelSlideActionReply": "답글",
+  "modelSlideActionViewInSeparateThread": "별도 스레드에서 보기",
+  "modelSlideActionGoToRoot": "최상위로 이동",
+  "modelHackerNewsDataSourceApi": "API",
+  "modelHackerNewsDataSourceWeb": "웹",
+  "modelMaxOfflineStoriesCountAll": "모두",
+  "modelItemMenuActionViewProfile": "프로필 보기",
+  "modelItemMenuActionSearchOnHackerNews": "HN에서 검색",
+  "modelItemMenuActionSearchInThread": "스레드에서 검색",
+  "modelItemMenuActionReply": "답글",
+  "modelItemMenuActionUpvote": "추천",
+  "modelItemMenuActionDownvote": "비추천",
+  "modelItemMenuActionFavorite": "즐겨찾기",
+  "modelItemMenuActionShare": "공유",
+  "modelItemMenuActionFlag": "신고",
+  "modelItemMenuActionBlock": "차단",
+  "modelItemMenuActionViewInSeparateThread": "별도 스레드에서 보기",
+  "modelItemMenuActionViewInBrowser": "브라우저에서 보기",
+  "modelStoryTypeTop": "인기",
+  "modelStoryTypeBest": "최고",
+  "modelStoryTypeLatest": "최신",
+  "modelStoryTypeAsk": "질문",
+  "modelStoryTypeShow": "소개",
+  "modelFeatureAddStoryToFavListTitle": "게시글 즐겨찾기",
+  "modelFeatureSettingsShortcutOnItemScreenTitle": "설정으로 이동",
+  "modelFeatureLoginTitle": "로그인하여 더 이용하기",
+  "modelFeaturePinToTopTitle": "스레드 고정",
+  "modelFeatureJumpUpButtonTitle": "바로가기",
+  "modelFeatureJumpDownButtonTitle": "바로가기",
+  "modelFeatureSearchInThreadTitle": "스레드에서 검색",
+  "modelFeatureAddStoryToFavListDescription": "즐겨찾기에 추가합니다.",
+  "modelFeatureSettingsShortcutOnItemScreenDescription": "탭하여 설정에서 스레드 모양을 조정하세요.",
+  "modelFeatureLoginDescription": "Hacker News 계정으로 로그인하면 이전에 작성한 게시글과 댓글을 확인하고 답글이 달릴 때 앱에서 알림을 받을 수 있습니다.",
+  "modelFeaturePinToTopDescription": "이 게시글이나 댓글 스레드를 홈 화면의 고정 목록에 저장합니다.",
+  "modelFeatureJumpUpButtonDescription": "이 버튼을 탭하면 이전 최상위 댓글로 이동합니다.\n\n길게 누르면 스레드의 처음으로 이동합니다.\n\n드래그하여 버튼 위치를 바꿀 수 있습니다.",
+  "modelFeatureJumpDownButtonDescription": "이 버튼을 탭하면 다음 최상위 댓글로 이동합니다.\n\n길게 누르면 스레드의 끝으로 이동합니다.\n\n드래그하여 버튼 위치를 바꿀 수 있습니다.",
+  "modelFeatureSearchInThreadDescription": "이 스레드의 댓글을 검색합니다.",
+  "modelUserDescription": "카르마 {karma}, 가입일 {date}",
+  "modelYearsAgo": "{count, plural, other{{count}년 전}}",
+  "modelMonthsAgo": "{count, plural, other{{count}개월 전}}",
+  "modelDaysAgo": "{count, plural, other{{count}일 전}}",
+  "modelHoursAgo": "{count, plural, other{{count}시간 전}}",
+  "modelMinutesAgo": "{count, plural, other{{count}분 전}}",
+  "modelSecondsAgo": "{count, plural, other{{count}초 전}}",
+  "modelHoursAgoShort": "{count}시간 전",
+  "modelMinutesAgoShort": "{count}분 전",
+  "modelSecondsAgoShort": "{count}초 전",
+  "modelJustNow": "방금",
+  "modelHackerNewsGuidelines": "Hacker News 가이드라인",
+  "modelStoryMetadata": "{score, plural, other{{score}점}} / {comments, plural, other{댓글 {comments}개}} / {author} / {time}",
+  "modelStoryScreenReader": "{title}, {url}, 작성자 {author}, {time}. {score, plural, other{점수 {score}점}}, {comments, plural, other{댓글 {comments}개}}.",
+  "modelStorySimpleMetadata": "{score, plural, other{{score}점}} {comments, plural, other{댓글 {comments}개}} {time}",
+  "modelCommentMetadata": "{author} 작성 · {time}",
+  "modelRateLimited": "요청이 제한되었습니다 ({statusCode})...",
+  "modelRateLimitedFallback": "요청이 제한되었습니다 ({statusCode}). 대신 API에서 불러오는 중...",
+  "modelTooManyRequests": "요청이 너무 많습니다 (429). {retryAfter} 후 다시 시도하세요. 대신 API에서 불러오는 중...",
+  "modelParsingFailure": "ID가 {itemId}인 항목을 분석하지 못한 것 같습니다...",
+  "modelGenericError": "문제가 발생했습니다...",
+  "modelTip1": "게시글 제목을 오른쪽으로 스와이프하여 투표하거나 공유하세요",
+  "modelTip2": "게시글 제목을 길게 눌러 원문 URL을 복사하세요",
+  "modelTip3": "댓글이나 게시글의 링크를 길게 눌러 복사하세요",
+  "modelTip4": "댓글을 길게 누른 뒤 텍스트를 선택하여 HN에서 검색하세요",
+  "modelTip5": "설정에서 접힌 댓글의 텍스트 미리 보기를 끌 수 있습니다",
+  "modelTip6": "필요할 때만 불러오기를 사용하면 최상위 댓글만 불러옵니다",
+  "modelTip7": "설정에서 완전한 다크 모드를 켜면 검은색 배경을 사용할 수 있습니다",
+  "modelTip8": "설정에서 게시글을 다운로드하면 오프라인에서도 읽을 수 있습니다",
+  "modelTip9": "시스템 공유 메뉴를 통해 Hacker News 링크를 Hacki에서 여세요",
+  "modelTip10": "댓글을 오른쪽으로 스와이프한 뒤 점 아이콘을 탭하면 작성자의 글을 해당 스레드나 HN 전체에서 검색할 수 있습니다",
+  "modelTip11": "설정에서 `읽은 게시글 표시`를 끄면 기존 읽기 기록이 지워집니다",
+  "modelTip12": "우주 너머에는 무엇이 있을까요?",
+  "modelErrorMessage": "문제가 발생했습니다...{face}",
+  "modelLoginErrorMessage": "로그인하지 못했습니다 {face}. 계정에 CAPTCHA 인증이 필요할 수 있습니다. 브라우저에서 로그인하여 확인해 보세요. CAPTCHA 인증이 더 이상 필요하지 않게 되면 나중에 여기에서 다시 로그인할 수 있습니다.",
+  "modelSnackStoryPinned": "고정 목록에 추가했습니다.",
+  "modelSnackStoryUnpinned": "고정 목록에서 삭제했습니다.",
+  "modelSnackNotLoggedInNoVoting": "투표하려면 로그인하세요! (;｀O´)o",
+  "modelSnackNoVotingOnYourOwnComment": "자신의 게시글에는 투표할 수 없습니다! (;｀O´)o",
+  "modelSnackKarmalyBroke": "카르마가 부족하여 비추천할 수 없습니다.",
+  "modelSnackVoteSubmitted": "투표했습니다.",
+  "modelSnackVoteCanceled": "투표를 취소했습니다.",
+  "modelLanguage": "언어",
+  "modelAuxRemovedFavorite": "즐겨찾기에서 삭제했습니다.",
+  "modelAuxAddedFavorite": "즐겨찾기에 추가했습니다.",
+  "modelAuxShareImage": "이미지로 공유",
+  "modelAuxArticleLink": "원문 링크",
+  "modelAuxHnLink": "HN 링크",
+  "modelAuxFlagComment": "이 댓글을 신고할까요?",
+  "modelAuxCancel": "취소",
+  "modelAuxYes": "예",
+  "modelAuxCommentFlagged": "댓글을 신고했습니다!",
+  "modelAuxFlagCommentBy": "{author} 님이 작성한 이 댓글을 신고할까요?",
+  "modelAuxUnblockUser": "이 사용자의 차단을 해제할까요?",
+  "modelAuxBlockUser": "이 사용자를 차단할까요?",
+  "modelAuxUnblockUserExplanation": "{author} 님의 차단을 해제하고 이 사용자의 댓글을 표시할까요?",
+  "modelAuxBlockUserExplanation": "{author} 님을 차단하고 이 사용자의 댓글을 숨길까요?",
+  "modelAuxUserUnblocked": "사용자 차단을 해제했습니다!",
+  "modelAuxUserBlocked": "사용자를 차단했습니다!",
+  "modelAuxSeePins": "고정 항목 모두 보기",
+  "modelAuxSearchHn": "HN 검색",
+  "modelAuxWikipedia": "위키백과",
+  "modelAuxWiktionary": "위키낱말사전",
+  "modelAuxAbortDownload": "다운로드를 중단할까요?",
+  "modelAuxDownloadCompleted": "다운로드 완료",
+  "modelAuxDownloadNice": "멋져요!",
+  "modelAuxNo": "아니요",
+  "modelAuxCommentsFetched": "{count, plural, other{새 댓글 {count}개를 불러왔습니다.}}",
+  "modelAuxSearch": "검색",
+  "modelAuxNewReply": "새 답글이 있습니다! {face}",
+  "modelAuxNoComment": "아직 댓글이 없습니다",
+  "modelAuxDownloadTimeout": "다운로드 시간이 초과되었습니다.",
+  "modelAuxDownloadFailed": "웹 페이지를 사용할 수 없습니다.",
+  "widgetLinkCopied": "링크를 복사했습니다.",
+  "widgetOfflineMessage": "현재 오프라인 모드입니다.",
+  "widgetOfflineWithExit": "현재 오프라인 모드입니다. 최신 게시글을 불러오려면 오프라인 모드를 종료하세요.",
+  "widgetCancel": "취소",
+  "widgetExitOffline": "오프라인 모드를 종료할까요?",
+  "widgetYes": "예",
+  "widgetExit": "종료",
+  "widgetDismissHint": "안쪽의 아무 곳이나 탭하여 닫기",
+  "widgetDeleted": "삭제됨",
+  "widgetTips": "도움말",
+  "widgetDismiss": "닫기",
+  "widgetThreadTip": "스레드에서 너무 깊이 들어갔을 때 댓글을 왼쪽으로 스와이프하면 최상위 게시글 또는 댓글을 포함한 모든 상위 항목을 볼 수 있습니다.",
+  "widgetLooksGood": "알겠습니다",
+  "widgetShareTip": "공유 버튼을 탭하기 전에 댓글의 텍스트를 선택하면 공유 이미지에서 해당 텍스트가 강조됩니다.",
+  "widgetInteresting": "흥미롭네요",
+  "widgetDownloadingStories": "게시글 다운로드 중 ({downloaded}/{total})",
+  "widgetLoadingFailed": "불러오지 못했습니다.",
+  "widgetContinueReading": "읽던 곳에서 계속하기",
+  "widgetSwipeRight": "오른쪽으로 스와이프하여 답글, 투표 등의 동작을 사용하세요.",
+  "widgetSwipeLeft": "왼쪽으로 스와이프하여 모든 상위 댓글을 보세요.",
+  "widgetCollapseTip": "댓글의 아무 곳이나 탭하여 접을 수 있습니다. 링크를 길게 누르면 복사됩니다.",
+  "widgetOriginalPoster": "작성자",
+  "widgetCollapsed": "{newCount, plural, =0{접힘 ({hiddenCount})} other{접힘 ({hiddenCount} + 새 댓글 {newCount}개)}}",
+  "widgetCommentLevel": "{level}단계 댓글입니다.",
+  "widgetLoadPage": "{page}페이지 불러오기",
+  "widgetPin": "고정",
+  "widgetMore": "더 보기",
+  "widgetReadMarkingDisabled": "읽은 게시글 표시가 꺼져 있습니다.",
+  "widgetUrlParseError": "T_T URL을 분석할 수 없습니다. 나중에 다시 시도해 주세요.",
+  "widgetNoComments": "아직 댓글이 없습니다.",
+  "widgetFetchingData": "데이터를 불러오는 중...",
+  "widgetHidden": "숨김",
+  "widgetDead": "비활성",
+  "widgetBlocked": "차단됨",
+  "widgetEmpty": "비어 있음",
+  "screenWelcomeToHacki": "Hacki에 오신 것을 환영합니다!",
+  "screenTakeAQuickTourToSeeWhatHacki": "간단한 안내를 통해 Hacki의 기능을 알아볼까요?",
+  "screenNo": "아니요",
+  "screenYes": "예",
+  "screenShareAsImage": "이미지로 공유",
+  "screenFromHackerNews": "Hacker News에서:",
+  "screenSharedFromHackiAnOpenSourceHackerNews": "오픈 소스 Hacker News 클라이언트 Hacki에서 공유했습니다.",
+  "screenSaveToAlbum": "앨범에 저장",
+  "screenShare": "공유",
+  "screenShowRichStoryTile": "확장 게시글 타일 표시",
+  "screenShowParentStory": "상위 게시글 표시",
+  "screenShowSharedFromHackiBanner": "Hacki 공유 배너 표시",
+  "screenCopyLinkToHNOnSharing": "공유 시 HN 링크 복사",
+  "screenTextScaling": "텍스트 배율",
+  "screenImageSaved": "이미지를 저장했습니다.",
+  "screenFailedToSaveImage": "이미지를 저장하지 못했습니다.",
+  "screenPostSubmitted": "게시글을 등록했습니다.",
+  "screenQuitEditing": "편집을 그만둘까요?",
+  "screenCancel": "취소",
+  "screenSubmit": "등록",
+  "screenTitle": "제목",
+  "screenUrl": "URL",
+  "screenOr": "또는",
+  "screenText": "내용",
+  "screenPins": "고정 목록",
+  "screenRemoveAllPins": "고정 항목을 모두 삭제할까요?",
+  "screenPinnedItemsOnHackerNews": "Hacker News의 고정 항목",
+  "screenNoPinsHere": "고정된 항목이 없습니다",
+  "screenUnpin": "고정 해제",
+  "screenYouNeedToLogInFirst": "먼저 로그인해 주세요.",
+  "screenLogIn": "로그인",
+  "screenFavorite": "즐겨찾기",
+  "screenHistory": "기록",
+  "screenSubmitted": "작성한 글",
+  "screenSearch": "검색",
+  "screenSettings": "설정",
+  "screenSubmittedEmpty": "이전에 작성한 댓글과 게시글이 여기에 표시됩니다.",
+  "screenScanThisQRCodeUsingHackiOnThe": "다른 기기의 Hacki에서 설정 화면의 즐겨찾기 가져오기를 탭한 뒤 이 QR 코드를 스캔하세요.",
+  "screenLoadingFailed": "불러오지 못했습니다.",
+  "screenSearchHackerNews": "Hacker News 검색",
+  "screenReset": "초기화",
+  "screenNewestFirst": "최신순",
+  "screenExactMatch": "정확히 일치",
+  "screenNothingFound": "검색 결과가 없습니다...",
+  "screenLogsCopied": "로그를 복사했습니다.",
+  "screenLogsWonTShowUpHereInDebug": "디버그 모드에서는 로그가 여기에 표시되지 않습니다.\n`LogUtil.logOutput()`을 수정하여 표시할 수 있습니다.",
+  "screenHowWouldYouRateHackiSoFar": "지금까지 Hacki를 사용해 보니 어떠셨나요?",
+  "screenWouldYouLikeToLeaveAReview": "리뷰를 남겨 주시겠어요?",
+  "screenWouldYouLikeToShareSomeFeedback": "의견을 보내 주시겠어요?",
+  "screenReviewMotivation": "Hacki는 완전 무료 오픈 소스 앱입니다. 여러분의 의견은 더 나은 앱을 만드는 데 큰 힘이 됩니다.",
+  "screenFeedbackMotivation": "Hacki는 완전 무료 오픈 소스 앱입니다. 여러분의 의견은 더 나은 앱을 만드는 데 큰 힘이 됩니다.\n\n예를 탭하면 Hacki의 GitHub 페이지로 이동합니다.",
+  "screenTapOnStoryTileToViewItsComments": "게시글 타일을 탭하여 댓글을 보세요.",
+  "screenEmpty": "비어 있음",
+  "screenOkay": "확인",
+  "screenSearchOnHN": "HN에서 검색",
+  "screenSearchInThread": "스레드에서 검색",
+  "screenReply": "답글",
+  "screenUpvoted": "추천함",
+  "screenUpvote": "추천",
+  "screenDownvoted": "비추천함",
+  "screenDownvote": "비추천",
+  "screenUnfavorite": "즐겨찾기 해제",
+  "screenFlag": "신고",
+  "screenUnblock": "차단 해제",
+  "screenBlock": "차단",
+  "screenViewInSeparateThread": "별도 스레드에서 보기",
+  "screenViewInBrowser": "브라우저에서 보기",
+  "screenUsername": "사용자 이름",
+  "screenPassword": "비밀번호",
+  "screenIAgreeTo": "다음 약관에 동의합니다: ",
+  "screenEndUserAgreement": "최종 사용자 이용약관",
+  "screenAncestors": "상위 항목:",
+  "screenSearchInThisThread": "이 스레드에서 검색",
+  "screenByOP": "게시글 작성자",
+  "screenByMe": "내 댓글",
+  "screenNew": "새 댓글",
+  "screenClear": "지우기",
+  "screenTimeForBed": "잠자리에 들 시간이에요",
+  "screenRemovedFromFavorites": "즐겨찾기에서 삭제했습니다.",
+  "screenAddedToFavorites": "즐겨찾기에 추가했습니다.",
+  "screenLinkCopied": "링크를 복사했습니다.",
+  "screenViewAllComments": "모든 댓글 보기",
+  "screenViewParent": "상위 댓글 보기",
+  "screenViewRoot": "최상위 보기",
+  "screenNothingYet": "아직 아무것도 없습니다",
+  "screenAddToFavorites": "즐겨찾기에 추가",
+  "screenGoToSettings": "설정으로 이동",
+  "screenPinToHomeScreen": "홈 화면에 고정",
+  "screenEditing": "편집 중",
+  "screenQuote": "인용",
+  "screenExpand": "펼치기",
+  "screenClose": "닫기",
+  "screenAbortEditing": "편집을 취소할까요?",
+  "screenSend": "보내기",
+  "screenViewThread": "스레드 보기",
+  "screenCopyAll": "모두 복사",
+  "screenNoMoreRootLevelCommentBelow": "아래에 더 이상 최상위 댓글이 없습니다.",
+  "screenBackToPreviousPosition": "이전 위치로 돌아가기",
+  "screenForwardToNextPosition": "다음 위치로 이동",
+  "screenYourLatest50VisitedStoriesWillShowUp": "최근에 방문한 게시글 50개가 여기에 표시됩니다.",
+  "screenSyncCompleted": "동기화가 완료되었습니다.",
+  "screenSyncFromHackerNews": "Hacker News에서 동기화",
+  "screenStory": "게시글",
+  "screenComment": "댓글",
+  "screenNoFavoriteStory": "즐겨찾기한 게시글이 없습니다.",
+  "screenNoFavoriteComment": "즐겨찾기한 댓글이 없습니다.",
+  "screenFavoritesEmpty": "즐겨찾기한 게시글이 여기에 표시됩니다.\n로그인한 경우 Hacker News 계정과 동기화됩니다.",
+  "screenMarkAllAsRead": "모두 읽음으로 표시",
+  "screenConfirm": "확인",
+  "screenNumberOfComments": "댓글 수",
+  "screenRemove": "삭제",
+  "screenPoints": "점수",
+  "screenPinCount": "{count, plural, other{고정 {count}개}}",
+  "screenCommentUpdated": "댓글을 수정했습니다! {face}",
+  "screenCommentSubmitted": "댓글을 등록했습니다! {face}",
+  "screenInboxCount": "받은 편지함: {count}",
+  "screenReplyFrom": "{author} 님의 답글 · {time}:",
+  "screenTotalVotes": "총 투표 수: {count}",
+  "screenVoteCount": "{count, plural, other{{count}표}}",
+  "screenReplyCount": "{count, plural, other{답글 {count}개}}",
+  "screenLoggedIn": "로그인했습니다! {face}",
+  "screenResultsCount": "{count, plural, other{결과 {count}개}}",
+  "screenHackiBirthday": "오늘 Hacki가 {years}살이 되었습니다!",
+  "screenAboutUser": "{username} 님 정보",
+  "screenAboutUserDescription": "{username} 님 정보. {about}",
+  "screenPostedByDescription": "{author} 작성 · {time}, {title}. {text}",
+  "screenKarmaComments": "카르마 {score}, {count, plural, other{댓글 {count}개}}",
+  "screenReplyingTo": "{author} 님에게 답글 작성 중",
+  "screenFilteredPoints": "{operator} {count, plural, other{{count}점}}",
+  "screenFilteredComments": "{operator} {count, plural, other{댓글 {count}개}}",
+  "screenPostedBy": "작성자: {author}",
+  "screenInboxEmpty": "내 댓글이나 게시글에 달린 새 답글이 여기에 표시됩니다.",
+  "screenDateRange": "날짜 범위",
+  "screenDateFrom": "{date}부터",
+  "screenDateFromTo": "{start}부터 {end}까지",
+  "screenPastDay": "지난 하루",
+  "screenPastWeek": "지난 일주일",
+  "screenPastMonth": "지난 한 달",
+  "screenPastYear": "지난 일 년",
+  "screenDayBefore": "− 하루",
+  "screenDayAfter": "+ 하루",
+  "screenWeekBefore": "− 일주일",
+  "screenWeekAfter": "+ 일주일",
+  "screenMonthBefore": "− 30일",
+  "screenMonthAfter": "+ 30일",
+  "screenYearAfter": "+ 1년",
+  "screenYearBefore": "− 1년",
+  "screenSubmitQuestion": "등록할까요?",
+  "quoteSeekLight": "빛을 찾아서",
+  "quoteCorinthians": "고린도전서 13:4–8",
+  "quoteEverybodyMoving": "모두를 움직이게 하자",
+  "quoteWalkOnWater": "물 위를 걸어라",
+  "quoteSkyLimit": "하늘에는 한계가 없다",
+  "quoteKeepDreaming": "잠시 낙심해도 포기하지 마세요. 꿈이 없는 삶은 죽음과 같습니다.",
+  "quoteEnjoy": "지금 누릴 수 있을 때 즐기세요",
+  "quoteLove": "사랑에는 두려움이 없다",
+  "quoteLife": "인생은 짧으니 오늘을 즐기세요",
+  "screenPoll": "설문",
+  "@settingsReorderAction": {
+    "placeholders": {
+      "action": {
+        "type": "String"
+      }
+    }
+  },
+  "@settingsLoggedOut": {
+    "placeholders": {
+      "face": {
+        "type": "String"
+      }
+    }
+  },
+  "@settingsLogOutQuestion": {
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "@settingsProxyPortError": {
+    "placeholders": {
+      "maxPort": {
+        "type": "int"
+      }
+    }
+  },
+  "@settingsProxyApplied": {
+    "placeholders": {
+      "address": {
+        "type": "String"
+      }
+    }
+  },
+  "@settingsProxyAppliedExceptWebViews": {
+    "placeholders": {
+      "address": {
+        "type": "String"
+      }
+    }
+  },
+  "@settingsDownloadingStories": {
+    "placeholders": {
+      "downloaded": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "@settingsStoriesDownloaded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@settingsLastDownloaded": {
+    "placeholders": {
+      "dateTime": {
+        "type": "String"
+      }
+    }
+  },
+  "@settingsTextScaleFactor": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "@modelEnablePreference": {
+    "placeholders": {
+      "preference": {
+        "type": "String"
+      }
+    }
+  },
+  "@modelDisablePreference": {
+    "placeholders": {
+      "preference": {
+        "type": "String"
+      }
+    }
+  },
+  "@modelDependencyList": {
+    "placeholders": {
+      "previous": {
+        "type": "String"
+      },
+      "next": {
+        "type": "String"
+      }
+    }
+  },
+  "@modelDependencyRequirement": {
+    "placeholders": {
+      "dependencies": {
+        "type": "String"
+      }
+    }
+  },
+  "@modelUserDescription": {
+    "placeholders": {
+      "karma": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@modelYearsAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@modelMonthsAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@modelDaysAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@modelHoursAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@modelMinutesAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@modelSecondsAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@modelHoursAgoShort": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@modelMinutesAgoShort": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@modelSecondsAgoShort": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@modelStoryMetadata": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      },
+      "comments": {
+        "type": "int"
+      },
+      "author": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@modelStoryScreenReader": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "url": {
+        "type": "String"
+      },
+      "author": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      },
+      "score": {
+        "type": "int"
+      },
+      "comments": {
+        "type": "int"
+      }
+    }
+  },
+  "@modelStorySimpleMetadata": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      },
+      "comments": {
+        "type": "int"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@modelCommentMetadata": {
+    "placeholders": {
+      "author": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@modelRateLimited": {
+    "placeholders": {
+      "statusCode": {
+        "type": "String"
+      }
+    }
+  },
+  "@modelRateLimitedFallback": {
+    "placeholders": {
+      "statusCode": {
+        "type": "String"
+      }
+    }
+  },
+  "@modelTooManyRequests": {
+    "placeholders": {
+      "retryAfter": {
+        "type": "String"
+      }
+    }
+  },
+  "@modelParsingFailure": {
+    "placeholders": {
+      "itemId": {
+        "type": "int"
+      }
+    }
+  },
+  "@modelErrorMessage": {
+    "placeholders": {
+      "face": {
+        "type": "String"
+      }
+    }
+  },
+  "@modelLoginErrorMessage": {
+    "placeholders": {
+      "face": {
+        "type": "String"
+      }
+    }
+  },
+  "@modelAuxFlagCommentBy": {
+    "placeholders": {
+      "author": {
+        "type": "String"
+      }
+    }
+  },
+  "@modelAuxUnblockUserExplanation": {
+    "placeholders": {
+      "author": {
+        "type": "String"
+      }
+    }
+  },
+  "@modelAuxBlockUserExplanation": {
+    "placeholders": {
+      "author": {
+        "type": "String"
+      }
+    }
+  },
+  "@modelAuxCommentsFetched": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@modelAuxNewReply": {
+    "placeholders": {
+      "face": {
+        "type": "String"
+      }
+    }
+  },
+  "@widgetDownloadingStories": {
+    "placeholders": {
+      "downloaded": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "@widgetCollapsed": {
+    "placeholders": {
+      "hiddenCount": {
+        "type": "int"
+      },
+      "newCount": {
+        "type": "int"
+      }
+    }
+  },
+  "@widgetCommentLevel": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "@widgetLoadPage": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      }
+    }
+  },
+  "@screenPinCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@screenCommentUpdated": {
+    "placeholders": {
+      "face": {
+        "type": "String"
+      }
+    }
+  },
+  "@screenCommentSubmitted": {
+    "placeholders": {
+      "face": {
+        "type": "String"
+      }
+    }
+  },
+  "@screenInboxCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@screenReplyFrom": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "author": {
+        "type": "String"
+      }
+    }
+  },
+  "@screenTotalVotes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@screenVoteCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@screenReplyCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@screenLoggedIn": {
+    "placeholders": {
+      "face": {
+        "type": "String"
+      }
+    }
+  },
+  "@screenResultsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@screenHackiBirthday": {
+    "placeholders": {
+      "years": {
+        "type": "int"
+      }
+    }
+  },
+  "@screenAboutUser": {
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "@screenAboutUserDescription": {
+    "placeholders": {
+      "username": {
+        "type": "String"
+      },
+      "about": {
+        "type": "String"
+      }
+    }
+  },
+  "@screenPostedByDescription": {
+    "placeholders": {
+      "author": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      },
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "@screenKarmaComments": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@screenReplyingTo": {
+    "placeholders": {
+      "author": {
+        "type": "String"
+      }
+    }
+  },
+  "@screenFilteredPoints": {
+    "placeholders": {
+      "operator": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@screenFilteredComments": {
+    "placeholders": {
+      "operator": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@screenPostedBy": {
+    "placeholders": {
+      "author": {
+        "type": "String"
+      }
+    }
+  },
+  "@screenDateFrom": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@screenDateFromTo": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  }
+}
