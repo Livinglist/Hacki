@@ -1747,6 +1747,82 @@ void main() {
     expect(cubit.state.comments[3].isNew, isTrue);
   });
 
+  for (final bool grows in <bool>[true, false]) {
+    testWidgets('comment jump recovers when an earlier row '
+        '${grows ? 'grows' : 'shrinks'} during scrolling', (
+      WidgetTester tester,
+    ) async {
+      final GlobalKey targetKey = GlobalKey();
+      cubit.globalKeys[3] = targetKey;
+      commentHeights[1] = grows ? 240 : 6000;
+      await pumpThread(tester);
+      if (!grows) {
+        // Start near the end of a long comment, keeping that comment as
+        // the list's layout anchor while its following rows are visible.
+        cubit.itemScrollController.jumpTo(index: 1, alignment: -9.5);
+        await settleScroll(tester);
+      }
+
+      final Future<void> jump = cubit.scrollToComment(cubit.state.comments[2]);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 100));
+      commentHeights[1] = grows ? 6000 : 240;
+      cubit.emit(
+        cubit.state.copyWith(
+          comments: cubit.state.comments
+              .map(
+                (Comment comment) =>
+                    comment.id == 1 ? comment.copyWith(isNew: true) : comment,
+              )
+              .toList(),
+        ),
+      );
+      await settleCommentJump(tester);
+      await jump;
+
+      expectPosition(3, 0.15);
+      expect(targetKey.currentContext, isNotNull);
+      expect(tester.takeException(), isNull);
+    });
+  }
+
+  testWidgets('comment is realigned before flashing after layout drift', (
+    WidgetTester tester,
+  ) async {
+    cubit.globalKeys[3] = GlobalKey();
+    await pumpThread(tester);
+
+    final Future<void> jump = cubit.scrollToComment(cubit.state.comments[2]);
+    await settleScroll(tester);
+    expectPosition(3, 0.15);
+    expect(find.byType(ShineOverlay), findsNothing);
+
+    commentHeights[2] = 400;
+    cubit.emit(
+      cubit.state.copyWith(
+        comments: cubit.state.comments
+            .map(
+              (Comment comment) =>
+                  comment.id == 2 ? comment.copyWith(isNew: true) : comment,
+            )
+            .toList(),
+      ),
+    );
+    await tester.pump();
+    await tester.pump();
+    expect(alignmentOf(3), greaterThan(0.5));
+
+    await tester.pump(const Duration(milliseconds: 300));
+    for (int i = 0; i < 4; i++) {
+      await tester.pump();
+    }
+    await jump;
+    expectPosition(3, 0.15);
+    expect(find.byType(ShineOverlay), findsOneWidget);
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('comment flash is visible within 300 ms of the settled jump', (
     WidgetTester tester,
   ) async {
