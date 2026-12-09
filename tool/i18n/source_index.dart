@@ -124,13 +124,12 @@ Future<SourceSnapshot> collectSources({
       index[path] = values.toList()..sort();
     }
   }
-  // Full audits must not create revision-only bot commits either. Retain a
-  // usable checkpoint when every file still owns the same keys; an unavailable
-  // revision must be repaired so future incremental scans can resume safely.
+  // Full audits must not create revision-only bot commits either. A squash
+  // merge can remove the saved revision from history without changing keys.
+  // Preserve identical indexes; an unavailable revision simply keeps future
+  // scans on the safe full-audit path until the per-file keys actually change.
   final bool unchanged =
-      indexedSha != null &&
-      checkpoint != null &&
-      _sameFiles(checkpoint.files, index);
+      checkpoint != null && _sameFiles(checkpoint.files, index);
   return SourceSnapshot(
     <String, List<String>>{
       for (final String path in index.keys.toList()..sort()) path: index[path]!,

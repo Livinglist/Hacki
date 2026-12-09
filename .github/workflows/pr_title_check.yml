@@ -5,13 +5,22 @@ on:
     # Recheck title edits without requiring a new commit. Also cover new PRs,
     # reopened PRs, new commits, and drafts becoming ready for review.
     types: [opened, edited, reopened, synchronize, ready_for_review]
+  # GITHUB_TOKEN-created PRs do not trigger pull_request workflows. The sync
+  # workflow dispatches this guard on the generated PR's head branch instead.
+  workflow_dispatch:
+    inputs:
+      pull_request_number:
+        description: Pull request whose title should be checked
+        required: true
+        type: string
 
-# Validation uses event metadata only; no repository access or API token is needed.
-permissions: {}
+# Normal PR events use their metadata. Manual/bot dispatches only read PR data.
+permissions:
+  pull-requests: read
 
 concurrency:
   # A title edit or new commit makes an older check for this PR obsolete.
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || inputs.pull_request_number }}
   cancel-in-progress: true
 
 jobs:
@@ -25,13 +34,31 @@ jobs:
         env:
           # Pass user-controlled text as data, never as executable script content.
           PR_TITLE: ${{ github.event.pull_request.title }}
+          DISPATCH_PR_NUMBER: ${{ inputs.pull_request_number }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           python3 - <<'PY'
+          import json
           import os
           import re
+          import subprocess
           import sys
 
           title = os.environ["PR_TITLE"]
+          if os.environ["GITHUB_EVENT_NAME"] == "workflow_dispatch":
+              number = os.environ["DISPATCH_PR_NUMBER"]
+              if not re.fullmatch(r"[1-9][0-9]*", number):
+                  sys.exit("Invalid pull request number.")
+              repository = os.environ["GITHUB_REPOSITORY"]
+              pr = json.loads(subprocess.check_output(
+                  ["gh", "api", f"repos/{repository}/pulls/{number}"], text=True,
+              ))
+              # A successful check must describe the PR head it is attached to.
+              if (pr["state"] != "open"
+                      or pr["head"]["repo"]["full_name"] != repository
+                      or pr["head"]["sha"] != os.environ["GITHUB_SHA"]):
+                  sys.exit("Dispatch must run on the open pull request's head.")
+              title = pr["title"]
           # Require a lowercase type, an optional lowercase scope, and exactly
           # one space after the colon. The description must be nonempty,
           # single-line, and free of leading or trailing whitespace.
