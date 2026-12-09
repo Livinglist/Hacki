@@ -12,7 +12,6 @@ import 'package:hacki/config/paths.dart';
 import 'package:hacki/config/router.dart';
 import 'package:hacki/cubits/cubits.dart';
 import 'package:hacki/extensions/extensions.dart';
-import 'package:hacki/l10n/l10n.dart';
 import 'package:hacki/main.dart';
 import 'package:hacki/models/models.dart';
 import 'package:hacki/repositories/repositories.dart';
@@ -107,7 +106,6 @@ class _HomeScreenState extends State<HomeScreen>
           context: context,
           isDismissible: false,
           builder: (BuildContext context) {
-            L10n.watch(context);
             return const ReviewRequestBottomSheet();
           },
         );
@@ -127,7 +125,6 @@ class _HomeScreenState extends State<HomeScreen>
 
   @override
   Widget build(BuildContext context) {
-    L10n.watch(context);
     final BlocBuilder<PreferenceCubit, PreferenceState>
     homeScreen = BlocBuilder<PreferenceCubit, PreferenceState>(
       buildWhen: (PreferenceState previous, PreferenceState current) =>
@@ -139,7 +136,6 @@ class _HomeScreenState extends State<HomeScreen>
               current.isStoryTilePreviewImageEnabled ||
           previous.isHackerNewsThemeEnabled != current.isHackerNewsThemeEnabled,
       builder: (BuildContext context, PreferenceState preferenceState) {
-        L10n.watch(context);
         final PinState pinState = context.watch<PinCubit>().state;
         final bool hasPins = pinState.pinnedItems.isNotEmpty;
         return DefaultTabController(
@@ -164,7 +160,6 @@ class _HomeScreenState extends State<HomeScreen>
             ),
             body: BlocBuilder<TabCubit, TabState>(
               builder: (BuildContext context, TabState state) {
-                L10n.watch(context);
                 return TabBarView(
                   physics: preferenceState.isSwipeGestureEnabled
                       ? const PageScrollPhysics()

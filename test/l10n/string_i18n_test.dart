@@ -97,6 +97,8 @@ void main() {
             locale: value,
             supportedLocales: L10n.supportedLocales,
             localizationsDelegates: L10n.localizationsDelegates,
+            builder: (BuildContext context, Widget? child) =>
+                LocaleListener(child: child!),
             routes: <String, WidgetBuilder>{
               '/': (BuildContext context) => Scaffold(
                 body: TextButton(
@@ -114,6 +116,10 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey<String>('open-details')));
     await tester.pumpAndSettle();
+    final _LanguageDetailPageState detailState = tester.state(
+      find.byType(_LanguageDetailPage),
+    );
+    final TextEditingController controller = detailState._controller;
     await tester.enterText(find.byType(TextField), 'Keep this draft');
     await tester.tap(find.byKey(const ValueKey<String>('open-dialog')));
     await tester.pumpAndSettle();
@@ -128,6 +134,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byType(AlertDialog), findsOneWidget);
+    expect(detailState.mounted, isTrue);
     expect(
       tester
           .widget<Text>(find.byKey(const ValueKey<String>('dialog-title')))
@@ -139,6 +146,11 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byType(_LanguageDetailPage), findsOneWidget);
+    expect(tester.state(find.byType(_LanguageDetailPage)), same(detailState));
+    expect(
+      tester.widget<TextField>(find.byType(TextField)).controller,
+      same(controller),
+    );
     expect(find.text('Langue'), findsOneWidget);
     expect(
       tester.widget<TextField>(find.byType(TextField)).controller!.text,
@@ -166,6 +178,8 @@ void main() {
       MaterialApp(
         supportedLocales: L10n.supportedLocales,
         localizationsDelegates: L10n.localizationsDelegates,
+        builder: (BuildContext context, Widget? child) =>
+            LocaleListener(child: child!),
         home: const Scaffold(body: _LanguageLabel()),
       ),
     );
@@ -201,6 +215,8 @@ void main() {
             locale: L10n.localeForLanguageCode(value),
             supportedLocales: L10n.supportedLocales,
             localizationsDelegates: L10n.localizationsDelegates,
+            builder: (BuildContext context, Widget? child) =>
+                LocaleListener(child: child!),
             home: const Scaffold(body: _LanguageLabel()),
           );
         },
@@ -234,7 +250,6 @@ class _LanguageLabel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    L10n.watch(context);
     return Text('Language'.i18n);
   }
 }
@@ -257,7 +272,6 @@ class _LanguageDetailPageState extends State<_LanguageDetailPage> {
 
   @override
   Widget build(BuildContext context) {
-    L10n.watch(context);
     return Scaffold(
       body: Column(
         children: <Widget>[
@@ -268,7 +282,6 @@ class _LanguageDetailPageState extends State<_LanguageDetailPage> {
             onPressed: () => showDialog<void>(
               context: context,
               builder: (BuildContext context) {
-                L10n.watch(context);
                 return AlertDialog(
                   title: Text(
                     'Language'.i18n,

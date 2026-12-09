@@ -6,7 +6,6 @@ import 'package:hacki/config/constants.dart';
 import 'package:hacki/config/paths.dart';
 import 'package:hacki/cubits/cubits.dart';
 import 'package:hacki/extensions/extensions.dart';
-import 'package:hacki/l10n/l10n.dart';
 import 'package:hacki/models/models.dart';
 import 'package:hacki/screens/screens.dart';
 import 'package:hacki/screens/widgets/widgets.dart';
@@ -40,7 +39,6 @@ class _ReplyBoxState extends State<ReplyBox> with ItemActionMixin {
 
   @override
   Widget build(BuildContext context) {
-    L10n.watch(context);
     expandedHeight = MediaQuery.of(context).size.height;
     final bool isSplitViewEnabled = context
         .read<SplitViewCubit>()
@@ -61,10 +59,8 @@ class _ReplyBoxState extends State<ReplyBox> with ItemActionMixin {
           previous.itemBeingEdited != current.itemBeingEdited ||
           previous.replyingTo != current.replyingTo,
       builder: (BuildContext context, EditState editState) {
-        L10n.watch(context);
         return BlocBuilder<PostCubit, PostState>(
           builder: (BuildContext context, PostState postState) {
-            L10n.watch(context);
             final Item? replyingTo = editState.replyingTo;
             final bool isLoading = postState.status.isLoading;
             return Padding(
@@ -181,7 +177,6 @@ class _ReplyBoxState extends State<ReplyBox> with ItemActionMixin {
                                     context: context,
                                     barrierDismissible: false,
                                     builder: (BuildContext context) {
-                                      L10n.watch(context);
                                       return AlertDialog(
                                         title: Text('Abort editing?'.i18n),
                                         actions: <Widget>[
@@ -294,7 +289,6 @@ class _ReplyBoxState extends State<ReplyBox> with ItemActionMixin {
     showDialog<void>(
       context: context,
       builder: (BuildContext context) {
-        L10n.watch(context);
         return AlertDialog(
           insetPadding: const EdgeInsets.symmetric(
             horizontal: Dimens.pt12,

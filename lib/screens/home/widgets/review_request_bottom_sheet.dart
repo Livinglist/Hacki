@@ -25,7 +25,6 @@ class _ReviewRequestBottomSheetState extends State<ReviewRequestBottomSheet> {
 
   @override
   Widget build(BuildContext context) {
-    L10n.watch(context);
     final Color highlightColor = Theme.of(context).colorScheme.primary;
     return Container(
       height: 360,

@@ -9,10 +9,8 @@ class ProxyListTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    L10n.watch(context);
     return BlocBuilder<NetworkProxyCubit, NetworkProxyState>(
       builder: (BuildContext context, NetworkProxyState state) {
-        L10n.watch(context);
         return ListTile(
           title: Text('Proxy'.i18n),
           subtitle: state.proxy.isActive ? Text(state.proxy.address) : null,

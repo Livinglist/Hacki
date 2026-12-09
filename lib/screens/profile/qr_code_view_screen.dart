@@ -14,7 +14,6 @@ class QrCodeViewScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    L10n.watch(context);
     final double screenWidth = MediaQuery.of(context).size.width;
     return Scaffold(
       appBar: AppBar(

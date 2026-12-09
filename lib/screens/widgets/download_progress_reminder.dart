@@ -2,7 +2,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hacki/blocs/blocs.dart';
 import 'package:hacki/config/constants.dart';
 import 'package:hacki/extensions/extensions.dart';
-import 'package:hacki/l10n/l10n.dart';
 import 'package:hacki/services/dialog_proxy.dart';
 import 'package:hacki/styles/styles.dart';
 import 'package:hacki/utils/haptic_feedback_utils.dart';
@@ -53,7 +52,6 @@ class _DownloadProgressReminderState extends State<DownloadProgressReminder>
 
   @override
   Widget build(BuildContext context) {
-    L10n.watch(context);
     return BlocSelector<
       StoriesBloc,
       StoriesState,

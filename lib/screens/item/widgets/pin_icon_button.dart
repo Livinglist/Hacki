@@ -16,10 +16,8 @@ class PinIconButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    L10n.watch(context);
     return BlocBuilder<PinCubit, PinState>(
       builder: (BuildContext context, PinState pinState) {
-        L10n.watch(context);
         final bool pinned = pinState.pinnedItemsIds.contains(item.id);
         return Transform.rotate(
           angle: pi / 4,

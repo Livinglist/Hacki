@@ -20,7 +20,6 @@ class NumberOfCommentsFilterChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    L10n.watch(context);
     return CustomChip(
       onSelected: (_) async {
         final CommentsNumberFilter? filter = await onChipTapped(context);
@@ -44,7 +43,6 @@ class NumberOfCommentsFilterChip extends StatelessWidget {
           context: context,
           barrierDismissible: false,
           builder: (BuildContext context) {
-            L10n.watch(context);
             return _NumberOfCommentsDialog(filter: filter);
           },
         );
@@ -79,7 +77,6 @@ class _NumberOfCommentsDialogState extends State<_NumberOfCommentsDialog> {
 
   @override
   Widget build(BuildContext context) {
-    L10n.watch(context);
     return SimpleDialog(
       children: <Widget>[
         Padding(

@@ -3,6 +3,8 @@ import 'package:flutter/widgets.dart';
 import 'package:hacki/l10n/message_formatter.dart';
 import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
 
+export 'package:hacki/l10n/locale_listener.dart';
+
 part 'catalogs.g.dart';
 
 /// Resolves the single app language for widgets, models and notifications.
@@ -41,11 +43,6 @@ abstract final class L10n {
         _I18nDelegate(languageCode),
         ...GlobalMaterialLocalizations.delegates,
       ];
-
-  /// Register once in each widget/dialog build that displays translated text.
-  static void watch(BuildContext context) {
-    Localizations.of<I18nMessages>(context, I18nMessages);
-  }
 
   @visibleForTesting
   static void reset() {

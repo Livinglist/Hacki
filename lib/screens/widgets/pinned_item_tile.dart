@@ -20,7 +20,6 @@ class PinnedItemTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    L10n.watch(context);
     final Item item = this.item;
     if (item is Story) {
       return StoryTile(

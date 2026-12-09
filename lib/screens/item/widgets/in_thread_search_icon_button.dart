@@ -19,7 +19,6 @@ class InThreadSearchIconButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    L10n.watch(context);
     return OpenContainer(
       closedColor: Palette.transparent,
       openColor: Theme.of(context).canvasColor,
@@ -113,7 +112,6 @@ class _InThreadSearchViewState extends State<_InThreadSearchView> {
 
   @override
   Widget build(BuildContext context) {
-    L10n.watch(context);
     return BlocProvider<CommentsCubit>.value(
       value: widget.commentsCubit,
       child: BlocBuilder<CommentsCubit, CommentsState>(
@@ -123,7 +121,6 @@ class _InThreadSearchViewState extends State<_InThreadSearchView> {
             previous.inThreadSearchStatus != current.inThreadSearchStatus ||
             previous.isNewInSearchSelected != current.isNewInSearchSelected,
         builder: (BuildContext context, CommentsState state) {
-          L10n.watch(context);
           final AuthState authState = context.read<AuthBloc>().state;
           return Scaffold(
             resizeToAvoidBottomInset: true,

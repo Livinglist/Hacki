@@ -4,7 +4,6 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter_fadein/flutter_fadein.dart';
 import 'package:hacki/config/constants.dart';
 import 'package:hacki/extensions/extensions.dart';
-import 'package:hacki/l10n/l10n.dart';
 import 'package:hacki/models/models.dart';
 import 'package:hacki/screens/widgets/link_preview/image_wrapped_text.dart';
 import 'package:hacki/screens/widgets/link_preview/link_view.dart';
@@ -186,7 +185,6 @@ class _LinkPreviewState extends State<LinkPreview> {
         return LayoutBuilder(
           key: ValueKey<int>(widget.story.id),
           builder: (BuildContext context, BoxConstraints constraints) {
-            L10n.watch(context);
             final double availableWidth = constraints.maxWidth;
 
             return SizedBox(
@@ -245,7 +243,6 @@ class _LinkPreviewState extends State<LinkPreview> {
 
   @override
   Widget build(BuildContext context) {
-    L10n.watch(context);
     final Widget loadingWidget =
         widget.placeholderWidget ??
         Container(

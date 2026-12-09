@@ -21,7 +21,6 @@ class _OnboardingViewState extends State<OnboardingView> {
 
   @override
   Widget build(BuildContext context) {
-    L10n.watch(context);
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Palette.transparent,
@@ -116,7 +115,6 @@ class _PageViewChild extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    L10n.watch(context);
     return Column(
       children: <Widget>[
         Material(

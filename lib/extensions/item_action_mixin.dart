@@ -5,7 +5,6 @@ import 'package:hacki/config/constants.dart';
 import 'package:hacki/config/paths.dart';
 import 'package:hacki/cubits/cubits.dart';
 import 'package:hacki/extensions/extensions.dart';
-import 'package:hacki/l10n/l10n.dart';
 import 'package:hacki/models/models.dart';
 import 'package:hacki/screens/item/models/models.dart';
 import 'package:hacki/screens/item/widgets/widgets.dart';
@@ -72,7 +71,6 @@ mixin ItemActionMixin<T extends StatefulWidget> on State<T> {
       context: context,
       isScrollControlled: true,
       builder: (BuildContext context) {
-        L10n.watch(context);
         return SafeArea(
           child: MorePopupMenu(
             item: item,
@@ -128,7 +126,6 @@ mixin ItemActionMixin<T extends StatefulWidget> on State<T> {
     linkToShare = await showModalBottomSheet<String>(
       context: context,
       builder: (BuildContext context) {
-        L10n.watch(context);
         return SafeArea(
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -170,7 +167,6 @@ mixin ItemActionMixin<T extends StatefulWidget> on State<T> {
     showDialog<bool>(
       context: context,
       builder: (BuildContext context) {
-        L10n.watch(context);
         return AlertDialog(
           title: Text('Flag this comment?'.i18n),
           content: Text(
@@ -204,7 +200,6 @@ mixin ItemActionMixin<T extends StatefulWidget> on State<T> {
     showDialog<bool>(
       context: context,
       builder: (BuildContext context) {
-        L10n.watch(context);
         return AlertDialog(
           title: Text(
             isBlocked ? 'Unblock this user?'.i18n : 'Block this user?'.i18n,
@@ -254,7 +249,6 @@ mixin ItemActionMixin<T extends StatefulWidget> on State<T> {
       context: context,
       barrierDismissible: false,
       builder: (BuildContext context) {
-        L10n.watch(context);
         return const LoginDialog();
       },
     );

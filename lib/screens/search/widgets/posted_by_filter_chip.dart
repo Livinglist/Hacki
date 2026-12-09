@@ -17,7 +17,6 @@ class PostedByFilterChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    L10n.watch(context);
     return CustomChip(
       onSelected: (_) async {
         final String? username = await onChipTapped(context);
@@ -44,7 +43,6 @@ class PostedByFilterChip extends StatelessWidget {
       context: context,
       barrierDismissible: false,
       builder: (BuildContext context) {
-        L10n.watch(context);
         return SimpleDialog(
           children: <Widget>[
             Padding(

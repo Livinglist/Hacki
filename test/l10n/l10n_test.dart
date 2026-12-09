@@ -111,7 +111,7 @@ void main() {
     expect(cubit.state.languageCode, 'es');
     expect(L10n.current.localeName, 'es');
     expect(find.text('Language'.i18n), findsOneWidget);
-    // The const widget must rebuild through its localization dependency.
+    // The app-level listener must refresh the const child too.
     expect(find.text('empty'.i18n), findsOneWidget);
 
     tester.binding.platformDispatcher.localesTestValue = <Locale>[
@@ -213,6 +213,8 @@ Widget _testApp(PreferenceCubit cubit) => BlocProvider<PreferenceCubit>.value(
         locale: L10n.localeForLanguageCode(state.languageCode),
         supportedLocales: L10n.supportedLocales,
         localizationsDelegates: L10n.localizationsDelegates,
+        builder: (BuildContext context, Widget? child) =>
+            LocaleListener(child: child!),
         home: const Scaffold(
           body: Column(
             children: <Widget>[LanguageSettings(), CenteredText.empty()],

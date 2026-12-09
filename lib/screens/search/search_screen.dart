@@ -3,7 +3,6 @@ import 'package:flutter_fadein/flutter_fadein.dart';
 import 'package:hacki/config/constants.dart';
 import 'package:hacki/cubits/cubits.dart';
 import 'package:hacki/extensions/extensions.dart';
-import 'package:hacki/l10n/l10n.dart';
 import 'package:hacki/models/models.dart';
 import 'package:hacki/screens/screens.dart';
 import 'package:hacki/screens/search/widgets/widgets.dart';
@@ -71,7 +70,6 @@ class _SearchScreenState extends State<SearchScreen> with ItemActionMixin {
 
   @override
   Widget build(BuildContext context) {
-    L10n.watch(context);
     final PreferenceState prefState = context.watch<PreferenceCubit>().state;
     return BlocConsumer<SearchCubit, SearchState>(
       listener: (BuildContext context, SearchState state) {
@@ -80,7 +78,6 @@ class _SearchScreenState extends State<SearchScreen> with ItemActionMixin {
         }
       },
       builder: (BuildContext context, SearchState state) {
-        L10n.watch(context);
         return ScrollsToTop(
           child: Scaffold(
             backgroundColor: Palette.transparent,
@@ -104,7 +101,6 @@ class _SearchScreenState extends State<SearchScreen> with ItemActionMixin {
                     footer: CustomFooter(
                       loadStyle: LoadStyle.ShowWhenLoading,
                       builder: (BuildContext context, LoadStatus? mode) {
-                        L10n.watch(context);
                         const double height = 55;
                         late final Widget body;
 

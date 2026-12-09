@@ -11,7 +11,6 @@ import 'package:hacki/config/constants.dart';
 import 'package:hacki/config/paths.dart';
 import 'package:hacki/cubits/cubits.dart';
 import 'package:hacki/extensions/extensions.dart';
-import 'package:hacki/l10n/l10n.dart';
 import 'package:hacki/models/models.dart';
 import 'package:hacki/screens/item/item_screen.dart' show ItemScreenArgs;
 import 'package:hacki/screens/item/widgets/widgets.dart';
@@ -54,7 +53,6 @@ class MainView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    L10n.watch(context);
     final AuthState authState = context.watch<AuthBloc>().state;
     final Widget threadView = Stack(
       children: <Widget>[
@@ -64,7 +62,6 @@ class MainView extends StatelessWidget {
                 previous.comments != current.comments ||
                 previous.status != current.status,
             builder: (BuildContext context, CommentsState state) {
-              L10n.watch(context);
               return RefreshIndicator(
                 displacement: 200,
                 color: Theme.of(context).colorScheme.primaryContainer,
@@ -98,7 +95,6 @@ class MainView extends StatelessWidget {
                   scrollOffsetListener: scrollOffsetListener,
                   minCacheExtent: WidgetUtils.calculateCacheExtent(context),
                   itemBuilder: (BuildContext context, int index) {
-                    L10n.watch(context);
                     if (index == 0) {
                       return Material(
                         color: Theme.of(context).canvasColor,
@@ -284,7 +280,6 @@ class MainView extends StatelessWidget {
               buildWhen: (CommentsState prev, CommentsState current) =>
                   prev.status != current.status,
               builder: (BuildContext context, CommentsState state) {
-                L10n.watch(context);
                 return AnimatedOpacity(
                   opacity: state.status == CommentsStatus.inProgress
                       ? NumSwitch.on
@@ -327,7 +322,6 @@ class MainView extends StatelessWidget {
             context: context,
             barrierDismissible: false,
             builder: (BuildContext context) {
-              L10n.watch(context);
               return const LoginDialog();
             },
           );
@@ -374,7 +368,6 @@ class MainView extends StatelessWidget {
             context: context,
             barrierDismissible: false,
             builder: (BuildContext context) {
-              L10n.watch(context);
               return const LoginDialog();
             },
           );
@@ -473,12 +466,10 @@ class MainView extends StatelessWidget {
     showDialog<void>(
       context: context,
       builder: (BuildContext context) {
-        L10n.watch(context);
         return BlocProvider<UserCubit>(
           create: (_) => UserCubit()..init(userId: username),
           child: BlocBuilder<UserCubit, UserState>(
             builder: (BuildContext context, UserState state) {
-              L10n.watch(context);
               final double fontSize = context
                   .read<PreferenceCubit>()
                   .state
@@ -571,7 +562,6 @@ class _ParentItemSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    L10n.watch(context);
     final Item item = state.item;
     return Semantics(
       label: 'Posted by {author} {time}, {title}. {text}'
@@ -646,7 +636,6 @@ class _ParentItemSection extends StatelessWidget {
                         (PreferenceState previous, PreferenceState current) =>
                             previous.fontSize != current.fontSize,
                     builder: (BuildContext context, PreferenceState prefState) {
-                      L10n.watch(context);
                       final double fontSize = prefState.fontSize.fontSize;
                       return Column(
                         children: <Widget>[
@@ -793,7 +782,6 @@ class _ParentItemSection extends StatelessWidget {
                       selector: (CommentsState state) =>
                           state.fetchParentStatus,
                       builder: (BuildContext context, CommentsStatus status) {
-                        L10n.watch(context);
                         if (item.parent == -1) return const SizedBox.shrink();
                         return TextButton(
                           onPressed: context
@@ -825,7 +813,6 @@ class _ParentItemSection extends StatelessWidget {
                     BlocSelector<CommentsCubit, CommentsState, CommentsStatus>(
                       selector: (CommentsState state) => state.fetchRootStatus,
                       builder: (BuildContext context, CommentsStatus status) {
-                        L10n.watch(context);
                         return TextButton(
                           onPressed: context
                               .read<CommentsCubit>()

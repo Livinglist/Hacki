@@ -14,12 +14,10 @@ class OfflineBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    L10n.watch(context);
     return BlocBuilder<StoriesBloc, StoriesState>(
       buildWhen: (StoriesState previous, StoriesState current) =>
           previous.isOfflineReading != current.isOfflineReading,
       builder: (BuildContext context, StoriesState state) {
-        L10n.watch(context);
         if (state.isOfflineReading) {
           return MaterialBanner(
             dividerColor: Palette.transparent,
@@ -44,7 +42,6 @@ class OfflineBanner extends StatelessWidget {
                       context: context,
                       barrierDismissible: false,
                       builder: (BuildContext context) {
-                        L10n.watch(context);
                         return AlertDialog(
                           title: Text('Exit offline mode?'.i18n),
                           actions: <Widget>[

@@ -22,10 +22,8 @@ class PinnedStories extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    L10n.watch(context);
     return BlocBuilder<PinCubit, PinState>(
       builder: (BuildContext context, PinState state) {
-        L10n.watch(context);
         return Column(
           children: <Widget>[
             for (final Item item in state.pinnedItems)

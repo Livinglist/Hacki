@@ -19,7 +19,6 @@ class _TabBarSettingsState extends State<TabBarSettings> {
 
   @override
   Widget build(BuildContext context) {
-    L10n.watch(context);
     return Column(
       children: <Widget>[
         Row(
@@ -31,7 +30,6 @@ class _TabBarSettingsState extends State<TabBarSettings> {
         ),
         BlocBuilder<TabCubit, TabState>(
           builder: (BuildContext context, TabState state) {
-            L10n.watch(context);
             return Center(
               child: SizedBox(
                 height: height,

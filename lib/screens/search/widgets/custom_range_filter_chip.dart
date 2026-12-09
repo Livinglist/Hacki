@@ -61,7 +61,6 @@ class CustomRangeFilterChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    L10n.watch(context);
     return CustomChip(
       onSelected: (bool value) {
         final DateTime now = DateTime.now();

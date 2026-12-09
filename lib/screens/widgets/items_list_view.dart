@@ -76,7 +76,6 @@ class ItemsListView<T extends Item> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    L10n.watch(context);
     final ListView child = ListView(
       children: <Widget>[
         if (shouldShowOfflineBanner)
@@ -291,7 +290,6 @@ class ItemsListView<T extends Item> extends StatelessWidget {
       footer: CustomFooter(
         loadStyle: loadStyle,
         builder: (BuildContext context, LoadStatus? mode) {
-          L10n.watch(context);
           const double height = 55;
           late final Widget body;
 

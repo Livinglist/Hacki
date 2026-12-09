@@ -17,7 +17,6 @@ class ItemMenuSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    L10n.watch(context);
     return SingleChildScrollView(
       child: Column(
         mainAxisSize: MainAxisSize.min,

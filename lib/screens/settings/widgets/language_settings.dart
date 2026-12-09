@@ -11,12 +11,10 @@ class LanguageSettings extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    L10n.watch(context);
     return BlocBuilder<PreferenceCubit, PreferenceState>(
       buildWhen: (PreferenceState previous, PreferenceState current) =>
           previous.languageCode != current.languageCode,
       builder: (BuildContext context, PreferenceState state) {
-        L10n.watch(context);
         final String languageCode =
             L10n.localeForLanguageCode(state.languageCode)?.languageCode ?? '';
         return ListTile(

@@ -21,7 +21,6 @@ abstract final class DialogProxy {
       isScrollControlled: true,
       showDragHandle: true,
       builder: (BuildContext context) {
-        L10n.watch(context);
         return SizedBox(
           height: MediaQuery.of(context).size.height - Dimens.pt120,
           child: const Column(
@@ -41,14 +40,12 @@ abstract final class DialogProxy {
       isScrollControlled: true,
       showDragHandle: true,
       builder: (BuildContext context) {
-        L10n.watch(context);
         return DraggableScrollableSheet(
           expand: false,
           initialChildSize: 0.9,
           maxChildSize: 0.9,
           minChildSize: 0.7,
           builder: (BuildContext context, ScrollController scrollController) {
-            L10n.watch(context);
             return BlocProvider<SearchCubit>(
               create: (_) => SearchCubit()..search(text),
               child: SearchScreen(
@@ -74,14 +71,12 @@ abstract final class DialogProxy {
       isScrollControlled: true,
       showDragHandle: true,
       builder: (BuildContext context) {
-        L10n.watch(context);
         return DraggableScrollableSheet(
           expand: false,
           initialChildSize: 0.9,
           maxChildSize: 0.9,
           minChildSize: 0.7,
           builder: (BuildContext context, ScrollController scrollController) {
-            L10n.watch(context);
             return TimeMachineDialog(
               comment: comment,
               commentsCubit: commentsCubit,
@@ -100,7 +95,6 @@ abstract final class DialogProxy {
     showDialog<bool>(
       context: context,
       builder: (BuildContext context) {
-        L10n.watch(context);
         return AlertDialog(
           title: Text('Abort downloading?'.i18n),
           actions: <Widget>[
@@ -138,7 +132,6 @@ abstract final class DialogProxy {
       context: context,
       barrierDismissible: false,
       builder: (BuildContext context) {
-        L10n.watch(context);
         return AlertDialog(
           title: Text('Download completed'.i18n),
           actions: <Widget>[

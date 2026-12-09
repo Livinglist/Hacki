@@ -13,7 +13,6 @@ class ShareScreenTips extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    L10n.watch(context);
     return OpenContainer(
       closedElevation: Dimens.zero,
       closedColor: Palette.transparent,

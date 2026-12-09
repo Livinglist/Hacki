@@ -106,7 +106,6 @@ class Linkify extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    L10n.watch(context);
     final List<LinkifyElement> elements = linkify(
       text,
       options: options,
@@ -289,7 +288,6 @@ class SelectableLinkify extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    L10n.watch(context);
     final List<LinkifyElement> elements = LinkifierUtils.linkify(text);
     return SelectableText.rich(
       buildTextSpan(

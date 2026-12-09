@@ -25,7 +25,6 @@ class CustomDescribedFeatureOverlay extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    L10n.watch(context);
     return DescribedFeatureOverlay(
       enablePulsingAnimation: !MediaQuery.of(context).disableAnimations,
       barrierDismissible: false,

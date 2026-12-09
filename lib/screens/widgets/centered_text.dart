@@ -28,7 +28,6 @@ class CenteredText extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    L10n.watch(context);
     final String label = switch (_kind) {
       _TextKind.hidden => 'hidden'.i18n,
       _TextKind.deleted => 'deleted'.i18n,

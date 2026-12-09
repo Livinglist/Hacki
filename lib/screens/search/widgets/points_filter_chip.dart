@@ -19,7 +19,6 @@ class PointsFilterChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    L10n.watch(context);
     return CustomChip(
       onSelected: (_) async {
         final PointsFilter? filter = await onChipTapped(context);
@@ -42,7 +41,6 @@ class PointsFilterChip extends StatelessWidget {
       context: context,
       barrierDismissible: false,
       builder: (BuildContext context) {
-        L10n.watch(context);
         return _PointsDialog(filter: filter);
       },
     );
@@ -76,7 +74,6 @@ class _PointsDialogState extends State<_PointsDialog> {
 
   @override
   Widget build(BuildContext context) {
-    L10n.watch(context);
     return SimpleDialog(
       children: <Widget>[
         Padding(

@@ -3,7 +3,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hacki/cubits/cubits.dart';
 import 'package:hacki/extensions/extensions.dart';
-import 'package:hacki/l10n/l10n.dart';
 import 'package:hacki/models/models.dart';
 import 'package:hacki/styles/styles.dart';
 import 'package:hacki/utils/utils.dart';
@@ -44,7 +43,6 @@ class _ProxySettingsDialogState extends State<ProxySettingsDialog> {
 
   @override
   Widget build(BuildContext context) {
-    L10n.watch(context);
     final Color primaryColor = Theme.of(context).colorScheme.primary;
 
     return AlertDialog(

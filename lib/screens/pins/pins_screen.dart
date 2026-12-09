@@ -7,7 +7,6 @@ import 'package:hacki/config/constants.dart';
 import 'package:hacki/config/paths.dart';
 import 'package:hacki/cubits/cubits.dart';
 import 'package:hacki/extensions/extensions.dart';
-import 'package:hacki/l10n/l10n.dart';
 import 'package:hacki/models/models.dart';
 import 'package:hacki/screens/item/item_screen.dart';
 import 'package:hacki/screens/widgets/widgets.dart';
@@ -31,7 +30,6 @@ class _PinsScreenState extends State<PinsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    L10n.watch(context);
     final List<Item> pinnedItems = context.watch<PinCubit>().state.pinnedItems;
     final PreferenceState preferenceState = context
         .watch<PreferenceCubit>()
@@ -52,7 +50,6 @@ class _PinsScreenState extends State<PinsScreen> {
               final bool? isConfirmed = await showDialog<bool>(
                 context: context,
                 builder: (BuildContext context) {
-                  L10n.watch(context);
                   return AlertDialog(
                     title: Text('Remove all pins?'.i18n),
                     actions: <Widget>[

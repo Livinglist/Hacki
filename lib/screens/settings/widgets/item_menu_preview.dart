@@ -18,7 +18,6 @@ class ItemMenuPreview extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    Localizations.localeOf(context);
     return BlocBuilder<PreferenceCubit, PreferenceState>(
       builder: (BuildContext context, PreferenceState state) {
         return ItemMenuSheet(

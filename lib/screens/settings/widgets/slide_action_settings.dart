@@ -2,7 +2,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hacki/config/constants.dart';
 import 'package:hacki/cubits/cubits.dart';
 import 'package:hacki/extensions/extensions.dart';
-import 'package:hacki/l10n/l10n.dart';
 import 'package:hacki/models/models.dart';
 import 'package:hacki/screens/settings/item_menu_settings_screen.dart';
 import 'package:hacki/styles/styles.dart';
@@ -41,10 +40,8 @@ class SlideActionSettings extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    L10n.watch(context);
     return BlocBuilder<PreferenceCubit, PreferenceState>(
       builder: (BuildContext context, PreferenceState preferenceState) {
-        L10n.watch(context);
         final bool swapped = preferenceState.areSlidePanesSwapped;
 
         return Column(
@@ -195,7 +192,6 @@ class _SlideActionMenu extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    L10n.watch(context);
     final ColorScheme colorScheme = Theme.of(context).colorScheme;
     final InputBorder? enabledBorder = Theme.of(
       context,

@@ -37,7 +37,6 @@ class _LogsScreenState extends State<LogsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    L10n.watch(context);
     return Scaffold(
       extendBodyBehindAppBar: true,
       appBar: AppBar(

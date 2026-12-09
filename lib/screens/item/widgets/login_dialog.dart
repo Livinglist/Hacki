@@ -3,7 +3,6 @@ import 'package:go_router/go_router.dart';
 import 'package:hacki/blocs/blocs.dart';
 import 'package:hacki/config/constants.dart';
 import 'package:hacki/extensions/extensions.dart';
-import 'package:hacki/l10n/l10n.dart';
 import 'package:hacki/models/status.dart';
 import 'package:hacki/screens/widgets/widgets.dart';
 import 'package:hacki/styles/styles.dart';
@@ -23,7 +22,6 @@ class _LoginDialogState extends State<LoginDialog> with ItemActionMixin {
 
   @override
   Widget build(BuildContext context) {
-    L10n.watch(context);
     return BlocConsumer<AuthBloc, AuthState>(
       listener: (BuildContext context, AuthState state) {
         if (state.isLoggedIn) {
@@ -36,7 +34,6 @@ class _LoginDialogState extends State<LoginDialog> with ItemActionMixin {
         }
       },
       builder: (BuildContext context, AuthState state) {
-        L10n.watch(context);
         return SimpleDialog(
           children: <Widget>[
             if (state.status.isLoading)

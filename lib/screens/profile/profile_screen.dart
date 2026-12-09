@@ -5,7 +5,6 @@ import 'package:hacki/config/constants.dart';
 import 'package:hacki/config/paths.dart';
 import 'package:hacki/cubits/cubits.dart';
 import 'package:hacki/extensions/extensions.dart';
-import 'package:hacki/l10n/l10n.dart';
 import 'package:hacki/models/models.dart';
 import 'package:hacki/screens/profile/models/models.dart';
 import 'package:hacki/screens/profile/widgets/widgets.dart';
@@ -45,14 +44,12 @@ class _ProfileScreenState extends State<ProfileScreen>
 
   @override
   Widget build(BuildContext context) {
-    L10n.watch(context);
     pageType ??= context.read<AuthBloc>().state.isLoggedIn
         ? PageType.notification
         : PageType.fav;
     super.build(context);
     return BlocBuilder<AuthBloc, AuthState>(
       builder: (BuildContext context, AuthState authState) {
-        L10n.watch(context);
         return BlocConsumer<NotificationCubit, NotificationState>(
           listenWhen: (NotificationState previous, NotificationState current) =>
               previous.status != current.status,
@@ -65,7 +62,6 @@ class _ProfileScreenState extends State<ProfileScreen>
                 }
               },
           builder: (BuildContext context, NotificationState notificationState) {
-            L10n.watch(context);
             final double topPadding =
                 context.watch<PreferenceCubit>().state.isHackerNewsThemeEnabled
                 ? Dimens.pt64
@@ -93,7 +89,6 @@ class _ProfileScreenState extends State<ProfileScreen>
                             BuildContext context,
                             SubmittedState submittedState,
                           ) {
-                            L10n.watch(context);
                             if ((!authState.isLoggedIn ||
                                     submittedState.submittedItems.isEmpty) &&
                                 submittedState.status != Status.inProgress) {

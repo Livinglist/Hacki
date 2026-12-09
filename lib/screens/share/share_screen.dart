@@ -52,7 +52,6 @@ class _ShareScreenState extends State<ShareScreen> {
 
   @override
   Widget build(BuildContext context) {
-    L10n.watch(context);
     final String shareAttribution =
         'Shared from Hacki, an open-source Hacker News '
                 'client.'

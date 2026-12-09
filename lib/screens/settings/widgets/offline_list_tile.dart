@@ -16,7 +16,6 @@ class OfflineListTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    L10n.watch(context);
     return BlocConsumer<StoriesBloc, StoriesState>(
       listenWhen: (StoriesState previous, StoriesState current) =>
           previous.downloadStatus != current.downloadStatus,
@@ -32,7 +31,6 @@ class OfflineListTile extends StatelessWidget {
           previous.storiesToBeDownloaded != current.storiesToBeDownloaded ||
           previous.downloadTimestamp != current.downloadTimestamp,
       builder: (BuildContext context, StoriesState state) {
-        L10n.watch(context);
         final bool downloading =
             state.downloadStatus == StoriesDownloadStatus.downloading;
         final bool downloaded =
@@ -112,7 +110,6 @@ class OfflineListTile extends StatelessWidget {
                   showModalBottomSheet<void>(
                     context: context,
                     builder: (BuildContext context) {
-                      L10n.watch(context);
                       return SafeArea(
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
@@ -158,7 +155,6 @@ class OfflineListTile extends StatelessWidget {
     showDialog<bool>(
       context: context,
       builder: (BuildContext context) {
-        L10n.watch(context);
         return AlertDialog(
           title: Text('Download web pages as well?'.i18n),
           content: Text('It will take longer time.'.i18n),

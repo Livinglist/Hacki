@@ -2,7 +2,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hacki/cubits/cubits.dart';
 import 'package:hacki/extensions/extensions.dart';
-import 'package:hacki/l10n/l10n.dart';
 import 'package:hacki/models/models.dart';
 import 'package:hacki/styles/styles.dart';
 import 'package:hacki/utils/utils.dart';
@@ -32,7 +31,6 @@ class _SubmitScreenState extends State<SubmitScreen> with ItemActionMixin {
 
   @override
   Widget build(BuildContext context) {
-    L10n.watch(context);
     return BlocConsumer<SubmitCubit, SubmitState>(
       listenWhen: (SubmitState previous, SubmitState current) =>
           previous.status != current.status,
@@ -46,7 +44,6 @@ class _SubmitScreenState extends State<SubmitScreen> with ItemActionMixin {
         }
       },
       builder: (BuildContext context, SubmitState state) {
-        L10n.watch(context);
         return Scaffold(
           appBar: AppBar(
             backgroundColor: Theme.of(context).canvasColor,
@@ -69,7 +66,6 @@ class _SubmitScreenState extends State<SubmitScreen> with ItemActionMixin {
                   context: context,
                   barrierDismissible: false,
                   builder: (BuildContext context) {
-                    L10n.watch(context);
                     return AlertDialog(
                       title: Text('Quit editing?'.i18n),
                       actions: <Widget>[
@@ -125,7 +121,6 @@ class _SubmitScreenState extends State<SubmitScreen> with ItemActionMixin {
                       context: context,
                       barrierDismissible: false,
                       builder: (BuildContext context) {
-                        L10n.watch(context);
                         return AlertDialog(
                           title: Text('Submit?'.i18n),
                           actions: <Widget>[

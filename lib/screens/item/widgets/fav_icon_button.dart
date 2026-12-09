@@ -14,10 +14,8 @@ class FavIconButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    L10n.watch(context);
     return BlocBuilder<FavCubit, FavState>(
       builder: (BuildContext context, FavState favState) {
-        L10n.watch(context);
         final bool isFav = favState.favIds.contains(storyId);
         return IconButton(
           tooltip: 'Add to favorites'.i18n,

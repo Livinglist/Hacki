@@ -116,7 +116,6 @@ class DateTimeShortcutChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    L10n.watch(context);
     return CustomChip(
       onSelected: (bool value) {
         if (startDate == null || endDate == null) return;

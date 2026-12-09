@@ -382,37 +382,16 @@ class HackiApp extends StatelessWidget {
                                                 state.isTrueDarkModeEnabled,
                                           ),
                                     routerConfig: router,
-                                    builder: state.isDevModeEnabled
-                                        ? (
-                                            BuildContext context,
-                                            Widget? child,
-                                          ) => Stack(
-                                            children: <Widget>[
-                                              Positioned.fill(child: child!),
-                                              DraggableFloatingButton(
-                                                onTap: () {
-                                                  final bool isOnLogsScreen =
-                                                      router.state.fullPath
-                                                          ?.contains(
-                                                            Paths.logs.landing,
-                                                          ) ??
-                                                      false;
-                                                  if (!isOnLogsScreen) {
-                                                    router.push(
-                                                      Paths.logs.landing,
-                                                    );
-                                                  }
-                                                },
-                                                child: Icon(
-                                                  Icons.bug_report,
-                                                  color: Theme.of(context)
-                                                      .colorScheme
-                                                      .onPrimaryContainer,
-                                                ),
-                                              ),
-                                            ],
-                                          )
-                                        : null,
+                                    builder:
+                                        (BuildContext context, Widget? child) =>
+                                            LocaleListener(
+                                              child: state.isDevModeEnabled
+                                                  ? _buildDevOverlay(
+                                                      context,
+                                                      child!,
+                                                    )
+                                                  : child!,
+                                            ),
                                   ),
                                 ),
                               );
@@ -426,4 +405,21 @@ class HackiApp extends StatelessWidget {
       ),
     );
   }
+
+  static Widget _buildDevOverlay(BuildContext context, Widget child) => Stack(
+    children: <Widget>[
+      Positioned.fill(child: child),
+      DraggableFloatingButton(
+        onTap: () {
+          final bool isOnLogsScreen =
+              router.state.fullPath?.contains(Paths.logs.landing) ?? false;
+          if (!isOnLogsScreen) router.push(Paths.logs.landing);
+        },
+        child: Icon(
+          Icons.bug_report,
+          color: Theme.of(context).colorScheme.onPrimaryContainer,
+        ),
+      ),
+    ],
+  );
 }

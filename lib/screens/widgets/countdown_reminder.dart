@@ -4,7 +4,6 @@ import 'package:hacki/config/constants.dart';
 import 'package:hacki/config/locator.dart';
 import 'package:hacki/cubits/cubits.dart' show ReminderCubit, ReminderState;
 import 'package:hacki/extensions/extensions.dart';
-import 'package:hacki/l10n/l10n.dart';
 import 'package:hacki/models/models.dart';
 import 'package:hacki/repositories/repositories.dart';
 import 'package:hacki/screens/screens.dart';
@@ -78,10 +77,8 @@ class _CountDownReminderState extends State<CountdownReminder>
 
   @override
   Widget build(BuildContext context) {
-    L10n.watch(context);
     return BlocBuilder<ReminderCubit, ReminderState>(
       builder: (BuildContext context, ReminderState state) {
-        L10n.watch(context);
         return Visibility(
           visible: isVisible && !state.hasShown && state.storyId != null,
           child: AnimatedBuilder(
@@ -149,7 +146,6 @@ class _CountDownReminderState extends State<CountdownReminder>
                       AnimatedBuilder(
                         animation: animationController,
                         builder: (BuildContext context, Widget? child) {
-                          L10n.watch(context);
                           return LinearProgressIndicator(
                             value: progressAnimation.value,
                             minHeight: Dimens.pt4,
@@ -168,7 +164,6 @@ class _CountDownReminderState extends State<CountdownReminder>
               ),
             ),
             builder: (BuildContext context, Widget? child) {
-              L10n.watch(context);
               return Opacity(opacity: opacityAnimation.value, child: child);
             },
           ),

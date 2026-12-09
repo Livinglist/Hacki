@@ -37,7 +37,6 @@ class _ItemScreenTipsState extends State<ItemScreenTips> {
 
   @override
   Widget build(BuildContext context) {
-    L10n.watch(context);
     return OpenContainer(
       closedElevation: Dimens.zero,
       closedColor: Palette.transparent,

@@ -13,7 +13,6 @@ class LazyFetchLoadButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    L10n.watch(context);
     return Center(
       child: Padding(
         padding: const EdgeInsets.symmetric(

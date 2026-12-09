@@ -31,7 +31,6 @@ class InboxView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    L10n.watch(context);
     return Column(
       children: <Widget>[
         if (context.read<NotificationCubit>().state.status !=
@@ -51,7 +50,6 @@ class InboxView extends StatelessWidget {
             footer: CustomFooter(
               loadStyle: LoadStyle.ShowWhenLoading,
               builder: (BuildContext context, LoadStatus? mode) {
-                L10n.watch(context);
                 const double height = 55;
                 late final Widget body;
 

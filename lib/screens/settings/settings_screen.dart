@@ -21,7 +21,6 @@ import 'package:hacki/config/paths.dart';
 import 'package:hacki/config/router.dart';
 import 'package:hacki/cubits/cubits.dart';
 import 'package:hacki/extensions/extensions.dart';
-import 'package:hacki/l10n/l10n.dart';
 import 'package:hacki/models/models.dart';
 import 'package:hacki/repositories/repositories.dart';
 import 'package:hacki/screens/home/home_screen.dart';
@@ -47,7 +46,6 @@ class SettingsScreen extends StatefulWidget {
 class _SettingsScreenState extends State<SettingsScreen> with ItemActionMixin {
   @override
   Widget build(BuildContext context) {
-    L10n.watch(context);
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Theme.of(context).canvasColor,
@@ -69,10 +67,8 @@ class _SettingsViewState extends State<SettingsView>
     with ItemActionMixin, Loggable {
   @override
   Widget build(BuildContext context) {
-    L10n.watch(context);
     return BlocBuilder<PreferenceCubit, PreferenceState>(
       builder: (BuildContext context, PreferenceState preferenceState) {
-        L10n.watch(context);
         final AuthState authState = context.watch<AuthBloc>().state;
         final bool isLoggedIn = authState.isLoggedIn;
         return SingleChildScrollView(
@@ -231,7 +227,6 @@ class _SettingsViewState extends State<SettingsView>
                                 (Status status) => status == Status.inProgress,
                               ),
                           builder: (BuildContext context, bool isInProgress) {
-                            L10n.watch(context);
                             return DropdownMenu<HackerNewsDataSource>(
                               initialSelection: preferenceState.dataSource,
                               dropdownMenuEntries: HackerNewsDataSource.values
@@ -561,7 +556,6 @@ class _SettingsViewState extends State<SettingsView>
       context: context,
       barrierDismissible: false,
       builder: (BuildContext context) {
-        L10n.watch(context);
         return AlertDialog(
           content: Text(
             'Log out as {username}?'.i18nWith(<String, Object>{
@@ -618,12 +612,10 @@ class _SettingsViewState extends State<SettingsView>
     showDialog<void>(
       context: context,
       builder: (BuildContext context) {
-        L10n.watch(context);
         return BlocBuilder<PreferenceCubit, PreferenceState>(
           buildWhen: (PreferenceState previous, PreferenceState current) =>
               previous.font != current.font,
           builder: (BuildContext context, PreferenceState state) {
-            L10n.watch(context);
             return AlertDialog(
               content: RadioGroup<Font>(
                 groupValue: state.font,
@@ -663,7 +655,6 @@ class _SettingsViewState extends State<SettingsView>
     showDialog<void>(
       context: context,
       builder: (BuildContext context) {
-        L10n.watch(context);
         final AdaptiveThemeMode themeMode = AdaptiveTheme.of(context).mode;
         return AlertDialog(
           content: RadioGroup<AdaptiveThemeMode>(
@@ -723,7 +714,6 @@ class _SettingsViewState extends State<SettingsView>
     showDialog<void>(
       context: context,
       builder: (BuildContext context) {
-        L10n.watch(context);
         return AlertDialog(
           contentPadding: const EdgeInsets.all(Dimens.pt18),
           title: Text(AppColorPreference().title),
@@ -750,7 +740,6 @@ class _SettingsViewState extends State<SettingsView>
     showDialog<void>(
       context: context,
       builder: (BuildContext context) {
-        L10n.watch(context);
         return AlertDialog(
           title: Text('Restore default settings?'.i18n),
           content: Text('Your existing settings will be wiped out.'.i18n),
@@ -783,7 +772,6 @@ class _SettingsViewState extends State<SettingsView>
     showDialog<void>(
       context: context,
       builder: (BuildContext context) {
-        L10n.watch(context);
         return AlertDialog(
           title: Text('Clear cache?'.i18n),
           content: Text('Clear all cached images, stories and comments.'.i18n),
@@ -911,7 +899,6 @@ class _SettingsViewState extends State<SettingsView>
     await showDialog<void>(
       context: context,
       builder: (BuildContext context) {
-        L10n.watch(context);
         return AlertDialog(
           actionsPadding: const EdgeInsets.all(Dimens.pt16),
           actions: <Widget>[
@@ -989,7 +976,6 @@ class _SettingsViewState extends State<SettingsView>
     showDialog<void>(
       context: context,
       builder: (BuildContext context) {
-        L10n.watch(context);
         return AlertDialog(
           title: Text(
             'Filter Keywords'.i18n,
@@ -997,7 +983,6 @@ class _SettingsViewState extends State<SettingsView>
           ),
           content: BlocBuilder<FilterCubit, FilterState>(
             builder: (BuildContext context, FilterState state) {
-              L10n.watch(context);
               return Column(
                 mainAxisSize: MainAxisSize.min,
                 children: <Widget>[
@@ -1048,7 +1033,6 @@ class _SettingsViewState extends State<SettingsView>
     showDialog<void>(
       context: context,
       builder: (BuildContext context) {
-        L10n.watch(context);
         return AlertDialog(
           content: TextField(autofocus: true, controller: controller),
           actions: <Widget>[
@@ -1075,7 +1059,6 @@ class _SettingsViewState extends State<SettingsView>
     return showModalBottomSheet<ExportDestination>(
       context: context,
       builder: (BuildContext context) {
-        L10n.watch(context);
         return SafeArea(
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -1101,7 +1084,6 @@ class _SettingsViewState extends State<SettingsView>
     final ImportSource? importSource = await showModalBottomSheet<ImportSource>(
       context: context,
       builder: (BuildContext context) {
-        L10n.watch(context);
         return SafeArea(
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -1188,7 +1170,6 @@ class _SettingsViewState extends State<SettingsView>
     showDialog<bool>(
       context: context,
       builder: (BuildContext context) {
-        L10n.watch(context);
         return AlertDialog(
           title: Text('Remove all favorites?'.i18n),
           content: Text(

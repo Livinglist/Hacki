@@ -32,12 +32,16 @@ unchanged. The formatter supports named placeholders and cardinal plurals with
 exact-number selectors and CLDR categories; apostrophes are literal. Other ICU
 formats are rejected. Use `intl` for locale-aware dates and numbers.
 
-Widgets and dialog builders call `L10n.watch(context)` once per build. Individual
-translation calls need no context. `L10n.localizationsDelegates` synchronizes the
-active app language and provides Flutter's built-in UI translations. Language
-changes preserve navigation, open dialogs and form state. Do not store translated
-results in fields or `initState`; keep the original string and translate at use.
-The background reply fetcher restores the saved language before notifying.
+`LocaleListener` is installed once in `MaterialApp.builder`, above the app router
+and its overlays. It observes the resolved locale and refreshes existing elements
+when that locale changes, including const widgets and open dialogs. Widgets need
+no translation subscription or context at individual call sites. Navigation,
+controllers, scroll positions and form state stay mounted.
+
+`L10n.localizationsDelegates` synchronizes the active app language and supplies
+Flutter's built-in UI translations. Do not store translated results in fields or
+`initState`; keep the original string and translate at use. The background reply
+fetcher restores the saved language before notifying.
 
 ## Update translations
 

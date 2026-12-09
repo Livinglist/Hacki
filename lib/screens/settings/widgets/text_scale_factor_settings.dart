@@ -10,12 +10,10 @@ class TextScaleFactorSettings extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    L10n.watch(context);
     return BlocBuilder<PreferenceCubit, PreferenceState>(
       buildWhen: (PreferenceState previous, PreferenceState current) =>
           previous.textScaleFactor != current.textScaleFactor,
       builder: (BuildContext context, PreferenceState state) {
-        L10n.watch(context);
         final String label = state.textScaleFactor == 1
             ? 'system default'.i18n
             : state.textScaleFactor.toString();

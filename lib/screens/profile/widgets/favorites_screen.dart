@@ -4,7 +4,6 @@ import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:hacki/blocs/auth/auth_bloc.dart';
 import 'package:hacki/cubits/cubits.dart';
 import 'package:hacki/extensions/extensions.dart';
-import 'package:hacki/l10n/l10n.dart';
 import 'package:hacki/models/models.dart';
 import 'package:hacki/screens/profile/widgets/centered_message_view.dart';
 import 'package:hacki/screens/widgets/widgets.dart';
@@ -27,7 +26,6 @@ class FavoritesScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    L10n.watch(context);
     return BlocConsumer<FavCubit, FavState>(
       listener: (BuildContext context, FavState favState) {
         if (favState.status == Status.success) {
@@ -40,14 +38,12 @@ class FavoritesScreen extends StatelessWidget {
           previous.favItems.length != current.favItems.length ||
           previous.isDisplayingStories != current.isDisplayingStories,
       builder: (BuildContext context, FavState favState) {
-        L10n.watch(context);
         Widget? header() => Column(
           children: <Widget>[
             if (authState.isLoggedIn)
               BlocSelector<FavCubit, FavState, Status>(
                 selector: (FavState state) => state.mergeStatus,
                 builder: (BuildContext context, Status status) {
-                  L10n.watch(context);
                   return TextButton(
                     onPressed: () => context.read<FavCubit>().merge(
                       onError: (AppException e) =>
@@ -126,7 +122,6 @@ class FavoritesScreen extends StatelessWidget {
               previous.isMetadataEnabled != current.isMetadataEnabled ||
               previous.isUrlEnabled != current.isUrlEnabled,
           builder: (BuildContext context, PreferenceState prefState) {
-            L10n.watch(context);
             return ItemsListView<Item>(
               shouldShowWebPreviewOnStoryTile: prefState.isRichStoryTileEnabled,
               shouldShowMetadataOnStoryTile: prefState.isMetadataEnabled,

@@ -18,7 +18,6 @@ class FloatingSkipButtons extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    L10n.watch(context);
     final bool areSkipButtonsEnabled = context.select<PreferenceCubit, bool>(
       (PreferenceCubit cubit) => cubit.state.areSkipButtonsEnabled,
     );
@@ -43,7 +42,6 @@ class FloatingSkipButtons extends StatelessWidget {
           .read<ThreadNavigationButtonCubit>()
           .updateButtonPosition,
       builder: (BuildContext context, bool isDragging) {
-        L10n.watch(context);
         return <Widget>[
           if (areHistoryButtonsCombined) ...<Widget>[
             _BackButton(isDragging: isDragging),
@@ -164,7 +162,6 @@ class FloatingHistoryButtons extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    L10n.watch(context);
     final bool areHistoryButtonsSeparate = context
         .select<PreferenceCubit, bool>(
           (PreferenceCubit cubit) => cubit.state.areHistoryButtonsSeparate,
@@ -188,7 +185,6 @@ class FloatingHistoryButtons extends StatelessWidget {
           .read<ThreadNavigationButtonCubit>()
           .updateHistoryButtonPosition,
       builder: (BuildContext context, bool isDragging) {
-        L10n.watch(context);
         return <Widget>[
           _BackButton(isDragging: isDragging),
           SizedBoxes.pt12,
@@ -222,7 +218,6 @@ class _DraggableButtonGroupState extends State<_DraggableButtonGroup> {
 
   @override
   Widget build(BuildContext context) {
-    L10n.watch(context);
     final Size size = MediaQuery.of(context).size;
     final double dx = widget.offset.dx;
     final double dy = widget.offset.dy;
@@ -258,11 +253,9 @@ class _BackButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    L10n.watch(context);
     return BlocSelector<CommentsCubit, CommentsState, bool>(
       selector: (CommentsState state) => state.canNavigateBack,
       builder: (BuildContext context, bool canNavigateBack) {
-        L10n.watch(context);
         return _NavigationHistoryButton(
           icon: Icons.turn_left,
           tooltip: 'Back to previous position'.i18n,
@@ -282,11 +275,9 @@ class _ForwardButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    L10n.watch(context);
     return BlocSelector<CommentsCubit, CommentsState, bool>(
       selector: (CommentsState state) => state.canNavigateForward,
       builder: (BuildContext context, bool canNavigateForward) {
-        L10n.watch(context);
         return _NavigationHistoryButton(
           icon: Icons.turn_right,
           tooltip: 'Forward to next position'.i18n,
@@ -316,7 +307,6 @@ class _NavigationHistoryButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    L10n.watch(context);
     final ColorScheme colorScheme = Theme.of(context).colorScheme;
 
     return TapDownWrapper(

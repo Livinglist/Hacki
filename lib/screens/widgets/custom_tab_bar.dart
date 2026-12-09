@@ -41,8 +41,6 @@ class _CustomTabBarState extends State<CustomTabBar> {
 
   @override
   Widget build(BuildContext context) {
-    // Model labels and metadata use the app locale.
-    Localizations.localeOf(context);
     return BlocBuilder<TabCubit, TabState>(
       builder: (BuildContext context, TabState state) {
         final bool isHackerNewsThemeEnabled = context

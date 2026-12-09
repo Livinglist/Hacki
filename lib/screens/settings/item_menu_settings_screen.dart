@@ -27,7 +27,6 @@ class ItemMenuSettingsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    L10n.watch(context);
     return Scaffold(
       backgroundColor: isInBottomSheet ? Palette.transparent : null,
       appBar: AppBar(
@@ -51,7 +50,6 @@ class ItemMenuSettingsScreen extends StatelessWidget {
       body: SafeArea(
         child: BlocBuilder<PreferenceCubit, PreferenceState>(
           builder: (BuildContext context, PreferenceState state) {
-            L10n.watch(context);
             final List<ItemMenuAction> actions = state.itemMenuActions;
             return ReorderableListView.builder(
               buildDefaultDragHandles: false,
@@ -76,7 +74,6 @@ class ItemMenuSettingsScreen extends StatelessWidget {
                 );
               },
               itemBuilder: (BuildContext context, int index) {
-                L10n.watch(context);
                 final ItemMenuAction action = actions[index];
                 return ListTile(
                   key: ValueKey<ItemMenuAction>(action),

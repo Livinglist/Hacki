@@ -5,7 +5,6 @@ import 'package:hacki/blocs/blocs.dart';
 import 'package:hacki/config/constants.dart';
 import 'package:hacki/cubits/cubits.dart';
 import 'package:hacki/extensions/extensions.dart';
-import 'package:hacki/l10n/l10n.dart';
 import 'package:hacki/models/models.dart';
 import 'package:hacki/screens/item/models/models.dart';
 import 'package:hacki/screens/screens.dart';
@@ -35,7 +34,6 @@ class MorePopupMenu extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    L10n.watch(context);
     return BlocProvider<VoteCubit>(
       create: (BuildContext context) =>
           VoteCubit(item: item, authBloc: context.read<AuthBloc>()),
@@ -69,12 +67,10 @@ class MorePopupMenu extends StatelessWidget {
           context.pop(MenuAction.upvote);
         },
         builder: (BuildContext context, VoteState voteState) {
-          L10n.watch(context);
           final bool upvoted = voteState.vote == Vote.up;
           final bool downvoted = voteState.vote == Vote.down;
           return BlocBuilder<PreferenceCubit, PreferenceState>(
             builder: (BuildContext context, PreferenceState preferenceState) {
-              L10n.watch(context);
               final Map<ItemMenuAction, Widget>
               actions = <ItemMenuAction, Widget>{
                 ItemMenuAction.viewProfile: BlocProvider<UserCubit>(
@@ -82,7 +78,6 @@ class MorePopupMenu extends StatelessWidget {
                       UserCubit()..init(userId: item.by),
                   child: BlocBuilder<UserCubit, UserState>(
                     builder: (BuildContext context, UserState state) {
-                      L10n.watch(context);
                       return Semantics(
                         excludeSemantics: state.status == Status.inProgress,
                         child: ListTile(
@@ -114,7 +109,6 @@ class MorePopupMenu extends StatelessWidget {
                             showDialog<void>(
                               context: context,
                               builder: (BuildContext context) {
-                                L10n.watch(context);
                                 return AlertDialog(
                                   semanticLabel: 'About {username}. {about}'
                                       .i18nWith(<String, Object>{
@@ -245,7 +239,6 @@ class MorePopupMenu extends StatelessWidget {
                 ),
                 ItemMenuAction.favorite: BlocBuilder<FavCubit, FavState>(
                   builder: (BuildContext context, FavState state) {
-                    L10n.watch(context);
                     final bool isFav = state.favIds.contains(item.id);
                     return ListTile(
                       leading: Icon(
@@ -318,14 +311,12 @@ class MorePopupMenu extends StatelessWidget {
       isScrollControlled: true,
       showDragHandle: true,
       builder: (BuildContext context) {
-        L10n.watch(context);
         return DraggableScrollableSheet(
           expand: false,
           initialChildSize: 0.9,
           maxChildSize: 0.9,
           minChildSize: 0.7,
           builder: (BuildContext context, ScrollController scrollController) {
-            L10n.watch(context);
             return BlocProvider<SearchCubit>(
               create: (_) =>
                   SearchCubit()..addFilter(PostedByFilter(author: item.by)),
