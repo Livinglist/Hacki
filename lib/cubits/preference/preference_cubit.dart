@@ -13,10 +13,16 @@ import 'package:material_ui/material_ui.dart';
 part 'preference_state.dart';
 
 class PreferenceCubit extends Cubit<PreferenceState> with Loggable {
-  PreferenceCubit({PreferenceRepository? preferenceRepository})
-    : _preferenceRepository =
-          preferenceRepository ?? locator.get<PreferenceRepository>(),
-      super(PreferenceState.init()) {
+  PreferenceCubit({
+    PreferenceRepository? preferenceRepository,
+    String initialLanguageCode = '',
+  }) : _preferenceRepository =
+           preferenceRepository ?? locator.get<PreferenceRepository>(),
+       super(
+         PreferenceState.init().copyWithPreference(
+           LanguagePreference(val: initialLanguageCode),
+         ),
+       ) {
     unawaited(init());
   }
 
@@ -25,6 +31,11 @@ class PreferenceCubit extends Cubit<PreferenceState> with Loggable {
   Future<void> init() async {
     logInfo('initializing preferences.');
     emit(state.copyWith(status: Status.inProgress));
+
+    const LanguagePreference language = LanguagePreference();
+    final String languageCode = await _preferenceRepository
+        .initializeLanguagePreference(preferenceKey: language.key);
+    emit(state.copyWithPreference(language.copyWith(val: languageCode)));
 
     for (final BooleanPreference p
         in Preference.allPreferences.whereType<BooleanPreference>()) {
@@ -55,6 +66,7 @@ class PreferenceCubit extends Cubit<PreferenceState> with Loggable {
 
     for (final StringPreference p
         in Preference.allPreferences.whereType<StringPreference>()) {
+      if (p is LanguagePreference) continue;
       final String? value = await initPreference<String>(p);
       emit(state.copyWithPreference(p.copyWith(val: value)));
     }

@@ -2,7 +2,11 @@ import 'dart:convert';
 import 'dart:io';
 
 /// Compile original-English-keyed catalogs into synchronous app lookups.
-void main() {
+void main(List<String> arguments) {
+  final bool check = arguments.length == 1 && arguments.single == '--check';
+  if (arguments.isNotEmpty && !check) {
+    throw ArgumentError('Use --check or no arguments');
+  }
   final Directory directory = Directory('lib/l10n/translations');
   final List<File> files =
       directory
@@ -67,14 +71,35 @@ const Map<String, Map<String, String>> translationCatalogs =
   }
   output.writeln('};');
   const String outputPath = 'lib/l10n/catalogs.g.dart';
-  File(outputPath).writeAsStringSync(output.toString());
-  final ProcessResult result = Process.runSync(
-    Platform.resolvedExecutable,
-    <String>['format', outputPath],
+  final Directory temporary = Directory.systemTemp.createTempSync(
+    'hacki-i18n-',
   );
-  if (result.exitCode != 0) {
-    stderr.write(result.stderr);
-    exitCode = result.exitCode;
+  try {
+    final File formatted = File('${temporary.path}/catalogs.g.dart')
+      ..writeAsStringSync(output.toString());
+    final ProcessResult result = Process.runSync(
+      Platform.resolvedExecutable,
+      <String>['format', formatted.path],
+    );
+    if (result.exitCode != 0) {
+      stderr.write(result.stderr);
+      exitCode = result.exitCode;
+      return;
+    }
+    final String expected = formatted.readAsStringSync();
+    final File target = File(outputPath);
+    if (check) {
+      if (!target.existsSync() || target.readAsStringSync() != expected) {
+        stderr.writeln(
+          'Generated translations are stale; run dart tool/generate_i18n.dart.',
+        );
+        exitCode = 1;
+      }
+    } else {
+      target.writeAsStringSync(expected);
+    }
+  } finally {
+    temporary.deleteSync(recursive: true);
   }
 }
 

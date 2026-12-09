@@ -1,7 +1,9 @@
 # Localization
 
-Hacki follows the phone's preferred languages by default, with English as the
-fallback. Settings → Language selects a language or restores System mode. Changes
+Fresh installs follow the phone's preferred languages, with English as the
+fallback. Installs opened before this update start in English, detected from
+existing on-device app preferences. A one-time migration saves that initial choice
+and preserves any language already selected, including System mode. Settings → Language selects a language or restores System mode. Changes
 apply immediately, persist across launches, and reset to System with defaults.
 
 The app includes English, Spanish, French, German, Portuguese, Simplified Chinese,
@@ -39,15 +41,63 @@ The background reply fetcher restores the saved language before notifying.
 
 ## Update translations
 
-1. Add the exact original message to `en.json`, with the same text as its value.
-2. Add its translation to the other nine JSON files using that original key.
-   Preserve placeholder names and use plural forms appropriate to each language.
-3. Run `dart tool/generate_i18n.dart` and commit `lib/l10n/catalogs.g.dart` alongside
-   the JSON files. The generated catalog makes lookups synchronous in both UI and
-   background code; it does not require asset loading or Flutter code generation.
-4. Run `flutter test test/l10n test/models/localization_test.dart` for catalog,
-   formatting, persistence, language switching, RTL and date checks.
+1. Use the original English string with `.i18n` or `.i18nWith` in app code.
+   The push workflow extracts changes and generates missing translations.
+2. To sync before pushing, run `dart run tool/sync_i18n.dart --all` with
+   `TRANSLATION_API_KEY` set. Existing translations are preserved; they can also
+   be reviewed and edited directly in the JSON catalogs.
+3. After manual catalog edits, run `dart tool/generate_i18n.dart` and commit the
+   JSON and generated catalog. Use `--check` to verify generation without writes.
+4. Run `flutter test test/l10n test/tool test/models/localization_test.dart` for
+   catalog, automation, formatting, persistence, language, RTL and date checks.
 
 For a new language, add its JSON catalog, native name in `L10n.languageNames`, iOS
 `CFBundleLocalizations` entry and localized permission resources in Xcode. Keep
 locale-sensitive caches keyed by language. The active language is app-wide.
+
+## Automatic synchronization in GitHub Actions
+
+The **Sync translations** workflow runs on every branch push. It parses Dart files
+changed since the last successfully indexed source revision, including changes
+from an earlier canceled or failed run. The push's before/after range also detects
+manual edits to the generated index and triggers a full audit when necessary. The
+committed index keeps track of unchanged files too, so removing or renaming one
+use never removes a message that another app file still uses. New branches and
+manual workflow runs perform a full audit. Extractor changes, older index schemas
+and unavailable indexed commits also trigger a full audit. Existing translations
+are preserved; newly missing translations are generated with OpenAI, obsolete keys
+are removed, and the compiled catalog is regenerated.
+
+Configure **Settings → Secrets and variables → Actions** in GitHub:
+
+- Add the repository secret `TRANSLATION_API_KEY` for an OpenAI project with API billing.
+- Optionally set repository variable `TRANSLATION_MODEL`; the default is `gpt-4.1-mini`.
+- Allow the workflow's GitHub token to write repository contents so it can push
+  generated catalog commits. Branch protection can still require a maintainer to
+  apply changes when direct automation pushes are disallowed.
+
+The key is needed only when translations are missing. The workflow sends those
+new English strings/templates to OpenAI, validates the results, and commits only
+the JSON catalogs, generated Dart catalog and source index as `github-actions[bot]`.
+It checks formatting, analyzes the app and runs the full test suite before that
+commit. A normal GitHub-token push does not trigger another workflow run; the
+workflow also recognizes its own commit message to avoid recursive sync runs.
+Pushes are non-forced and fail if the source branch has advanced during translation.
+
+Fork pull requests receive a read-only `--check` run. They never receive the API
+secret or a write token. A failed check asks the contributor to synchronize locally
+using their own key, or a maintainer to move the changes to a trusted branch. Trusted
+repository branches synchronize through the push workflow instead of a competing
+pull-request check.
+
+To audit everything locally or bootstrap the source index:
+
+```sh
+TRANSLATION_API_KEY=... dart run tool/sync_i18n.dart --all
+```
+
+To check the strings in a commit range without API calls or file changes:
+
+```sh
+dart run tool/sync_i18n.dart --base BASE_SHA --head HEAD_SHA --check
+```

@@ -40,9 +40,9 @@ abstract class Fetcher {
   static Future<void> fetchReplies() async {
     WidgetsFlutterBinding.ensureInitialized();
     final PreferenceRepository preferenceRepository = PreferenceRepository();
-    L10n.languageCode =
-        await preferenceRepository.getString(const LanguagePreference().key) ??
-        '';
+    L10n.languageCode = await preferenceRepository.initializeLanguagePreference(
+      preferenceKey: const LanguagePreference().key,
+    );
 
     // This runs in its own isolate, which does not share the proxy of the
     // app.

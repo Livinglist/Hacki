@@ -18,6 +18,8 @@ import 'package:hacki/config/paths.dart';
 import 'package:hacki/config/router.dart';
 import 'package:hacki/cubits/cubits.dart';
 import 'package:hacki/l10n/l10n.dart';
+import 'package:hacki/models/preference.dart';
+import 'package:hacki/repositories/preference_repository.dart';
 import 'package:hacki/screens/widgets/widgets.dart';
 import 'package:hacki/services/fetcher.dart';
 import 'package:hacki/styles/styles.dart';
@@ -66,6 +68,14 @@ Future<void> main({bool testing = false}) async {
   HydratedBloc.storage = storage;
 
   await setUpLocator();
+
+  // Migrate before any app widget can persist fresh-install defaults.
+  final String initialLanguageCode = await locator
+      .get<PreferenceRepository>()
+      .initializeLanguagePreference(
+        preferenceKey: const LanguagePreference().key,
+      );
+  L10n.languageCode = initialLanguageCode;
 
   EquatableConfig.stringify = true;
 
@@ -129,13 +139,23 @@ Future<void> main({bool testing = false}) async {
 
   VisibilityDetectorController.instance.updateInterval = AppDurations.ms200;
 
-  runApp(HackiApp(savedThemeMode: savedThemeMode));
+  runApp(
+    HackiApp(
+      savedThemeMode: savedThemeMode,
+      initialLanguageCode: initialLanguageCode,
+    ),
+  );
 }
 
 class HackiApp extends StatelessWidget {
-  const HackiApp({super.key, this.savedThemeMode});
+  const HackiApp({
+    super.key,
+    this.savedThemeMode,
+    this.initialLanguageCode = '',
+  });
 
   final AdaptiveThemeMode? savedThemeMode;
+  final String initialLanguageCode;
 
   @override
   Widget build(BuildContext context) {
@@ -146,7 +166,8 @@ class HackiApp extends StatelessWidget {
         ),
         BlocProvider<PreferenceCubit>(
           lazy: false,
-          create: (BuildContext context) => PreferenceCubit(),
+          create: (BuildContext context) =>
+              PreferenceCubit(initialLanguageCode: initialLanguageCode),
         ),
         BlocProvider<FilterCubit>(
           lazy: false,

@@ -95,6 +95,7 @@ dependencies:
   workmanager: ^0.10.10
 
 dev_dependencies:
+  analyzer: ^13.3.0
   bloc_test: ^10.0.1
   flutter_driver:
     sdk: flutter

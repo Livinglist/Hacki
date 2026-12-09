@@ -1,0 +1,139 @@
+name: Sync translations
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+    types: [opened, synchronize, reopened]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  sync:
+    name: Synchronize changed i18n strings
+    if: >-
+      github.event_name != 'pull_request' &&
+      github.ref_type == 'branch' &&
+      github.event.deleted != true &&
+      !(github.actor == 'github-actions[bot]' &&
+        startsWith(github.event.head_commit.message, 'chore(i18n): sync translations'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - name: Check out the pushed commit and pinned Flutter SDK
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          submodules: recursive
+          persist-credentials: false
+
+      - name: Install project dependencies
+        run: submodules/flutter/bin/flutter pub get
+
+      - name: Synchronize changed sources and translate new messages
+        env:
+          TRANSLATION_API_KEY: ${{ secrets.TRANSLATION_API_KEY }}
+          TRANSLATION_MODEL: ${{ vars.TRANSLATION_MODEL || 'gpt-4.1-mini' }}
+          SYNC_BASE: ${{ github.event.before }}
+          SYNC_HEAD: ${{ github.sha }}
+        shell: bash
+        run: |
+          args=(--base "$SYNC_BASE" --head "$SYNC_HEAD")
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch || "$SYNC_BASE" =~ ^0+$ ]]; then
+            args=(--all)
+          fi
+          submodules/flutter/bin/dart run tool/sync_i18n.dart "${args[@]}"
+
+      - name: Check whether generated files changed
+        id: updates
+        shell: bash
+        run: |
+          git add -- lib/l10n/translations lib/l10n/catalogs.g.dart tool/i18n/source_index.json
+          if git diff --cached --quiet; then
+            echo 'changed=false' >> "$GITHUB_OUTPUT"
+          else
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Verify formatting
+        if: steps.updates.outputs.changed == 'true'
+        run: submodules/flutter/bin/dart format --output=none --set-exit-if-changed lib test integration_test tool
+
+      - name: Analyze synchronized code
+        if: steps.updates.outputs.changed == 'true'
+        run: submodules/flutter/bin/flutter analyze --no-pub lib test integration_test tool
+
+      - name: Test the synchronized commit
+        if: steps.updates.outputs.changed == 'true'
+        run: submodules/flutter/bin/flutter test --no-pub
+
+      - name: Commit catalog changes without overwriting newer source commits
+        if: steps.updates.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SYNC_BRANCH: ${{ github.ref_name }}
+          EXPECTED_HEAD: ${{ github.sha }}
+        shell: bash
+        run: |
+          askpass="$RUNNER_TEMP/i18n-askpass.sh"
+          cat > "$askpass" <<'ASKPASS'
+          #!/bin/sh
+          case "$1" in
+            *Username*) printf '%s\n' 'x-access-token' ;;
+            *Password*) printf '%s\n' "$GH_TOKEN" ;;
+            *) exit 1 ;;
+          esac
+          ASKPASS
+          chmod 700 "$askpass"
+          export GIT_ASKPASS="$askpass"
+          export GIT_TERMINAL_PROMPT=0
+          remote_head=$(git ls-remote --refs origin "refs/heads/$SYNC_BRANCH" | cut -f1)
+          if [[ "$remote_head" != "$EXPECTED_HEAD" ]]; then
+            echo 'The source branch advanced during translation. Its next workflow will synchronize the newer commit.' >&2
+            exit 1
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'chore(i18n): sync translations'
+          git push origin "HEAD:refs/heads/$SYNC_BRANCH"
+
+  check-fork:
+    name: Check translation keys in fork changes
+    if: >-
+      github.event_name == 'pull_request' &&
+      github.event.pull_request.head.repo.full_name != github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - name: Check out the fork head without persisted credentials
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          submodules: recursive
+          persist-credentials: false
+
+      - name: Install project dependencies
+        run: submodules/flutter/bin/flutter pub get
+
+      - name: Check changed i18n strings without API access
+        env:
+          SYNC_BASE: ${{ github.event.pull_request.base.sha }}
+          SYNC_HEAD: ${{ github.event.pull_request.head.sha }}
+        shell: bash
+        run: |
+          if ! submodules/flutter/bin/dart run tool/sync_i18n.dart --base "$SYNC_BASE" --head "$SYNC_HEAD" --check; then
+            echo '::error::Translation catalogs need synchronization. Run the documented sync command with your own OpenAI key and commit its results, or have a maintainer move the changes to a trusted repository branch.'
+            exit 1
+          fi

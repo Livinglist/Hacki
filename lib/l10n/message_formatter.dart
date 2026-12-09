@@ -8,6 +8,9 @@ abstract final class MessageFormatter {
   static Set<String> validate(String template) =>
       _message(template).requiredArguments;
 
+  static Set<String> pluralArguments(String template) =>
+      _message(template).pluralArguments;
+
   static String format(
     String template,
     Map<String, Object> arguments, {
