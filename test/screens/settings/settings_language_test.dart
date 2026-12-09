@@ -44,7 +44,9 @@ void main() {
       const LanguagePreference().key: 'en',
       FetchModePreference().key: FetchMode.eager.index,
       CommentsOrderPreference().key: CommentsOrder.oldestFirst.index,
-      DateFormatPreference().key: DateDisplayFormat.yMEd.index,
+      // Relative labels are stable while this multi-language test crosses a
+      // minute boundary; absolute date formatting has fixed-timestamp tests.
+      DateFormatPreference().key: DateDisplayFormat.timeAgo.index,
       HackerNewsDataSourcePreference().key: HackerNewsDataSource.web.index,
       StoryMarkingModePreference().key: StoryMarkingMode.tap.index,
       const MarkReadStoriesModePreference().key: true,
@@ -159,12 +161,12 @@ void main() {
   void expectAllSelections(WidgetTester tester) {
     expectSelection<FetchMode>(tester, FetchMode.eager);
     expectSelection<CommentsOrder>(tester, CommentsOrder.oldestFirst);
-    expectSelection<DateDisplayFormat>(tester, DateDisplayFormat.yMEd);
+    expectSelection<DateDisplayFormat>(tester, DateDisplayFormat.timeAgo);
     expectSelection<HackerNewsDataSource>(tester, HackerNewsDataSource.web);
     expectSelection<StoryMarkingMode>(tester, StoryMarkingMode.tap);
     expect(preferences.state.fetchMode, FetchMode.eager);
     expect(preferences.state.order, CommentsOrder.oldestFirst);
-    expect(preferences.state.displayDateFormat, DateDisplayFormat.yMEd);
+    expect(preferences.state.displayDateFormat, DateDisplayFormat.timeAgo);
     expect(preferences.state.dataSource, HackerNewsDataSource.web);
     expect(preferences.state.storyMarkingMode, StoryMarkingMode.tap);
   }
