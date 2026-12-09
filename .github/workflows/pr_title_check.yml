@@ -1,0 +1,39 @@
+name: PR Title Check
+
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize, ready_for_review]
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  pr_title_check:
+    name: Check PR title
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    steps:
+      - name: Validate PR title
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          python3 - <<'PY'
+          import os
+          import re
+          import sys
+
+          title = os.environ["PR_TITLE"]
+          pattern = r"[a-z]+(?:\([a-z0-9][a-z0-9._/-]*\))?: \S(?:[^\r\n]*\S)?"
+          if not re.fullmatch(pattern, title):
+              print("::error::Use <type>: <short description> or <type>(<scope>): <short description>, with a lowercase type and scope and no surrounding whitespace. Examples: fix: preserve scroll position; chore(flutter): bump Flutter version.")
+              sys.exit(1)
+
+          if re.search(r"\s+(?:\(#\d+\)|#\d+)$", title):
+              print("::error::Do not append a PR number to the title; GitHub adds it when merging.")
+              sys.exit(1)
+
+          print("PR title follows the repository convention.")
+          PY
