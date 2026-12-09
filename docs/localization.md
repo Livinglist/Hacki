@@ -13,8 +13,8 @@ the `zh_TW` catalog and saved choice. System mode recognizes `zh-Hant` and Chine
 locales in Taiwan, Hong Kong and Macau; explicit `zh-Hans` uses Simplified Chinese.
 Unsupported phone languages, including Arabic, fall back to English. Hacker News
 posts, comments, usernames, articles and URLs retain their original content.
-The random About tile phrases retain their original text and languages; the
-item-screen tips are translated.
+The random About tile phrases and the Eye Candy subtitle retain their original
+text and languages; the item-screen tips are translated.
 iOS permission prompts use localized `InfoPlist.strings` and follow the iOS app
 language. Native companion widgets and share extensions have separate UI.
 
