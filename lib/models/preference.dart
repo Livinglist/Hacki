@@ -378,7 +378,7 @@ final class EyeCandyPreference extends BooleanPreference {
   String get title => 'Eye Candy'.i18n;
 
   @override
-  String get subtitle => 'get everybody moving.'.i18n;
+  String get subtitle => 'get everybody moving.';
 }
 
 final class HackerNewsThemePreference extends BooleanPreference {

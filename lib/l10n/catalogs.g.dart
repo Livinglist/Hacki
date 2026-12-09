@@ -584,7 +584,6 @@ translationCatalogs = <String, Map<String, String>>{
     'exact match': 'genaue Übereinstimmung',
     'expand': 'erweitern',
     'experimental.': 'Experimentell.',
-    'get everybody moving.': 'Alle in Bewegung bringen.',
     'grey out stories you have read.':
         'Bereits gelesene Artikel grau anzeigen.',
     'hidden': 'ausgeblendet',
@@ -1296,7 +1295,6 @@ translationCatalogs = <String, Map<String, String>>{
     'exact match': 'exact match',
     'expand': 'expand',
     'experimental.': 'experimental.',
-    'get everybody moving.': 'get everybody moving.',
     'grey out stories you have read.': 'grey out stories you have read.',
     'hidden': 'hidden',
     'highlight new comments since your last visit.':
@@ -2007,7 +2005,6 @@ translationCatalogs = <String, Map<String, String>>{
     'exact match': 'coincidencia exacta',
     'expand': 'expandir',
     'experimental.': 'Experimental.',
-    'get everybody moving.': 'Pon a todos en movimiento.',
     'grey out stories you have read.': 'Atenúa las historias que has leído.',
     'hidden': 'oculto',
     'highlight new comments since your last visit.':
@@ -2746,7 +2743,6 @@ translationCatalogs = <String, Map<String, String>>{
     'exact match': 'correspondance exacte',
     'expand': 'déplier',
     'experimental.': 'Expérimental.',
-    'get everybody moving.': 'Faire bouger tout le monde.',
     'grey out stories you have read.':
         'Griser les publications que vous avez lues.',
     'hidden': 'masqué',
@@ -3465,7 +3461,6 @@ translationCatalogs = <String, Map<String, String>>{
     'exact match': 'सटीक मिलान',
     'expand': 'विस्तृत करें',
     'experimental.': 'प्रयोगात्मक।',
-    'get everybody moving.': 'सबको थिरकने दें।',
     'grey out stories you have read.': 'आपके पढ़े गए लेख धूसर रंग में दिखाएँ।',
     'hidden': 'छिपा हुआ',
     'highlight new comments since your last visit.':
@@ -4116,7 +4111,6 @@ translationCatalogs = <String, Map<String, String>>{
     'exact match': '完全一致',
     'expand': '展開',
     'experimental.': '試験的な機能です。',
-    'get everybody moving.': 'みんなで動き出そう。',
     'grey out stories you have read.': '既読の記事をグレーで表示します。',
     'hidden': '非表示',
     'highlight new comments since your last visit.':
@@ -4749,7 +4743,6 @@ translationCatalogs = <String, Map<String, String>>{
     'exact match': '정확히 일치',
     'expand': '펼치기',
     'experimental.': '실험적 기능입니다.',
-    'get everybody moving.': '모두 함께 움직여요.',
     'grey out stories you have read.': '이미 읽은 게시글을 회색으로 표시합니다.',
     'hidden': '숨김',
     'highlight new comments since your last visit.':
@@ -5451,7 +5444,6 @@ translationCatalogs = <String, Map<String, String>>{
     'exact match': 'correspondência exata',
     'expand': 'expandir',
     'experimental.': 'experimental.',
-    'get everybody moving.': 'coloque todo mundo para dançar.',
     'grey out stories you have read.':
         'esmaecer as publicações que você já leu.',
     'hidden': 'oculto',
@@ -6091,7 +6083,6 @@ translationCatalogs = <String, Map<String, String>>{
     'exact match': '完全匹配',
     'expand': '展开',
     'experimental.': '实验性功能。',
-    'get everybody moving.': '让大家动起来。',
     'grey out stories you have read.': '将你已阅读的文章显示为灰色。',
     'hidden': '已隐藏',
     'highlight new comments since your last visit.': '突出显示自上次访问以来的新评论。',
@@ -6697,7 +6688,6 @@ translationCatalogs = <String, Map<String, String>>{
     'exact match': '完全比對',
     'expand': '展開',
     'experimental.': '實驗性功能。',
-    'get everybody moving.': '讓大家動起來。',
     'grey out stories you have read.': '將你已閱讀的文章顯示為灰色。',
     'hidden': '已隱藏',
     'highlight new comments since your last visit.': '醒目標示自上次瀏覽後新增的留言。',

@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "revision": "9b11084196c6feb8f2350b9e32491343705b4c27",
+  "revision": "9d64e741ce754c3c89390165824da08e0be63a05",
   "files": {
     "lib/config/constants.dart": [
       "Added to Pins.",
@@ -205,7 +205,6 @@
       "enable {preference}",
       "enter reader mode in Safari directly when it is available.",
       "experimental.",
-      "get everybody moving.",
       "grey out stories you have read.",
       "highlight new comments since your last visit.",
       "if disabled, tap on the top of comment tile to collapse.",
