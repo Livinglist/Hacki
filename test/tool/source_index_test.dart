@@ -40,7 +40,10 @@ void main() {
       final Map<String, dynamic> encoded =
           jsonDecode(snapshot.encode()) as Map<String, dynamic>;
       expect(encoded['version'], 2);
-      expect(snapshot.revision, base);
+      expect(
+        snapshot.encode(),
+        File(repository.path(sourceIndexPath)).readAsStringSync(),
+      );
       expect(encoded['files'], snapshot.files);
     },
   );
@@ -60,6 +63,7 @@ void main() {
     expect(snapshot.files['lib/b.dart'], <String>['B only', 'Shared']);
     expect(snapshot.sources, <String>{'New A', 'B only', 'Shared'});
     expect(snapshot.sources, isNot(contains('A only')));
+    expect(snapshot.revision, head);
   });
 
   test('shared keys remain until their final app usage is removed', () async {
@@ -71,6 +75,7 @@ void main() {
       head: head,
     );
     expect(snapshot.sources, contains('Shared'));
+    expect(snapshot.revision, head);
 
     repository.write(sourceIndexPath, snapshot.encode());
     base = await repository.commit('persist first incremental index');
@@ -84,6 +89,7 @@ void main() {
     expect(snapshot.fullScan, isFalse);
     expect(snapshot.parsedFiles, 1);
     expect(snapshot.sources, <String>{'A only', 'B only'});
+    expect(snapshot.revision, head);
   });
 
   test(
@@ -191,6 +197,130 @@ void main() {
     expect(snapshot.parsedFiles, 0);
   });
 
+  test('unchanged manual audits do not create index-only commits', () async {
+    final String original = File(
+      repository.path(sourceIndexPath),
+    ).readAsStringSync();
+    repository.write('README.md', 'Documentation after the last source sync');
+    await repository.commit('documentation before manual audit');
+
+    for (final bool all in <bool>[true, false]) {
+      final SourceSnapshot snapshot = await collectSources(
+        root: repository.root,
+        all: all,
+      );
+      expect(snapshot.fullScan, isTrue);
+      expect(snapshot.parsedFiles, 2);
+      expect(snapshot.encode(), original);
+    }
+  });
+
+  test(
+    'a committed local sync does not cause a revision-only follow-up',
+    () async {
+      repository.write('lib/a.dart', "void a() { 'New A'.i18n; }");
+      final String sourceHead = await repository.commit(
+        'change a source locally',
+      );
+      final SourceSnapshot local = await collectSources(
+        root: repository.root,
+        all: true,
+      );
+      expect(local.revision, sourceHead);
+      repository.write(sourceIndexPath, local.encode());
+      final String head = await repository.commit(
+        'commit locally synced index',
+      );
+
+      final SourceSnapshot snapshot = await collectSources(
+        root: repository.root,
+        base: base,
+        head: head,
+      );
+
+      expect(snapshot.fullScan, isTrue);
+      expect(snapshot.parsedFiles, 2);
+      expect(snapshot.encode(), local.encode());
+    },
+  );
+
+  for (final bool delayed in <bool>[false, true]) {
+    test(
+      delayed
+          ? 'a canceled revert sync is recovered after an unrelated push'
+          : 'a reverted source is reparsed after syncing before its commit',
+      () async {
+        final String originalSource = File(
+          repository.path('lib/a.dart'),
+        ).readAsStringSync();
+        repository.write('lib/a.dart', "void a() { 'New A'.i18n; }");
+        final SourceSnapshot local = await collectSources(
+          root: repository.root,
+          all: true,
+        );
+        expect(local.revision, base);
+        repository.write(sourceIndexPath, local.encode());
+        final String synced = await repository.commit(
+          'commit source and locally synced index together',
+        );
+
+        final SourceSnapshot verified = await collectSources(
+          root: repository.root,
+          base: base,
+          head: synced,
+        );
+        expect(verified.fullScan, isTrue);
+        expect(verified.encode(), local.encode());
+
+        repository.write('lib/a.dart', originalSource);
+        final String reverted = await repository.commit('revert the source');
+        String head = reverted;
+        if (delayed) {
+          // The revert's canceled workflow never persisted a new index.
+          repository.write('README.md', 'Unrelated push after the revert');
+          head = await repository.commit('documentation after canceled sync');
+        }
+        final SourceSnapshot snapshot = await collectSources(
+          root: repository.root,
+          base: delayed ? reverted : synced,
+          head: head,
+        );
+
+        expect(snapshot.fullScan, isFalse);
+        expect(snapshot.parsedFiles, 1);
+        expect(snapshot.files['lib/a.dart'], <String>['A only', 'Shared']);
+        expect(snapshot.sources, <String>{'Shared', 'A only', 'B only'});
+        expect(snapshot.revision, head);
+      },
+    );
+  }
+
+  test(
+    'ownership changes advance revision without new translation keys',
+    () async {
+      repository
+        ..write('lib/a.dart', "void a() { 'A only'.i18n; }")
+        ..write('lib/c.dart', "void c() { 'Shared'.i18n; }");
+      final String head = await repository.commit(
+        'move an existing string use',
+      );
+
+      for (final bool all in <bool>[false, true]) {
+        final SourceSnapshot snapshot = await collectSources(
+          root: repository.root,
+          base: base,
+          head: head,
+          all: all,
+        );
+        expect(snapshot.fullScan, all);
+        expect(snapshot.sources, <String>{'Shared', 'A only', 'B only'});
+        expect(snapshot.files['lib/a.dart'], <String>['A only']);
+        expect(snapshot.files['lib/c.dart'], <String>['Shared']);
+        expect(snapshot.revision, head);
+      }
+    },
+  );
+
   test(
     'old index schemas safely rebuild instead of trusting cached uses',
     () async {
@@ -211,9 +341,27 @@ void main() {
     },
   );
 
+  test('an explicit full audit repairs a malformed index', () async {
+    repository.write(sourceIndexPath, '{');
+    final String head = await repository.commit('malformed generated index');
+    final SourceSnapshot snapshot = await collectSources(
+      root: repository.root,
+      all: true,
+    );
+
+    expect(snapshot.fullScan, isTrue);
+    expect(snapshot.parsedFiles, 2);
+    expect(snapshot.sources, <String>{'Shared', 'A only', 'B only'});
+    expect(snapshot.revision, head);
+  });
+
   test('an unavailable indexed revision triggers a safe full audit', () async {
-    const SourceSnapshot stale = SourceSnapshot(
-      <String, List<String>>{},
+    final SourceSnapshot original = await collectSources(
+      root: repository.root,
+      all: true,
+    );
+    final SourceSnapshot stale = SourceSnapshot(
+      original.files,
       revision: '0000000000000000000000000000000000000000',
       parsedFiles: 0,
       fullScan: false,
@@ -227,6 +375,8 @@ void main() {
     );
     expect(snapshot.fullScan, isTrue);
     expect(snapshot.sources, <String>{'Shared', 'A only', 'B only'});
+    expect(snapshot.files, original.files);
+    expect(snapshot.revision, head);
   });
 
   test('manual source-index edits trigger a safe full audit', () async {
@@ -252,8 +402,11 @@ void main() {
   });
 
   test(
-    'changes to extraction tooling safely rebuild the complete index',
+    'extraction tooling changes audit without rewriting an identical index',
     () async {
+      final String original = File(
+        repository.path(sourceIndexPath),
+      ).readAsStringSync();
       repository.write(
         'tool/i18n/source_scanner.dart',
         '// new extraction rules',
@@ -268,6 +421,7 @@ void main() {
       expect(snapshot.fullScan, isTrue);
       expect(snapshot.parsedFiles, 2);
       expect(snapshot.sources, <String>{'Shared', 'A only', 'B only'});
+      expect(snapshot.encode(), original);
     },
   );
 

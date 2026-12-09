@@ -73,7 +73,8 @@ jobs:
           submodules/flutter/bin/dart run tool/sync_i18n.dart "${args[@]}"
 
       # Stage only generated translation outputs and their source checkpoint.
-      # Skip bot commits when these outputs are already synchronized.
+      # Skip bot commits when these outputs are already synchronized. Even a
+      # full audit retains a usable revision when per-file string keys match.
       - name: Check whether generated files changed
         id: updates
         shell: bash

@@ -51,13 +51,20 @@ Future<SourceSnapshot> collectSources({
   Map<String, List<String>> index = <String, List<String>>{};
   SourceSnapshot? checkpoint;
   bool full = all || base == null || !indexFile.existsSync();
+  if (indexFile.existsSync()) {
+    try {
+      checkpoint = _readIndex(indexFile);
+    } on FormatException {
+      // An explicit full audit can also repair a malformed generated index.
+      if (!full) rethrow;
+    }
+  }
+  final String? indexedSha = checkpoint == null
+      ? null
+      : await _resolve(root, checkpoint.revision);
   final Set<String> changed = <String>{};
   if (!full) {
-    checkpoint = _readIndex(indexFile);
     final String? baseSha = await _resolve(root, base);
-    final String? indexedSha = checkpoint == null
-        ? null
-        : await _resolve(root, checkpoint.revision);
     if (baseSha == null || indexedSha == null) {
       // Missing history or an older index schema must not lose existing uses.
       full = true;
@@ -72,7 +79,9 @@ Future<SourceSnapshot> collectSources({
       } else {
         // A prior run can be canceled or fail before saving its index. Diff
         // from the last indexed source revision, not merely event.before.
-        changed.addAll(await _changedPaths(root, indexedSha, headSha));
+        changed.addAll(
+          await _changedSinceCheckpoint(root, indexedSha, headSha),
+        );
         if (changed.any(_changesExtraction)) full = true;
       }
     }
@@ -115,7 +124,13 @@ Future<SourceSnapshot> collectSources({
       index[path] = values.toList()..sort();
     }
   }
-  final bool unchanged = !full && _sameFiles(checkpoint!.files, index);
+  // Full audits must not create revision-only bot commits either. Retain a
+  // usable checkpoint when every file still owns the same keys; an unavailable
+  // revision must be repaired so future incremental scans can resume safely.
+  final bool unchanged =
+      indexedSha != null &&
+      checkpoint != null &&
+      _sameFiles(checkpoint.files, index);
   return SourceSnapshot(
     <String, List<String>>{
       for (final String path in index.keys.toList()..sort()) path: index[path]!,
@@ -176,6 +191,33 @@ bool _sameFiles(Map<String, List<String>> a, Map<String, List<String>> b) {
     }
   }
   return true;
+}
+
+Future<Set<String>> _changedSinceCheckpoint(
+  Directory root,
+  String base,
+  String head,
+) async {
+  // A local sync can index uncommitted edits while recording the preceding
+  // HEAD. Include paths touched by intervening commits so a later revert back
+  // to that HEAD is not hidden by a net diff, even after canceled sync runs.
+  final Set<String> changed = await _changedPaths(root, base, head);
+  changed.addAll(
+    (await _git(root, <String>[
+      'log',
+      '--format=',
+      '--name-only',
+      '-z',
+      '--no-renames',
+      '--full-history',
+      '-m',
+      '$base..$head',
+      '--',
+      'lib',
+      'tool',
+    ])).split('\u0000').where((String path) => path.isNotEmpty),
+  );
+  return changed;
 }
 
 Future<Set<String>> _changedPaths(

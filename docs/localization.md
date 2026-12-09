@@ -74,6 +74,13 @@ and unavailable indexed commits also trigger a full audit. Existing translations
 are preserved; newly missing translations are generated with OpenAI, obsolete keys
 are removed, and the compiled catalog is regenerated.
 
+Both incremental and full scans preserve the saved revision when the per-file
+string index is unchanged, avoiding revision-only bot commits. Changes in string
+ownership still update the index even when all translations already exist.
+Missing or unusable checkpoints are rebuilt so incremental scans can resume.
+Incremental scans include files touched by intervening commits, including edits
+later reverted before a successful sync.
+
 Configure **Settings → Secrets and variables → Actions** in GitHub:
 
 - Add the repository secret `TRANSLATION_API_KEY` for an OpenAI project with API billing.
