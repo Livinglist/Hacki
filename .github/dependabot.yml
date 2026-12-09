@@ -3,6 +3,9 @@ updates:
   # Flutter / Dart pub dependencies
   - package-ecosystem: "pub"
     directory: "/"
+    commit-message:
+      prefix: "chore"
+      include: "scope"
     schedule:
       interval: "weekly"
       day: "monday"
@@ -14,6 +17,9 @@ updates:
   # GitHub Actions
   - package-ecosystem: "github-actions"
     directory: "/"
+    commit-message:
+      prefix: "chore"
+      include: "scope"
     schedule:
       interval: "weekly"
       day: "monday"
