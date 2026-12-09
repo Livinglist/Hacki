@@ -210,6 +210,7 @@ class MainView extends StatelessWidget {
                               : comment.level * indentPadding + indentLineWidth,
                         ),
                         child: CommentTile(
+                          viewportTopInset: topPadding,
                           comment: comment,
                           commentBackgroundColor: Theme.of(context).canvasColor,
                           index: index,

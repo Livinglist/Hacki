@@ -1,7 +1,7 @@
 import 'dart:async';
 
-import 'package:collection/collection.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/rendering.dart' show RenderAbstractViewport;
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_fadein/flutter_fadein.dart';
 import 'package:hacki/blocs/blocs.dart';
@@ -14,7 +14,6 @@ import 'package:hacki/screens/widgets/widgets.dart';
 import 'package:hacki/styles/styles.dart';
 import 'package:hacki/utils/utils.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:scrollable_positioned_list/scrollable_positioned_list.dart';
 
 class CommentTile extends StatelessWidget {
   const CommentTile({
@@ -41,6 +40,7 @@ class CommentTile extends StatelessWidget {
     this.index,
     this.onTap,
     this.commentBackgroundColor = Colors.transparent,
+    this.viewportTopInset,
   });
 
   final String? opUsername;
@@ -59,6 +59,9 @@ class CommentTile extends StatelessWidget {
   final bool shouldShowDivider;
   final FetchMode fetchMode;
   final Color commentBackgroundColor;
+
+  /// The app bar's occupied height within the thread viewport.
+  final double? viewportTopInset;
 
   final void Function(Comment, Rect?)? onMoreTapped;
   final void Function(Comment)? onEditTapped;
@@ -460,38 +463,39 @@ class CommentTile extends StatelessWidget {
       return;
     }
 
-    if (comment.isCollapsedByUser) {
-      commentsCubit.uncollapse(comment);
-    } else {
-      commentsCubit.collapse(comment);
-    }
-
-    final List<Comment> comments = commentsCubit.state.comments;
-    final int indexOfComment = comments.indexWhere(
-      (Comment c) => c.id == comment.id,
-    );
-    if (indexOfComment < comments.length) {
-      final double? leadingEdge = commentsCubit
-          .itemPositionsListener
-          .itemPositions
-          .value
-          .singleWhereOrNull((ItemPosition e) => e.index - 1 == indexOfComment)
-          ?.itemLeadingEdge;
-      final bool willBeOutsideOfScreen =
-          leadingEdge != null && leadingEdge < 0.1;
-
-      if (willBeOutsideOfScreen) {
-        Future<void>.delayed(AppDurations.ms200, () {
-          unawaited(
-            commentsCubit.scrollTo(
-              index: indexOfComment + 1,
-              alignment: 0.15,
-              duration: AppDurations.ms300,
-            ),
-          );
-        });
+    final RenderObject? tile = context.findRenderObject();
+    final RenderObject? viewport = tile == null
+        ? null
+        : RenderAbstractViewport.maybeOf(tile);
+    double? alignment;
+    double? visibleTopAlignment;
+    if (tile is RenderBox &&
+        viewport is RenderBox &&
+        viewport.size.height > 0) {
+      final double height = viewport.size.height;
+      alignment =
+          tile.localToGlobal(Offset.zero, ancestor: viewport).dy / height;
+      double inset = viewportTopInset ?? 0;
+      if (viewportTopInset == null) {
+        final ScaffoldState? scaffold = Scaffold.maybeOf(context);
+        final RenderObject? scaffoldBox = scaffold?.context.findRenderObject();
+        if (scaffoldBox is RenderBox) {
+          inset =
+              scaffoldBox
+                  .localToGlobal(Offset(0, scaffold?.appBarMaxHeight ?? 0))
+                  .dy -
+              viewport.localToGlobal(Offset.zero).dy;
+        }
       }
+      visibleTopAlignment = inset.clamp(0, height) / height;
     }
+    unawaited(
+      commentsCubit.toggleCollapse(
+        comment,
+        alignment: alignment,
+        visibleTopAlignment: visibleTopAlignment,
+      ),
+    );
   }
 
   bool _shouldShowLoadButton(BuildContext context) {

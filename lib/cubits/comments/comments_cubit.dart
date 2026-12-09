@@ -617,6 +617,81 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
 
   bool isCommentLocked(Comment comment) => _lockedCommentId == comment.id;
 
+  /// Pins the tapped tile when its viewport alignment is known.
+  ///
+  /// Reveals it only when collapsing a tile whose top is obscured by the app bar.
+  Future<void> toggleCollapse(
+    Comment comment, {
+    double? alignment,
+    double? visibleTopAlignment,
+  }) async {
+    if (isClosed) return;
+    final int index = state.comments.indexWhere(
+      (Comment current) => current.id == comment.id,
+    );
+    if (index < 0) return;
+    final Comment current = state.comments[index];
+    final bool isCollapsing = !current.isCollapsedByUser;
+    final int generation = ++_scrollGeneration;
+    final bool canAnchor =
+        itemScrollController.isAttached &&
+        alignment != null &&
+        alignment.isFinite;
+    if (canAnchor) {
+      // A tile before the list's layout center otherwise has its bottom
+      // pinned, which moves its top throughout the collapse animation.
+      _activeScrollGeneration = generation;
+      itemScrollController.jumpTo(index: index + 1, alignment: alignment);
+    }
+    if (isCollapsing) {
+      collapse(current);
+    } else {
+      uncollapse(current);
+    }
+    if (!canAnchor) return;
+
+    try {
+      await SchedulerBinding.instance.endOfFrame;
+      if (isClosed ||
+          generation != _scrollGeneration ||
+          !itemScrollController.isAttached) {
+        return;
+      }
+      if (!isCollapsing ||
+          visibleTopAlignment == null ||
+          !visibleTopAlignment.isFinite ||
+          alignment >= visibleTopAlignment) {
+        return;
+      }
+      final int targetIndex = state.comments.indexWhere(
+        (Comment target) => target.id == current.id,
+      );
+      if (targetIndex < 0 ||
+          !state.comments[targetIndex].isCollapsedByUser ||
+          state.comments[targetIndex].isHiddenByUser) {
+        return;
+      }
+
+      final double revealAlignment = max(_jumpAlignment, visibleTopAlignment);
+      final Future<void> reveal = scrollTo(
+        index: targetIndex + 1,
+        alignment: revealAlignment,
+        duration: AppDurations.ms300,
+      );
+      final int revealGeneration = _scrollGeneration;
+      await reveal;
+      await _alignComment(
+        current,
+        alignment: revealAlignment,
+        generation: revealGeneration,
+      );
+    } finally {
+      if (_activeScrollGeneration == generation) {
+        _activeScrollGeneration = null;
+      }
+    }
+  }
+
   void collapse(Comment comment) {
     final List<Comment> comments = <Comment>[...state.comments];
     final int commentIndex = state.comments.indexWhere(
@@ -1369,6 +1444,11 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
             notification.dragDetails != null) ||
         (notification is UserScrollNotification &&
             notification.direction != ScrollDirection.idle)) {
+      if (!_isUserScrolling) {
+        // A drag takes precedence over a pending collapse reveal or jump.
+        _scrollGeneration++;
+        _activeScrollGeneration = null;
+      }
       _lastRootJumpId = null;
       _isUserScrolling = true;
     }
