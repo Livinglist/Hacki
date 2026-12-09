@@ -619,7 +619,8 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
 
   /// Pins the tapped tile when its viewport alignment is known.
   ///
-  /// Reveals it only when collapsing a tile whose top is obscured by the app bar.
+  /// Reveals it only when collapsing a tile whose top is obscured by the
+  /// app bar.
   Future<void> toggleCollapse(
     Comment comment, {
     double? alignment,
