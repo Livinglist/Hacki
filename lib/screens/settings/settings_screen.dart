@@ -71,6 +71,9 @@ class _SettingsViewState extends State<SettingsView>
       builder: (BuildContext context, PreferenceState preferenceState) {
         final AuthState authState = context.watch<AuthBloc>().state;
         final bool isLoggedIn = authState.isLoggedIn;
+        // DropdownMenu caches its selected text. Refresh that state when the
+        // resolved locale changes, while retaining each saved selection.
+        final Locale locale = Localizations.localeOf(context);
         return SingleChildScrollView(
           child: Column(
             children: <Widget>[
@@ -107,7 +110,6 @@ class _SettingsViewState extends State<SettingsView>
                   },
                 ),
               ),
-              const LanguageSettings(),
               const EnterOfflineModeListTile(),
               const OfflineListTile(),
               const SizedBox(height: Dimens.pt8),
@@ -122,6 +124,7 @@ class _SettingsViewState extends State<SettingsView>
                       children: <Widget>[
                         Text('Default fetch mode'.i18n),
                         DropdownMenu<FetchMode>(
+                          key: ValueKey<Locale>(locale),
                           initialSelection: preferenceState.fetchMode,
                           dropdownMenuEntries: FetchMode.values
                               .map(
@@ -153,6 +156,7 @@ class _SettingsViewState extends State<SettingsView>
                       children: <Widget>[
                         Text('Default comments order'.i18n),
                         DropdownMenu<CommentsOrder>(
+                          key: ValueKey<Locale>(locale),
                           initialSelection: preferenceState.order,
                           dropdownMenuEntries: CommentsOrder.values
                               .map(
@@ -189,6 +193,7 @@ class _SettingsViewState extends State<SettingsView>
                       children: <Widget>[
                         Text('Date time display of comments'.i18n),
                         DropdownMenu<DateDisplayFormat>(
+                          key: ValueKey<Locale>(locale),
                           initialSelection: preferenceState.displayDateFormat,
                           dropdownMenuEntries: DateDisplayFormat.values
                               .map(
@@ -228,6 +233,7 @@ class _SettingsViewState extends State<SettingsView>
                               ),
                           builder: (BuildContext context, bool isInProgress) {
                             return DropdownMenu<HackerNewsDataSource>(
+                              key: ValueKey<Locale>(locale),
                               initialSelection: preferenceState.dataSource,
                               dropdownMenuEntries: HackerNewsDataSource.values
                                   .map(
@@ -402,6 +408,7 @@ class _SettingsViewState extends State<SettingsView>
                       horizontal: Dimens.pt16,
                     ),
                     child: DropdownMenu<StoryMarkingMode>(
+                      key: ValueKey<Locale>(locale),
                       enabled: preferenceState.isMarkReadStoriesEnabled,
                       label: Text(StoryMarkingModePreference().title),
                       initialSelection: preferenceState.storyMarkingMode,
@@ -446,6 +453,7 @@ class _SettingsViewState extends State<SettingsView>
                 title: Text('Theme'.i18n),
                 onTap: showThemeSettingDialog,
               ),
+              const LanguageSettings(),
               const Divider(),
               ListTile(
                 title: Text('Filter Keywords'.i18n),

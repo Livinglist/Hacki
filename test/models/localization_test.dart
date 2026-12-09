@@ -69,6 +69,16 @@ void main() {
     expect(french, isNot(english));
   });
 
+  test('Traditional Chinese dates use the supported regional Intl locale', () {
+    final DateTime date = DateTime(2025, 5, 16, 13, 45);
+    L10n.languageCode = 'zh_TW';
+    expect(L10n.current.localeName, 'zh_TW');
+    expect(
+      DateDisplayFormat.yMMMEd.convertToString(date.millisecondsSinceEpoch),
+      DateFormat.yMMMEd('zh_TW').add_Hm().format(date),
+    );
+  });
+
   test('existing enum and preference objects use the current language', () {
     const ItemMenuAction action = ItemMenuAction.reply;
     const SkipButtonsPreference preference = SkipButtonsPreference();

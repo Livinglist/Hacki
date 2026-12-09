@@ -4,723 +4,6 @@ part of 'l10n.dart';
 
 const Map<String, Map<String, String>>
 translationCatalogs = <String, Map<String, String>>{
-  'ar': <String, String>{
-    ' Go To Root': 'الانتقال إلى أصل النقاش',
-    '+ 1 year': '+ سنة واحدة',
-    '+ 30 days': '+ 30 يومًا',
-    '+ day': '+ يوم',
-    '+ week': '+ أسبوع',
-    'API': 'API',
-    'ASK': 'أسئلة',
-    'Abort downloading?': 'إلغاء التنزيل؟',
-    'Abort editing?': 'إلغاء التحرير؟',
-    'About': 'حول التطبيق',
-    'About {username}': 'حول {username}',
-    'About {username}. {about}': 'حول {username}. {about}',
-    'Accent Color': 'اللون المميز',
-    'Add it to your favorites.': 'أضفه إلى مفضلتك.',
-    'Add keyword': 'إضافة كلمة مفتاحية',
-    'Add to favorites': 'إضافة إلى المفضلة',
-    'Added to Pins.': 'تمت الإضافة إلى المثبتات.',
-    'Added to favorites.': 'تمت الإضافة إلى المفضلة.',
-    'All': 'الكل',
-    'All favorites have been removed.': 'تمت إزالة جميع عناصر المفضلة.',
-    'Ancestors:': 'التعليقات السابقة في التسلسل:',
-    'At level {level}.': 'في المستوى {level}.',
-    'BEST': 'الأفضل',
-    'Back and Forward Buttons': 'أزرار الرجوع والتقدم',
-    'Back to previous position': 'الرجوع إلى الموضع السابق',
-    'Block': 'حظر',
-    'Block this user?': 'حظر هذا المستخدم؟',
-    'Cache cleared!': 'تم مسح ذاكرة التخزين المؤقت!',
-    'Cancel': 'إلغاء',
-    'Clear': 'مسح',
-    'Clear Cache': 'مسح ذاكرة التخزين المؤقت',
-    'Clear Favorites': 'مسح المفضلة',
-    'Clear all cached images, stories and comments.':
-        'مسح جميع الصور والمواضيع والتعليقات المخزنة مؤقتًا.',
-    'Clear cache?': 'مسح ذاكرة التخزين المؤقت؟',
-    'ClipBoard': 'الحافظة',
-    'Combine Navigation Buttons': 'دمج أزرار التنقل',
-    'Comment': 'تعليق',
-    'Comment flagged!': 'تم الإبلاغ عن التعليق!',
-    'Comment submitted! {face}': 'تم إرسال التعليق! {face}',
-    'Comment updated! {face}': 'تم تحديث التعليق! {face}',
-    'Confirm': 'تأكيد',
-    'Connections now go through {address}, except for web '
-            "views, which can't use a proxy on this device.":
-        'تمر الاتصالات الآن عبر {address}، باستثناء عروض الويب '
-        'التي لا يمكنها استخدام خادم وكيل على هذا الجهاز.',
-    'Connections now go through {address}.':
-        'تمر الاتصالات الآن عبر {address}.',
-    'Copy Link to HN on Sharing': 'نسخ رابط HN عند المشاركة',
-    'Copy all': 'نسخ الكل',
-    'Could not read file.': 'تعذرت قراءة الملف.',
-    'Customize item actions': 'تخصيص إجراءات العناصر',
-    'Dark': 'داكن',
-    'Data source': 'مصدر البيانات',
-    'Date Format': 'تنسيق التاريخ',
-    'Date Source': 'مصدر البيانات',
-    'Date range': 'نطاق التاريخ',
-    'Date time display of comments': 'عرض تاريخ التعليقات ووقتها',
-    'Default comments order': 'ترتيب التعليقات الافتراضي',
-    'Default fetch mode': 'وضع الجلب الافتراضي',
-    'Default font': 'الخط الافتراضي',
-    'Default font size': 'حجم الخط الافتراضي',
-    'Default settings restored.': 'تمت استعادة الإعدادات الافتراضية.',
-    'Default tab bar': 'شريط علامات التبويب الافتراضي',
-    'Default text scale factor': 'معامل تكبير النص الافتراضي',
-    'Dev Mode': 'وضع المطور',
-    'Dev mode disabled.': 'تم تعطيل وضع المطور.',
-    'Developer': 'المطور',
-    'Disabling `Mark Read Stories` in settings will clear your '
-            'existing read history':
-        'سيؤدي تعطيل «تمييز المواضيع المقروءة» في الإعدادات إلى '
-        'مسح سجل القراءة الحالي',
-    'Dismiss': 'إغلاق',
-    'Divider': 'الفاصل',
-    'Do you want to block {author} and hide comments posted by '
-            'this user?':
-        'هل تريد حظر {author} وإخفاء تعليقاته؟',
-    'Do you want to unblock {author} and display comments '
-            'posted by this user?':
-        'هل تريد إلغاء حظر {author} وعرض تعليقاته؟',
-    'Download Stories': 'تنزيل المواضيع',
-    'Download completed': 'اكتمل التنزيل',
-    'Download latest stories that have at least one comment '
-            'for offline reading. (Please keep Hacki in the foreground '
-            'while downloading.)':
-        'تنزيل أحدث المواضيع التي تحتوي على تعليق واحد على الأقل '
-        'لقراءتها دون اتصال. (يرجى إبقاء Hacki مفتوحًا في المقدمة '
-        'أثناء التنزيل.)',
-    'Download stories in settings to read stories offline':
-        'نزّل المواضيع من الإعدادات لقراءتها دون اتصال',
-    'Download timed out.': 'انتهت مهلة التنزيل.',
-    'Download web pages as well?': 'هل تريد تنزيل صفحات الويب أيضًا؟',
-    'Downloading stories ({downloaded}/{total})':
-        'جارٍ تنزيل المواضيع ({downloaded}/{total})',
-    'Downvote': 'تصويت سلبي',
-    'Downvoted': 'تم التصويت سلبيًا',
-    'Dynamic Colors': 'ألوان ديناميكية',
-    'Eager': 'مسبقًا',
-    'Editing': 'تحرير',
-    'Email': 'البريد الإلكتروني',
-    'End User Agreement': 'اتفاقية المستخدم النهائي',
-    'Enter a host name or an IP address.': 'أدخل اسم مضيف أو عنوان IP.',
-    'Enter a port from 1 to {maxPort}.': 'أدخل منفذًا من 1 إلى {maxPort}.',
-    'Exit': 'خروج',
-    'Exit offline mode?': 'الخروج من وضع عدم الاتصال؟',
-    'Expand Tile for Longer Text': 'توسيع البطاقة للنصوص الطويلة',
-    'Export Favorites': 'تصدير المفضلة',
-    'Eye Candy': 'تأثيرات بصرية',
-    'Failed to log in {face}, this could happen if your '
-            'account requires a CAPTCHA, please try logging in inside '
-            'a browser to see if this is the case, if so, you may try '
-            'logging in here again later after CAPTCHA is no longer '
-            'needed.':
-        'فشل تسجيل الدخول {face}، قد يحدث هذا إذا كان حسابك يتطلب '
-        'اختبار CAPTCHA. حاول تسجيل الدخول في متصفح للتحقق من ذلك. '
-        'إذا كان الأمر كذلك، يمكنك إعادة المحاولة هنا لاحقًا عندما '
-        'لا يعود الاختبار مطلوبًا.',
-    'Failed to save image.': 'فشل حفظ الصورة.',
-    'Fav a Story': 'أضف موضوعًا إلى المفضلة',
-    'Favorite': 'المفضلة',
-    'Favorites imported successfully.': 'تم استيراد المفضلة بنجاح.',
-    'Feature Request': 'طلب ميزة',
-    'Fetching data...': 'جارٍ جلب البيانات...',
-    'Filter Keywords': 'تصفية الكلمات المفتاحية',
-    'Flag': 'إبلاغ',
-    'Flag this comment posted by {author}?':
-        'الإبلاغ عن هذا التعليق الذي كتبه {author}؟',
-    'Flag this comment?': 'الإبلاغ عن هذا التعليق؟',
-    'Font': 'الخط',
-    'Forward to next position': 'التقدم إلى الموضع التالي',
-    'Found a bug in Hacki': 'عثرت على خطأ في Hacki',
-    'From File': 'من ملف',
-    'From Hacker News:': 'من Hacker News:',
-    'From {date}': 'من {date}',
-    'From {start} to {end}': 'من {start} إلى {end}',
-    'Go To Parent': 'الانتقال إلى التعليق الأب',
-    'Go to Settings': 'الانتقال إلى الإعدادات',
-    'Go to settings': 'الانتقال إلى الإعدادات',
-    'Gray Out Read Stories': 'تعتيم المواضيع المقروءة',
-    'HTTP proxy for every connection Hacki makes, web views '
-            "included. There is no fallback: if the proxy can't be "
-            'reached, nothing loads. Links opened in a browser use the '
-            'connection of that browser.':
-        'خادم وكيل HTTP لجميع اتصالات Hacki، بما فيها عروض الويب. '
-        'لا يوجد اتصال بديل: إذا تعذر الوصول إلى الخادم الوكيل، '
-        'فلن يُحمّل أي محتوى. تستخدم الروابط المفتوحة في متصفح '
-        'اتصال ذلك المتصفح.',
-    'Hacker News Guidelines': 'إرشادات Hacker News',
-    'Hacker News Theme': 'مظهر Hacker News',
-    'Hacki is completely free and open source. Your feedback '
-            'keeps me motivated to make it even better.':
-        'Hacki مجاني تمامًا ومفتوح المصدر. ملاحظاتك تحفزني على '
-        'مواصلة تحسينه.',
-    'Hacki is completely free and open source. Your feedback '
-            'keeps me motivated to make it even better.\n\nTapping YES '
-            "will take you to Hacki's GitHub page.":
-        'Hacki مجاني تمامًا ومفتوح المصدر. ملاحظاتك تحفزني على '
-        'مواصلة تحسينه.\n\nسيؤدي النقر على «نعم» إلى فتح صفحة '
-        'Hacki على GitHub.',
-    'Hacki scans for new replies to your 15 most recent '
-            'comments or stories every 5 minutes while the app is '
-            'running in the foreground.':
-        'يتحقق Hacki من وجود ردود جديدة على آخر 15 تعليقًا أو '
-        'موضوعًا لك كل 5 دقائق أثناء تشغيل التطبيق في المقدمة.',
-    'Hacki turns {years} today!': 'يبلغ Hacki عامه الـ{years} اليوم!',
-    'Haptic Feedback': 'استجابة لمسية',
-    'Hide Preview on Collapse': 'إخفاء المعاينة عند الطي',
-    'Hide Read Stories': 'إخفاء المواضيع المقروءة',
-    'Highlight New Comments': 'تمييز التعليقات الجديدة',
-    'History': 'السجل',
-    'Host': 'المضيف',
-    'How many stories do you want to download?': 'كم موضوعًا تريد تنزيله؟',
-    'How would you rate Hacki so far?': 'كيف تقيّم Hacki حتى الآن؟',
-    'I agree to ': 'أوافق على ',
-    'Ids of favorites have been copied to clipboard.':
-        'تم نسخ معرّفات عناصر المفضلة إلى الحافظة.',
-    'Image Alignment': 'محاذاة الصورة',
-    'Image saved.': 'تم حفظ الصورة.',
-    'Import Favorites': 'استيراد المفضلة',
-    'Inbox: {count}': 'الوارد: {count}',
-    'Indexed Story Tile': 'ترقيم بطاقات المواضيع',
-    'Interesting': 'مثير للاهتمام',
-    'It will take longer time.': 'سيستغرق ذلك وقتًا أطول.',
-    'Item Actions': 'إجراءات العناصر',
-    'Item Menu Actions': 'إجراءات قائمة العناصر',
-    'LGTM': 'يبدو جيدًا',
-    'Language': 'اللغة',
-    'Large': 'كبير',
-    'Last downloaded at {dateTime}': 'آخر تنزيل في {dateTime}',
-    'Lazy': 'عند الحاجة',
-    'Leading slide action': 'إجراء السحب عند البداية',
-    'Left': 'اليسار',
-    'Light': 'فاتح',
-    'Like this app?': 'هل أعجبك التطبيق؟',
-    'Link copied.': 'تم نسخ الرابط.',
-    'Link to HN': 'رابط HN',
-    'Link to article': 'رابط المقال',
-    'Load Page {page}': 'تحميل الصفحة {page}',
-    'Log In': 'تسجيل الدخول',
-    'Log Out': 'تسجيل الخروج',
-    'Log in': 'تسجيل الدخول',
-    'Log in for more': 'سجّل الدخول للمزيد',
-    'Log in with your Hacker News account to view your past '
-            'stories and comments and receive in-app notifications '
-            'when someone replies to them.':
-        'سجّل الدخول بحسابك على Hacker News لعرض مواضيعك وتعليقاتك '
-        'السابقة وتلقي إشعارات داخل التطبيق عندما يرد عليها أحد.',
-    'Log out': 'تسجيل الخروج',
-    'Log out as {username}?': 'تسجيل خروج {username}؟',
-    'Logged in successfully! {face}': 'تم تسجيل الدخول بنجاح! {face}',
-    'Logged out successfully! {face}': 'تم تسجيل الخروج بنجاح! {face}',
-    'Logs': 'السجلات',
-    'Logs copied.': 'تم نسخ السجلات.',
-    "Logs won't show up here in debug mode.\nYou can modify "
-            '`LogUtil.logOutput()` to enable it.':
-        'لن تظهر السجلات هنا في وضع تصحيح الأخطاء.\nيمكنك تعديل '
-        '`LogUtil.logOutput()` لتفعيل ذلك.',
-    'Long press and select text in comment to search on HN':
-        'اضغط مطولًا وحدد نصًا في التعليق للبحث عنه في HN',
-    'Long press on any link in comment or story to copy':
-        'اضغط مطولًا على أي رابط في تعليق أو موضوع لنسخه',
-    'Long press on story title to copy its article URL':
-        'اضغط مطولًا على عنوان الموضوع لنسخ رابط المقال',
-    'Look And Feel': 'المظهر',
-    'Manual Pagination': 'تحميل الصفحات يدويًا',
-    'Mark all as read': 'وضع علامة مقروء على الكل',
-    'Mark as Read on': 'وضع علامة مقروء عند',
-    'More': 'المزيد',
-    'Music I listen to': 'الموسيقى التي أستمع إليها',
-    'NEW': 'الجديدة',
-    'Natural': 'طبيعي',
-    'New replies to your comments or stories will show up here.':
-        'ستظهر هنا الردود الجديدة على تعليقاتك أو مواضيعك.',
-    'Newest first': 'الأحدث أولًا',
-    'No': 'لا',
-    'No favorite comment.': 'لا توجد تعليقات في المفضلة.',
-    'No favorite story.': 'لا توجد مواضيع في المفضلة.',
-    'No more root level comment below.':
-        'لا توجد تعليقات رئيسية أخرى في الأسفل.',
-    'No pins here': 'لا توجد مثبتات هنا',
-    'No voting on your own post! (;｀O´)o':
-        'لا يمكنك التصويت على منشورك! (;｀O´)o',
-    'Noooice!': 'رائع!',
-    'Not logged in, no voting! (;｀O´)o': 'سجّل الدخول أولًا للتصويت! (;｀O´)o',
-    'Nothing found...': 'لم يُعثر على شيء...',
-    'Nothing yet': 'لا شيء بعد',
-    'Notification on New Reply': 'إشعار عند وصول رد جديد',
-    'Number of comments': 'عدد التعليقات',
-    'OP': 'كاتب الموضوع',
-    'Offline Mode': 'وضع عدم الاتصال',
-    'Offline mode activated.': 'تم تفعيل وضع عدم الاتصال.',
-    'Offline mode deactivated.': 'تم إيقاف وضع عدم الاتصال.',
-    'Okay': 'حسنًا',
-    'Oldest first': 'الأقدم أولًا',
-    'Open any Hacker News links in Hacki via the system share '
-            'menu':
-        'افتح أي رابط من Hacker News في Hacki عبر قائمة المشاركة '
-        'في النظام',
-    'Password': 'كلمة المرور',
-    'Past day': 'اليوم الماضي',
-    'Past month': 'الشهر الماضي',
-    'Past week': 'الأسبوع الماضي',
-    'Past year': 'العام الماضي',
-    'Persist Collapse State': 'تثبيت حالة الطي',
-    'Pick up where you left off': 'تابع القراءة من حيث توقفت',
-    'Pin': 'تثبيت',
-    'Pin a Thread': 'تثبيت نقاش',
-    'Pin to home screen': 'تثبيت على الشاشة الرئيسية',
-    'Pinned Items on Hacker News': 'العناصر المثبتة على Hacker News',
-    'Pins': 'المثبتات',
-    'Please describe how to reproduce the bug or what you did '
-            'before the bug occurred:':
-        'يرجى وصف كيفية تكرار الخطأ أو ما فعلته قبل حدوثه:',
-    'Please {dependencies} first.': 'يرجى {dependencies} أولًا.',
-    'Points': 'النقاط',
-    'Poll': 'استطلاع',
-    'Port': 'المنفذ',
-    'Possible parsing failure for item with id {itemId}...':
-        'قد يكون تحليل العنصر ذي المعرّف {itemId} قد فشل...',
-    'Post submitted.': 'تم إرسال المنشور.',
-    'Posted by {author}': 'نشره {author}',
-    'Posted by {author} {time}, {title}. {text}':
-        'نشره {author} {time}، {title}. {text}',
-    'Preserve Collapse State': 'الاحتفاظ بحالة الطي',
-    'Preview': 'معاينة',
-    'Privacy policy': 'سياسة الخصوصية',
-    'Proxy': 'الخادم الوكيل',
-    'Proxy is off.': 'الخادم الوكيل متوقف.',
-    'QR Code': 'رمز الاستجابة السريعة',
-    'QR code': 'رمز الاستجابة السريعة',
-    'Quit editing?': 'الخروج من التحرير؟',
-    'Rate Hacki : )': 'قيّم Hacki : )',
-    'Rate limited ({statusCode}), fetching from API instead...':
-        'تم بلوغ حد الطلبات ({statusCode})، جارٍ الجلب من API '
-        'بدلًا من ذلك...',
-    'Rate limited ({statusCode})...': 'تم بلوغ حد الطلبات ({statusCode})...',
-    'Read story marking is disabled.': 'تمييز المواضيع المقروءة معطل.',
-    'Regular': 'عادي',
-    'Remove': 'إزالة',
-    'Remove all favorites?': 'إزالة جميع عناصر المفضلة؟',
-    'Remove all pins?': 'إزالة جميع المثبتات؟',
-    'Removed from Pins.': 'تمت الإزالة من المثبتات.',
-    'Removed from favorites.': 'تمت الإزالة من المفضلة.',
-    'Reorder {action}': 'إعادة ترتيب {action}',
-    'Reply': 'رد',
-    'Replying to {author}': 'الرد على {author}',
-    'Report issue': 'الإبلاغ عن مشكلة',
-    'Reset Feature Discovery': 'إعادة ضبط استكشاف الميزات',
-    'Reset Feedback Request': 'إعادة ضبط طلب الملاحظات',
-    'Reset Tips': 'إعادة ضبط النصائح',
-    'Reset item actions': 'إعادة ضبط إجراءات العناصر',
-    'Restore Default Settings': 'استعادة الإعدادات الافتراضية',
-    'Restore default settings?': 'استعادة الإعدادات الافتراضية؟',
-    'Rich Story Tile': 'بطاقة موضوع غنية',
-    'Right': 'اليمين',
-    'SHOW': 'عروض',
-    'Safari Reader': 'قارئ Safari',
-    'Save': 'حفظ',
-    'Save this story or comment thread to Pins on your home '
-            'screen.':
-        'احفظ هذا الموضوع أو سلسلة التعليقات في قسم المثبتات على '
-        'الشاشة الرئيسية.',
-    'Save to album': 'حفظ في الألبوم',
-    'Scan this QR code using Hacki on the other device by '
-            'tapping on Import Favorites on Settings screen.':
-        'امسح رمز الاستجابة السريعة هذا باستخدام Hacki على الجهاز '
-        'الآخر، بالنقر على «استيراد المفضلة» في شاشة الإعدادات.',
-    'Search': 'بحث',
-    'Search HN': 'البحث في HN',
-    'Search Hacker News': 'البحث في Hacker News',
-    'Search for comments in this thread.': 'ابحث عن التعليقات في هذا النقاش.',
-    'Search in Thread': 'البحث في النقاش',
-    'Search in this thread': 'البحث في هذا النقاش',
-    'Search in thread': 'البحث في النقاش',
-    'Search on HN': 'البحث في HN',
-    'Secondary slide action': 'إجراء السحب الثانوي',
-    'See all pins': 'عرض جميع المثبتات',
-    'Settings': 'الإعدادات',
-    'Share': 'مشاركة',
-    'Share as image': 'مشاركة كصورة',
-    'Shared from Hacki, an open-source Hacker News client.':
-        'تمت المشاركة من Hacki، تطبيق مفتوح المصدر لتصفح Hacker '
-        'News.',
-    'Shortcut': 'اختصار',
-    'Show Favicon': 'عرض أيقونة الموقع',
-    'Show Metadata': 'عرض البيانات الوصفية',
-    'Show Parent Story': 'عرض الموضوع الأصلي',
-    'Show Preview Image': 'عرض صورة المعاينة',
-    'Show Rich Story Tile': 'عرض بطاقة موضوع غنية',
-    'Show Shared from Hacki Banner': 'عرض شعار «تمت المشاركة من Hacki»',
-    'Show URL': 'عرض الرابط',
-    'Skip Buttons': 'أزرار التخطي',
-    'Skip over Collapsed Comments': 'تجاوز التعليقات المطوية',
-    'Small': 'صغير',
-    'Something went wrong...': 'حدث خطأ ما...',
-    'Something went wrong...{face}': 'حدث خطأ ما...{face}',
-    'Source code': 'الشيفرة المصدرية',
-    'Split View': 'العرض المقسّم',
-    'Stories or comments containing these keywords will be '
-            'hidden.':
-        'ستُخفى المواضيع أو التعليقات التي تحتوي على هذه الكلمات '
-        'المفتاحية.',
-    'Story': 'موضوع',
-    'Submit': 'إرسال',
-    'Submit?': 'إرسال؟',
-    'Submitted': 'المنشورات',
-    'Swap leading and trailing panes': 'تبديل لوحتي البداية والنهاية',
-    'Swap slidable panes': 'تبديل لوحتي السحب',
-    'Swipe Gesture for Switching Tabs': 'السحب للتبديل بين علامات التبويب',
-    'Swipe left to view all ancestor comments.':
-        'اسحب إلى اليسار لعرض جميع التعليقات السابقة في التسلسل.',
-    'Swipe right on a comment and tap the dots icon to search '
-            'for the poster within the thread or across HN':
-        'اسحب تعليقًا إلى اليمين وانقر على أيقونة النقاط للبحث عن '
-        'كاتبه في النقاش أو في HN بأكمله',
-    'Swipe right on story title to vote or share':
-        'اسحب عنوان الموضوع إلى اليمين للتصويت أو المشاركة',
-    'Swipe right to reply, vote, and more.':
-        'اسحب إلى اليمين للرد والتصويت والمزيد.',
-    'Sync completed.': 'اكتملت المزامنة.',
-    'Sync from Hacker News': 'المزامنة من Hacker News',
-    'System': 'النظام',
-    'System default (phone language)': 'الإعداد الافتراضي للنظام (لغة الهاتف)',
-    'TOP': 'الرائجة',
-    'T_T Oops... Unable to parse the URL, please try again '
-            'later.':
-        'T_T عفوًا... تعذر تحليل الرابط، يرجى إعادة المحاولة '
-        'لاحقًا.',
-    'Tab order': 'ترتيب علامات التبويب',
-    'Take a quick tour to see what Hacki can do?':
-        'هل تريد جولة سريعة للتعرف على ما يمكن أن يقدمه Hacki؟',
-    'Tap Anywhere to Collapse': 'النقر في أي موضع للطي',
-    'Tap anywhere inside to dismiss': 'انقر في أي موضع داخل النافذة لإغلاقها',
-    'Tap anywhere on a comment to collapse it. Long press any '
-            'link to copy it.':
-        'انقر في أي موضع على تعليق لطيه. اضغط مطولًا على أي رابط '
-        'لنسخه.',
-    'Tap on story tile to view its comments.':
-        'انقر على بطاقة الموضوع لعرض تعليقاته.',
-    'Tap this button to go to the next root-level comment.\n\n'
-            'Long press to jump to the end of the thread.\n\nDrag to '
-            'move the button around.':
-        'انقر على هذا الزر للانتقال إلى التعليق الرئيسي التالي.\n\n'
-        'اضغط مطولًا للانتقال إلى نهاية النقاش.\n\nاسحب لتحريك '
-        'الزر.',
-    'Tap this button to go to the previous root-level '
-            'comment.\n\nLong press to jump to the beginning of the '
-            'thread.\n\nDrag to move the button around.':
-        'انقر على هذا الزر للانتقال إلى التعليق الرئيسي السابق.\n\n'
-        'اضغط مطولًا للانتقال إلى بداية النقاش.\n\nاسحب لتحريك '
-        'الزر.',
-    'Tap to adjust thread appearance in Settings.':
-        'انقر لضبط مظهر النقاش في الإعدادات.',
-    'Text': 'النص',
-    'Text Scaling': 'تكبير النص',
-    'Text preview on collapsed comment can be turned off in '
-            'settings':
-        'يمكن إيقاف معاينة النص في التعليقات المطوية من الإعدادات',
-    'Text scale factor: {label}': 'معامل تكبير النص: {label}',
-    'Theme': 'المظهر',
-    'This will not affect favorites saved in your Hacker News '
-            'account.':
-        'لن يؤثر هذا على المفضلة المحفوظة في حسابك على Hacker News.',
-    'Thread': 'النقاش',
-    'Thread Navigation': 'التنقل في النقاش',
-    'Time Machine': 'آلة الزمن',
-    'Time for bed': 'حان وقت النوم',
-    'Tips': 'نصائح',
-    'Title': 'العنوان',
-    'Too many requests (429), retry after {retryAfter}, '
-            'fetching from API instead...':
-        'طلبات كثيرة جدًا (429)، أعد المحاولة بعد {retryAfter}، '
-        'جارٍ الجلب من API بدلًا من ذلك...',
-    'Total votes: {count}': 'إجمالي الأصوات: {count}',
-    'Trailing slide action': 'إجراء السحب عند النهاية',
-    'True Dark Mode': 'الوضع الداكن الحقيقي',
-    'Turn on True Dark Mode in settings to use black background':
-        'فعّل الوضع الداكن الحقيقي في الإعدادات لاستخدام خلفية '
-        'سوداء',
-    'Unblock': 'إلغاء الحظر',
-    'Unblock this user?': 'إلغاء حظر هذا المستخدم؟',
-    'Unfavorite': 'إزالة من المفضلة',
-    'Unpin': 'إلغاء التثبيت',
-    'Upvote': 'تصويت إيجابي',
-    'Upvoted': 'تم التصويت إيجابيًا',
-    'Url': 'الرابط',
-    'Use Custom Tabs': 'استخدام علامات التبويب المخصصة',
-    'Use Proxy': 'استخدام خادم وكيل',
-    'Use lazy fetching to fetch only the root level comments':
-        'استخدم الجلب عند الحاجة لجلب التعليقات الرئيسية فقط',
-    'User blocked!': 'تم حظر المستخدم!',
-    'User unblocked!': 'تم إلغاء حظر المستخدم!',
-    'Username': 'اسم المستخدم',
-    'View In Separate Thread': 'عرض في نقاش منفصل',
-    'View Parent': 'عرض التعليق الأب',
-    'View Profile': 'عرض الملف الشخصي',
-    'View Root': 'عرض أصل النقاش',
-    'View all comments': 'عرض جميع التعليقات',
-    'View in Browser': 'عرض في المتصفح',
-    'View thread': 'عرض النقاش',
-    'Vote canceled.': 'تم إلغاء التصويت.',
-    'Vote submitted.': 'تم إرسال التصويت.',
-    'Web': 'الويب',
-    'Web View Bottom Sheet': 'عرض الويب في لوحة سفلية',
-    'Web page not available.': 'صفحة الويب غير متاحة.',
-    'Welcome to Hacki!': 'مرحبًا بك في Hacki!',
-    "What's beyond the universe?": 'ماذا يوجد خارج الكون؟',
-    'When you find yourself too deep in a thread, you can '
-            'swipe left on a comment to see all its ancestors '
-            'including the root story (or comment).':
-        'إذا وصلت إلى عمق كبير في نقاش، يمكنك سحب تعليق إلى اليسار '
-        'لرؤية جميع التعليقات التي تسبقه وصولًا إلى الموضوع أو '
-        'التعليق الرئيسي.',
-    'Wikipedia': 'ويكيبيديا',
-    'Wiktionary': 'ويكاموس',
-    'Would you like to leave a review?': 'هل ترغب في كتابة مراجعة؟',
-    'Would you like to share some feedback?':
-        'هل ترغب في مشاركة بعض الملاحظات؟',
-    'XLarge': 'كبير جدًا',
-    'XXLarge': 'كبير للغاية',
-    'Yes': 'نعم',
-    'You are a dev now.': 'أصبحت مطورًا الآن.',
-    'You are currently in offline mode.': 'أنت الآن في وضع عدم الاتصال.',
-    'You are currently in offline mode. Exit to fetch latest '
-            'stories.':
-        'أنت الآن في وضع عدم الاتصال. اخرج منه لجلب أحدث المواضيع.',
-    'You can select text in the comment before tapping on '
-            'Share button and the text will be highlighted in the '
-            'resulting screenshot.':
-        'يمكنك تحديد نص في التعليق قبل النقر على زر المشاركة، '
-        'وسيُميّز النص في لقطة الشاشة الناتجة.',
-    "You can't downvote because you are karmaly broke.":
-        'لا يمكنك التصويت سلبيًا لأن رصيد الكارما لديك غير كافٍ.',
-    "You don't have any favorite item.": 'ليس لديك أي عناصر في المفضلة.',
-    'You have a new reply! {face}': 'لديك رد جديد! {face}',
-    'You need to log in first.': 'عليك تسجيل الدخول أولًا.',
-    'Your existing settings will be wiped out.': 'ستُحذف إعداداتك الحالية.',
-    'Your favorite stories will show up here.\nThey will be '
-            'synced to your Hacker News account if you are logged in.':
-        'ستظهر مواضيعك المفضلة هنا.\nستتم مزامنتها مع حسابك على '
-        'Hacker News إذا كنت مسجلًا للدخول.',
-    'Your latest 50 visited stories will show up here.':
-        'ستظهر هنا آخر 50 موضوعًا زرتها.',
-    'Your past comments and stories will show up here.':
-        'ستظهر تعليقاتك ومواضيعك السابقة هنا.',
-    'blocked': 'محظور',
-    'by OP': 'بواسطة كاتب الموضوع',
-    'by me': 'بواسطتي',
-    'by {author} {time}': 'بقلم {author} {time}',
-    'close': 'إغلاق',
-    'dead': 'مستبعد',
-    'deleted': 'محذوف',
-    'disable {preference}': 'تعطيل {preference}',
-    "display story's URL in a draggable bottom sheet. "
-            '(experimental)':
-        'عرض رابط الموضوع في لوحة سفلية قابلة للسحب. (تجريبي)',
-    'empty': 'فارغ',
-    'enable split view on large screen. Relaunch the app to '
-            'see effect.':
-        'تفعيل العرض المقسّم على الشاشات الكبيرة. أعد تشغيل '
-        'التطبيق لتطبيق التغيير.',
-    'enable swipe gesture for switching between tabs. If '
-            'enabled, long press on Story tile to trigger the action '
-            'menu and double tap to open the URL (if rich tile is '
-            'disabled).':
-        'تفعيل السحب للتبديل بين علامات التبويب. عند التفعيل، اضغط '
-        'مطولًا على بطاقة الموضوع لفتح قائمة الإجراءات، وانقر '
-        'مرتين لفتح الرابط (إذا كانت البطاقة الغنية معطلة).',
-    'enable {preference}': 'تفعيل {preference}',
-    'enter reader mode in Safari directly when it is available.':
-        'الدخول مباشرة إلى وضع القارئ في Safari عند توفره.',
-    'exact match': 'تطابق تام',
-    'expand': 'توسيع',
-    'experimental.': 'تجريبي.',
-    'get everybody moving.': 'اجعل كل شيء يتحرك.',
-    'grey out stories you have read.':
-        'عرض المواضيع التي قرأتها باللون الرمادي.',
-    'hidden': 'مخفي',
-    'highlight new comments since your last visit.':
-        'تمييز التعليقات المضافة منذ زيارتك الأخيرة.',
-    'if disabled, tap on the top of comment tile to collapse.':
-        'عند التعطيل، انقر على أعلى بطاقة التعليق لطيه.',
-    'just now': 'الآن',
-    'keep the back and forward buttons together with the skip '
-            'buttons. If disabled, they can be dragged around on their '
-            'own.':
-        'إبقاء أزرار الرجوع والتقدم مع أزرار التخطي. عند التعطيل، '
-        'يمكن سحبها بشكل مستقل.',
-    'loading failed.': 'فشل التحميل.',
-    'more space for more text on rich story tile.':
-        'مساحة أكبر للنصوص الطويلة على بطاقة الموضوع الغنية.',
-    'new': 'جديد',
-    'newest first': 'الأحدث أولًا',
-    'no comment yet': 'لا توجد تعليقات بعد',
-    'no comment yet.': 'لا توجد تعليقات بعد.',
-    'no preview text for collapsed comments.':
-        'عدم عرض نص المعاينة للتعليقات المطوية.',
-    'or': 'أو',
-    'persist collapse state of comments upon leaving the app.':
-        'الاحتفاظ بحالة طي التعليقات عند مغادرة التطبيق.',
-    'preserve collapse state of comments upon leaving a thread.':
-        'الاحتفاظ بحالة طي التعليقات عند مغادرة النقاش.',
-    'quote': 'اقتباس',
-    'real dark.': 'داكن حقًا.',
-    'reset': 'إعادة ضبط',
-    'scrolling past': 'التمرير بعد الموضوع',
-    'scrolling past or tapping': 'التمرير بعد الموضوع أو النقر',
-    'send': 'إرسال',
-    'show URL on story tile.': 'عرض الرابط على بطاقة الموضوع.',
-    'show divider between story tiles.': 'عرض فاصل بين بطاقات المواضيع.',
-    'show favicon on simple story tile.':
-        'عرض أيقونة الموقع على بطاقة الموضوع البسيطة.',
-    'show floating buttons on the thread screen to go back or '
-            'forward between the positions you jumped from.':
-        'عرض أزرار عائمة في شاشة النقاش للرجوع أو التقدم بين '
-        'المواضع التي انتقلت منها.',
-    'show floating buttons on the thread screen to navigate to '
-            'the previous or next root comment.':
-        'عرض أزرار عائمة في شاشة النقاش للانتقال إلى التعليق '
-        'الرئيسي السابق أو التالي.',
-    'show index on story tile.': 'عرض رقم على بطاقة الموضوع.',
-    'show number of comments and post date on story tile.':
-        'عرض عدد التعليقات وتاريخ النشر على بطاقة الموضوع.',
-    'show preview image on rich story tile.':
-        'عرض صورة المعاينة على بطاقة الموضوع الغنية.',
-    'show web preview on story tile.':
-        'عرض معاينة لصفحة الويب على بطاقة الموضوع.',
-    'skip over collapsed comments during navigation.':
-        'تجاوز التعليقات المطوية أثناء التنقل.',
-    'so you can get stuff done.': 'لتتمكن من إنجاز أعمالك.',
-    'swipe gesture only': 'السحب فقط',
-    'swipe left on story tile or tap on the trash can icon to '
-            'hide the story instead of marking it gray.':
-        'اسحب بطاقة الموضوع إلى اليسار أو انقر على أيقونة سلة '
-        'المهملات لإخفاء الموضوع بدلًا من عرضه باللون الرمادي.',
-    'system default': 'الإعداد الافتراضي للنظام',
-    'tapping': 'النقر',
-    'use Custom tabs for URLs. If disabled, default browser is '
-            'used instead.':
-        'استخدام علامات تبويب مخصصة لفتح الروابط. عند التعطيل، '
-        'يُستخدم المتصفح الافتراضي.',
-    'wallpaper colors.': 'ألوان الخلفية.',
-    '{count, plural, =1{1 new comment fetched.} other{{count} '
-            'new comments fetched.}}':
-        '{count, plural, zero{لم يُجلب أي تعليق جديد.} =1{تم جلب '
-        'تعليق جديد واحد.} two{تم جلب تعليقين جديدين.} few{تم جلب '
-        '{count} تعليقات جديدة.} many{تم جلب {count} تعليقًا '
-        'جديدًا.} other{تم جلب {count} تعليق جديد.}}',
-    '{count, plural, one{1 day ago} other{{count} days ago}}':
-        '{count, plural, zero{قبل {count} يوم} one{قبل يوم} '
-        'two{قبل يومين} few{قبل {count} أيام} many{قبل {count} '
-        'يومًا} other{قبل {count} يوم}}',
-    '{count, plural, one{1 hour ago} other{{count} hours ago}}':
-        '{count, plural, zero{قبل {count} ساعة} one{قبل ساعة} '
-        'two{قبل ساعتين} few{قبل {count} ساعات} many{قبل {count} '
-        'ساعة} other{قبل {count} ساعة}}',
-    '{count, plural, one{1 minute ago} other{{count} minutes '
-            'ago}}':
-        '{count, plural, zero{قبل {count} دقيقة} one{قبل دقيقة} '
-        'two{قبل دقيقتين} few{قبل {count} دقائق} many{قبل {count} '
-        'دقيقة} other{قبل {count} دقيقة}}',
-    '{count, plural, one{1 month ago} other{{count} months '
-            'ago}}':
-        '{count, plural, zero{قبل {count} شهر} one{قبل شهر} '
-        'two{قبل شهرين} few{قبل {count} أشهر} many{قبل {count} '
-        'شهرًا} other{قبل {count} شهر}}',
-    '{count, plural, one{1 second ago} other{{count} seconds '
-            'ago}}':
-        '{count, plural, zero{قبل {count} ثانية} one{قبل ثانية} '
-        'two{قبل ثانيتين} few{قبل {count} ثوانٍ} many{قبل {count} '
-        'ثانية} other{قبل {count} ثانية}}',
-    '{count, plural, one{1 story downloaded.} other{{count} '
-            'stories downloaded.}}':
-        '{count, plural, zero{لم يُنزّل أي موضوع.} one{تم تنزيل '
-        'موضوع واحد.} two{تم تنزيل موضوعين.} few{تم تنزيل {count} '
-        'مواضيع.} many{تم تنزيل {count} موضوعًا.} other{تم تنزيل '
-        '{count} موضوع.}}',
-    '{count, plural, one{1 year ago} other{{count} years ago}}':
-        '{count, plural, zero{قبل {count} سنة} one{قبل سنة} '
-        'two{قبل سنتين} few{قبل {count} سنوات} many{قبل {count} '
-        'سنة} other{قبل {count} سنة}}',
-    '{count, plural, one{{count} Pin} other{{count} Pins}}':
-        '{count, plural, zero{لا توجد مثبتات} one{عنصر مثبت واحد} '
-        'two{عنصران مثبتان} few{{count} عناصر مثبتة} many{{count} '
-        'عنصرًا مثبتًا} other{{count} عنصر مثبت}}',
-    '{count, plural, one{{count} reply} other{{count} replies}}':
-        '{count, plural, zero{{count} رد} one{رد واحد} two{ردان} '
-        'few{{count} ردود} many{{count} ردًا} other{{count} رد}}',
-    '{count, plural, one{{count} result} other{{count} '
-            'results}}':
-        '{count, plural, zero{لا توجد نتائج} one{نتيجة واحدة} '
-        'two{نتيجتان} few{{count} نتائج} many{{count} نتيجة} '
-        'other{{count} نتيجة}}',
-    '{count, plural, one{{count} vote} other{{count} votes}}':
-        '{count, plural, zero{{count} صوت} one{صوت واحد} '
-        'two{صوتان} few{{count} أصوات} many{{count} صوتًا} '
-        'other{{count} صوت}}',
-    '{count} hr ago': 'قبل {count} س',
-    '{count} min ago': 'قبل {count} د',
-    '{count} sec ago': 'قبل {count} ث',
-    '{karma} karma, created on {date}': '{karma} كارما، أُنشئ في {date}',
-    '{newCount, plural, =0 {collapsed ({hiddenCount})} other '
-            '{collapsed ({hiddenCount} + {newCount} new)}}':
-        '{newCount, plural, =0{مطوي ({hiddenCount})} other{مطوي '
-        '({hiddenCount} + {newCount} جديد)}}',
-    '{operator} {count, plural, one{{count} comment} '
-            'other{{count} comments}}':
-        '{operator} {count, plural, zero{{count} تعليق} one{تعليق '
-        'واحد} two{تعليقان} few{{count} تعليقات} many{{count} '
-        'تعليقًا} other{{count} تعليق}}',
-    '{operator} {count, plural, one{{count} point} '
-            'other{{count} points}}':
-        '{operator} {count, plural, zero{{count} نقطة} one{نقطة '
-        'واحدة} two{نقطتان} few{{count} نقاط} many{{count} نقطة} '
-        'other{{count} نقطة}}',
-    '{previous} and {next}': '{previous} و{next}',
-    '{score, plural, one{1 point} other{{score} points}} '
-            '{comments, plural, one{1 comment} other{{comments} '
-            'comments}} {time}':
-        '{score, plural, zero{{score} نقطة} one{نقطة واحدة} '
-        'two{نقطتان} few{{score} نقاط} many{{score} نقطة} '
-        'other{{score} نقطة}} {comments, plural, zero{{comments} '
-        'تعليق} one{تعليق واحد} two{تعليقان} few{{comments} '
-        'تعليقات} many{{comments} تعليقًا} other{{comments} '
-        'تعليق}} {time}',
-    '{score, plural, one{1 pt} other{{score} pts}} / '
-            '{comments, plural, one{1 cmt} other{{comments} cmts}} / '
-            '{author} / {time}':
-        '{score, plural, zero{{score} نقطة} one{نقطة واحدة} '
-        'two{نقطتان} few{{score} نقاط} many{{score} نقطة} '
-        'other{{score} نقطة}} / {comments, plural, zero{{comments} '
-        'تعليق} one{تعليق واحد} two{تعليقان} few{{comments} '
-        'تعليقات} many{{comments} تعليقًا} other{{comments} '
-        'تعليق}} / {author} / {time}',
-    '{score} karma, {count, plural, one{{count} comment} '
-            'other{{count} comments}}':
-        '{score} كارما، {count, plural, zero{{count} تعليق} '
-        'one{تعليق واحد} two{تعليقان} few{{count} تعليقات} '
-        'many{{count} تعليقًا} other{{count} تعليق}}',
-    '{time} from {author}:': '{time} من {author}:',
-    '{title}, at {url}, by {author} {time}. This story has '
-            '{score, plural, one{1 point} other{{score} points}} and '
-            '{comments, plural, one{1 comment} other{{comments} '
-            'comments}}.':
-        '{title}، على {url}، بقلم {author} {time}. لهذا الموضوع '
-        '{score, plural, zero{{score} نقطة} one{نقطة واحدة} '
-        'two{نقطتان} few{{score} نقاط} many{{score} نقطة} '
-        'other{{score} نقطة}} و{comments, plural, zero{{comments} '
-        'تعليق} one{تعليق واحد} two{تعليقان} few{{comments} '
-        'تعليقات} many{{comments} تعليقًا} other{{comments} '
-        'تعليق}}.',
-    '− 1 year': '− سنة واحدة',
-    '− 30 days': '− 30 يومًا',
-    '− day': '− يوم',
-    '− week': '− أسبوع',
-  },
   'de': <String, String>{
     ' Go To Root': 'Zum ursprünglichen Beitrag',
     '+ 1 year': '+ 1 Jahr',
@@ -6934,5 +6217,611 @@ translationCatalogs = <String, Map<String, String>>{
     '− 30 days': '− 30 天',
     '− day': '− 一天',
     '− week': '− 一周',
+  },
+  'zh_TW': <String, String>{
+    ' Go To Root': ' 前往最上層',
+    '+ 1 year': '+ 一年',
+    '+ 30 days': '+ 30 天',
+    '+ day': '+ 一天',
+    '+ week': '+ 一週',
+    'API': 'API',
+    'ASK': '問答',
+    'Abort downloading?': '中止下載？',
+    'Abort editing?': '放棄編輯？',
+    'About': '關於',
+    'About {username}': '關於 {username}',
+    'About {username}. {about}': '關於 {username}。{about}',
+    'Accent Color': '強調色',
+    'Add it to your favorites.': '將它加入收藏。',
+    'Add keyword': '新增關鍵字',
+    'Add to favorites': '加入收藏',
+    'Added to Pins.': '已加入釘選項目。',
+    'Added to favorites.': '已加入收藏。',
+    'All': '全部',
+    'All favorites have been removed.': '已刪除所有收藏。',
+    'Ancestors:': '上層留言：',
+    'At level {level}.': '第 {level} 層。',
+    'BEST': '精選',
+    'Back and Forward Buttons': '後退和前進按鈕',
+    'Back to previous position': '返回上一個位置',
+    'Block': '封鎖',
+    'Block this user?': '封鎖此使用者？',
+    'Cache cleared!': '快取已清除！',
+    'Cancel': '取消',
+    'Clear': '清除',
+    'Clear Cache': '清除快取',
+    'Clear Favorites': '清空收藏',
+    'Clear all cached images, stories and comments.': '清除所有快取的圖片、文章和留言。',
+    'Clear cache?': '清除快取？',
+    'ClipBoard': '剪貼簿',
+    'Combine Navigation Buttons': '合併導覽按鈕',
+    'Comment': '留言',
+    'Comment flagged!': '留言已檢舉！',
+    'Comment submitted! {face}': '留言已送出！{face}',
+    'Comment updated! {face}': '留言已更新！{face}',
+    'Confirm': '確認',
+    'Connections now go through {address}, except for web '
+            "views, which can't use a proxy on this device.":
+        '連線現在會經由 {address}，但這台裝置的網頁檢視無法使用代理伺服器。',
+    'Connections now go through {address}.': '連線現在會經由 {address}。',
+    'Copy Link to HN on Sharing': '分享時複製 HN 連結',
+    'Copy all': '全部複製',
+    'Could not read file.': '無法讀取檔案。',
+    'Customize item actions': '自訂項目操作',
+    'Dark': '深色',
+    'Data source': '資料來源',
+    'Date Format': '日期格式',
+    'Date Source': '資料來源',
+    'Date range': '日期範圍',
+    'Date time display of comments': '留言日期時間格式',
+    'Default comments order': '預設留言順序',
+    'Default fetch mode': '預設載入模式',
+    'Default font': '預設字型',
+    'Default font size': '預設字級',
+    'Default settings restored.': '已還原預設設定。',
+    'Default tab bar': '預設分頁列',
+    'Default text scale factor': '預設文字縮放比例',
+    'Dev Mode': '開發者模式',
+    'Dev mode disabled.': '開發者模式已關閉。',
+    'Developer': '開發者',
+    'Disabling `Mark Read Stories` in settings will clear your '
+            'existing read history':
+        '在設定中關閉「標記已讀文章」會清除現有的閱讀紀錄',
+    'Dismiss': '關閉',
+    'Divider': '分隔線',
+    'Do you want to block {author} and hide comments posted by '
+            'this user?':
+        '要封鎖 {author} 並隱藏這位使用者發表的留言嗎？',
+    'Do you want to unblock {author} and display comments '
+            'posted by this user?':
+        '要解除封鎖 {author} 並顯示這位使用者發表的留言嗎？',
+    'Download Stories': '下載文章',
+    'Download completed': '下載完成',
+    'Download latest stories that have at least one comment '
+            'for offline reading. (Please keep Hacki in the foreground '
+            'while downloading.)':
+        '下載至少有一則留言的最新文章，以供離線閱讀。（下載時請讓 Hacki 保持在前景執行。）',
+    'Download stories in settings to read stories offline': '在設定中下載文章可供離線閱讀',
+    'Download timed out.': '下載逾時。',
+    'Download web pages as well?': '同時下載網頁？',
+    'Downloading stories ({downloaded}/{total})':
+        '正在下載文章（{downloaded}/{total}）',
+    'Downvote': '反對',
+    'Downvoted': '已反對',
+    'Dynamic Colors': '動態配色',
+    'Eager': '全部載入',
+    'Editing': '編輯中',
+    'Email': '電子郵件',
+    'End User Agreement': '使用者協議',
+    'Enter a host name or an IP address.': '請輸入主機名稱或 IP 位址。',
+    'Enter a port from 1 to {maxPort}.': '請輸入介於 1 到 {maxPort} 的連接埠號碼。',
+    'Exit': '離開',
+    'Exit offline mode?': '要結束離線模式嗎？',
+    'Expand Tile for Longer Text': '加高卡片以顯示更多文字',
+    'Export Favorites': '匯出收藏',
+    'Eye Candy': '視覺特效',
+    'Failed to log in {face}, this could happen if your '
+            'account requires a CAPTCHA, please try logging in inside '
+            'a browser to see if this is the case, if so, you may try '
+            'logging in here again later after CAPTCHA is no longer '
+            'needed.':
+        '登入失敗 '
+        '{face}，你的帳號可能需要完成驗證碼驗證。請嘗試在瀏覽器中登入以確認。如果確實需要驗證，可在不再需要驗證碼後，稍晚在這裡重試。',
+    'Failed to save image.': '圖片儲存失敗。',
+    'Fav a Story': '收藏文章',
+    'Favorite': '收藏',
+    'Favorites imported successfully.': '收藏已成功匯入。',
+    'Feature Request': '功能建議',
+    'Fetching data...': '正在取得資料……',
+    'Filter Keywords': '過濾關鍵字',
+    'Flag': '檢舉',
+    'Flag this comment posted by {author}?': '要檢舉 {author} 發表的這則留言嗎？',
+    'Flag this comment?': '要檢舉這則留言嗎？',
+    'Font': '字型',
+    'Forward to next position': '前往下一個位置',
+    'Found a bug in Hacki': '發現 Hacki 的一個問題',
+    'From File': '從檔案匯入',
+    'From Hacker News:': '來自 Hacker News：',
+    'From {date}': '從 {date} 起',
+    'From {start} to {end}': '從 {start} 到 {end}',
+    'Go To Parent': '前往上層',
+    'Go to Settings': '前往設定',
+    'Go to settings': '前往設定',
+    'Gray Out Read Stories': '已讀文章顯示為灰色',
+    'HTTP proxy for every connection Hacki makes, web views '
+            "included. There is no fallback: if the proxy can't be "
+            'reached, nothing loads. Links opened in a browser use the '
+            'connection of that browser.':
+        'Hacki 的所有連線（包含網頁檢視）都會經由 HTTP '
+        '代理伺服器，且不會改用其他連線方式。如果無法連上代理伺服器，就無法載入任何內容。在瀏覽器中開啟的連結則使用該瀏覽器的連線。',
+    'Hacker News Guidelines': 'Hacker News 社群準則',
+    'Hacker News Theme': 'Hacker News 主題',
+    'Hacki is completely free and open source. Your feedback '
+            'keeps me motivated to make it even better.':
+        'Hacki 完全免費且開放原始碼。你的回饋是我持續改進它的動力。',
+    'Hacki is completely free and open source. Your feedback '
+            'keeps me motivated to make it even better.\n\nTapping YES '
+            "will take you to Hacki's GitHub page.":
+        'Hacki 完全免費且開放原始碼。你的回饋是我持續改進它的動力。\n\n點選「是」將會開啟 Hacki 的 '
+        'GitHub 頁面。',
+    'Hacki scans for new replies to your 15 most recent '
+            'comments or stories every 5 minutes while the app is '
+            'running in the foreground.':
+        'Hacki 在前景執行時，每 5 分鐘會檢查你最近發表的 15 則留言或文章是否有新回覆。',
+    'Hacki turns {years} today!': 'Hacki 今天 {years} 歲了！',
+    'Haptic Feedback': '觸覺回饋',
+    'Hide Preview on Collapse': '收合時隱藏預覽',
+    'Hide Read Stories': '隱藏已讀文章',
+    'Highlight New Comments': '醒目標示新留言',
+    'History': '歷史紀錄',
+    'Host': '主機',
+    'How many stories do you want to download?': '你想下載多少篇文章？',
+    'How would you rate Hacki so far?': '目前你會給 Hacki 打幾分？',
+    'I agree to ': '我同意 ',
+    'Ids of favorites have been copied to clipboard.': '收藏項目的 ID 已複製到剪貼簿。',
+    'Image Alignment': '圖片對齊方式',
+    'Image saved.': '圖片已儲存。',
+    'Import Favorites': '匯入收藏',
+    'Inbox: {count}': '收件匣：{count}',
+    'Indexed Story Tile': '文章卡片序號',
+    'Interesting': '有意思',
+    'It will take longer time.': '這將花費更長時間。',
+    'Item Actions': '項目操作',
+    'Item Menu Actions': '項目選單操作',
+    'LGTM': '看起來不錯',
+    'Language': '語言',
+    'Large': '大',
+    'Last downloaded at {dateTime}': '上次下載時間：{dateTime}',
+    'Lazy': '按需載入',
+    'Leading slide action': '前側滑動操作',
+    'Left': '左側',
+    'Light': '淺色',
+    'Like this app?': '喜歡這個 App 嗎？',
+    'Link copied.': '連結已複製。',
+    'Link to HN': 'HN 連結',
+    'Link to article': '文章連結',
+    'Load Page {page}': '載入第 {page} 頁',
+    'Log In': '登入',
+    'Log Out': '登出',
+    'Log in': '登入',
+    'Log in for more': '登入以獲得更多功能',
+    'Log in with your Hacker News account to view your past '
+            'stories and comments and receive in-app notifications '
+            'when someone replies to them.':
+        '使用 Hacker News 帳號登入，即可檢視過去發表的文章和留言，並在有人回覆時接收App 內通知。',
+    'Log out': '登出',
+    'Log out as {username}?': '要登出 {username} 嗎？',
+    'Logged in successfully! {face}': '登入成功！{face}',
+    'Logged out successfully! {face}': '已成功登出！{face}',
+    'Logs': '紀錄',
+    'Logs copied.': '紀錄已複製。',
+    "Logs won't show up here in debug mode.\nYou can modify "
+            '`LogUtil.logOutput()` to enable it.':
+        '偵錯模式下不會在此顯示紀錄。\n你可以修改 `LogUtil.logOutput()` 來啟用。',
+    'Long press and select text in comment to search on HN':
+        '長按並選取留言中的文字，即可在 HN 上搜尋',
+    'Long press on any link in comment or story to copy': '長按留言或文章中的任意連結可複製',
+    'Long press on story title to copy its article URL': '長按文章標題可複製文章網址',
+    'Look And Feel': '外觀與體驗',
+    'Manual Pagination': '手動翻頁',
+    'Mark all as read': '全部標為已讀',
+    'Mark as Read on': '標為已讀的時機',
+    'More': '更多',
+    'Music I listen to': '我聽的音樂',
+    'NEW': '最新',
+    'Natural': '原始順序',
+    'New replies to your comments or stories will show up here.':
+        '你的留言或文章收到的新回覆將顯示在這裡。',
+    'Newest first': '最新優先',
+    'No': '否',
+    'No favorite comment.': '尚無收藏的留言。',
+    'No favorite story.': '尚無收藏的文章。',
+    'No more root level comment below.': '下方沒有更多頂層留言。',
+    'No pins here': '尚無釘選項目',
+    'No voting on your own post! (;｀O´)o': '不能為自己的貼文投票！(;｀O´)o',
+    'Noooice!': '太棒了！',
+    'Not logged in, no voting! (;｀O´)o': '未登入，無法投票！(;｀O´)o',
+    'Nothing found...': '未找到結果……',
+    'Nothing yet': '尚無內容',
+    'Notification on New Reply': '新回覆通知',
+    'Number of comments': '留言數量',
+    'OP': '原作者',
+    'Offline Mode': '離線模式',
+    'Offline mode activated.': '離線模式已開啟。',
+    'Offline mode deactivated.': '離線模式已關閉。',
+    'Okay': '好的',
+    'Oldest first': '最早優先',
+    'Open any Hacker News links in Hacki via the system share '
+            'menu':
+        '透過系統分享選單，可在 Hacki 中開啟任何 Hacker News 連結',
+    'Password': '密碼',
+    'Past day': '過去一天',
+    'Past month': '過去一個月',
+    'Past week': '過去一週',
+    'Past year': '過去一年',
+    'Persist Collapse State': '儲存收合狀態',
+    'Pick up where you left off': '繼續上次閱讀',
+    'Pin': '釘選',
+    'Pin a Thread': '釘選討論串',
+    'Pin to home screen': '釘選至首頁',
+    'Pinned Items on Hacker News': 'Hacker News 上的釘選項目',
+    'Pins': '釘選',
+    'Please describe how to reproduce the bug or what you did '
+            'before the bug occurred:':
+        '請說明如何重現此問題，或問題發生前你進行了哪些操作：',
+    'Please {dependencies} first.': '請先{dependencies}。',
+    'Points': '分數',
+    'Poll': '投票',
+    'Port': '連接埠',
+    'Possible parsing failure for item with id {itemId}...':
+        'ID 為 {itemId} 的項目可能解析失敗……',
+    'Post submitted.': '貼文已送出。',
+    'Posted by {author}': '由 {author} 發表',
+    'Posted by {author} {time}, {title}. {text}':
+        '{author} 於 {time} 發表，{title}。{text}',
+    'Preserve Collapse State': '保留收合狀態',
+    'Preview': '預覽',
+    'Privacy policy': '隱私政策',
+    'Proxy': '代理伺服器',
+    'Proxy is off.': '代理伺服器已關閉。',
+    'QR Code': 'QR 碼',
+    'QR code': 'QR 碼',
+    'Quit editing?': '要結束編輯嗎？',
+    'Rate Hacki : )': '給 Hacki 評分 : )',
+    'Rate limited ({statusCode}), fetching from API instead...':
+        '請求頻率受限（{statusCode}），改用 API 取得……',
+    'Rate limited ({statusCode})...': '請求頻率受限（{statusCode}）……',
+    'Read story marking is disabled.': '已關閉已讀文章標記。',
+    'Regular': '標準',
+    'Remove': '移除',
+    'Remove all favorites?': '刪除所有收藏？',
+    'Remove all pins?': '移除所有釘選？',
+    'Removed from Pins.': '已從釘選項目中移除。',
+    'Removed from favorites.': '已取消收藏。',
+    'Reorder {action}': '調整{action}的順序',
+    'Reply': '回覆',
+    'Replying to {author}': '正在回覆 {author}',
+    'Report issue': '報告問題',
+    'Reset Feature Discovery': '重設功能導覽',
+    'Reset Feedback Request': '重設回饋邀請',
+    'Reset Tips': '重設提示',
+    'Reset item actions': '重設項目操作',
+    'Restore Default Settings': '還原預設設定',
+    'Restore default settings?': '還原預設設定？',
+    'Rich Story Tile': '圖文文章卡片',
+    'Right': '右側',
+    'SHOW': '展示',
+    'Safari Reader': 'Safari 閱讀器',
+    'Save': '儲存',
+    'Save this story or comment thread to Pins on your home '
+            'screen.':
+        '將這篇文章或留言討論串加入首頁的釘選清單。',
+    'Save to album': '儲存到相簿',
+    'Scan this QR code using Hacki on the other device by '
+            'tapping on Import Favorites on Settings screen.':
+        '在另一台裝置上開啟 Hacki，點選設定中的「匯入收藏」，然後掃描這個 QR 碼。',
+    'Search': '搜尋',
+    'Search HN': '搜尋 HN',
+    'Search Hacker News': '搜尋 Hacker News',
+    'Search for comments in this thread.': '搜尋此討論串中的留言。',
+    'Search in Thread': '在討論串中搜尋',
+    'Search in this thread': '在此討論串中搜尋',
+    'Search in thread': '在討論串中搜尋',
+    'Search on HN': '在 HN 上搜尋',
+    'Secondary slide action': '次要滑動操作',
+    'See all pins': '檢視所有釘選項目',
+    'Settings': '設定',
+    'Share': '分享',
+    'Share as image': '分享為圖片',
+    'Shared from Hacki, an open-source Hacker News client.':
+        '分享自 Hacki，一款開放原始碼的 Hacker News 用戶端。',
+    'Shortcut': '快捷操作',
+    'Show Favicon': '顯示網站圖示',
+    'Show Metadata': '顯示文章資訊',
+    'Show Parent Story': '顯示所屬文章',
+    'Show Preview Image': '顯示預覽圖片',
+    'Show Rich Story Tile': '顯示圖文文章卡片',
+    'Show Shared from Hacki Banner': '顯示「分享自 Hacki」橫幅',
+    'Show URL': '顯示網址',
+    'Skip Buttons': '跳轉按鈕',
+    'Skip over Collapsed Comments': '跳過已收合的留言',
+    'Small': '小',
+    'Something went wrong...': '發生了一些問題……',
+    'Something went wrong...{face}': '發生了一些問題……{face}',
+    'Source code': '原始碼',
+    'Split View': '分割檢視',
+    'Stories or comments containing these keywords will be '
+            'hidden.':
+        '包含這些關鍵字的文章或留言將被隱藏。',
+    'Story': '文章',
+    'Submit': '送出',
+    'Submit?': '送出？',
+    'Submitted': '已發表',
+    'Swap leading and trailing panes': '交換前後側滑動面板',
+    'Swap slidable panes': '交換滑動面板',
+    'Swipe Gesture for Switching Tabs': '滑動切換分頁',
+    'Swipe left to view all ancestor comments.': '向左滑動可檢視所有上層留言。',
+    'Swipe right on a comment and tap the dots icon to search '
+            'for the poster within the thread or across HN':
+        '在留言上向右滑動並點選省略號圖示，可在討論串或整個 HN 中搜尋該作者',
+    'Swipe right on story title to vote or share': '在文章標題上向右滑動可投票或分享',
+    'Swipe right to reply, vote, and more.': '向右滑動可回覆、投票等。',
+    'Sync completed.': '同步完成。',
+    'Sync from Hacker News': '從 Hacker News 同步',
+    'System': '跟隨系統',
+    'System default (phone language)': '系統預設（手機語言）',
+    'TOP': '熱門',
+    'T_T Oops... Unable to parse the URL, please try again '
+            'later.':
+        'T_T 哎呀……無法解析網址，請稍後重試。',
+    'Tab order': '分頁順序',
+    'Take a quick tour to see what Hacki can do?': '要快速了解 Hacki 的功能嗎？',
+    'Tap Anywhere to Collapse': '點選任意位置即可收合',
+    'Tap anywhere inside to dismiss': '點選內部任意位置即可關閉',
+    'Tap anywhere on a comment to collapse it. Long press any '
+            'link to copy it.':
+        '點選留言的任意位置即可收合。長按任意連結即可複製。',
+    'Tap on story tile to view its comments.': '點選文章卡片可檢視留言。',
+    'Tap this button to go to the next root-level comment.\n\n'
+            'Long press to jump to the end of the thread.\n\nDrag to '
+            'move the button around.':
+        '點選這個按鈕可前往下一則頂層留言。\n\n長按可跳至討論串末尾。\n\n拖曳可調整按鈕的位置。',
+    'Tap this button to go to the previous root-level '
+            'comment.\n\nLong press to jump to the beginning of the '
+            'thread.\n\nDrag to move the button around.':
+        '點選這個按鈕可前往上一則頂層留言。\n\n長按可跳至討論串開頭。\n\n拖曳可調整按鈕的位置。',
+    'Tap to adjust thread appearance in Settings.': '點選可在設定中調整討論串外觀。',
+    'Text': '正文',
+    'Text Scaling': '文字縮放',
+    'Text preview on collapsed comment can be turned off in '
+            'settings':
+        '可以在設定中關閉已收合留言的文字預覽',
+    'Text scale factor: {label}': '文字縮放比例：{label}',
+    'Theme': '主題',
+    'This will not affect favorites saved in your Hacker News '
+            'account.':
+        '這不會影響你在 Hacker News 帳號中儲存的收藏。',
+    'Thread': '討論串',
+    'Thread Navigation': '討論串導覽',
+    'Time Machine': '時光機',
+    'Time for bed': '該睡覺了',
+    'Tips': '提示',
+    'Title': '標題',
+    'Too many requests (429), retry after {retryAfter}, '
+            'fetching from API instead...':
+        '請求過多（429），請在 {retryAfter} 後重試，正在改用 API 取得……',
+    'Total votes: {count}': '總票數：{count}',
+    'Trailing slide action': '後側滑動操作',
+    'True Dark Mode': '純黑深色模式',
+    'Turn on True Dark Mode in settings to use black background':
+        '在設定中開啟純黑深色模式可使用黑色背景',
+    'Unblock': '解除封鎖',
+    'Unblock this user?': '要解除封鎖這位使用者嗎？',
+    'Unfavorite': '取消收藏',
+    'Unpin': '取消釘選',
+    'Upvote': '贊成',
+    'Upvoted': '已贊成',
+    'Url': '網址',
+    'Use Custom Tabs': '使用自訂分頁',
+    'Use Proxy': '使用代理伺服器',
+    'Use lazy fetching to fetch only the root level comments': '使用按需載入可只取得頂層留言',
+    'User blocked!': '使用者已封鎖！',
+    'User unblocked!': '已解除封鎖使用者！',
+    'Username': '使用者名稱',
+    'View In Separate Thread': '在獨立討論串中檢視',
+    'View Parent': '檢視上層',
+    'View Profile': '檢視個人資料',
+    'View Root': '檢視最上層',
+    'View all comments': '檢視所有留言',
+    'View in Browser': '在瀏覽器中檢視',
+    'View thread': '檢視討論串',
+    'Vote canceled.': '投票已取消。',
+    'Vote submitted.': '投票已送出。',
+    'Web': '網頁',
+    'Web View Bottom Sheet': '底部網頁面板',
+    'Web page not available.': '無法顯示網頁。',
+    'Welcome to Hacki!': '歡迎使用 Hacki！',
+    "What's beyond the universe?": '宇宙之外是什麼？',
+    'When you find yourself too deep in a thread, you can '
+            'swipe left on a comment to see all its ancestors '
+            'including the root story (or comment).':
+        '在討論串中閱讀到較深層級時，可在留言上向左滑動，檢視其所有上層留言及最上層文章（或頂層留言）。',
+    'Wikipedia': '維基百科',
+    'Wiktionary': '維基詞典',
+    'Would you like to leave a review?': '願意留下評價嗎？',
+    'Would you like to share some feedback?': '願意分享一些回饋嗎？',
+    'XLarge': '特大',
+    'XXLarge': '超大',
+    'Yes': '是',
+    'You are a dev now.': '你現在是開發者了。',
+    'You are currently in offline mode.': '你目前處於離線模式。',
+    'You are currently in offline mode. Exit to fetch latest '
+            'stories.':
+        '你目前處於離線模式。請結束離線模式以取得最新文章。',
+    'You can select text in the comment before tapping on '
+            'Share button and the text will be highlighted in the '
+            'resulting screenshot.':
+        '點選分享按鈕前，可以先選取留言中的文字，分享的截圖就會醒目標示所選的文字。',
+    "You can't downvote because you are karmaly broke.":
+        '你的 karma 點數不足，無法投反對票。',
+    "You don't have any favorite item.": '你還沒有收藏任何項目。',
+    'You have a new reply! {face}': '你收到了一則新回覆！{face}',
+    'You need to log in first.': '請先登入。',
+    'Your existing settings will be wiped out.': '現有設定將被清除。',
+    'Your favorite stories will show up here.\nThey will be '
+            'synced to your Hacker News account if you are logged in.':
+        '收藏的文章將顯示在這裡。\n登入後，它們會同步到你的 Hacker News 帳號。',
+    'Your latest 50 visited stories will show up here.': '最近瀏覽的 50 篇文章將顯示在這裡。',
+    'Your past comments and stories will show up here.': '你過去發表的留言和文章將顯示在這裡。',
+    'blocked': '已封鎖',
+    'by OP': '原作者',
+    'by me': '我發表的',
+    'by {author} {time}': '{author} 於 {time} 發表',
+    'close': '關閉',
+    'dead': '已失效',
+    'deleted': '已刪除',
+    'disable {preference}': '關閉「{preference}」',
+    "display story's URL in a draggable bottom sheet. "
+            '(experimental)':
+        '在可拖曳的底部面板中顯示文章的網址。（實驗性功能）',
+    'empty': '空',
+    'enable split view on large screen. Relaunch the app to '
+            'see effect.':
+        '在大螢幕上啟用分割檢視。重新啟動 App 後生效。',
+    'enable swipe gesture for switching between tabs. If '
+            'enabled, long press on Story tile to trigger the action '
+            'menu and double tap to open the URL (if rich tile is '
+            'disabled).':
+        '啟用滑動手勢來切換分頁。開啟後，長按文章卡片可開啟操作選單；若圖文卡片已關閉，點兩下即可開啟網址。',
+    'enable {preference}': '開啟「{preference}」',
+    'enter reader mode in Safari directly when it is available.':
+        '在可用時直接進入 Safari 閱讀器模式。',
+    'exact match': '完全比對',
+    'expand': '展開',
+    'experimental.': '實驗性功能。',
+    'get everybody moving.': '讓大家動起來。',
+    'grey out stories you have read.': '將你已閱讀的文章顯示為灰色。',
+    'hidden': '已隱藏',
+    'highlight new comments since your last visit.': '醒目標示自上次瀏覽後新增的留言。',
+    'if disabled, tap on the top of comment tile to collapse.':
+        '關閉後，點選留言卡片頂部才能收合。',
+    'just now': '剛剛',
+    'keep the back and forward buttons together with the skip '
+            'buttons. If disabled, they can be dragged around on their '
+            'own.':
+        '將後退和前進按鈕與跳轉按鈕放在一起。關閉後，可以分別拖曳它們。',
+    'loading failed.': '載入失敗。',
+    'more space for more text on rich story tile.': '為圖文文章卡片中的文字提供更多空間。',
+    'new': '新',
+    'newest first': '最新優先',
+    'no comment yet': '尚無留言',
+    'no comment yet.': '尚無留言。',
+    'no preview text for collapsed comments.': '不顯示已收合留言的預覽文字。',
+    'or': '或',
+    'persist collapse state of comments upon leaving the app.':
+        '離開 App後仍保留留言的收合狀態。',
+    'preserve collapse state of comments upon leaving a thread.':
+        '離開討論串後仍保留留言的收合狀態。',
+    'quote': '引用',
+    'real dark.': '真正的黑色。',
+    'reset': '重設',
+    'scrolling past': '捲動經過',
+    'scrolling past or tapping': '捲動經過或點選',
+    'send': '傳送',
+    'show URL on story tile.': '在文章卡片上顯示網址。',
+    'show divider between story tiles.': '在文章卡片之間顯示分隔線。',
+    'show favicon on simple story tile.': '在簡潔文章卡片上顯示網站圖示。',
+    'show floating buttons on the thread screen to go back or '
+            'forward between the positions you jumped from.':
+        '在討論串頁面顯示浮動按鈕，以在曾跳轉的位置之間後退或前進。',
+    'show floating buttons on the thread screen to navigate to '
+            'the previous or next root comment.':
+        '在討論串畫面顯示浮動按鈕，用來跳至上一則或下一則頂層留言。',
+    'show index on story tile.': '在文章卡片上顯示序號。',
+    'show number of comments and post date on story tile.': '在文章卡片上顯示留言數和發表日期。',
+    'show preview image on rich story tile.': '在圖文文章卡片上顯示預覽圖片。',
+    'show web preview on story tile.': '在文章卡片上顯示網頁預覽。',
+    'skip over collapsed comments during navigation.': '導覽時跳過已收合的留言。',
+    'so you can get stuff done.': '讓你有時間去做其他事情。',
+    'swipe gesture only': '僅滑動手勢',
+    'swipe left on story tile or tap on the trash can icon to '
+            'hide the story instead of marking it gray.':
+        '在文章卡片上向左滑動或點選垃圾桶圖示時，隱藏文章，而不只是將其顯示為灰色。',
+    'system default': '系統預設',
+    'tapping': '點選',
+    'use Custom tabs for URLs. If disabled, default browser is '
+            'used instead.':
+        '使用自訂分頁開啟網址。關閉後將使用預設瀏覽器。',
+    'wallpaper colors.': '使用桌布中的顏色。',
+    '{count, plural, =1{1 new comment fetched.} other{{count} '
+            'new comments fetched.}}':
+        '{count, plural, other{已取得 {count} 則新留言。}}',
+    '{count, plural, one{1 day ago} other{{count} days ago}}':
+        '{count, plural, other{{count} 天前}}',
+    '{count, plural, one{1 hour ago} other{{count} hours ago}}':
+        '{count, plural, other{{count} 小時前}}',
+    '{count, plural, one{1 minute ago} other{{count} minutes '
+            'ago}}':
+        '{count, plural, other{{count} 分鐘前}}',
+    '{count, plural, one{1 month ago} other{{count} months '
+            'ago}}':
+        '{count, plural, other{{count} 個月前}}',
+    '{count, plural, one{1 second ago} other{{count} seconds '
+            'ago}}':
+        '{count, plural, other{{count} 秒前}}',
+    '{count, plural, one{1 story downloaded.} other{{count} '
+            'stories downloaded.}}':
+        '{count, plural, other{已下載 {count} 篇文章。}}',
+    '{count, plural, one{1 year ago} other{{count} years ago}}':
+        '{count, plural, other{{count} 年前}}',
+    '{count, plural, one{{count} Pin} other{{count} Pins}}':
+        '{count, plural, other{{count} 個釘選項目}}',
+    '{count, plural, one{{count} reply} other{{count} replies}}':
+        '{count, plural, other{{count} 則回覆}}',
+    '{count, plural, one{{count} result} other{{count} '
+            'results}}':
+        '{count, plural, other{{count} 筆結果}}',
+    '{count, plural, one{{count} vote} other{{count} votes}}':
+        '{count, plural, other{{count} 票}}',
+    '{count} hr ago': '{count} 小時前',
+    '{count} min ago': '{count} 分鐘前',
+    '{count} sec ago': '{count} 秒前',
+    '{karma} karma, created on {date}': '{karma} karma，於 {date} 註冊',
+    '{newCount, plural, =0 {collapsed ({hiddenCount})} other '
+            '{collapsed ({hiddenCount} + {newCount} new)}}':
+        '{newCount, plural, =0{已收合（{hiddenCount}）} '
+        'other{已收合（{hiddenCount} + {newCount} 則新留言）}}',
+    '{operator} {count, plural, one{{count} comment} '
+            'other{{count} comments}}':
+        '{operator} {count, plural, other{{count} 則留言}}',
+    '{operator} {count, plural, one{{count} point} '
+            'other{{count} points}}':
+        '{operator} {count, plural, other{{count} 分}}',
+    '{previous} and {next}': '{previous}，並{next}',
+    '{score, plural, one{1 point} other{{score} points}} '
+            '{comments, plural, one{1 comment} other{{comments} '
+            'comments}} {time}':
+        '{score, plural, other{{score} 分}} {comments, plural, '
+        'other{{comments} 則留言}} {time}',
+    '{score, plural, one{1 pt} other{{score} pts}} / '
+            '{comments, plural, one{1 cmt} other{{comments} cmts}} / '
+            '{author} / {time}':
+        '{score, plural, other{{score} 分}} / {comments, plural, '
+        'other{{comments} 則留言}} / {author} / {time}',
+    '{score} karma, {count, plural, one{{count} comment} '
+            'other{{count} comments}}':
+        '{score} karma，{count, plural, other{{count} 則留言}}',
+    '{time} from {author}:': '{time}，來自 {author}：',
+    '{title}, at {url}, by {author} {time}. This story has '
+            '{score, plural, one{1 point} other{{score} points}} and '
+            '{comments, plural, one{1 comment} other{{comments} '
+            'comments}}.':
+        '{title}，網址為 {url}，由 {author} 於 {time} 發表。這篇文章有 {score, '
+        'plural, other{{score} 分}}及 {comments, plural, '
+        'other{{comments} 則留言}}。',
+    '− 1 year': '− 一年',
+    '− 30 days': '− 30 天',
+    '− day': '− 一天',
+    '− week': '− 一週',
   },
 };

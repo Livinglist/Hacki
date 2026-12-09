@@ -75,6 +75,30 @@ void main() {
     },
   );
 
+  test('requests Traditional Chinese for the regional catalog code', () async {
+    final OpenAiTranslator translator = OpenAiTranslator(
+      apiKey: _key,
+      client: MockClient((http.Request request) async {
+        final List<dynamic> messages =
+            _decode(request.body)['messages'] as List<dynamic>;
+        final String instructions =
+            (messages.first as Map<String, dynamic>)['content'] as String;
+        expect(instructions, contains('Traditional Chinese'));
+        expect(instructions, contains('locale zh_TW'));
+        return _response(<String, String>{'Language': '語言'});
+      }),
+    );
+    addTearDown(translator.close);
+
+    expect(
+      await translator.translate(
+        language: 'zh_TW',
+        sources: <String>['Language'],
+      ),
+      <String, String>{'Language': '語言'},
+    );
+  });
+
   test('preserves literal whitespace and line breaks', () async {
     const String source = ' I agree to \n';
     final OpenAiTranslator translator = OpenAiTranslator(

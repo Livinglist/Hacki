@@ -365,6 +365,8 @@ class HackiApp extends StatelessWidget {
                                       state.languageCode,
                                     ),
                                     supportedLocales: L10n.supportedLocales,
+                                    localeListResolutionCallback:
+                                        L10n.localeListResolutionCallback,
                                     localizationsDelegates:
                                         L10n.localizationsDelegates,
                                     debugShowCheckedModeBanner: false,

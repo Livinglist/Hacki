@@ -62,6 +62,7 @@ void main() {
         MaterialApp(
           locale: const Locale('en'),
           supportedLocales: L10n.supportedLocales,
+          localeListResolutionCallback: L10n.localeListResolutionCallback,
           localizationsDelegates: L10n.localizationsDelegates,
           builder: (BuildContext context, Widget? child) =>
               ValueListenableBuilder<int>(
@@ -156,6 +157,7 @@ Widget _app(ValueNotifier<Locale?> locale, Widget child) =>
       builder: (BuildContext context, Locale? value, Widget? _) => MaterialApp(
         locale: value,
         supportedLocales: L10n.supportedLocales,
+        localeListResolutionCallback: L10n.localeListResolutionCallback,
         localizationsDelegates: L10n.localizationsDelegates,
         builder: (BuildContext context, Widget? child) =>
             LocaleListener(child: child!),
