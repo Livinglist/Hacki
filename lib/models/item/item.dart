@@ -76,9 +76,7 @@ class Item extends Equatable {
   final bool deleted;
   final bool dead;
 
-  /// Whether or not the item should be hidden.
-  /// true if any of filter keywords set by user presents in [text]
-  /// or [title].
+  /// Whether the item matches a keyword filter or a story domain filter.
   final bool hidden;
 
   final String by;

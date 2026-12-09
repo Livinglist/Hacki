@@ -456,6 +456,10 @@ class _SettingsViewState extends State<SettingsView>
               const LanguageSettings(),
               const Divider(),
               ListTile(
+                title: Text('Filter Domains'.i18n),
+                onTap: onFilterDomainsTapped,
+              ),
+              ListTile(
                 title: Text('Filter Keywords'.i18n),
                 onTap: onFilterKeywordsTapped,
               ),
@@ -978,6 +982,17 @@ class _SettingsViewState extends State<SettingsView>
     } catch (error, stackTrace) {
       logError(error, stackTrace: stackTrace);
     }
+  }
+
+  void onFilterDomainsTapped() {
+    final FilterCubit filterCubit = context.read<FilterCubit>();
+    showDialog<void>(
+      context: context,
+      builder: (BuildContext context) => BlocProvider<FilterCubit>.value(
+        value: filterCubit,
+        child: const FilterDomainsDialog(),
+      ),
+    );
   }
 
   void onFilterKeywordsTapped() {

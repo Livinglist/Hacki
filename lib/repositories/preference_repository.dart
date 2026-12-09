@@ -21,6 +21,7 @@ class PreferenceRepository with Loggable {
   static const String _passwordKey = 'password';
   static const String _blocklistKey = 'blocklist';
   static const String _filterKeywordsKey = 'filterKeywords';
+  static const String _filterDomainsKey = 'filterDomains';
   static const String _pinnedItemsIdsKey = 'pinnedStoriesIds';
   static const String _unreadCommentsIdsKey = 'unreadCommentsIds';
   static const String _lastReadStoryIdKey = 'lastReadStoryId';
@@ -325,6 +326,16 @@ class PreferenceRepository with Loggable {
   Future<void> updateFilterKeywords(List<String> keywords) async {
     final SharedPreferences prefs = await _prefs;
     await prefs.setStringList(_filterKeywordsKey, keywords);
+  }
+
+  Future<List<String>> get filterDomains async => _prefs.then(
+    (SharedPreferences prefs) =>
+        prefs.getStringList(_filterDomainsKey) ?? <String>[],
+  );
+
+  Future<void> updateFilterDomains(List<String> domains) async {
+    final SharedPreferences prefs = await _prefs;
+    await prefs.setStringList(_filterDomainsKey, domains);
   }
 
   //#endregion

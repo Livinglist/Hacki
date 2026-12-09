@@ -338,12 +338,14 @@ class StoriesBloc extends Bloc<StoriesEvent, StoriesState> with Loggable {
       return;
     }
     final bool hasRead = await _historyRepository.hasRead(story.id);
-    final bool hidden = _filterCubit.state.keywords.any((String keyword) {
-      // Match word only.
-      final RegExp regExp = RegExp('\\b($keyword)\\b');
-      return regExp.hasMatch(story.title.toLowerCase()) ||
-          regExp.hasMatch(story.text.toLowerCase());
-    });
+    final bool hidden =
+        _filterCubit.state.filtersUrl(story.url) ||
+        _filterCubit.state.keywords.any((String keyword) {
+          // Match word only.
+          final RegExp regExp = RegExp('\\b($keyword)\\b');
+          return regExp.hasMatch(story.title.toLowerCase()) ||
+              regExp.hasMatch(story.text.toLowerCase());
+        });
 
     emit(
       state.copyWithStoryAdded(
