@@ -414,7 +414,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Sync completed.': 'Synchronisierung abgeschlossen.',
     'Sync from Hacker News': 'Mit Hacker News synchronisieren',
     'System': 'System',
-    'System default (phone language)': 'Systemstandard (Telefonsprache)',
+    'System default': 'Systemstandard',
     'TOP': 'TOP',
     'T_T Oops... Unable to parse the URL, please try again '
             'later.':
@@ -1138,7 +1138,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Sync completed.': 'Sync completed.',
     'Sync from Hacker News': 'Sync from Hacker News',
     'System': 'System',
-    'System default (phone language)': 'System default (phone language)',
+    'System default': 'System default',
     'TOP': 'TOP',
     'T_T Oops... Unable to parse the URL, please try again '
             'later.':
@@ -1844,8 +1844,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Sync completed.': 'Sincronización completada.',
     'Sync from Hacker News': 'Sincronizar desde Hacker News',
     'System': 'Sistema',
-    'System default (phone language)':
-        'Predeterminado del sistema (idioma del teléfono)',
+    'System default': 'Predeterminado del sistema',
     'TOP': 'PRINCIPALES',
     'T_T Oops... Unable to parse the URL, please try again '
             'later.':
@@ -2582,8 +2581,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Sync completed.': 'Synchronisation terminée.',
     'Sync from Hacker News': 'Synchroniser depuis Hacker News',
     'System': 'Système',
-    'System default (phone language)':
-        'Langue du système (langue du téléphone)',
+    'System default': 'Par défaut du système',
     'TOP': 'À LA UNE',
     'T_T Oops... Unable to parse the URL, please try again '
             'later.':
@@ -3308,7 +3306,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Sync completed.': 'सिंक पूरा हुआ।',
     'Sync from Hacker News': 'Hacker News से सिंक करें',
     'System': 'सिस्टम',
-    'System default (phone language)': 'सिस्टम डिफ़ॉल्ट (फ़ोन की भाषा)',
+    'System default': 'सिस्टम डिफ़ॉल्ट',
     'TOP': 'शीर्ष',
     'T_T Oops... Unable to parse the URL, please try again '
             'later.':
@@ -3982,7 +3980,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Sync completed.': '同期が完了しました。',
     'Sync from Hacker News': 'Hacker News から同期',
     'System': 'システムに合わせる',
-    'System default (phone language)': 'システムの既定値（端末の言語）',
+    'System default': 'システムの既定値',
     'TOP': '人気',
     'T_T Oops... Unable to parse the URL, please try again '
             'later.':
@@ -4612,7 +4610,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Sync completed.': '동기화가 완료되었습니다.',
     'Sync from Hacker News': 'Hacker News에서 동기화',
     'System': '시스템',
-    'System default (phone language)': '시스템 기본값 (휴대전화 언어)',
+    'System default': '시스템 기본값',
     'TOP': '인기',
     'T_T Oops... Unable to parse the URL, please try again '
             'later.':
@@ -5287,7 +5285,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Sync completed.': 'Sincronização concluída.',
     'Sync from Hacker News': 'Sincronizar com o Hacker News',
     'System': 'Sistema',
-    'System default (phone language)': 'Padrão do sistema (idioma do telefone)',
+    'System default': 'Padrão do sistema',
     'TOP': 'DESTAQUES',
     'T_T Oops... Unable to parse the URL, please try again '
             'later.':
@@ -5964,7 +5962,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Sync completed.': '同步完成。',
     'Sync from Hacker News': '从 Hacker News 同步',
     'System': '跟随系统',
-    'System default (phone language)': '系统默认（手机语言）',
+    'System default': '系统默认',
     'TOP': '热门',
     'T_T Oops... Unable to parse the URL, please try again '
             'later.':
@@ -6569,7 +6567,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Sync completed.': '同步完成。',
     'Sync from Hacker News': '從 Hacker News 同步',
     'System': '跟隨系統',
-    'System default (phone language)': '系統預設（手機語言）',
+    'System default': '系統預設',
     'TOP': '熱門',
     'T_T Oops... Unable to parse the URL, please try again '
             'later.':

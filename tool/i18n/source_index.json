@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "revision": "b39b1ee193b2128378483e9049a03a27a0f0b7ec",
+  "revision": "9b11084196c6feb8f2350b9e32491343705b4c27",
   "files": {
     "lib/config/constants.dart": [
       "Added to Pins.",
@@ -567,7 +567,7 @@
     ],
     "lib/screens/settings/widgets/language_settings.dart": [
       "Language",
-      "System default (phone language)"
+      "System default"
     ],
     "lib/screens/settings/widgets/offline_list_tile.dart": [
       "Cancel",

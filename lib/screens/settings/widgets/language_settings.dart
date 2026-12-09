@@ -21,7 +21,7 @@ class LanguageSettings extends StatelessWidget {
             ? ''
             : state.languageCode;
         final Map<String, String> languages = <String, String>{
-          '': 'System default (phone language)'.i18n,
+          '': 'System default'.i18n,
           ...L10n.languageNames,
         };
         final ColorScheme colorScheme = Theme.of(context).colorScheme;
@@ -48,11 +48,6 @@ class LanguageSettings extends StatelessWidget {
                             language.value,
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              color: language.key == languageCode
-                                  ? colorScheme.primary
-                                  : null,
-                            ),
                           ),
                         ),
                   )
@@ -62,7 +57,7 @@ class LanguageSettings extends StatelessWidget {
                   languages[languageCode]!,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(color: colorScheme.primary),
+                  style: TextStyle(color: colorScheme.onSurface),
                 ),
               ),
             ),

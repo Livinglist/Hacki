@@ -220,7 +220,7 @@ void main() {
       tester.binding.platformDispatcher.localesTestValue = <Locale>[
         const Locale.fromSubtags(languageCode: 'zh', scriptCode: 'Hant'),
       ];
-      await select('System default (phone language)'.i18n);
+      await select('System default'.i18n);
       expect(cubit.state.languageCode, isEmpty);
       expect(L10n.current.localeName, 'zh_TW');
       expect(find.text('語言'), findsOneWidget);
@@ -289,9 +289,7 @@ void main() {
       find.byKey(const ValueKey<String>('settings-language-dropdown')),
     );
     await tester.pumpAndSettle();
-    final Finder systemOption = find
-        .text('System default (phone language)'.i18n)
-        .last;
+    final Finder systemOption = find.text('System default'.i18n).last;
     await tester.ensureVisible(systemOption);
     await tester.pumpAndSettle();
     await tester.tap(systemOption);

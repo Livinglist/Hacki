@@ -221,7 +221,7 @@ void main() {
       const Locale('ja'),
     ];
     addTearDown(tester.binding.platformDispatcher.clearLocalesTestValue);
-    await selectLanguage(tester, 'System default (phone language)'.i18n);
+    await selectLanguage(tester, 'System default'.i18n);
     expect(preferences.state.languageCode, isEmpty);
     expect(L10n.current.localeName, 'ja');
     expectAllSelections(tester);
