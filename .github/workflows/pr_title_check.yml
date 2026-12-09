@@ -1,0 +1,52 @@
+name: PR Title Check
+
+on:
+  pull_request:
+    # Recheck title edits without requiring a new commit. Also cover new PRs,
+    # reopened PRs, new commits, and drafts becoming ready for review.
+    types: [opened, edited, reopened, synchronize, ready_for_review]
+
+# Validation uses event metadata only; no repository access or API token is needed.
+permissions: {}
+
+concurrency:
+  # A title edit or new commit makes an older check for this PR obsolete.
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  pr_title_check:
+    name: Check PR title
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    steps:
+      # No checkout is needed because validation never reads PR code.
+      - name: Validate PR title
+        env:
+          # Pass user-controlled text as data, never as executable script content.
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          python3 - <<'PY'
+          import os
+          import re
+          import sys
+
+          title = os.environ["PR_TITLE"]
+          # Require a lowercase type, an optional lowercase scope, and exactly
+          # one space after the colon. The description must be nonempty,
+          # single-line, and free of leading or trailing whitespace.
+          pattern = r"[a-z]+(?:\([a-z0-9][a-z0-9._/-]*\))?: \S(?:[^\r\n]*\S)?"
+          # Description capitalization remains guidance so proper names such
+          # as Flutter are accepted without maintaining a list of exceptions.
+          if not re.fullmatch(pattern, title):
+              print("::error::Use <type>: <short description> or <type>(<scope>): <short description>, with a lowercase type and scope and no surrounding whitespace. Examples: fix: preserve scroll position; chore(flutter): bump Flutter version.")
+              sys.exit(1)
+
+          # GitHub adds the PR number when merging; reject both common suffix
+          # forms while allowing issue references within the description.
+          if re.search(r"\s+(?:\(#\d+\)|#\d+)$", title):
+              print("::error::Do not append a PR number to the title; GitHub adds it when merging.")
+              sys.exit(1)
+
+          print("PR title follows the repository convention.")
+          PY
