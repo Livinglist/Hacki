@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hacki/cubits/cubits.dart';
+import 'package:hacki/l10n/l10n.dart';
 import 'package:hacki/models/item/comment.dart';
 import 'package:hacki/styles/styles.dart';
 import 'package:hacki/utils/utils.dart';
@@ -12,6 +13,7 @@ class LazyFetchLoadButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    L10n.watch(context);
     return Center(
       child: Padding(
         padding: const EdgeInsets.symmetric(
@@ -35,7 +37,11 @@ class LazyFetchLoadButton extends StatelessWidget {
                       size: Dimens.pt28,
                     ),
                     Text(
-                      '''${comment.kids.length} ${comment.kids.length > 1 ? 'replies' : 'reply'}''',
+                      '{count, plural, one{{count} reply} '
+                              'other{{count} replies}}'
+                          .i18nWith(<String, Object>{
+                            'count': comment.kids.length,
+                          }),
                       textAlign: TextAlign.center,
                     ),
                   ],

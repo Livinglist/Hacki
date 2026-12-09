@@ -1,5 +1,6 @@
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hacki/l10n/l10n.dart';
 import 'package:hacki/models/models.dart'
     show CommentsNumberFilter, NumericCondition;
 import 'package:hacki/screens/widgets/widgets.dart';
@@ -19,6 +20,7 @@ class NumberOfCommentsFilterChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    L10n.watch(context);
     return CustomChip(
       onSelected: (_) async {
         final CommentsNumberFilter? filter = await onChipTapped(context);
@@ -26,8 +28,13 @@ class NumberOfCommentsFilterChip extends StatelessWidget {
       },
       selected: filter != null,
       label: filter == null
-          ? 'num_cmt'
-          : '${filter!.condition.operator} ${filter!.commentsNumber} comments',
+          ? 'Number of comments'.i18n
+          : '{operator} {count, plural, one{{count} comment} '
+                    'other{{count} comments}}'
+                .i18nWith(<String, Object>{
+                  'operator': filter!.condition.operator,
+                  'count': filter!.commentsNumber,
+                }),
     );
   }
 
@@ -37,6 +44,7 @@ class NumberOfCommentsFilterChip extends StatelessWidget {
           context: context,
           barrierDismissible: false,
           builder: (BuildContext context) {
+            L10n.watch(context);
             return _NumberOfCommentsDialog(filter: filter);
           },
         );
@@ -71,6 +79,7 @@ class _NumberOfCommentsDialogState extends State<_NumberOfCommentsDialog> {
 
   @override
   Widget build(BuildContext context) {
+    L10n.watch(context);
     return SimpleDialog(
       children: <Widget>[
         Padding(
@@ -101,7 +110,7 @@ class _NumberOfCommentsDialogState extends State<_NumberOfCommentsDialog> {
             cursorColor: Theme.of(context).colorScheme.primary,
             keyboardType: TextInputType.number,
             autocorrect: false,
-            decoration: const InputDecoration(hintText: 'Number of comments'),
+            decoration: InputDecoration(hintText: 'Number of comments'.i18n),
             inputFormatters: <TextInputFormatter>[
               FilteringTextInputFormatter.digitsOnly,
             ],
@@ -115,11 +124,11 @@ class _NumberOfCommentsDialogState extends State<_NumberOfCommentsDialog> {
             children: <Widget>[
               TextButton(
                 onPressed: () => context.pop(widget.filter),
-                child: const Text('Cancel'),
+                child: Text('Cancel'.i18n),
               ),
               TextButton(
                 onPressed: () => context.pop(),
-                child: const Text('Remove'),
+                child: Text('Remove'.i18n),
               ),
               SizedBoxes.pt6,
               ElevatedButton(
@@ -134,7 +143,7 @@ class _NumberOfCommentsDialogState extends State<_NumberOfCommentsDialog> {
                   );
                   context.pop(filter);
                 },
-                child: const Text('Confirm'),
+                child: Text('Confirm'.i18n),
               ),
             ],
           ),

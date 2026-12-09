@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hacki/cubits/cubits.dart';
+import 'package:hacki/l10n/l10n.dart';
 import 'package:hacki/models/models.dart';
 import 'package:hacki/styles/styles.dart';
 import 'package:hacki/utils/utils.dart';
@@ -18,17 +19,19 @@ class _TabBarSettingsState extends State<TabBarSettings> {
 
   @override
   Widget build(BuildContext context) {
+    L10n.watch(context);
     return Column(
       children: <Widget>[
-        const Row(
+        Row(
           children: <Widget>[
-            SizedBox(width: Dimens.pt16),
-            Text('Default tab bar'),
-            Spacer(),
+            const SizedBox(width: Dimens.pt16),
+            Text('Default tab bar'.i18n),
+            const Spacer(),
           ],
         ),
         BlocBuilder<TabCubit, TabState>(
           builder: (BuildContext context, TabState state) {
+            L10n.watch(context);
             return Center(
               child: SizedBox(
                 height: height,

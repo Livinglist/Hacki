@@ -4,6 +4,7 @@ import 'package:hacki/blocs/auth/auth_bloc.dart';
 import 'package:hacki/config/constants.dart';
 import 'package:hacki/cubits/cubits.dart';
 import 'package:hacki/extensions/extensions.dart';
+import 'package:hacki/l10n/l10n.dart';
 import 'package:hacki/models/models.dart';
 import 'package:hacki/styles/styles.dart';
 import 'package:hacki/utils/utils.dart';
@@ -19,8 +20,10 @@ class PollView extends StatefulWidget {
 class _PollViewState extends State<PollView> with ItemActionMixin {
   @override
   Widget build(BuildContext context) {
+    L10n.watch(context);
     return BlocBuilder<PollCubit, PollState>(
       builder: (BuildContext context, PollState state) {
+        L10n.watch(context);
         return Column(
           children: <Widget>[
             if (state.status == Status.inProgress) ...<Widget>[
@@ -31,7 +34,9 @@ class _PollViewState extends State<PollView> with ItemActionMixin {
                 children: <Widget>[
                   const SizedBox(width: Dimens.pt24),
                   Text(
-                    'Total votes: ${state.totalVotes}',
+                    'Total votes: {count}'.i18nWith(<String, Object>{
+                      'count': state.totalVotes,
+                    }),
                     style: const TextStyle(fontSize: TextDimens.pt14),
                   ),
                 ],
@@ -66,7 +71,7 @@ class _PollViewState extends State<PollView> with ItemActionMixin {
                           content: SnackBarMessages.notLoggedInNoVoting,
                           persist: false,
                           action: onLoginTapped,
-                          label: 'Log in',
+                          label: 'Log in'.i18n,
                         );
                       } else if (voteState.status ==
                           VoteStatus.failureBeHumble) {
@@ -76,6 +81,7 @@ class _PollViewState extends State<PollView> with ItemActionMixin {
                       }
                     },
                     builder: (BuildContext context, VoteState voteState) {
+                      L10n.watch(context);
                       return Padding(
                         padding: const EdgeInsets.only(
                           left: Dimens.pt12,
@@ -103,7 +109,11 @@ class _PollViewState extends State<PollView> with ItemActionMixin {
                                 children: <Widget>[
                                   Text(option.text),
                                   Text(
-                                    '''${option.score} vote${option.score > 1 ? 's' : ''}''',
+                                    '{count, plural, one{{count} '
+                                            'vote} other{{count} votes}}'
+                                        .i18nWith(<String, Object>{
+                                          'count': option.score,
+                                        }),
                                     style: const TextStyle(
                                       color: Palette.grey,
                                       fontSize: TextDimens.pt12,

@@ -4,6 +4,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter_fadein/flutter_fadein.dart';
 import 'package:hacki/config/constants.dart';
 import 'package:hacki/extensions/extensions.dart';
+import 'package:hacki/l10n/l10n.dart';
 import 'package:hacki/models/models.dart';
 import 'package:hacki/screens/widgets/link_preview/image_wrapped_text.dart';
 import 'package:hacki/screens/widgets/link_preview/link_view.dart';
@@ -116,16 +117,10 @@ class LinkPreview extends StatefulWidget {
 
 class _LinkPreviewState extends State<LinkPreview> {
   InfoBase? _info;
-  String? _errorTitle;
-  String? _errorBody;
   bool _loading = false;
 
   @override
   void initState() {
-    _errorTitle = widget.errorTitle ?? Constants.errorMessage;
-    _errorBody =
-        widget.errorBody ??
-        'T_T Oops... Unable to parse the url, please try again later.';
     _loading = true;
     _getInfo();
 
@@ -191,6 +186,7 @@ class _LinkPreviewState extends State<LinkPreview> {
         return LayoutBuilder(
           key: ValueKey<int>(widget.story.id),
           builder: (BuildContext context, BoxConstraints constraints) {
+            L10n.watch(context);
             final double availableWidth = constraints.maxWidth;
 
             return SizedBox(
@@ -229,7 +225,7 @@ class _LinkPreviewState extends State<LinkPreview> {
         url: widget.link,
         readableUrl: widget.story.readableUrl,
         title: widget.story.title,
-        description: desc ?? title ?? 'no comment yet.',
+        description: desc ?? title ?? 'no comment yet.'.i18n,
         imageUri: imageUri,
         iconUri: iconUri,
         imagePath: Constants.hackerNewsLogoPath,
@@ -249,6 +245,7 @@ class _LinkPreviewState extends State<LinkPreview> {
 
   @override
   Widget build(BuildContext context) {
+    L10n.watch(context);
     final Widget loadingWidget =
         widget.placeholderWidget ??
         Container(
@@ -261,7 +258,7 @@ class _LinkPreviewState extends State<LinkPreview> {
             color: Palette.grey[200],
           ),
           alignment: Alignment.center,
-          child: const Text('Fetching data...'),
+          child: Text('Fetching data...'.i18n),
         );
 
     Widget loadedWidget;
@@ -270,17 +267,24 @@ class _LinkPreviewState extends State<LinkPreview> {
     loadedWidget = _info == null
         ? _buildLinkContainer(
             context.storyTileHeight,
-            title: _errorTitle,
-            desc: _errorBody,
+            title: widget.errorTitle ?? Constants.errorMessage,
+            desc:
+                widget.errorBody ??
+                'T_T Oops... Unable to parse the URL, '
+                        'please try again later.'
+                    .i18n,
             imageUri: null,
             iconUri: null,
           )
         : _buildLinkContainer(
             context.storyTileHeight,
-            title: _errorTitle,
+            title: widget.errorTitle ?? Constants.errorMessage,
             desc: WebAnalyzer.isNotEmpty(info!.description)
                 ? info.description
-                : _errorBody,
+                : widget.errorBody ??
+                      'T_T Oops... Unable to parse the '
+                              'URL, please try again later.'
+                          .i18n,
             imageUri: widget.shouldShowMultimedia ? info.image : null,
             iconUri: widget.shouldShowMultimedia ? info.icon : null,
           );

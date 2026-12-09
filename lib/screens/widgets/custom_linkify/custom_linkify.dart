@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hacki/config/router.dart';
 import 'package:hacki/cubits/cubits.dart';
 import 'package:hacki/extensions/context_extension.dart';
+import 'package:hacki/l10n/l10n.dart';
 import 'package:hacki/models/models.dart';
 import 'package:hacki/screens/widgets/custom_linkify/linkifiers/linkifiers.dart';
 import 'package:hacki/styles/palette.dart';
@@ -105,6 +106,7 @@ class Linkify extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    L10n.watch(context);
     final List<LinkifyElement> elements = linkify(
       text,
       options: options,
@@ -287,6 +289,7 @@ class SelectableLinkify extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    L10n.watch(context);
     final List<LinkifyElement> elements = LinkifierUtils.linkify(text);
     return SelectableText.rich(
       buildTextSpan(
@@ -380,7 +383,7 @@ TextSpan buildTextSpan(
                   Clipboard.setData(ClipboardData(text: url)).whenComplete(() {
                     HapticFeedbackUtils.selection();
                     navigatorKey.currentContext?.showSnackBar(
-                      content: 'Link copied.',
+                      content: 'Link copied.'.i18n,
                     );
                   });
                 }

@@ -10,6 +10,7 @@ import 'package:hacki/config/constants.dart';
 import 'package:hacki/config/locator.dart';
 import 'package:hacki/cubits/cubits.dart';
 import 'package:hacki/extensions/extensions.dart';
+import 'package:hacki/l10n/l10n.dart';
 import 'package:hacki/models/models.dart';
 import 'package:hacki/repositories/repositories.dart';
 import 'package:hacki/screens/item/widgets/widgets.dart';
@@ -244,6 +245,7 @@ class _ItemScreenState extends State<ItemScreen>
 
   @override
   Widget build(BuildContext context) {
+    L10n.watch(context);
     final bool isOfflineReading = context
         .read<CommentsCubit>()
         .state
@@ -265,11 +267,14 @@ class _ItemScreenState extends State<ItemScreen>
         BlocListener<PostCubit, PostState>(
           listener: (BuildContext context, PostState postState) {
             if (postState.status == Status.success) {
-              final String verb =
+              final String msg =
                   context.read<EditCubit>().state.replyingTo == null
-                  ? 'updated'
-                  : 'submitted';
-              final String msg = 'Comment $verb! ${Constants.happyFace}';
+                  ? 'Comment updated! {face}'.i18nWith(<String, Object>{
+                      'face': Constants.happyFace,
+                    })
+                  : 'Comment submitted! {face}'.i18nWith(<String, Object>{
+                      'face': Constants.happyFace,
+                    });
               HapticFeedbackUtils.success();
               showSnackBar(content: msg);
 
@@ -371,6 +376,7 @@ class _ItemScreenState extends State<ItemScreen>
                         (SplitViewState previous, SplitViewState current) =>
                             previous.expanded != current.expanded,
                     builder: (BuildContext context, SplitViewState state) {
+                      L10n.watch(context);
                       return Positioned(
                         top: Dimens.zero,
                         left: Dimens.zero,

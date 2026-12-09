@@ -1,5 +1,6 @@
 import 'package:go_router/go_router.dart';
 import 'package:hacki/config/constants.dart';
+import 'package:hacki/l10n/l10n.dart';
 import 'package:hacki/screens/widgets/widgets.dart';
 import 'package:hacki/styles/styles.dart';
 import 'package:hacki/utils/utils.dart';
@@ -20,6 +21,7 @@ class _OnboardingViewState extends State<OnboardingView> {
 
   @override
   Widget build(BuildContext context) {
+    L10n.watch(context);
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Palette.transparent,
@@ -45,20 +47,25 @@ class _OnboardingViewState extends State<OnboardingView> {
               child: PageView(
                 controller: pageController,
                 scrollDirection: Axis.vertical,
-                children: const <Widget>[
+                children: <Widget>[
                   _PageViewChild(
                     path: Constants.commentTileRightSlidePath,
-                    description: '''Swipe right to reply, vote, and more.''',
+                    description: 'Swipe right to reply, vote, and more.'.i18n,
                   ),
                   _PageViewChild(
                     path: Constants.commentTileLeftSlidePath,
                     description:
-                        '''Swipe left to view all ancestor comments.''',
+                        'Swipe left to view all ancestor '
+                                'comments.'
+                            .i18n,
                   ),
                   _PageViewChild(
                     path: Constants.commentTileTopTapPath,
                     description:
-                        '''Tap anywhere on a comment to collapse it. Long press any link to copy it.''',
+                        'Tap anywhere on a comment to '
+                                'collapse it. Long press any link '
+                                'to copy it.'
+                            .i18n,
                   ),
                 ],
               ),
@@ -109,6 +116,7 @@ class _PageViewChild extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    L10n.watch(context);
     return Column(
       children: <Widget>[
         Material(

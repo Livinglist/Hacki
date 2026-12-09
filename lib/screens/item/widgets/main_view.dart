@@ -11,6 +11,7 @@ import 'package:hacki/config/constants.dart';
 import 'package:hacki/config/paths.dart';
 import 'package:hacki/cubits/cubits.dart';
 import 'package:hacki/extensions/extensions.dart';
+import 'package:hacki/l10n/l10n.dart';
 import 'package:hacki/models/models.dart';
 import 'package:hacki/screens/item/item_screen.dart' show ItemScreenArgs;
 import 'package:hacki/screens/item/widgets/widgets.dart';
@@ -53,6 +54,7 @@ class MainView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    L10n.watch(context);
     final AuthState authState = context.watch<AuthBloc>().state;
     final Widget threadView = Stack(
       children: <Widget>[
@@ -62,6 +64,7 @@ class MainView extends StatelessWidget {
                 previous.comments != current.comments ||
                 previous.status != current.status,
             builder: (BuildContext context, CommentsState state) {
+              L10n.watch(context);
               return RefreshIndicator(
                 displacement: 200,
                 color: Theme.of(context).colorScheme.primaryContainer,
@@ -95,6 +98,7 @@ class MainView extends StatelessWidget {
                   scrollOffsetListener: scrollOffsetListener,
                   minCacheExtent: WidgetUtils.calculateCacheExtent(context),
                   itemBuilder: (BuildContext context, int index) {
+                    L10n.watch(context);
                     if (index == 0) {
                       return Material(
                         color: Theme.of(context).canvasColor,
@@ -153,7 +157,7 @@ class MainView extends StatelessWidget {
                                     )
                                   else if (DateUtils.isMidnight)
                                     Text(
-                                      'Time for bed',
+                                      'Time for bed'.i18n,
                                       style: TextStyle(
                                         color: Theme.of(context).hintColor,
                                         fontSize: TextDimens.pt10,
@@ -163,7 +167,12 @@ class MainView extends StatelessWidget {
                                     )
                                   else if (DateUtils.isTodayAnniversary)
                                     Text(
-                                      '''Hacki turns ${DateUtils.yearsSinceFirstCommit} today!''',
+                                      'Hacki turns {years} today!'.i18nWith(
+                                        <String, Object>{
+                                          'years':
+                                              DateUtils.yearsSinceFirstCommit,
+                                        },
+                                      ),
                                       style: TextStyle(
                                         color: Theme.of(context).hintColor,
                                         fontSize: TextDimens.pt10,
@@ -275,6 +284,7 @@ class MainView extends StatelessWidget {
               buildWhen: (CommentsState prev, CommentsState current) =>
                   prev.status != current.status,
               builder: (BuildContext context, CommentsState state) {
+                L10n.watch(context);
                 return AnimatedOpacity(
                   opacity: state.status == CommentsStatus.inProgress
                       ? NumSwitch.on
@@ -317,11 +327,12 @@ class MainView extends StatelessWidget {
             context: context,
             barrierDismissible: false,
             builder: (BuildContext context) {
+              L10n.watch(context);
               return const LoginDialog();
             },
           );
         },
-        label: 'Log in',
+        label: 'Log in'.i18n,
       );
     }
   }
@@ -363,11 +374,12 @@ class MainView extends StatelessWidget {
             context: context,
             barrierDismissible: false,
             builder: (BuildContext context) {
+              L10n.watch(context);
               return const LoginDialog();
             },
           );
         },
-        label: 'Log in',
+        label: 'Log in'.i18n,
       );
     }
   }
@@ -449,10 +461,10 @@ class MainView extends StatelessWidget {
     final bool isFav = favCubit.state.favIds.contains(item.id);
     if (isFav) {
       favCubit.removeFav(item.id);
-      context.showSnackBar(content: 'Removed from favorites.');
+      context.showSnackBar(content: 'Removed from favorites.'.i18n);
     } else {
       favCubit.addFav(item.id);
-      context.showSnackBar(content: 'Added to favorites.');
+      context.showSnackBar(content: 'Added to favorites.'.i18n);
     }
     HapticFeedbackUtils.success();
   }
@@ -461,27 +473,36 @@ class MainView extends StatelessWidget {
     showDialog<void>(
       context: context,
       builder: (BuildContext context) {
+        L10n.watch(context);
         return BlocProvider<UserCubit>(
           create: (_) => UserCubit()..init(userId: username),
           child: BlocBuilder<UserCubit, UserState>(
             builder: (BuildContext context, UserState state) {
+              L10n.watch(context);
               final double fontSize = context
                   .read<PreferenceCubit>()
                   .state
                   .fontSize
                   .fontSize;
               return AlertDialog(
-                title: Text('About $username'),
+                title: Text(
+                  'About {username}'.i18nWith(<String, Object>{
+                    'username': username,
+                  }),
+                ),
                 content: state.status == Status.inProgress
                     ? const SizedBox(
                         height: Dimens.pt40,
                         child: Center(child: CustomCircularProgressIndicator()),
                       )
                     : state.user.about.isEmpty
-                    ? const Row(
+                    ? Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: <Widget>[
-                          Text('empty', style: TextStyle(color: Palette.grey)),
+                          Text(
+                            'empty'.i18n,
+                            style: const TextStyle(color: Palette.grey),
+                          ),
                         ],
                       )
                     : SelectableLinkify(
@@ -496,7 +517,7 @@ class MainView extends StatelessWidget {
                         semanticsLabel: state.user.about,
                       ),
                 actions: <Widget>[
-                  TextButton(onPressed: context.pop, child: const Text('Okay')),
+                  TextButton(onPressed: context.pop, child: Text('Okay'.i18n)),
                 ],
               );
             },
@@ -550,10 +571,16 @@ class _ParentItemSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    L10n.watch(context);
     final Item item = state.item;
     return Semantics(
-      label:
-          '''Posted by ${item.by} ${item.timeAgo}, ${item.title}. ${item.text}''',
+      label: 'Posted by {author} {time}, {title}. {text}'
+          .i18nWith(<String, Object>{
+            'author': item.by,
+            'time': item.timeAgo,
+            'title': item.title,
+            'text': item.text,
+          }),
       child: Column(
         children: <Widget>[
           if (!splitViewEnabled)
@@ -619,6 +646,7 @@ class _ParentItemSection extends StatelessWidget {
                         (PreferenceState previous, PreferenceState current) =>
                             previous.fontSize != current.fontSize,
                     builder: (BuildContext context, PreferenceState prefState) {
+                      L10n.watch(context);
                       final double fontSize = prefState.fontSize.fontSize;
                       return Column(
                         children: <Widget>[
@@ -649,7 +677,7 @@ class _ParentItemSection extends StatelessWidget {
                                     HapticFeedbackUtils.selection();
                                     if (context.mounted) {
                                       context.showSnackBar(
-                                        content: 'Link copied.',
+                                        content: 'Link copied.'.i18n,
                                       );
                                     }
                                   });
@@ -738,7 +766,7 @@ class _ParentItemSection extends StatelessWidget {
             Center(
               child: TextButton(
                 onPressed: () => context.read<CommentsCubit>().loadAll(item),
-                child: const Text('View all comments'),
+                child: Text('View all comments'.i18n),
               ),
             ),
             const Divider(height: Dimens.zero),
@@ -750,7 +778,12 @@ class _ParentItemSection extends StatelessWidget {
                   if (item is Story) ...<Widget>[
                     const SizedBox(width: Dimens.pt12),
                     Text(
-                      '''${item.score} karma, ${item.descendants} cmt${item.descendants > 1 ? 's' : ''}''',
+                      '{score} karma, {count, plural, one{{count} '
+                              'comment} other{{count} comments}}'
+                          .i18nWith(<String, Object>{
+                            'score': item.score,
+                            'count': item.descendants,
+                          }),
                       style: Theme.of(context).textTheme.labelLarge,
                       textScaler: MediaQuery.of(context).clampedTextScaler,
                     ),
@@ -760,6 +793,7 @@ class _ParentItemSection extends StatelessWidget {
                       selector: (CommentsState state) =>
                           state.fetchParentStatus,
                       builder: (BuildContext context, CommentsStatus status) {
+                        L10n.watch(context);
                         if (item.parent == -1) return const SizedBox.shrink();
                         return TextButton(
                           onPressed: context
@@ -774,7 +808,7 @@ class _ParentItemSection extends StatelessWidget {
                                   ),
                                 )
                               : Text(
-                                  'View Parent',
+                                  'View Parent'.i18n,
                                   style: Theme.of(context).textTheme.labelLarge
                                       ?.copyWith(
                                         color: Theme.of(
@@ -791,6 +825,7 @@ class _ParentItemSection extends StatelessWidget {
                     BlocSelector<CommentsCubit, CommentsState, CommentsStatus>(
                       selector: (CommentsState state) => state.fetchRootStatus,
                       builder: (BuildContext context, CommentsStatus status) {
+                        L10n.watch(context);
                         return TextButton(
                           onPressed: context
                               .read<CommentsCubit>()
@@ -804,7 +839,7 @@ class _ParentItemSection extends StatelessWidget {
                                   ),
                                 )
                               : Text(
-                                  'View Root',
+                                  'View Root'.i18n,
                                   style: Theme.of(context).textTheme.labelLarge
                                       ?.copyWith(
                                         color: Theme.of(
@@ -841,8 +876,11 @@ class _ParentItemSection extends StatelessWidget {
           if (state.comments.isEmpty &&
               state.status == CommentsStatus.allLoaded) ...<Widget>[
             const SizedBox(height: 240),
-            const Center(
-              child: Text('Nothing yet', style: TextStyle(color: Palette.grey)),
+            Center(
+              child: Text(
+                'Nothing yet'.i18n,
+                style: const TextStyle(color: Palette.grey),
+              ),
             ),
             SizedBox(height: MediaQuery.of(context).size.height - 240),
           ],

@@ -7,6 +7,7 @@ import 'package:hacki/config/constants.dart';
 import 'package:hacki/config/paths.dart';
 import 'package:hacki/cubits/cubits.dart';
 import 'package:hacki/extensions/extensions.dart';
+import 'package:hacki/l10n/l10n.dart';
 import 'package:hacki/models/models.dart';
 import 'package:hacki/screens/item/item_screen.dart';
 import 'package:hacki/screens/widgets/widgets.dart';
@@ -30,6 +31,7 @@ class _PinsScreenState extends State<PinsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    L10n.watch(context);
     final List<Item> pinnedItems = context.watch<PinCubit>().state.pinnedItems;
     final PreferenceState preferenceState = context
         .watch<PreferenceCubit>()
@@ -38,7 +40,7 @@ class _PinsScreenState extends State<PinsScreen> {
       appBar: AppBar(
         backgroundColor: Theme.of(context).canvasColor,
         elevation: Dimens.zero,
-        title: const Text('Pins'),
+        title: Text('Pins'.i18n),
         actions: <Widget>[
           IconButton(
             icon: Icon(
@@ -50,16 +52,17 @@ class _PinsScreenState extends State<PinsScreen> {
               final bool? isConfirmed = await showDialog<bool>(
                 context: context,
                 builder: (BuildContext context) {
+                  L10n.watch(context);
                   return AlertDialog(
-                    title: const Text('Remove all pins?'),
+                    title: Text('Remove all pins?'.i18n),
                     actions: <Widget>[
                       TextButton(
                         onPressed: () => context.pop(false),
-                        child: const Text('Cancel'),
+                        child: Text('Cancel'.i18n),
                       ),
                       TextButton(
                         onPressed: () => context.pop(true),
-                        child: const Text('Yes'),
+                        child: Text('Yes'.i18n),
                       ),
                     ],
                   );
@@ -89,7 +92,7 @@ class _PinsScreenState extends State<PinsScreen> {
                   .join('\n\n');
               final ShareParams params = ShareParams(
                 text: urls,
-                subject: 'Pinned Items on Hacker News',
+                subject: 'Pinned Items on Hacker News'.i18n,
               );
               await SharePlus.instance.share(params);
             },
@@ -97,7 +100,7 @@ class _PinsScreenState extends State<PinsScreen> {
         ],
       ),
       body: pinnedItems.isEmpty
-          ? const CenteredText(text: 'No pins here')
+          ? CenteredText(text: 'No pins here'.i18n)
           : ListView(
               children: <Widget>[
                 for (final Item item in pinnedItems)
@@ -119,7 +122,7 @@ class _PinsScreenState extends State<PinsScreen> {
                                 if (preferenceState.isRichStoryTileEnabled)
                                   const Icon(Icons.close, size: Dimens.pt24),
                                 Text(
-                                  'Unpin',
+                                  'Unpin'.i18n,
                                   style: TextStyle(
                                     fontFamily: Theme.of(
                                       context,

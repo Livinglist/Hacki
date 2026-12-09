@@ -4,6 +4,7 @@ import 'package:flutter_fadein/flutter_fadein.dart';
 import 'package:hacki/blocs/blocs.dart';
 import 'package:hacki/cubits/cubits.dart';
 import 'package:hacki/extensions/context_extension.dart';
+import 'package:hacki/l10n/l10n.dart';
 import 'package:hacki/models/models.dart';
 import 'package:hacki/screens/widgets/widgets.dart';
 import 'package:hacki/styles/styles.dart';
@@ -75,6 +76,7 @@ class ItemsListView<T extends Item> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    L10n.watch(context);
     final ListView child = ListView(
       children: <Widget>[
         if (shouldShowOfflineBanner)
@@ -132,7 +134,12 @@ class ItemsListView<T extends Item> extends StatelessWidget {
                                 children: <Widget>[
                                   Text(
                                     shouldShowAuthor
-                                        ? '''${e.timeAgo} by ${e.by}'''
+                                        ? 'by {author} {time}'.i18nWith(
+                                            <String, Object>{
+                                              'author': e.by,
+                                              'time': e.timeAgo,
+                                            },
+                                          )
                                         : e.timeAgo,
                                     style: TextStyle(
                                       color: Theme.of(context).metadataColor,
@@ -204,12 +211,14 @@ class ItemsListView<T extends Item> extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: <Widget>[
                             if (e.deleted)
-                              const Center(
+                              Center(
                                 child: Padding(
-                                  padding: EdgeInsets.only(top: Dimens.pt6),
+                                  padding: const EdgeInsets.only(
+                                    top: Dimens.pt6,
+                                  ),
                                   child: Text(
-                                    'deleted',
-                                    style: TextStyle(color: Palette.grey),
+                                    'deleted'.i18n,
+                                    style: const TextStyle(color: Palette.grey),
                                   ),
                                 ),
                               ),
@@ -221,7 +230,12 @@ class ItemsListView<T extends Item> extends StatelessWidget {
                                   children: <Widget>[
                                     Text(
                                       shouldShowAuthor
-                                          ? '''${e.timeAgo} by ${e.by}'''
+                                          ? 'by {author} {time}'.i18nWith(
+                                              <String, Object>{
+                                                'author': e.by,
+                                                'time': e.timeAgo,
+                                              },
+                                            )
                                           : e.timeAgo,
                                       style: TextStyle(
                                         color: Theme.of(context).metadataColor,
@@ -277,13 +291,14 @@ class ItemsListView<T extends Item> extends StatelessWidget {
       footer: CustomFooter(
         loadStyle: loadStyle,
         builder: (BuildContext context, LoadStatus? mode) {
+          L10n.watch(context);
           const double height = 55;
           late final Widget body;
 
           if (mode == LoadStatus.loading) {
             body = const CustomCircularProgressIndicator();
           } else if (mode == LoadStatus.failed) {
-            body = const Text('loading failed.');
+            body = Text('loading failed.'.i18n);
           } else {
             body = const SizedBox.shrink();
           }

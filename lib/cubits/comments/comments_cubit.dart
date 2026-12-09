@@ -119,7 +119,9 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
   final Map<int, StreamSubscription<Comment>> _streamSubscriptions =
       <int, StreamSubscription<Comment>>{};
 
-  final String currentTips = Constants.tips;
+  final int _tipIndex = Random().nextInt(12);
+
+  String get currentTips => Constants.tipAt(_tipIndex);
 
   static const int _webFetchingCmtCountLowerLimit = 5;
   static DateTime? _hackerNewsWebRetryAfterDateTime;
@@ -1898,8 +1900,10 @@ comments length is ${state.comments.length}
           persist: false,
           duration: AppDurations.fiveSeconds,
           content:
-              '''$newCommentsCount new comment${newCommentsCount > 1 ? 's' : ''} fetched.''',
-          label: openInThreadSearch == null ? null : 'Search',
+              '{count, plural, =1{1 new comment fetched.} '
+                      'other{{count} new comments fetched.}}'
+                  .i18nWith(<String, Object>{'count': newCommentsCount}),
+          label: openInThreadSearch == null ? null : 'Search'.i18n,
           isFloating: isWebViewBottomSheetEnabled,
           bottomPadding: isWebViewBottomSheetEnabled
               ? MediaQuery.of(rootContext).size.height - Dimens.pt240

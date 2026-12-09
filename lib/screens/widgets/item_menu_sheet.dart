@@ -1,3 +1,4 @@
+import 'package:hacki/l10n/l10n.dart';
 import 'package:hacki/models/models.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -16,6 +17,7 @@ class ItemMenuSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    L10n.watch(context);
     return SingleChildScrollView(
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -24,7 +26,7 @@ class ItemMenuSheet extends StatelessWidget {
             if (actions[action] case final Widget widget) widget,
           ListTile(
             leading: const Icon(Icons.close),
-            title: const Text('Cancel'),
+            title: Text('Cancel'.i18n),
             onTap: onCancel,
           ),
         ],

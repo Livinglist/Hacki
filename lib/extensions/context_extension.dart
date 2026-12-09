@@ -7,6 +7,7 @@ import 'package:hacki/blocs/stories/stories_bloc.dart';
 import 'package:hacki/config/constants.dart';
 import 'package:hacki/config/paths.dart';
 import 'package:hacki/cubits/cubits.dart';
+import 'package:hacki/l10n/l10n.dart';
 import 'package:hacki/models/models.dart';
 import 'package:hacki/screens/item/item_screen.dart';
 import 'package:hacki/styles/dimens.dart';
@@ -79,7 +80,7 @@ extension ContextExtension on BuildContext {
       content: isPinned
           ? SnackBarMessages.storyPinned
           : SnackBarMessages.storyUnpinned,
-      label: 'See all pins',
+      label: 'See all pins'.i18n,
       action: () => router.push(Paths.pins.landing),
       persist: false,
     );

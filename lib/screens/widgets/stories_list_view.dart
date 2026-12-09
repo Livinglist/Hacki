@@ -4,6 +4,7 @@ import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:hacki/blocs/blocs.dart';
 import 'package:hacki/cubits/cubits.dart';
 import 'package:hacki/extensions/extensions.dart';
+import 'package:hacki/l10n/l10n.dart';
 import 'package:hacki/models/models.dart';
 import 'package:hacki/screens/widgets/widgets.dart';
 import 'package:hacki/styles/styles.dart';
@@ -40,6 +41,7 @@ class _StoriesListViewState extends State<StoriesListView>
 
   @override
   Widget build(BuildContext context) {
+    L10n.watch(context);
     final StoryType storyType = widget.storyType;
     final Widget header = widget.header;
     final ValueChanged<Story> onStoryTapped = widget.onStoryTapped;
@@ -61,6 +63,7 @@ class _StoriesListViewState extends State<StoriesListView>
             current.isPreviewImageLeftAligned,
           ),
       builder: (BuildContext context, PreferenceState preferenceState) {
+        L10n.watch(context);
         return BlocConsumer<StoriesBloc, StoriesState>(
           listenWhen: (StoriesState previous, StoriesState current) =>
               previous.statusByType[storyType] !=
@@ -82,6 +85,7 @@ class _StoriesListViewState extends State<StoriesListView>
               (previous.statusByType[widget.storyType] !=
                   current.statusByType[widget.storyType]),
           builder: (BuildContext context, StoriesState state) {
+            L10n.watch(context);
             return ItemsListView<Story>(
               shouldShowDivider: preferenceState.isDividerEnabled,
               shouldShowOfflineBanner: true,
@@ -161,7 +165,12 @@ class _StoriesListViewState extends State<StoriesListView>
                             ),
                           ),
                           child: Text(
-                            '''Load Page ${(state.currentPageByType[widget.storyType] ?? 0) + 1}''',
+                            'Load Page {page}'.i18nWith(<String, Object>{
+                              'page':
+                                  (state.currentPageByType[widget.storyType] ??
+                                      0) +
+                                  1,
+                            }),
                           ),
                         ),
                       ),
@@ -202,7 +211,7 @@ class _StoriesListViewState extends State<StoriesListView>
                               ),
                             if (!preferenceState.isRichStoryTileEnabled)
                               Text(
-                                'Pin',
+                                'Pin'.i18n,
                                 style: TextStyle(
                                   fontFamily: Theme.of(
                                     context,
@@ -227,7 +236,7 @@ class _StoriesListViewState extends State<StoriesListView>
                               const Icon(Icons.more_horiz, size: Dimens.pt24),
                             if (!preferenceState.isRichStoryTileEnabled)
                               Text(
-                                'More',
+                                'More'.i18n,
                                 style: TextStyle(
                                   fontFamily: Theme.of(
                                     context,
@@ -337,7 +346,7 @@ class _StoriesListViewState extends State<StoriesListView>
         storiesBloc.add(StoryRead(story: story));
       }
     } else {
-      context.showSnackBar(content: 'Read story marking is disabled.');
+      context.showSnackBar(content: 'Read story marking is disabled.'.i18n);
     }
   }
 

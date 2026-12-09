@@ -5,6 +5,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:intl/date_symbol_data_local.dart';
 
 /// How far a color channel of a pixel may be from the golden before the
 /// pixel counts as different. Different macOS versions rasterize curved
@@ -18,6 +19,7 @@ const double _maxDifferingPixelRatio = 0.0003;
 Future<void> testExecutable(FutureOr<void> Function() testMain) async {
   TestWidgetsFlutterBinding.ensureInitialized();
   await _loadAppFonts();
+  await initializeDateFormatting();
 
   final GoldenFileComparator comparator = goldenFileComparator;
   if (comparator is LocalFileComparator) {

@@ -1,8 +1,11 @@
+import 'package:hacki/l10n/l10n.dart';
+
 enum HackerNewsDataSource {
-  api('API'),
-  web('Web');
+  api,
+  web;
 
-  const HackerNewsDataSource(this.description);
-
-  final String description;
+  String get description => switch (this) {
+    api => 'API'.i18n,
+    web => 'Web'.i18n,
+  };
 }

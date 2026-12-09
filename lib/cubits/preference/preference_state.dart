@@ -137,6 +137,9 @@ class PreferenceState extends Equatable {
       shouldPreserveCollapseStateAfterScreenExit &&
       _isOn<PersistCollapseStateAcrossSessions>();
 
+  String get languageCode =>
+      preferences.singleWhereType<LanguagePreference>().val;
+
   double get textScaleFactor =>
       preferences.singleWhereType<TextScaleFactorPreference>().val;
 

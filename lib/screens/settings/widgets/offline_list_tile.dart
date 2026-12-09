@@ -2,6 +2,7 @@ import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hacki/blocs/blocs.dart';
+import 'package:hacki/l10n/l10n.dart';
 import 'package:hacki/models/models.dart';
 import 'package:hacki/screens/widgets/widgets.dart';
 import 'package:hacki/services/dialog_proxy.dart';
@@ -15,6 +16,7 @@ class OfflineListTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    L10n.watch(context);
     return BlocConsumer<StoriesBloc, StoriesState>(
       listenWhen: (StoriesState previous, StoriesState current) =>
           previous.downloadStatus != current.downloadStatus,
@@ -30,6 +32,7 @@ class OfflineListTile extends StatelessWidget {
           previous.storiesToBeDownloaded != current.storiesToBeDownloaded ||
           previous.downloadTimestamp != current.downloadTimestamp,
       builder: (BuildContext context, StoriesState state) {
+        L10n.watch(context);
         final bool downloading =
             state.downloadStatus == StoriesDownloadStatus.downloading;
         final bool downloaded =
@@ -57,25 +60,35 @@ class OfflineListTile extends StatelessWidget {
         return ListTile(
           title: Text(() {
             if (downloading) {
-              return '''Downloading Stories (${state.storiesDownloaded}/${state.storiesToBeDownloaded})''';
+              return 'Downloading stories ({downloaded}/{total})'
+                  .i18nWith(<String, Object>{
+                    'downloaded': state.storiesDownloaded,
+                    'total': state.storiesToBeDownloaded,
+                  });
             } else if (state.storiesDownloaded != 0) {
-              return '''${state.storiesDownloaded} stories downloaded.''';
+              return '{count, plural, one{1 story downloaded.} '
+                      'other{{count} stories downloaded.}}'
+                  .i18nWith(<String, Object>{'count': state.storiesDownloaded});
             }
-            return 'Download Stories';
+            return 'Download Stories'.i18n;
           }()),
           subtitle: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
-              const Text(
-                'download latest stories that have at least one comment '
-                'for offline reading. (Please keep Hacki in foreground while '
-                'downloading.)',
+              Text(
+                'Download latest stories that have at '
+                        'least one comment for offline reading. '
+                        '(Please keep Hacki in the foreground '
+                        'while downloading.)'
+                    .i18n,
               ),
               if (state.downloadStatus != StoriesDownloadStatus.downloading &&
                   state.downloadTimestamp != null)
                 Text(
-                  'Last downloaded at ${state.downloadDateTime}',
+                  'Last downloaded at {dateTime}'.i18nWith(<String, Object>{
+                    'dateTime': state.downloadDateTime!,
+                  }),
                   style: TextStyle(
                     fontSize: TextDimens.pt12,
                     color: Theme.of(
@@ -99,13 +112,16 @@ class OfflineListTile extends StatelessWidget {
                   showModalBottomSheet<void>(
                     context: context,
                     builder: (BuildContext context) {
+                      L10n.watch(context);
                       return SafeArea(
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
                           children: <Widget>[
                             SizedBoxes.pt12,
-                            const Text(
-                              'How many stories do you want to download?',
+                            Text(
+                              'How many stories do you '
+                                      'want to download?'
+                                  .i18n,
                             ),
                             for (final MaxOfflineStoriesCount count
                                 in MaxOfflineStoriesCount.values)
@@ -141,24 +157,27 @@ class OfflineListTile extends StatelessWidget {
   void showConfirmationDialog(BuildContext context, StoriesBloc storiesBloc) {
     showDialog<bool>(
       context: context,
-      builder: (BuildContext context) => AlertDialog(
-        title: const Text('Download web pages as well?'),
-        content: const Text('It will take longer time.'),
-        actions: <Widget>[
-          TextButton(
-            onPressed: () => context.pop(),
-            child: const Text('Cancel'),
-          ),
-          TextButton(
-            onPressed: () => context.pop(false),
-            child: const Text('No'),
-          ),
-          TextButton(
-            onPressed: () => context.pop(true),
-            child: const Text('Yes'),
-          ),
-        ],
-      ),
+      builder: (BuildContext context) {
+        L10n.watch(context);
+        return AlertDialog(
+          title: Text('Download web pages as well?'.i18n),
+          content: Text('It will take longer time.'.i18n),
+          actions: <Widget>[
+            TextButton(
+              onPressed: () => context.pop(),
+              child: Text('Cancel'.i18n),
+            ),
+            TextButton(
+              onPressed: () => context.pop(false),
+              child: Text('No'.i18n),
+            ),
+            TextButton(
+              onPressed: () => context.pop(true),
+              child: Text('Yes'.i18n),
+            ),
+          ],
+        );
+      },
     ).then((bool? includeWebPage) {
       if (includeWebPage != null) {
         WakelockPlus.enable();

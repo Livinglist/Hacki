@@ -1,4 +1,5 @@
 import 'package:hacki/cubits/cubits.dart';
+import 'package:hacki/l10n/l10n.dart';
 import 'package:hacki/models/models.dart';
 import 'package:hacki/screens/widgets/widgets.dart';
 import 'package:hacki/styles/styles.dart';
@@ -19,6 +20,7 @@ class PinnedItemTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    L10n.watch(context);
     final Item item = this.item;
     if (item is Story) {
       return StoryTile(
@@ -45,11 +47,14 @@ class PinnedItemTile extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
             Text(
-              '${item.timeAgo} by ${item.by}',
+              'by {author} {time}'.i18nWith(<String, Object>{
+                'author': item.by,
+                'time': item.timeAgo,
+              }),
               style: TextStyle(color: Theme.of(context).metadataColor),
             ),
             Linkify(
-              text: item.deleted ? 'deleted' : item.text,
+              text: item.deleted ? 'deleted'.i18n : item.text,
               maxLines: 4,
               style: const TextStyle(fontSize: TextDimens.pt16),
               linkStyle: TextStyle(

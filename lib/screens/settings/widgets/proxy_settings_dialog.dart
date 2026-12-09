@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hacki/cubits/cubits.dart';
 import 'package:hacki/extensions/extensions.dart';
+import 'package:hacki/l10n/l10n.dart';
 import 'package:hacki/models/models.dart';
 import 'package:hacki/styles/styles.dart';
 import 'package:hacki/utils/utils.dart';
@@ -43,10 +44,11 @@ class _ProxySettingsDialogState extends State<ProxySettingsDialog> {
 
   @override
   Widget build(BuildContext context) {
+    L10n.watch(context);
     final Color primaryColor = Theme.of(context).colorScheme.primary;
 
     return AlertDialog(
-      title: const Text('Proxy'),
+      title: Text('Proxy'.i18n),
       content: SingleChildScrollView(
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -54,7 +56,7 @@ class _ProxySettingsDialogState extends State<ProxySettingsDialog> {
           children: <Widget>[
             SwitchListTile(
               contentPadding: EdgeInsets.zero,
-              title: const Text('Use Proxy'),
+              title: Text('Use Proxy'.i18n),
               value: _isEnabled,
               activeThumbColor: primaryColor,
               onChanged: (bool val) {
@@ -74,7 +76,7 @@ class _ProxySettingsDialogState extends State<ProxySettingsDialog> {
               keyboardType: TextInputType.url,
               textInputAction: TextInputAction.next,
               decoration: InputDecoration(
-                labelText: 'Host',
+                labelText: 'Host'.i18n,
                 hintText: '127.0.0.1',
                 errorText: _hostError,
               ),
@@ -90,24 +92,32 @@ class _ProxySettingsDialogState extends State<ProxySettingsDialog> {
               ],
               onSubmitted: (_) => _onSaveTapped(),
               decoration: InputDecoration(
-                labelText: 'Port',
+                labelText: 'Port'.i18n,
                 hintText: '8080',
                 errorText: _portError,
               ),
             ),
             SizedBoxes.pt16,
-            const Text(
-              '''HTTP proxy for every connection Hacki makes, web views included. There is no fallback: if the proxy can't be reached, nothing loads. Links opened in a browser use the connection of that browser.''',
-              style: TextStyle(color: Palette.grey, fontSize: TextDimens.pt12),
+            Text(
+              'HTTP proxy for every connection Hacki '
+                      'makes, web views included. There is no '
+                      "fallback: if the proxy can't be reached, "
+                      'nothing loads. Links opened in a browser '
+                      'use the connection of that browser.'
+                  .i18n,
+              style: const TextStyle(
+                color: Palette.grey,
+                fontSize: TextDimens.pt12,
+              ),
             ),
           ],
         ),
       ),
       actions: <Widget>[
-        TextButton(onPressed: context.pop, child: const Text('Cancel')),
+        TextButton(onPressed: context.pop, child: Text('Cancel'.i18n)),
         TextButton(
           onPressed: _isSaving ? null : _onSaveTapped,
-          child: const Text('Save'),
+          child: Text('Save'.i18n),
         ),
       ],
     );
@@ -120,10 +130,12 @@ class _ProxySettingsDialogState extends State<ProxySettingsDialog> {
     if (_isEnabled) {
       final String? hostError = NetworkProxy.isValidHost(host)
           ? null
-          : 'Enter a host name or an IP address.';
+          : 'Enter a host name or an IP address.'.i18n;
       final String? portError = NetworkProxy.isValidPort(port)
           ? null
-          : 'Enter a port from 1 to ${NetworkProxy.maxPort}.';
+          : 'Enter a port from 1 to {maxPort}.'.i18nWith(<String, Object>{
+              'maxPort': NetworkProxy.maxPort,
+            });
 
       if (hostError != null || portError != null) {
         setState(() {
@@ -149,10 +161,15 @@ class _ProxySettingsDialogState extends State<ProxySettingsDialog> {
       ..pop()
       ..showSnackBar(
         content: !state.proxy.isActive
-            ? 'Proxy is off.'
+            ? 'Proxy is off.'.i18n
             : state.isAppliedToWebViews
-            ? 'Connections now go through ${state.proxy.address}.'
-            : '''Connections now go through ${state.proxy.address}, except for web views, which can't use a proxy on this device.''',
+            ? 'Connections now go through {address}.'.i18nWith(<String, Object>{
+                'address': state.proxy.address,
+              })
+            : 'Connections now go through {address}, except '
+                      "for web views, which can't use a proxy on this "
+                      'device.'
+                  .i18nWith(<String, Object>{'address': state.proxy.address}),
       );
   }
 }
