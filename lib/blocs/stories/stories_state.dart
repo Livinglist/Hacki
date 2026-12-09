@@ -3,16 +3,12 @@ part of 'stories_bloc.dart';
 enum StoriesDownloadStatus { idle, downloading, finished, failure, canceled }
 
 extension StoriesStateExtension on StoriesState {
-  static final DateFormat _dateTimeFormatter = DateFormat()
-    ..add_yMd()
-    ..add_Hm();
-
   String? get downloadDateTime {
     if (downloadTimestamp == null) return null;
     final DateTime datetime = DateTime.fromMillisecondsSinceEpoch(
       downloadTimestamp!,
     );
-    return _dateTimeFormatter.format(datetime);
+    return DateFormat.yMd(L10n.current.localeName).add_Hm().format(datetime);
   }
 }
 

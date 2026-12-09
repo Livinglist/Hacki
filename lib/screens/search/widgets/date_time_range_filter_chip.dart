@@ -1,3 +1,4 @@
+import 'package:hacki/l10n/l10n.dart';
 import 'package:hacki/models/models.dart';
 import 'package:hacki/screens/widgets/widgets.dart';
 import 'package:intl/intl.dart';
@@ -19,10 +20,9 @@ class DateTimeRangeFilterChip extends StatelessWidget {
   final void Function(DateTime, DateTime) onDateTimeRangeUpdated;
   final VoidCallback onDateTimeRangeRemoved;
 
-  static final DateFormat _dateTimeFormatter = DateFormat.yMMMd();
-
   @override
   Widget build(BuildContext context) {
+    L10n.watch(context);
     return CustomChip(
       onSelected: (bool value) {
         showDateRangePicker(
@@ -41,25 +41,30 @@ class DateTimeRangeFilterChip extends StatelessWidget {
         });
       },
       selected: filter != null,
-      label: _label,
+      label: _label(context),
     );
   }
 
-  String get _label {
+  String _label(BuildContext context) {
     final DateTime? start = filter?.startTime;
     final DateTime? end = filter?.endTime;
     if (start == null && end == null) {
-      return '''date range''';
+      return 'Date range'.i18n;
     } else if (start == end) {
-      return '''from ${_formatDateTime(start)}''';
+      return L10n.current.screenDateFrom(_formatDateTime(start, context));
     } else {
-      return '''from ${_formatDateTime(start)} to ${_formatDateTime(end)}''';
+      return L10n.current.screenDateFromTo(
+        _formatDateTime(start, context),
+        _formatDateTime(end, context),
+      );
     }
   }
 
-  static String? _formatDateTime(DateTime? dateTime) {
-    if (dateTime == null) return null;
+  static String _formatDateTime(DateTime? dateTime, BuildContext context) {
+    if (dateTime == null) return '';
 
-    return _dateTimeFormatter.format(dateTime);
+    return DateFormat.yMMMd(
+      Localizations.localeOf(context).toLanguageTag(),
+    ).format(dateTime);
   }
 }

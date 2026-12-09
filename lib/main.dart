@@ -17,6 +17,7 @@ import 'package:hacki/config/locator.dart';
 import 'package:hacki/config/paths.dart';
 import 'package:hacki/config/router.dart';
 import 'package:hacki/cubits/cubits.dart';
+import 'package:hacki/l10n/l10n.dart';
 import 'package:hacki/screens/widgets/widgets.dart';
 import 'package:hacki/services/fetcher.dart';
 import 'package:hacki/styles/styles.dart';
@@ -51,7 +52,7 @@ Future<void> main({bool testing = false}) async {
 
   WidgetsFlutterBinding.ensureInitialized();
 
-  await initializeDateFormatting(Platform.localeName);
+  await initializeDateFormatting();
 
   isTesting = testing;
 
@@ -246,6 +247,7 @@ class HackiApp extends StatelessWidget {
           HapticFeedbackUtils.enabled = state.isHapticFeedbackEnabled;
         },
         buildWhen: (PreferenceState previous, PreferenceState current) =>
+            previous.languageCode != current.languageCode ||
             previous.appColor != current.appColor ||
             previous.font != current.font ||
             previous.textScaleFactor != current.textScaleFactor ||
@@ -255,6 +257,7 @@ class HackiApp extends StatelessWidget {
                 current.isHackerNewsThemeEnabled ||
             previous.isDevModeEnabled != current.isDevModeEnabled,
         builder: (BuildContext context, PreferenceState state) {
+          L10n.languageCode = state.languageCode;
           return AdaptiveTheme(
             light: ThemeData(
               primaryColor: state.appColor,
@@ -337,6 +340,13 @@ class HackiApp extends StatelessWidget {
                                         ),
                                   child: MaterialApp.router(
                                     title: 'Hacki',
+                                    locale: L10n.localeForLanguageCode(
+                                      state.languageCode,
+                                    ),
+                                    supportedLocales:
+                                        AppLocalizations.supportedLocales,
+                                    localizationsDelegates:
+                                        L10n.localizationsDelegates,
                                     debugShowCheckedModeBanner: false,
                                     darkTheme: state.isHackerNewsThemeEnabled
                                         ? HackerNewsDarkTheme.theme

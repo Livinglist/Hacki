@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hacki/cubits/cubits.dart';
+import 'package:hacki/l10n/l10n.dart';
 import 'package:hacki/models/models.dart';
 import 'package:hacki/styles/styles.dart';
 import 'package:material_ui/material_ui.dart';
@@ -9,19 +10,21 @@ class TextScaleFactorSettings extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    L10n.watch(context);
     return BlocBuilder<PreferenceCubit, PreferenceState>(
       buildWhen: (PreferenceState previous, PreferenceState current) =>
           previous.textScaleFactor != current.textScaleFactor,
       builder: (BuildContext context, PreferenceState state) {
+        L10n.watch(context);
         final String label = state.textScaleFactor == 1
-            ? '''system default'''
+            ? 'system default'.i18n
             : state.textScaleFactor.toString();
         return Column(
           children: <Widget>[
             Row(
               children: <Widget>[
                 const SizedBox(width: Dimens.pt16),
-                Text('Text scale factor: $label'),
+                Text(L10n.current.settingsTextScaleFactor(label)),
                 const Spacer(),
               ],
             ),

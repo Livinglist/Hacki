@@ -12,6 +12,7 @@ import 'package:hacki/config/paths.dart';
 import 'package:hacki/config/router.dart';
 import 'package:hacki/cubits/cubits.dart';
 import 'package:hacki/extensions/extensions.dart';
+import 'package:hacki/l10n/l10n.dart';
 import 'package:hacki/main.dart';
 import 'package:hacki/models/models.dart';
 import 'package:hacki/repositories/repositories.dart';
@@ -106,6 +107,7 @@ class _HomeScreenState extends State<HomeScreen>
           context: context,
           isDismissible: false,
           builder: (BuildContext context) {
+            L10n.watch(context);
             return const ReviewRequestBottomSheet();
           },
         );
@@ -125,6 +127,7 @@ class _HomeScreenState extends State<HomeScreen>
 
   @override
   Widget build(BuildContext context) {
+    L10n.watch(context);
     final BlocBuilder<PreferenceCubit, PreferenceState>
     homeScreen = BlocBuilder<PreferenceCubit, PreferenceState>(
       buildWhen: (PreferenceState previous, PreferenceState current) =>
@@ -136,6 +139,7 @@ class _HomeScreenState extends State<HomeScreen>
               current.isStoryTilePreviewImageEnabled ||
           previous.isHackerNewsThemeEnabled != current.isHackerNewsThemeEnabled,
       builder: (BuildContext context, PreferenceState preferenceState) {
+        L10n.watch(context);
         final PinState pinState = context.watch<PinCubit>().state;
         final bool hasPins = pinState.pinnedItems.isNotEmpty;
         return DefaultTabController(
@@ -160,6 +164,7 @@ class _HomeScreenState extends State<HomeScreen>
             ),
             body: BlocBuilder<TabCubit, TabState>(
               builder: (BuildContext context, TabState state) {
+                L10n.watch(context);
                 return TabBarView(
                   physics: preferenceState.isSwipeGestureEnabled
                       ? const PageScrollPhysics()
@@ -176,7 +181,9 @@ class _HomeScreenState extends State<HomeScreen>
                               ? ListTile(
                                   leading: const Icon(Icons.push_pin),
                                   title: Text(
-                                    '''${pinState.pinnedItems.length} Pin${pinState.pinnedItems.length > 1 ? 's' : ''}''',
+                                    L10n.current.screenPinCount(
+                                      pinState.pinnedItems.length,
+                                    ),
                                   ),
                                   trailing: const Icon(Icons.chevron_right),
                                   onTap: () {
@@ -229,14 +236,14 @@ class _HomeScreenState extends State<HomeScreen>
         context: context,
         barrierDismissible: false,
         builder: (BuildContext context) => AlertDialog(
-          title: const Text('Welcome to Hacki!'),
-          content: const Text('Take a quick tour to see what Hacki can do?'),
+          title: Text('Welcome to Hacki!'.i18n),
+          content: Text('Take a quick tour to see what Hacki can do?'.i18n),
           actions: <Widget>[
             TextButton(
               onPressed: () {
                 context.pop();
               },
-              child: const Text('No'),
+              child: Text('No'.i18n),
             ),
             TextButton(
               onPressed: () {
@@ -251,7 +258,7 @@ class _HomeScreenState extends State<HomeScreen>
                   DiscoverableFeature.jumpDownButton.featureId,
                 });
               },
-              child: const Text('Yes'),
+              child: Text('Yes'.i18n),
             ),
           ],
         ),

@@ -5,6 +5,7 @@ import 'package:hacki/config/constants.dart';
 import 'package:hacki/config/paths.dart';
 import 'package:hacki/cubits/cubits.dart';
 import 'package:hacki/extensions/extensions.dart';
+import 'package:hacki/l10n/l10n.dart';
 import 'package:hacki/models/models.dart';
 import 'package:hacki/screens/profile/models/models.dart';
 import 'package:hacki/screens/profile/widgets/widgets.dart';
@@ -44,12 +45,14 @@ class _ProfileScreenState extends State<ProfileScreen>
 
   @override
   Widget build(BuildContext context) {
+    L10n.watch(context);
     pageType ??= context.read<AuthBloc>().state.isLoggedIn
         ? PageType.notification
         : PageType.fav;
     super.build(context);
     return BlocBuilder<AuthBloc, AuthState>(
       builder: (BuildContext context, AuthState authState) {
+        L10n.watch(context);
         return BlocConsumer<NotificationCubit, NotificationState>(
           listenWhen: (NotificationState previous, NotificationState current) =>
               previous.status != current.status,
@@ -62,6 +65,7 @@ class _ProfileScreenState extends State<ProfileScreen>
                 }
               },
           builder: (BuildContext context, NotificationState notificationState) {
+            L10n.watch(context);
             final double topPadding =
                 context.watch<PreferenceCubit>().state.isHackerNewsThemeEnabled
                 ? Dimens.pt64
@@ -89,13 +93,16 @@ class _ProfileScreenState extends State<ProfileScreen>
                             BuildContext context,
                             SubmittedState submittedState,
                           ) {
+                            L10n.watch(context);
                             if ((!authState.isLoggedIn ||
                                     submittedState.submittedItems.isEmpty) &&
                                 submittedState.status != Status.inProgress) {
-                              return const CenteredMessageView(
+                              return CenteredMessageView(
                                 content:
-                                    'Your past comments and stories will '
-                                    'show up here.',
+                                    'Your past comments '
+                                            'and stories will show '
+                                            'up here.'
+                                        .i18n,
                               );
                             }
 
@@ -170,10 +177,12 @@ class _ProfileScreenState extends State<ProfileScreen>
                   child: Visibility(
                     visible: pageType == PageType.notification,
                     child: notificationState.comments.isEmpty
-                        ? const CenteredMessageView(
+                        ? CenteredMessageView(
                             content:
-                                'New replies to your comments or stories '
-                                'will show up here.',
+                                'New replies to your '
+                                        'comments or stories will '
+                                        'show up here.'
+                                    .i18n,
                           )
                         : InboxView(
                             refreshController: refreshControllerNotification,
@@ -236,15 +245,18 @@ class _ProfileScreenState extends State<ProfileScreen>
                           const SizedBox(width: Dimens.pt12),
                           if (authState.isLoggedIn) ...<Widget>[
                             CustomChip(
-                              label: 'Submit',
+                              label: 'Submit'.i18n,
                               selected: false,
                               onSelected: (bool val) {
                                 if (authState.isLoggedIn) {
                                   context.push(Paths.item.submit);
                                 } else {
                                   showSnackBar(
-                                    content: 'You need to log in first.',
-                                    label: 'Log in',
+                                    content:
+                                        'You need to log in '
+                                                'first.'
+                                            .i18n,
+                                    label: 'Log in'.i18n,
                                     action: onLoginTapped,
                                   );
                                 }
@@ -252,8 +264,9 @@ class _ProfileScreenState extends State<ProfileScreen>
                             ),
                             const SizedBox(width: Dimens.pt12),
                             CustomChip(
-                              label:
-                                  '''Inbox : ${notificationState.unreadCommentsIds.length}''',
+                              label: L10n.current.screenInboxCount(
+                                notificationState.unreadCommentsIds.length,
+                              ),
                               selected: pageType == PageType.notification,
                               onSelected: (bool val) {
                                 if (val) {
@@ -266,7 +279,7 @@ class _ProfileScreenState extends State<ProfileScreen>
                             const SizedBox(width: Dimens.pt12),
                           ],
                           CustomChip(
-                            label: 'Favorite',
+                            label: 'Favorite'.i18n,
                             selected: pageType == PageType.fav,
                             onSelected: (bool val) {
                               if (val) {
@@ -278,7 +291,7 @@ class _ProfileScreenState extends State<ProfileScreen>
                           ),
                           const SizedBox(width: Dimens.pt12),
                           CustomChip(
-                            label: 'History',
+                            label: 'History'.i18n,
                             selected: pageType == PageType.history,
                             onSelected: (bool val) {
                               if (val) {
@@ -291,7 +304,7 @@ class _ProfileScreenState extends State<ProfileScreen>
                           const SizedBox(width: Dimens.pt12),
                           if (authState.isLoggedIn) ...<Widget>[
                             CustomChip(
-                              label: 'Submitted',
+                              label: 'Submitted'.i18n,
                               selected: pageType == PageType.submitted,
                               onSelected: (bool val) {
                                 if (val) {
@@ -304,7 +317,7 @@ class _ProfileScreenState extends State<ProfileScreen>
                             const SizedBox(width: Dimens.pt12),
                           ],
                           CustomChip(
-                            label: 'Search',
+                            label: 'Search'.i18n,
                             selected: pageType == PageType.search,
                             onSelected: (bool val) {
                               if (val) {
@@ -316,7 +329,7 @@ class _ProfileScreenState extends State<ProfileScreen>
                           ),
                           const SizedBox(width: Dimens.pt12),
                           CustomChip(
-                            label: 'Settings',
+                            label: 'Settings'.i18n,
                             selected: pageType == PageType.settings,
                             onSelected: (bool val) {
                               if (val) {

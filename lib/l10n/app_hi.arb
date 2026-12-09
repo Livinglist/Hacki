@@ -1,0 +1,1039 @@
+{
+  "@@locale": "hi",
+  "settingsReorderAction": "{action} का क्रम बदलें",
+  "settingsTitle": "सेटिंग्स",
+  "settingsItemActions": "पोस्ट की कार्रवाइयाँ",
+  "settingsResetItemActions": "पोस्ट की कार्रवाइयाँ रीसेट करें",
+  "settingsPreview": "पूर्वावलोकन",
+  "settingsLoggedOut": "लॉग आउट हो गया! {face}",
+  "settingsLogOutQuestion": "{username} के रूप में लॉग आउट करें?",
+  "settingsLogOut": "लॉग आउट करें",
+  "settingsLogIn": "लॉग इन करें",
+  "settingsDefaultFetchMode": "डिफ़ॉल्ट लोडिंग मोड",
+  "settingsDefaultCommentsOrder": "टिप्पणियों का डिफ़ॉल्ट क्रम",
+  "settingsCommentsDateDisplay": "टिप्पणियों की तारीख और समय का प्रारूप",
+  "settingsDataSource": "डेटा स्रोत",
+  "settingsLeft": "बाएँ",
+  "settingsRight": "दाएँ",
+  "settingsAccentColor": "मुख्य रंग",
+  "settingsFont": "फ़ॉन्ट",
+  "settingsTheme": "थीम",
+  "settingsFilterKeywords": "कीवर्ड फ़िल्टर करें",
+  "settingsExportFavorites": "पसंदीदा निर्यात करें",
+  "settingsImportFavorites": "पसंदीदा आयात करें",
+  "settingsClearFavorites": "पसंदीदा हटाएँ",
+  "settingsClearCache": "कैश साफ़ करें",
+  "settingsRestoreDefaultSettings": "डिफ़ॉल्ट सेटिंग्स बहाल करें",
+  "settingsLogs": "लॉग",
+  "settingsResetFeatureDiscovery": "फ़ीचर परिचय रीसेट करें",
+  "settingsResetFeedbackRequest": "प्रतिक्रिया का अनुरोध रीसेट करें",
+  "settingsResetTips": "सुझाव रीसेट करें",
+  "settingsFeatureRequest": "फ़ीचर का अनुरोध करें",
+  "settingsRateHacki": "Hacki को रेटिंग दें : )",
+  "settingsAbout": "परिचय",
+  "settingsDevModeEnabled": "अब आप डेवलपर हैं।",
+  "settingsDevModeDisabled": "डेवलपर मोड बंद है।",
+  "settingsCancel": "रद्द करें",
+  "settingsLogOutAction": "लॉग आउट करें",
+  "settingsLight": "हल्की",
+  "settingsDark": "गहरी",
+  "settingsSystem": "सिस्टम",
+  "settingsRestoreDefaultSettingsTitle": "डिफ़ॉल्ट सेटिंग्स बहाल करें?",
+  "settingsRestoreDefaultSettingsBody": "आपकी मौजूदा सेटिंग्स मिट जाएँगी।",
+  "settingsDefaultsRestored": "डिफ़ॉल्ट सेटिंग्स बहाल हो गईं।",
+  "settingsYes": "हाँ",
+  "settingsClearCacheTitle": "कैश साफ़ करें?",
+  "settingsClearCacheBody": "कैश की गई सभी तस्वीरें, लेख और टिप्पणियाँ हटाएँ।",
+  "settingsCacheCleared": "कैश साफ़ हो गया!",
+  "settingsDeveloper": "डेवलपर",
+  "settingsSourceCode": "स्रोत कोड",
+  "settingsLikeThisApp": "यह ऐप पसंद आया?",
+  "settingsMusic": "मेरा पसंदीदा संगीत",
+  "settingsPrivacyPolicy": "निजता नीति",
+  "settingsReportIssue": "समस्या की रिपोर्ट करें",
+  "settingsEmail": "ईमेल",
+  "settingsAddKeyword": "कीवर्ड जोड़ें",
+  "settingsOkay": "ठीक है",
+  "settingsConfirm": "पुष्टि करें",
+  "settingsQrCode": "QR कोड",
+  "settingsFromFile": "फ़ाइल से",
+  "settingsCouldNotReadFile": "फ़ाइल पढ़ी नहीं जा सकी।",
+  "settingsFavoritesImported": "पसंदीदा आयात हो गए।",
+  "settingsNoFavorites": "आपके पास कोई पसंदीदा पोस्ट नहीं है।",
+  "settingsFavoriteIdsCopied": "पसंदीदा पोस्ट के आईडी क्लिपबोर्ड पर कॉपी हो गए।",
+  "settingsRemoveFavoritesTitle": "सभी पसंदीदा हटाएँ?",
+  "settingsRemoveFavoritesBody": "इससे आपके Hacker News खाते में सहेजे गए पसंदीदा प्रभावित नहीं होंगे।",
+  "settingsFavoritesRemoved": "सभी पसंदीदा हटा दिए गए।",
+  "settingsBugReportBody": "कृपया बताएँ कि समस्या दोबारा कैसे आती है या समस्या आने से पहले आपने क्या किया था:",
+  "settingsBugReportSubject": "Hacki में एक समस्या मिली",
+  "settingsFilterKeywordsHelp": "इन कीवर्ड वाले लेख या टिप्पणियाँ छिपा दी जाएँगी।",
+  "settingsProxyPortError": "1 से {maxPort} तक कोई पोर्ट दर्ज करें।",
+  "settingsProxyApplied": "अब कनेक्शन {address} के ज़रिए होंगे।",
+  "settingsProxyAppliedExceptWebViews": "अब कनेक्शन {address} के ज़रिए होंगे, वेब व्यू को छोड़कर, क्योंकि वे इस डिवाइस पर प्रॉक्सी का उपयोग नहीं कर सकते।",
+  "settingsProxy": "प्रॉक्सी",
+  "settingsUseProxy": "प्रॉक्सी का उपयोग करें",
+  "settingsProxyHost": "होस्ट",
+  "settingsProxyPort": "पोर्ट",
+  "settingsSave": "सहेजें",
+  "settingsProxyHostError": "होस्ट का नाम या IP पता दर्ज करें।",
+  "settingsProxyOff": "प्रॉक्सी बंद है।",
+  "settingsProxyHelp": "वेब व्यू सहित Hacki के हर कनेक्शन के लिए HTTP प्रॉक्सी। कोई वैकल्पिक कनेक्शन नहीं है: प्रॉक्सी उपलब्ध न होने पर कुछ भी लोड नहीं होगा। ब्राउज़र में खुले लिंक उसी ब्राउज़र के कनेक्शन का उपयोग करेंगे।",
+  "settingsOfflineMode": "ऑफ़लाइन मोड",
+  "settingsOfflineModeActivated": "ऑफ़लाइन मोड चालू है।",
+  "settingsOfflineModeDeactivated": "ऑफ़लाइन मोड बंद है।",
+  "settingsDefaultTabBar": "डिफ़ॉल्ट टैब बार",
+  "settingsDownloadStoriesHelp": "ऑफ़लाइन पढ़ने के लिए कम से कम एक टिप्पणी वाले नवीनतम लेख डाउनलोड करें। (डाउनलोड के दौरान Hacki को खुला रखें।)",
+  "settingsDownloadingStories": "लेख डाउनलोड हो रहे हैं ({downloaded}/{total})",
+  "settingsStoriesDownloaded": "{count, plural, one{{count} लेख डाउनलोड हुआ।} other{{count} लेख डाउनलोड हुए।}}",
+  "settingsLastDownloaded": "पिछला डाउनलोड: {dateTime}",
+  "settingsDownloadStories": "लेख डाउनलोड करें",
+  "settingsDownloadCountQuestion": "आप कितने लेख डाउनलोड करना चाहते हैं?",
+  "settingsDownloadPagesTitle": "वेब पेज भी डाउनलोड करें?",
+  "settingsDownloadPagesBody": "इसमें अधिक समय लगेगा।",
+  "settingsNo": "नहीं",
+  "settingsTextScaleFactor": "टेक्स्ट का आकार: {label}",
+  "settingsSystemDefault": "सिस्टम डिफ़ॉल्ट",
+  "settingsCustomizeItemActions": "पोस्ट की कार्रवाइयाँ बदलें",
+  "settingsLeadingSlideAction": "शुरुआती स्वाइप कार्रवाई",
+  "settingsSwapSlidePanes": "शुरुआती और अंतिम स्वाइप पैनल बदलें",
+  "settingsTrailingSlideAction": "अंतिम स्वाइप कार्रवाई",
+  "modelAuxRemovedFavorite": "पसंदीदा से हटाया गया।",
+  "modelAuxAddedFavorite": "पसंदीदा में जोड़ा गया।",
+  "modelAuxShareImage": "तस्वीर के रूप में साझा करें",
+  "modelAuxArticleLink": "लेख का लिंक",
+  "modelAuxHnLink": "HN का लिंक",
+  "modelAuxFlagComment": "इस टिप्पणी की रिपोर्ट करें?",
+  "modelAuxCancel": "रद्द करें",
+  "modelAuxYes": "हाँ",
+  "modelAuxCommentFlagged": "टिप्पणी की रिपोर्ट हो गई!",
+  "modelAuxFlagCommentBy": "{author} की इस टिप्पणी की रिपोर्ट करें?",
+  "modelAuxUnblockUser": "इस उपयोगकर्ता को अनब्लॉक करें?",
+  "modelAuxBlockUser": "इस उपयोगकर्ता को ब्लॉक करें?",
+  "modelAuxUnblockUserExplanation": "क्या आप {author} को अनब्लॉक करके उनकी टिप्पणियाँ दिखाना चाहते हैं?",
+  "modelAuxBlockUserExplanation": "क्या आप {author} को ब्लॉक करके उनकी टिप्पणियाँ छिपाना चाहते हैं?",
+  "modelAuxUserUnblocked": "उपयोगकर्ता अनब्लॉक हो गया!",
+  "modelAuxUserBlocked": "उपयोगकर्ता ब्लॉक हो गया!",
+  "modelAuxSeePins": "सभी पिन देखें",
+  "modelAuxSearchHn": "HN पर खोजें",
+  "modelAuxWikipedia": "विकिपीडिया",
+  "modelAuxWiktionary": "विक्षनरी",
+  "modelAuxAbortDownload": "डाउनलोड रोकें?",
+  "modelAuxDownloadCompleted": "डाउनलोड पूरा हुआ",
+  "modelAuxDownloadNice": "बहुत बढ़िया!",
+  "modelAuxNo": "नहीं",
+  "modelAuxCommentsFetched": "{count, plural, =1{1 नई टिप्पणी लोड हुई।} other{{count} नई टिप्पणियाँ लोड हुईं।}}",
+  "modelAuxSearch": "खोजें",
+  "modelAuxNewReply": "आपको नया जवाब मिला है! {face}",
+  "modelAuxNoComment": "अभी कोई टिप्पणी नहीं",
+  "modelAuxDownloadTimeout": "डाउनलोड का समय समाप्त हुआ।",
+  "modelAuxDownloadFailed": "वेब पेज उपलब्ध नहीं है।",
+  "widgetLinkCopied": "लिंक कॉपी हो गया।",
+  "widgetOfflineMessage": "आप अभी ऑफ़लाइन मोड में हैं।",
+  "widgetOfflineWithExit": "आप अभी ऑफ़लाइन मोड में हैं। नवीनतम लेख लोड करने के लिए इससे बाहर निकलें।",
+  "widgetCancel": "रद्द करें",
+  "widgetExitOffline": "ऑफ़लाइन मोड से बाहर निकलें?",
+  "widgetYes": "हाँ",
+  "widgetExit": "बाहर निकलें",
+  "widgetDismissHint": "बंद करने के लिए अंदर कहीं भी टैप करें",
+  "widgetDeleted": "हटाया गया",
+  "widgetTips": "सुझाव",
+  "widgetDismiss": "बंद करें",
+  "widgetThreadTip": "किसी चर्चा में बहुत अंदर चले जाने पर टिप्पणी पर बाएँ स्वाइप करके उसकी सभी पिछली टिप्पणियाँ और मूल लेख (या टिप्पणी) देख सकते हैं।",
+  "widgetLooksGood": "अच्छा लगा",
+  "widgetShareTip": "साझा करें पर टैप करने से पहले टिप्पणी का टेक्स्ट चुन सकते हैं। चुना हुआ टेक्स्ट बने स्क्रीनशॉट में हाइलाइट होगा।",
+  "widgetInteresting": "दिलचस्प",
+  "widgetDownloadingStories": "लेख डाउनलोड हो रहे हैं ({downloaded}/{total})",
+  "widgetLoadingFailed": "लोड नहीं हो सका।",
+  "widgetContinueReading": "जहाँ छोड़ा था, वहीं से पढ़ें",
+  "widgetSwipeRight": "जवाब देने, वोट करने और अन्य कार्रवाइयों के लिए दाएँ स्वाइप करें।",
+  "widgetSwipeLeft": "पिछली सभी टिप्पणियाँ देखने के लिए बाएँ स्वाइप करें।",
+  "widgetCollapseTip": "टिप्पणी समेटने के लिए उस पर कहीं भी टैप करें। लिंक कॉपी करने के लिए उसे दबाकर रखें।",
+  "widgetOriginalPoster": "मूल लेखक",
+  "widgetCollapsed": "{newCount, plural, =0 {समेटा गया ({hiddenCount})} other {समेटा गया ({hiddenCount} + {newCount} नए)}}",
+  "widgetCommentLevel": "स्तर {level} पर।",
+  "widgetLoadPage": "पेज {page} लोड करें",
+  "widgetPin": "पिन करें",
+  "widgetMore": "और",
+  "widgetReadMarkingDisabled": "पढ़े गए लेखों को चिह्नित करना बंद है।",
+  "widgetUrlParseError": "T_T ओह… URL समझा नहीं जा सका। कृपया बाद में दोबारा कोशिश करें।",
+  "widgetNoComments": "अभी कोई टिप्पणी नहीं।",
+  "widgetFetchingData": "डेटा लोड हो रहा है…",
+  "widgetHidden": "छिपा हुआ",
+  "widgetDead": "निष्क्रिय",
+  "widgetBlocked": "ब्लॉक किया गया",
+  "widgetEmpty": "खाली",
+  "screenWelcomeToHacki": "Hacki में आपका स्वागत है!",
+  "screenTakeAQuickTourToSeeWhatHacki": "Hacki की सुविधाओं का छोटा परिचय देखना चाहेंगे?",
+  "screenNo": "नहीं",
+  "screenYes": "हाँ",
+  "screenShareAsImage": "तस्वीर के रूप में साझा करें",
+  "screenFromHackerNews": "Hacker News से:",
+  "screenSharedFromHackiAnOpenSourceHackerNews": "Hacki से साझा किया गया, जो एक ओपन सोर्स Hacker News क्लाइंट है।",
+  "screenSaveToAlbum": "एल्बम में सहेजें",
+  "screenShare": "साझा करें",
+  "screenShowRichStoryTile": "विस्तृत लेख टाइल दिखाएँ",
+  "screenShowParentStory": "मूल लेख दिखाएँ",
+  "screenShowSharedFromHackiBanner": "Hacki से साझा किया गया बैनर दिखाएँ",
+  "screenCopyLinkToHNOnSharing": "साझा करते समय HN लिंक कॉपी करें",
+  "screenTextScaling": "टेक्स्ट का आकार",
+  "screenImageSaved": "तस्वीर सहेजी गई।",
+  "screenFailedToSaveImage": "तस्वीर सहेजी नहीं जा सकी।",
+  "screenPostSubmitted": "पोस्ट भेज दी गई।",
+  "screenQuitEditing": "संपादन बंद करें?",
+  "screenCancel": "रद्द करें",
+  "screenSubmit": "भेजें",
+  "screenTitle": "शीर्षक",
+  "screenUrl": "URL",
+  "screenOr": "या",
+  "screenText": "टेक्स्ट",
+  "screenPins": "पिन",
+  "screenRemoveAllPins": "सभी पिन हटाएँ?",
+  "screenPinnedItemsOnHackerNews": "Hacker News पर पिन की गई पोस्ट",
+  "screenNoPinsHere": "यहाँ कोई पिन नहीं है",
+  "screenUnpin": "पिन हटाएँ",
+  "screenYouNeedToLogInFirst": "पहले लॉग इन करें।",
+  "screenLogIn": "लॉग इन करें",
+  "screenFavorite": "पसंदीदा",
+  "screenHistory": "इतिहास",
+  "screenSubmitted": "भेजी गई पोस्ट",
+  "screenSearch": "खोजें",
+  "screenSettings": "सेटिंग्स",
+  "screenSubmittedEmpty": "आपकी पिछली टिप्पणियाँ और लेख यहाँ दिखेंगे।",
+  "screenScanThisQRCodeUsingHackiOnThe": "दूसरे डिवाइस पर Hacki की सेटिंग्स में पसंदीदा आयात करें पर टैप करके यह QR कोड स्कैन करें।",
+  "screenLoadingFailed": "लोड नहीं हो सका।",
+  "screenSearchHackerNews": "Hacker News पर खोजें",
+  "screenReset": "रीसेट करें",
+  "screenNewestFirst": "नवीनतम पहले",
+  "screenExactMatch": "सटीक मिलान",
+  "screenNothingFound": "कुछ नहीं मिला…",
+  "screenLogsCopied": "लॉग कॉपी हो गए।",
+  "screenLogsWonTShowUpHereInDebug": "डीबग मोड में यहाँ लॉग नहीं दिखेंगे।\nइन्हें चालू करने के लिए `LogUtil.logOutput()` बदल सकते हैं।",
+  "screenHowWouldYouRateHackiSoFar": "अब तक आप Hacki को कैसी रेटिंग देंगे?",
+  "screenWouldYouLikeToLeaveAReview": "क्या आप समीक्षा लिखना चाहेंगे?",
+  "screenWouldYouLikeToShareSomeFeedback": "क्या आप अपनी प्रतिक्रिया देना चाहेंगे?",
+  "screenReviewMotivation": "Hacki पूरी तरह मुफ़्त और ओपन सोर्स है। आपकी प्रतिक्रिया इसे और बेहतर बनाने के लिए मुझे प्रेरित करती है।",
+  "screenFeedbackMotivation": "Hacki पूरी तरह मुफ़्त और ओपन सोर्स है। आपकी प्रतिक्रिया इसे और बेहतर बनाने के लिए मुझे प्रेरित करती है।\n\nहाँ पर टैप करने से Hacki का GitHub पेज खुलेगा।",
+  "screenTapOnStoryTileToViewItsComments": "टिप्पणियाँ देखने के लिए लेख की टाइल पर टैप करें।",
+  "screenEmpty": "खाली",
+  "screenOkay": "ठीक है",
+  "screenSearchOnHN": "HN पर खोजें",
+  "screenSearchInThread": "चर्चा में खोजें",
+  "screenReply": "जवाब दें",
+  "screenUpvoted": "पक्ष में वोट दिया",
+  "screenUpvote": "पक्ष में वोट दें",
+  "screenDownvoted": "विपक्ष में वोट दिया",
+  "screenDownvote": "विपक्ष में वोट दें",
+  "screenUnfavorite": "पसंदीदा से हटाएँ",
+  "screenFlag": "रिपोर्ट करें",
+  "screenUnblock": "अनब्लॉक करें",
+  "screenBlock": "ब्लॉक करें",
+  "screenViewInSeparateThread": "अलग चर्चा में देखें",
+  "screenViewInBrowser": "ब्राउज़र में देखें",
+  "screenUsername": "उपयोगकर्ता नाम",
+  "screenPassword": "पासवर्ड",
+  "screenIAgreeTo": "मैं सहमत हूँ: ",
+  "screenEndUserAgreement": "अंतिम उपयोगकर्ता अनुबंध",
+  "screenAncestors": "पिछली टिप्पणियाँ:",
+  "screenSearchInThisThread": "इस चर्चा में खोजें",
+  "screenByOP": "मूल लेखक द्वारा",
+  "screenByMe": "मेरे द्वारा",
+  "screenNew": "नया",
+  "screenClear": "साफ़ करें",
+  "screenTimeForBed": "सोने का समय",
+  "screenRemovedFromFavorites": "पसंदीदा से हटाया गया।",
+  "screenAddedToFavorites": "पसंदीदा में जोड़ा गया।",
+  "screenLinkCopied": "लिंक कॉपी हो गया।",
+  "screenViewAllComments": "सभी टिप्पणियाँ देखें",
+  "screenViewParent": "पिछली पोस्ट देखें",
+  "screenViewRoot": "मूल पोस्ट देखें",
+  "screenNothingYet": "अभी कुछ नहीं",
+  "screenAddToFavorites": "पसंदीदा में जोड़ें",
+  "screenGoToSettings": "सेटिंग्स खोलें",
+  "screenPinToHomeScreen": "होम स्क्रीन पर पिन करें",
+  "screenEditing": "संपादन",
+  "screenQuote": "उद्धृत करें",
+  "screenExpand": "विस्तृत करें",
+  "screenClose": "बंद करें",
+  "screenAbortEditing": "संपादन रद्द करें?",
+  "screenSend": "भेजें",
+  "screenViewThread": "चर्चा देखें",
+  "screenCopyAll": "सब कॉपी करें",
+  "screenNoMoreRootLevelCommentBelow": "नीचे इस स्तर की और टिप्पणियाँ नहीं हैं।",
+  "screenBackToPreviousPosition": "पिछली जगह पर जाएँ",
+  "screenForwardToNextPosition": "अगली जगह पर जाएँ",
+  "screenYourLatest50VisitedStoriesWillShowUp": "आपके देखे गए पिछले 50 लेख यहाँ दिखेंगे।",
+  "screenSyncCompleted": "सिंक पूरा हुआ।",
+  "screenSyncFromHackerNews": "Hacker News से सिंक करें",
+  "screenStory": "लेख",
+  "screenComment": "टिप्पणी",
+  "screenNoFavoriteStory": "कोई पसंदीदा लेख नहीं।",
+  "screenNoFavoriteComment": "कोई पसंदीदा टिप्पणी नहीं।",
+  "screenFavoritesEmpty": "आपके पसंदीदा लेख यहाँ दिखेंगे।\nलॉग इन होने पर ये आपके Hacker News खाते से सिंक होंगे।",
+  "screenMarkAllAsRead": "सभी को पढ़ा हुआ चिह्नित करें",
+  "screenConfirm": "पुष्टि करें",
+  "screenNumberOfComments": "टिप्पणियों की संख्या",
+  "screenRemove": "हटाएँ",
+  "screenPoints": "अंक",
+  "screenPinCount": "{count, plural, one{{count} पिन} other{{count} पिन}}",
+  "screenCommentUpdated": "टिप्पणी अपडेट हुई! {face}",
+  "screenCommentSubmitted": "टिप्पणी भेजी गई! {face}",
+  "screenInboxCount": "इनबॉक्स: {count}",
+  "screenReplyFrom": "{time}, {author} की ओर से:",
+  "screenTotalVotes": "कुल वोट: {count}",
+  "screenVoteCount": "{count, plural, one{{count} वोट} other{{count} वोट}}",
+  "screenReplyCount": "{count, plural, one{{count} जवाब} other{{count} जवाब}}",
+  "screenLoggedIn": "लॉग इन हो गया! {face}",
+  "screenResultsCount": "{count, plural, one{{count} नतीजा} other{{count} नतीजे}}",
+  "screenHackiBirthday": "आज Hacki {years} साल का हो गया!",
+  "screenAboutUser": "{username} का परिचय",
+  "screenAboutUserDescription": "{username} का परिचय। {about}",
+  "screenPostedByDescription": "{author} ने {time} पोस्ट किया, {title}। {text}",
+  "screenKarmaComments": "{score} कर्मा, {count, plural, one{{count} टिप्पणी} other{{count} टिप्पणियाँ}}",
+  "screenReplyingTo": "{author} को जवाब",
+  "screenFilteredPoints": "{operator} {count, plural, one{{count} अंक} other{{count} अंक}}",
+  "screenFilteredComments": "{operator} {count, plural, one{{count} टिप्पणी} other{{count} टिप्पणियाँ}}",
+  "screenPostedBy": "{author} द्वारा पोस्ट किया गया",
+  "screenInboxEmpty": "आपके लेखों या टिप्पणियों के नए जवाब यहाँ दिखेंगे।",
+  "settingsLanguage": "भाषा",
+  "settingsFollowSystem": "सिस्टम डिफ़ॉल्ट (फ़ोन की भाषा)",
+  "modelDevModeTitle": "डेवलपर मोड",
+  "modelSkipButtonsPreferenceTitle": "आगे-पीछे जाने के बटन",
+  "modelSkipButtonsPreferenceSubtitle": "चर्चा में पिछली या अगली मुख्य टिप्पणी पर जाने के लिए तैरते बटन दिखाएँ।",
+  "modelHistoryButtonsPreferenceTitle": "पीछे और आगे के बटन",
+  "modelHistoryButtonsPreferenceSubtitle": "चर्चा में उन जगहों के बीच आगे-पीछे जाने के लिए तैरते बटन दिखाएँ जहाँ से आपने छलाँग लगाई थी।",
+  "modelCombineHistoryButtonsPreferenceTitle": "नेविगेशन बटन एक साथ रखें",
+  "modelCombineHistoryButtonsPreferenceSubtitle": "पीछे और आगे के बटनों को टिप्पणी बदलने वाले बटनों के साथ रखें। बंद होने पर इन्हें अलग-अलग खिसका सकते हैं।",
+  "modelSkipButtonsIgnoreCollapsedCommentsPreferenceTitle": "समेटी गई टिप्पणियाँ छोड़ें",
+  "modelSkipButtonsIgnoreCollapsedCommentsPreferenceSubtitle": "आगे-पीछे जाते समय समेटी गई टिप्पणियाँ छोड़ दें।",
+  "modelSplitViewPreferenceTitle": "विभाजित दृश्य",
+  "modelSplitViewPreferenceSubtitle": "बड़ी स्क्रीन पर विभाजित दृश्य चालू करें। बदलाव देखने के लिए ऐप दोबारा खोलें।",
+  "modelEyeCandyPreferenceTitle": "एनिमेशन",
+  "modelEyeCandyPreferenceSubtitle": "सबको थिरकने दें।",
+  "modelHackerNewsThemePreferenceTitle": "Hacker News थीम",
+  "modelHackerNewsThemePreferenceSubtitle": "प्रयोगात्मक।",
+  "modelSwipeGesturePreferenceTitle": "स्वाइप करके टैब बदलें",
+  "modelSwipeGesturePreferenceSubtitle": "टैब बदलने के लिए स्वाइप चालू करें। चालू होने पर लेख की टाइल दबाकर रखने से कार्रवाई मेन्यू खुलेगा और दो बार टैप करने से URL खुलेगा (यदि विस्तृत टाइल बंद है)।",
+  "modelNotificationModePreferenceTitle": "नए जवाब की सूचना",
+  "modelNotificationModePreferenceSubtitle": "Hacki खुला रहने पर हर 5 मिनट में आपके 15 नवीनतम लेखों या टिप्पणियों के नए जवाब ढूँढ़ता है।",
+  "modelCollapseModePreferenceTitle": "कहीं भी टैप करके समेटें",
+  "modelCollapseModePreferenceSubtitle": "बंद होने पर टिप्पणी समेटने के लिए उसकी टाइल के ऊपर टैप करें।",
+  "modelIndexedStoryTilePreferenceTitle": "क्रमांक वाली लेख टाइल",
+  "modelIndexedStoryTilePreferenceSubtitle": "लेख की टाइल पर क्रमांक दिखाएँ।",
+  "modelRichStoryTilePreferenceTitle": "विस्तृत लेख टाइल",
+  "modelRichStoryTilePreferenceSubtitle": "लेख की टाइल पर वेब पूर्वावलोकन दिखाएँ।",
+  "modelPreviewImageAlignmentPreferenceTitle": "तस्वीर का संरेखण",
+  "modelExpandTileForLongerTextPreferenceTitle": "लंबे टेक्स्ट के लिए टाइल बढ़ाएँ",
+  "modelExpandTileForLongerTextPreferenceSubtitle": "विस्तृत लेख टाइल पर टेक्स्ट के लिए अधिक जगह।",
+  "modelRichStoryTileImageDisplayPreferenceTitle": "पूर्वावलोकन तस्वीर दिखाएँ",
+  "modelRichStoryTileImageDisplayPreferenceSubtitle": "विस्तृत लेख टाइल पर पूर्वावलोकन तस्वीर दिखाएँ।",
+  "modelFaviconModePreferenceTitle": "फ़ेविकॉन दिखाएँ",
+  "modelFaviconModePreferenceSubtitle": "साधारण लेख टाइल पर वेबसाइट का चिह्न दिखाएँ।",
+  "modelMetadataModePreferenceTitle": "अतिरिक्त जानकारी दिखाएँ",
+  "modelMetadataModePreferenceSubtitle": "लेख की टाइल पर टिप्पणियों की संख्या और पोस्ट की तारीख दिखाएँ।",
+  "modelStoryUrlModePreferenceTitle": "URL दिखाएँ",
+  "modelStoryUrlModePreferenceSubtitle": "लेख की टाइल पर URL दिखाएँ।",
+  "modelDividerPreferenceTitle": "विभाजक",
+  "modelDividerPreferenceSubtitle": "लेख की टाइलों के बीच विभाजक दिखाएँ।",
+  "modelReaderModePreferenceTitle": "Safari रीडर",
+  "modelReaderModePreferenceSubtitle": "उपलब्ध होने पर सीधे Safari के रीडर मोड में जाएँ।",
+  "modelMarkReadStoriesModePreferenceTitle": "पढ़े गए लेख धूसर दिखाएँ",
+  "modelMarkReadStoriesModePreferenceSubtitle": "आपके पढ़े गए लेख धूसर रंग में दिखाएँ।",
+  "modelHideStoryInsteadOfMarkingGrayTitle": "पढ़े गए लेख छिपाएँ",
+  "modelHideStoryInsteadOfMarkingGraySubtitle": "लेख धूसर करने के बजाय उसे छिपाने के लिए उसकी टाइल पर बाएँ स्वाइप करें या कूड़ेदान के चिह्न पर टैप करें।",
+  "modelManualPaginationPreferenceTitle": "पेज अपने आप न बदलें",
+  "modelManualPaginationPreferenceSubtitle": "ताकि आप दूसरे काम भी कर सकें।",
+  "modelPersistCollapseStateAcrossSessionsTitle": "समेटी गई स्थिति सहेजें",
+  "modelPersistCollapseStateAcrossSessionsSubtitle": "ऐप से बाहर जाने पर टिप्पणियों की समेटी गई स्थिति सहेजें।",
+  "modelPreserveCollapseStateAfterScreenExitTitle": "समेटी गई स्थिति बनाए रखें",
+  "modelPreserveCollapseStateAfterScreenExitSubtitle": "चर्चा छोड़ने पर टिप्पणियों की समेटी गई स्थिति बनाए रखें।",
+  "modelCompactCollapsedTileTitle": "समेटने पर पूर्वावलोकन छिपाएँ",
+  "modelCompactCollapsedTileSubtitle": "समेटी गई टिप्पणियों का टेक्स्ट पूर्वावलोकन न दिखाएँ।",
+  "modelHighlightNewCommentsTitle": "नई टिप्पणियाँ हाइलाइट करें",
+  "modelHighlightNewCommentsSubtitle": "पिछली बार आने के बाद की नई टिप्पणियाँ हाइलाइट करें।",
+  "modelCustomTabPreferenceTitle": "कस्टम टैब इस्तेमाल करें",
+  "modelCustomTabPreferenceSubtitle": "URL के लिए कस्टम टैब इस्तेमाल करें। बंद होने पर डिफ़ॉल्ट ब्राउज़र इस्तेमाल होगा।",
+  "modelWebViewBottomSheetPreferenceTitle": "नीचे खिसकने वाला वेब व्यू",
+  "modelWebViewBottomSheetPreferenceSubtitle": "लेख का URL नीचे से खिसकाई जा सकने वाली शीट में दिखाएँ। (प्रयोगात्मक)",
+  "modelTrueDarkModePreferenceTitle": "पूरी तरह गहरा मोड",
+  "modelTrueDarkModePreferenceSubtitle": "बिल्कुल काला।",
+  "modelDynamicColorPreferenceTitle": "बदलते रंग",
+  "modelDynamicColorPreferenceSubtitle": "वॉलपेपर के रंग।",
+  "modelHapticFeedbackPreferenceTitle": "स्पर्श प्रतिक्रिया",
+  "modelFetchModePreferenceTitle": "डिफ़ॉल्ट लोडिंग मोड",
+  "modelCommentsOrderPreferenceTitle": "टिप्पणियों का डिफ़ॉल्ट क्रम",
+  "modelFontPreferenceTitle": "डिफ़ॉल्ट फ़ॉन्ट",
+  "modelFontSizePreferenceTitle": "डिफ़ॉल्ट फ़ॉन्ट आकार",
+  "modelTabOrderPreferenceTitle": "टैब का क्रम",
+  "modelStoryMarkingModePreferenceTitle": "पढ़ा हुआ कब चिह्नित करें",
+  "modelAppColorPreferenceTitle": "मुख्य रंग",
+  "modelTextScaleFactorPreferenceTitle": "टेक्स्ट का डिफ़ॉल्ट आकार",
+  "modelDateFormatPreferenceTitle": "तारीख का प्रारूप",
+  "modelHackerNewsDataSourcePreferenceTitle": "डेटा स्रोत",
+  "modelLeadingActionPreferenceTitle": "शुरुआती स्वाइप कार्रवाई",
+  "modelSecondaryActionPreferenceTitle": "दूसरी स्वाइप कार्रवाई",
+  "modelTrailingActionPreferenceTitle": "अंतिम स्वाइप कार्रवाई",
+  "modelSwappedSlidePanesPreferenceTitle": "स्वाइप पैनल बदलें",
+  "modelItemMenuActionsPreferenceTitle": "पोस्ट मेन्यू की कार्रवाइयाँ",
+  "modelThreadSection": "चर्चा",
+  "modelThreadNavigationSection": "चर्चा में नेविगेशन",
+  "modelLookAndFeelSection": "रूप और अनुभव",
+  "modelEnablePreference": "{preference} चालू करें",
+  "modelDisablePreference": "{preference} बंद करें",
+  "modelDependencyList": "{previous} और {next}",
+  "modelDependencyRequirement": "कृपया पहले {dependencies}।",
+  "modelExportDestinationQrCode": "QR कोड",
+  "modelExportDestinationClipBoard": "क्लिपबोर्ड",
+  "modelFontSizeSmall": "छोटा",
+  "modelFontSizeRegular": "सामान्य",
+  "modelFontSizeLarge": "बड़ा",
+  "modelFontSizeXlarge": "बहुत बड़ा",
+  "modelFontSizeXxlarge": "अत्यधिक बड़ा",
+  "modelStoryMarkingModeScrollPast": "आगे स्क्रॉल करने पर",
+  "modelStoryMarkingModeTap": "टैप करने पर",
+  "modelStoryMarkingModeScrollPastOrTap": "आगे स्क्रॉल या टैप करने पर",
+  "modelStoryMarkingModeSwipeGestureOnly": "केवल स्वाइप करने पर",
+  "modelCommentsOrderNatural": "स्वाभाविक",
+  "modelCommentsOrderNewestFirst": "नवीनतम पहले",
+  "modelCommentsOrderOldestFirst": "सबसे पुरानी पहले",
+  "modelFetchModeLazy": "ज़रूरत के अनुसार",
+  "modelFetchModeEager": "सभी एक साथ",
+  "modelSlideActionUpvote": "पक्ष में वोट दें",
+  "modelSlideActionDownvote": "विपक्ष में वोट दें",
+  "modelSlideActionTimeMachine": "टाइम मशीन",
+  "modelSlideActionGoToParent": "पिछली पोस्ट पर जाएँ",
+  "modelSlideActionViewProfile": "प्रोफ़ाइल देखें",
+  "modelSlideActionSearchOnHackerNews": "HN पर खोजें",
+  "modelSlideActionSearchInThread": "चर्चा में खोजें",
+  "modelSlideActionFavorite": "पसंदीदा",
+  "modelSlideActionShare": "साझा करें",
+  "modelSlideActionViewInBrowser": "ब्राउज़र में देखें",
+  "modelSlideActionReply": "जवाब दें",
+  "modelSlideActionViewInSeparateThread": "अलग चर्चा में देखें",
+  "modelSlideActionGoToRoot": "मूल पोस्ट पर जाएँ",
+  "modelHackerNewsDataSourceApi": "API",
+  "modelHackerNewsDataSourceWeb": "वेब",
+  "modelMaxOfflineStoriesCountAll": "सभी",
+  "modelItemMenuActionViewProfile": "प्रोफ़ाइल देखें",
+  "modelItemMenuActionSearchOnHackerNews": "HN पर खोजें",
+  "modelItemMenuActionSearchInThread": "चर्चा में खोजें",
+  "modelItemMenuActionReply": "जवाब दें",
+  "modelItemMenuActionUpvote": "पक्ष में वोट दें",
+  "modelItemMenuActionDownvote": "विपक्ष में वोट दें",
+  "modelItemMenuActionFavorite": "पसंदीदा",
+  "modelItemMenuActionShare": "साझा करें",
+  "modelItemMenuActionFlag": "रिपोर्ट करें",
+  "modelItemMenuActionBlock": "ब्लॉक करें",
+  "modelItemMenuActionViewInSeparateThread": "अलग चर्चा में देखें",
+  "modelItemMenuActionViewInBrowser": "ब्राउज़र में देखें",
+  "modelStoryTypeTop": "शीर्ष",
+  "modelStoryTypeBest": "सर्वश्रेष्ठ",
+  "modelStoryTypeLatest": "नया",
+  "modelStoryTypeAsk": "सवाल",
+  "modelStoryTypeShow": "प्रदर्शन",
+  "modelFeatureAddStoryToFavListTitle": "लेख पसंदीदा बनाएँ",
+  "modelFeatureSettingsShortcutOnItemScreenTitle": "सेटिंग्स खोलें",
+  "modelFeatureLoginTitle": "अधिक सुविधाओं के लिए लॉग इन करें",
+  "modelFeaturePinToTopTitle": "चर्चा पिन करें",
+  "modelFeatureJumpUpButtonTitle": "शॉर्टकट",
+  "modelFeatureJumpDownButtonTitle": "शॉर्टकट",
+  "modelFeatureSearchInThreadTitle": "चर्चा में खोजें",
+  "modelFeatureAddStoryToFavListDescription": "इसे अपने पसंदीदा में जोड़ें।",
+  "modelFeatureSettingsShortcutOnItemScreenDescription": "सेटिंग्स में चर्चा का रूप बदलने के लिए टैप करें।",
+  "modelFeatureLoginDescription": "अपने पिछले लेख और टिप्पणियाँ देखने और उनके जवाब आने पर ऐप में सूचना पाने के लिए अपने Hacker News खाते से लॉग इन करें।",
+  "modelFeaturePinToTopDescription": "इस लेख या टिप्पणी की चर्चा को होम स्क्रीन के पिन में सहेजें।",
+  "modelFeatureJumpUpButtonDescription": "पिछली मुख्य टिप्पणी पर जाने के लिए यह बटन टैप करें।\n\nचर्चा की शुरुआत पर जाने के लिए दबाकर रखें।\n\nबटन की जगह बदलने के लिए खींचें।",
+  "modelFeatureJumpDownButtonDescription": "अगली मुख्य टिप्पणी पर जाने के लिए यह बटन टैप करें।\n\nचर्चा के अंत पर जाने के लिए दबाकर रखें।\n\nबटन की जगह बदलने के लिए खींचें।",
+  "modelFeatureSearchInThreadDescription": "इस चर्चा की टिप्पणियाँ खोजें।",
+  "modelUserDescription": "{karma} कर्मा, खाता बना: {date}",
+  "modelYearsAgo": "{count, plural, one{{count} साल पहले} other{{count} साल पहले}}",
+  "modelMonthsAgo": "{count, plural, one{{count} महीने पहले} other{{count} महीने पहले}}",
+  "modelDaysAgo": "{count, plural, one{{count} दिन पहले} other{{count} दिन पहले}}",
+  "modelHoursAgo": "{count, plural, one{{count} घंटे पहले} other{{count} घंटे पहले}}",
+  "modelMinutesAgo": "{count, plural, one{{count} मिनट पहले} other{{count} मिनट पहले}}",
+  "modelSecondsAgo": "{count, plural, one{{count} सेकंड पहले} other{{count} सेकंड पहले}}",
+  "modelHoursAgoShort": "{count} घंटे पहले",
+  "modelMinutesAgoShort": "{count} मिनट पहले",
+  "modelSecondsAgoShort": "{count} सेकंड पहले",
+  "modelJustNow": "अभी-अभी",
+  "modelHackerNewsGuidelines": "Hacker News के दिशा-निर्देश",
+  "modelStoryMetadata": "{score, plural, one{{score} अंक} other{{score} अंक}} / {comments, plural, one{{comments} टिप्पणी} other{{comments} टिप्पणियाँ}} / {author} / {time}",
+  "modelStoryScreenReader": "{title}, {url} पर, {author} द्वारा {time}। इस लेख पर {score, plural, one{{score} अंक} other{{score} अंक}} और {comments, plural, one{{comments} टिप्पणी} other{{comments} टिप्पणियाँ}} हैं।",
+  "modelStorySimpleMetadata": "{score, plural, one{{score} अंक} other{{score} अंक}} {comments, plural, one{{comments} टिप्पणी} other{{comments} टिप्पणियाँ}} {time}",
+  "modelCommentMetadata": "{author} द्वारा {time}",
+  "modelRateLimited": "अनुरोध सीमा पूरी हुई ({statusCode})…",
+  "modelRateLimitedFallback": "अनुरोध सीमा पूरी हुई ({statusCode}), अब API से लोड किया जा रहा है…",
+  "modelTooManyRequests": "बहुत अधिक अनुरोध (429), {retryAfter} के बाद फिर कोशिश करें, अब API से लोड किया जा रहा है…",
+  "modelParsingFailure": "आईडी {itemId} वाली पोस्ट समझने में समस्या हो सकती है…",
+  "modelGenericError": "कुछ गड़बड़ हो गई…",
+  "modelTip1": "वोट देने या साझा करने के लिए लेख के शीर्षक पर दाएँ स्वाइप करें",
+  "modelTip2": "लेख का URL कॉपी करने के लिए उसका शीर्षक दबाकर रखें",
+  "modelTip3": "टिप्पणी या लेख के किसी भी लिंक को कॉपी करने के लिए दबाकर रखें",
+  "modelTip4": "HN पर खोजने के लिए टिप्पणी का टेक्स्ट दबाकर चुनें",
+  "modelTip5": "सेटिंग्स में समेटी गई टिप्पणी का टेक्स्ट पूर्वावलोकन बंद कर सकते हैं",
+  "modelTip6": "केवल मुख्य टिप्पणियाँ लोड करने के लिए ज़रूरत के अनुसार लोडिंग चुनें",
+  "modelTip7": "काला बैकग्राउंड इस्तेमाल करने के लिए सेटिंग्स में पूरी तरह गहरा मोड चालू करें",
+  "modelTip8": "ऑफ़लाइन पढ़ने के लिए सेटिंग्स में लेख डाउनलोड करें",
+  "modelTip9": "सिस्टम के साझा करें मेन्यू से Hacker News के लिंक Hacki में खोलें",
+  "modelTip10": "किसी टिप्पणी पर दाएँ स्वाइप करके बिंदुओं वाले चिह्न पर टैप करें और उसके लेखक को चर्चा या पूरे HN में खोजें",
+  "modelTip11": "सेटिंग्स में पढ़े गए लेख चिह्नित करना बंद करने से मौजूदा पढ़ने का इतिहास मिट जाएगा",
+  "modelTip12": "ब्रह्मांड के पार क्या है?",
+  "modelErrorMessage": "कुछ गड़बड़ हो गई…{face}",
+  "modelLoginErrorMessage": "लॉग इन नहीं हो सका {face}। आपके खाते को CAPTCHA की ज़रूरत होने पर ऐसा हो सकता है। जाँचने के लिए ब्राउज़र में लॉग इन करें। अगर यही कारण है, तो CAPTCHA की ज़रूरत ख़त्म होने पर यहाँ दोबारा कोशिश कर सकते हैं।",
+  "modelSnackStoryPinned": "पिन में जोड़ा गया।",
+  "modelSnackStoryUnpinned": "पिन से हटाया गया।",
+  "modelSnackNotLoggedInNoVoting": "लॉग इन किए बिना वोट नहीं दे सकते! (;｀O´)o",
+  "modelSnackNoVotingOnYourOwnComment": "अपनी पोस्ट पर वोट नहीं दे सकते! (;｀O´)o",
+  "modelSnackKarmalyBroke": "पर्याप्त कर्मा न होने के कारण आप विपक्ष में वोट नहीं दे सकते।",
+  "modelSnackVoteSubmitted": "वोट भेजा गया।",
+  "modelSnackVoteCanceled": "वोट रद्द किया गया।",
+  "modelLanguage": "भाषा",
+  "screenDateRange": "तारीख की सीमा",
+  "screenDateFrom": "{date} से",
+  "screenDateFromTo": "{start} से {end} तक",
+  "screenPastDay": "पिछला दिन",
+  "screenPastWeek": "पिछला सप्ताह",
+  "screenPastMonth": "पिछला महीना",
+  "screenPastYear": "पिछला साल",
+  "screenDayBefore": "− दिन",
+  "screenDayAfter": "+ दिन",
+  "screenWeekBefore": "− सप्ताह",
+  "screenWeekAfter": "+ सप्ताह",
+  "screenMonthBefore": "− 30 दिन",
+  "screenMonthAfter": "+ 30 दिन",
+  "screenYearAfter": "+ 1 साल",
+  "screenYearBefore": "− 1 साल",
+  "screenSubmitQuestion": "भेजें?",
+  "quoteSeekLight": "प्रकाश की तलाश करो",
+  "quoteCorinthians": "1 कुरिन्थियों 13:4–8",
+  "quoteEverybodyMoving": "सबको आगे बढ़ाओ",
+  "quoteWalkOnWater": "पानी पर चलो",
+  "quoteSkyLimit": "आसमान की कोई सीमा नहीं",
+  "quoteKeepDreaming": "निराश होकर भी कभी हार मत मानो। सपनों के बिना जीवन मृत्यु जैसा है।",
+  "quoteEnjoy": "जब तक है, इसका आनंद लो",
+  "quoteLove": "प्रेम में कोई भय नहीं होता",
+  "quoteLife": "जीवन बहुत छोटा है, आज को जी लो",
+  "screenPoll": "मतदान",
+  "@settingsReorderAction": {
+    "placeholders": {
+      "action": {
+        "type": "String"
+      }
+    }
+  },
+  "@settingsLoggedOut": {
+    "placeholders": {
+      "face": {
+        "type": "String"
+      }
+    }
+  },
+  "@settingsLogOutQuestion": {
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "@settingsProxyPortError": {
+    "placeholders": {
+      "maxPort": {
+        "type": "int"
+      }
+    }
+  },
+  "@settingsProxyApplied": {
+    "placeholders": {
+      "address": {
+        "type": "String"
+      }
+    }
+  },
+  "@settingsProxyAppliedExceptWebViews": {
+    "placeholders": {
+      "address": {
+        "type": "String"
+      }
+    }
+  },
+  "@settingsDownloadingStories": {
+    "placeholders": {
+      "downloaded": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "@settingsStoriesDownloaded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@settingsLastDownloaded": {
+    "placeholders": {
+      "dateTime": {
+        "type": "String"
+      }
+    }
+  },
+  "@settingsTextScaleFactor": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "@modelEnablePreference": {
+    "placeholders": {
+      "preference": {
+        "type": "String"
+      }
+    }
+  },
+  "@modelDisablePreference": {
+    "placeholders": {
+      "preference": {
+        "type": "String"
+      }
+    }
+  },
+  "@modelDependencyList": {
+    "placeholders": {
+      "previous": {
+        "type": "String"
+      },
+      "next": {
+        "type": "String"
+      }
+    }
+  },
+  "@modelDependencyRequirement": {
+    "placeholders": {
+      "dependencies": {
+        "type": "String"
+      }
+    }
+  },
+  "@modelUserDescription": {
+    "placeholders": {
+      "karma": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@modelYearsAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@modelMonthsAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@modelDaysAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@modelHoursAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@modelMinutesAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@modelSecondsAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@modelHoursAgoShort": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@modelMinutesAgoShort": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@modelSecondsAgoShort": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@modelStoryMetadata": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      },
+      "comments": {
+        "type": "int"
+      },
+      "author": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@modelStoryScreenReader": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "url": {
+        "type": "String"
+      },
+      "author": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      },
+      "score": {
+        "type": "int"
+      },
+      "comments": {
+        "type": "int"
+      }
+    }
+  },
+  "@modelStorySimpleMetadata": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      },
+      "comments": {
+        "type": "int"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@modelCommentMetadata": {
+    "placeholders": {
+      "author": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@modelRateLimited": {
+    "placeholders": {
+      "statusCode": {
+        "type": "String"
+      }
+    }
+  },
+  "@modelRateLimitedFallback": {
+    "placeholders": {
+      "statusCode": {
+        "type": "String"
+      }
+    }
+  },
+  "@modelTooManyRequests": {
+    "placeholders": {
+      "retryAfter": {
+        "type": "String"
+      }
+    }
+  },
+  "@modelParsingFailure": {
+    "placeholders": {
+      "itemId": {
+        "type": "int"
+      }
+    }
+  },
+  "@modelErrorMessage": {
+    "placeholders": {
+      "face": {
+        "type": "String"
+      }
+    }
+  },
+  "@modelLoginErrorMessage": {
+    "placeholders": {
+      "face": {
+        "type": "String"
+      }
+    }
+  },
+  "@modelAuxFlagCommentBy": {
+    "placeholders": {
+      "author": {
+        "type": "String"
+      }
+    }
+  },
+  "@modelAuxUnblockUserExplanation": {
+    "placeholders": {
+      "author": {
+        "type": "String"
+      }
+    }
+  },
+  "@modelAuxBlockUserExplanation": {
+    "placeholders": {
+      "author": {
+        "type": "String"
+      }
+    }
+  },
+  "@modelAuxCommentsFetched": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@modelAuxNewReply": {
+    "placeholders": {
+      "face": {
+        "type": "String"
+      }
+    }
+  },
+  "@widgetDownloadingStories": {
+    "placeholders": {
+      "downloaded": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "@widgetCollapsed": {
+    "placeholders": {
+      "hiddenCount": {
+        "type": "int"
+      },
+      "newCount": {
+        "type": "int"
+      }
+    }
+  },
+  "@widgetCommentLevel": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "@widgetLoadPage": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      }
+    }
+  },
+  "@screenPinCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@screenCommentUpdated": {
+    "placeholders": {
+      "face": {
+        "type": "String"
+      }
+    }
+  },
+  "@screenCommentSubmitted": {
+    "placeholders": {
+      "face": {
+        "type": "String"
+      }
+    }
+  },
+  "@screenInboxCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@screenReplyFrom": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "author": {
+        "type": "String"
+      }
+    }
+  },
+  "@screenTotalVotes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@screenVoteCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@screenReplyCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@screenLoggedIn": {
+    "placeholders": {
+      "face": {
+        "type": "String"
+      }
+    }
+  },
+  "@screenResultsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@screenHackiBirthday": {
+    "placeholders": {
+      "years": {
+        "type": "int"
+      }
+    }
+  },
+  "@screenAboutUser": {
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "@screenAboutUserDescription": {
+    "placeholders": {
+      "username": {
+        "type": "String"
+      },
+      "about": {
+        "type": "String"
+      }
+    }
+  },
+  "@screenPostedByDescription": {
+    "placeholders": {
+      "author": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      },
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "@screenKarmaComments": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@screenReplyingTo": {
+    "placeholders": {
+      "author": {
+        "type": "String"
+      }
+    }
+  },
+  "@screenFilteredPoints": {
+    "placeholders": {
+      "operator": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@screenFilteredComments": {
+    "placeholders": {
+      "operator": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@screenPostedBy": {
+    "placeholders": {
+      "author": {
+        "type": "String"
+      }
+    }
+  },
+  "@screenDateFrom": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@screenDateFromTo": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  }
+}

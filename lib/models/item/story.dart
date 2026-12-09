@@ -1,4 +1,5 @@
 import 'package:hacki/config/constants.dart';
+import 'package:hacki/l10n/l10n.dart';
 import 'package:hacki/models/item/item.dart';
 
 class Story extends Item {
@@ -26,7 +27,7 @@ class Story extends Item {
         descendants: 0,
         time: 1171872000,
         by: 'Y Combinator',
-        title: 'Hacker News Guidelines',
+        title: 'Hacker News Guidelines'.i18n,
         url: Constants.guidelineLink,
         kids: <int>[],
         dead: false,
@@ -58,16 +59,21 @@ class Story extends Item {
   }
 
   String get metadata =>
-      '''$score pt${score > 1 ? 's' : ''} / $descendants cmt${descendants > 1 ? 's' : ''} / ${by.isNotEmpty ? by : ''} / $shortTimeAgo''';
+      L10n.current.modelStoryMetadata(score, descendants, by, shortTimeAgo);
 
-  String get metadataWithShortTimeAgoString =>
-      '''$score pt${score > 1 ? 's' : ''} / $descendants cmt${descendants > 1 ? 's' : ''} / ${by.isNotEmpty ? by : ''} / $shortTimeAgo''';
+  String get metadataWithShortTimeAgoString => metadata;
 
-  String get screenReaderLabel =>
-      '''$title, at $readableUrl, by $by $timeAgo. This story has $score point${score > 1 ? 's' : ''} and $descendants comment${descendants > 1 ? 's' : ''}''';
+  String get screenReaderLabel => L10n.current.modelStoryScreenReader(
+    title,
+    readableUrl,
+    by,
+    timeAgo,
+    score,
+    descendants,
+  );
 
   String get simpleMetadata =>
-      '''$score point${score > 1 ? 's' : ''} $descendants comment${descendants > 1 ? 's' : ''} $timeAgo''';
+      L10n.current.modelStorySimpleMetadata(score, descendants, timeAgo);
 
   String get readableUrl {
     final Uri url = Uri.parse(this.url);

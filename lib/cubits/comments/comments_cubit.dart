@@ -14,6 +14,7 @@ import 'package:hacki/config/paths.dart';
 import 'package:hacki/config/router.dart';
 import 'package:hacki/cubits/cubits.dart';
 import 'package:hacki/extensions/extensions.dart';
+import 'package:hacki/l10n/l10n.dart';
 import 'package:hacki/models/models.dart';
 import 'package:hacki/repositories/repositories.dart';
 import 'package:hacki/screens/item/widgets/in_thread_search_icon_button.dart'
@@ -119,7 +120,9 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
   final Map<int, StreamSubscription<Comment>> _streamSubscriptions =
       <int, StreamSubscription<Comment>>{};
 
-  final String currentTips = Constants.tips;
+  final int _tipIndex = Random().nextInt(12);
+
+  String get currentTips => Constants.tipAt(_tipIndex);
 
   static const int _webFetchingCmtCountLowerLimit = 5;
   static DateTime? _hackerNewsWebRetryAfterDateTime;
@@ -1897,9 +1900,8 @@ comments length is ${state.comments.length}
         rootContext.showSnackBar(
           persist: false,
           duration: AppDurations.fiveSeconds,
-          content:
-              '''$newCommentsCount new comment${newCommentsCount > 1 ? 's' : ''} fetched.''',
-          label: openInThreadSearch == null ? null : 'Search',
+          content: L10n.current.modelAuxCommentsFetched(newCommentsCount),
+          label: openInThreadSearch == null ? null : 'Search'.i18n,
           isFloating: isWebViewBottomSheetEnabled,
           bottomPadding: isWebViewBottomSheetEnabled
               ? MediaQuery.of(rootContext).size.height - Dimens.pt240

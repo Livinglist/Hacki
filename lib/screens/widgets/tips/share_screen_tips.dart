@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:animations/animations.dart';
 import 'package:hacki/config/constants.dart';
+import 'package:hacki/l10n/l10n.dart';
 import 'package:hacki/styles/styles.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -12,6 +13,7 @@ class ShareScreenTips extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    L10n.watch(context);
     return OpenContainer(
       closedElevation: Dimens.zero,
       closedColor: Palette.transparent,
@@ -28,7 +30,7 @@ class ShareScreenTips extends StatelessWidget {
           MediaQuery.of(context).size.width / 2 - Dimens.pt36,
         );
         return Scaffold(
-          appBar: AppBar(title: const Text('Tips')),
+          appBar: AppBar(title: Text('Tips'.i18n)),
           body: Padding(
             padding: const EdgeInsets.symmetric(horizontal: Dimens.pt12),
             child: Column(
@@ -79,7 +81,11 @@ class ShareScreenTips extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: Dimens.pt12),
                   child: Text(
-                    '''You can select text in the comment before tapping on Share button and the text will be highlighted in resulted screenshot.''',
+                    'You can select text in the comment '
+                            'before tapping on Share button and '
+                            'the text will be highlighted in the '
+                            'resulting screenshot.'
+                        .i18n,
                     style: TextStyle(
                       color: Theme.of(context).colorScheme.onSecondaryContainer,
                       fontSize: TextDimens.pt16,
@@ -92,16 +98,16 @@ class ShareScreenTips extends StatelessWidget {
                     const Spacer(),
                     TextButton(
                       onPressed: action,
-                      child: const Text(
-                        'Dismiss',
-                        style: TextStyle(fontSize: TextDimens.pt16),
+                      child: Text(
+                        'Dismiss'.i18n,
+                        style: const TextStyle(fontSize: TextDimens.pt16),
                       ),
                     ),
                     TextButton(
                       onPressed: action,
-                      child: const Text(
-                        'Interesting',
-                        style: TextStyle(
+                      child: Text(
+                        'Interesting'.i18n,
+                        style: const TextStyle(
                           fontSize: TextDimens.pt16,
                           fontWeight: FontWeight.bold,
                         ),

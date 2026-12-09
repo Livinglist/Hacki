@@ -1,4 +1,5 @@
 import 'package:go_router/go_router.dart';
+import 'package:hacki/l10n/l10n.dart';
 import 'package:hacki/models/models.dart';
 import 'package:hacki/screens/widgets/widgets.dart';
 import 'package:hacki/styles/styles.dart';
@@ -16,6 +17,7 @@ class PostedByFilterChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    L10n.watch(context);
     return CustomChip(
       onSelected: (_) async {
         final String? username = await onChipTapped(context);
@@ -25,7 +27,7 @@ class PostedByFilterChip extends StatelessWidget {
         onChanged(username);
       },
       selected: filter != null,
-      label: '''posted by ${filter?.author ?? ''}'''.trimRight(),
+      label: L10n.current.screenPostedBy(filter?.author ?? '').trimRight(),
     );
   }
 
@@ -40,6 +42,7 @@ class PostedByFilterChip extends StatelessWidget {
       context: context,
       barrierDismissible: false,
       builder: (BuildContext context) {
+        L10n.watch(context);
         return SimpleDialog(
           children: <Widget>[
             Padding(
@@ -48,7 +51,7 @@ class PostedByFilterChip extends StatelessWidget {
                 controller: usernameController,
                 cursorColor: Theme.of(context).colorScheme.primary,
                 autocorrect: false,
-                decoration: const InputDecoration(hintText: 'Username'),
+                decoration: InputDecoration(hintText: 'Username'.i18n),
               ),
             ),
             const SizedBox(height: Dimens.pt16),
@@ -59,18 +62,18 @@ class PostedByFilterChip extends StatelessWidget {
                 children: <Widget>[
                   TextButton(
                     onPressed: () => context.pop(filter?.author),
-                    child: const Text('Cancel'),
+                    child: Text('Cancel'.i18n),
                   ),
                   TextButton(
                     onPressed: () => context.pop(),
-                    child: const Text('Clear'),
+                    child: Text('Clear'.i18n),
                   ),
                   ElevatedButton(
                     onPressed: () {
                       final String text = usernameController.text.trim();
                       context.pop(text.isEmpty ? null : text);
                     },
-                    child: const Text('Confirm'),
+                    child: Text('Confirm'.i18n),
                   ),
                 ],
               ),

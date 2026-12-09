@@ -1,0 +1,1039 @@
+{
+  "@@locale": "zh",
+  "settingsReorderAction": "调整{action}的顺序",
+  "@settingsReorderAction": {
+    "placeholders": {
+      "action": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsTitle": "设置",
+  "settingsItemActions": "条目操作",
+  "settingsResetItemActions": "重置条目操作",
+  "settingsPreview": "预览",
+  "settingsLoggedOut": "已成功退出登录！{face}",
+  "@settingsLoggedOut": {
+    "placeholders": {
+      "face": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsLogOutQuestion": "退出 {username} 的登录？",
+  "@settingsLogOutQuestion": {
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsLogOut": "退出登录",
+  "settingsLogIn": "登录",
+  "settingsDefaultFetchMode": "默认加载模式",
+  "settingsDefaultCommentsOrder": "默认评论顺序",
+  "settingsCommentsDateDisplay": "评论日期时间显示",
+  "settingsDataSource": "数据来源",
+  "settingsLeft": "左侧",
+  "settingsRight": "右侧",
+  "settingsAccentColor": "强调色",
+  "settingsFont": "字体",
+  "settingsTheme": "主题",
+  "settingsFilterKeywords": "过滤关键词",
+  "settingsExportFavorites": "导出收藏",
+  "settingsImportFavorites": "导入收藏",
+  "settingsClearFavorites": "清空收藏",
+  "settingsClearCache": "清除缓存",
+  "settingsRestoreDefaultSettings": "恢复默认设置",
+  "settingsLogs": "日志",
+  "settingsResetFeatureDiscovery": "重置功能介绍",
+  "settingsResetFeedbackRequest": "重置反馈请求",
+  "settingsResetTips": "重置提示",
+  "settingsFeatureRequest": "功能建议",
+  "settingsRateHacki": "给 Hacki 评分 : )",
+  "settingsAbout": "关于",
+  "settingsDevModeEnabled": "你现在是开发者了。",
+  "settingsDevModeDisabled": "开发者模式已关闭。",
+  "settingsCancel": "取消",
+  "settingsLogOutAction": "退出登录",
+  "settingsLight": "浅色",
+  "settingsDark": "深色",
+  "settingsSystem": "跟随系统",
+  "settingsRestoreDefaultSettingsTitle": "恢复默认设置？",
+  "settingsRestoreDefaultSettingsBody": "现有设置将被清除。",
+  "settingsDefaultsRestored": "已恢复默认设置。",
+  "settingsYes": "是",
+  "settingsClearCacheTitle": "清除缓存？",
+  "settingsClearCacheBody": "清除所有缓存的图片、文章和评论。",
+  "settingsCacheCleared": "缓存已清除！",
+  "settingsDeveloper": "开发者",
+  "settingsSourceCode": "源代码",
+  "settingsLikeThisApp": "喜欢这款应用？",
+  "settingsMusic": "我听的音乐",
+  "settingsPrivacyPolicy": "隐私政策",
+  "settingsReportIssue": "报告问题",
+  "settingsEmail": "电子邮件",
+  "settingsAddKeyword": "添加关键词",
+  "settingsOkay": "好的",
+  "settingsConfirm": "确认",
+  "settingsQrCode": "二维码",
+  "settingsFromFile": "从文件导入",
+  "settingsCouldNotReadFile": "无法读取文件。",
+  "settingsFavoritesImported": "收藏已成功导入。",
+  "settingsNoFavorites": "你还没有收藏任何条目。",
+  "settingsFavoriteIdsCopied": "收藏条目的 ID 已复制到剪贴板。",
+  "settingsRemoveFavoritesTitle": "删除所有收藏？",
+  "settingsRemoveFavoritesBody": "这不会影响你在 Hacker News 账号中保存的收藏。",
+  "settingsFavoritesRemoved": "已删除所有收藏。",
+  "settingsBugReportBody": "请说明如何重现此问题，或问题发生前你进行了哪些操作：",
+  "settingsBugReportSubject": "发现 Hacki 的一个问题",
+  "settingsFilterKeywordsHelp": "包含这些关键词的文章或评论将被隐藏。",
+  "settingsProxyPortError": "请输入 1 到 {maxPort} 之间的端口号。",
+  "@settingsProxyPortError": {
+    "placeholders": {
+      "maxPort": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsProxyApplied": "连接现在通过 {address} 进行。",
+  "@settingsProxyApplied": {
+    "placeholders": {
+      "address": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsProxyAppliedExceptWebViews": "连接现在通过 {address} 进行，但此设备上的网页视图无法使用代理。",
+  "@settingsProxyAppliedExceptWebViews": {
+    "placeholders": {
+      "address": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsProxy": "代理",
+  "settingsUseProxy": "使用代理",
+  "settingsProxyHost": "主机",
+  "settingsProxyPort": "端口",
+  "settingsSave": "保存",
+  "settingsProxyHostError": "请输入主机名或 IP 地址。",
+  "settingsProxyOff": "代理已关闭。",
+  "settingsProxyHelp": "Hacki 的所有连接（包括网页视图）都使用 HTTP 代理。没有备用连接：如果无法连接到代理，所有内容都将无法加载。在浏览器中打开的链接使用该浏览器的连接。",
+  "settingsOfflineMode": "离线模式",
+  "settingsOfflineModeActivated": "离线模式已开启。",
+  "settingsOfflineModeDeactivated": "离线模式已关闭。",
+  "settingsDefaultTabBar": "默认标签栏",
+  "settingsDownloadStoriesHelp": "下载至少有一条评论的最新文章，以便离线阅读。（下载时请保持 Hacki 在前台运行。）",
+  "settingsDownloadingStories": "正在下载文章（{downloaded}/{total}）",
+  "@settingsDownloadingStories": {
+    "placeholders": {
+      "downloaded": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsStoriesDownloaded": "{count, plural, other{已下载 {count} 篇文章。}}",
+  "@settingsStoriesDownloaded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsLastDownloaded": "上次下载时间：{dateTime}",
+  "@settingsLastDownloaded": {
+    "placeholders": {
+      "dateTime": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsDownloadStories": "下载文章",
+  "settingsDownloadCountQuestion": "你想下载多少篇文章？",
+  "settingsDownloadPagesTitle": "同时下载网页？",
+  "settingsDownloadPagesBody": "这将花费更长时间。",
+  "settingsNo": "否",
+  "settingsTextScaleFactor": "文字缩放比例：{label}",
+  "@settingsTextScaleFactor": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsSystemDefault": "系统默认",
+  "settingsCustomizeItemActions": "自定义条目操作",
+  "settingsLeadingSlideAction": "前侧滑动操作",
+  "settingsSwapSlidePanes": "交换前后侧滑动面板",
+  "settingsTrailingSlideAction": "后侧滑动操作",
+  "settingsLanguage": "语言",
+  "settingsFollowSystem": "系统默认（手机语言）",
+  "modelDevModeTitle": "开发者模式",
+  "modelSkipButtonsPreferenceTitle": "跳转按钮",
+  "modelSkipButtonsPreferenceSubtitle": "在讨论串页面显示浮动按钮，以跳转至上一条或下一条根评论。",
+  "modelHistoryButtonsPreferenceTitle": "后退和前进按钮",
+  "modelHistoryButtonsPreferenceSubtitle": "在讨论串页面显示浮动按钮，以在曾跳转的位置之间后退或前进。",
+  "modelCombineHistoryButtonsPreferenceTitle": "合并导航按钮",
+  "modelCombineHistoryButtonsPreferenceSubtitle": "将后退和前进按钮与跳转按钮放在一起。关闭后，可以分别拖动它们。",
+  "modelSkipButtonsIgnoreCollapsedCommentsPreferenceTitle": "跳过已折叠的评论",
+  "modelSkipButtonsIgnoreCollapsedCommentsPreferenceSubtitle": "导航时跳过已折叠的评论。",
+  "modelSplitViewPreferenceTitle": "分栏视图",
+  "modelSplitViewPreferenceSubtitle": "在大屏幕上启用分栏视图。重启应用后生效。",
+  "modelEyeCandyPreferenceTitle": "视觉特效",
+  "modelEyeCandyPreferenceSubtitle": "让大家动起来。",
+  "modelHackerNewsThemePreferenceTitle": "Hacker News 主题",
+  "modelHackerNewsThemePreferenceSubtitle": "实验性功能。",
+  "modelSwipeGesturePreferenceTitle": "滑动切换标签页",
+  "modelSwipeGesturePreferenceSubtitle": "启用滑动手势切换标签页。开启后，长按文章卡片可打开操作菜单，双击可打开网址（丰富卡片关闭时）。",
+  "modelNotificationModePreferenceTitle": "新回复通知",
+  "modelNotificationModePreferenceSubtitle": "Hacki 在前台运行时，每 5 分钟检查一次最近 15 条评论或文章是否收到新回复。",
+  "modelCollapseModePreferenceTitle": "点击任意位置折叠",
+  "modelCollapseModePreferenceSubtitle": "关闭后，点击评论卡片顶部才能折叠。",
+  "modelIndexedStoryTilePreferenceTitle": "文章卡片序号",
+  "modelIndexedStoryTilePreferenceSubtitle": "在文章卡片上显示序号。",
+  "modelRichStoryTilePreferenceTitle": "丰富文章卡片",
+  "modelRichStoryTilePreferenceSubtitle": "在文章卡片上显示网页预览。",
+  "modelPreviewImageAlignmentPreferenceTitle": "图片对齐方式",
+  "modelExpandTileForLongerTextPreferenceTitle": "扩展卡片以显示更多文字",
+  "modelExpandTileForLongerTextPreferenceSubtitle": "为丰富文章卡片中的文字提供更多空间。",
+  "modelRichStoryTileImageDisplayPreferenceTitle": "显示预览图片",
+  "modelRichStoryTileImageDisplayPreferenceSubtitle": "在丰富文章卡片上显示预览图片。",
+  "modelFaviconModePreferenceTitle": "显示网站图标",
+  "modelFaviconModePreferenceSubtitle": "在简洁文章卡片上显示网站图标。",
+  "modelMetadataModePreferenceTitle": "显示附加信息",
+  "modelMetadataModePreferenceSubtitle": "在文章卡片上显示评论数和发布日期。",
+  "modelStoryUrlModePreferenceTitle": "显示网址",
+  "modelStoryUrlModePreferenceSubtitle": "在文章卡片上显示网址。",
+  "modelDividerPreferenceTitle": "分隔线",
+  "modelDividerPreferenceSubtitle": "在文章卡片之间显示分隔线。",
+  "modelReaderModePreferenceTitle": "Safari 阅读器",
+  "modelReaderModePreferenceSubtitle": "在可用时直接进入 Safari 阅读器模式。",
+  "modelMarkReadStoriesModePreferenceTitle": "已读文章显示为灰色",
+  "modelMarkReadStoriesModePreferenceSubtitle": "将你已阅读的文章显示为灰色。",
+  "modelHideStoryInsteadOfMarkingGrayTitle": "隐藏已读文章",
+  "modelHideStoryInsteadOfMarkingGraySubtitle": "在文章卡片上向左滑动或点击垃圾桶图标时，隐藏文章，而不只是将其显示为灰色。",
+  "modelManualPaginationPreferenceTitle": "手动翻页",
+  "modelManualPaginationPreferenceSubtitle": "让你有时间去做其他事情。",
+  "modelPersistCollapseStateAcrossSessionsTitle": "持久保存折叠状态",
+  "modelPersistCollapseStateAcrossSessionsSubtitle": "退出应用后仍保留评论的折叠状态。",
+  "modelPreserveCollapseStateAfterScreenExitTitle": "保留折叠状态",
+  "modelPreserveCollapseStateAfterScreenExitSubtitle": "离开讨论串后仍保留评论的折叠状态。",
+  "modelCompactCollapsedTileTitle": "折叠时隐藏预览",
+  "modelCompactCollapsedTileSubtitle": "不显示已折叠评论的预览文字。",
+  "modelHighlightNewCommentsTitle": "突出显示新评论",
+  "modelHighlightNewCommentsSubtitle": "突出显示自上次访问以来的新评论。",
+  "modelCustomTabPreferenceTitle": "使用自定义标签页",
+  "modelCustomTabPreferenceSubtitle": "使用自定义标签页打开网址。关闭后将使用默认浏览器。",
+  "modelWebViewBottomSheetPreferenceTitle": "底部网页面板",
+  "modelWebViewBottomSheetPreferenceSubtitle": "在可拖动的底部面板中显示文章的网址。（实验性功能）",
+  "modelTrueDarkModePreferenceTitle": "纯黑深色模式",
+  "modelTrueDarkModePreferenceSubtitle": "真正的黑色。",
+  "modelDynamicColorPreferenceTitle": "动态配色",
+  "modelDynamicColorPreferenceSubtitle": "使用壁纸中的颜色。",
+  "modelHapticFeedbackPreferenceTitle": "触觉反馈",
+  "modelFetchModePreferenceTitle": "默认加载模式",
+  "modelCommentsOrderPreferenceTitle": "默认评论顺序",
+  "modelFontPreferenceTitle": "默认字体",
+  "modelFontSizePreferenceTitle": "默认字号",
+  "modelTabOrderPreferenceTitle": "标签页顺序",
+  "modelStoryMarkingModePreferenceTitle": "标为已读的时机",
+  "modelAppColorPreferenceTitle": "强调色",
+  "modelTextScaleFactorPreferenceTitle": "默认文字缩放比例",
+  "modelDateFormatPreferenceTitle": "日期格式",
+  "modelHackerNewsDataSourcePreferenceTitle": "数据来源",
+  "modelLeadingActionPreferenceTitle": "前侧滑动操作",
+  "modelSecondaryActionPreferenceTitle": "次要滑动操作",
+  "modelTrailingActionPreferenceTitle": "后侧滑动操作",
+  "modelSwappedSlidePanesPreferenceTitle": "交换滑动面板",
+  "modelItemMenuActionsPreferenceTitle": "条目菜单操作",
+  "modelThreadSection": "讨论串",
+  "modelThreadNavigationSection": "讨论串导航",
+  "modelLookAndFeelSection": "外观与体验",
+  "modelEnablePreference": "开启“{preference}”",
+  "@modelEnablePreference": {
+    "placeholders": {
+      "preference": {
+        "type": "String"
+      }
+    }
+  },
+  "modelDisablePreference": "关闭“{preference}”",
+  "@modelDisablePreference": {
+    "placeholders": {
+      "preference": {
+        "type": "String"
+      }
+    }
+  },
+  "modelDependencyList": "{previous}，并{next}",
+  "@modelDependencyList": {
+    "placeholders": {
+      "previous": {
+        "type": "String"
+      },
+      "next": {
+        "type": "String"
+      }
+    }
+  },
+  "modelDependencyRequirement": "请先{dependencies}。",
+  "@modelDependencyRequirement": {
+    "placeholders": {
+      "dependencies": {
+        "type": "String"
+      }
+    }
+  },
+  "modelExportDestinationQrCode": "二维码",
+  "modelExportDestinationClipBoard": "剪贴板",
+  "modelFontSizeSmall": "小",
+  "modelFontSizeRegular": "标准",
+  "modelFontSizeLarge": "大",
+  "modelFontSizeXlarge": "特大",
+  "modelFontSizeXxlarge": "超大",
+  "modelStoryMarkingModeScrollPast": "滚动经过",
+  "modelStoryMarkingModeTap": "点击",
+  "modelStoryMarkingModeScrollPastOrTap": "滚动经过或点击",
+  "modelStoryMarkingModeSwipeGestureOnly": "仅滑动手势",
+  "modelCommentsOrderNatural": "默认顺序",
+  "modelCommentsOrderNewestFirst": "最新优先",
+  "modelCommentsOrderOldestFirst": "最早优先",
+  "modelFetchModeLazy": "按需加载",
+  "modelFetchModeEager": "全部加载",
+  "modelSlideActionUpvote": "赞同",
+  "modelSlideActionDownvote": "反对",
+  "modelSlideActionTimeMachine": "时光机",
+  "modelSlideActionGoToParent": "前往上级",
+  "modelSlideActionViewProfile": "查看个人资料",
+  "modelSlideActionSearchOnHackerNews": "在 HN 上搜索",
+  "modelSlideActionSearchInThread": "在讨论串中搜索",
+  "modelSlideActionFavorite": "收藏",
+  "modelSlideActionShare": "分享",
+  "modelSlideActionViewInBrowser": "在浏览器中查看",
+  "modelSlideActionReply": "回复",
+  "modelSlideActionViewInSeparateThread": "在单独的讨论串中查看",
+  "modelSlideActionGoToRoot": "前往根节点",
+  "modelHackerNewsDataSourceApi": "API",
+  "modelHackerNewsDataSourceWeb": "网页",
+  "modelMaxOfflineStoriesCountAll": "全部",
+  "modelItemMenuActionViewProfile": "查看个人资料",
+  "modelItemMenuActionSearchOnHackerNews": "在 HN 上搜索",
+  "modelItemMenuActionSearchInThread": "在讨论串中搜索",
+  "modelItemMenuActionReply": "回复",
+  "modelItemMenuActionUpvote": "赞同",
+  "modelItemMenuActionDownvote": "反对",
+  "modelItemMenuActionFavorite": "收藏",
+  "modelItemMenuActionShare": "分享",
+  "modelItemMenuActionFlag": "举报",
+  "modelItemMenuActionBlock": "屏蔽",
+  "modelItemMenuActionViewInSeparateThread": "在单独的讨论串中查看",
+  "modelItemMenuActionViewInBrowser": "在浏览器中查看",
+  "modelStoryTypeTop": "热门",
+  "modelStoryTypeBest": "精选",
+  "modelStoryTypeLatest": "最新",
+  "modelStoryTypeAsk": "问答",
+  "modelStoryTypeShow": "展示",
+  "modelFeatureAddStoryToFavListTitle": "收藏文章",
+  "modelFeatureSettingsShortcutOnItemScreenTitle": "前往设置",
+  "modelFeatureLoginTitle": "登录以获得更多功能",
+  "modelFeaturePinToTopTitle": "置顶讨论串",
+  "modelFeatureJumpUpButtonTitle": "快捷操作",
+  "modelFeatureJumpDownButtonTitle": "快捷操作",
+  "modelFeatureSearchInThreadTitle": "在讨论串中搜索",
+  "modelFeatureAddStoryToFavListDescription": "将其添加到收藏。",
+  "modelFeatureSettingsShortcutOnItemScreenDescription": "点击可在设置中调整讨论串外观。",
+  "modelFeatureLoginDescription": "使用 Hacker News 账号登录，即可查看过去发布的文章和评论，并在有人回复时接收应用内通知。",
+  "modelFeaturePinToTopDescription": "将此文章或评论讨论串保存到首页的置顶列表中。",
+  "modelFeatureJumpUpButtonDescription": "点击此按钮可前往上一条根评论。\n\n长按可跳至讨论串开头。\n\n拖动可调整按钮位置。",
+  "modelFeatureJumpDownButtonDescription": "点击此按钮可前往下一条根评论。\n\n长按可跳至讨论串末尾。\n\n拖动可调整按钮位置。",
+  "modelFeatureSearchInThreadDescription": "搜索此讨论串中的评论。",
+  "modelUserDescription": "{karma} 业力，注册于 {date}",
+  "@modelUserDescription": {
+    "placeholders": {
+      "karma": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "modelYearsAgo": "{count, plural, other{{count} 年前}}",
+  "@modelYearsAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "modelMonthsAgo": "{count, plural, other{{count} 个月前}}",
+  "@modelMonthsAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "modelDaysAgo": "{count, plural, other{{count} 天前}}",
+  "@modelDaysAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "modelHoursAgo": "{count, plural, other{{count} 小时前}}",
+  "@modelHoursAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "modelMinutesAgo": "{count, plural, other{{count} 分钟前}}",
+  "@modelMinutesAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "modelSecondsAgo": "{count, plural, other{{count} 秒前}}",
+  "@modelSecondsAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "modelHoursAgoShort": "{count} 小时前",
+  "@modelHoursAgoShort": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "modelMinutesAgoShort": "{count} 分钟前",
+  "@modelMinutesAgoShort": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "modelSecondsAgoShort": "{count} 秒前",
+  "@modelSecondsAgoShort": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "modelJustNow": "刚刚",
+  "modelHackerNewsGuidelines": "Hacker News 社区准则",
+  "modelStoryMetadata": "{score, plural, other{{score} 分}} / {comments, plural, other{{comments} 条评论}} / {author} / {time}",
+  "@modelStoryMetadata": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      },
+      "comments": {
+        "type": "int"
+      },
+      "author": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "modelStoryScreenReader": "{title}，网址 {url}，由 {author} 于{time}发布。本文有{score, plural, other{{score} 分}}和{comments, plural, other{{comments} 条评论}}。",
+  "@modelStoryScreenReader": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "url": {
+        "type": "String"
+      },
+      "author": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      },
+      "score": {
+        "type": "int"
+      },
+      "comments": {
+        "type": "int"
+      }
+    }
+  },
+  "modelStorySimpleMetadata": "{score, plural, other{{score} 分}} {comments, plural, other{{comments} 条评论}} {time}",
+  "@modelStorySimpleMetadata": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      },
+      "comments": {
+        "type": "int"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "modelCommentMetadata": "{author} 于{time}发布",
+  "@modelCommentMetadata": {
+    "placeholders": {
+      "author": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "modelRateLimited": "请求频率受限（{statusCode}）……",
+  "@modelRateLimited": {
+    "placeholders": {
+      "statusCode": {
+        "type": "String"
+      }
+    }
+  },
+  "modelRateLimitedFallback": "请求频率受限（{statusCode}），改用 API 获取……",
+  "@modelRateLimitedFallback": {
+    "placeholders": {
+      "statusCode": {
+        "type": "String"
+      }
+    }
+  },
+  "modelTooManyRequests": "请求过多（429），请在 {retryAfter} 后重试，正在改用 API 获取……",
+  "@modelTooManyRequests": {
+    "placeholders": {
+      "retryAfter": {
+        "type": "String"
+      }
+    }
+  },
+  "modelParsingFailure": "ID 为 {itemId} 的条目可能解析失败……",
+  "@modelParsingFailure": {
+    "placeholders": {
+      "itemId": {
+        "type": "int"
+      }
+    }
+  },
+  "modelGenericError": "发生了一些问题……",
+  "modelTip1": "在文章标题上向右滑动可投票或分享",
+  "modelTip2": "长按文章标题可复制文章网址",
+  "modelTip3": "长按评论或文章中的任意链接可复制",
+  "modelTip4": "长按并选中评论中的文字可在 HN 上搜索",
+  "modelTip5": "可以在设置中关闭已折叠评论的文字预览",
+  "modelTip6": "使用按需加载可只获取根评论",
+  "modelTip7": "在设置中开启纯黑深色模式可使用黑色背景",
+  "modelTip8": "在设置中下载文章可供离线阅读",
+  "modelTip9": "通过系统分享菜单，可在 Hacki 中打开任何 Hacker News 链接",
+  "modelTip10": "在评论上向右滑动并点击省略号图标，可在讨论串或整个 HN 中搜索该作者",
+  "modelTip11": "在设置中关闭“已读文章标记”会清除现有的阅读记录",
+  "modelTip12": "宇宙之外是什么？",
+  "modelErrorMessage": "发生了一些问题……{face}",
+  "@modelErrorMessage": {
+    "placeholders": {
+      "face": {
+        "type": "String"
+      }
+    }
+  },
+  "modelLoginErrorMessage": "登录失败 {face}，你的账号可能需要完成验证码验证。请尝试在浏览器中登录以确认。如果确实需要验证，可在不再需要验证码后，稍晚在这里重试。",
+  "@modelLoginErrorMessage": {
+    "placeholders": {
+      "face": {
+        "type": "String"
+      }
+    }
+  },
+  "modelSnackStoryPinned": "已添加到置顶。",
+  "modelSnackStoryUnpinned": "已从置顶中移除。",
+  "modelSnackNotLoggedInNoVoting": "未登录，无法投票！(;｀O´)o",
+  "modelSnackNoVotingOnYourOwnComment": "不能为自己的帖子投票！(;｀O´)o",
+  "modelSnackKarmalyBroke": "你的业力不足，无法投反对票。",
+  "modelSnackVoteSubmitted": "投票已提交。",
+  "modelSnackVoteCanceled": "投票已取消。",
+  "modelLanguage": "语言",
+  "modelAuxRemovedFavorite": "已取消收藏。",
+  "modelAuxAddedFavorite": "已添加到收藏。",
+  "modelAuxShareImage": "分享为图片",
+  "modelAuxArticleLink": "文章链接",
+  "modelAuxHnLink": "HN 链接",
+  "modelAuxFlagComment": "举报此评论？",
+  "modelAuxCancel": "取消",
+  "modelAuxYes": "是",
+  "modelAuxCommentFlagged": "评论已举报！",
+  "modelAuxFlagCommentBy": "举报 {author} 发布的此评论？",
+  "@modelAuxFlagCommentBy": {
+    "placeholders": {
+      "author": {
+        "type": "String"
+      }
+    }
+  },
+  "modelAuxUnblockUser": "取消屏蔽此用户？",
+  "modelAuxBlockUser": "屏蔽此用户？",
+  "modelAuxUnblockUserExplanation": "取消屏蔽 {author} 并显示此用户发布的评论？",
+  "@modelAuxUnblockUserExplanation": {
+    "placeholders": {
+      "author": {
+        "type": "String"
+      }
+    }
+  },
+  "modelAuxBlockUserExplanation": "屏蔽 {author} 并隐藏此用户发布的评论？",
+  "@modelAuxBlockUserExplanation": {
+    "placeholders": {
+      "author": {
+        "type": "String"
+      }
+    }
+  },
+  "modelAuxUserUnblocked": "已取消屏蔽用户！",
+  "modelAuxUserBlocked": "用户已屏蔽！",
+  "modelAuxSeePins": "查看所有置顶",
+  "modelAuxSearchHn": "搜索 HN",
+  "modelAuxWikipedia": "维基百科",
+  "modelAuxWiktionary": "维基词典",
+  "modelAuxAbortDownload": "中止下载？",
+  "modelAuxDownloadCompleted": "下载完成",
+  "modelAuxDownloadNice": "太棒了！",
+  "modelAuxNo": "否",
+  "modelAuxCommentsFetched": "{count, plural, other{已获取 {count} 条新评论。}}",
+  "@modelAuxCommentsFetched": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "modelAuxSearch": "搜索",
+  "modelAuxNewReply": "你收到了一条新回复！{face}",
+  "@modelAuxNewReply": {
+    "placeholders": {
+      "face": {
+        "type": "String"
+      }
+    }
+  },
+  "modelAuxNoComment": "暂无评论",
+  "modelAuxDownloadTimeout": "下载超时。",
+  "modelAuxDownloadFailed": "网页不可用。",
+  "widgetLinkCopied": "链接已复制。",
+  "widgetOfflineMessage": "你目前处于离线模式。",
+  "widgetOfflineWithExit": "你目前处于离线模式。退出以获取最新文章。",
+  "widgetCancel": "取消",
+  "widgetExitOffline": "退出离线模式？",
+  "widgetYes": "是",
+  "widgetExit": "退出",
+  "widgetDismissHint": "点击内部任意位置关闭",
+  "widgetDeleted": "已删除",
+  "widgetTips": "提示",
+  "widgetDismiss": "关闭",
+  "widgetThreadTip": "在讨论串中阅读到较深层级时，可在评论上向左滑动，查看其所有上级评论及根文章（或根评论）。",
+  "widgetLooksGood": "看起来不错",
+  "widgetShareTip": "点击分享按钮前可先选中评论中的文字，生成的截图中会突出显示所选文字。",
+  "widgetInteresting": "有意思",
+  "widgetDownloadingStories": "正在下载文章（{downloaded}/{total}）",
+  "@widgetDownloadingStories": {
+    "placeholders": {
+      "downloaded": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "widgetLoadingFailed": "加载失败。",
+  "widgetContinueReading": "继续上次阅读",
+  "widgetSwipeRight": "向右滑动可回复、投票等。",
+  "widgetSwipeLeft": "向左滑动可查看所有上级评论。",
+  "widgetCollapseTip": "点击评论的任意位置可折叠。长按任意链接可复制。",
+  "widgetOriginalPoster": "原作者",
+  "widgetCollapsed": "{newCount, plural, =0{已折叠（{hiddenCount}）} other{已折叠（{hiddenCount} + {newCount} 条新评论）}}",
+  "@widgetCollapsed": {
+    "placeholders": {
+      "hiddenCount": {
+        "type": "int"
+      },
+      "newCount": {
+        "type": "int"
+      }
+    }
+  },
+  "widgetCommentLevel": "第 {level} 层。",
+  "@widgetCommentLevel": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "widgetLoadPage": "加载第 {page} 页",
+  "@widgetLoadPage": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      }
+    }
+  },
+  "widgetPin": "置顶",
+  "widgetMore": "更多",
+  "widgetReadMarkingDisabled": "已关闭已读文章标记。",
+  "widgetUrlParseError": "T_T 哎呀……无法解析网址，请稍后重试。",
+  "widgetNoComments": "暂无评论。",
+  "widgetFetchingData": "正在获取数据……",
+  "widgetHidden": "已隐藏",
+  "widgetDead": "已失效",
+  "widgetBlocked": "已屏蔽",
+  "widgetEmpty": "空",
+  "screenWelcomeToHacki": "欢迎使用 Hacki！",
+  "screenTakeAQuickTourToSeeWhatHacki": "快速了解 Hacki 的功能？",
+  "screenNo": "否",
+  "screenYes": "是",
+  "screenShareAsImage": "分享为图片",
+  "screenFromHackerNews": "来自 Hacker News：",
+  "screenSharedFromHackiAnOpenSourceHackerNews": "分享自 Hacki，一款开源的 Hacker News 客户端。",
+  "screenSaveToAlbum": "保存到相册",
+  "screenShare": "分享",
+  "screenShowRichStoryTile": "显示丰富文章卡片",
+  "screenShowParentStory": "显示上级文章",
+  "screenShowSharedFromHackiBanner": "显示“分享自 Hacki”横幅",
+  "screenCopyLinkToHNOnSharing": "分享时复制 HN 链接",
+  "screenTextScaling": "文字缩放",
+  "screenImageSaved": "图片已保存。",
+  "screenFailedToSaveImage": "图片保存失败。",
+  "screenPostSubmitted": "帖子已提交。",
+  "screenQuitEditing": "退出编辑？",
+  "screenCancel": "取消",
+  "screenSubmit": "提交",
+  "screenTitle": "标题",
+  "screenUrl": "网址",
+  "screenOr": "或",
+  "screenText": "正文",
+  "screenPins": "置顶",
+  "screenRemoveAllPins": "移除所有置顶？",
+  "screenPinnedItemsOnHackerNews": "Hacker News 上的置顶条目",
+  "screenNoPinsHere": "暂无置顶",
+  "screenUnpin": "取消置顶",
+  "screenYouNeedToLogInFirst": "请先登录。",
+  "screenLogIn": "登录",
+  "screenFavorite": "收藏",
+  "screenHistory": "历史记录",
+  "screenSubmitted": "已发布",
+  "screenSearch": "搜索",
+  "screenSettings": "设置",
+  "screenSubmittedEmpty": "你过去发布的评论和文章将显示在这里。",
+  "screenScanThisQRCodeUsingHackiOnThe": "在另一台设备上打开 Hacki，在设置中点击“导入收藏”，然后扫描此二维码。",
+  "screenLoadingFailed": "加载失败。",
+  "screenSearchHackerNews": "搜索 Hacker News",
+  "screenReset": "重置",
+  "screenNewestFirst": "最新优先",
+  "screenExactMatch": "完全匹配",
+  "screenNothingFound": "未找到结果……",
+  "screenLogsCopied": "日志已复制。",
+  "screenLogsWonTShowUpHereInDebug": "调试模式下这里不会显示日志。\n可修改 `LogUtil.logOutput()` 来启用。",
+  "screenHowWouldYouRateHackiSoFar": "目前你会给 Hacki 打几分？",
+  "screenWouldYouLikeToLeaveAReview": "愿意留下评价吗？",
+  "screenWouldYouLikeToShareSomeFeedback": "愿意分享一些反馈吗？",
+  "screenReviewMotivation": "Hacki 完全免费且开源。你的反馈是我继续改进它的动力。",
+  "screenFeedbackMotivation": "Hacki 完全免费且开源。你的反馈是我继续改进它的动力。\n\n点击“是”将打开 Hacki 的 GitHub 页面。",
+  "screenTapOnStoryTileToViewItsComments": "点击文章卡片可查看评论。",
+  "screenEmpty": "空",
+  "screenOkay": "好的",
+  "screenSearchOnHN": "在 HN 上搜索",
+  "screenSearchInThread": "在讨论串中搜索",
+  "screenReply": "回复",
+  "screenUpvoted": "已赞同",
+  "screenUpvote": "赞同",
+  "screenDownvoted": "已反对",
+  "screenDownvote": "反对",
+  "screenUnfavorite": "取消收藏",
+  "screenFlag": "举报",
+  "screenUnblock": "取消屏蔽",
+  "screenBlock": "屏蔽",
+  "screenViewInSeparateThread": "在单独的讨论串中查看",
+  "screenViewInBrowser": "在浏览器中查看",
+  "screenUsername": "用户名",
+  "screenPassword": "密码",
+  "screenIAgreeTo": "我同意",
+  "screenEndUserAgreement": "最终用户协议",
+  "screenAncestors": "上级评论：",
+  "screenSearchInThisThread": "在此讨论串中搜索",
+  "screenByOP": "原作者",
+  "screenByMe": "我发布的",
+  "screenNew": "新",
+  "screenClear": "清除",
+  "screenTimeForBed": "该睡觉了",
+  "screenRemovedFromFavorites": "已取消收藏。",
+  "screenAddedToFavorites": "已添加到收藏。",
+  "screenLinkCopied": "链接已复制。",
+  "screenViewAllComments": "查看所有评论",
+  "screenViewParent": "查看上级",
+  "screenViewRoot": "查看根节点",
+  "screenNothingYet": "暂无内容",
+  "screenAddToFavorites": "添加到收藏",
+  "screenGoToSettings": "前往设置",
+  "screenPinToHomeScreen": "置顶到首页",
+  "screenEditing": "编辑中",
+  "screenQuote": "引用",
+  "screenExpand": "展开",
+  "screenClose": "关闭",
+  "screenAbortEditing": "放弃编辑？",
+  "screenSend": "发送",
+  "screenViewThread": "查看讨论串",
+  "screenCopyAll": "全部复制",
+  "screenNoMoreRootLevelCommentBelow": "下方没有更多根评论。",
+  "screenBackToPreviousPosition": "返回上一个位置",
+  "screenForwardToNextPosition": "前往下一个位置",
+  "screenYourLatest50VisitedStoriesWillShowUp": "最近浏览的 50 篇文章将显示在这里。",
+  "screenSyncCompleted": "同步完成。",
+  "screenSyncFromHackerNews": "从 Hacker News 同步",
+  "screenStory": "文章",
+  "screenComment": "评论",
+  "screenNoFavoriteStory": "暂无收藏文章。",
+  "screenNoFavoriteComment": "暂无收藏评论。",
+  "screenFavoritesEmpty": "收藏的文章将显示在这里。\n登录后，它们会同步到你的 Hacker News 账号。",
+  "screenMarkAllAsRead": "全部标为已读",
+  "screenConfirm": "确认",
+  "screenNumberOfComments": "评论数量",
+  "screenRemove": "移除",
+  "screenPoints": "分数",
+  "screenPinCount": "{count, plural, other{{count} 个置顶}}",
+  "@screenPinCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "screenCommentUpdated": "评论已更新！{face}",
+  "@screenCommentUpdated": {
+    "placeholders": {
+      "face": {
+        "type": "String"
+      }
+    }
+  },
+  "screenCommentSubmitted": "评论已提交！{face}",
+  "@screenCommentSubmitted": {
+    "placeholders": {
+      "face": {
+        "type": "String"
+      }
+    }
+  },
+  "screenInboxCount": "收件箱：{count}",
+  "@screenInboxCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "screenReplyFrom": "{time}，来自 {author}：",
+  "@screenReplyFrom": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "author": {
+        "type": "String"
+      }
+    }
+  },
+  "screenTotalVotes": "总票数：{count}",
+  "@screenTotalVotes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "screenVoteCount": "{count, plural, other{{count} 票}}",
+  "@screenVoteCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "screenReplyCount": "{count, plural, other{{count} 条回复}}",
+  "@screenReplyCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "screenLoggedIn": "登录成功！{face}",
+  "@screenLoggedIn": {
+    "placeholders": {
+      "face": {
+        "type": "String"
+      }
+    }
+  },
+  "screenResultsCount": "{count, plural, other{{count} 条结果}}",
+  "@screenResultsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "screenHackiBirthday": "Hacki 今天 {years} 岁了！",
+  "@screenHackiBirthday": {
+    "placeholders": {
+      "years": {
+        "type": "int"
+      }
+    }
+  },
+  "screenAboutUser": "关于 {username}",
+  "@screenAboutUser": {
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "screenAboutUserDescription": "关于 {username}。{about}",
+  "@screenAboutUserDescription": {
+    "placeholders": {
+      "username": {
+        "type": "String"
+      },
+      "about": {
+        "type": "String"
+      }
+    }
+  },
+  "screenPostedByDescription": "{author} 于{time}发布，{title}。{text}",
+  "@screenPostedByDescription": {
+    "placeholders": {
+      "author": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      },
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "screenKarmaComments": "{score} 业力，{count, plural, other{{count} 条评论}}",
+  "@screenKarmaComments": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "screenReplyingTo": "正在回复 {author}",
+  "@screenReplyingTo": {
+    "placeholders": {
+      "author": {
+        "type": "String"
+      }
+    }
+  },
+  "screenFilteredPoints": "{operator} {count, plural, other{{count} 分}}",
+  "@screenFilteredPoints": {
+    "placeholders": {
+      "operator": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "screenFilteredComments": "{operator} {count, plural, other{{count} 条评论}}",
+  "@screenFilteredComments": {
+    "placeholders": {
+      "operator": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "screenPostedBy": "由 {author} 发布",
+  "@screenPostedBy": {
+    "placeholders": {
+      "author": {
+        "type": "String"
+      }
+    }
+  },
+  "screenInboxEmpty": "你的评论或文章收到的新回复将显示在这里。",
+  "screenDateRange": "日期范围",
+  "screenDateFrom": "从 {date} 起",
+  "@screenDateFrom": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "screenDateFromTo": "从 {start} 到 {end}",
+  "@screenDateFromTo": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "screenPastDay": "过去一天",
+  "screenPastWeek": "过去一周",
+  "screenPastMonth": "过去一个月",
+  "screenPastYear": "过去一年",
+  "screenDayBefore": "− 一天",
+  "screenDayAfter": "+ 一天",
+  "screenWeekBefore": "− 一周",
+  "screenWeekAfter": "+ 一周",
+  "screenMonthBefore": "− 30 天",
+  "screenMonthAfter": "+ 30 天",
+  "screenYearAfter": "+ 一年",
+  "screenYearBefore": "− 一年",
+  "screenSubmitQuestion": "提交？",
+  "quoteSeekLight": "追寻光明",
+  "quoteCorinthians": "哥林多前书 13:4–8",
+  "quoteEverybodyMoving": "让所有人动起来",
+  "quoteWalkOnWater": "在水面上行走",
+  "quoteSkyLimit": "天空没有极限",
+  "quoteKeepDreaming": "就算一刻泄气也别放弃，人若没有梦想，这一生如同死去。",
+  "quoteEnjoy": "趁还拥有，尽情享受",
+  "quoteLove": "爱里没有恐惧",
+  "quoteLife": "人生苦短，珍惜当下",
+  "screenPoll": "投票"
+}

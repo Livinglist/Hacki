@@ -1,0 +1,1039 @@
+{
+  "@@locale": "ja",
+  "settingsReorderAction": "{action}を並べ替え",
+  "@settingsReorderAction": {
+    "placeholders": {
+      "action": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsTitle": "設定",
+  "settingsItemActions": "項目の操作",
+  "settingsResetItemActions": "項目の操作をリセット",
+  "settingsPreview": "プレビュー",
+  "settingsLoggedOut": "ログアウトしました！{face}",
+  "@settingsLoggedOut": {
+    "placeholders": {
+      "face": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsLogOutQuestion": "{username} からログアウトしますか？",
+  "@settingsLogOutQuestion": {
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsLogOut": "ログアウト",
+  "settingsLogIn": "ログイン",
+  "settingsDefaultFetchMode": "既定の取得モード",
+  "settingsDefaultCommentsOrder": "既定のコメント順",
+  "settingsCommentsDateDisplay": "コメントの日時表示",
+  "settingsDataSource": "データソース",
+  "settingsLeft": "左",
+  "settingsRight": "右",
+  "settingsAccentColor": "アクセントカラー",
+  "settingsFont": "フォント",
+  "settingsTheme": "テーマ",
+  "settingsFilterKeywords": "キーワードフィルター",
+  "settingsExportFavorites": "お気に入りをエクスポート",
+  "settingsImportFavorites": "お気に入りをインポート",
+  "settingsClearFavorites": "お気に入りをすべて削除",
+  "settingsClearCache": "キャッシュを削除",
+  "settingsRestoreDefaultSettings": "既定の設定に戻す",
+  "settingsLogs": "ログ",
+  "settingsResetFeatureDiscovery": "機能ガイドをリセット",
+  "settingsResetFeedbackRequest": "フィードバックの依頼をリセット",
+  "settingsResetTips": "ヒントをリセット",
+  "settingsFeatureRequest": "機能のリクエスト",
+  "settingsRateHacki": "Hacki を評価 : )",
+  "settingsAbout": "このアプリについて",
+  "settingsDevModeEnabled": "開発者モードを有効にしました。",
+  "settingsDevModeDisabled": "開発者モードを無効にしました。",
+  "settingsCancel": "キャンセル",
+  "settingsLogOutAction": "ログアウト",
+  "settingsLight": "ライト",
+  "settingsDark": "ダーク",
+  "settingsSystem": "システムに合わせる",
+  "settingsRestoreDefaultSettingsTitle": "既定の設定に戻しますか？",
+  "settingsRestoreDefaultSettingsBody": "現在の設定は消去されます。",
+  "settingsDefaultsRestored": "既定の設定に戻しました。",
+  "settingsYes": "はい",
+  "settingsClearCacheTitle": "キャッシュを削除しますか？",
+  "settingsClearCacheBody": "キャッシュ済みの画像、記事、コメントをすべて削除します。",
+  "settingsCacheCleared": "キャッシュを削除しました！",
+  "settingsDeveloper": "開発者",
+  "settingsSourceCode": "ソースコード",
+  "settingsLikeThisApp": "このアプリを気に入りましたか？",
+  "settingsMusic": "私が聴く音楽",
+  "settingsPrivacyPolicy": "プライバシーポリシー",
+  "settingsReportIssue": "不具合を報告",
+  "settingsEmail": "メール",
+  "settingsAddKeyword": "キーワードを追加",
+  "settingsOkay": "OK",
+  "settingsConfirm": "確認",
+  "settingsQrCode": "QR コード",
+  "settingsFromFile": "ファイルから",
+  "settingsCouldNotReadFile": "ファイルを読み込めませんでした。",
+  "settingsFavoritesImported": "お気に入りをインポートしました。",
+  "settingsNoFavorites": "お気に入りの項目はありません。",
+  "settingsFavoriteIdsCopied": "お気に入りの ID をクリップボードにコピーしました。",
+  "settingsRemoveFavoritesTitle": "お気に入りをすべて削除しますか？",
+  "settingsRemoveFavoritesBody": "Hacker News アカウントに保存されたお気に入りには影響しません。",
+  "settingsFavoritesRemoved": "お気に入りをすべて削除しました。",
+  "settingsBugReportBody": "不具合の再現手順、または不具合が発生する前に行った操作をご記入ください：",
+  "settingsBugReportSubject": "Hacki の不具合を発見",
+  "settingsFilterKeywordsHelp": "ここにあるキーワードを含む記事やコメントを非表示にします。",
+  "settingsProxyPortError": "1 から {maxPort} までのポート番号を入力してください。",
+  "@settingsProxyPortError": {
+    "placeholders": {
+      "maxPort": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsProxyApplied": "接続に {address} を使用するようになりました。",
+  "@settingsProxyApplied": {
+    "placeholders": {
+      "address": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsProxyAppliedExceptWebViews": "接続に {address} を使用するようになりました。ただし、この端末の Web ビューはプロキシを利用できません。",
+  "@settingsProxyAppliedExceptWebViews": {
+    "placeholders": {
+      "address": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsProxy": "プロキシ",
+  "settingsUseProxy": "プロキシを使用",
+  "settingsProxyHost": "ホスト",
+  "settingsProxyPort": "ポート",
+  "settingsSave": "保存",
+  "settingsProxyHostError": "ホスト名または IP アドレスを入力してください。",
+  "settingsProxyOff": "プロキシは無効です。",
+  "settingsProxyHelp": "Web ビューを含め、Hacki のすべての接続に HTTP プロキシを使用します。代替接続はないため、プロキシに接続できないと何も読み込めません。ブラウザで開くリンクには、そのブラウザの接続が使われます。",
+  "settingsOfflineMode": "オフラインモード",
+  "settingsOfflineModeActivated": "オフラインモードを有効にしました。",
+  "settingsOfflineModeDeactivated": "オフラインモードを無効にしました。",
+  "settingsDefaultTabBar": "既定のタブバー",
+  "settingsDownloadStoriesHelp": "コメントが 1 件以上ある最新の記事をダウンロードしてオフラインで読めます。（ダウンロード中は Hacki を前面に表示してください。）",
+  "settingsDownloadingStories": "記事をダウンロード中（{downloaded}/{total}）",
+  "@settingsDownloadingStories": {
+    "placeholders": {
+      "downloaded": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsStoriesDownloaded": "{count, plural, other{{count} 件の記事をダウンロードしました。}}",
+  "@settingsStoriesDownloaded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsLastDownloaded": "最終ダウンロード：{dateTime}",
+  "@settingsLastDownloaded": {
+    "placeholders": {
+      "dateTime": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsDownloadStories": "記事をダウンロード",
+  "settingsDownloadCountQuestion": "何件の記事をダウンロードしますか？",
+  "settingsDownloadPagesTitle": "Web ページもダウンロードしますか？",
+  "settingsDownloadPagesBody": "さらに時間がかかります。",
+  "settingsNo": "いいえ",
+  "settingsTextScaleFactor": "文字の拡大率：{label}",
+  "@settingsTextScaleFactor": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsSystemDefault": "システムの既定値",
+  "settingsCustomizeItemActions": "項目の操作をカスタマイズ",
+  "settingsLeadingSlideAction": "先頭側のスワイプ操作",
+  "settingsSwapSlidePanes": "先頭側と末尾側のパネルを入れ替え",
+  "settingsTrailingSlideAction": "末尾側のスワイプ操作",
+  "settingsLanguage": "言語",
+  "settingsFollowSystem": "システムの既定値（端末の言語）",
+  "modelDevModeTitle": "開発者モード",
+  "modelSkipButtonsPreferenceTitle": "移動ボタン",
+  "modelSkipButtonsPreferenceSubtitle": "スレッド画面にフローティングボタンを表示し、前後のルート階層のコメントに移動します。",
+  "modelHistoryButtonsPreferenceTitle": "戻る・進むボタン",
+  "modelHistoryButtonsPreferenceSubtitle": "スレッド画面にフローティングボタンを表示し、移動前の位置と移動先の位置の間を行き来します。",
+  "modelCombineHistoryButtonsPreferenceTitle": "ナビゲーションボタンをまとめる",
+  "modelCombineHistoryButtonsPreferenceSubtitle": "戻る・進むボタンを移動ボタンとまとめて表示します。無効にすると別々にドラッグできます。",
+  "modelSkipButtonsIgnoreCollapsedCommentsPreferenceTitle": "折りたたんだコメントをスキップ",
+  "modelSkipButtonsIgnoreCollapsedCommentsPreferenceSubtitle": "移動時に折りたたまれたコメントをスキップします。",
+  "modelSplitViewPreferenceTitle": "分割表示",
+  "modelSplitViewPreferenceSubtitle": "大きな画面で分割表示を有効にします。反映するにはアプリを再起動してください。",
+  "modelEyeCandyPreferenceTitle": "視覚効果",
+  "modelEyeCandyPreferenceSubtitle": "みんなで動き出そう。",
+  "modelHackerNewsThemePreferenceTitle": "Hacker News テーマ",
+  "modelHackerNewsThemePreferenceSubtitle": "試験的な機能です。",
+  "modelSwipeGesturePreferenceTitle": "スワイプでタブを切り替え",
+  "modelSwipeGesturePreferenceSubtitle": "スワイプ操作でタブを切り替えます。有効にすると、記事タイルの長押しで操作メニューが開き、ダブルタップで URL が開きます（リッチ表示が無効の場合）。",
+  "modelNotificationModePreferenceTitle": "新しい返信の通知",
+  "modelNotificationModePreferenceSubtitle": "アプリが前面で動作している間、Hacki は直近 15 件のコメントや記事への新しい返信を 5 分ごとに確認します。",
+  "modelCollapseModePreferenceTitle": "どこでもタップして折りたたむ",
+  "modelCollapseModePreferenceSubtitle": "無効にすると、コメントタイルの上部をタップした場合にのみ折りたたみます。",
+  "modelIndexedStoryTilePreferenceTitle": "記事タイルの番号",
+  "modelIndexedStoryTilePreferenceSubtitle": "記事タイルに番号を表示します。",
+  "modelRichStoryTilePreferenceTitle": "リッチな記事タイル",
+  "modelRichStoryTilePreferenceSubtitle": "記事タイルに Web ページのプレビューを表示します。",
+  "modelPreviewImageAlignmentPreferenceTitle": "画像の配置",
+  "modelExpandTileForLongerTextPreferenceTitle": "長文用にタイルを拡大",
+  "modelExpandTileForLongerTextPreferenceSubtitle": "リッチな記事タイルでより多くの文字を表示できるようにします。",
+  "modelRichStoryTileImageDisplayPreferenceTitle": "プレビュー画像を表示",
+  "modelRichStoryTileImageDisplayPreferenceSubtitle": "リッチな記事タイルにプレビュー画像を表示します。",
+  "modelFaviconModePreferenceTitle": "サイトアイコンを表示",
+  "modelFaviconModePreferenceSubtitle": "シンプルな記事タイルにサイトアイコンを表示します。",
+  "modelMetadataModePreferenceTitle": "メタデータを表示",
+  "modelMetadataModePreferenceSubtitle": "記事タイルにコメント数と投稿日を表示します。",
+  "modelStoryUrlModePreferenceTitle": "URL を表示",
+  "modelStoryUrlModePreferenceSubtitle": "記事タイルに URL を表示します。",
+  "modelDividerPreferenceTitle": "区切り線",
+  "modelDividerPreferenceSubtitle": "記事タイルの間に区切り線を表示します。",
+  "modelReaderModePreferenceTitle": "Safari リーダー",
+  "modelReaderModePreferenceSubtitle": "利用可能な場合、Safari のリーダーモードを直接開きます。",
+  "modelMarkReadStoriesModePreferenceTitle": "既読の記事をグレー表示",
+  "modelMarkReadStoriesModePreferenceSubtitle": "既読の記事をグレーで表示します。",
+  "modelHideStoryInsteadOfMarkingGrayTitle": "既読の記事を非表示",
+  "modelHideStoryInsteadOfMarkingGraySubtitle": "記事タイルを左にスワイプするかゴミ箱アイコンをタップしたとき、グレー表示ではなく記事を非表示にします。",
+  "modelManualPaginationPreferenceTitle": "手動ページ送り",
+  "modelManualPaginationPreferenceSubtitle": "ほかのことをする時間も大切に。",
+  "modelPersistCollapseStateAcrossSessionsTitle": "折りたたみ状態を永続保存",
+  "modelPersistCollapseStateAcrossSessionsSubtitle": "アプリを終了してもコメントの折りたたみ状態を保存します。",
+  "modelPreserveCollapseStateAfterScreenExitTitle": "折りたたみ状態を保持",
+  "modelPreserveCollapseStateAfterScreenExitSubtitle": "スレッドを離れてもコメントの折りたたみ状態を保持します。",
+  "modelCompactCollapsedTileTitle": "折りたたみ時にプレビューを非表示",
+  "modelCompactCollapsedTileSubtitle": "折りたたんだコメントのプレビュー文字を表示しません。",
+  "modelHighlightNewCommentsTitle": "新しいコメントを強調表示",
+  "modelHighlightNewCommentsSubtitle": "前回の閲覧以降に投稿された新しいコメントを強調表示します。",
+  "modelCustomTabPreferenceTitle": "カスタムタブを使用",
+  "modelCustomTabPreferenceSubtitle": "URL をカスタムタブで開きます。無効にすると既定のブラウザを使用します。",
+  "modelWebViewBottomSheetPreferenceTitle": "Web ビューのボトムシート",
+  "modelWebViewBottomSheetPreferenceSubtitle": "記事の URL をドラッグ可能なボトムシートで表示します。（試験的な機能）",
+  "modelTrueDarkModePreferenceTitle": "完全なダークモード",
+  "modelTrueDarkModePreferenceSubtitle": "背景を真っ黒にします。",
+  "modelDynamicColorPreferenceTitle": "ダイナミックカラー",
+  "modelDynamicColorPreferenceSubtitle": "壁紙の色を使用します。",
+  "modelHapticFeedbackPreferenceTitle": "触覚フィードバック",
+  "modelFetchModePreferenceTitle": "既定の取得モード",
+  "modelCommentsOrderPreferenceTitle": "既定のコメント順",
+  "modelFontPreferenceTitle": "既定のフォント",
+  "modelFontSizePreferenceTitle": "既定の文字サイズ",
+  "modelTabOrderPreferenceTitle": "タブの順序",
+  "modelStoryMarkingModePreferenceTitle": "既読にするタイミング",
+  "modelAppColorPreferenceTitle": "アクセントカラー",
+  "modelTextScaleFactorPreferenceTitle": "既定の文字の拡大率",
+  "modelDateFormatPreferenceTitle": "日付の形式",
+  "modelHackerNewsDataSourcePreferenceTitle": "データソース",
+  "modelLeadingActionPreferenceTitle": "先頭側のスワイプ操作",
+  "modelSecondaryActionPreferenceTitle": "第 2 のスワイプ操作",
+  "modelTrailingActionPreferenceTitle": "末尾側のスワイプ操作",
+  "modelSwappedSlidePanesPreferenceTitle": "スワイプパネルを入れ替え",
+  "modelItemMenuActionsPreferenceTitle": "項目メニューの操作",
+  "modelThreadSection": "スレッド",
+  "modelThreadNavigationSection": "スレッドのナビゲーション",
+  "modelLookAndFeelSection": "表示と操作感",
+  "modelEnablePreference": "「{preference}」を有効にする",
+  "@modelEnablePreference": {
+    "placeholders": {
+      "preference": {
+        "type": "String"
+      }
+    }
+  },
+  "modelDisablePreference": "「{preference}」を無効にする",
+  "@modelDisablePreference": {
+    "placeholders": {
+      "preference": {
+        "type": "String"
+      }
+    }
+  },
+  "modelDependencyList": "{previous}、かつ{next}",
+  "@modelDependencyList": {
+    "placeholders": {
+      "previous": {
+        "type": "String"
+      },
+      "next": {
+        "type": "String"
+      }
+    }
+  },
+  "modelDependencyRequirement": "先に次の設定を変更してください：{dependencies}。",
+  "@modelDependencyRequirement": {
+    "placeholders": {
+      "dependencies": {
+        "type": "String"
+      }
+    }
+  },
+  "modelExportDestinationQrCode": "QR コード",
+  "modelExportDestinationClipBoard": "クリップボード",
+  "modelFontSizeSmall": "小",
+  "modelFontSizeRegular": "標準",
+  "modelFontSizeLarge": "大",
+  "modelFontSizeXlarge": "特大",
+  "modelFontSizeXxlarge": "最大",
+  "modelStoryMarkingModeScrollPast": "スクロールで通過",
+  "modelStoryMarkingModeTap": "タップ",
+  "modelStoryMarkingModeScrollPastOrTap": "スクロールで通過またはタップ",
+  "modelStoryMarkingModeSwipeGestureOnly": "スワイプ操作のみ",
+  "modelCommentsOrderNatural": "標準",
+  "modelCommentsOrderNewestFirst": "新しい順",
+  "modelCommentsOrderOldestFirst": "古い順",
+  "modelFetchModeLazy": "必要に応じて取得",
+  "modelFetchModeEager": "すべて取得",
+  "modelSlideActionUpvote": "高評価",
+  "modelSlideActionDownvote": "低評価",
+  "modelSlideActionTimeMachine": "タイムマシン",
+  "modelSlideActionGoToParent": "親に移動",
+  "modelSlideActionViewProfile": "プロフィールを表示",
+  "modelSlideActionSearchOnHackerNews": "HN で検索",
+  "modelSlideActionSearchInThread": "スレッド内を検索",
+  "modelSlideActionFavorite": "お気に入り",
+  "modelSlideActionShare": "共有",
+  "modelSlideActionViewInBrowser": "ブラウザで表示",
+  "modelSlideActionReply": "返信",
+  "modelSlideActionViewInSeparateThread": "別のスレッドで表示",
+  "modelSlideActionGoToRoot": "ルートに移動",
+  "modelHackerNewsDataSourceApi": "API",
+  "modelHackerNewsDataSourceWeb": "Web",
+  "modelMaxOfflineStoriesCountAll": "すべて",
+  "modelItemMenuActionViewProfile": "プロフィールを表示",
+  "modelItemMenuActionSearchOnHackerNews": "HN で検索",
+  "modelItemMenuActionSearchInThread": "スレッド内を検索",
+  "modelItemMenuActionReply": "返信",
+  "modelItemMenuActionUpvote": "高評価",
+  "modelItemMenuActionDownvote": "低評価",
+  "modelItemMenuActionFavorite": "お気に入り",
+  "modelItemMenuActionShare": "共有",
+  "modelItemMenuActionFlag": "通報",
+  "modelItemMenuActionBlock": "ブロック",
+  "modelItemMenuActionViewInSeparateThread": "別のスレッドで表示",
+  "modelItemMenuActionViewInBrowser": "ブラウザで表示",
+  "modelStoryTypeTop": "人気",
+  "modelStoryTypeBest": "ベスト",
+  "modelStoryTypeLatest": "新着",
+  "modelStoryTypeAsk": "質問",
+  "modelStoryTypeShow": "紹介",
+  "modelFeatureAddStoryToFavListTitle": "記事をお気に入りに",
+  "modelFeatureSettingsShortcutOnItemScreenTitle": "設定を開く",
+  "modelFeatureLoginTitle": "ログインでもっと便利に",
+  "modelFeaturePinToTopTitle": "スレッドをピン留め",
+  "modelFeatureJumpUpButtonTitle": "ショートカット",
+  "modelFeatureJumpDownButtonTitle": "ショートカット",
+  "modelFeatureSearchInThreadTitle": "スレッド内を検索",
+  "modelFeatureAddStoryToFavListDescription": "お気に入りに追加します。",
+  "modelFeatureSettingsShortcutOnItemScreenDescription": "タップして設定でスレッドの表示を調整できます。",
+  "modelFeatureLoginDescription": "Hacker News アカウントでログインすると、過去の記事やコメントを確認でき、返信があるとアプリ内で通知されます。",
+  "modelFeaturePinToTopDescription": "この記事やコメントのスレッドをホーム画面のピン留めに保存します。",
+  "modelFeatureJumpUpButtonDescription": "タップすると前のルート階層のコメントに移動します。\n\n長押しするとスレッドの先頭に移動します。\n\nドラッグしてボタンの位置を変更できます。",
+  "modelFeatureJumpDownButtonDescription": "タップすると次のルート階層のコメントに移動します。\n\n長押しするとスレッドの末尾に移動します。\n\nドラッグしてボタンの位置を変更できます。",
+  "modelFeatureSearchInThreadDescription": "このスレッド内のコメントを検索します。",
+  "modelUserDescription": "カルマ {karma}、作成日 {date}",
+  "@modelUserDescription": {
+    "placeholders": {
+      "karma": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "modelYearsAgo": "{count, plural, other{{count} 年前}}",
+  "@modelYearsAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "modelMonthsAgo": "{count, plural, other{{count} か月前}}",
+  "@modelMonthsAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "modelDaysAgo": "{count, plural, other{{count} 日前}}",
+  "@modelDaysAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "modelHoursAgo": "{count, plural, other{{count} 時間前}}",
+  "@modelHoursAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "modelMinutesAgo": "{count, plural, other{{count} 分前}}",
+  "@modelMinutesAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "modelSecondsAgo": "{count, plural, other{{count} 秒前}}",
+  "@modelSecondsAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "modelHoursAgoShort": "{count} 時間前",
+  "@modelHoursAgoShort": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "modelMinutesAgoShort": "{count} 分前",
+  "@modelMinutesAgoShort": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "modelSecondsAgoShort": "{count} 秒前",
+  "@modelSecondsAgoShort": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "modelJustNow": "たった今",
+  "modelHackerNewsGuidelines": "Hacker News ガイドライン",
+  "modelStoryMetadata": "{score, plural, other{{score} 点}} / {comments, plural, other{コメント {comments} 件}} / {author} / {time}",
+  "@modelStoryMetadata": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      },
+      "comments": {
+        "type": "int"
+      },
+      "author": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "modelStoryScreenReader": "{title}、URL {url}、{author} が {time} に投稿。この記事は{score, plural, other{{score} ポイント}}、{comments, plural, other{コメント {comments} 件}}です。",
+  "@modelStoryScreenReader": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "url": {
+        "type": "String"
+      },
+      "author": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      },
+      "score": {
+        "type": "int"
+      },
+      "comments": {
+        "type": "int"
+      }
+    }
+  },
+  "modelStorySimpleMetadata": "{score, plural, other{{score} ポイント}} {comments, plural, other{コメント {comments} 件}} {time}",
+  "@modelStorySimpleMetadata": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      },
+      "comments": {
+        "type": "int"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "modelCommentMetadata": "{author} が {time} に投稿",
+  "@modelCommentMetadata": {
+    "placeholders": {
+      "author": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "modelRateLimited": "リクエスト頻度が制限されました（{statusCode}）…",
+  "@modelRateLimited": {
+    "placeholders": {
+      "statusCode": {
+        "type": "String"
+      }
+    }
+  },
+  "modelRateLimitedFallback": "リクエスト頻度が制限されました（{statusCode}）。代わりに API から取得中…",
+  "@modelRateLimitedFallback": {
+    "placeholders": {
+      "statusCode": {
+        "type": "String"
+      }
+    }
+  },
+  "modelTooManyRequests": "リクエストが多すぎます（429）。{retryAfter} 後に再試行してください。代わりに API から取得中…",
+  "@modelTooManyRequests": {
+    "placeholders": {
+      "retryAfter": {
+        "type": "String"
+      }
+    }
+  },
+  "modelParsingFailure": "ID {itemId} の項目を解析できなかった可能性があります…",
+  "@modelParsingFailure": {
+    "placeholders": {
+      "itemId": {
+        "type": "int"
+      }
+    }
+  },
+  "modelGenericError": "問題が発生しました…",
+  "modelTip1": "記事のタイトルを右にスワイプすると投票や共有ができます",
+  "modelTip2": "記事のタイトルを長押しすると記事の URL をコピーできます",
+  "modelTip3": "コメントや記事内のリンクを長押しするとコピーできます",
+  "modelTip4": "コメント内の文字を長押しして選択すると HN で検索できます",
+  "modelTip5": "折りたたんだコメントの文字プレビューは設定で無効にできます",
+  "modelTip6": "必要に応じて取得するモードではルート階層のコメントだけを取得します",
+  "modelTip7": "設定で完全なダークモードを有効にすると背景を黒にできます",
+  "modelTip8": "設定で記事をダウンロードするとオフラインで読めます",
+  "modelTip9": "システムの共有メニューから Hacker News のリンクを Hacki で開けます",
+  "modelTip10": "コメントを右にスワイプして点のアイコンをタップすると、スレッド内や HN 全体でその投稿者を検索できます",
+  "modelTip11": "設定で「既読記事のマーキング」を無効にすると、これまでの閲覧履歴が消去されます",
+  "modelTip12": "宇宙の向こうには何がある？",
+  "modelErrorMessage": "問題が発生しました…{face}",
+  "@modelErrorMessage": {
+    "placeholders": {
+      "face": {
+        "type": "String"
+      }
+    }
+  },
+  "modelLoginErrorMessage": "ログインできませんでした {face}。アカウントに CAPTCHA 認証が必要な場合があります。ブラウザでログインしてご確認ください。CAPTCHA が不要になったら、後でもう一度こちらでログインをお試しください。",
+  "@modelLoginErrorMessage": {
+    "placeholders": {
+      "face": {
+        "type": "String"
+      }
+    }
+  },
+  "modelSnackStoryPinned": "ピン留めに追加しました。",
+  "modelSnackStoryUnpinned": "ピン留めを解除しました。",
+  "modelSnackNotLoggedInNoVoting": "ログインしないと投票できません！(;｀O´)o",
+  "modelSnackNoVotingOnYourOwnComment": "自分の投稿には投票できません！(;｀O´)o",
+  "modelSnackKarmalyBroke": "カルマが足りないため低評価を付けられません。",
+  "modelSnackVoteSubmitted": "投票しました。",
+  "modelSnackVoteCanceled": "投票を取り消しました。",
+  "modelLanguage": "言語",
+  "modelAuxRemovedFavorite": "お気に入りから削除しました。",
+  "modelAuxAddedFavorite": "お気に入りに追加しました。",
+  "modelAuxShareImage": "画像として共有",
+  "modelAuxArticleLink": "記事へのリンク",
+  "modelAuxHnLink": "HN へのリンク",
+  "modelAuxFlagComment": "このコメントを通報しますか？",
+  "modelAuxCancel": "キャンセル",
+  "modelAuxYes": "はい",
+  "modelAuxCommentFlagged": "コメントを通報しました！",
+  "modelAuxFlagCommentBy": "{author} のこのコメントを通報しますか？",
+  "@modelAuxFlagCommentBy": {
+    "placeholders": {
+      "author": {
+        "type": "String"
+      }
+    }
+  },
+  "modelAuxUnblockUser": "このユーザーのブロックを解除しますか？",
+  "modelAuxBlockUser": "このユーザーをブロックしますか？",
+  "modelAuxUnblockUserExplanation": "{author} のブロックを解除して、このユーザーのコメントを表示しますか？",
+  "@modelAuxUnblockUserExplanation": {
+    "placeholders": {
+      "author": {
+        "type": "String"
+      }
+    }
+  },
+  "modelAuxBlockUserExplanation": "{author} をブロックして、このユーザーのコメントを非表示にしますか？",
+  "@modelAuxBlockUserExplanation": {
+    "placeholders": {
+      "author": {
+        "type": "String"
+      }
+    }
+  },
+  "modelAuxUserUnblocked": "ユーザーのブロックを解除しました！",
+  "modelAuxUserBlocked": "ユーザーをブロックしました！",
+  "modelAuxSeePins": "ピン留めをすべて表示",
+  "modelAuxSearchHn": "HN を検索",
+  "modelAuxWikipedia": "ウィキペディア",
+  "modelAuxWiktionary": "ウィクショナリー",
+  "modelAuxAbortDownload": "ダウンロードを中止しますか？",
+  "modelAuxDownloadCompleted": "ダウンロードが完了しました",
+  "modelAuxDownloadNice": "やった！",
+  "modelAuxNo": "いいえ",
+  "modelAuxCommentsFetched": "{count, plural, other{新しいコメントを {count} 件取得しました。}}",
+  "@modelAuxCommentsFetched": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "modelAuxSearch": "検索",
+  "modelAuxNewReply": "新しい返信があります！{face}",
+  "@modelAuxNewReply": {
+    "placeholders": {
+      "face": {
+        "type": "String"
+      }
+    }
+  },
+  "modelAuxNoComment": "コメントはまだありません",
+  "modelAuxDownloadTimeout": "ダウンロードがタイムアウトしました。",
+  "modelAuxDownloadFailed": "Web ページを表示できません。",
+  "widgetLinkCopied": "リンクをコピーしました。",
+  "widgetOfflineMessage": "現在オフラインモードです。",
+  "widgetOfflineWithExit": "現在オフラインモードです。最新の記事を取得するには解除してください。",
+  "widgetCancel": "キャンセル",
+  "widgetExitOffline": "オフラインモードを解除しますか？",
+  "widgetYes": "はい",
+  "widgetExit": "解除",
+  "widgetDismissHint": "内側のどこかをタップして閉じる",
+  "widgetDeleted": "削除済み",
+  "widgetTips": "ヒント",
+  "widgetDismiss": "閉じる",
+  "widgetThreadTip": "スレッドの深い階層にいるときは、コメントを左にスワイプすると、元の記事（またはコメント）までのすべての親コメントを表示できます。",
+  "widgetLooksGood": "いいですね",
+  "widgetShareTip": "共有ボタンをタップする前にコメント内の文字を選択すると、共有するスクリーンショットでその部分が強調表示されます。",
+  "widgetInteresting": "なるほど",
+  "widgetDownloadingStories": "記事をダウンロード中（{downloaded}/{total}）",
+  "@widgetDownloadingStories": {
+    "placeholders": {
+      "downloaded": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "widgetLoadingFailed": "読み込みに失敗しました。",
+  "widgetContinueReading": "前回の続きから読む",
+  "widgetSwipeRight": "右にスワイプすると返信や投票などができます。",
+  "widgetSwipeLeft": "左にスワイプするとすべての親コメントを表示できます。",
+  "widgetCollapseTip": "コメントのどこかをタップすると折りたためます。リンクを長押しするとコピーできます。",
+  "widgetOriginalPoster": "投稿者",
+  "widgetCollapsed": "{newCount, plural, =0{折りたたみ済み（{hiddenCount}）} other{折りたたみ済み（{hiddenCount} + 新着 {newCount}）}}",
+  "@widgetCollapsed": {
+    "placeholders": {
+      "hiddenCount": {
+        "type": "int"
+      },
+      "newCount": {
+        "type": "int"
+      }
+    }
+  },
+  "widgetCommentLevel": "階層 {level}。",
+  "@widgetCommentLevel": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "widgetLoadPage": "{page} ページ目を読み込む",
+  "@widgetLoadPage": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      }
+    }
+  },
+  "widgetPin": "ピン留め",
+  "widgetMore": "その他",
+  "widgetReadMarkingDisabled": "既読記事のマーキングは無効です。",
+  "widgetUrlParseError": "T_T URL を解析できませんでした。後でもう一度お試しください。",
+  "widgetNoComments": "コメントはまだありません。",
+  "widgetFetchingData": "データを取得中…",
+  "widgetHidden": "非表示",
+  "widgetDead": "無効",
+  "widgetBlocked": "ブロック済み",
+  "widgetEmpty": "空です",
+  "screenWelcomeToHacki": "Hacki へようこそ！",
+  "screenTakeAQuickTourToSeeWhatHacki": "簡単なツアーで Hacki の機能を見てみませんか？",
+  "screenNo": "いいえ",
+  "screenYes": "はい",
+  "screenShareAsImage": "画像として共有",
+  "screenFromHackerNews": "Hacker News より：",
+  "screenSharedFromHackiAnOpenSourceHackerNews": "オープンソースの Hacker News クライアント、Hacki から共有。",
+  "screenSaveToAlbum": "アルバムに保存",
+  "screenShare": "共有",
+  "screenShowRichStoryTile": "リッチな記事タイルを表示",
+  "screenShowParentStory": "親の記事を表示",
+  "screenShowSharedFromHackiBanner": "「Hacki から共有」バナーを表示",
+  "screenCopyLinkToHNOnSharing": "共有時に HN のリンクをコピー",
+  "screenTextScaling": "文字の拡大率",
+  "screenImageSaved": "画像を保存しました。",
+  "screenFailedToSaveImage": "画像を保存できませんでした。",
+  "screenPostSubmitted": "投稿しました。",
+  "screenQuitEditing": "編集を終了しますか？",
+  "screenCancel": "キャンセル",
+  "screenSubmit": "投稿",
+  "screenTitle": "タイトル",
+  "screenUrl": "URL",
+  "screenOr": "または",
+  "screenText": "本文",
+  "screenPins": "ピン留め",
+  "screenRemoveAllPins": "ピン留めをすべて解除しますか？",
+  "screenPinnedItemsOnHackerNews": "Hacker News のピン留め項目",
+  "screenNoPinsHere": "ピン留めはありません",
+  "screenUnpin": "ピン留めを解除",
+  "screenYouNeedToLogInFirst": "先にログインしてください。",
+  "screenLogIn": "ログイン",
+  "screenFavorite": "お気に入り",
+  "screenHistory": "履歴",
+  "screenSubmitted": "投稿済み",
+  "screenSearch": "検索",
+  "screenSettings": "設定",
+  "screenSubmittedEmpty": "過去に投稿したコメントや記事がここに表示されます。",
+  "screenScanThisQRCodeUsingHackiOnThe": "別の端末の Hacki で設定画面の「お気に入りをインポート」をタップし、この QR コードをスキャンしてください。",
+  "screenLoadingFailed": "読み込みに失敗しました。",
+  "screenSearchHackerNews": "Hacker News を検索",
+  "screenReset": "リセット",
+  "screenNewestFirst": "新しい順",
+  "screenExactMatch": "完全一致",
+  "screenNothingFound": "見つかりませんでした…",
+  "screenLogsCopied": "ログをコピーしました。",
+  "screenLogsWonTShowUpHereInDebug": "デバッグモードではここにログは表示されません。\n`LogUtil.logOutput()` を変更すると有効にできます。",
+  "screenHowWouldYouRateHackiSoFar": "これまで使ってみて、Hacki をどう評価しますか？",
+  "screenWouldYouLikeToLeaveAReview": "レビューを書いていただけますか？",
+  "screenWouldYouLikeToShareSomeFeedback": "ご意見をお聞かせいただけますか？",
+  "screenReviewMotivation": "Hacki は完全無料のオープンソースアプリです。皆さんのご意見が、改善を続ける励みになります。",
+  "screenFeedbackMotivation": "Hacki は完全無料のオープンソースアプリです。皆さんのご意見が、改善を続ける励みになります。\n\n「はい」をタップすると Hacki の GitHub ページが開きます。",
+  "screenTapOnStoryTileToViewItsComments": "記事のタイルをタップするとコメントを表示します。",
+  "screenEmpty": "空です",
+  "screenOkay": "OK",
+  "screenSearchOnHN": "HN で検索",
+  "screenSearchInThread": "スレッド内を検索",
+  "screenReply": "返信",
+  "screenUpvoted": "高評価済み",
+  "screenUpvote": "高評価",
+  "screenDownvoted": "低評価済み",
+  "screenDownvote": "低評価",
+  "screenUnfavorite": "お気に入りから削除",
+  "screenFlag": "通報",
+  "screenUnblock": "ブロックを解除",
+  "screenBlock": "ブロック",
+  "screenViewInSeparateThread": "別のスレッドで表示",
+  "screenViewInBrowser": "ブラウザで表示",
+  "screenUsername": "ユーザー名",
+  "screenPassword": "パスワード",
+  "screenIAgreeTo": "同意します：",
+  "screenEndUserAgreement": "エンドユーザー使用許諾契約",
+  "screenAncestors": "親コメント：",
+  "screenSearchInThisThread": "このスレッド内を検索",
+  "screenByOP": "投稿者のコメント",
+  "screenByMe": "自分のコメント",
+  "screenNew": "新着",
+  "screenClear": "クリア",
+  "screenTimeForBed": "そろそろ寝る時間です",
+  "screenRemovedFromFavorites": "お気に入りから削除しました。",
+  "screenAddedToFavorites": "お気に入りに追加しました。",
+  "screenLinkCopied": "リンクをコピーしました。",
+  "screenViewAllComments": "コメントをすべて表示",
+  "screenViewParent": "親を表示",
+  "screenViewRoot": "ルートを表示",
+  "screenNothingYet": "まだありません",
+  "screenAddToFavorites": "お気に入りに追加",
+  "screenGoToSettings": "設定を開く",
+  "screenPinToHomeScreen": "ホーム画面にピン留め",
+  "screenEditing": "編集中",
+  "screenQuote": "引用",
+  "screenExpand": "展開",
+  "screenClose": "閉じる",
+  "screenAbortEditing": "編集を中止しますか？",
+  "screenSend": "送信",
+  "screenViewThread": "スレッドを表示",
+  "screenCopyAll": "すべてコピー",
+  "screenNoMoreRootLevelCommentBelow": "これより下にルート階層のコメントはありません。",
+  "screenBackToPreviousPosition": "前の位置に戻る",
+  "screenForwardToNextPosition": "次の位置に進む",
+  "screenYourLatest50VisitedStoriesWillShowUp": "最近閲覧した 50 件の記事がここに表示されます。",
+  "screenSyncCompleted": "同期が完了しました。",
+  "screenSyncFromHackerNews": "Hacker News から同期",
+  "screenStory": "記事",
+  "screenComment": "コメント",
+  "screenNoFavoriteStory": "お気に入りの記事はありません。",
+  "screenNoFavoriteComment": "お気に入りのコメントはありません。",
+  "screenFavoritesEmpty": "お気に入りの記事がここに表示されます。\nログインしている場合は Hacker News アカウントに同期されます。",
+  "screenMarkAllAsRead": "すべて既読にする",
+  "screenConfirm": "確認",
+  "screenNumberOfComments": "コメント数",
+  "screenRemove": "削除",
+  "screenPoints": "ポイント",
+  "screenPinCount": "{count, plural, other{ピン留め {count} 件}}",
+  "@screenPinCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "screenCommentUpdated": "コメントを更新しました！{face}",
+  "@screenCommentUpdated": {
+    "placeholders": {
+      "face": {
+        "type": "String"
+      }
+    }
+  },
+  "screenCommentSubmitted": "コメントを投稿しました！{face}",
+  "@screenCommentSubmitted": {
+    "placeholders": {
+      "face": {
+        "type": "String"
+      }
+    }
+  },
+  "screenInboxCount": "受信トレイ：{count}",
+  "@screenInboxCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "screenReplyFrom": "{time}、{author} より：",
+  "@screenReplyFrom": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "author": {
+        "type": "String"
+      }
+    }
+  },
+  "screenTotalVotes": "総投票数：{count}",
+  "@screenTotalVotes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "screenVoteCount": "{count, plural, other{{count} 票}}",
+  "@screenVoteCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "screenReplyCount": "{count, plural, other{返信 {count} 件}}",
+  "@screenReplyCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "screenLoggedIn": "ログインしました！{face}",
+  "@screenLoggedIn": {
+    "placeholders": {
+      "face": {
+        "type": "String"
+      }
+    }
+  },
+  "screenResultsCount": "{count, plural, other{{count} 件の結果}}",
+  "@screenResultsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "screenHackiBirthday": "Hacki は今日で {years} 周年です！",
+  "@screenHackiBirthday": {
+    "placeholders": {
+      "years": {
+        "type": "int"
+      }
+    }
+  },
+  "screenAboutUser": "{username} について",
+  "@screenAboutUser": {
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "screenAboutUserDescription": "{username} について。{about}",
+  "@screenAboutUserDescription": {
+    "placeholders": {
+      "username": {
+        "type": "String"
+      },
+      "about": {
+        "type": "String"
+      }
+    }
+  },
+  "screenPostedByDescription": "{author} が {time} に投稿、{title}。{text}",
+  "@screenPostedByDescription": {
+    "placeholders": {
+      "author": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      },
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "screenKarmaComments": "カルマ {score}、{count, plural, other{コメント {count} 件}}",
+  "@screenKarmaComments": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "screenReplyingTo": "{author} に返信中",
+  "@screenReplyingTo": {
+    "placeholders": {
+      "author": {
+        "type": "String"
+      }
+    }
+  },
+  "screenFilteredPoints": "{operator} {count, plural, other{{count} ポイント}}",
+  "@screenFilteredPoints": {
+    "placeholders": {
+      "operator": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "screenFilteredComments": "{operator} {count, plural, other{{count} 件のコメント}}",
+  "@screenFilteredComments": {
+    "placeholders": {
+      "operator": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "screenPostedBy": "{author} の投稿",
+  "@screenPostedBy": {
+    "placeholders": {
+      "author": {
+        "type": "String"
+      }
+    }
+  },
+  "screenInboxEmpty": "自分のコメントや記事への新しい返信がここに表示されます。",
+  "screenDateRange": "日付の範囲",
+  "screenDateFrom": "{date} 以降",
+  "@screenDateFrom": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "screenDateFromTo": "{start} から {end} まで",
+  "@screenDateFromTo": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "screenPastDay": "過去 1 日",
+  "screenPastWeek": "過去 1 週間",
+  "screenPastMonth": "過去 1 か月",
+  "screenPastYear": "過去 1 年",
+  "screenDayBefore": "− 1 日",
+  "screenDayAfter": "+ 1 日",
+  "screenWeekBefore": "− 1 週間",
+  "screenWeekAfter": "+ 1 週間",
+  "screenMonthBefore": "− 30 日",
+  "screenMonthAfter": "+ 30 日",
+  "screenYearAfter": "+ 1 年",
+  "screenYearBefore": "− 1 年",
+  "screenSubmitQuestion": "投稿しますか？",
+  "quoteSeekLight": "光を求めて",
+  "quoteCorinthians": "コリントの信徒への手紙一 13:4–8",
+  "quoteEverybodyMoving": "みんなを動かそう",
+  "quoteWalkOnWater": "水の上を歩こう",
+  "quoteSkyLimit": "空に限界はない",
+  "quoteKeepDreaming": "落ち込んでも、決して諦めないで。夢のない人生は死んでいるようなもの。",
+  "quoteEnjoy": "続くかぎり楽しもう",
+  "quoteLove": "愛に恐れはない",
+  "quoteLife": "人生は短い、今を生きよう",
+  "screenPoll": "アンケート"
+}

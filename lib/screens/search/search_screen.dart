@@ -3,6 +3,7 @@ import 'package:flutter_fadein/flutter_fadein.dart';
 import 'package:hacki/config/constants.dart';
 import 'package:hacki/cubits/cubits.dart';
 import 'package:hacki/extensions/extensions.dart';
+import 'package:hacki/l10n/l10n.dart';
 import 'package:hacki/models/models.dart';
 import 'package:hacki/screens/screens.dart';
 import 'package:hacki/screens/search/widgets/widgets.dart';
@@ -70,6 +71,7 @@ class _SearchScreenState extends State<SearchScreen> with ItemActionMixin {
 
   @override
   Widget build(BuildContext context) {
+    L10n.watch(context);
     final PreferenceState prefState = context.watch<PreferenceCubit>().state;
     return BlocConsumer<SearchCubit, SearchState>(
       listener: (BuildContext context, SearchState state) {
@@ -78,6 +80,7 @@ class _SearchScreenState extends State<SearchScreen> with ItemActionMixin {
         }
       },
       builder: (BuildContext context, SearchState state) {
+        L10n.watch(context);
         return ScrollsToTop(
           child: Scaffold(
             backgroundColor: Palette.transparent,
@@ -101,13 +104,14 @@ class _SearchScreenState extends State<SearchScreen> with ItemActionMixin {
                     footer: CustomFooter(
                       loadStyle: LoadStyle.ShowWhenLoading,
                       builder: (BuildContext context, LoadStatus? mode) {
+                        L10n.watch(context);
                         const double height = 55;
                         late final Widget body;
 
                         if (mode == LoadStatus.loading) {
                           body = const CustomCircularProgressIndicator();
                         } else if (mode == LoadStatus.failed) {
-                          body = const Text('loading failed.');
+                          body = Text('loading failed.'.i18n);
                         } else {
                           body = const SizedBox.shrink();
                         }
@@ -143,8 +147,8 @@ class _SearchScreenState extends State<SearchScreen> with ItemActionMixin {
                                   context,
                                 ).colorScheme.primary,
                                 autocorrect: false,
-                                decoration: const InputDecoration(
-                                  hintText: 'Search Hacker News',
+                                decoration: InputDecoration(
+                                  hintText: 'Search Hacker News'.i18n,
                                 ),
                                 onChanged: (String val) {
                                   debouncer.run(() {
@@ -281,7 +285,7 @@ class _SearchScreenState extends State<SearchScreen> with ItemActionMixin {
                                                 DateTimeRangeFilter
                                               >(),
                                           selected: false,
-                                          label: '''reset''',
+                                          label: 'reset'.i18n,
                                         ),
                                         const SizedBox(width: Dimens.pt8),
                                       ],
@@ -326,7 +330,7 @@ class _SearchScreenState extends State<SearchScreen> with ItemActionMixin {
                                         .read<SearchCubit>()
                                         .onSortToggled(),
                                     selected: state.params.sorted,
-                                    label: '''newest first''',
+                                    label: 'newest first'.i18n,
                                   ),
                                   SizedBoxes.pt8,
                                   CustomChip(
@@ -334,7 +338,7 @@ class _SearchScreenState extends State<SearchScreen> with ItemActionMixin {
                                         .read<SearchCubit>()
                                         .onExactMatchToggled(),
                                     selected: state.params.exactMatch,
-                                    label: '''exact match''',
+                                    label: 'exact match'.i18n,
                                   ),
                                   SizedBoxes.pt8,
                                 ],
@@ -358,7 +362,15 @@ class _SearchScreenState extends State<SearchScreen> with ItemActionMixin {
                                               .params
                                               .get<TypeTagFilter>() ==
                                           filter,
-                                      label: filter.query,
+                                      label: switch (filter) {
+                                        StoryFilter() => 'Story'.i18n,
+                                        PollFilter() => 'Poll'.i18n,
+                                        CommentFilter() => 'Comment'.i18n,
+                                        FrontPageFilter() => 'TOP'.i18n,
+                                        AskHnFilter() => 'ASK'.i18n,
+                                        ShowHnFilter() => 'SHOW'.i18n,
+                                        _ => filter.query,
+                                      },
                                     ),
                                   ],
                                   SizedBoxes.pt8,
@@ -375,10 +387,10 @@ class _SearchScreenState extends State<SearchScreen> with ItemActionMixin {
                             if (state.status == SearchStatus.loaded &&
                                 state.results.isEmpty) ...<Widget>[
                               const SizedBox(height: Dimens.pt100),
-                              const Center(
+                              Center(
                                 child: Text(
-                                  'Nothing found...',
-                                  style: TextStyle(color: Palette.grey),
+                                  'Nothing found...'.i18n,
+                                  style: const TextStyle(color: Palette.grey),
                                 ),
                               ),
                             ],

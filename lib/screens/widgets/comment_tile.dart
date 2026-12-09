@@ -8,6 +8,7 @@ import 'package:hacki/blocs/blocs.dart';
 import 'package:hacki/config/constants.dart';
 import 'package:hacki/cubits/cubits.dart';
 import 'package:hacki/extensions/extensions.dart';
+import 'package:hacki/l10n/l10n.dart';
 import 'package:hacki/models/models.dart';
 import 'package:hacki/screens/item/widgets/lazy_fetch_load_button.dart';
 import 'package:hacki/screens/widgets/widgets.dart';
@@ -84,6 +85,7 @@ class CommentTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    L10n.watch(context);
     return BlocBuilder2<
       PreferenceCubit,
       PreferenceState,
@@ -96,6 +98,7 @@ class CommentTile extends StatelessWidget {
             PreferenceState prefState,
             BlocklistState blocklistState,
           ) {
+            L10n.watch(context);
             final bool isDarkModeEnabled =
                 Theme.of(context).brightness == Brightness.dark;
             final (Color, Color) slidableColors = level > 0
@@ -189,7 +192,7 @@ class CommentTile extends StatelessWidget {
                                   ),
                                   SizedBoxes.pt6,
                                   Text(
-                                    'OP',
+                                    'OP'.i18n,
                                     style: TextStyle(
                                       color: Theme.of(
                                         context,
@@ -326,8 +329,10 @@ class CommentTile extends StatelessWidget {
                                       ),
                                       SizedBoxes.pt6,
                                       CenteredText(
-                                        text:
-                                            '''collapsed ($hiddenCommentsCount${newCommentsCount == 0 ? '' : ' + $newCommentsCount new'})''',
+                                        text: L10n.current.widgetCollapsed(
+                                          hiddenCommentsCount,
+                                          newCommentsCount,
+                                        ),
                                         color: Theme.of(context)
                                             .colorScheme
                                             .primary
@@ -346,7 +351,9 @@ class CommentTile extends StatelessWidget {
                                   child: SizedBox(
                                     width: double.infinity,
                                     child: Semantics(
-                                      label: '''At level ${comment.level}.''',
+                                      label: L10n.current.widgetCommentLevel(
+                                        comment.level,
+                                      ),
                                       child: () {
                                         if (comment.hidden) {
                                           return const CenteredText.hidden();

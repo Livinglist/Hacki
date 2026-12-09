@@ -50,6 +50,8 @@ class StoryTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Model labels and metadata use the app locale.
+    Localizations.localeOf(context);
     if (story.hidden) return const SizedBox.shrink();
     if (shouldShowWebPreview) {
       final double height = context.storyTileHeight;

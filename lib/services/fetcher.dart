@@ -2,8 +2,10 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:math';
 
+import 'package:flutter/widgets.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:hacki/config/constants.dart';
+import 'package:hacki/l10n/l10n.dart';
 import 'package:hacki/models/models.dart';
 import 'package:hacki/repositories/repositories.dart';
 import 'package:hacki/utils/utils.dart';
@@ -36,7 +38,11 @@ abstract class Fetcher {
   static const int _subscriptionUpperLimit = 15;
 
   static Future<void> fetchReplies() async {
+    WidgetsFlutterBinding.ensureInitialized();
     final PreferenceRepository preferenceRepository = PreferenceRepository();
+    L10n.languageCode =
+        await preferenceRepository.getString(const LanguagePreference().key) ??
+        '';
 
     // This runs in its own isolate, which does not share the proxy of the
     // app.
@@ -135,7 +141,7 @@ abstract class Fetcher {
 
         await flutterLocalNotificationsPlugin.show(
           id: newReply?.id ?? 0,
-          title: 'You have a new reply! ${Constants.happyFace}',
+          title: L10n.current.modelAuxNewReply(Constants.happyFace),
           body: '${newReply?.by}: $text',
           notificationDetails: const NotificationDetails(
             iOS: DarwinNotificationDetails(

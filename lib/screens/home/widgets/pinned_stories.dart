@@ -3,6 +3,7 @@ import 'package:flutter_fadein/flutter_fadein.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:hacki/cubits/cubits.dart';
 import 'package:hacki/extensions/context_extension.dart';
+import 'package:hacki/l10n/l10n.dart';
 import 'package:hacki/models/models.dart';
 import 'package:hacki/screens/widgets/widgets.dart';
 import 'package:hacki/styles/styles.dart';
@@ -21,8 +22,10 @@ class PinnedStories extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    L10n.watch(context);
     return BlocBuilder<PinCubit, PinState>(
       builder: (BuildContext context, PinState state) {
+        L10n.watch(context);
         return Column(
           children: <Widget>[
             for (final Item item in state.pinnedItems)
@@ -48,7 +51,7 @@ class PinnedStories extends StatelessWidget {
                             if (preferenceState.isRichStoryTileEnabled)
                               const Icon(Icons.close, size: Dimens.pt24),
                             Text(
-                              'Unpin',
+                              'Unpin'.i18n,
                               style: TextStyle(
                                 fontFamily: Theme.of(
                                   context,

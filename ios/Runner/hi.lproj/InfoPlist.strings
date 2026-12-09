@@ -1,0 +1,4 @@
+// iOS permission prompts follow the system app language.
+"NSCameraUsageDescription" = "QR कोड स्कैन करने के लिए Hacki को कैमरे की अनुमति चाहिए।";
+"NSPhotoLibraryAddUsageDescription" = "आपकी फ़ोटो लाइब्रेरी में चित्र सहेजने के लिए Hacki को अनुमति चाहिए।";
+"NSPhotoLibraryUsageDescription" = "आपकी फ़ोटो लाइब्रेरी से चित्र लेने के लिए Hacki को अनुमति चाहिए।";

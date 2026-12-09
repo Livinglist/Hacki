@@ -2,6 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hacki/config/constants.dart';
 import 'package:hacki/cubits/cubits.dart';
 import 'package:hacki/extensions/extensions.dart';
+import 'package:hacki/l10n/l10n.dart';
 import 'package:hacki/models/models.dart';
 import 'package:hacki/screens/settings/item_menu_settings_screen.dart';
 import 'package:hacki/styles/styles.dart';
@@ -40,8 +41,10 @@ class SlideActionSettings extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    L10n.watch(context);
     return BlocBuilder<PreferenceCubit, PreferenceState>(
       builder: (BuildContext context, PreferenceState preferenceState) {
+        L10n.watch(context);
         final bool swapped = preferenceState.areSlidePanesSwapped;
 
         return Column(
@@ -95,7 +98,7 @@ class SlideActionSettings extends StatelessWidget {
                                   ),
                                   SizedBoxes.pt4,
                                   IconButton(
-                                    tooltip: 'Customize item actions',
+                                    tooltip: 'Customize item actions'.i18n,
                                     color: Theme.of(
                                       context,
                                     ).colorScheme.primary,
@@ -139,17 +142,17 @@ class SlideActionSettings extends StatelessWidget {
                     mainAxisAlignment: .center,
                     children: <Widget>[
                       SizedBoxes.pt16,
-                      const Column(
+                      Column(
                         mainAxisSize: .min,
                         crossAxisAlignment: CrossAxisAlignment.start,
-                        children: <Widget>[Text('Leading slide action')],
+                        children: <Widget>[Text('Leading slide action'.i18n)],
                       ),
                       Expanded(
                         child: Center(
                           heightFactor: 1,
                           child: IconButton(
                             icon: const Icon(Icons.swap_horiz),
-                            tooltip: 'Swap leading and trailing panes',
+                            tooltip: 'Swap leading and trailing panes'.i18n,
                             constraints: const BoxConstraints.tightFor(
                               width: Dimens.pt48,
                               height: Dimens.pt48,
@@ -166,10 +169,10 @@ class SlideActionSettings extends StatelessWidget {
                           ),
                         ),
                       ),
-                      const Column(
+                      Column(
                         mainAxisSize: .min,
                         crossAxisAlignment: CrossAxisAlignment.start,
-                        children: <Widget>[Text('Trailing slide action')],
+                        children: <Widget>[Text('Trailing slide action'.i18n)],
                       ),
                       SizedBoxes.pt16,
                     ],
@@ -192,6 +195,7 @@ class _SlideActionMenu extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    L10n.watch(context);
     final ColorScheme colorScheme = Theme.of(context).colorScheme;
     final InputBorder? enabledBorder = Theme.of(
       context,
