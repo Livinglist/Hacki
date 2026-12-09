@@ -45,7 +45,6 @@ class OpenAiTranslator {
   static const int _maxAttempts = 3;
   static const Duration _timeout = Duration(seconds: 45);
   static const Map<String, String> _languageNames = <String, String>{
-    'ar': 'Arabic',
     'de': 'German',
     'es': 'Spanish',
     'fr': 'French',
@@ -54,6 +53,7 @@ class OpenAiTranslator {
     'ko': 'Korean',
     'pt': 'Portuguese',
     'zh': 'Simplified Chinese',
+    'zh_TW': 'Traditional Chinese (Taiwan)',
   };
 
   Future<Map<String, String>> translate({
@@ -77,7 +77,9 @@ class OpenAiTranslator {
         sources.any((String source) => source.isEmpty)) {
       throw ArgumentError('Provide 1–20 distinct, nonempty original strings.');
     }
-    if (!RegExp(r'^[a-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$').hasMatch(language)) {
+    if (!RegExp(
+      r'^[a-z]{2,3}(?:_[A-Z]{2}|(?:-[A-Za-z0-9]{2,8})*)$',
+    ).hasMatch(language)) {
       throw ArgumentError.value(language, 'language', 'Invalid locale code');
     }
     for (final String source in sources) {

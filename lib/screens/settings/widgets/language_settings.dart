@@ -2,6 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hacki/cubits/cubits.dart';
 import 'package:hacki/l10n/l10n.dart';
 import 'package:hacki/models/models.dart';
+import 'package:hacki/screens/settings/widgets/settings_popup_menu_trigger.dart';
 import 'package:hacki/utils/haptic_feedback_utils.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -16,39 +17,50 @@ class LanguageSettings extends StatelessWidget {
           previous.languageCode != current.languageCode,
       builder: (BuildContext context, PreferenceState state) {
         final String languageCode =
-            L10n.localeForLanguageCode(state.languageCode)?.languageCode ?? '';
+            L10n.localeForLanguageCode(state.languageCode) == null
+            ? ''
+            : state.languageCode;
+        final Map<String, String> languages = <String, String>{
+          '': 'System default'.i18n,
+          ...L10n.languageNames,
+        };
+        final ColorScheme colorScheme = Theme.of(context).colorScheme;
         return ListTile(
-          leading: const Icon(Icons.language),
           title: Text('Language'.i18n),
-          subtitle: DropdownButton<String>(
-            key: const ValueKey<String>('settings-language-dropdown'),
-            value: languageCode,
-            isExpanded: true,
-            items: <DropdownMenuItem<String>>[
-              DropdownMenuItem<String>(
-                value: '',
+          subtitle: Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: PopupMenuButton<String>(
+              key: const ValueKey<String>('settings-language-dropdown'),
+              initialValue: languageCode,
+              color: colorScheme.surfaceContainer,
+              onSelected: (String languageCode) {
+                HapticFeedbackUtils.selection();
+                context.read<PreferenceCubit>().update(
+                  LanguagePreference(val: languageCode),
+                );
+              },
+              itemBuilder: (BuildContext context) => languages.entries
+                  .map(
+                    (MapEntry<String, String> language) =>
+                        PopupMenuItem<String>(
+                          value: language.key,
+                          child: Text(
+                            language.value,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                  )
+                  .toList(),
+              child: SettingsPopupMenuTrigger(
                 child: Text(
-                  'System default (phone language)'.i18n,
+                  languages[languageCode]!,
+                  maxLines: 1,
                   overflow: TextOverflow.ellipsis,
+                  style: TextStyle(color: colorScheme.onSurface),
                 ),
               ),
-              for (final Locale locale in L10n.supportedLocales)
-                DropdownMenuItem<String>(
-                  value: locale.languageCode,
-                  child: Text(
-                    L10n.languageNames[locale.languageCode] ??
-                        locale.languageCode,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                ),
-            ],
-            onChanged: (String? languageCode) {
-              if (languageCode == null) return;
-              HapticFeedbackUtils.selection();
-              context.read<PreferenceCubit>().update(
-                LanguagePreference(val: languageCode),
-              );
-            },
+            ),
           ),
         );
       },

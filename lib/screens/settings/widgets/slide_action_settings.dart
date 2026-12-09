@@ -4,6 +4,7 @@ import 'package:hacki/cubits/cubits.dart';
 import 'package:hacki/extensions/extensions.dart';
 import 'package:hacki/models/models.dart';
 import 'package:hacki/screens/settings/item_menu_settings_screen.dart';
+import 'package:hacki/screens/settings/widgets/settings_popup_menu_trigger.dart';
 import 'package:hacki/styles/styles.dart';
 import 'package:hacki/utils/utils.dart';
 import 'package:material_ui/material_ui.dart';
@@ -193,12 +194,6 @@ class _SlideActionMenu extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ColorScheme colorScheme = Theme.of(context).colorScheme;
-    final InputBorder? enabledBorder = Theme.of(
-      context,
-    ).inputDecorationTheme.enabledBorder;
-    final BorderSide borderSide = enabledBorder is UnderlineInputBorder
-        ? enabledBorder.borderSide
-        : BorderSide(color: Theme.of(context).dividerColor);
 
     return PopupMenuButton<SlideAction>(
       key: ValueKey<SlideAction>(current),
@@ -230,19 +225,8 @@ class _SlideActionMenu extends StatelessWidget {
             ),
           )
           .toList(),
-      child: Container(
-        padding: const EdgeInsets.symmetric(
-          horizontal: Dimens.pt4,
-          vertical: Dimens.pt12,
-        ),
-        decoration: BoxDecoration(border: Border(bottom: borderSide)),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: <Widget>[
-            Icon(current.icon, color: colorScheme.primary),
-            Icon(Icons.arrow_drop_down, color: Theme.of(context).hintColor),
-          ],
-        ),
+      child: SettingsPopupMenuTrigger(
+        child: Icon(current.icon, color: colorScheme.primary),
       ),
     );
   }

@@ -96,6 +96,7 @@ void main() {
           return MaterialApp(
             locale: value,
             supportedLocales: L10n.supportedLocales,
+            localeListResolutionCallback: L10n.localeListResolutionCallback,
             localizationsDelegates: L10n.localizationsDelegates,
             builder: (BuildContext context, Widget? child) =>
                 LocaleListener(child: child!),
@@ -177,6 +178,7 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         supportedLocales: L10n.supportedLocales,
+        localeListResolutionCallback: L10n.localeListResolutionCallback,
         localizationsDelegates: L10n.localizationsDelegates,
         builder: (BuildContext context, Widget? child) =>
             LocaleListener(child: child!),
@@ -214,6 +216,7 @@ void main() {
           return MaterialApp(
             locale: L10n.localeForLanguageCode(value),
             supportedLocales: L10n.supportedLocales,
+            localeListResolutionCallback: L10n.localeListResolutionCallback,
             localizationsDelegates: L10n.localizationsDelegates,
             builder: (BuildContext context, Widget? child) =>
                 LocaleListener(child: child!),

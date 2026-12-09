@@ -1,0 +1,263 @@
+import 'package:bloc_test/bloc_test.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:hacki/blocs/blocs.dart';
+import 'package:hacki/config/locator.dart';
+import 'package:hacki/cubits/cubits.dart';
+import 'package:hacki/l10n/l10n.dart';
+import 'package:hacki/models/models.dart';
+import 'package:hacki/repositories/preference_repository.dart';
+import 'package:hacki/screens/settings/settings_screen.dart';
+import 'package:hacki/screens/settings/widgets/language_settings.dart';
+import 'package:hacki/styles/styles.dart';
+import 'package:hacki/utils/haptic_feedback_utils.dart';
+import 'package:logger/logger.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:mocktail/mocktail.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../../mocks/mocks.dart';
+
+class _MockAuthBloc extends MockBloc<AuthEvent, AuthState>
+    implements AuthBloc {}
+
+class _MockStoriesBloc extends MockBloc<StoriesEvent, StoriesState>
+    implements StoriesBloc {}
+
+class _MockTabCubit extends MockCubit<TabState> implements TabCubit {}
+
+class _MockNetworkProxyCubit extends MockCubit<NetworkProxyState>
+    implements NetworkProxyCubit {}
+
+void main() {
+  late PreferenceCubit preferences;
+  late _MockAuthBloc auth;
+  late _MockStoriesBloc stories;
+  late _MockTabCubit tabs;
+  late _MockNetworkProxyCubit proxy;
+
+  setUp(() async {
+    L10n.reset();
+    HapticFeedbackUtils.enabled = false;
+    locator.registerSingleton<Logger>(MockLogger());
+    SharedPreferences.setMockInitialValues(<String, Object>{
+      const LanguagePreference().key: 'en',
+      FetchModePreference().key: FetchMode.eager.index,
+      CommentsOrderPreference().key: CommentsOrder.oldestFirst.index,
+      // Relative labels are stable while this multi-language test crosses a
+      // minute boundary; absolute date formatting has fixed-timestamp tests.
+      DateFormatPreference().key: DateDisplayFormat.timeAgo.index,
+      HackerNewsDataSourcePreference().key: HackerNewsDataSource.web.index,
+      StoryMarkingModePreference().key: StoryMarkingMode.tap.index,
+      const MarkReadStoriesModePreference().key: true,
+      // The story preview does not need network images in this screen test.
+      const RichStoryTilePreference().key: false,
+      const FaviconModePreference().key: false,
+    });
+    preferences = PreferenceCubit(preferenceRepository: PreferenceRepository());
+    await preferences.stream.firstWhere(
+      (PreferenceState state) => state.status == Status.success,
+    );
+    auth = _MockAuthBloc();
+    stories = _MockStoriesBloc();
+    tabs = _MockTabCubit();
+    proxy = _MockNetworkProxyCubit();
+    when(() => auth.state).thenReturn(const AuthState.init());
+    when(() => stories.state).thenReturn(const StoriesState.init());
+    when(() => tabs.state).thenReturn(const TabState(tabs: StoryType.values));
+    when(() => proxy.state).thenReturn(
+      const NetworkProxyState(
+        proxy: NetworkProxy.none(),
+        isAppliedToWebViews: true,
+      ),
+    );
+  });
+
+  tearDown(() async {
+    await preferences.close();
+    await auth.close();
+    await stories.close();
+    await tabs.close();
+    await proxy.close();
+    HapticFeedbackUtils.enabled = true;
+    L10n.reset();
+    await locator.reset();
+  });
+
+  Future<void> pumpSettings(WidgetTester tester) async {
+    tester.view
+      ..physicalSize = const Size(800, 1200)
+      ..devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.pumpWidget(
+      MultiBlocProvider(
+        providers: <BlocProvider<dynamic>>[
+          BlocProvider<PreferenceCubit>.value(value: preferences),
+          BlocProvider<AuthBloc>.value(value: auth),
+          BlocProvider<StoriesBloc>.value(value: stories),
+          BlocProvider<TabCubit>.value(value: tabs),
+          BlocProvider<NetworkProxyCubit>.value(value: proxy),
+        ],
+        child: BlocBuilder<PreferenceCubit, PreferenceState>(
+          builder: (BuildContext context, PreferenceState state) {
+            L10n.languageCode = state.languageCode;
+            return MaterialApp(
+              locale: L10n.localeForLanguageCode(state.languageCode),
+              supportedLocales: L10n.supportedLocales,
+              localeListResolutionCallback: L10n.localeListResolutionCallback,
+              localizationsDelegates: L10n.localizationsDelegates,
+              theme: AppTheme.theme(
+                ColorScheme.fromSeed(seedColor: Palette.deepOrange),
+                Font.robotoSlab,
+                isDarkModeEnabled: false,
+                isTrueDarkModeEnabled: false,
+              ),
+              builder: (BuildContext context, Widget? child) =>
+                  LocaleListener(child: child!),
+              home: const SettingsScreen(),
+            );
+          },
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+  }
+
+  Future<void> selectLanguage(WidgetTester tester, String label) async {
+    final Finder dropdown = find.byKey(
+      const ValueKey<String>('settings-language-dropdown'),
+    );
+    await tester.ensureVisible(dropdown);
+    await tester.pumpAndSettle();
+    await tester.tap(dropdown);
+    await tester.pumpAndSettle();
+    final Finder option = find.text(label).last;
+    await tester.ensureVisible(option);
+    await tester.pumpAndSettle();
+    await tester.tap(option);
+    await tester.pumpAndSettle();
+  }
+
+  void expectSelection<T>(WidgetTester tester, T selected) {
+    final Finder dropdown = find.byType(DropdownMenu<T>);
+    final DropdownMenu<T> menu = tester.widget<DropdownMenu<T>>(dropdown);
+    expect(menu.initialSelection, selected);
+    final String expected = menu.dropdownMenuEntries
+        .singleWhere((DropdownMenuEntry<T> entry) => entry.value == selected)
+        .label;
+    // The entry list can update while the selected TextField keeps old text.
+    // Assert the displayed selection rather than just the available options.
+    final EditableText field = tester.widget<EditableText>(
+      find.descendant(of: dropdown, matching: find.byType(EditableText)),
+    );
+    expect(
+      field.controller.text,
+      expected,
+      reason: '$T in ${L10n.current.localeName}',
+    );
+  }
+
+  void expectAllSelections(WidgetTester tester) {
+    expectSelection<FetchMode>(tester, FetchMode.eager);
+    expectSelection<CommentsOrder>(tester, CommentsOrder.oldestFirst);
+    expectSelection<DateDisplayFormat>(tester, DateDisplayFormat.timeAgo);
+    expectSelection<HackerNewsDataSource>(tester, HackerNewsDataSource.web);
+    expectSelection<StoryMarkingMode>(tester, StoryMarkingMode.tap);
+    expect(preferences.state.fetchMode, FetchMode.eager);
+    expect(preferences.state.order, CommentsOrder.oldestFirst);
+    expect(preferences.state.displayDateFormat, DateDisplayFormat.timeAgo);
+    expect(preferences.state.dataSource, HackerNewsDataSource.web);
+    expect(preferences.state.storyMarkingMode, StoryMarkingMode.tap);
+  }
+
+  testWidgets('Language is directly below Theme', (WidgetTester tester) async {
+    await pumpSettings(tester);
+    await tester.ensureVisible(find.byType(LanguageSettings));
+    await tester.pumpAndSettle();
+    final Finder theme = find.widgetWithText(ListTile, 'Theme');
+    expect(
+      tester.getTopLeft(find.byType(LanguageSettings)).dy,
+      closeTo(tester.getBottomLeft(theme).dy, 0.01),
+    );
+    expect(
+      find.descendant(
+        of: find.byType(LanguageSettings),
+        matching: find.byIcon(Icons.language),
+      ),
+      findsNothing,
+    );
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('all selected dropdown labels follow the language picker', (
+    WidgetTester tester,
+  ) async {
+    await pumpSettings(tester);
+    final State<StatefulWidget> originalSettings = tester.state(
+      find.byType(SettingsView),
+    );
+    expectAllSelections(tester);
+
+    await selectLanguage(tester, 'Español');
+    expect(preferences.state.languageCode, 'es');
+    expectAllSelections(tester);
+
+    await selectLanguage(tester, 'Français');
+    expect(preferences.state.languageCode, 'fr');
+    expectAllSelections(tester);
+
+    await selectLanguage(tester, '繁體中文');
+    expect(preferences.state.languageCode, 'zh_TW');
+    expect(L10n.current.localeName, 'zh_TW');
+    expectAllSelections(tester);
+
+    await selectLanguage(tester, '简体中文');
+    expect(preferences.state.languageCode, 'zh');
+    expect(L10n.current.localeName, 'zh');
+    expectAllSelections(tester);
+
+    tester.binding.platformDispatcher.localesTestValue = <Locale>[
+      const Locale('ja'),
+    ];
+    addTearDown(tester.binding.platformDispatcher.clearLocalesTestValue);
+    await selectLanguage(tester, 'System default'.i18n);
+    expect(preferences.state.languageCode, isEmpty);
+    expect(L10n.current.localeName, 'ja');
+    expectAllSelections(tester);
+
+    tester.binding.platformDispatcher.localesTestValue = <Locale>[
+      const Locale('ar'),
+    ];
+    await tester.pumpAndSettle();
+    // Removed languages use the English fallback in System mode.
+    expect(L10n.current.localeName, 'en');
+    expectAllSelections(tester);
+
+    tester.binding.platformDispatcher.localesTestValue = <Locale>[
+      const Locale.fromSubtags(
+        languageCode: 'zh',
+        scriptCode: 'Hant',
+        countryCode: 'HK',
+      ),
+    ];
+    await tester.pumpAndSettle();
+    expect(preferences.state.languageCode, isEmpty);
+    expect(
+      Localizations.localeOf(tester.element(find.byType(LanguageSettings))),
+      const Locale('zh', 'TW'),
+    );
+    expect(L10n.current.localeName, 'zh_TW');
+    expectAllSelections(tester);
+
+    tester.binding.platformDispatcher.localesTestValue = <Locale>[
+      const Locale('zh', 'CN'),
+    ];
+    await tester.pumpAndSettle();
+    expect(preferences.state.languageCode, isEmpty);
+    expect(L10n.current.localeName, 'zh');
+    expectAllSelections(tester);
+    expect(tester.state(find.byType(SettingsView)), same(originalSettings));
+    expect(tester.takeException(), isNull);
+  });
+}

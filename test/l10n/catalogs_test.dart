@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hacki/l10n/l10n.dart';
 import 'package:hacki/l10n/message_formatter.dart';
@@ -18,7 +17,7 @@ void main() {
         .toSet();
     expect(files, L10n.languageNames.keys.toSet());
     expect(
-      L10n.supportedLocales.map((Locale locale) => locale.languageCode).toSet(),
+      L10n.supportedLocales.map(L10n.languageCodeForLocale).toSet(),
       files,
     );
   });

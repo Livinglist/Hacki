@@ -167,10 +167,10 @@
 		BD4B98F3BE5CFE36B32301D8 /* de */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		164888BDCC789D03CD6B930F /* pt */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = pt; path = pt.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		8C0E34AD88E911DD0A5E036D /* zh */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = zh; path = zh.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		3F2DD6D6C6224FD199E728D4 /* zh-Hant */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hant"; path = "zh-Hant.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
 		FF8FAFBC4815B284FE5841DF /* ja */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ja; path = ja.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		EACE97BE7B86D7097B3E2464 /* ko */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ko; path = ko.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		12EFA5FBB3477DD66D913A70 /* hi */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = hi; path = hi.lproj/InfoPlist.strings; sourceTree = "<group>"; };
-		F8DF9089AB1A0F2EFD416039 /* ar */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ar; path = ar.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -479,10 +479,10 @@
 				de,
 				pt,
 				zh,
+				"zh-Hant",
 				ja,
 				ko,
 				hi,
-				ar,
 				Base,
 			);
 			mainGroup = 97C146E51CF9000F007C117D;
@@ -714,10 +714,10 @@
 				BD4B98F3BE5CFE36B32301D8 /* de */,
 				164888BDCC789D03CD6B930F /* pt */,
 				8C0E34AD88E911DD0A5E036D /* zh */,
+				3F2DD6D6C6224FD199E728D4 /* zh-Hant */,
 				FF8FAFBC4815B284FE5841DF /* ja */,
 				EACE97BE7B86D7097B3E2464 /* ko */,
 				12EFA5FBB3477DD66D913A70 /* hi */,
-				F8DF9089AB1A0F2EFD416039 /* ar */,
 			);
 			name = InfoPlist.strings;
 			sourceTree = "<group>";

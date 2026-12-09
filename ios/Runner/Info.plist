@@ -39,10 +39,10 @@
 		<string>de</string>
 		<string>pt</string>
 		<string>zh</string>
+		<string>zh-Hant</string>
 		<string>ja</string>
 		<string>ko</string>
 		<string>hi</string>
-		<string>ar</string>
 	</array>
 	<key>CFBundleDisplayName</key>
 	<string>Hacki</string>

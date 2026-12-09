@@ -3,11 +3,15 @@
 Fresh installs follow the phone's preferred languages, with English as the
 fallback. Installs opened before this update start in English, detected from
 existing on-device app preferences. A one-time migration saves that initial choice
-and preserves any language already selected, including System mode. Settings → Language selects a language or restores System mode. Changes
+and preserves any language already selected, including System mode. Settings →
+Language, directly below Theme, selects a language or restores System mode. Changes
 apply immediately, persist across launches, and reset to System with defaults.
 
 The app includes English, Spanish, French, German, Portuguese, Simplified Chinese,
-Japanese, Korean, Hindi and Arabic. Arabic uses right-to-left layout. Hacker News
+Traditional Chinese, Japanese, Korean and Hindi. Traditional Chinese uses
+the `zh_TW` catalog and saved choice. System mode recognizes `zh-Hant` and Chinese
+locales in Taiwan, Hong Kong and Macau; explicit `zh-Hans` uses Simplified Chinese.
+Unsupported phone languages, including Arabic, fall back to English. Hacker News
 posts, comments, usernames, articles and URLs retain their original content.
 The random About tile phrases retain their original text and languages; the
 item-screen tips are translated.
@@ -55,7 +59,7 @@ fetcher restores the saved language before notifying.
 3. After manual catalog edits, run `dart tool/generate_i18n.dart` and commit the
    JSON and generated catalog. Use `--check` to verify generation without writes.
 4. Run `flutter test test/l10n test/tool test/models/localization_test.dart` for
-   catalog, automation, formatting, persistence, language, RTL and date checks.
+   catalog, automation, formatting, persistence, language and date checks.
 
 For a new language, add its JSON catalog, native name in `L10n.languageNames`, iOS
 `CFBundleLocalizations` entry and localized permission resources in Xcode. Keep
