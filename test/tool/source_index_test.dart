@@ -355,7 +355,7 @@ void main() {
     expect(snapshot.revision, head);
   });
 
-  test('an unavailable indexed revision triggers a safe full audit', () async {
+  test('an unavailable revision audits without an index-only update', () async {
     final SourceSnapshot original = await collectSources(
       root: repository.root,
       all: true,
@@ -376,8 +376,98 @@ void main() {
     expect(snapshot.fullScan, isTrue);
     expect(snapshot.sources, <String>{'Shared', 'A only', 'B only'});
     expect(snapshot.files, original.files);
-    expect(snapshot.revision, head);
+    expect(snapshot.encode(), stale.encode());
   });
+
+  test(
+    'a fresh clone after squash retains its index and detects later changes',
+    () async {
+      await repository.git(<String>['checkout', '-b', 'feature']);
+      repository.write('lib/a.dart', "void a() { 'Squashed A'.i18n; }");
+      final String featureSource = await repository.commit('feature source');
+      final SourceSnapshot synced = await collectSources(
+        root: repository.root,
+        all: true,
+      );
+      expect(synced.revision, featureSource);
+      repository.write(sourceIndexPath, synced.encode());
+      await repository.commit('sync feature index');
+      await repository.git(<String>['checkout', 'main']);
+      await repository.git(<String>['merge', '--squash', 'feature']);
+      final String squash = await repository.commit('squash feature');
+      await repository.git(<String>['branch', '-D', 'feature']);
+
+      final Directory cloneRoot = Directory.systemTemp.createTempSync(
+        'hacki-i18n-squashed-clone-',
+      );
+      addTearDown(() => cloneRoot.deleteSync(recursive: true));
+      final ProcessResult cloned = await Process.run('git', <String>[
+        'clone',
+        // A local clone would copy unreachable feature commits as well.
+        '--no-local',
+        '--single-branch',
+        '--branch',
+        'main',
+        repository.root.path,
+        cloneRoot.path,
+      ]);
+      expect(cloned.exitCode, 0, reason: '${cloned.stderr}');
+      final _Repository fresh = _Repository(cloneRoot);
+      final ProcessResult indexedCommit = await Process.run('git', <String>[
+        'rev-parse',
+        '--verify',
+        '--end-of-options',
+        '$featureSource^{commit}',
+      ], workingDirectory: cloneRoot.path);
+      expect(indexedCommit.exitCode, isNot(0));
+
+      SourceSnapshot snapshot = await collectSources(
+        root: fresh.root,
+        base: base,
+        head: squash,
+      );
+      expect(snapshot.fullScan, isTrue);
+      expect(snapshot.parsedFiles, 2);
+      expect(snapshot.encode(), synced.encode());
+
+      fresh.write('README.md', 'Unrelated change after squash');
+      final String unrelated = await fresh.commit('documentation after squash');
+      snapshot = await collectSources(
+        root: fresh.root,
+        base: squash,
+        head: unrelated,
+      );
+      expect(snapshot.fullScan, isTrue);
+      expect(snapshot.encode(), synced.encode());
+
+      fresh.write('lib/a.dart', "void a() { 'After squash'.i18n; }");
+      File(fresh.path('lib/b.dart')).deleteSync();
+      final String changed = await fresh.commit('replace sources after squash');
+      snapshot = await collectSources(
+        root: fresh.root,
+        base: unrelated,
+        head: changed,
+      );
+      expect(snapshot.fullScan, isTrue);
+      expect(snapshot.sources, <String>{'After squash'});
+      expect(snapshot.files.keys, <String>['lib/a.dart']);
+      expect(snapshot.revision, changed);
+
+      final String updatedIndex = snapshot.encode();
+      fresh.write(sourceIndexPath, updatedIndex);
+      final String persisted = await fresh.commit('save updated source index');
+      fresh.write('README.md', 'Another unrelated change');
+      final String last = await fresh.commit('documentation after source sync');
+      snapshot = await collectSources(
+        root: fresh.root,
+        base: persisted,
+        head: last,
+      );
+      expect(snapshot.fullScan, isFalse);
+      expect(snapshot.parsedFiles, 0);
+      expect(snapshot.encode(), updatedIndex);
+    },
+  );
 
   test('manual source-index edits trigger a safe full audit', () async {
     final SourceSnapshot tampered = SourceSnapshot(

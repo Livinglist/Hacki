@@ -75,9 +75,11 @@ are preserved; newly missing translations are generated with OpenAI, obsolete ke
 are removed, and the compiled catalog is regenerated.
 
 Both incremental and full scans preserve the saved revision when the per-file
-string index is unchanged, avoiding revision-only bot commits. Changes in string
-ownership still update the index even when all translations already exist.
-Missing or unusable checkpoints are rebuilt so incremental scans can resume.
+string index is unchanged, avoiding revision-only bot commits. This includes
+squash merges that remove the saved revision from checkout history: later scans
+safely use full audits until a real index change records a new revision. Changes
+in string ownership still update the index even when all translations exist.
+Missing or invalid indexes are rebuilt.
 Incremental scans include files touched by intervening commits, including edits
 later reverted before a successful sync.
 
@@ -85,17 +87,22 @@ Configure **Settings → Secrets and variables → Actions** in GitHub:
 
 - Add the repository secret `TRANSLATION_API_KEY` for an OpenAI project with API billing.
 - Optionally set repository variable `TRANSLATION_MODEL`; the default is `gpt-4.1-mini`.
-- Allow the workflow's GitHub token to write repository contents so it can push
-  generated catalog commits. Branch protection can still require a maintainer to
-  apply changes when direct automation pushes are disallowed.
+- Allow the workflow's GitHub token to write contents, create pull requests and
+  dispatch workflows. Enable **Allow GitHub Actions to create and approve pull
+  requests** in the repository's Actions settings; the workflow does not approve
+  or merge its pull requests.
 
 The key is needed only when translations are missing. The workflow sends those
 new English strings/templates to OpenAI, validates the results, and commits only
 the JSON catalogs, generated Dart catalog and source index as `github-actions[bot]`.
 It checks formatting, analyzes the app and runs the full test suite before that
-commit. A normal GitHub-token push does not trigger another workflow run; the
-workflow also recognizes its own commit message to avoid recursive sync runs.
-Pushes are non-forced and fail if the source branch has advanced during translation.
+commit. Unprotected feature branches receive a non-forced catalog commit. The
+default branch and other protected branches receive a separate bot branch and
+pull request instead of a direct push. Since a GitHub-token push or pull request
+does not start other workflows automatically, the sync action explicitly
+dispatches Commit Guard and PR Title Check on the generated branch. It never
+approves or merges the PR. Source-head checks prevent publishing results for a
+branch that advanced during translation; bot commits also avoid recursive syncs.
 
 Fork pull requests receive a read-only `--check` run. They never receive the API
 secret or a write token. A failed check asks the contributor to synchronize locally

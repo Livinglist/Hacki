@@ -36,6 +36,10 @@ jobs:
     timeout-minutes: 30
     permissions:
       contents: write
+      pull-requests: write
+      # Explicit dispatch is needed because GITHUB_TOKEN-created PRs do not
+      # trigger the repository's required checks through pull_request events.
+      actions: write
     steps:
       - name: Check out the pushed commit and pinned Flutter SDK
         uses: actions/checkout@v7
@@ -100,15 +104,17 @@ jobs:
         if: steps.updates.outputs.changed == 'true'
         run: submodules/flutter/bin/flutter test --no-pub
 
-      # Translation and tests can take time: verify the branch still points to
-      # the triggering commit, then use a normal, non-forced push. A newer source
-      # commit must be synchronized by its own run, never overwritten by this one.
-      - name: Commit catalog changes without overwriting newer source commits
+      # Translation and tests can take time: verify the source branch still
+      # points to the triggering commit. Protected/default branches receive a
+      # PR; only unprotected feature branches receive a direct, non-forced push.
+      - name: Publish catalog changes without overwriting source commits
         if: steps.updates.outputs.changed == 'true'
         env:
           # The GitHub token is separate from the OpenAI translation API key.
           GH_TOKEN: ${{ github.token }}
           SYNC_BRANCH: ${{ github.ref_name }}
+          SYNC_DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          SYNC_REF_PROTECTED: ${{ github.ref_protected }}
           EXPECTED_HEAD: ${{ github.sha }}
         shell: bash
         run: |
@@ -132,7 +138,35 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m 'chore(i18n): sync translations'
-          git push origin "HEAD:refs/heads/$SYNC_BRANCH"
+          if [[ "$SYNC_BRANCH" != "$SYNC_DEFAULT_BRANCH" && "$SYNC_REF_PROTECTED" != true ]]; then
+            git push origin "HEAD:refs/heads/$SYNC_BRANCH"
+            exit 0
+          fi
+
+          # Each attempt owns a new branch, so publishing never force-pushes an
+          # existing PR or writes to a branch that requires review/status checks.
+          update_branch="chore/i18n-sync-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          git push origin "HEAD:refs/heads/$update_branch"
+          body_file="$RUNNER_TEMP/i18n-pr-body.md"
+          cat > "$body_file" <<'BODY'
+          Synchronize generated translation catalogs and their source index.
+
+          The Sync translations workflow has verified formatting, analyzed the
+          synchronized code, and run the full test suite before publishing.
+          Required commit and PR-title checks are dispatched on this branch.
+          BODY
+          pr_url=$(gh pr create --repo "$GITHUB_REPOSITORY" \
+            --base "$SYNC_BRANCH" --head "$update_branch" \
+            --title 'chore(i18n): sync translations' --body-file "$body_file")
+          pr_number="${pr_url##*/}"
+          printf 'Translation update: %s\n' "$pr_url" >> "$GITHUB_STEP_SUMMARY"
+
+          # workflow_dispatch is an allowed GITHUB_TOKEN-triggered event. Run
+          # the actual repository guards on the bot head rather than fabricating
+          # status checks or bypassing branch protection.
+          gh workflow run commit_check.yml --repo "$GITHUB_REPOSITORY" --ref "$update_branch"
+          gh workflow run pr_title_check.yml --repo "$GITHUB_REPOSITORY" --ref "$update_branch" \
+            -f pull_request_number="$pr_number"
 
   # Never provide API secrets or write credentials to code from a fork.
   # Contributors can sync locally, or a maintainer can use a trusted branch.
