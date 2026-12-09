@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "revision": "9d64e741ce754c3c89390165824da08e0be63a05",
+  "revision": "a46907d7a13208ade9e2bd89a0c73603a7f8fcae",
   "files": {
     "lib/config/constants.dart": [
       "Added to Pins.",
@@ -519,6 +519,7 @@
       "Export Favorites",
       "Favorites imported successfully.",
       "Feature Request",
+      "Filter Domains",
       "Filter Keywords",
       "Font",
       "Found a bug in Hacki",
@@ -563,6 +564,15 @@
       "Offline Mode",
       "Offline mode activated.",
       "Offline mode deactivated."
+    ],
+    "lib/screens/settings/widgets/filter_domains_dialog.dart": [
+      "Add domain",
+      "Cancel",
+      "Confirm",
+      "Enter a valid domain or website URL.",
+      "Filter Domains",
+      "Okay",
+      "Stories from these domains and their subdomains will be hidden."
     ],
     "lib/screens/settings/widgets/language_settings.dart": [
       "Language",
