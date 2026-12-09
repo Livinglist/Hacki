@@ -9,6 +9,8 @@ apply immediately, persist across launches, and reset to System with defaults.
 The app includes English, Spanish, French, German, Portuguese, Simplified Chinese,
 Japanese, Korean, Hindi and Arabic. Arabic uses right-to-left layout. Hacker News
 posts, comments, usernames, articles and URLs retain their original content.
+The random About tile phrases retain their original text and languages; the
+item-screen tips are translated.
 iOS permission prompts use localized `InfoPlist.strings` and follow the iOS app
 language. Native companion widgets and share extensions have separate UI.
 

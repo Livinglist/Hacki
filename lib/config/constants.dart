@@ -108,26 +108,20 @@ abstract class Constants {
     '(ㆆ_ㆆ)',
   ].randomlyPicked!;
 
-  static final int _magicWordIndex = List<int>.generate(
-    11,
-    (int index) => index,
-  ).randomlyPicked!;
-
-  static String get magicWord => <String>[
-    'Seek The Light'.i18n,
+  // Keep these random About phrases in their original languages.
+  static final String magicWord = <String>[
+    'Seek The Light',
     '1577712900',
     '37.83195° N, 122.47774° W',
-    '1 Corinthians 13:4–8'.i18n,
-    'Get Everybody Moving'.i18n,
-    'WALK ON WATER'.i18n,
-    'The sky has no limits'.i18n,
-    'Even when discouraged, never give up. Without dreams, '
-            'life is like death.'
-        .i18n,
-    'Enjoy it while it lasts'.i18n,
-    'There is no fear in love'.i18n,
-    'Life is too short, seize the day'.i18n,
-  ][_magicWordIndex];
+    '1 Corinthians 13:4-8',
+    'Get Everybody Moving',
+    'WALK ON WATER',
+    '天空沒有極限',
+    '''就算一刻洩氣別要捨棄 人若沒有夢這生似死''',
+    'Enjoy it while it lasts',
+    'There is no fear in love',
+    'Life is too short, carpe diem',
+  ].randomlyPicked!;
 
   static String get errorMessage => 'Something went wrong...{face}'.i18nWith(
     <String, Object>{'face': sadFace},

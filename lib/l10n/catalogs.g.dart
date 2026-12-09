@@ -10,7 +10,6 @@ translationCatalogs = <String, Map<String, String>>{
     '+ 30 days': '+ 30 يومًا',
     '+ day': '+ يوم',
     '+ week': '+ أسبوع',
-    '1 Corinthians 13:4–8': 'كورنثوس الأولى ١٣:٤–٨',
     'API': 'API',
     'ASK': 'أسئلة',
     'Abort downloading?': 'إلغاء التنزيل؟',
@@ -107,13 +106,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Editing': 'تحرير',
     'Email': 'البريد الإلكتروني',
     'End User Agreement': 'اتفاقية المستخدم النهائي',
-    'Enjoy it while it lasts': 'استمتع ما دام ذلك ممكنًا',
     'Enter a host name or an IP address.': 'أدخل اسم مضيف أو عنوان IP.',
     'Enter a port from 1 to {maxPort}.': 'أدخل منفذًا من 1 إلى {maxPort}.',
-    'Even when discouraged, never give up. Without dreams, '
-            'life is like death.':
-        'حتى عندما تشعر بالإحباط، لا تستسلم أبدًا. الحياة بلا '
-        'أحلام كالموت.',
     'Exit': 'خروج',
     'Exit offline mode?': 'الخروج من وضع عدم الاتصال؟',
     'Expand Tile for Longer Text': 'توسيع البطاقة للنصوص الطويلة',
@@ -146,7 +140,6 @@ translationCatalogs = <String, Map<String, String>>{
     'From Hacker News:': 'من Hacker News:',
     'From {date}': 'من {date}',
     'From {start} to {end}': 'من {start} إلى {end}',
-    'Get Everybody Moving': 'لنجعل الجميع يتحركون',
     'Go To Parent': 'الانتقال إلى التعليق الأب',
     'Go to Settings': 'الانتقال إلى الإعدادات',
     'Go to settings': 'الانتقال إلى الإعدادات',
@@ -204,7 +197,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Lazy': 'عند الحاجة',
     'Leading slide action': 'إجراء السحب عند البداية',
     'Left': 'اليسار',
-    'Life is too short, seize the day': 'الحياة قصيرة، اغتنم يومك',
     'Light': 'فاتح',
     'Like this app?': 'هل أعجبك التطبيق؟',
     'Link copied.': 'تم نسخ الرابط.',
@@ -350,7 +342,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Search on HN': 'البحث في HN',
     'Secondary slide action': 'إجراء السحب الثانوي',
     'See all pins': 'عرض جميع المثبتات',
-    'Seek The Light': 'ابحث عن النور',
     'Settings': 'الإعدادات',
     'Share': 'مشاركة',
     'Share as image': 'مشاركة كصورة',
@@ -433,9 +424,7 @@ translationCatalogs = <String, Map<String, String>>{
             'settings':
         'يمكن إيقاف معاينة النص في التعليقات المطوية من الإعدادات',
     'Text scale factor: {label}': 'معامل تكبير النص: {label}',
-    'The sky has no limits': 'لا حدود للسماء',
     'Theme': 'المظهر',
-    'There is no fear in love': 'لا خوف في المحبة',
     'This will not affect favorites saved in your Hacker News '
             'account.':
         'لن يؤثر هذا على المفضلة المحفوظة في حسابك على Hacker News.',
@@ -478,7 +467,6 @@ translationCatalogs = <String, Map<String, String>>{
     'View thread': 'عرض النقاش',
     'Vote canceled.': 'تم إلغاء التصويت.',
     'Vote submitted.': 'تم إرسال التصويت.',
-    'WALK ON WATER': 'امشِ على الماء',
     'Web': 'الويب',
     'Web View Bottom Sheet': 'عرض الويب في لوحة سفلية',
     'Web page not available.': 'صفحة الويب غير متاحة.',
@@ -739,7 +727,6 @@ translationCatalogs = <String, Map<String, String>>{
     '+ 30 days': '+ 30 Tage',
     '+ day': '+ Tag',
     '+ week': '+ Woche',
-    '1 Corinthians 13:4–8': '1. Korinther 13,4–8',
     'API': 'API',
     'ASK': 'FRAGEN',
     'Abort downloading?': 'Download abbrechen?',
@@ -841,15 +828,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Editing': 'Bearbeiten',
     'Email': 'E-Mail',
     'End User Agreement': 'Nutzungsvereinbarung',
-    'Enjoy it while it lasts': 'Genieße es, solange es dauert',
     'Enter a host name or an IP address.':
         'Gib einen Hostnamen oder eine IP-Adresse ein.',
     'Enter a port from 1 to {maxPort}.':
         'Gib einen Port von 1 bis {maxPort} ein.',
-    'Even when discouraged, never give up. Without dreams, '
-            'life is like death.':
-        'Gib auch bei Entmutigung niemals auf. Ohne Träume ist das '
-        'Leben wie der Tod.',
     'Exit': 'Beenden',
     'Exit offline mode?': 'Offlinemodus beenden?',
     'Expand Tile for Longer Text': 'Kachel für längeren Text erweitern',
@@ -883,7 +865,6 @@ translationCatalogs = <String, Map<String, String>>{
     'From Hacker News:': 'Von Hacker News:',
     'From {date}': 'Ab {date}',
     'From {start} to {end}': 'Von {start} bis {end}',
-    'Get Everybody Moving': 'Bring alle in Bewegung',
     'Go To Parent': 'Zum übergeordneten Beitrag',
     'Go to Settings': 'Zu den Einstellungen',
     'Go to settings': 'Zu den Einstellungen',
@@ -944,7 +925,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Lazy': 'Bei Bedarf',
     'Leading slide action': 'Vordere Wischaktion',
     'Left': 'Links',
-    'Life is too short, seize the day': 'Das Leben ist zu kurz, nutze den Tag',
     'Light': 'Hell',
     'Like this app?': 'Gefällt dir diese App?',
     'Link copied.': 'Link kopiert.',
@@ -1102,7 +1082,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Search on HN': 'Auf HN suchen',
     'Secondary slide action': 'Zweite Wischaktion',
     'See all pins': 'Alle angehefteten Beiträge anzeigen',
-    'Seek The Light': 'Suche das Licht',
     'Settings': 'Einstellungen',
     'Share': 'Teilen',
     'Share as image': 'Als Bild teilen',
@@ -1196,9 +1175,7 @@ translationCatalogs = <String, Map<String, String>>{
         'Die Textvorschau eingeklappter Kommentare lässt sich in '
         'den Einstellungen ausschalten',
     'Text scale factor: {label}': 'Textskalierung: {label}',
-    'The sky has no limits': 'Der Himmel kennt keine Grenzen',
     'Theme': 'Design',
-    'There is no fear in love': 'In der Liebe gibt es keine Angst',
     'This will not affect favorites saved in your Hacker News '
             'account.':
         'Dies hat keine Auswirkung auf die in deinem Hacker '
@@ -1243,7 +1220,6 @@ translationCatalogs = <String, Map<String, String>>{
     'View thread': 'Thread anzeigen',
     'Vote canceled.': 'Stimme zurückgenommen.',
     'Vote submitted.': 'Stimme abgegeben.',
-    'WALK ON WATER': 'GEH AUF DEM WASSER',
     'Web': 'Web',
     'Web View Bottom Sheet': 'Webansicht am unteren Rand',
     'Web page not available.': 'Webseite nicht verfügbar.',
@@ -1496,7 +1472,6 @@ translationCatalogs = <String, Map<String, String>>{
     '+ 30 days': '+ 30 days',
     '+ day': '+ day',
     '+ week': '+ week',
-    '1 Corinthians 13:4–8': '1 Corinthians 13:4–8',
     'API': 'API',
     'ASK': 'ASK',
     'Abort downloading?': 'Abort downloading?',
@@ -1595,14 +1570,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Editing': 'Editing',
     'Email': 'Email',
     'End User Agreement': 'End User Agreement',
-    'Enjoy it while it lasts': 'Enjoy it while it lasts',
     'Enter a host name or an IP address.':
         'Enter a host name or an IP address.',
     'Enter a port from 1 to {maxPort}.': 'Enter a port from 1 to {maxPort}.',
-    'Even when discouraged, never give up. Without dreams, '
-            'life is like death.':
-        'Even when discouraged, never give up. Without dreams, '
-        'life is like death.',
     'Exit': 'Exit',
     'Exit offline mode?': 'Exit offline mode?',
     'Expand Tile for Longer Text': 'Expand Tile for Longer Text',
@@ -1636,7 +1606,6 @@ translationCatalogs = <String, Map<String, String>>{
     'From Hacker News:': 'From Hacker News:',
     'From {date}': 'From {date}',
     'From {start} to {end}': 'From {start} to {end}',
-    'Get Everybody Moving': 'Get Everybody Moving',
     'Go To Parent': 'Go To Parent',
     'Go to Settings': 'Go to Settings',
     'Go to settings': 'Go to settings',
@@ -1696,7 +1665,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Lazy': 'Lazy',
     'Leading slide action': 'Leading slide action',
     'Left': 'Left',
-    'Life is too short, seize the day': 'Life is too short, seize the day',
     'Light': 'Light',
     'Like this app?': 'Like this app?',
     'Link copied.': 'Link copied.',
@@ -1843,7 +1811,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Search on HN': 'Search on HN',
     'Secondary slide action': 'Secondary slide action',
     'See all pins': 'See all pins',
-    'Seek The Light': 'Seek The Light',
     'Settings': 'Settings',
     'Share': 'Share',
     'Share as image': 'Share as image',
@@ -1926,9 +1893,7 @@ translationCatalogs = <String, Map<String, String>>{
         'Text preview on collapsed comment can be turned off in '
         'settings',
     'Text scale factor: {label}': 'Text scale factor: {label}',
-    'The sky has no limits': 'The sky has no limits',
     'Theme': 'Theme',
-    'There is no fear in love': 'There is no fear in love',
     'This will not affect favorites saved in your Hacker News '
             'account.':
         'This will not affect favorites saved in your Hacker News '
@@ -1971,7 +1936,6 @@ translationCatalogs = <String, Map<String, String>>{
     'View thread': 'View thread',
     'Vote canceled.': 'Vote canceled.',
     'Vote submitted.': 'Vote submitted.',
-    'WALK ON WATER': 'WALK ON WATER',
     'Web': 'Web',
     'Web View Bottom Sheet': 'Web View Bottom Sheet',
     'Web page not available.': 'Web page not available.',
@@ -2204,7 +2168,6 @@ translationCatalogs = <String, Map<String, String>>{
     '+ 30 days': '+ 30 días',
     '+ day': '+ día',
     '+ week': '+ semana',
-    '1 Corinthians 13:4–8': '1 Corintios 13:4–8',
     'API': 'API',
     'ASK': 'PREGUNTAS',
     'Abort downloading?': '¿Cancelar la descarga?',
@@ -2304,15 +2267,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Editing': 'Editando',
     'Email': 'Correo electrónico',
     'End User Agreement': 'Acuerdo de usuario final',
-    'Enjoy it while it lasts': 'Disfrútalo mientras dure',
     'Enter a host name or an IP address.':
         'Introduce un nombre de servidor o una dirección IP.',
     'Enter a port from 1 to {maxPort}.':
         'Introduce un puerto entre 1 y {maxPort}.',
-    'Even when discouraged, never give up. Without dreams, '
-            'life is like death.':
-        'Aunque te desanimes, nunca te rindas. Sin sueños, la vida '
-        'es como la muerte.',
     'Exit': 'Salir',
     'Exit offline mode?': '¿Salir del modo sin conexión?',
     'Expand Tile for Longer Text': 'Ampliar historias para textos largos',
@@ -2345,7 +2303,6 @@ translationCatalogs = <String, Map<String, String>>{
     'From Hacker News:': 'Desde Hacker News:',
     'From {date}': 'Desde {date}',
     'From {start} to {end}': 'Del {start} al {end}',
-    'Get Everybody Moving': 'Que todo el mundo se mueva',
     'Go To Parent': 'Ir al comentario superior',
     'Go to Settings': 'Ir a ajustes',
     'Go to settings': 'Ir a ajustes',
@@ -2405,8 +2362,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Lazy': 'Bajo demanda',
     'Leading slide action': 'Acción al deslizar al inicio',
     'Left': 'Izquierda',
-    'Life is too short, seize the day':
-        'La vida es demasiado corta, aprovecha el día',
     'Light': 'Claro',
     'Like this app?': '¿Te gusta esta aplicación?',
     'Link copied.': 'Enlace copiado.',
@@ -2559,7 +2514,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Search on HN': 'Buscar en HN',
     'Secondary slide action': 'Acción secundaria al deslizar',
     'See all pins': 'Ver todos los fijados',
-    'Seek The Light': 'Busca la luz',
     'Settings': 'Ajustes',
     'Share': 'Compartir',
     'Share as image': 'Compartir como imagen',
@@ -2648,9 +2602,7 @@ translationCatalogs = <String, Map<String, String>>{
         'Puedes desactivar en ajustes la vista previa de los '
         'comentarios contraídos',
     'Text scale factor: {label}': 'Escala del texto: {label}',
-    'The sky has no limits': 'El cielo no tiene límites',
     'Theme': 'Tema',
-    'There is no fear in love': 'En el amor no hay temor',
     'This will not affect favorites saved in your Hacker News '
             'account.':
         'Esto no afectará a los favoritos guardados en tu cuenta '
@@ -2695,7 +2647,6 @@ translationCatalogs = <String, Map<String, String>>{
     'View thread': 'Ver hilo',
     'Vote canceled.': 'Voto cancelado.',
     'Vote submitted.': 'Voto enviado.',
-    'WALK ON WATER': 'CAMINA SOBRE EL AGUA',
     'Web': 'Web',
     'Web View Bottom Sheet': 'Vista web en panel inferior',
     'Web page not available.': 'Página web no disponible.',
@@ -2942,7 +2893,6 @@ translationCatalogs = <String, Map<String, String>>{
     '+ 30 days': '+ 30 jours',
     '+ day': '+ jour',
     '+ week': '+ semaine',
-    '1 Corinthians 13:4–8': '1 Corinthiens 13:4–8',
     'API': 'API',
     'ASK': 'QUESTIONS',
     'Abort downloading?': 'Annuler le téléchargement ?',
@@ -3043,15 +2993,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Editing': 'Modification',
     'Email': 'E-mail',
     'End User Agreement': 'Contrat d’utilisation',
-    'Enjoy it while it lasts': 'Profites-en tant que cela dure',
     'Enter a host name or an IP address.':
         'Saisissez un nom d’hôte ou une adresse IP.',
     'Enter a port from 1 to {maxPort}.':
         'Saisissez un port compris entre 1 et {maxPort}.',
-    'Even when discouraged, never give up. Without dreams, '
-            'life is like death.':
-        'Même découragé, n’abandonne jamais. Sans rêves, la vie '
-        'ressemble à la mort.',
     'Exit': 'Quitter',
     'Exit offline mode?': 'Quitter le mode hors ligne ?',
     'Expand Tile for Longer Text':
@@ -3085,7 +3030,6 @@ translationCatalogs = <String, Map<String, String>>{
     'From Hacker News:': 'Depuis Hacker News :',
     'From {date}': 'Depuis le {date}',
     'From {start} to {end}': 'Du {start} au {end}',
-    'Get Everybody Moving': 'Que tout le monde bouge',
     'Go To Parent': 'Aller au parent',
     'Go to Settings': 'Aller aux paramètres',
     'Go to settings': 'Aller aux paramètres',
@@ -3147,8 +3091,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Lazy': 'À la demande',
     'Leading slide action': 'Action de glissement initiale',
     'Left': 'Gauche',
-    'Life is too short, seize the day':
-        'La vie est trop courte, profite du jour présent',
     'Light': 'Clair',
     'Like this app?': 'Vous aimez cette application ?',
     'Link copied.': 'Lien copié.',
@@ -3308,7 +3250,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Search on HN': 'Rechercher sur HN',
     'Secondary slide action': 'Action de glissement secondaire',
     'See all pins': 'Voir tous les éléments épinglés',
-    'Seek The Light': 'Cherche la lumière',
     'Settings': 'Paramètres',
     'Share': 'Partager',
     'Share as image': 'Partager en image',
@@ -3399,9 +3340,7 @@ translationCatalogs = <String, Map<String, String>>{
         'L’aperçu des commentaires repliés peut être désactivé '
         'dans les paramètres',
     'Text scale factor: {label}': 'Échelle du texte : {label}',
-    'The sky has no limits': 'Le ciel n’a pas de limites',
     'Theme': 'Thème',
-    'There is no fear in love': 'Il n’y a pas de peur dans l’amour',
     'This will not affect favorites saved in your Hacker News '
             'account.':
         'Cela n’affectera pas les favoris enregistrés dans votre '
@@ -3446,7 +3385,6 @@ translationCatalogs = <String, Map<String, String>>{
     'View thread': 'Voir le fil',
     'Vote canceled.': 'Vote annulé.',
     'Vote submitted.': 'Vote envoyé.',
-    'WALK ON WATER': 'MARCHE SUR L’EAU',
     'Web': 'Web',
     'Web View Bottom Sheet': 'Vue web dans un volet inférieur',
     'Web page not available.': 'Page web indisponible.',
@@ -3702,7 +3640,6 @@ translationCatalogs = <String, Map<String, String>>{
     '+ 30 days': '+ 30 दिन',
     '+ day': '+ दिन',
     '+ week': '+ सप्ताह',
-    '1 Corinthians 13:4–8': '1 कुरिन्थियों 13:4–8',
     'API': 'API',
     'ASK': 'सवाल',
     'Abort downloading?': 'डाउनलोड रोकें?',
@@ -3800,14 +3737,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Editing': 'संपादन',
     'Email': 'ईमेल',
     'End User Agreement': 'अंतिम उपयोगकर्ता अनुबंध',
-    'Enjoy it while it lasts': 'जब तक है, इसका आनंद लो',
     'Enter a host name or an IP address.': 'होस्ट का नाम या IP पता दर्ज करें।',
     'Enter a port from 1 to {maxPort}.':
         '1 से {maxPort} तक कोई पोर्ट दर्ज करें।',
-    'Even when discouraged, never give up. Without dreams, '
-            'life is like death.':
-        'निराश होकर भी कभी हार मत मानो। सपनों के बिना जीवन मृत्यु '
-        'जैसा है।',
     'Exit': 'बाहर निकलें',
     'Exit offline mode?': 'ऑफ़लाइन मोड से बाहर निकलें?',
     'Expand Tile for Longer Text': 'लंबे टेक्स्ट के लिए टाइल बढ़ाएँ',
@@ -3840,7 +3772,6 @@ translationCatalogs = <String, Map<String, String>>{
     'From Hacker News:': 'Hacker News से:',
     'From {date}': '{date} से',
     'From {start} to {end}': '{start} से {end} तक',
-    'Get Everybody Moving': 'सबको आगे बढ़ाओ',
     'Go To Parent': 'पिछली पोस्ट पर जाएँ',
     'Go to Settings': 'सेटिंग्स खोलें',
     'Go to settings': 'सेटिंग्स खोलें',
@@ -3899,7 +3830,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Lazy': 'ज़रूरत के अनुसार',
     'Leading slide action': 'शुरुआती स्वाइप कार्रवाई',
     'Left': 'बाएँ',
-    'Life is too short, seize the day': 'जीवन बहुत छोटा है, आज को जी लो',
     'Light': 'हल्की',
     'Like this app?': 'यह ऐप पसंद आया?',
     'Link copied.': 'लिंक कॉपी हो गया।',
@@ -4049,7 +3979,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Search on HN': 'HN पर खोजें',
     'Secondary slide action': 'दूसरी स्वाइप कार्रवाई',
     'See all pins': 'सभी पिन देखें',
-    'Seek The Light': 'प्रकाश की तलाश करो',
     'Settings': 'सेटिंग्स',
     'Share': 'साझा करें',
     'Share as image': 'तस्वीर के रूप में साझा करें',
@@ -4134,9 +4063,7 @@ translationCatalogs = <String, Map<String, String>>{
         'सेटिंग्स में समेटी गई टिप्पणी का टेक्स्ट पूर्वावलोकन बंद '
         'कर सकते हैं',
     'Text scale factor: {label}': 'टेक्स्ट का आकार: {label}',
-    'The sky has no limits': 'आसमान की कोई सीमा नहीं',
     'Theme': 'थीम',
-    'There is no fear in love': 'प्रेम में कोई भय नहीं होता',
     'This will not affect favorites saved in your Hacker News '
             'account.':
         'इससे आपके Hacker News खाते में सहेजे गए पसंदीदा प्रभावित '
@@ -4181,7 +4108,6 @@ translationCatalogs = <String, Map<String, String>>{
     'View thread': 'चर्चा देखें',
     'Vote canceled.': 'वोट रद्द किया गया।',
     'Vote submitted.': 'वोट भेजा गया।',
-    'WALK ON WATER': 'पानी पर चलो',
     'Web': 'वेब',
     'Web View Bottom Sheet': 'नीचे खिसकने वाला वेब व्यू',
     'Web page not available.': 'वेब पेज उपलब्ध नहीं है।',
@@ -4417,7 +4343,6 @@ translationCatalogs = <String, Map<String, String>>{
     '+ 30 days': '+ 30 日',
     '+ day': '+ 1 日',
     '+ week': '+ 1 週間',
-    '1 Corinthians 13:4–8': 'コリントの信徒への手紙一 13:4–8',
     'API': 'API',
     'ASK': '質問',
     'Abort downloading?': 'ダウンロードを中止しますか？',
@@ -4511,12 +4436,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Editing': '編集中',
     'Email': 'メール',
     'End User Agreement': 'エンドユーザー使用許諾契約',
-    'Enjoy it while it lasts': '続くかぎり楽しもう',
     'Enter a host name or an IP address.': 'ホスト名または IP アドレスを入力してください。',
     'Enter a port from 1 to {maxPort}.': '1 から {maxPort} までのポート番号を入力してください。',
-    'Even when discouraged, never give up. Without dreams, '
-            'life is like death.':
-        '落ち込んでも、決して諦めないで。夢のない人生は死んでいるようなもの。',
     'Exit': '解除',
     'Exit offline mode?': 'オフラインモードを解除しますか？',
     'Expand Tile for Longer Text': '長文用にタイルを拡大',
@@ -4547,7 +4468,6 @@ translationCatalogs = <String, Map<String, String>>{
     'From Hacker News:': 'Hacker News より：',
     'From {date}': '{date} 以降',
     'From {start} to {end}': '{start} から {end} まで',
-    'Get Everybody Moving': 'みんなを動かそう',
     'Go To Parent': '親に移動',
     'Go to Settings': '設定を開く',
     'Go to settings': '設定を開く',
@@ -4600,7 +4520,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Lazy': '必要に応じて取得',
     'Leading slide action': '先頭側のスワイプ操作',
     'Left': '左',
-    'Life is too short, seize the day': '人生は短い、今を生きよう',
     'Light': 'ライト',
     'Like this app?': 'このアプリを気に入りましたか？',
     'Link copied.': 'リンクをコピーしました。',
@@ -4740,7 +4659,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Search on HN': 'HN で検索',
     'Secondary slide action': '第 2 のスワイプ操作',
     'See all pins': 'ピン留めをすべて表示',
-    'Seek The Light': '光を求めて',
     'Settings': '設定',
     'Share': '共有',
     'Share as image': '画像として共有',
@@ -4811,9 +4729,7 @@ translationCatalogs = <String, Map<String, String>>{
             'settings':
         '折りたたんだコメントの文字プレビューは設定で無効にできます',
     'Text scale factor: {label}': '文字の拡大率：{label}',
-    'The sky has no limits': '空に限界はない',
     'Theme': 'テーマ',
-    'There is no fear in love': '愛に恐れはない',
     'This will not affect favorites saved in your Hacker News '
             'account.':
         'Hacker News アカウントに保存されたお気に入りには影響しません。',
@@ -4854,7 +4770,6 @@ translationCatalogs = <String, Map<String, String>>{
     'View thread': 'スレッドを表示',
     'Vote canceled.': '投票を取り消しました。',
     'Vote submitted.': '投票しました。',
-    'WALK ON WATER': '水の上を歩こう',
     'Web': 'Web',
     'Web View Bottom Sheet': 'Web ビューのボトムシート',
     'Web page not available.': 'Web ページを表示できません。',
@@ -5055,7 +4970,6 @@ translationCatalogs = <String, Map<String, String>>{
     '+ 30 days': '+ 30일',
     '+ day': '+ 하루',
     '+ week': '+ 일주일',
-    '1 Corinthians 13:4–8': '고린도전서 13:4–8',
     'API': 'API',
     'ASK': '질문',
     'Abort downloading?': '다운로드를 중단할까요?',
@@ -5149,12 +5063,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Editing': '편집 중',
     'Email': '이메일',
     'End User Agreement': '최종 사용자 이용약관',
-    'Enjoy it while it lasts': '지금 누릴 수 있을 때 즐기세요',
     'Enter a host name or an IP address.': '호스트 이름이나 IP 주소를 입력해 주세요.',
     'Enter a port from 1 to {maxPort}.': '1~{maxPort} 범위의 포트 번호를 입력해 주세요.',
-    'Even when discouraged, never give up. Without dreams, '
-            'life is like death.':
-        '잠시 낙심해도 포기하지 마세요. 꿈이 없는 삶은 죽음과 같습니다.',
     'Exit': '종료',
     'Exit offline mode?': '오프라인 모드를 종료할까요?',
     'Expand Tile for Longer Text': '긴 텍스트를 위해 타일 확장',
@@ -5185,7 +5095,6 @@ translationCatalogs = <String, Map<String, String>>{
     'From Hacker News:': 'Hacker News에서:',
     'From {date}': '{date}부터',
     'From {start} to {end}': '{start}부터 {end}까지',
-    'Get Everybody Moving': '모두를 움직이게 하자',
     'Go To Parent': '상위 댓글로 이동',
     'Go to Settings': '설정으로 이동',
     'Go to settings': '설정으로 이동',
@@ -5239,7 +5148,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Lazy': '필요할 때만',
     'Leading slide action': '시작 방향 스와이프 동작',
     'Left': '왼쪽',
-    'Life is too short, seize the day': '인생은 짧으니 오늘을 즐기세요',
     'Light': '라이트',
     'Like this app?': '앱이 마음에 드시나요?',
     'Link copied.': '링크를 복사했습니다.',
@@ -5379,7 +5287,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Search on HN': 'HN에서 검색',
     'Secondary slide action': '보조 스와이프 동작',
     'See all pins': '고정 항목 모두 보기',
-    'Seek The Light': '빛을 찾아서',
     'Settings': '설정',
     'Share': '공유',
     'Share as image': '이미지로 공유',
@@ -5453,9 +5360,7 @@ translationCatalogs = <String, Map<String, String>>{
             'settings':
         '설정에서 접힌 댓글의 텍스트 미리 보기를 끌 수 있습니다',
     'Text scale factor: {label}': '텍스트 배율: {label}',
-    'The sky has no limits': '하늘에는 한계가 없다',
     'Theme': '테마',
-    'There is no fear in love': '사랑에는 두려움이 없다',
     'This will not affect favorites saved in your Hacker News '
             'account.':
         'Hacker News 계정에 저장된 즐겨찾기에는 영향을 주지 않습니다.',
@@ -5497,7 +5402,6 @@ translationCatalogs = <String, Map<String, String>>{
     'View thread': '스레드 보기',
     'Vote canceled.': '투표를 취소했습니다.',
     'Vote submitted.': '투표했습니다.',
-    'WALK ON WATER': '물 위를 걸어라',
     'Web': '웹',
     'Web View Bottom Sheet': '웹 보기 하단 시트',
     'Web page not available.': '웹 페이지를 사용할 수 없습니다.',
@@ -5700,7 +5604,6 @@ translationCatalogs = <String, Map<String, String>>{
     '+ 30 days': '+ 30 dias',
     '+ day': '+ dia',
     '+ week': '+ semana',
-    '1 Corinthians 13:4–8': '1 Coríntios 13:4–8',
     'API': 'API',
     'ASK': 'PERGUNTAS',
     'Abort downloading?': 'Cancelar o download?',
@@ -5801,15 +5704,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Editing': 'Editando',
     'Email': 'E-mail',
     'End User Agreement': 'Contrato do usuário final',
-    'Enjoy it while it lasts': 'Aproveite enquanto durar',
     'Enter a host name or an IP address.':
         'Insira um nome de servidor ou um endereço IP.',
     'Enter a port from 1 to {maxPort}.':
         'Insira uma porta entre 1 e {maxPort}.',
-    'Even when discouraged, never give up. Without dreams, '
-            'life is like death.':
-        'Mesmo desanimado, nunca desista. Sem sonhos, a vida é '
-        'como a morte.',
     'Exit': 'Sair',
     'Exit offline mode?': 'Sair do modo offline?',
     'Expand Tile for Longer Text': 'Expandir cartão para textos longos',
@@ -5843,7 +5741,6 @@ translationCatalogs = <String, Map<String, String>>{
     'From Hacker News:': 'Do Hacker News:',
     'From {date}': 'De {date}',
     'From {start} to {end}': 'De {start} a {end}',
-    'Get Everybody Moving': 'Coloque todo mundo em movimento',
     'Go To Parent': 'Ir ao comentário pai',
     'Go to Settings': 'Ir às configurações',
     'Go to settings': 'Ir às configurações',
@@ -5904,8 +5801,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Lazy': 'Sob demanda',
     'Leading slide action': 'Ação ao deslizar no início',
     'Left': 'Esquerda',
-    'Life is too short, seize the day':
-        'A vida é curta demais, aproveite o dia',
     'Light': 'Claro',
     'Like this app?': 'Gostou deste aplicativo?',
     'Link copied.': 'Link copiado.',
@@ -6061,7 +5956,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Search on HN': 'Buscar no HN',
     'Secondary slide action': 'Ação secundária ao deslizar',
     'See all pins': 'Ver todos os itens fixados',
-    'Seek The Light': 'Busque a luz',
     'Settings': 'Configurações',
     'Share': 'Compartilhar',
     'Share as image': 'Compartilhar como imagem',
@@ -6150,9 +6044,7 @@ translationCatalogs = <String, Map<String, String>>{
         'A prévia do texto em comentários recolhidos pode ser '
         'desativada nas configurações',
     'Text scale factor: {label}': 'Escala do texto: {label}',
-    'The sky has no limits': 'O céu não tem limites',
     'Theme': 'Tema',
-    'There is no fear in love': 'No amor não há medo',
     'This will not affect favorites saved in your Hacker News '
             'account.':
         'Isso não afetará os favoritos salvos na sua conta do '
@@ -6197,7 +6089,6 @@ translationCatalogs = <String, Map<String, String>>{
     'View thread': 'Ver discussão',
     'Vote canceled.': 'Voto cancelado.',
     'Vote submitted.': 'Voto enviado.',
-    'WALK ON WATER': 'ANDE SOBRE AS ÁGUAS',
     'Web': 'Web',
     'Web View Bottom Sheet': 'Painel inferior de navegação',
     'Web page not available.': 'Página da web indisponível.',
@@ -6445,7 +6336,6 @@ translationCatalogs = <String, Map<String, String>>{
     '+ 30 days': '+ 30 天',
     '+ day': '+ 一天',
     '+ week': '+ 一周',
-    '1 Corinthians 13:4–8': '哥林多前书 13:4–8',
     'API': 'API',
     'ASK': '问答',
     'Abort downloading?': '中止下载？',
@@ -6535,12 +6425,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Editing': '编辑中',
     'Email': '电子邮件',
     'End User Agreement': '最终用户协议',
-    'Enjoy it while it lasts': '趁还拥有，尽情享受',
     'Enter a host name or an IP address.': '请输入主机名或 IP 地址。',
     'Enter a port from 1 to {maxPort}.': '请输入 1 到 {maxPort} 之间的端口号。',
-    'Even when discouraged, never give up. Without dreams, '
-            'life is like death.':
-        '就算一刻泄气也别放弃，人若没有梦想，这一生如同死去。',
     'Exit': '退出',
     'Exit offline mode?': '退出离线模式？',
     'Expand Tile for Longer Text': '扩展卡片以显示更多文字',
@@ -6570,7 +6456,6 @@ translationCatalogs = <String, Map<String, String>>{
     'From Hacker News:': '来自 Hacker News：',
     'From {date}': '从 {date} 起',
     'From {start} to {end}': '从 {start} 到 {end}',
-    'Get Everybody Moving': '让所有人动起来',
     'Go To Parent': '前往上级',
     'Go to Settings': '前往设置',
     'Go to settings': '前往设置',
@@ -6622,7 +6507,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Lazy': '按需加载',
     'Leading slide action': '前侧滑动操作',
     'Left': '左侧',
-    'Life is too short, seize the day': '人生苦短，珍惜当下',
     'Light': '浅色',
     'Like this app?': '喜欢这款应用？',
     'Link copied.': '链接已复制。',
@@ -6758,7 +6642,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Search on HN': '在 HN 上搜索',
     'Secondary slide action': '次要滑动操作',
     'See all pins': '查看所有置顶',
-    'Seek The Light': '追寻光明',
     'Settings': '设置',
     'Share': '分享',
     'Share as image': '分享为图片',
@@ -6826,9 +6709,7 @@ translationCatalogs = <String, Map<String, String>>{
             'settings':
         '可以在设置中关闭已折叠评论的文字预览',
     'Text scale factor: {label}': '文字缩放比例：{label}',
-    'The sky has no limits': '天空没有极限',
     'Theme': '主题',
-    'There is no fear in love': '爱里没有恐惧',
     'This will not affect favorites saved in your Hacker News '
             'account.':
         '这不会影响你在 Hacker News 账号中保存的收藏。',
@@ -6868,7 +6749,6 @@ translationCatalogs = <String, Map<String, String>>{
     'View thread': '查看讨论串',
     'Vote canceled.': '投票已取消。',
     'Vote submitted.': '投票已提交。',
-    'WALK ON WATER': '在水面上行走',
     'Web': '网页',
     'Web View Bottom Sheet': '底部网页面板',
     'Web page not available.': '网页不可用。',
