@@ -1,21 +1,30 @@
 name: Sync translations
 
 on:
+  # Check every branch push, including renames and deletions. The sync tool
+  # decides which app files changed and which translation keys are still used.
   push:
     branches: ['**']
+  # Fork contributions use the read-only job below; repository branches sync
+  # through their push event so two jobs do not compete to update the catalogs.
   pull_request:
     types: [opened, synchronize, reopened]
+  # Manual runs audit all app sources and can rebuild the saved source index.
   workflow_dispatch:
 
+# Keep the default token read-only. Only the trusted sync job can push changes.
 permissions:
   contents: read
 
+# A newer push supersedes an older run on the same branch. The committed
+# source revision lets the next run recover changes from a canceled/failed run.
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
   sync:
+    # Deleted branches need no work. Skip commits created by our sync bot.
     name: Synchronize changed i18n strings
     if: >-
       github.event_name != 'pull_request' &&
@@ -32,20 +41,30 @@ jobs:
         uses: actions/checkout@v7
         with:
           ref: ${{ github.sha }}
+          # The saved index can refer to an earlier commit than event.before.
+          # Full history supports scans from older indexed revisions.
           fetch-depth: 0
+          # Use the Flutter SDK version pinned by the repository's submodule.
           submodules: recursive
+          # Do not leave checkout credentials in Git configuration.
           persist-credentials: false
 
       - name: Install project dependencies
         run: submodules/flutter/bin/flutter pub get
 
+      # Scope the OpenAI secret to this step. Only missing locale entries are
+      # translated; existing translations are retained. Invalid API responses
+      # fail before catalogs are saved, preserving placeholders and plural rules.
       - name: Synchronize changed sources and translate new messages
         env:
           TRANSLATION_API_KEY: ${{ secrets.TRANSLATION_API_KEY }}
           TRANSLATION_MODEL: ${{ vars.TRANSLATION_MODEL || 'gpt-4.1-mini' }}
+          # Pass event data through environment variables, not shell source.
           SYNC_BASE: ${{ github.event.before }}
           SYNC_HEAD: ${{ github.sha }}
         shell: bash
+        # The tool resumes from its last indexed source revision. New branches
+        # have an all-zero before SHA; those and manual runs require a full audit.
         run: |
           args=(--base "$SYNC_BASE" --head "$SYNC_HEAD")
           if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch || "$SYNC_BASE" =~ ^0+$ ]]; then
@@ -53,6 +72,8 @@ jobs:
           fi
           submodules/flutter/bin/dart run tool/sync_i18n.dart "${args[@]}"
 
+      # Stage only generated translation outputs and their source checkpoint.
+      # Skip bot commits when these outputs are already synchronized.
       - name: Check whether generated files changed
         id: updates
         shell: bash
@@ -64,6 +85,8 @@ jobs:
             echo 'changed=true' >> "$GITHUB_OUTPUT"
           fi
 
+      # Validate the generated working tree before publishing it. GitHub-token
+      # pushes do not start another workflow, so all checks run here first.
       - name: Verify formatting
         if: steps.updates.outputs.changed == 'true'
         run: submodules/flutter/bin/dart format --output=none --set-exit-if-changed lib test integration_test tool
@@ -76,9 +99,13 @@ jobs:
         if: steps.updates.outputs.changed == 'true'
         run: submodules/flutter/bin/flutter test --no-pub
 
+      # Translation and tests can take time: verify the branch still points to
+      # the triggering commit, then use a normal, non-forced push. A newer source
+      # commit must be synchronized by its own run, never overwritten by this one.
       - name: Commit catalog changes without overwriting newer source commits
         if: steps.updates.outputs.changed == 'true'
         env:
+          # The GitHub token is separate from the OpenAI translation API key.
           GH_TOKEN: ${{ github.token }}
           SYNC_BRANCH: ${{ github.ref_name }}
           EXPECTED_HEAD: ${{ github.sha }}
@@ -106,6 +133,8 @@ jobs:
           git commit -m 'chore(i18n): sync translations'
           git push origin "HEAD:refs/heads/$SYNC_BRANCH"
 
+  # Never provide API secrets or write credentials to code from a fork.
+  # Contributors can sync locally, or a maintainer can use a trusted branch.
   check-fork:
     name: Check translation keys in fork changes
     if: >-
@@ -127,6 +156,8 @@ jobs:
       - name: Install project dependencies
         run: submodules/flutter/bin/flutter pub get
 
+      # --check reports missing/stale catalog entries without API calls or
+      # file changes; it fails with instructions for synchronizing the sources.
       - name: Check changed i18n strings without API access
         env:
           SYNC_BASE: ${{ github.event.pull_request.base.sha }}
