@@ -153,7 +153,7 @@ class MainView extends StatelessWidget {
                                     )
                                   else if (DateUtils.isMidnight)
                                     Text(
-                                      'Time for bed',
+                                      'Time for bed'.i18n,
                                       style: TextStyle(
                                         color: Theme.of(context).hintColor,
                                         fontSize: TextDimens.pt10,
@@ -163,7 +163,12 @@ class MainView extends StatelessWidget {
                                     )
                                   else if (DateUtils.isTodayAnniversary)
                                     Text(
-                                      '''Hacki turns ${DateUtils.yearsSinceFirstCommit} today!''',
+                                      'Hacki turns {years} today!'.i18nWith(
+                                        <String, Object>{
+                                          'years':
+                                              DateUtils.yearsSinceFirstCommit,
+                                        },
+                                      ),
                                       style: TextStyle(
                                         color: Theme.of(context).hintColor,
                                         fontSize: TextDimens.pt10,
@@ -321,7 +326,7 @@ class MainView extends StatelessWidget {
             },
           );
         },
-        label: 'Log in',
+        label: 'Log in'.i18n,
       );
     }
   }
@@ -367,7 +372,7 @@ class MainView extends StatelessWidget {
             },
           );
         },
-        label: 'Log in',
+        label: 'Log in'.i18n,
       );
     }
   }
@@ -449,10 +454,10 @@ class MainView extends StatelessWidget {
     final bool isFav = favCubit.state.favIds.contains(item.id);
     if (isFav) {
       favCubit.removeFav(item.id);
-      context.showSnackBar(content: 'Removed from favorites.');
+      context.showSnackBar(content: 'Removed from favorites.'.i18n);
     } else {
       favCubit.addFav(item.id);
-      context.showSnackBar(content: 'Added to favorites.');
+      context.showSnackBar(content: 'Added to favorites.'.i18n);
     }
     HapticFeedbackUtils.success();
   }
@@ -471,17 +476,24 @@ class MainView extends StatelessWidget {
                   .fontSize
                   .fontSize;
               return AlertDialog(
-                title: Text('About $username'),
+                title: Text(
+                  'About {username}'.i18nWith(<String, Object>{
+                    'username': username,
+                  }),
+                ),
                 content: state.status == Status.inProgress
                     ? const SizedBox(
                         height: Dimens.pt40,
                         child: Center(child: CustomCircularProgressIndicator()),
                       )
                     : state.user.about.isEmpty
-                    ? const Row(
+                    ? Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: <Widget>[
-                          Text('empty', style: TextStyle(color: Palette.grey)),
+                          Text(
+                            'empty'.i18n,
+                            style: const TextStyle(color: Palette.grey),
+                          ),
                         ],
                       )
                     : SelectableLinkify(
@@ -496,7 +508,7 @@ class MainView extends StatelessWidget {
                         semanticsLabel: state.user.about,
                       ),
                 actions: <Widget>[
-                  TextButton(onPressed: context.pop, child: const Text('Okay')),
+                  TextButton(onPressed: context.pop, child: Text('Okay'.i18n)),
                 ],
               );
             },
@@ -552,8 +564,13 @@ class _ParentItemSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final Item item = state.item;
     return Semantics(
-      label:
-          '''Posted by ${item.by} ${item.timeAgo}, ${item.title}. ${item.text}''',
+      label: 'Posted by {author} {time}, {title}. {text}'
+          .i18nWith(<String, Object>{
+            'author': item.by,
+            'time': item.timeAgo,
+            'title': item.title,
+            'text': item.text,
+          }),
       child: Column(
         children: <Widget>[
           if (!splitViewEnabled)
@@ -649,7 +666,7 @@ class _ParentItemSection extends StatelessWidget {
                                     HapticFeedbackUtils.selection();
                                     if (context.mounted) {
                                       context.showSnackBar(
-                                        content: 'Link copied.',
+                                        content: 'Link copied.'.i18n,
                                       );
                                     }
                                   });
@@ -738,7 +755,7 @@ class _ParentItemSection extends StatelessWidget {
             Center(
               child: TextButton(
                 onPressed: () => context.read<CommentsCubit>().loadAll(item),
-                child: const Text('View all comments'),
+                child: Text('View all comments'.i18n),
               ),
             ),
             const Divider(height: Dimens.zero),
@@ -750,7 +767,12 @@ class _ParentItemSection extends StatelessWidget {
                   if (item is Story) ...<Widget>[
                     const SizedBox(width: Dimens.pt12),
                     Text(
-                      '''${item.score} karma, ${item.descendants} cmt${item.descendants > 1 ? 's' : ''}''',
+                      '{score} karma, {count, plural, one{{count} '
+                              'comment} other{{count} comments}}'
+                          .i18nWith(<String, Object>{
+                            'score': item.score,
+                            'count': item.descendants,
+                          }),
                       style: Theme.of(context).textTheme.labelLarge,
                       textScaler: MediaQuery.of(context).clampedTextScaler,
                     ),
@@ -774,7 +796,7 @@ class _ParentItemSection extends StatelessWidget {
                                   ),
                                 )
                               : Text(
-                                  'View Parent',
+                                  'View Parent'.i18n,
                                   style: Theme.of(context).textTheme.labelLarge
                                       ?.copyWith(
                                         color: Theme.of(
@@ -804,7 +826,7 @@ class _ParentItemSection extends StatelessWidget {
                                   ),
                                 )
                               : Text(
-                                  'View Root',
+                                  'View Root'.i18n,
                                   style: Theme.of(context).textTheme.labelLarge
                                       ?.copyWith(
                                         color: Theme.of(
@@ -841,8 +863,11 @@ class _ParentItemSection extends StatelessWidget {
           if (state.comments.isEmpty &&
               state.status == CommentsStatus.allLoaded) ...<Widget>[
             const SizedBox(height: 240),
-            const Center(
-              child: Text('Nothing yet', style: TextStyle(color: Palette.grey)),
+            Center(
+              child: Text(
+                'Nothing yet'.i18n,
+                style: const TextStyle(color: Palette.grey),
+              ),
             ),
             SizedBox(height: MediaQuery.of(context).size.height - 240),
           ],

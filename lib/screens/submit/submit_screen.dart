@@ -38,7 +38,7 @@ class _SubmitScreenState extends State<SubmitScreen> with ItemActionMixin {
         if (state.status == Status.success) {
           context.pop();
           HapticFeedbackUtils.light();
-          showSnackBar(content: 'Post submitted.');
+          showSnackBar(content: 'Post submitted.'.i18n);
         } else if (state.status == Status.failure) {
           showErrorSnackBar();
         }
@@ -67,17 +67,17 @@ class _SubmitScreenState extends State<SubmitScreen> with ItemActionMixin {
                   barrierDismissible: false,
                   builder: (BuildContext context) {
                     return AlertDialog(
-                      title: const Text('Quit editing?'),
+                      title: Text('Quit editing?'.i18n),
                       actions: <Widget>[
                         TextButton(
                           onPressed: () => context.pop(false),
-                          child: const Text('Cancel'),
+                          child: Text('Cancel'.i18n),
                         ),
                         TextButton(
                           onPressed: () => context.pop(true),
-                          child: const Text(
-                            'Yes',
-                            style: TextStyle(color: Palette.red),
+                          child: Text(
+                            'Yes'.i18n,
+                            style: const TextStyle(color: Palette.red),
                           ),
                         ),
                       ],
@@ -91,7 +91,7 @@ class _SubmitScreenState extends State<SubmitScreen> with ItemActionMixin {
               },
             ),
             title: Text(
-              'Submit',
+              'Submit'.i18n,
               style: TextStyle(color: Theme.of(context).colorScheme.onSurface),
             ),
             actions: <Widget>[
@@ -122,17 +122,17 @@ class _SubmitScreenState extends State<SubmitScreen> with ItemActionMixin {
                       barrierDismissible: false,
                       builder: (BuildContext context) {
                         return AlertDialog(
-                          title: const Text('Submit?'),
+                          title: Text('Submit?'.i18n),
                           actions: <Widget>[
                             TextButton(
                               onPressed: () => context.pop(false),
-                              child: const Text('Cancel'),
+                              child: Text('Cancel'.i18n),
                             ),
                             TextButton(
                               onPressed: () => context.pop(true),
-                              child: const Text(
-                                'Yes',
-                                style: TextStyle(color: Palette.red),
+                              child: Text(
+                                'Yes'.i18n,
+                                style: const TextStyle(color: Palette.red),
                               ),
                             ),
                           ],
@@ -161,7 +161,7 @@ class _SubmitScreenState extends State<SubmitScreen> with ItemActionMixin {
                   cursorColor: Theme.of(context).colorScheme.primary,
                   autocorrect: false,
                   maxLength: 80,
-                  decoration: const InputDecoration(hintText: 'Title'),
+                  decoration: InputDecoration(hintText: 'Title'.i18n),
                   onChanged: context.read<SubmitCubit>().onTitleChanged,
                 ),
               ),
@@ -172,13 +172,13 @@ class _SubmitScreenState extends State<SubmitScreen> with ItemActionMixin {
                   controller: urlEditingController,
                   cursorColor: Theme.of(context).colorScheme.primary,
                   autocorrect: false,
-                  decoration: const InputDecoration(hintText: 'Url'),
+                  decoration: InputDecoration(hintText: 'Url'.i18n),
                   onChanged: context.read<SubmitCubit>().onUrlChanged,
                 ),
               ),
-              const Padding(
-                padding: EdgeInsets.symmetric(vertical: Dimens.pt12),
-                child: Center(child: Text('or')),
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: Dimens.pt12),
+                child: Center(child: Text('or'.i18n)),
               ),
               Expanded(
                 child: Padding(
@@ -188,8 +188,8 @@ class _SubmitScreenState extends State<SubmitScreen> with ItemActionMixin {
                     controller: textEditingController,
                     cursorColor: Theme.of(context).colorScheme.primary,
                     maxLines: 200,
-                    decoration: const InputDecoration(
-                      hintText: 'Text',
+                    decoration: InputDecoration(
+                      hintText: 'Text'.i18n,
                       enabledBorder: .none,
                       disabledBorder: .none,
                       errorBorder: .none,

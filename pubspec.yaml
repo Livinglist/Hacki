@@ -26,6 +26,8 @@ dependencies:
   file_picker: ^13.4.1
   flutter:
     sdk: flutter
+  flutter_localizations:
+    sdk: flutter
   flutter_bloc: ^9.1.2
   flutter_cache_manager: ^3.5.0
   flutter_email_sender: ^11.2.0
@@ -93,6 +95,7 @@ dependencies:
   workmanager: ^0.10.10
 
 dev_dependencies:
+  analyzer: ^13.3.0
   bloc_test: ^10.0.1
   flutter_driver:
     sdk: flutter

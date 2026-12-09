@@ -1,3 +1,4 @@
+import 'package:hacki/l10n/l10n.dart';
 import 'package:hacki/screens/search/widgets/date_time_range_filter_chip.dart';
 import 'package:hacki/screens/widgets/widgets.dart' show CustomChip;
 import 'package:material_ui/material_ui.dart';
@@ -11,17 +12,20 @@ class DateTimeShortcutChip extends StatelessWidget {
     required this.onDateTimeRangeUpdated,
     required this.startDate,
     required this.endDate,
-    required this.label,
+    required String label,
     required Calculator calculator,
     super.key,
-  }) : _calculator = calculator;
+  }) : _label = label,
+       _shortcut = null,
+       _calculator = calculator;
 
   DateTimeShortcutChip.dayBefore({
     required this.onDateTimeRangeUpdated,
     required this.startDate,
     required this.endDate,
     super.key,
-  }) : label = '- day',
+  }) : _label = null,
+       _shortcut = 0,
        _calculator = ((DateTime date) =>
            date.subtract(const Duration(hours: 24)));
 
@@ -30,7 +34,8 @@ class DateTimeShortcutChip extends StatelessWidget {
     required this.startDate,
     required this.endDate,
     super.key,
-  }) : label = '+ day',
+  }) : _label = null,
+       _shortcut = 1,
        _calculator = ((DateTime date) => date.add(const Duration(hours: 24)));
 
   DateTimeShortcutChip.weekBefore({
@@ -38,7 +43,8 @@ class DateTimeShortcutChip extends StatelessWidget {
     required this.startDate,
     required this.endDate,
     super.key,
-  }) : label = '- week',
+  }) : _label = null,
+       _shortcut = 2,
        _calculator = ((DateTime date) =>
            date.subtract(const Duration(days: 7)));
 
@@ -47,7 +53,8 @@ class DateTimeShortcutChip extends StatelessWidget {
     required this.startDate,
     required this.endDate,
     super.key,
-  }) : label = '+ week',
+  }) : _label = null,
+       _shortcut = 3,
        _calculator = ((DateTime date) => date.add(const Duration(days: 7)));
 
   DateTimeShortcutChip.monthBefore({
@@ -55,7 +62,8 @@ class DateTimeShortcutChip extends StatelessWidget {
     required this.startDate,
     required this.endDate,
     super.key,
-  }) : label = '- 30 days',
+  }) : _label = null,
+       _shortcut = 4,
        _calculator = ((DateTime date) =>
            date.subtract(const Duration(days: 30)));
 
@@ -64,7 +72,8 @@ class DateTimeShortcutChip extends StatelessWidget {
     required this.startDate,
     required this.endDate,
     super.key,
-  }) : label = '+ 30 days',
+  }) : _label = null,
+       _shortcut = 5,
        _calculator = ((DateTime date) => date.add(const Duration(days: 30)));
 
   DateTimeShortcutChip.yearAfter({
@@ -72,7 +81,8 @@ class DateTimeShortcutChip extends StatelessWidget {
     required this.startDate,
     required this.endDate,
     super.key,
-  }) : label = '+ 1 year',
+  }) : _label = null,
+       _shortcut = 6,
        _calculator = ((DateTime date) => date.add(const Duration(days: 365)));
 
   DateTimeShortcutChip.yearBefore({
@@ -80,14 +90,28 @@ class DateTimeShortcutChip extends StatelessWidget {
     required this.startDate,
     required this.endDate,
     super.key,
-  }) : label = '- 1 year',
+  }) : _label = null,
+       _shortcut = 7,
        _calculator = ((DateTime date) =>
            date.subtract(const Duration(days: 365)));
 
   final void Function(DateTime, DateTime) onDateTimeRangeUpdated;
   final DateTime? startDate;
   final DateTime? endDate;
-  final String label;
+  final String? _label;
+  final int? _shortcut;
+
+  String _localizedLabel(BuildContext context) => switch (_shortcut) {
+    0 => '− day'.i18n,
+    1 => '+ day'.i18n,
+    2 => '− week'.i18n,
+    3 => '+ week'.i18n,
+    4 => '− 30 days'.i18n,
+    5 => '+ 30 days'.i18n,
+    6 => '+ 1 year'.i18n,
+    7 => '− 1 year'.i18n,
+    _ => _label ?? '',
+  };
   final Calculator _calculator;
 
   @override
@@ -100,7 +124,7 @@ class DateTimeShortcutChip extends StatelessWidget {
         onDateTimeRangeUpdated(updatedStartDate, updatedEndDate);
       },
       selected: false,
-      label: label,
+      label: _localizedLabel(context),
     );
   }
 }

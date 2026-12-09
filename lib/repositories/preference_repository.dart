@@ -34,6 +34,23 @@ class PreferenceRepository with Loggable {
   final Future<SharedPreferences> _prefs;
   final FlutterSecureStorage _secureStorage;
 
+  /// Selects the first language without changing an existing saved choice.
+  ///
+  /// Older versions write the tour marker on the first home screen and may
+  /// retain other app preferences. Read this before current startup writes
+  /// defaults, then persist even System mode so later launches are unambiguous.
+  Future<String> initializeLanguagePreference({
+    required String preferenceKey,
+  }) async {
+    final SharedPreferences prefs = await _prefs;
+    final String? saved = prefs.getString(preferenceKey);
+    if (saved != null) return saved;
+
+    final String initialLanguage = prefs.getKeys().isEmpty ? '' : 'en';
+    await prefs.setString(preferenceKey, initialLanguage);
+    return initialLanguage;
+  }
+
   Future<bool> get loggedIn async => await username != null;
 
   Future<String?> get username async => _secureStorage.read(key: _usernameKey);

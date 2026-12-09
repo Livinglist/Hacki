@@ -55,20 +55,37 @@ abstract class Constants {
   static const String androidUserAgent =
       'Mozilla/5.0 (Linux; Android 16) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.7680.178 Mobile Safari/537.36';
 
-  static String get tips => <String>[
-    'Swipe right on story title to vote or share',
-    'Long press on story title to copy its article URL',
-    'Long press on any link in comment or story to copy',
-    'Long press and select text in comment to search on HN',
-    'Text preview on collapsed comment can be turned off in settings',
-    'Use lazy fetching to fetch only the root level comments',
-    'Turn on True Dark Mode in settings to use black background',
-    'Download stories in settings to read stories offline',
-    'Open any Hacker News links in Hacki via the system share menu',
-    '''Swipe right on a comment and tap the dots icon to search for the poster within the thread or across HN''',
-    '''Disabling `Mark Read Stories` in settings will clear your existing read history''',
-    "What's beyond the universe?",
-  ].randomlyPicked!;
+  static String get tips => tipAt(null);
+
+  static String tipAt(int? index) {
+    final List<String> tips = <String>[
+      'Swipe right on story title to vote or share'.i18n,
+      'Long press on story title to copy its article URL'.i18n,
+      'Long press on any link in comment or story to copy'.i18n,
+      'Long press and select text in comment to search on HN'.i18n,
+      'Text preview on collapsed comment can be turned off '
+              'in settings'
+          .i18n,
+      'Use lazy fetching to fetch only the root level '
+              'comments'
+          .i18n,
+      'Turn on True Dark Mode in settings to use black '
+              'background'
+          .i18n,
+      'Download stories in settings to read stories offline'.i18n,
+      'Open any Hacker News links in Hacki via the system '
+              'share menu'
+          .i18n,
+      'Swipe right on a comment and tap the dots icon to '
+              'search for the poster within the thread or across HN'
+          .i18n,
+      'Disabling `Mark Read Stories` in settings will '
+              'clear your existing read history'
+          .i18n,
+      "What's beyond the universe?".i18n,
+    ];
+    return index == null ? tips.randomlyPicked! : tips[index];
+  }
 
   static final String happyFace = <String>[
     '(๑•̀ㅂ•́)و✧',
@@ -91,6 +108,7 @@ abstract class Constants {
     '(ㆆ_ㆆ)',
   ].randomlyPicked!;
 
+  // Keep these random About phrases in their original languages.
   static final String magicWord = <String>[
     'Seek The Light',
     '1577712900',
@@ -105,9 +123,16 @@ abstract class Constants {
     'Life is too short, carpe diem',
   ].randomlyPicked!;
 
-  static final String errorMessage = 'Something went wrong...$sadFace';
-  static final String loginErrorMessage =
-      '''Failed to log in $sadFace, this could happen if your account requires a CAPTCHA, please try logging in inside a browser to see if this is the case, if so, you may try logging in here again later after CAPTCHA is no longer needed.''';
+  static String get errorMessage => 'Something went wrong...{face}'.i18nWith(
+    <String, Object>{'face': sadFace},
+  );
+  static String get loginErrorMessage =>
+      'Failed to log in {face}, this could happen if '
+              'your account requires a CAPTCHA, please try '
+              'logging in inside a browser to see if this is '
+              'the case, if so, you may try logging in here '
+              'again later after CAPTCHA is no longer needed.'
+          .i18nWith(<String, Object>{'face': sadFace});
 
   static String favicon(String url, {int size = 32}) {
     final Uri uri = Uri.parse(url);
@@ -151,15 +176,15 @@ abstract class HeroTags {
 }
 
 abstract class SnackBarMessages {
-  static const String storyPinned = 'Added to Pins.';
-  static const String storyUnpinned = 'Removed from Pins.';
+  static String get storyPinned => 'Added to Pins.'.i18n;
+  static String get storyUnpinned => 'Removed from Pins.'.i18n;
 
-  static const String notLoggedInNoVoting =
-      '''Not logged in, no voting! (;｀O´)o''';
-  static const String noVotingOnYourOwnComment =
-      '''No voting on your own post! (;｀O´)o''';
-  static const String karmalyBroke =
-      '''You can't downvote because you are karmaly broke.''';
-  static const String voteSubmitted = 'Vote submitted.';
-  static const String voteCanceled = 'Vote canceled.';
+  static String get notLoggedInNoVoting =>
+      'Not logged in, no voting! (;｀O´)o'.i18n;
+  static String get noVotingOnYourOwnComment =>
+      'No voting on your own post! (;｀O´)o'.i18n;
+  static String get karmalyBroke =>
+      "You can't downvote because you are karmaly broke.".i18n;
+  static String get voteSubmitted => 'Vote submitted.'.i18n;
+  static String get voteCanceled => 'Vote canceled.'.i18n;
 }

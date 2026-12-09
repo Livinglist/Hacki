@@ -6,6 +6,7 @@ import 'package:hacki/blocs/auth/auth_bloc.dart';
 import 'package:hacki/config/constants.dart';
 import 'package:hacki/cubits/cubits.dart';
 import 'package:hacki/extensions/context_extension.dart';
+import 'package:hacki/l10n/l10n.dart';
 import 'package:hacki/models/models.dart';
 import 'package:hacki/screens/widgets/widgets.dart';
 import 'package:hacki/styles/styles.dart';
@@ -36,7 +37,7 @@ class InThreadSearchIconButton extends StatelessWidget {
           feature: DiscoverableFeature.searchInThread,
           contentLocation: ContentLocation.below,
           child: IconButton(
-            tooltip: 'Search in thread',
+            tooltip: 'Search in thread'.i18n,
             icon: Icon(
               Icons.search,
               color: Theme.of(context).colorScheme.onSurface,
@@ -142,8 +143,13 @@ class _InThreadSearchViewState extends State<_InThreadSearchView> {
                         cursorColor: Theme.of(context).colorScheme.primary,
                         autocorrect: false,
                         decoration: InputDecoration(
-                          hintText: 'Search in this thread',
-                          suffixText: '${state.matchedComments.length} results',
+                          hintText: 'Search in this thread'.i18n,
+                          suffixText:
+                              '{count, plural, one{{count} result} '
+                                      'other{{count} results}}'
+                                  .i18nWith(<String, Object>{
+                                    'count': state.matchedComments.length,
+                                  }),
                         ),
                         onChanged: (String text) => debouncer.run(
                           () => widget.commentsCubit.search(
@@ -174,7 +180,7 @@ class _InThreadSearchViewState extends State<_InThreadSearchView> {
                     const SizedBox(width: Dimens.pt12),
                     CustomChip(
                       selected: state.inThreadSearchAuthor == state.item.by,
-                      label: 'by OP',
+                      label: 'by OP'.i18n,
                       onSelected: (bool value) {
                         if (value) {
                           widget.commentsCubit.search(
@@ -195,7 +201,7 @@ class _InThreadSearchViewState extends State<_InThreadSearchView> {
                       CustomChip(
                         selected:
                             state.inThreadSearchAuthor == authState.username,
-                        label: 'by me',
+                        label: 'by me'.i18n,
                         onSelected: (bool value) {
                           if (value) {
                             widget.commentsCubit.search(
@@ -216,7 +222,7 @@ class _InThreadSearchViewState extends State<_InThreadSearchView> {
                       const SizedBox(width: Dimens.pt12),
                       CustomChip(
                         selected: state.isNewInSearchSelected,
-                        label: 'new',
+                        label: 'new'.i18n,
                         onSelected: (bool value) {
                           if (value) {
                             widget.commentsCubit.search(
@@ -237,7 +243,7 @@ class _InThreadSearchViewState extends State<_InThreadSearchView> {
                     const SizedBox(width: Dimens.pt12),
                     CustomChip(
                       selected: false,
-                      label: 'clear',
+                      label: 'Clear'.i18n,
                       onSelected: (_) {
                         HapticFeedbackUtils.selection();
                         if (textEditingController.text.isNotEmpty) {
@@ -261,7 +267,7 @@ class _InThreadSearchViewState extends State<_InThreadSearchView> {
                         height: Dimens.pt200,
                         child: Center(
                           child: Text(
-                            'Nothing found...',
+                            'Nothing found...'.i18n,
                             style: TextStyle(
                               color: Theme.of(context).disabledColor,
                             ),

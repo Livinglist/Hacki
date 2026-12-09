@@ -161,7 +161,12 @@ class _StoriesListViewState extends State<StoriesListView>
                             ),
                           ),
                           child: Text(
-                            '''Load Page ${(state.currentPageByType[widget.storyType] ?? 0) + 1}''',
+                            'Load Page {page}'.i18nWith(<String, Object>{
+                              'page':
+                                  (state.currentPageByType[widget.storyType] ??
+                                      0) +
+                                  1,
+                            }),
                           ),
                         ),
                       ),
@@ -202,7 +207,7 @@ class _StoriesListViewState extends State<StoriesListView>
                               ),
                             if (!preferenceState.isRichStoryTileEnabled)
                               Text(
-                                'Pin',
+                                'Pin'.i18n,
                                 style: TextStyle(
                                   fontFamily: Theme.of(
                                     context,
@@ -227,7 +232,7 @@ class _StoriesListViewState extends State<StoriesListView>
                               const Icon(Icons.more_horiz, size: Dimens.pt24),
                             if (!preferenceState.isRichStoryTileEnabled)
                               Text(
-                                'More',
+                                'More'.i18n,
                                 style: TextStyle(
                                   fontFamily: Theme.of(
                                     context,
@@ -337,7 +342,7 @@ class _StoriesListViewState extends State<StoriesListView>
         storiesBloc.add(StoryRead(story: story));
       }
     } else {
-      context.showSnackBar(content: 'Read story marking is disabled.');
+      context.showSnackBar(content: 'Read story marking is disabled.'.i18n);
     }
   }
 

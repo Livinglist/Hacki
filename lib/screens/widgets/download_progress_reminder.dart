@@ -186,7 +186,12 @@ class _DownloadProgressReminderState extends State<DownloadProgressReminder>
                           child: Material(
                             color: Palette.transparent,
                             child: Text(
-                              '''Downloading stories ($storiesDownloaded/$storiesToBeDownloaded)''',
+                              'Downloading stories '
+                                      '({downloaded}/{total})'
+                                  .i18nWith(<String, Object>{
+                                    'downloaded': storiesDownloaded,
+                                    'total': storiesToBeDownloaded,
+                                  }),
                               style: TextStyle(
                                 color: Theme.of(context).colorScheme.onPrimary,
                                 fontSize: TextDimens.pt12,

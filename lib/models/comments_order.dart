@@ -1,11 +1,15 @@
+import 'package:hacki/l10n/l10n.dart';
+
 enum CommentsOrder {
-  natural('Natural'),
-  newestFirst('Newest first'),
-  oldestFirst('Oldest first');
+  natural,
+  newestFirst,
+  oldestFirst;
 
-  const CommentsOrder(this.description);
-
-  final String description;
+  String get description => switch (this) {
+    natural => 'Natural'.i18n,
+    newestFirst => 'Newest first'.i18n,
+    oldestFirst => 'Oldest first'.i18n,
+  };
 
   @override
   String toString() => description;

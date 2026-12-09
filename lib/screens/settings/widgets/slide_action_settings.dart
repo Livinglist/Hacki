@@ -95,7 +95,7 @@ class SlideActionSettings extends StatelessWidget {
                                   ),
                                   SizedBoxes.pt4,
                                   IconButton(
-                                    tooltip: 'Customize item actions',
+                                    tooltip: 'Customize item actions'.i18n,
                                     color: Theme.of(
                                       context,
                                     ).colorScheme.primary,
@@ -139,17 +139,17 @@ class SlideActionSettings extends StatelessWidget {
                     mainAxisAlignment: .center,
                     children: <Widget>[
                       SizedBoxes.pt16,
-                      const Column(
+                      Column(
                         mainAxisSize: .min,
                         crossAxisAlignment: CrossAxisAlignment.start,
-                        children: <Widget>[Text('Leading slide action')],
+                        children: <Widget>[Text('Leading slide action'.i18n)],
                       ),
                       Expanded(
                         child: Center(
                           heightFactor: 1,
                           child: IconButton(
                             icon: const Icon(Icons.swap_horiz),
-                            tooltip: 'Swap leading and trailing panes',
+                            tooltip: 'Swap leading and trailing panes'.i18n,
                             constraints: const BoxConstraints.tightFor(
                               width: Dimens.pt48,
                               height: Dimens.pt48,
@@ -166,10 +166,10 @@ class SlideActionSettings extends StatelessWidget {
                           ),
                         ),
                       ),
-                      const Column(
+                      Column(
                         mainAxisSize: .min,
                         crossAxisAlignment: CrossAxisAlignment.start,
-                        children: <Widget>[Text('Trailing slide action')],
+                        children: <Widget>[Text('Trailing slide action'.i18n)],
                       ),
                       SizedBoxes.pt16,
                     ],

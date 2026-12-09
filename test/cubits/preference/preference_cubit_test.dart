@@ -29,6 +29,84 @@ void main() {
     return cubit;
   }
 
+  group('initial language migration', () {
+    test('a fresh install stays on System after later launches', () async {
+      final PreferenceCubit fresh = await loadCubit();
+      expect(fresh.state.languageCode, isEmpty);
+      final SharedPreferences prefs = await SharedPreferences.getInstance();
+      expect(prefs.containsKey(const LanguagePreference().key), isTrue);
+      expect(prefs.getString(const LanguagePreference().key), isEmpty);
+
+      // Normal first-home startup persists this only after language migration.
+      await prefs.setBool('tour', true);
+      expect((await loadCubit()).state.languageCode, isEmpty);
+    });
+
+    for (final bool completed in <bool>[true, false]) {
+      test(
+        'an existing tour marker ($completed) defaults to English',
+        () async {
+          SharedPreferences.setMockInitialValues(<String, Object>{
+            'tour': completed,
+          });
+          expect((await loadCubit()).state.languageCode, 'en');
+          expect((await loadCubit()).state.languageCode, 'en');
+        },
+      );
+    }
+
+    test('existing settings also identify an older installation', () async {
+      SharedPreferences.setMockInitialValues(<String, Object>{
+        const SkipButtonsPreference().key: false,
+      });
+      final PreferenceCubit legacy = await loadCubit();
+      expect(legacy.state.languageCode, 'en');
+      expect(legacy.state.areSkipButtonsEnabled, isFalse);
+    });
+
+    for (final String saved in <String>['', 'fr', 'en']) {
+      test('preserves a saved language choice "$saved"', () async {
+        SharedPreferences.setMockInitialValues(<String, Object>{
+          'tour': true,
+          const LanguagePreference().key: saved,
+        });
+        expect((await loadCubit()).state.languageCode, saved);
+      });
+    }
+
+    test(
+      'upgraded users can select System and keep it after restart',
+      () async {
+        SharedPreferences.setMockInitialValues(<String, Object>{'tour': true});
+        final PreferenceCubit legacy = await loadCubit();
+        expect(legacy.state.languageCode, 'en');
+        legacy.update(const LanguagePreference());
+        expect((await loadCubit()).state.languageCode, isEmpty);
+      },
+    );
+
+    test(
+      'startup language is present before asynchronous loading completes',
+      () async {
+        SharedPreferences.setMockInitialValues(<String, Object>{'tour': true});
+        final PreferenceRepository repository = PreferenceRepository();
+        final String language = await repository.initializeLanguagePreference(
+          preferenceKey: const LanguagePreference().key,
+        );
+        final PreferenceCubit cubit = PreferenceCubit(
+          preferenceRepository: repository,
+          initialLanguageCode: language,
+        );
+        addTearDown(cubit.close);
+        expect(cubit.state.languageCode, 'en');
+        await cubit.stream.firstWhere(
+          (PreferenceState state) => state.status == Status.success,
+        );
+        expect(cubit.state.languageCode, 'en');
+      },
+    );
+  });
+
   test('persists order and visibility across preference reloads', () async {
     final PreferenceCubit original = await loadCubit();
     final List<ItemMenuAction> order = ItemMenuAction.values.reversed.toList();

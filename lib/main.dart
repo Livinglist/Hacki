@@ -17,6 +17,9 @@ import 'package:hacki/config/locator.dart';
 import 'package:hacki/config/paths.dart';
 import 'package:hacki/config/router.dart';
 import 'package:hacki/cubits/cubits.dart';
+import 'package:hacki/l10n/l10n.dart';
+import 'package:hacki/models/preference.dart';
+import 'package:hacki/repositories/preference_repository.dart';
 import 'package:hacki/screens/widgets/widgets.dart';
 import 'package:hacki/services/fetcher.dart';
 import 'package:hacki/styles/styles.dart';
@@ -51,7 +54,7 @@ Future<void> main({bool testing = false}) async {
 
   WidgetsFlutterBinding.ensureInitialized();
 
-  await initializeDateFormatting(Platform.localeName);
+  await initializeDateFormatting();
 
   isTesting = testing;
 
@@ -65,6 +68,14 @@ Future<void> main({bool testing = false}) async {
   HydratedBloc.storage = storage;
 
   await setUpLocator();
+
+  // Migrate before any app widget can persist fresh-install defaults.
+  final String initialLanguageCode = await locator
+      .get<PreferenceRepository>()
+      .initializeLanguagePreference(
+        preferenceKey: const LanguagePreference().key,
+      );
+  L10n.languageCode = initialLanguageCode;
 
   EquatableConfig.stringify = true;
 
@@ -128,13 +139,23 @@ Future<void> main({bool testing = false}) async {
 
   VisibilityDetectorController.instance.updateInterval = AppDurations.ms200;
 
-  runApp(HackiApp(savedThemeMode: savedThemeMode));
+  runApp(
+    HackiApp(
+      savedThemeMode: savedThemeMode,
+      initialLanguageCode: initialLanguageCode,
+    ),
+  );
 }
 
 class HackiApp extends StatelessWidget {
-  const HackiApp({super.key, this.savedThemeMode});
+  const HackiApp({
+    super.key,
+    this.savedThemeMode,
+    this.initialLanguageCode = '',
+  });
 
   final AdaptiveThemeMode? savedThemeMode;
+  final String initialLanguageCode;
 
   @override
   Widget build(BuildContext context) {
@@ -145,7 +166,8 @@ class HackiApp extends StatelessWidget {
         ),
         BlocProvider<PreferenceCubit>(
           lazy: false,
-          create: (BuildContext context) => PreferenceCubit(),
+          create: (BuildContext context) =>
+              PreferenceCubit(initialLanguageCode: initialLanguageCode),
         ),
         BlocProvider<FilterCubit>(
           lazy: false,
@@ -246,6 +268,7 @@ class HackiApp extends StatelessWidget {
           HapticFeedbackUtils.enabled = state.isHapticFeedbackEnabled;
         },
         buildWhen: (PreferenceState previous, PreferenceState current) =>
+            previous.languageCode != current.languageCode ||
             previous.appColor != current.appColor ||
             previous.font != current.font ||
             previous.textScaleFactor != current.textScaleFactor ||
@@ -255,6 +278,7 @@ class HackiApp extends StatelessWidget {
                 current.isHackerNewsThemeEnabled ||
             previous.isDevModeEnabled != current.isDevModeEnabled,
         builder: (BuildContext context, PreferenceState state) {
+          L10n.languageCode = state.languageCode;
           return AdaptiveTheme(
             light: ThemeData(
               primaryColor: state.appColor,
@@ -337,6 +361,12 @@ class HackiApp extends StatelessWidget {
                                         ),
                                   child: MaterialApp.router(
                                     title: 'Hacki',
+                                    locale: L10n.localeForLanguageCode(
+                                      state.languageCode,
+                                    ),
+                                    supportedLocales: L10n.supportedLocales,
+                                    localizationsDelegates:
+                                        L10n.localizationsDelegates,
                                     debugShowCheckedModeBanner: false,
                                     darkTheme: state.isHackerNewsThemeEnabled
                                         ? HackerNewsDarkTheme.theme
@@ -352,37 +382,16 @@ class HackiApp extends StatelessWidget {
                                                 state.isTrueDarkModeEnabled,
                                           ),
                                     routerConfig: router,
-                                    builder: state.isDevModeEnabled
-                                        ? (
-                                            BuildContext context,
-                                            Widget? child,
-                                          ) => Stack(
-                                            children: <Widget>[
-                                              Positioned.fill(child: child!),
-                                              DraggableFloatingButton(
-                                                onTap: () {
-                                                  final bool isOnLogsScreen =
-                                                      router.state.fullPath
-                                                          ?.contains(
-                                                            Paths.logs.landing,
-                                                          ) ??
-                                                      false;
-                                                  if (!isOnLogsScreen) {
-                                                    router.push(
-                                                      Paths.logs.landing,
-                                                    );
-                                                  }
-                                                },
-                                                child: Icon(
-                                                  Icons.bug_report,
-                                                  color: Theme.of(context)
-                                                      .colorScheme
-                                                      .onPrimaryContainer,
-                                                ),
-                                              ),
-                                            ],
-                                          )
-                                        : null,
+                                    builder:
+                                        (BuildContext context, Widget? child) =>
+                                            LocaleListener(
+                                              child: state.isDevModeEnabled
+                                                  ? _buildDevOverlay(
+                                                      context,
+                                                      child!,
+                                                    )
+                                                  : child!,
+                                            ),
                                   ),
                                 ),
                               );
@@ -396,4 +405,21 @@ class HackiApp extends StatelessWidget {
       ),
     );
   }
+
+  static Widget _buildDevOverlay(BuildContext context, Widget child) => Stack(
+    children: <Widget>[
+      Positioned.fill(child: child),
+      DraggableFloatingButton(
+        onTap: () {
+          final bool isOnLogsScreen =
+              router.state.fullPath?.contains(Paths.logs.landing) ?? false;
+          if (!isOnLogsScreen) router.push(Paths.logs.landing);
+        },
+        child: Icon(
+          Icons.bug_report,
+          color: Theme.of(context).colorScheme.onPrimaryContainer,
+        ),
+      ),
+    ],
+  );
 }

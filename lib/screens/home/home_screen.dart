@@ -176,7 +176,11 @@ class _HomeScreenState extends State<HomeScreen>
                               ? ListTile(
                                   leading: const Icon(Icons.push_pin),
                                   title: Text(
-                                    '''${pinState.pinnedItems.length} Pin${pinState.pinnedItems.length > 1 ? 's' : ''}''',
+                                    '{count, plural, one{{count} '
+                                            'Pin} other{{count} Pins}}'
+                                        .i18nWith(<String, Object>{
+                                          'count': pinState.pinnedItems.length,
+                                        }),
                                   ),
                                   trailing: const Icon(Icons.chevron_right),
                                   onTap: () {
@@ -229,14 +233,14 @@ class _HomeScreenState extends State<HomeScreen>
         context: context,
         barrierDismissible: false,
         builder: (BuildContext context) => AlertDialog(
-          title: const Text('Welcome to Hacki!'),
-          content: const Text('Take a quick tour to see what Hacki can do?'),
+          title: Text('Welcome to Hacki!'.i18n),
+          content: Text('Take a quick tour to see what Hacki can do?'.i18n),
           actions: <Widget>[
             TextButton(
               onPressed: () {
                 context.pop();
               },
-              child: const Text('No'),
+              child: Text('No'.i18n),
             ),
             TextButton(
               onPressed: () {
@@ -251,7 +255,7 @@ class _HomeScreenState extends State<HomeScreen>
                   DiscoverableFeature.jumpDownButton.featureId,
                 });
               },
-              child: const Text('Yes'),
+              child: Text('Yes'.i18n),
             ),
           ],
         ),

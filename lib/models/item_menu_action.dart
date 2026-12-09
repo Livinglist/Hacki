@@ -1,26 +1,40 @@
 import 'dart:convert';
 
 import 'package:flutter_feather_icons/flutter_feather_icons.dart';
+import 'package:hacki/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart' show IconData, Icons;
 
 /// Names are persisted, so keep them stable when changing labels or icons.
 enum ItemMenuAction {
-  viewProfile('View Profile', icon: Icons.account_circle),
-  searchOnHackerNews('Search on HN', icon: Icons.search),
-  searchInThread('Search in thread', icon: Icons.manage_search),
-  reply('Reply', icon: Icons.message),
-  upvote('Upvote', icon: Icons.thumb_up_off_alt_outlined),
-  downvote('Downvote', icon: Icons.thumb_down_off_alt_outlined),
-  favorite('Favorite', icon: Icons.favorite_border),
-  share('Share', icon: FeatherIcons.share),
-  flag('Flag', icon: Icons.local_police),
-  block('Block', icon: Icons.visibility_off),
-  viewInSeparateThread('View In Separate Thread', icon: Icons.list),
-  viewInBrowser('View in Browser', icon: Icons.open_in_browser);
+  viewProfile(icon: Icons.account_circle),
+  searchOnHackerNews(icon: Icons.search),
+  searchInThread(icon: Icons.manage_search),
+  reply(icon: Icons.message),
+  upvote(icon: Icons.thumb_up_off_alt_outlined),
+  downvote(icon: Icons.thumb_down_off_alt_outlined),
+  favorite(icon: Icons.favorite_border),
+  share(icon: FeatherIcons.share),
+  flag(icon: Icons.local_police),
+  block(icon: Icons.visibility_off),
+  viewInSeparateThread(icon: Icons.list),
+  viewInBrowser(icon: Icons.open_in_browser);
 
-  const ItemMenuAction(this.description, {required this.icon});
+  const ItemMenuAction({required this.icon});
 
-  final String description;
+  String get description => switch (this) {
+    viewProfile => 'View Profile'.i18n,
+    searchOnHackerNews => 'Search on HN'.i18n,
+    searchInThread => 'Search in thread'.i18n,
+    reply => 'Reply'.i18n,
+    upvote => 'Upvote'.i18n,
+    downvote => 'Downvote'.i18n,
+    favorite => 'Favorite'.i18n,
+    share => 'Share'.i18n,
+    flag => 'Flag'.i18n,
+    block => 'Block'.i18n,
+    viewInSeparateThread => 'View In Separate Thread'.i18n,
+    viewInBrowser => 'View in Browser'.i18n,
+  };
   final IconData icon;
 }
 

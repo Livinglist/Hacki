@@ -31,7 +31,9 @@ class _PollViewState extends State<PollView> with ItemActionMixin {
                 children: <Widget>[
                   const SizedBox(width: Dimens.pt24),
                   Text(
-                    'Total votes: ${state.totalVotes}',
+                    'Total votes: {count}'.i18nWith(<String, Object>{
+                      'count': state.totalVotes,
+                    }),
                     style: const TextStyle(fontSize: TextDimens.pt14),
                   ),
                 ],
@@ -66,7 +68,7 @@ class _PollViewState extends State<PollView> with ItemActionMixin {
                           content: SnackBarMessages.notLoggedInNoVoting,
                           persist: false,
                           action: onLoginTapped,
-                          label: 'Log in',
+                          label: 'Log in'.i18n,
                         );
                       } else if (voteState.status ==
                           VoteStatus.failureBeHumble) {
@@ -103,7 +105,11 @@ class _PollViewState extends State<PollView> with ItemActionMixin {
                                 children: <Widget>[
                                   Text(option.text),
                                   Text(
-                                    '''${option.score} vote${option.score > 1 ? 's' : ''}''',
+                                    '{count, plural, one{{count} '
+                                            'vote} other{{count} votes}}'
+                                        .i18nWith(<String, Object>{
+                                          'count': option.score,
+                                        }),
                                     style: const TextStyle(
                                       color: Palette.grey,
                                       fontSize: TextDimens.pt12,

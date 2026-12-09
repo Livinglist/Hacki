@@ -49,7 +49,7 @@ class FavoritesScreen extends StatelessWidget {
                       onError: (AppException e) =>
                           context.showErrorSnackBar(e.message),
                       onSuccess: () =>
-                          context.showSnackBar(content: '''Sync completed.'''),
+                          context.showSnackBar(content: 'Sync completed.'.i18n),
                     ),
                     child: status == Status.inProgress
                         ? const SizedBox(
@@ -59,7 +59,7 @@ class FavoritesScreen extends StatelessWidget {
                               strokeWidth: Dimens.pt2,
                             ),
                           )
-                        : const Text('Sync from Hacker News'),
+                        : Text('Sync from Hacker News'.i18n),
                   );
                 },
               ),
@@ -68,13 +68,13 @@ class FavoritesScreen extends StatelessWidget {
                 const SizedBox(width: Dimens.pt12),
                 CustomChip(
                   selected: favState.isDisplayingStories,
-                  label: 'Story',
+                  label: 'Story'.i18n,
                   onSelected: (_) => context.read<FavCubit>().switchTab(),
                 ),
                 const SizedBox(width: Dimens.pt12),
                 CustomChip(
                   selected: !favState.isDisplayingStories,
-                  label: 'Comment',
+                  label: 'Comment'.i18n,
                   onSelected: (_) => context.read<FavCubit>().switchTab(),
                 ),
               ],
@@ -86,11 +86,13 @@ class FavoritesScreen extends StatelessWidget {
           return Column(
             children: <Widget>[
               header() ?? const SizedBox.shrink(),
-              const CenteredMessageView(
+              CenteredMessageView(
                 content:
-                    'Your favorite stories will show up here.'
-                    '\nThey will be synced to your Hacker '
-                    'News account if you are logged in.',
+                    'Your favorite stories will show up '
+                            'here.\nThey will be synced to your '
+                            'Hacker News account if you are logged '
+                            'in.'
+                        .i18n,
               ),
             ],
           );
@@ -99,7 +101,7 @@ class FavoritesScreen extends StatelessWidget {
             return Column(
               children: <Widget>[
                 header() ?? const SizedBox.shrink(),
-                const CenteredMessageView(content: 'No favorite story.'),
+                CenteredMessageView(content: 'No favorite story.'.i18n),
               ],
             );
           } else if (!favState.isDisplayingStories &&
@@ -107,7 +109,7 @@ class FavoritesScreen extends StatelessWidget {
             return Column(
               children: <Widget>[
                 header() ?? const SizedBox.shrink(),
-                const CenteredMessageView(content: 'No favorite comment.'),
+                CenteredMessageView(content: 'No favorite comment.'.i18n),
               ],
             );
           }

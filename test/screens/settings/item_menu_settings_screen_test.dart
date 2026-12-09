@@ -31,6 +31,11 @@ void main() {
     when(() => repository.getInt(any())).thenAnswer((_) async => null);
     when(() => repository.getDouble(any())).thenAnswer((_) async => null);
     when(() => repository.getString(any())).thenAnswer((_) async => null);
+    when(
+      () => repository.initializeLanguagePreference(
+        preferenceKey: any(named: 'preferenceKey'),
+      ),
+    ).thenAnswer((_) async => '');
     cubit = PreferenceCubit(preferenceRepository: repository);
     await cubit.stream.firstWhere(
       (PreferenceState state) => state.status == Status.success,

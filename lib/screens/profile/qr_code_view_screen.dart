@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:hacki/l10n/l10n.dart';
 import 'package:hacki/styles/styles.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:qr_flutter/qr_flutter.dart';
@@ -38,10 +39,13 @@ class QrCodeViewScreen extends StatelessWidget {
               size: min(600, screenWidth),
             ),
           ),
-          const Padding(
-            padding: EdgeInsets.symmetric(horizontal: Dimens.pt24),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: Dimens.pt24),
             child: Text(
-              '''Scan this QR code using Hacki on the other device by tapping on Import Favorites on Settings screen.''',
+              'Scan this QR code using Hacki on the other '
+                      'device by tapping on Import Favorites on '
+                      'Settings screen.'
+                  .i18n,
               textAlign: TextAlign.center,
             ),
           ),

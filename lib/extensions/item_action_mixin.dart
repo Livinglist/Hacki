@@ -112,11 +112,11 @@ mixin ItemActionMixin<T extends StatefulWidget> on State<T> {
     final bool isFav = favCubit.state.favIds.contains(item.id);
     if (isFav) {
       favCubit.removeFav(item.id);
-      showSnackBar(content: 'Removed from favorites.');
+      showSnackBar(content: 'Removed from favorites.'.i18n);
       HapticFeedbackUtils.success();
     } else {
       favCubit.addFav(item.id);
-      showSnackBar(content: 'Added to favorites.');
+      showSnackBar(content: 'Added to favorites.'.i18n);
       HapticFeedbackUtils.success();
     }
   }
@@ -132,18 +132,18 @@ mixin ItemActionMixin<T extends StatefulWidget> on State<T> {
             children: <Widget>[
               ListTile(
                 onTap: () => context.pop('image'),
-                title: const Text('Share as image'),
+                title: Text('Share as image'.i18n),
               ),
               if (item.url.isNotEmpty)
                 ListTile(
                   onTap: () => context.pop(item.url),
-                  title: const Text('Link to article'),
+                  title: Text('Link to article'.i18n),
                 ),
               ListTile(
                 onTap: () => context.pop(
                   '${Constants.hackerNewsItemLinkPrefix}${item.id}',
                 ),
-                title: const Text('Link to HN'),
+                title: Text('Link to HN'.i18n),
               ),
             ],
           ),
@@ -168,19 +168,21 @@ mixin ItemActionMixin<T extends StatefulWidget> on State<T> {
       context: context,
       builder: (BuildContext context) {
         return AlertDialog(
-          title: const Text('Flag this comment?'),
+          title: Text('Flag this comment?'.i18n),
           content: Text(
-            'Flag this comment posted by ${item.by}?',
+            'Flag this comment posted by {author}?'.i18nWith(<String, Object>{
+              'author': item.by,
+            }),
             style: const TextStyle(color: Palette.grey),
           ),
           actions: <Widget>[
             TextButton(
               onPressed: () => context.pop(false),
-              child: const Text('Cancel'),
+              child: Text('Cancel'.i18n),
             ),
             TextButton(
               onPressed: () => context.pop(true),
-              child: const Text('Yes'),
+              child: Text('Yes'.i18n),
             ),
           ],
         );
@@ -188,7 +190,7 @@ mixin ItemActionMixin<T extends StatefulWidget> on State<T> {
     ).then((bool? yesTapped) {
       if (mounted && (yesTapped ?? false)) {
         context.read<AuthBloc>().add(AuthFlag(item: item));
-        showSnackBar(content: 'Comment flagged!');
+        showSnackBar(content: 'Comment flagged!'.i18n);
         HapticFeedbackUtils.success();
       }
     });
@@ -199,21 +201,27 @@ mixin ItemActionMixin<T extends StatefulWidget> on State<T> {
       context: context,
       builder: (BuildContext context) {
         return AlertDialog(
-          title: Text('${isBlocked ? 'Unblock' : 'Block'} this user?'),
+          title: Text(
+            isBlocked ? 'Unblock this user?'.i18n : 'Block this user?'.i18n,
+          ),
           content: Text(
-            'Do you want to ${isBlocked ? 'unblock' : 'block'} ${item.by}'
-            ' and ${isBlocked ? 'display' : 'hide'} '
-            'comments posted by this user?',
+            isBlocked
+                ? 'Do you want to unblock {author} and display '
+                          'comments posted by this user?'
+                      .i18nWith(<String, Object>{'author': item.by})
+                : 'Do you want to block {author} and hide comments '
+                          'posted by this user?'
+                      .i18nWith(<String, Object>{'author': item.by}),
             style: const TextStyle(color: Palette.grey),
           ),
           actions: <Widget>[
             TextButton(
               onPressed: () => context.pop(false),
-              child: const Text('Cancel'),
+              child: Text('Cancel'.i18n),
             ),
             TextButton(
               onPressed: () => context.pop(true),
-              child: const Text('Yes'),
+              child: Text('Yes'.i18n),
             ),
           ],
         );
@@ -228,7 +236,9 @@ mixin ItemActionMixin<T extends StatefulWidget> on State<T> {
           context.read<BlocklistCubit>().addToBlocklist(item.by);
         }
 
-        showSnackBar(content: 'User ${isBlocked ? 'unblocked' : 'blocked'}!');
+        showSnackBar(
+          content: isBlocked ? 'User unblocked!'.i18n : 'User blocked!'.i18n,
+        );
         HapticFeedbackUtils.success();
       }
     });

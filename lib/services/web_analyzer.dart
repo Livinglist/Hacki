@@ -311,7 +311,7 @@ ${info.toJson()}
       final String? commentText = await _fetchInfoFromStory(ids);
       shouldRetry = commentText == null;
       description = commentText.isNullOrEmpty
-          ? 'no comment yet'
+          ? 'no comment yet'.i18n
           : (commentText ?? '');
     } else {
       shouldRetry = false;

@@ -92,10 +92,12 @@ class _ProfileScreenState extends State<ProfileScreen>
                             if ((!authState.isLoggedIn ||
                                     submittedState.submittedItems.isEmpty) &&
                                 submittedState.status != Status.inProgress) {
-                              return const CenteredMessageView(
+                              return CenteredMessageView(
                                 content:
-                                    'Your past comments and stories will '
-                                    'show up here.',
+                                    'Your past comments '
+                                            'and stories will show '
+                                            'up here.'
+                                        .i18n,
                               );
                             }
 
@@ -170,10 +172,12 @@ class _ProfileScreenState extends State<ProfileScreen>
                   child: Visibility(
                     visible: pageType == PageType.notification,
                     child: notificationState.comments.isEmpty
-                        ? const CenteredMessageView(
+                        ? CenteredMessageView(
                             content:
-                                'New replies to your comments or stories '
-                                'will show up here.',
+                                'New replies to your '
+                                        'comments or stories will '
+                                        'show up here.'
+                                    .i18n,
                           )
                         : InboxView(
                             refreshController: refreshControllerNotification,
@@ -236,15 +240,18 @@ class _ProfileScreenState extends State<ProfileScreen>
                           const SizedBox(width: Dimens.pt12),
                           if (authState.isLoggedIn) ...<Widget>[
                             CustomChip(
-                              label: 'Submit',
+                              label: 'Submit'.i18n,
                               selected: false,
                               onSelected: (bool val) {
                                 if (authState.isLoggedIn) {
                                   context.push(Paths.item.submit);
                                 } else {
                                   showSnackBar(
-                                    content: 'You need to log in first.',
-                                    label: 'Log in',
+                                    content:
+                                        'You need to log in '
+                                                'first.'
+                                            .i18n,
+                                    label: 'Log in'.i18n,
                                     action: onLoginTapped,
                                   );
                                 }
@@ -252,8 +259,10 @@ class _ProfileScreenState extends State<ProfileScreen>
                             ),
                             const SizedBox(width: Dimens.pt12),
                             CustomChip(
-                              label:
-                                  '''Inbox : ${notificationState.unreadCommentsIds.length}''',
+                              label: 'Inbox: {count}'.i18nWith(<String, Object>{
+                                'count':
+                                    notificationState.unreadCommentsIds.length,
+                              }),
                               selected: pageType == PageType.notification,
                               onSelected: (bool val) {
                                 if (val) {
@@ -266,7 +275,7 @@ class _ProfileScreenState extends State<ProfileScreen>
                             const SizedBox(width: Dimens.pt12),
                           ],
                           CustomChip(
-                            label: 'Favorite',
+                            label: 'Favorite'.i18n,
                             selected: pageType == PageType.fav,
                             onSelected: (bool val) {
                               if (val) {
@@ -278,7 +287,7 @@ class _ProfileScreenState extends State<ProfileScreen>
                           ),
                           const SizedBox(width: Dimens.pt12),
                           CustomChip(
-                            label: 'History',
+                            label: 'History'.i18n,
                             selected: pageType == PageType.history,
                             onSelected: (bool val) {
                               if (val) {
@@ -291,7 +300,7 @@ class _ProfileScreenState extends State<ProfileScreen>
                           const SizedBox(width: Dimens.pt12),
                           if (authState.isLoggedIn) ...<Widget>[
                             CustomChip(
-                              label: 'Submitted',
+                              label: 'Submitted'.i18n,
                               selected: pageType == PageType.submitted,
                               onSelected: (bool val) {
                                 if (val) {
@@ -304,7 +313,7 @@ class _ProfileScreenState extends State<ProfileScreen>
                             const SizedBox(width: Dimens.pt12),
                           ],
                           CustomChip(
-                            label: 'Search',
+                            label: 'Search'.i18n,
                             selected: pageType == PageType.search,
                             onSelected: (bool val) {
                               if (val) {
@@ -316,7 +325,7 @@ class _ProfileScreenState extends State<ProfileScreen>
                           ),
                           const SizedBox(width: Dimens.pt12),
                           CustomChip(
-                            label: 'Settings',
+                            label: 'Settings'.i18n,
                             selected: pageType == PageType.settings,
                             onSelected: (bool val) {
                               if (val) {

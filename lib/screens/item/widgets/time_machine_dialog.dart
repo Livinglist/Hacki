@@ -44,7 +44,7 @@ class TimeMachineDialog extends StatelessWidget {
                     children: <Widget>[
                       const SizedBox(width: Dimens.pt12),
                       Text(
-                        'Ancestors:',
+                        'Ancestors:'.i18n,
                         style: TextTheme.of(context).titleMedium,
                       ),
                       const Spacer(),

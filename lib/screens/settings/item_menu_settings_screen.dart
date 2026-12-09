@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hacki/cubits/cubits.dart';
+import 'package:hacki/l10n/l10n.dart';
 import 'package:hacki/models/models.dart';
 import 'package:hacki/screens/settings/widgets/item_menu_preview.dart';
 import 'package:hacki/styles/styles.dart';
@@ -34,10 +35,10 @@ class ItemMenuSettingsScreen extends StatelessWidget {
             : Theme.of(context).canvasColor,
         forceMaterialTransparency: isInBottomSheet,
         leading: isInBottomSheet ? const CloseButton() : null,
-        title: const Text('Item Actions'),
+        title: Text('Item Actions'.i18n),
         actions: <Widget>[
           IconButton(
-            tooltip: 'Reset item actions',
+            tooltip: 'Reset item actions'.i18n,
             icon: const Icon(Icons.restore),
             onPressed: () {
               HapticFeedbackUtils.selection();
@@ -57,7 +58,7 @@ class ItemMenuSettingsScreen extends StatelessWidget {
                 child: Center(
                   child: ElevatedButton(
                     onPressed: () => _showPreview(context),
-                    child: const Text('Preview'),
+                    child: Text('Preview'.i18n),
                   ),
                 ),
               ),
@@ -104,7 +105,9 @@ class ItemMenuSettingsScreen extends StatelessWidget {
                       ReorderableDelayedDragStartListener(
                         index: index,
                         child: Semantics(
-                          label: 'Reorder ${action.description}',
+                          label: 'Reorder {action}'.i18nWith(<String, Object>{
+                            'action': action.description,
+                          }),
                           child: Container(
                             width: Dimens.pt48,
                             height: Dimens.pt48,

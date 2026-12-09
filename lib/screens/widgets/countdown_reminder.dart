@@ -127,7 +127,7 @@ class _CountDownReminderState extends State<CountdownReminder>
                         child: Row(
                           children: <Widget>[
                             Text(
-                              'Pick up where you left off',
+                              'Pick up where you left off'.i18n,
                               style: TextStyle(
                                 color: Theme.of(context).colorScheme.onPrimary,
                                 fontSize: TextDimens.pt12,

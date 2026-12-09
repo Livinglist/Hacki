@@ -109,9 +109,12 @@ class _ReplyBoxState extends State<ReplyBox> with ItemActionMixin {
                               ),
                               child: Text(
                                 replyingTo == null
-                                    ? 'Editing'
-                                    : 'Replying to '
-                                          '${replyingTo.by}',
+                                    ? 'Editing'.i18n
+                                    : 'Replying to {author}'.i18nWith(
+                                        <String, Object>{
+                                          'author': replyingTo.by,
+                                        },
+                                      ),
                                 style: const TextStyle(color: Palette.grey),
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
@@ -127,7 +130,7 @@ class _ReplyBoxState extends State<ReplyBox> with ItemActionMixin {
                                       : NumSwitch.off,
                                   duration: AppDurations.ms300,
                                   child: IconButton(
-                                    key: const Key('quote'),
+                                    key: Key('quote'.i18n),
                                     icon: Icon(
                                       FeatherIcons.code,
                                       color: Theme.of(
@@ -139,7 +142,7 @@ class _ReplyBoxState extends State<ReplyBox> with ItemActionMixin {
                                   ),
                                 ),
                               IconButton(
-                                key: const Key('expand'),
+                                key: Key('expand'.i18n),
                                 icon: Icon(
                                   expanded
                                       ? FeatherIcons.minimize2
@@ -155,7 +158,7 @@ class _ReplyBoxState extends State<ReplyBox> with ItemActionMixin {
                               ),
                             ],
                             IconButton(
-                              key: const Key('close'),
+                              key: Key('close'.i18n),
                               icon: Icon(
                                 Icons.close,
                                 color: Theme.of(context).colorScheme.primary,
@@ -173,28 +176,29 @@ class _ReplyBoxState extends State<ReplyBox> with ItemActionMixin {
                                   showDialog<void>(
                                     context: context,
                                     barrierDismissible: false,
-                                    builder: (BuildContext context) =>
-                                        AlertDialog(
-                                          title: const Text('Abort editing?'),
-                                          actions: <Widget>[
-                                            TextButton(
-                                              onPressed: context.pop,
-                                              child: const Text(
-                                                'No',
-                                                style: TextStyle(
-                                                  color: Palette.red,
-                                                ),
+                                    builder: (BuildContext context) {
+                                      return AlertDialog(
+                                        title: Text('Abort editing?'.i18n),
+                                        actions: <Widget>[
+                                          TextButton(
+                                            onPressed: context.pop,
+                                            child: Text(
+                                              'No'.i18n,
+                                              style: const TextStyle(
+                                                color: Palette.red,
                                               ),
                                             ),
-                                            TextButton(
-                                              onPressed: () {
-                                                context.pop();
-                                                onCloseTapped();
-                                              },
-                                              child: const Text('Yes'),
-                                            ),
-                                          ],
-                                        ),
+                                          ),
+                                          TextButton(
+                                            onPressed: () {
+                                              context.pop();
+                                              onCloseTapped();
+                                            },
+                                            child: Text('Yes'.i18n),
+                                          ),
+                                        ],
+                                      );
+                                    },
                                   );
                                 } else {
                                   onCloseTapped();
@@ -219,7 +223,7 @@ class _ReplyBoxState extends State<ReplyBox> with ItemActionMixin {
                             )
                           else
                             IconButton(
-                              key: const Key('send'),
+                              key: Key('send'.i18n),
                               icon: Icon(
                                 Icons.send,
                                 color: Theme.of(context).colorScheme.primary,
@@ -284,7 +288,7 @@ class _ReplyBoxState extends State<ReplyBox> with ItemActionMixin {
 
     showDialog<void>(
       context: context,
-      builder: (_) {
+      builder: (BuildContext context) {
         return AlertDialog(
           insetPadding: const EdgeInsets.symmetric(
             horizontal: Dimens.pt12,
@@ -311,9 +315,9 @@ class _ReplyBoxState extends State<ReplyBox> with ItemActionMixin {
                       ),
                       const Spacer(),
                       TextButton(
-                        child: const Text(
-                          'View thread',
-                          style: TextStyle(fontSize: TextDimens.pt14),
+                        child: Text(
+                          'View thread'.i18n,
+                          style: const TextStyle(fontSize: TextDimens.pt14),
                         ),
                         onPressed: () {
                           HapticFeedbackUtils.light();
@@ -330,9 +334,9 @@ class _ReplyBoxState extends State<ReplyBox> with ItemActionMixin {
                         },
                       ),
                       TextButton(
-                        child: const Text(
-                          'Copy all',
-                          style: TextStyle(fontSize: TextDimens.pt14),
+                        child: Text(
+                          'Copy all'.i18n,
+                          style: const TextStyle(fontSize: TextDimens.pt14),
                         ),
                         onPressed: () => Clipboard.setData(
                           ClipboardData(text: replyingTo.text),

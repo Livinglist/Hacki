@@ -16,16 +16,16 @@ class EnterOfflineModeListTile extends StatelessWidget {
         return SwitchListTile(
           value: state.isOfflineReading,
           activeThumbColor: Theme.of(context).colorScheme.primary,
-          title: const Text('Offline Mode'),
+          title: Text('Offline Mode'.i18n),
           onChanged: (bool value) {
             HapticFeedbackUtils.light();
             context.read<StoriesBloc>().add(
               value ? StoriesEnterOfflineMode() : StoriesExitOfflineMode(),
             );
             if (value) {
-              context.showSnackBar(content: 'Offline mode activated.');
+              context.showSnackBar(content: 'Offline mode activated.'.i18n);
             } else {
-              context.showSnackBar(content: 'Offline mode deactivated.');
+              context.showSnackBar(content: 'Offline mode deactivated.'.i18n);
             }
           },
         );

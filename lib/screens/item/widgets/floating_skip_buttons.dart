@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hacki/config/constants.dart';
 import 'package:hacki/cubits/cubits.dart';
 import 'package:hacki/extensions/context_extension.dart';
+import 'package:hacki/l10n/l10n.dart';
 import 'package:hacki/models/discoverable_feature.dart';
 import 'package:hacki/screens/widgets/widgets.dart';
 import 'package:hacki/styles/styles.dart';
@@ -129,7 +130,7 @@ class FloatingSkipButtons extends StatelessWidget {
                       HapticFeedbackUtils.selection();
                       context.read<CommentsCubit>().scrollToNextRoot(
                         onError: () => context.showSnackBar(
-                          content: '''No more root level comment below.''',
+                          content: 'No more root level comment below.'.i18n,
                         ),
                       );
                     },
@@ -257,7 +258,7 @@ class _BackButton extends StatelessWidget {
       builder: (BuildContext context, bool canNavigateBack) {
         return _NavigationHistoryButton(
           icon: Icons.turn_left,
-          tooltip: 'Back to previous position',
+          tooltip: 'Back to previous position'.i18n,
           isEnabled: canNavigateBack,
           isDragging: isDragging,
           onPressed: context.read<CommentsCubit>().navigateBack,
@@ -279,7 +280,7 @@ class _ForwardButton extends StatelessWidget {
       builder: (BuildContext context, bool canNavigateForward) {
         return _NavigationHistoryButton(
           icon: Icons.turn_right,
-          tooltip: 'Forward to next position',
+          tooltip: 'Forward to next position'.i18n,
           isEnabled: canNavigateForward,
           isDragging: isDragging,
           onPressed: context.read<CommentsCubit>().navigateForward,

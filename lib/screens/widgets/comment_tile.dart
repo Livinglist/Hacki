@@ -189,7 +189,7 @@ class CommentTile extends StatelessWidget {
                                   ),
                                   SizedBoxes.pt6,
                                   Text(
-                                    'OP',
+                                    'OP'.i18n,
                                     style: TextStyle(
                                       color: Theme.of(
                                         context,
@@ -327,7 +327,16 @@ class CommentTile extends StatelessWidget {
                                       SizedBoxes.pt6,
                                       CenteredText(
                                         text:
-                                            '''collapsed ($hiddenCommentsCount${newCommentsCount == 0 ? '' : ' + $newCommentsCount new'})''',
+                                            '{newCount, plural, =0 '
+                                                    '{collapsed '
+                                                    '({hiddenCount})} other '
+                                                    '{collapsed ({hiddenCount} '
+                                                    '+ {newCount} new)}}'
+                                                .i18nWith(<String, Object>{
+                                                  'hiddenCount':
+                                                      hiddenCommentsCount,
+                                                  'newCount': newCommentsCount,
+                                                }),
                                         color: Theme.of(context)
                                             .colorScheme
                                             .primary
@@ -346,7 +355,11 @@ class CommentTile extends StatelessWidget {
                                   child: SizedBox(
                                     width: double.infinity,
                                     child: Semantics(
-                                      label: '''At level ${comment.level}.''',
+                                      label: 'At level {level}.'.i18nWith(
+                                        <String, Object>{
+                                          'level': comment.level,
+                                        },
+                                      ),
                                       child: () {
                                         if (comment.hidden) {
                                           return const CenteredText.hidden();
