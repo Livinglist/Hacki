@@ -963,6 +963,14 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
     if (order == null) return;
     if (state.order == order) return;
     if (state.status == CommentsStatus.inProgress) return;
+
+    // Reloading from the comment cache must retain the current reading state.
+    _previousCommentStates = <int, Comment>{
+      ...?_previousCommentStates,
+      for (final Comment comment in state.comments)
+        if (!comment.isPending) comment.id: comment,
+    };
+
     _lastRootJumpId = null;
     HapticFeedbackUtils.selection();
     _streamSubscription?.cancel();

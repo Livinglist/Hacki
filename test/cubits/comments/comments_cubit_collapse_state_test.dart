@@ -289,4 +289,73 @@ void main() {
     expect(comment(cubit, 3).isHiddenByUser, isTrue);
     expect(comment(cubit, 4).isHiddenByUser, isFalse);
   });
+
+  for (final bool isStory in <bool>[false, true]) {
+    for (final bool preserveAfterExit in <bool>[false, true]) {
+      test('preserves current nested collapse state when reordering '
+          '${isStory ? 'a story' : 'a comment thread'} '
+          'with screen-exit preservation $preserveAfterExit', () async {
+        preferences = preferences.copyWithPreference(
+          PreserveCollapseStateAfterScreenExit(val: preserveAfterExit),
+        );
+        final Item item = isStory
+            ? Story.fromJson(const <String, dynamic>{
+                'id': _threadId,
+                'kids': <int>[1, 4],
+              })
+            : _threadRoot();
+        final CommentsCubit cubit = buildCubit(item: item);
+        await load(cubit);
+        cubit
+          ..collapse(comment(cubit, 2))
+          ..collapse(comment(cubit, 1))
+          ..updateOrder(CommentsOrder.newestFirst);
+        await _waitUntilLoaded(cubit);
+
+        expect(cubit.state.order, CommentsOrder.newestFirst);
+        expect(cubit.state.comments.map((Comment comment) => comment.id), <int>[
+          4,
+          1,
+          2,
+          3,
+        ]);
+        expect(comment(cubit, 1).isCollapsedByUser, isTrue);
+        expect(comment(cubit, 2).isCollapsedByUser, isTrue);
+        expect(comment(cubit, 2).isHiddenByUser, isTrue);
+        expect(comment(cubit, 3).isHiddenByUser, isTrue);
+        expect(comment(cubit, 4).isHiddenByUser, isFalse);
+
+        cubit
+          ..uncollapse(comment(cubit, 1))
+          ..updateOrder(CommentsOrder.natural);
+        await _waitUntilLoaded(cubit);
+
+        expect(cubit.state.order, CommentsOrder.natural);
+        expect(cubit.state.comments.map((Comment comment) => comment.id), <int>[
+          1,
+          2,
+          3,
+          4,
+        ]);
+        expect(comment(cubit, 1).isCollapsedByUser, isFalse);
+        expect(comment(cubit, 2).isCollapsedByUser, isTrue);
+        expect(comment(cubit, 2).isHiddenByUser, isFalse);
+        expect(comment(cubit, 3).isHiddenByUser, isTrue);
+
+        cubit
+          ..uncollapse(comment(cubit, 2))
+          ..collapse(comment(cubit, 4))
+          ..updateOrder(CommentsOrder.oldestFirst);
+        await _waitUntilLoaded(cubit);
+
+        expect(cubit.state.order, CommentsOrder.oldestFirst);
+        expect(comment(cubit, 2).isCollapsedByUser, isFalse);
+        expect(comment(cubit, 3).isHiddenByUser, isFalse);
+        expect(comment(cubit, 4).isCollapsedByUser, isTrue);
+        verifyNever(
+          () => collapseStateCacheRepository.saveStoryStates(any(), any()),
+        );
+      });
+    }
+  }
 }
