@@ -9,7 +9,9 @@ import 'package:hacki/cubits/cubits.dart';
 import 'package:hacki/models/models.dart';
 import 'package:hacki/repositories/repositories.dart';
 import 'package:hacki/screens/widgets/comment_tile.dart';
+import 'package:hacki/screens/widgets/item_text.dart';
 import 'package:hacki/services/services.dart';
+import 'package:linkify/linkify.dart';
 import 'package:logger/logger.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
@@ -55,12 +57,14 @@ void main() {
   late StreamController<AppLifecycleState> lifecycle;
   late GlobalKey targetKey;
   late GlobalKey appBarKey;
+  late int targetId;
 
   setUp(() {
     locator.registerSingleton<Logger>(MockLogger());
     lifecycle = StreamController<AppLifecycleState>.broadcast();
     targetKey = GlobalKey();
     appBarKey = GlobalKey();
+    targetId = 3;
     final _MockFilterCubit filterCubit = _MockFilterCubit();
     when(() => filterCubit.state).thenReturn(FilterState.init());
     preferenceCubit = _MockPreferenceCubit();
@@ -121,7 +125,27 @@ void main() {
     double targetTop = 64,
     double? viewportTopInset,
     bool overlayAppBar = false,
+    bool realTiles = false,
+    bool paddedTiles = false,
+    bool selectable = false,
+    double viewportOffset = 0,
+    bool longHeader = false,
+    bool manualScrollFromHeader = false,
   }) async {
+    final GlobalKey viewportKey = GlobalKey();
+    final String headerText = List<String>.filled(
+      100,
+      'A long story paragraph with enough text to wrap over several lines.',
+    ).join('\n\n');
+    final BuildableStory headerStory = BuildableStory.fromStory(
+      Story.fromJson(<String, dynamic>{
+        'id': _storyId,
+        'by': 'author',
+        'title': 'A long story',
+        'text': headerText,
+      }),
+      elements: <LinkifyElement>[TextElement(headerText)],
+    );
     tester.view.devicePixelRatio = 1;
     tester.view.padding = FakeViewPadding(top: statusBarInset);
     await tester.binding.setSurfaceSize(size);
@@ -145,17 +169,33 @@ void main() {
             body: Stack(
               children: <Widget>[
                 Positioned.fill(
+                  top: viewportOffset,
                   child: NotificationListener<ScrollNotification>(
                     onNotification: cubit.onThreadScrollNotification,
                     child: BlocBuilder<CommentsCubit, CommentsState>(
                       builder: (BuildContext context, CommentsState state) =>
                           ScrollablePositionedList.builder(
+                            key: viewportKey,
                             itemScrollController: cubit.itemScrollController,
                             itemPositionsListener: cubit.itemPositionsListener,
                             minCacheExtent: 2000,
                             itemCount: state.comments.length + 2,
                             itemBuilder: (BuildContext context, int index) {
                               if (index == 0) {
+                                if (longHeader) {
+                                  return Padding(
+                                    padding: EdgeInsets.only(
+                                      top: statusBarInset + kToolbarHeight,
+                                      left: 8,
+                                      bottom: 8,
+                                    ),
+                                    child: ItemText(
+                                      item: headerStory,
+                                      textScaler: TextScaler.noScaling,
+                                      selectable: true,
+                                    ),
+                                  );
+                                }
                                 return const SizedBox(height: 100);
                               }
                               if (index > state.comments.length) {
@@ -165,16 +205,32 @@ void main() {
                               if (comment.isHiddenByUser) {
                                 return const SizedBox.shrink();
                               }
-                              if (comment.id != 3) {
+                              if (comment.id != targetId && !realTiles) {
                                 return const SizedBox(height: 240);
                               }
-                              return CommentTile(
-                                key: targetKey,
+                              final GlobalKey rowKey = comment.id == targetId
+                                  ? targetKey
+                                  : cubit.globalKeys.putIfAbsent(
+                                      comment.id,
+                                      GlobalKey.new,
+                                    );
+                              final Widget tile = CommentTile(
+                                key: paddedTiles ? null : rowKey,
                                 comment: comment,
                                 fetchMode: FetchMode.eager,
-                                isSelectable: false,
+                                level: comment.level,
+                                isSelectable: selectable,
                                 viewportTopInset: viewportTopInset,
                               );
+                              return paddedTiles
+                                  ? Padding(
+                                      key: rowKey,
+                                      padding: EdgeInsets.only(
+                                        left: comment.level * 12 + 4,
+                                      ),
+                                      child: tile,
+                                    )
+                                  : tile;
                             },
                           ),
                     ),
@@ -198,10 +254,30 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    cubit.itemScrollController.jumpTo(
-      index: 3,
-      alignment: targetTop / size.height,
-    );
+    final Rect viewportRect = tester.getRect(find.byKey(viewportKey));
+    if (manualScrollFromHeader) {
+      for (int attempt = 0; attempt < 30; attempt++) {
+        final RenderObject? targetBox = targetKey.currentContext
+            ?.findRenderObject();
+        final double delta = targetBox is RenderBox && targetBox.hasSize
+            ? targetTop - targetBox.localToGlobal(Offset.zero).dy
+            : -500;
+        if (delta.abs() < 1) break;
+        final double drag = delta.clamp(-500, 500);
+        await tester.dragFrom(
+          Offset(size.width - 40, size.height * 0.7),
+          Offset(0, drag + drag.sign * 20),
+        );
+        await tester.pumpAndSettle();
+      }
+    } else {
+      cubit.itemScrollController.jumpTo(
+        index:
+            cubit.state.comments.indexWhere((Comment c) => c.id == targetId) +
+            1,
+        alignment: (targetTop - viewportRect.top) / viewportRect.height,
+      );
+    }
     await tester.pumpAndSettle();
     expect(tester.getTopLeft(find.byKey(targetKey)).dy, closeTo(targetTop, 1));
   }
@@ -218,7 +294,7 @@ void main() {
     await tester.pump();
     expect(
       cubit.state.comments
-          .singleWhere((Comment c) => c.id == 3)
+          .singleWhere((Comment c) => c.id == targetId)
           .isCollapsedByUser,
       expectedCollapsed,
     );
@@ -421,4 +497,85 @@ void main() {
     expect(position.itemLeadingEdge, closeTo(0.3, 0.01));
     expect(tester.takeException(), isNull);
   });
+
+  for (final double top in <double>[84, 120, 220]) {
+    testWidgets('nested real tiles preserve a visible header at $top '
+        'throughout collapse', (WidgetTester tester) async {
+      cubit.emit(
+        cubit.state.copyWith(
+          comments: <Comment>[
+            _comment(1),
+            _comment(2, parent: 1),
+            _comment(3, parent: 2).copyWith(level: 2),
+            _comment(4, parent: 3).copyWith(level: 3),
+            _comment(5),
+          ],
+        ),
+      );
+      await pumpThread(
+        tester,
+        size: const Size(390, 844),
+        statusBarInset: 24,
+        viewportTopInset: 80,
+        targetTop: top,
+        realTiles: true,
+        paddedTiles: true,
+        selectable: true,
+      );
+      await toggleTarget(tester);
+      for (int frame = 0; frame < 24; frame++) {
+        await tester.pump(const Duration(milliseconds: 16));
+        expect(
+          tester.getTopLeft(find.byKey(targetKey)).dy,
+          closeTo(top, 1),
+          reason: 'The tile moved during frame $frame',
+        );
+      }
+      await settleCollapse(tester);
+      expect(tester.getTopLeft(find.byKey(targetKey)).dy, closeTo(top, 1));
+    });
+  }
+
+  testWidgets('an offset viewport preserves a header below the app bar', (
+    WidgetTester tester,
+  ) async {
+    await pumpThread(
+      tester,
+      size: const Size(390, 844),
+      statusBarInset: 24,
+      targetTop: 100,
+      viewportOffset: 64,
+      realTiles: true,
+      paddedTiles: true,
+      selectable: true,
+    );
+    expect(tester.getBottomLeft(find.byKey(appBarKey)).dy, 80);
+    await toggleTarget(tester);
+    await settleCollapse(tester);
+    expect(tester.getTopLeft(find.byKey(targetKey)).dy, closeTo(100, 1));
+  });
+
+  for (final double top in <double>[68, 84, 180]) {
+    testWidgets('first comment after a long story stays near its position '
+        'at $top', (WidgetTester tester) async {
+      targetId = 1;
+      await pumpThread(
+        tester,
+        statusBarInset: 24,
+        viewportTopInset: 80,
+        targetTop: top,
+        realTiles: true,
+        paddedTiles: true,
+        selectable: true,
+        longHeader: true,
+        manualScrollFromHeader: true,
+      );
+      await toggleTarget(tester);
+      await settleCollapse(tester);
+      expect(
+        tester.getTopLeft(find.byKey(targetKey)).dy,
+        closeTo(top < 80 ? 80 : top, 1),
+      );
+    });
+  }
 }

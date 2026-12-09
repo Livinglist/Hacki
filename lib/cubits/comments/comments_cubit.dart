@@ -673,7 +673,8 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
         return;
       }
 
-      final double revealAlignment = max(_jumpAlignment, visibleTopAlignment);
+      // Collapse only needs to clear the app bar.
+      final double revealAlignment = visibleTopAlignment;
       final Future<void> reveal = scrollTo(
         index: targetIndex + 1,
         alignment: revealAlignment,
