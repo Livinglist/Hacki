@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:collection/collection.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/rendering.dart' show RenderAbstractViewport;
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_fadein/flutter_fadein.dart';
 import 'package:hacki/blocs/blocs.dart';
@@ -483,24 +484,60 @@ class CommentTile extends StatelessWidget {
     final int indexOfComment = comments.indexWhere(
       (Comment c) => c.id == comment.id,
     );
-    if (indexOfComment < comments.length) {
+    if (indexOfComment >= 0 && indexOfComment < comments.length) {
       final double? leadingEdge = commentsCubit
           .itemPositionsListener
           .itemPositions
           .value
           .singleWhereOrNull((ItemPosition e) => e.index - 1 == indexOfComment)
           ?.itemLeadingEdge;
-      final bool willBeOutsideOfScreen =
+      final bool mayBeOutsideOfScreen =
           leadingEdge != null && leadingEdge < 0.1;
 
-      if (willBeOutsideOfScreen) {
-        Future<void>.delayed(AppDurations.ms200, () {
-          unawaited(
-            commentsCubit.scrollTo(
-              index: indexOfComment + 1,
-              alignment: 0.15,
-              duration: AppDurations.ms300,
-            ),
+      if (mayBeOutsideOfScreen) {
+        final bool isCollapsed = comments[indexOfComment].isCollapsedByUser;
+        Future<void>.delayed(AppDurations.ms300, () async {
+          if (commentsCubit.isClosed) return;
+          // Wait for the cross-fade's final layout. A clipped top edge does
+          // not mean the collapsed tile has left the visible area.
+          await WidgetsBinding.instance.endOfFrame;
+          if (commentsCubit.isClosed) return;
+
+          final int currentIndex = commentsCubit.state.comments.indexWhere(
+            (Comment c) => c.id == comment.id,
+          );
+          if (currentIndex < 0) return;
+          final Comment currentComment =
+              commentsCubit.state.comments[currentIndex];
+          if (currentComment.isHiddenByUser ||
+              currentComment.isCollapsedByUser != isCollapsed) {
+            return;
+          }
+
+          // ItemPositionsListener can still report the expanded height until
+          // the next scroll, so measure the tile's actual animated bounds.
+          if (context.mounted) {
+            final RenderObject? tile = context.findRenderObject();
+            if (tile is RenderBox && tile.attached && tile.hasSize) {
+              final RenderObject? viewport = RenderAbstractViewport.maybeOf(
+                tile,
+              );
+              if (viewport is RenderBox && viewport.hasSize) {
+                final double bottom = tile
+                    .localToGlobal(
+                      Offset(0, tile.size.height),
+                      ancestor: viewport,
+                    )
+                    .dy;
+                if (bottom > viewport.size.height * 0.1) return;
+              }
+            }
+          }
+
+          await commentsCubit.scrollTo(
+            index: currentIndex + 1,
+            alignment: 0.15,
+            duration: AppDurations.ms300,
           );
         });
       }

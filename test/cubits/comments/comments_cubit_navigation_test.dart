@@ -150,6 +150,7 @@ void main() {
     WidgetTester tester, {
     GlobalKey? captureKey,
     ThemeData? theme,
+    double headerHeight = 100,
   }) async {
     await tester.binding.setSurfaceSize(const Size(390, 600));
     addTearDown(() => tester.binding.setSurfaceSize(null));
@@ -177,7 +178,7 @@ void main() {
                         itemPositionsListener: cubit.itemPositionsListener,
                         itemCount: state.comments.length + 2,
                         itemBuilder: (BuildContext context, int index) {
-                          if (index == 0) return const SizedBox(height: 100);
+                          if (index == 0) return SizedBox(height: headerHeight);
                           if (index > state.comments.length) {
                             return const SizedBox(height: 600);
                           }
@@ -287,6 +288,38 @@ void main() {
       .value
       .singleWhere((ItemPosition position) => position.index == index)
       .itemLeadingEdge;
+
+  for (final double headerHeight in <double>[600, 1200]) {
+    testWidgets(
+      'collapse preserves a visible comment after scrolling back from a jump '
+      'with a $headerHeight pixel header',
+      (WidgetTester tester) async {
+        for (final Comment comment in cubit.state.comments) {
+          cubit.globalKeys[comment.id] = GlobalKey();
+        }
+        await pumpThread(tester, headerHeight: headerHeight);
+        unawaited(cubit.scrollTo(index: 5, alignment: 0.15));
+        await settleScroll(tester);
+
+        // Reading back toward the story does not change the positioned
+        // list's layout center, which still belongs to a later comment.
+        await tester.drag(
+          find.byType(ScrollablePositionedList),
+          const Offset(0, 1000),
+        );
+        await settleScroll(tester);
+        final Finder firstComment = find.text('Comment 1');
+        final double before = tester.getTopLeft(firstComment).dy;
+        expect(before, inExclusiveRange(100, 600));
+
+        cubit.collapse(cubit.state.comments.first);
+        await settleScroll(tester);
+
+        expect(firstComment, findsOneWidget);
+        expect(tester.getTopLeft(firstComment).dy, closeTo(before, 1));
+      },
+    );
+  }
 
   for (final bool historyEnabled in <bool>[true, false]) {
     testWidgets('root skips follow their last target with history '

@@ -6,7 +6,8 @@ import 'package:collection/collection.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/rendering.dart' show ScrollDirection;
+import 'package:flutter/rendering.dart'
+    show GrowthDirection, RenderSliver, ScrollDirection;
 import 'package:flutter/scheduler.dart';
 import 'package:hacki/config/constants.dart';
 import 'package:hacki/config/locator.dart';
@@ -621,6 +622,7 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
   bool isCommentLocked(Comment comment) => _lockedCommentId == comment.id;
 
   void collapse(Comment comment) {
+    _prepareForCommentResize(comment);
     final List<Comment> comments = <Comment>[...state.comments];
     final int commentIndex = state.comments.indexWhere(
       (Comment c) => c.id == comment.id,
@@ -655,6 +657,7 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
   }
 
   void uncollapse(Comment comment) {
+    _prepareForCommentResize(comment);
     final List<Comment> comments = <Comment>[...state.comments];
     final int commentIndex = state.comments.indexWhere(
       (Comment c) => c.id == comment.id,
@@ -1270,6 +1273,22 @@ comments length is ${state.comments.length}
         !itemScrollController.isAttached) {
       return;
     }
+
+    _reanchorViewport();
+  }
+
+  void _prepareForCommentResize(Comment comment) {
+    final RenderSliver? sliver = globalKeys[comment.id]?.currentContext
+        ?.findAncestorRenderObjectOfType<RenderSliver>();
+    // Manual scrolling can bring a comment above the list's layout center
+    // again. Resizing it there would move the viewport with the reverse sliver.
+    if (sliver?.constraints.growthDirection == GrowthDirection.reverse) {
+      _reanchorViewport();
+    }
+  }
+
+  void _reanchorViewport() {
+    if (!itemScrollController.isAttached) return;
 
     final ItemPosition? anchor = topMostVisibleItem(
       itemPositionsListener.itemPositions.value,
