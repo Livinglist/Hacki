@@ -18,6 +18,7 @@ translationCatalogs = <String, Map<String, String>>{
     'About {username}': 'Über {username}',
     'About {username}. {about}': 'Über {username}. {about}',
     'Accent Color': 'Akzentfarbe',
+    'Add domain': 'Domain hinzufügen',
     'Add it to your favorites.': 'Zu deinen Favoriten hinzufügen.',
     'Add keyword': 'Schlüsselwort hinzufügen',
     'Add to favorites': 'Zu Favoriten hinzufügen',
@@ -115,6 +116,8 @@ translationCatalogs = <String, Map<String, String>>{
         'Gib einen Hostnamen oder eine IP-Adresse ein.',
     'Enter a port from 1 to {maxPort}.':
         'Gib einen Port von 1 bis {maxPort} ein.',
+    'Enter a valid domain or website URL.':
+        'Gib eine gültige Domain oder Website-URL ein.',
     'Exit': 'Beenden',
     'Exit offline mode?': 'Offlinemodus beenden?',
     'Expand Tile for Longer Text': 'Kachel für längeren Text erweitern',
@@ -136,6 +139,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Favorites imported successfully.': 'Favoriten erfolgreich importiert.',
     'Feature Request': 'Funktion vorschlagen',
     'Fetching data...': 'Daten werden geladen …',
+    'Filter Domains': 'Domains filtern',
     'Filter Keywords': 'Schlüsselwörter filtern',
     'Flag': 'Melden',
     'Flag this comment posted by {author}?':
@@ -385,6 +389,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Something went wrong...{face}': 'Etwas ist schiefgelaufen …{face}',
     'Source code': 'Quellcode',
     'Split View': 'Geteilte Ansicht',
+    'Stories from these domains and their subdomains will be '
+            'hidden.':
+        'Beiträge von diesen Domains und ihren Subdomains werden '
+        'ausgeblendet.',
     'Stories or comments containing these keywords will be '
             'hidden.':
         'Artikel oder Kommentare mit diesen Schlüsselwörtern '
@@ -762,6 +770,7 @@ translationCatalogs = <String, Map<String, String>>{
     'About {username}': 'About {username}',
     'About {username}. {about}': 'About {username}. {about}',
     'Accent Color': 'Accent Color',
+    'Add domain': 'Add domain',
     'Add it to your favorites.': 'Add it to your favorites.',
     'Add keyword': 'Add keyword',
     'Add to favorites': 'Add to favorites',
@@ -855,6 +864,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Enter a host name or an IP address.':
         'Enter a host name or an IP address.',
     'Enter a port from 1 to {maxPort}.': 'Enter a port from 1 to {maxPort}.',
+    'Enter a valid domain or website URL.':
+        'Enter a valid domain or website URL.',
     'Exit': 'Exit',
     'Exit offline mode?': 'Exit offline mode?',
     'Expand Tile for Longer Text': 'Expand Tile for Longer Text',
@@ -876,6 +887,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Favorites imported successfully.': 'Favorites imported successfully.',
     'Feature Request': 'Feature Request',
     'Fetching data...': 'Fetching data...',
+    'Filter Domains': 'Filter Domains',
     'Filter Keywords': 'Filter Keywords',
     'Flag': 'Flag',
     'Flag this comment posted by {author}?':
@@ -1113,6 +1125,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Something went wrong...{face}': 'Something went wrong...{face}',
     'Source code': 'Source code',
     'Split View': 'Split View',
+    'Stories from these domains and their subdomains will be '
+            'hidden.':
+        'Stories from these domains and their subdomains will be '
+        'hidden.',
     'Stories or comments containing these keywords will be '
             'hidden.':
         'Stories or comments containing these keywords will be '
@@ -1457,6 +1473,7 @@ translationCatalogs = <String, Map<String, String>>{
     'About {username}': 'Acerca de {username}',
     'About {username}. {about}': 'Acerca de {username}. {about}',
     'Accent Color': 'Color de acento',
+    'Add domain': 'Añadir dominio',
     'Add it to your favorites.': 'Añádela a tus favoritos.',
     'Add keyword': 'Añadir palabra clave',
     'Add to favorites': 'Añadir a favoritos',
@@ -1552,6 +1569,8 @@ translationCatalogs = <String, Map<String, String>>{
         'Introduce un nombre de servidor o una dirección IP.',
     'Enter a port from 1 to {maxPort}.':
         'Introduce un puerto entre 1 y {maxPort}.',
+    'Enter a valid domain or website URL.':
+        'Introduce un dominio o una URL de sitio web válidos.',
     'Exit': 'Salir',
     'Exit offline mode?': '¿Salir del modo sin conexión?',
     'Expand Tile for Longer Text': 'Ampliar historias para textos largos',
@@ -1572,6 +1591,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Favorites imported successfully.': 'Favoritos importados correctamente.',
     'Feature Request': 'Solicitar función',
     'Fetching data...': 'Cargando datos...',
+    'Filter Domains': 'Filtrar dominios',
     'Filter Keywords': 'Filtrar palabras clave',
     'Flag': 'Denunciar',
     'Flag this comment posted by {author}?':
@@ -1816,6 +1836,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Something went wrong...{face}': 'Algo salió mal...{face}',
     'Source code': 'Código fuente',
     'Split View': 'Vista dividida',
+    'Stories from these domains and their subdomains will be '
+            'hidden.':
+        'Se ocultarán las historias de estos dominios y sus '
+        'subdominios.',
     'Stories or comments containing these keywords will be '
             'hidden.':
         'Se ocultarán las historias o comentarios que contengan '
@@ -2180,6 +2204,7 @@ translationCatalogs = <String, Map<String, String>>{
     'About {username}': 'À propos de {username}',
     'About {username}. {about}': 'À propos de {username}. {about}',
     'Accent Color': 'Couleur d’accentuation',
+    'Add domain': 'Ajouter un domaine',
     'Add it to your favorites.': 'Ajoutez-la à vos favoris.',
     'Add keyword': 'Ajouter un mot-clé',
     'Add to favorites': 'Ajouter aux favoris',
@@ -2276,6 +2301,8 @@ translationCatalogs = <String, Map<String, String>>{
         'Saisissez un nom d’hôte ou une adresse IP.',
     'Enter a port from 1 to {maxPort}.':
         'Saisissez un port compris entre 1 et {maxPort}.',
+    'Enter a valid domain or website URL.':
+        'Saisissez un domaine ou une URL de site web valide.',
     'Exit': 'Quitter',
     'Exit offline mode?': 'Quitter le mode hors ligne ?',
     'Expand Tile for Longer Text':
@@ -2297,6 +2324,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Favorites imported successfully.': 'Favoris importés avec succès.',
     'Feature Request': 'Demander une fonctionnalité',
     'Fetching data...': 'Chargement des données…',
+    'Filter Domains': 'Filtrer les domaines',
     'Filter Keywords': 'Filtrer les mots-clés',
     'Flag': 'Signaler',
     'Flag this comment posted by {author}?':
@@ -2550,6 +2578,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Something went wrong...{face}': 'Une erreur s’est produite…{face}',
     'Source code': 'Code source',
     'Split View': 'Vue partagée',
+    'Stories from these domains and their subdomains will be '
+            'hidden.':
+        'Les articles de ces domaines et de leurs sous-domaines '
+        'seront masqués.',
     'Stories or comments containing these keywords will be '
             'hidden.':
         'Les publications ou commentaires contenant ces mots-clés '
@@ -2925,6 +2957,7 @@ translationCatalogs = <String, Map<String, String>>{
     'About {username}': '{username} का परिचय',
     'About {username}. {about}': '{username} का परिचय। {about}',
     'Accent Color': 'मुख्य रंग',
+    'Add domain': 'डोमेन जोड़ें',
     'Add it to your favorites.': 'इसे अपने पसंदीदा में जोड़ें।',
     'Add keyword': 'कीवर्ड जोड़ें',
     'Add to favorites': 'पसंदीदा में जोड़ें',
@@ -3017,6 +3050,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Enter a host name or an IP address.': 'होस्ट का नाम या IP पता दर्ज करें।',
     'Enter a port from 1 to {maxPort}.':
         '1 से {maxPort} तक कोई पोर्ट दर्ज करें।',
+    'Enter a valid domain or website URL.':
+        'कोई मान्य डोमेन या वेबसाइट URL दर्ज करें।',
     'Exit': 'बाहर निकलें',
     'Exit offline mode?': 'ऑफ़लाइन मोड से बाहर निकलें?',
     'Expand Tile for Longer Text': 'लंबे टेक्स्ट के लिए टाइल बढ़ाएँ',
@@ -3037,6 +3072,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Favorites imported successfully.': 'पसंदीदा आयात हो गए।',
     'Feature Request': 'फ़ीचर का अनुरोध करें',
     'Fetching data...': 'डेटा लोड हो रहा है…',
+    'Filter Domains': 'डोमेन फ़िल्टर करें',
     'Filter Keywords': 'कीवर्ड फ़िल्टर करें',
     'Flag': 'रिपोर्ट करें',
     'Flag this comment posted by {author}?':
@@ -3277,6 +3313,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Something went wrong...{face}': 'कुछ गड़बड़ हो गई…{face}',
     'Source code': 'स्रोत कोड',
     'Split View': 'विभाजित दृश्य',
+    'Stories from these domains and their subdomains will be '
+            'hidden.':
+        'इन डोमेन और इनके सबडोमेन की कहानियाँ छिपा दी जाएँगी।',
     'Stories or comments containing these keywords will be '
             'hidden.':
         'इन कीवर्ड वाले लेख या टिप्पणियाँ छिपा दी जाएँगी।',
@@ -3627,6 +3666,7 @@ translationCatalogs = <String, Map<String, String>>{
     'About {username}': '{username} について',
     'About {username}. {about}': '{username} について。{about}',
     'Accent Color': 'アクセントカラー',
+    'Add domain': 'ドメインを追加',
     'Add it to your favorites.': 'お気に入りに追加します。',
     'Add keyword': 'キーワードを追加',
     'Add to favorites': 'お気に入りに追加',
@@ -3714,6 +3754,7 @@ translationCatalogs = <String, Map<String, String>>{
     'End User Agreement': 'エンドユーザー使用許諾契約',
     'Enter a host name or an IP address.': 'ホスト名または IP アドレスを入力してください。',
     'Enter a port from 1 to {maxPort}.': '1 から {maxPort} までのポート番号を入力してください。',
+    'Enter a valid domain or website URL.': '有効なドメインまたはウェブサイトのURLを入力してください。',
     'Exit': '解除',
     'Exit offline mode?': 'オフラインモードを解除しますか？',
     'Expand Tile for Longer Text': '長文用にタイルを拡大',
@@ -3733,6 +3774,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Favorites imported successfully.': 'お気に入りをインポートしました。',
     'Feature Request': '機能のリクエスト',
     'Fetching data...': 'データを取得中…',
+    'Filter Domains': 'ドメインフィルター',
     'Filter Keywords': 'キーワードフィルター',
     'Flag': '通報',
     'Flag this comment posted by {author}?': '{author} のこのコメントを通報しますか？',
@@ -3955,6 +3997,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Something went wrong...{face}': '問題が発生しました…{face}',
     'Source code': 'ソースコード',
     'Split View': '分割表示',
+    'Stories from these domains and their subdomains will be '
+            'hidden.':
+        'これらのドメインとサブドメインの記事は非表示になります。',
     'Stories or comments containing these keywords will be '
             'hidden.':
         'ここにあるキーワードを含む記事やコメントを非表示にします。',
@@ -4253,6 +4298,7 @@ translationCatalogs = <String, Map<String, String>>{
     'About {username}': '{username} 님 정보',
     'About {username}. {about}': '{username} 님 정보. {about}',
     'Accent Color': '강조 색상',
+    'Add domain': '도메인 추가',
     'Add it to your favorites.': '즐겨찾기에 추가합니다.',
     'Add keyword': '키워드 추가',
     'Add to favorites': '즐겨찾기에 추가',
@@ -4340,6 +4386,7 @@ translationCatalogs = <String, Map<String, String>>{
     'End User Agreement': '최종 사용자 이용약관',
     'Enter a host name or an IP address.': '호스트 이름이나 IP 주소를 입력해 주세요.',
     'Enter a port from 1 to {maxPort}.': '1~{maxPort} 범위의 포트 번호를 입력해 주세요.',
+    'Enter a valid domain or website URL.': '올바른 도메인 또는 웹사이트 URL을 입력하세요.',
     'Exit': '종료',
     'Exit offline mode?': '오프라인 모드를 종료할까요?',
     'Expand Tile for Longer Text': '긴 텍스트를 위해 타일 확장',
@@ -4359,6 +4406,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Favorites imported successfully.': '즐겨찾기를 가져왔습니다.',
     'Feature Request': '기능 요청',
     'Fetching data...': '데이터를 불러오는 중...',
+    'Filter Domains': '도메인 필터',
     'Filter Keywords': '키워드 필터',
     'Flag': '신고',
     'Flag this comment posted by {author}?': '{author} 님이 작성한 이 댓글을 신고할까요?',
@@ -4582,6 +4630,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Something went wrong...{face}': '문제가 발생했습니다...{face}',
     'Source code': '소스 코드',
     'Split View': '분할 보기',
+    'Stories from these domains and their subdomains will be '
+            'hidden.':
+        '이 도메인과 하위 도메인의 게시글이 숨겨집니다.',
     'Stories or comments containing these keywords will be '
             'hidden.':
         '이 키워드가 포함된 게시글이나 댓글은 숨겨집니다.',
@@ -4886,6 +4937,7 @@ translationCatalogs = <String, Map<String, String>>{
     'About {username}': 'Sobre {username}',
     'About {username}. {about}': 'Sobre {username}. {about}',
     'Accent Color': 'Cor de destaque',
+    'Add domain': 'Adicionar domínio',
     'Add it to your favorites.': 'Adicione aos seus favoritos.',
     'Add keyword': 'Adicionar palavra-chave',
     'Add to favorites': 'Adicionar aos favoritos',
@@ -4982,6 +5034,8 @@ translationCatalogs = <String, Map<String, String>>{
         'Insira um nome de servidor ou um endereço IP.',
     'Enter a port from 1 to {maxPort}.':
         'Insira uma porta entre 1 e {maxPort}.',
+    'Enter a valid domain or website URL.':
+        'Digite um domínio ou uma URL de site válido.',
     'Exit': 'Sair',
     'Exit offline mode?': 'Sair do modo offline?',
     'Expand Tile for Longer Text': 'Expandir cartão para textos longos',
@@ -5003,6 +5057,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Favorites imported successfully.': 'Favoritos importados com sucesso.',
     'Feature Request': 'Sugerir recurso',
     'Fetching data...': 'Carregando dados...',
+    'Filter Domains': 'Filtrar domínios',
     'Filter Keywords': 'Filtrar palavras-chave',
     'Flag': 'Denunciar',
     'Flag this comment posted by {author}?':
@@ -5251,6 +5306,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Something went wrong...{face}': 'Algo deu errado...{face}',
     'Source code': 'Código-fonte',
     'Split View': 'Visualização dividida',
+    'Stories from these domains and their subdomains will be '
+            'hidden.':
+        'As histórias destes domínios e seus subdomínios serão '
+        'ocultadas.',
     'Stories or comments containing these keywords will be '
             'hidden.':
         'Publicações ou comentários que contenham estas '
@@ -5617,6 +5676,7 @@ translationCatalogs = <String, Map<String, String>>{
     'About {username}': '关于 {username}',
     'About {username}. {about}': '关于 {username}。{about}',
     'Accent Color': '强调色',
+    'Add domain': '添加域名',
     'Add it to your favorites.': '将其添加到收藏。',
     'Add keyword': '添加关键词',
     'Add to favorites': '添加到收藏',
@@ -5700,6 +5760,7 @@ translationCatalogs = <String, Map<String, String>>{
     'End User Agreement': '最终用户协议',
     'Enter a host name or an IP address.': '请输入主机名或 IP 地址。',
     'Enter a port from 1 to {maxPort}.': '请输入 1 到 {maxPort} 之间的端口号。',
+    'Enter a valid domain or website URL.': '请输入有效的域名或网站网址。',
     'Exit': '退出',
     'Exit offline mode?': '退出离线模式？',
     'Expand Tile for Longer Text': '扩展卡片以显示更多文字',
@@ -5718,6 +5779,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Favorites imported successfully.': '收藏已成功导入。',
     'Feature Request': '功能建议',
     'Fetching data...': '正在获取数据……',
+    'Filter Domains': '过滤域名',
     'Filter Keywords': '过滤关键词',
     'Flag': '举报',
     'Flag this comment posted by {author}?': '举报 {author} 发布的此评论？',
@@ -5935,6 +5997,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Something went wrong...{face}': '发生了一些问题……{face}',
     'Source code': '源代码',
     'Split View': '分栏视图',
+    'Stories from these domains and their subdomains will be '
+            'hidden.':
+        '来自这些域名及其子域名的文章将被隐藏。',
     'Stories or comments containing these keywords will be '
             'hidden.':
         '包含这些关键词的文章或评论将被隐藏。',
@@ -6221,6 +6286,7 @@ translationCatalogs = <String, Map<String, String>>{
     'About {username}': '關於 {username}',
     'About {username}. {about}': '關於 {username}。{about}',
     'Accent Color': '強調色',
+    'Add domain': '新增網域',
     'Add it to your favorites.': '將它加入收藏。',
     'Add keyword': '新增關鍵字',
     'Add to favorites': '加入收藏',
@@ -6304,6 +6370,7 @@ translationCatalogs = <String, Map<String, String>>{
     'End User Agreement': '使用者協議',
     'Enter a host name or an IP address.': '請輸入主機名稱或 IP 位址。',
     'Enter a port from 1 to {maxPort}.': '請輸入介於 1 到 {maxPort} 的連接埠號碼。',
+    'Enter a valid domain or website URL.': '請輸入有效的網域或網站網址。',
     'Exit': '離開',
     'Exit offline mode?': '要結束離線模式嗎？',
     'Expand Tile for Longer Text': '加高卡片以顯示更多文字',
@@ -6322,6 +6389,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Favorites imported successfully.': '收藏已成功匯入。',
     'Feature Request': '功能建議',
     'Fetching data...': '正在取得資料……',
+    'Filter Domains': '過濾網域',
     'Filter Keywords': '過濾關鍵字',
     'Flag': '檢舉',
     'Flag this comment posted by {author}?': '要檢舉 {author} 發表的這則留言嗎？',
@@ -6539,6 +6607,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Something went wrong...{face}': '發生了一些問題……{face}',
     'Source code': '原始碼',
     'Split View': '分割檢視',
+    'Stories from these domains and their subdomains will be '
+            'hidden.':
+        '來自這些網域及其子網域的文章將被隱藏。',
     'Stories or comments containing these keywords will be '
             'hidden.':
         '包含這些關鍵字的文章或留言將被隱藏。',

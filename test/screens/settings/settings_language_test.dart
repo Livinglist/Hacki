@@ -190,6 +190,21 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('Filter Domains is directly above Filter Keywords', (
+    WidgetTester tester,
+  ) async {
+    await pumpSettings(tester);
+    final Finder domains = find.widgetWithText(ListTile, 'Filter Domains');
+    final Finder keywords = find.widgetWithText(ListTile, 'Filter Keywords');
+    await tester.ensureVisible(keywords);
+    await tester.pumpAndSettle();
+    expect(
+      tester.getBottomLeft(domains).dy,
+      closeTo(tester.getTopLeft(keywords).dy, 0.01),
+    );
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('all selected dropdown labels follow the language picker', (
     WidgetTester tester,
   ) async {
