@@ -273,6 +273,8 @@ class CommentTile extends StatelessWidget {
                           Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: <Widget>[
+                              // Keep both text views translated while one
+                              // fades out during the collapse animation.
                               AnimatedCrossFade(
                                 duration: AppDurations.ms300,
                                 crossFadeState:
@@ -367,9 +369,7 @@ class CommentTile extends StatelessWidget {
                                             key: ValueKey<int>(comment.id),
                                             item: comment,
                                             translate:
-                                                translate &&
-                                                !comment.isCollapsedByUser &&
-                                                !comment.isPending,
+                                                translate && !comment.isPending,
                                             selectable: isSelectable,
                                             textScaler: MediaQuery.of(
                                               context,
@@ -465,10 +465,7 @@ class CommentTile extends StatelessWidget {
     );
 
     final Widget original = preview(comment.text);
-    if (!translate ||
-        !isActionable ||
-        !comment.isCollapsedByUser ||
-        comment.isPending) {
+    if (!translate || !isActionable || comment.isPending) {
       return original;
     }
     return TranslatedText(

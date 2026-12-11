@@ -177,6 +177,53 @@ void main() {
     expect(tester.widget<SelectableText>(body).textSpan!.toPlainText(), text);
   }
 
+  for (final bool initiallyCollapsed in <bool>[false, true]) {
+    testWidgets(
+      '${initiallyCollapsed ? 'uncollapse' : 'collapse'} keeps both crossfade '
+      'children translated during animation',
+      (WidgetTester tester) async {
+        await pumpTile(tester, initiallyCollapsed: initiallyCollapsed);
+
+        await tester.tap(find.text(_author));
+        await tester.pump();
+        for (int frame = 0; frame < 3; frame++) {
+          await tester.pump(const Duration(milliseconds: 75));
+          final Finder body = find.descendant(
+            of: find.byType(ItemText),
+            matching: find.byType(SelectableText),
+          );
+          expect(body, findsOneWidget);
+          expect(
+            tester.widget<SelectableText>(body).textSpan!.toPlainText(),
+            _translated,
+          );
+          expect(preview(_translated), findsOneWidget);
+          expect(preview(_source), findsNothing);
+
+          final Finder crossFade = find.ancestor(
+            of: find.byType(ItemText),
+            matching: find.byType(AnimatedCrossFade),
+          );
+          final Iterable<FadeTransition> fadingChildren = tester
+              .widgetList<FadeTransition>(
+                find.descendant(
+                  of: crossFade,
+                  matching: find.byType(FadeTransition),
+                ),
+              );
+          expect(fadingChildren, hasLength(2));
+          expect(
+            fadingChildren.map((FadeTransition child) => child.opacity.value),
+            everyElement(inExclusiveRange(0, 1)),
+          );
+          expect(service.requests, hasLength(1));
+        }
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+      },
+    );
+  }
+
   testWidgets('collapsed preview shares translated body and original toggle', (
     WidgetTester tester,
   ) async {
