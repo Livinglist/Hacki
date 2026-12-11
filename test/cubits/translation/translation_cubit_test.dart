@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hacki/cubits/cubits.dart';
 import 'package:hacki/services/services.dart';
@@ -353,6 +354,138 @@ void main() {
     await retry;
     expect(cubit.state.translationFor(commentId: 1, source: 'Hello'), 'Hola');
   });
+
+  test('suspension blocks work until an idempotent resume', () async {
+    await cubit.initialize(targetLanguage: 'es');
+    cubit
+      ..suspend()
+      ..suspend();
+    await cubit.translate(commentId: 1, source: 'Hello');
+    expect(service.requests, isEmpty);
+    cubit
+      ..resume()
+      ..resume();
+    final Future<void> request = cubit.translate(commentId: 1, source: 'Hello');
+    expect(service.requests, hasLength(1));
+    service.requests.single.response.complete('Hola');
+    await request;
+    expect(cubit.state.translationFor(commentId: 1, source: 'Hello'), 'Hola');
+  });
+
+  test(
+    'a late cancellation cannot fail a resumed same-source request',
+    () async {
+      await cubit.initialize(targetLanguage: 'es');
+      final Future<void> old = cubit.translate(commentId: 1, source: 'Hello');
+      cubit.suspend();
+      expect(cubit.state.pending, isEmpty);
+      cubit.resume();
+      final Future<void> current = cubit.translate(
+        commentId: 1,
+        source: 'Hello',
+      );
+      service.requests.first.response.completeError(
+        PlatformException(code: 'CANCELLED'),
+      );
+      await old;
+      expect(cubit.state.pending[(1, 'es')], 'Hello');
+      expect(cubit.state.failures, isEmpty);
+      expect(cubit.state.error, isNull);
+      service.requests.last.response.complete('Hola');
+      await current;
+      expect(cubit.state.translationFor(commentId: 1, source: 'Hello'), 'Hola');
+    },
+  );
+
+  test(
+    'suspend and resume retain successes and respect hidden or Off mode',
+    () async {
+      await cubit.initialize(targetLanguage: 'es');
+      final Future<void> request = cubit.translate(
+        commentId: 1,
+        source: 'Hello',
+      );
+      service.requests.single.response.complete('Hola');
+      await request;
+      cubit
+        ..toggle()
+        ..suspend()
+        ..resume();
+      expect(cubit.state.enabled, isFalse);
+      expect(cubit.state.targetLanguage, 'es');
+      expect(cubit.state.translations[(1, 'es')]?.translation, 'Hola');
+      cubit.toggle();
+      expect(cubit.state.translationFor(commentId: 1, source: 'Hello'), 'Hola');
+      await cubit.translate(commentId: 1, source: 'Hello');
+      expect(service.requests, hasLength(1));
+      cubit
+        ..suspend()
+        ..setTargetLanguage('')
+        ..resume();
+      expect(cubit.state.configured, isFalse);
+      expect(cubit.state.enabled, isFalse);
+    },
+  );
+
+  for (final String code in <String>['CANCELLED', 'translation_cancelled']) {
+    test('$code is quiet and waits for resume before retrying', () async {
+      await cubit.initialize(targetLanguage: 'es');
+      final Future<void> request = cubit.translate(
+        commentId: 1,
+        source: 'Hello',
+      );
+      service.requests.single.response.completeError(
+        PlatformException(code: code),
+      );
+      await request;
+      expect(cubit.state.error, isNull);
+      expect(cubit.state.hasFailed(commentId: 1, source: 'Hello'), isTrue);
+      await cubit.translate(commentId: 1, source: 'Hello');
+      expect(service.requests, hasLength(1));
+      cubit
+        ..suspend()
+        ..resume();
+      final Future<void> retry = cubit.translate(commentId: 1, source: 'Hello');
+      expect(service.requests, hasLength(2));
+      service.requests.last.response.complete('Hola');
+      await retry;
+      expect(cubit.state.translationFor(commentId: 1, source: 'Hello'), 'Hola');
+    });
+  }
+
+  test(
+    'genuine foreground errors remain visible until an actual resume',
+    () async {
+      await cubit.initialize(targetLanguage: 'es');
+      final Future<void> request = cubit.translate(
+        commentId: 1,
+        source: 'Hello',
+      );
+      service.requests.single.response.completeError(
+        PlatformException(code: 'TRANSLATION_FAILED'),
+      );
+      await request;
+      expect(cubit.state.error, isNotNull);
+      expect(cubit.state.hasFailed(commentId: 1, source: 'Hello'), isTrue);
+      cubit.resume();
+      expect(cubit.state.error, isNotNull);
+      final Future<void> interrupted = cubit.translate(
+        commentId: 2,
+        source: 'Goodbye',
+      );
+      service.requests.last.response.completeError(
+        PlatformException(code: 'CANCELLED'),
+      );
+      await interrupted;
+      expect(cubit.state.error, isNotNull);
+      cubit.suspend();
+      expect(cubit.state.error, isNull);
+      cubit.resume();
+      expect(cubit.state.failures, isEmpty);
+      expect(cubit.state.enabled, isTrue);
+      expect(cubit.state.targetLanguage, 'es');
+    },
+  );
 
   test('unavailable platform never requests translation', () async {
     service.available = false;

@@ -51,11 +51,16 @@ Each Item screen provides a `TranslationCubit` for display state and a
 translation from preferences, queues eligible root and loaded comments as data
 arrives or changes, and responds to target changes, show/hide, and retry. The
 queue limits dispatch and stops starting further work while translation display
-is switched off or the screen is closing.
+is switched off, the app is inactive or backgrounded, or the screen is closing.
 A generation identity prevents requests completed after hide, target changes,
-or disposal from changing the display. Shared native work can finish into the cache after hide.
-Failures retain readable originals and successful translations. Retry or
-hiding/showing can retry failures.
+backgrounding, or disposal from changing the display. Shared native work can
+finish into the cache after hide. Returning from the background automatically
+retries failed and interrupted comments while retaining successful translations
+and the user's translation setting. Background cancellations do not show an
+error snackbar. Brief inactivity, such as a model-permission sheet, pauses new
+work without invalidating active requests or repeatedly retrying a denied
+permission. Other failures retain readable originals and successful translations;
+Retry or hiding/showing can retry them.
 
 `TranslatedText` only displays translation state. Widgets, visibility changes,
 and rendering callbacks do not start translation work. `CommentsCubit` queues
@@ -85,6 +90,8 @@ cover ID/language isolation, storage reopen, hot-cache eviction, edits and clear
 races. Hidden-comment tests verify that newly loaded descendants translate before
 being revealed. Collapsed-preview tests verify reuse through collapse and
 expansion, including intermediate animation frames.
+Lifecycle tests cover automatic retry on resume, late background cancellations,
+retained successes, permission-sheet inactivity, and preserving Off/hidden mode.
 
 Run Flutter formatting, analysis, and the test suite before publishing changes.
 Native compilation and first-use model download/permission flows also require

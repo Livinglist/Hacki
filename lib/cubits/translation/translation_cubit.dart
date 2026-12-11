@@ -1,5 +1,6 @@
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
+import 'package:flutter/services.dart';
 import 'package:hacki/services/services.dart';
 
 part 'translation_state.dart';
@@ -11,6 +12,7 @@ class TranslationCubit extends Cubit<TranslationState> {
 
   final TranslationService _service;
   int _generation = 0;
+  bool _suspended = false;
 
   Future<void> initialize({String? targetLanguage}) async {
     setTargetLanguage(targetLanguage);
@@ -53,11 +55,32 @@ class TranslationCubit extends Cubit<TranslationState> {
     );
   }
 
+  /// Background work can finish late; its result must not affect a new session.
+  void suspend() {
+    if (isClosed || _suspended) return;
+    _suspended = true;
+    _generation++;
+    emit(
+      state.copyWith(
+        pending: const <(int, String), String>{},
+        clearError: true,
+      ),
+    );
+  }
+
+  /// The comments owner requeues loaded comments after restoring the app.
+  void resume() {
+    if (isClosed || !_suspended) return;
+    _suspended = false;
+    retry();
+  }
+
   Future<void> translate({
     required int commentId,
     required String source,
   }) async {
     if (isClosed ||
+        _suspended ||
         !state.enabled ||
         !state.available ||
         state.targetLanguage == null ||
@@ -104,7 +127,7 @@ class TranslationCubit extends Cubit<TranslationState> {
           pending: <(int, String), String>{...state.pending}..remove(key),
         ),
       );
-    } on Object {
+    } on Object catch (error) {
       if (isClosed ||
           generation != _generation ||
           !state.enabled ||
@@ -115,11 +138,19 @@ class TranslationCubit extends Cubit<TranslationState> {
         ...state.failures,
         key: source,
       };
+      final bool interrupted =
+          error is PlatformException &&
+          <String>{
+            'cancelled',
+            'translation_cancelled',
+          }.contains(error.code.toLowerCase());
       emit(
         state.copyWith(
           pending: <(int, String), String>{...state.pending}..remove(key),
           failures: failures,
-          error: 'Translation unavailable. Showing original text.',
+          error: interrupted
+              ? null
+              : 'Translation unavailable. Showing original text.',
         ),
       );
     }

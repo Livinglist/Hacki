@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:bloc_test/bloc_test.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hacki/config/locator.dart';
 import 'package:hacki/cubits/cubits.dart';
@@ -104,7 +105,8 @@ Future<void> _waitFor(bool Function() condition) async {
 }
 
 void main() {
-  TestWidgetsFlutterBinding.ensureInitialized();
+  final TestWidgetsFlutterBinding binding =
+      TestWidgetsFlutterBinding.ensureInitialized();
 
   late _TranslationService service;
   late TranslationCubit translation;
@@ -299,6 +301,200 @@ void main() {
     expect(service.requests.skip(2).map((_Request r) => r.id), <int>[1, 2]);
   });
 
+  test(
+    'background interruptions retry automatically without an error',
+    () async {
+      final List<String?> errors = <String?>[];
+      final StreamSubscription<TranslationState> subscription = translation
+          .stream
+          .where((TranslationState state) => state.error != null)
+          .listen((TranslationState state) => errors.add(state.error));
+      addTearDown(subscription.cancel);
+      final CommentsCubit cubit = build();
+      load(cubit, <Comment>[_comment(1), _comment(2), _comment(3)]);
+      await _waitFor(() => service.requests.length == 2);
+      service.requests[0].response.complete('One');
+      await _waitFor(() => service.requests.length == 3);
+      lifecycle
+        ..add(AppLifecycleState.inactive)
+        ..add(AppLifecycleState.hidden)
+        ..add(AppLifecycleState.paused);
+      await _waitFor(() => translation.state.pendingCount == 0);
+      service.requests[1].response.completeError(
+        PlatformException(code: 'CANCELLED'),
+      );
+      service.requests[2].response.completeError(
+        PlatformException(code: 'UNAVAILABLE'),
+      );
+      load(cubit, <Comment>[...cubit.state.comments, _comment(4)]);
+      await Future<void>.delayed(Duration.zero);
+      expect(service.requests, hasLength(3));
+      expect(errors, isEmpty);
+      lifecycle.add(AppLifecycleState.resumed);
+      await _waitFor(() => service.requests.length == 5);
+      expect(service.requests.skip(3).map((_Request r) => r.id), <int>[2, 3]);
+      expect(
+        translation.state.translationFor(commentId: 1, source: 'Comment 1'),
+        'One',
+      );
+      service.requests[3].response.complete('Two');
+      service.requests[4].response.complete('Three');
+      await _waitFor(() => service.requests.length == 6);
+      expect(service.requests.last.id, 4);
+      service.requests.last.response.complete('Four');
+      await _waitFor(() => translation.state.pendingCount == 0);
+      expect(errors, isEmpty);
+    },
+  );
+
+  test('late cancellation after resume cannot fail the new request', () async {
+    final List<String?> errors = <String?>[];
+    final StreamSubscription<TranslationState> subscription = translation.stream
+        .where((TranslationState state) => state.error != null)
+        .listen((TranslationState state) => errors.add(state.error));
+    addTearDown(subscription.cancel);
+    final CommentsCubit cubit = build();
+    load(cubit, <Comment>[_comment(1)]);
+    await _waitFor(() => service.requests.length == 1);
+    lifecycle.add(AppLifecycleState.paused);
+    await _waitFor(() => translation.state.pendingCount == 0);
+    lifecycle.add(AppLifecycleState.resumed);
+    await Future<void>.delayed(Duration.zero);
+    expect(service.requests, hasLength(1));
+    service.requests.single.response.completeError(
+      PlatformException(code: 'TRANSLATION_FAILED'),
+    );
+    await _waitFor(() => service.requests.length == 2);
+    expect(errors, isEmpty);
+    expect(translation.state.failures, isEmpty);
+    service.requests.last.response.complete('One');
+    await _waitFor(
+      () =>
+          translation.state.translationFor(commentId: 1, source: 'Comment 1') ==
+          'One',
+    );
+    expect(errors, isEmpty);
+  });
+
+  test('resume retries failures from before backgrounding', () async {
+    final CommentsCubit cubit = build();
+    load(cubit, <Comment>[_comment(1)]);
+    await _waitFor(() => service.requests.length == 1);
+    service.requests.single.response.completeError(StateError('Offline'));
+    await _waitFor(() => translation.state.error != null);
+    lifecycle.add(AppLifecycleState.paused);
+    await _waitFor(() => translation.state.error == null);
+    lifecycle.add(AppLifecycleState.resumed);
+    await _waitFor(() => service.requests.length == 2);
+    expect(translation.state.failures, isEmpty);
+  });
+
+  test(
+    'inactive permission flow preserves active results and failures',
+    () async {
+      final CommentsCubit cubit = build();
+      load(cubit, <Comment>[_comment(1), _comment(2), _comment(3)]);
+      await _waitFor(() => service.requests.length == 2);
+      lifecycle.add(AppLifecycleState.inactive);
+      await Future<void>.delayed(Duration.zero);
+      service.requests[0].response.complete('One');
+      service.requests[1].response.completeError(StateError('Model denied'));
+      await _waitFor(() => translation.state.pendingCount == 0);
+      expect(service.requests, hasLength(2));
+      expect(
+        translation.state.translationFor(commentId: 1, source: 'Comment 1'),
+        'One',
+      );
+      expect(
+        translation.state.hasFailed(commentId: 2, source: 'Comment 2'),
+        isTrue,
+      );
+      lifecycle.add(AppLifecycleState.resumed);
+      await _waitFor(() => service.requests.length == 3);
+      expect(service.requests.last.id, 3);
+      service.requests.last.response.complete('Three');
+      await _waitFor(() => translation.state.pendingCount == 0);
+      lifecycle.add(AppLifecycleState.resumed);
+      await Future<void>.delayed(Duration.zero);
+      expect(service.requests, hasLength(3));
+      expect(
+        translation.state.hasFailed(commentId: 2, source: 'Comment 2'),
+        isTrue,
+      );
+    },
+  );
+
+  for (final bool settingsOff in <bool>[false, true]) {
+    test(
+      'resume preserves translation ${settingsOff ? 'Off' : 'hidden'}',
+      () async {
+        final CommentsCubit cubit = build();
+        load(cubit, <Comment>[_comment(1), _comment(2), _comment(3)]);
+        await _waitFor(() => service.requests.length == 2);
+        lifecycle.add(AppLifecycleState.paused);
+        await _waitFor(() => translation.state.pendingCount == 0);
+        if (settingsOff) {
+          setLanguage('');
+          await _waitFor(() => !translation.state.configured);
+        } else {
+          translation.toggle();
+        }
+        service.requests[0].response.completeError(
+          PlatformException(code: 'CANCELLED'),
+        );
+        service.requests[1].response.completeError(
+          PlatformException(code: 'CANCELLED'),
+        );
+        lifecycle.add(AppLifecycleState.resumed);
+        await Future<void>.delayed(Duration.zero);
+        expect(service.requests, hasLength(2));
+        expect(translation.state.enabled, isFalse);
+        expect(translation.state.error, isNull);
+      },
+    );
+  }
+
+  test('a screen opened in the background waits for resume', () async {
+    binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+    addTearDown(
+      () => binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed),
+    );
+    final CommentsCubit cubit = build();
+    load(cubit, <Comment>[_comment(1)]);
+    await _waitFor(() => translation.state.available);
+    expect(service.requests, isEmpty);
+    lifecycle.add(AppLifecycleState.resumed);
+    await _waitFor(() => service.requests.length == 1);
+  });
+
+  test(
+    'lifecycle events during close leave the translation owner intact',
+    () async {
+      final Completer<void> cancellation = Completer<void>();
+      final StreamController<Comment> incoming = StreamController<Comment>(
+        onCancel: () => cancellation.future,
+      );
+      when(
+        () => offline.getCachedCommentsStream(ids: any(named: 'ids')),
+      ).thenAnswer((_) => incoming.stream);
+      final CommentsCubit cubit = build();
+      await cubit.init();
+      incoming.add(_comment(1));
+      await _waitFor(() => service.requests.length == 1);
+      final Future<void> closing = cubit.close();
+      try {
+        await Future<void>.delayed(Duration.zero);
+        lifecycle.add(AppLifecycleState.paused);
+        await Future<void>.delayed(Duration.zero);
+        expect(translation.state.pendingCount, 1);
+      } finally {
+        cancellation.complete();
+        await closing;
+        await incoming.close();
+      }
+    },
+  );
+
   test('language changes replace queued targets and Off stops work', () async {
     final CommentsCubit cubit = build();
     load(cubit, <Comment>[_comment(1), _comment(2), _comment(3)]);
@@ -492,6 +688,7 @@ void main() {
       expect(translation.isClosed, isFalse);
       expect(preferenceChanges.hasListener, isFalse);
       expect(blocklistChanges.hasListener, isFalse);
+      expect(lifecycle.hasListener, isFalse);
       setLanguage('fr');
       service.requests[0].response.complete('One');
       service.requests[1].response.complete('Two');

@@ -74,9 +74,14 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
            order: defaultCommentsOrder,
          ),
        ) {
-    _appStateSubscription = _appLifecycleService.stream
-        .where((AppLifecycleState s) => s == AppLifecycleState.inactive)
-        .listen(_onAppHidden);
+    final AppLifecycleState? initialAppState = _translationCubit == null
+        ? null
+        : WidgetsBinding.instance.lifecycleState;
+    _areTranslationsPaused =
+        initialAppState != null && initialAppState != AppLifecycleState.resumed;
+    _appStateSubscription = _appLifecycleService.stream.listen(
+      _onAppLifecycleChanged,
+    );
     final bool initialHistoryEnabled = _isNavigationHistoryEnabled;
     _historyPreferenceSubscription = _preferenceCubit.stream
         .map((PreferenceState state) => state.areHistoryButtonsEnabled)
@@ -84,6 +89,10 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
         .distinct()
         .listen(_onHistoryButtonsChanged);
     if (_translationCubit != null) {
+      if (_areTranslationsPaused &&
+          initialAppState != AppLifecycleState.inactive) {
+        _translationCubit.suspend();
+      }
       _lastTranslationState = _translationCubit.state;
       _translationSubscription = _translationCubit.stream.listen(
         _onTranslationStateChanged,
@@ -129,6 +138,7 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
   final Set<(int, String, String)> _activeTranslations =
       <(int, String, String)>{};
   bool _isTranslationClosing = false;
+  bool _areTranslationsPaused = false;
   bool _translationRepliesBelongToRoot = true;
   final CommentCache _commentCache;
   final OfflineRepository _offlineRepository;
@@ -293,6 +303,7 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
   bool get _canTranslateComments =>
       !isClosed &&
       !_isTranslationClosing &&
+      !_areTranslationsPaused &&
       _translationCubit != null &&
       !_translationCubit.isClosed &&
       _translationCubit.state.available &&
@@ -2184,7 +2195,21 @@ comments length is ${state.comments.length}
     }
   }
 
-  void _onAppHidden(AppLifecycleState _) => _preserveCollapseState();
+  void _onAppLifecycleChanged(AppLifecycleState appState) {
+    if (isClosed || _isTranslationClosing) return;
+    if (appState == AppLifecycleState.inactive) _preserveCollapseState();
+    final bool wasPaused = _areTranslationsPaused;
+    _areTranslationsPaused = appState != AppLifecycleState.resumed;
+    if (_areTranslationsPaused) {
+      _translationQueue.clear();
+      // A permission sheet can make the app inactive without interrupting its
+      // active translation. Invalidate requests only after entering background.
+      if (appState != AppLifecycleState.inactive) _translationCubit?.suspend();
+    } else if (wasPaused) {
+      _translationCubit?.resume();
+      _queueCommentTranslations();
+    }
+  }
 
   @override
   Future<void> close() async {
