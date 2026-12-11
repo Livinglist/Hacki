@@ -12,6 +12,7 @@ void main() {
     required String branchName,
     Size size = const Size(390, 844),
     TextDirection direction = TextDirection.ltr,
+    bool useSafeArea = false,
   }) async {
     taps = 0;
     tester.view
@@ -31,7 +32,9 @@ void main() {
           body: GestureDetector(
             behavior: HitTestBehavior.opaque,
             onTap: () => taps++,
-            child: const SizedBox.expand(key: contentKey),
+            child: useSafeArea
+                ? const SafeArea(child: SizedBox.expand(key: contentKey))
+                : const SizedBox.expand(key: contentKey),
           ),
         ),
       ),
@@ -118,6 +121,16 @@ void main() {
   ) async {
     await pumpWatermark(tester, branchName: '');
     expect(find.text('unknown'), findsOneWidget);
+  });
+
+  testWidgets('app controls remain below the watermark', (
+    WidgetTester tester,
+  ) async {
+    await pumpWatermark(tester, branchName: 'feature/test', useSafeArea: true);
+    expect(
+      tester.getTopLeft(find.byKey(contentKey)).dy,
+      greaterThan(tester.getBottomLeft(find.text('feature/test')).dy),
+    );
   });
 
   testWidgets('default watermark uses compile-time branch metadata', (

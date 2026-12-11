@@ -19,7 +19,16 @@ class BuildBranchWatermark extends StatelessWidget {
     return Stack(
       fit: StackFit.expand,
       children: <Widget>[
-        child,
+        // Keep controls below the label without moving the watermark when
+        // routes or dialogs replace the app's content.
+        MediaQuery(
+          data: MediaQuery.of(context).copyWith(
+            padding:
+                MediaQuery.paddingOf(context) +
+                const EdgeInsets.only(top: Dimens.pt20),
+          ),
+          child: child,
+        ),
         Positioned(
           top: Dimens.zero,
           left: Dimens.zero,

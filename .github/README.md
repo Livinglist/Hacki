@@ -28,7 +28,8 @@ commands become available after the workflow is merged into `master`.
 ## Build branch watermark
 
 Builds from any branch other than exactly `master` display that branch name in a
-top-left watermark. PR commands pass the source branch name alongside the
+top-left watermark, with space above the app controls so it does not cover them.
+PR commands pass the source branch name alongside the
 captured commit. Push and manual builds use the selected branch name. Tag or
 detached builds, and builds without branch metadata, display `unknown`.
 
