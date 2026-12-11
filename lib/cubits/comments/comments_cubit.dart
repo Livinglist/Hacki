@@ -612,7 +612,10 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
 
     final Item item = state.item;
     final Item updatedItem =
-        await _hackerNewsRepository.fetchItem(id: item.id) ?? item;
+        await _hackerNewsRepository
+            .fetchItem(id: item.id)
+            .then(toBuildable) ??
+        item;
     if (isClosed || state.item.id != item.id) return;
 
     if (updatedItem is Comment) emit(state.copyWith(item: updatedItem));
