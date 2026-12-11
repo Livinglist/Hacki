@@ -12,8 +12,9 @@ extension ContextMenuBuilder on Widget {
     BuildContext context,
     EditableTextState editableTextState, {
     required Item item,
+    String? displayedText,
   }) {
-    final int start = editableTextState.textEditingValue.selection.base.offset;
+    final int start = editableTextState.textEditingValue.selection.start;
     final int end = editableTextState.textEditingValue.selection.end;
 
     final List<ContextMenuButtonItem> items = <ContextMenuButtonItem>[
@@ -22,7 +23,9 @@ extension ContextMenuBuilder on Widget {
 
     if (start != -1 && end != -1) {
       late final String text;
-      if (item is Buildable) {
+      if (displayedText != null) {
+        text = displayedText;
+      } else if (item is Buildable) {
         text = (item as Buildable).elements
             .map((LinkifyElement e) => e.text)
             .reduce((String value, String e) => '$value$e');
@@ -30,7 +33,11 @@ extension ContextMenuBuilder on Widget {
         text = item.text;
       }
 
-      final String selectedText = text.substring(start, end);
+      // Selection offsets belong to the displayed text, which can differ
+      // from the canonical comment when translated.
+      final int selectionStart = start.clamp(0, text.length);
+      final int selectionEnd = end.clamp(selectionStart, text.length);
+      final String selectedText = text.substring(selectionStart, selectionEnd);
       items
         ..insert(
           0,

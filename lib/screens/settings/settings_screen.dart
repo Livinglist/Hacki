@@ -454,6 +454,7 @@ class _SettingsViewState extends State<SettingsView>
                 onTap: showThemeSettingDialog,
               ),
               const LanguageSettings(),
+              const TranslationLanguageSettings(),
               const Divider(),
               ListTile(
                 title: Text('Filter Domains'.i18n),

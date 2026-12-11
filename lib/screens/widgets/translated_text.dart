@@ -1,0 +1,64 @@
+import 'dart:async';
+
+import 'package:flutter/widgets.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:hacki/cubits/translation/translation_cubit.dart';
+import 'package:visibility_detector/visibility_detector.dart';
+
+/// Opts a display into its screen's translation mode without changing its item.
+class TranslatedText extends StatefulWidget {
+  const TranslatedText({
+    required this.source,
+    required this.child,
+    required this.builder,
+    super.key,
+  });
+
+  final String source;
+  final Widget child;
+  final Widget Function(BuildContext, String) builder;
+
+  @override
+  State<TranslatedText> createState() => _TranslatedTextState();
+}
+
+class _TranslatedTextState extends State<TranslatedText> {
+  bool _visible = false;
+
+  void _request(TranslationCubit cubit) {
+    if (!_visible) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && _visible) unawaited(cubit.translate(widget.source));
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final TranslationCubit? cubit = context.watch<TranslationCubit?>();
+    if (cubit == null) return widget.child;
+    final TranslationCubit translationCubit = cubit;
+    return VisibilityDetector(
+      key: ObjectKey(this),
+      onVisibilityChanged: (VisibilityInfo info) {
+        _visible = info.visibleFraction > 0;
+        if (_visible) _request(translationCubit);
+      },
+      child: BlocBuilder<TranslationCubit, TranslationState>(
+        bloc: translationCubit,
+        buildWhen: (TranslationState previous, TranslationState current) =>
+            previous.enabled != current.enabled ||
+            previous.available != current.available ||
+            previous.targetLanguage != current.targetLanguage ||
+            previous.translationFor(widget.source) !=
+                current.translationFor(widget.source) ||
+            previous.failures.contains(widget.source) !=
+                current.failures.contains(widget.source),
+        builder: (BuildContext context, TranslationState state) {
+          _request(translationCubit);
+          final String? text = state.translationFor(widget.source);
+          return text == null ? widget.child : widget.builder(context, text);
+        },
+      ),
+    );
+  }
+}

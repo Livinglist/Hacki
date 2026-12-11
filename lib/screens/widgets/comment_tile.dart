@@ -22,6 +22,7 @@ class CommentTile extends StatelessWidget {
     required this.fetchMode,
     super.key,
     this.onMoreTapped,
+    this.translate = false,
     this.onEditTapped,
     this.onTrailingActionTapped,
     this.onLeadingActionTapped,
@@ -43,6 +44,7 @@ class CommentTile extends StatelessWidget {
     this.commentBackgroundColor = Colors.transparent,
   });
 
+  final bool translate;
   final String? opUsername;
   final Comment comment;
   final int level;
@@ -374,6 +376,10 @@ class CommentTile extends StatelessWidget {
                                           return ItemText(
                                             key: ValueKey<int>(comment.id),
                                             item: comment,
+                                            translate:
+                                                translate &&
+                                                !comment.isCollapsedByUser &&
+                                                !comment.isPending,
                                             selectable: isSelectable,
                                             textScaler: MediaQuery.of(
                                               context,

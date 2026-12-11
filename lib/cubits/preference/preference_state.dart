@@ -140,6 +140,9 @@ class PreferenceState extends Equatable {
   String get languageCode =>
       preferences.singleWhereType<LanguagePreference>().val;
 
+  String get translationLanguageCode =>
+      preferences.singleWhereType<TranslationLanguagePreference>().val;
+
   double get textScaleFactor =>
       preferences.singleWhereType<TextScaleFactorPreference>().val;
 

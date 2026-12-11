@@ -9,6 +9,7 @@ import 'package:hacki/models/models.dart';
 import 'package:hacki/repositories/preference_repository.dart';
 import 'package:hacki/screens/settings/settings_screen.dart';
 import 'package:hacki/screens/settings/widgets/language_settings.dart';
+import 'package:hacki/screens/settings/widgets/translation_language_settings.dart';
 import 'package:hacki/styles/styles.dart';
 import 'package:hacki/utils/haptic_feedback_utils.dart';
 import 'package:logger/logger.dart';
@@ -186,6 +187,20 @@ void main() {
         matching: find.byIcon(Icons.language),
       ),
       findsNothing,
+    );
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Translation language is directly below Language', (
+    WidgetTester tester,
+  ) async {
+    await pumpSettings(tester);
+    final Finder translation = find.byType(TranslationLanguageSettings);
+    await tester.ensureVisible(translation);
+    await tester.pumpAndSettle();
+    expect(
+      tester.getTopLeft(translation).dy,
+      closeTo(tester.getBottomLeft(find.byType(LanguageSettings)).dy, 0.01),
     );
     expect(tester.takeException(), isNull);
   });

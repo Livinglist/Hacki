@@ -8,6 +8,8 @@ import Photos
 
 @main
 @objc class AppDelegate: FlutterAppDelegate, FlutterImplicitEngineDelegate {
+    private var translationBridge: NativeTranslationBridge?
+
     override func application(
         _ application: UIApplication,
         didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
@@ -32,6 +34,9 @@ import Photos
 
     func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
         GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
+        translationBridge = NativeTranslationBridge(
+            binaryMessenger: engineBridge.applicationRegistrar.messenger()
+        )
         WorkmanagerPlugin.register(with: engineBridge.pluginRegistry.registrar(forPlugin: "be.tramckrijte.workmanager.WorkmanagerPlugin")!)
 
         let deepLinkChannel = FlutterMethodChannel(

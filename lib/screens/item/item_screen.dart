@@ -9,6 +9,7 @@ import 'package:hacki/blocs/blocs.dart';
 import 'package:hacki/config/constants.dart';
 import 'package:hacki/config/locator.dart';
 import 'package:hacki/cubits/cubits.dart';
+import 'package:hacki/cubits/translation/translation_cubit.dart';
 import 'package:hacki/extensions/extensions.dart';
 import 'package:hacki/models/models.dart';
 import 'package:hacki/repositories/repositories.dart';
@@ -65,6 +66,15 @@ class ItemScreen extends StatefulWidget {
   static Widget phone(ItemScreenArgs args, {bool showBackButton = false}) {
     return MultiBlocProvider(
       providers: <BlocProvider<dynamic>>[
+        BlocProvider<TranslationCubit>(
+          create: (BuildContext context) => TranslationCubit()
+            ..initialize(
+              targetLanguage: context
+                  .read<PreferenceCubit>()
+                  .state
+                  .translationLanguageCode,
+            ),
+        ),
         BlocProvider<CommentsCubit>(
           create: (BuildContext context) =>
               CommentsCubit(
@@ -114,6 +124,15 @@ class ItemScreen extends StatefulWidget {
       child: MultiBlocProvider(
         key: ValueKey<ItemScreenArgs>(args),
         providers: <BlocProvider<dynamic>>[
+          BlocProvider<TranslationCubit>(
+            create: (BuildContext context) => TranslationCubit()
+              ..initialize(
+                targetLanguage: context
+                    .read<PreferenceCubit>()
+                    .state
+                    .translationLanguageCode,
+              ),
+          ),
           BlocProvider<CommentsCubit>(
             create: (BuildContext context) =>
                 CommentsCubit(
@@ -262,6 +281,24 @@ class _ItemScreenState extends State<ItemScreen>
     /// strips the bottom view inset from the [MediaQuery] of its body.
     return MultiBlocListener(
       listeners: <BlocListener<dynamic, dynamic>>[
+        BlocListener<TranslationCubit, TranslationState>(
+          listenWhen: (TranslationState previous, TranslationState current) =>
+              previous.error == null && current.error != null,
+          listener: (BuildContext context, TranslationState state) =>
+              context.showSnackBar(
+                content: 'Translation unavailable. Showing original text.'.i18n,
+                label: 'Retry'.i18n,
+                action: context.read<TranslationCubit>().retry,
+              ),
+        ),
+        BlocListener<PreferenceCubit, PreferenceState>(
+          listenWhen: (PreferenceState previous, PreferenceState current) =>
+              previous.translationLanguageCode !=
+              current.translationLanguageCode,
+          listener: (BuildContext context, PreferenceState state) => context
+              .read<TranslationCubit>()
+              .setTargetLanguage(state.translationLanguageCode),
+        ),
         BlocListener<PostCubit, PostState>(
           listener: (BuildContext context, PostState postState) {
             if (postState.status == Status.success) {

@@ -107,6 +107,55 @@ void main() {
     );
   });
 
+  group('translation language', () {
+    test('starts off independently of the app language', () async {
+      SharedPreferences.setMockInitialValues(<String, Object>{
+        const LanguagePreference().key: 'fr',
+      });
+      final PreferenceCubit cubit = await loadCubit();
+
+      expect(cubit.state.languageCode, 'fr');
+      expect(cubit.state.translationLanguageCode, isEmpty);
+    });
+
+    test('persists a target and Off across launches', () async {
+      final PreferenceCubit cubit = await loadCubit();
+      cubit.update(const TranslationLanguagePreference(val: 'zh-Hans'));
+
+      final PreferenceCubit restored = await loadCubit();
+      expect(restored.state.translationLanguageCode, 'zh-Hans');
+
+      restored.update(const TranslationLanguagePreference());
+      expect((await loadCubit()).state.translationLanguageCode, isEmpty);
+      final SharedPreferences prefs = await SharedPreferences.getInstance();
+      expect(
+        prefs.getString(const TranslationLanguagePreference().key),
+        isEmpty,
+      );
+    });
+
+    test('changing the app language leaves the target unchanged', () async {
+      final PreferenceCubit cubit = await loadCubit();
+      cubit
+        ..update(const TranslationLanguagePreference(val: 'de'))
+        ..update(const LanguagePreference(val: 'ja'));
+
+      final PreferenceState restored = (await loadCubit()).state;
+      expect(restored.languageCode, 'ja');
+      expect(restored.translationLanguageCode, 'de');
+    });
+
+    test('restoring defaults disables translation', () async {
+      final PreferenceCubit cubit = await loadCubit();
+      cubit
+        ..update(const TranslationLanguagePreference(val: 'es'))
+        ..restoreDefaultSettings();
+
+      expect(cubit.state.translationLanguageCode, isEmpty);
+      expect((await loadCubit()).state.translationLanguageCode, isEmpty);
+    });
+  });
+
   test('persists order and visibility across preference reloads', () async {
     final PreferenceCubit original = await loadCubit();
     final List<ItemMenuAction> order = ItemMenuAction.values.reversed.toList();

@@ -216,6 +216,7 @@ class MainView extends StatelessWidget {
                         ),
                         child: CommentTile(
                           comment: comment,
+                          translate: true,
                           commentBackgroundColor: Theme.of(context).canvasColor,
                           index: index,
                           level: comment.level,
@@ -726,6 +727,8 @@ class _ParentItemSection extends StatelessWidget {
                                   ),
                                   child: ItemText(
                                     item: item,
+                                    translate:
+                                        item is Comment && !item.isPending,
                                     textScaler: MediaQuery.of(
                                       context,
                                     ).textScaler,

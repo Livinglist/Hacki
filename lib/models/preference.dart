@@ -55,6 +55,7 @@ abstract final class Preference<T> extends Equatable with SettingsDisplayable {
         const SwappedSlidePanesPreference(),
         const ItemMenuActionsPreference(),
         const LanguagePreference(),
+        const TranslationLanguagePreference(),
 
         ///
         /// !!! NOTE !!!
@@ -1311,4 +1312,22 @@ final class LanguagePreference extends StringPreference {
   @override
   LanguagePreference copyWith({required String? val}) =>
       LanguagePreference(val: val);
+}
+
+/// An empty value disables comment translation; other values are BCP 47 tags.
+final class TranslationLanguagePreference extends StringPreference {
+  const TranslationLanguagePreference({String? val}) : super(val: val ?? '');
+
+  @override
+  String get key => 'translationLanguagePreference';
+
+  @override
+  String get title => 'Translation language'.i18n;
+
+  @override
+  bool get isDisplayable => false;
+
+  @override
+  TranslationLanguagePreference copyWith({required String? val}) =>
+      TranslationLanguagePreference(val: val);
 }
