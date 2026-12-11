@@ -110,6 +110,8 @@ void main() {
   for (final (double, bool) layout in <(double, bool)>[
     (320, false),
     (345, true),
+    (600, false),
+    (800, true),
   ]) {
     final double width = layout.$1;
     final bool tablet = layout.$2;
@@ -187,6 +189,13 @@ void main() {
         );
         expect(horizontalStrip, findsOneWidget);
         final Finder settings = find.byTooltip('Go to settings');
+        if (width >= 600) {
+          // Preserve the Material app bar's standard four-pixel end inset.
+          expect(
+            tester.getRect(settings).right,
+            closeTo(tester.getRect(find.byType(CustomAppBar)).right - 4, 0.01),
+          );
+        }
         await tester.drag(horizontalStrip, const Offset(-250, 0));
         await tester.pumpAndSettle();
         expect(settings.hitTestable(), findsOneWidget);
@@ -218,6 +227,17 @@ void main() {
           find.byTooltip('Show translation').hitTestable(),
           findsOneWidget,
         );
+        expect(tester.takeException(), isNull);
+
+        cubit.setTargetLanguage('');
+        await tester.pumpAndSettle();
+        expect(find.byIcon(Icons.translate), findsNothing);
+        if (width >= 600) {
+          expect(
+            tester.getRect(settings).right,
+            closeTo(tester.getRect(find.byType(CustomAppBar)).right - 4, 0.01),
+          );
+        }
         expect(tester.takeException(), isNull);
       },
     );

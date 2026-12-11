@@ -40,6 +40,8 @@ class CustomAppBar extends AppBar {
                  start: splitViewEnabled ? 0 : kToolbarHeight,
                ),
                child: Row(
+                 mainAxisSize: MainAxisSize.min,
+                 mainAxisAlignment: MainAxisAlignment.end,
                  children: <Widget>[
                    const TranslationIconButton(),
                    Flexible(
