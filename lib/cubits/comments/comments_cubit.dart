@@ -303,8 +303,6 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
       !comment.isPending &&
       !comment.deleted &&
       !comment.dead &&
-      !comment.hidden &&
-      !comment.isHiddenByUser &&
       !(_blocklistCubit?.state.blocklist.contains(comment.by) ?? false) &&
       comment.text.trim().isNotEmpty &&
       comment.text.isValidCommentText;
@@ -330,8 +328,7 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
   }
 
   /// Keep request work beside the loaded comments, independently of row builds.
-  /// Collapsed rows still show a preview; their hidden descendants wait until
-  /// they are revealed.
+  /// Hidden comments and collapsed descendants translate as soon as they load.
   void _queueCommentTranslations() {
     _translationQueue.clear();
     _loadedTranslationComments.clear();

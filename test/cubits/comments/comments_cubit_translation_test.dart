@@ -389,7 +389,7 @@ void main() {
   );
 
   test(
-    'collapsed previews translate while excluded comments wait or skip',
+    'collapsed and hidden comments translate while unavailable content skips',
     () async {
       blocklist = const BlocklistState(blocklist: <String>['blocked']);
       final CommentsCubit cubit = build();
@@ -404,18 +404,66 @@ void main() {
         _comment(7, text: ' '),
         _comment(8, text: '[delayed]'),
       ]);
-      await _waitFor(() => service.requests.length == 1);
-      expect(service.requests.single.id, 1);
-      cubit.uncollapse(cubit.state.comments.first);
       await _waitFor(() => service.requests.length == 2);
-      expect(service.requests.last.id, 2);
-      blocklist = const BlocklistState(blocklist: <String>[]);
-      blocklistChanges.add(blocklist);
+      expect(service.requests.map((_Request r) => r.id), <int>[1, 2]);
       service.requests.first.response.complete('One');
       await _waitFor(() => service.requests.length == 3);
+      expect(service.requests.last.id, 3);
+      service.requests[1].response.complete('Two');
+      service.requests[2].response.complete('Three');
+      await _waitFor(() => translation.state.pendingCount == 0);
+      cubit.uncollapse(cubit.state.comments.first);
+      await Future<void>.delayed(Duration.zero);
+      expect(service.requests, hasLength(3));
+      expect(
+        translation.state.translationFor(commentId: 2, source: 'Comment 2'),
+        'Two',
+      );
+      blocklist = const BlocklistState(blocklist: <String>[]);
+      blocklistChanges.add(blocklist);
+      await _waitFor(() => service.requests.length == 4);
       expect(service.requests.last.id, 6);
     },
   );
+
+  for (final bool collapsedParent in <bool>[true, false]) {
+    test(
+      'new replies under a ${collapsedParent ? 'collapsed' : 'hidden'} parent '
+      'translate before being revealed',
+      () async {
+        final StreamController<Comment> replies = StreamController<Comment>();
+        when(
+          () => offline.getCachedCommentsStream(ids: any(named: 'ids')),
+        ).thenAnswer((_) => replies.stream);
+        final CommentsCubit cubit = build();
+        await cubit.init();
+        final Comment parent = _comment(
+          1,
+          kids: <int>[2],
+          collapsed: collapsedParent,
+          hiddenByUser: !collapsedParent,
+        );
+        load(cubit, <Comment>[parent]);
+        await _waitFor(() => service.requests.length == 1);
+        service.requests.single.response.complete('One');
+        replies.add(_comment(2, parent: 1));
+        await _waitFor(() => service.requests.length == 2);
+        expect(service.requests.last.id, 2);
+        expect(cubit.state.comments.last.isHiddenByUser, isTrue);
+        service.requests.last.response.complete('Two');
+        await _waitFor(
+          () =>
+              translation.state.translationFor(
+                commentId: 2,
+                source: 'Comment 2',
+              ) ==
+              'Two',
+        );
+        expect(cubit.state.comments.last.isHiddenByUser, isTrue);
+        await replies.close();
+      },
+    );
+  }
 
   test(
     'root changes discard comments still queued for the old thread',

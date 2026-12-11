@@ -50,7 +50,8 @@ Each Item screen provides a `TranslationCubit` for display state and a
 `CommentsCubit` that owns translation orchestration. `CommentsCubit` initializes
 translation from preferences, queues eligible root and loaded comments as data
 arrives or changes, and responds to target changes, show/hide, and retry. The
-queue limits dispatch and stops starting further work while hidden or closing.
+queue limits dispatch and stops starting further work while translation display
+is switched off or the screen is closing.
 A generation identity prevents requests completed after hide, target changes,
 or disposal from changing the display. Shared native work can finish into the cache after hide.
 Failures retain readable originals and successful translations. Retry or
@@ -58,10 +59,11 @@ hiding/showing can retry failures.
 
 `TranslatedText` only displays translation state. Widgets, visibility changes,
 and rendering callbacks do not start translation work. `CommentsCubit` queues
-the root comment and loaded replies, including collapsed previews; hidden,
-blocked, deleted, dead, and pending comments are excluded. Comments become
-eligible again when unhidden or unblocked. Collapsed previews and expanded
-bodies share the same comment ID and language cache entry. Translation does not
+the root comment and loaded replies regardless of their hidden or collapsed
+state, including descendants beneath hidden or collapsed parents. Blocked,
+deleted, dead, and pending comments are excluded; unblocking makes comments
+eligible again. Collapsed previews and expanded bodies share the same comment
+ID and language cache entry. Translation does not
 fetch additional HN comments or mutate `Item.text`, parsed original elements,
 offline caches, or reply/edit input.
 
@@ -80,7 +82,9 @@ controls, hiding while pending, content and target cache invalidation,
 deduplication/concurrency, stale completions, failures/retry, source formatting,
 the English-target no-op, and headless comment-load scheduling. Cache tests also
 cover ID/language isolation, storage reopen, hot-cache eviction, edits and clear
-races. Collapsed-preview tests verify reuse through collapse and expansion.
+races. Hidden-comment tests verify that newly loaded descendants translate before
+being revealed. Collapsed-preview tests verify reuse through collapse and
+expansion, including intermediate animation frames.
 
 Run Flutter formatting, analysis, and the test suite before publishing changes.
 Native compilation and first-use model download/permission flows also require
