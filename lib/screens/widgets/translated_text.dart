@@ -30,11 +30,14 @@ class _TranslatedTextState extends State<TranslatedText> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted && _visible) unawaited(cubit.translate(widget.source));
     });
+    // A delayed visibility notification can arrive between otherwise idle
+    // frames. Post-frame callbacks alone do not request a frame.
+    WidgetsBinding.instance.ensureVisualUpdate();
   }
 
   @override
   Widget build(BuildContext context) {
-    final TranslationCubit? cubit = context.watch<TranslationCubit?>();
+    final TranslationCubit? cubit = context.read<TranslationCubit?>();
     if (cubit == null) return widget.child;
     final TranslationCubit translationCubit = cubit;
     return VisibilityDetector(
@@ -44,6 +47,7 @@ class _TranslatedTextState extends State<TranslatedText> {
         if (_visible) _request(translationCubit);
       },
       child: BlocBuilder<TranslationCubit, TranslationState>(
+        key: ValueKey<String>(widget.source),
         bloc: translationCubit,
         buildWhen: (TranslationState previous, TranslationState current) =>
             previous.enabled != current.enabled ||

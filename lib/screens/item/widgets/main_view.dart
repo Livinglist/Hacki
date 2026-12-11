@@ -570,7 +570,7 @@ class _ParentItemSection extends StatelessWidget {
             'author': item.by,
             'time': item.timeAgo,
             'title': item.title,
-            'text': item.text,
+            'text': item is Comment ? '' : item.text,
           }),
       child: Column(
         children: <Widget>[
