@@ -8,12 +8,14 @@ import 'package:visibility_detector/visibility_detector.dart';
 /// Opts a display into its screen's translation mode without changing its item.
 class TranslatedText extends StatefulWidget {
   const TranslatedText({
+    required this.commentId,
     required this.source,
     required this.child,
     required this.builder,
     super.key,
   });
 
+  final int commentId;
   final String source;
   final Widget child;
   final Widget Function(BuildContext, String) builder;
@@ -28,7 +30,11 @@ class _TranslatedTextState extends State<TranslatedText> {
   void _request(TranslationCubit cubit) {
     if (!_visible) return;
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted && _visible) unawaited(cubit.translate(widget.source));
+      if (mounted && _visible) {
+        unawaited(
+          cubit.translate(commentId: widget.commentId, source: widget.source),
+        );
+      }
     });
     // A delayed visibility notification can arrive between otherwise idle
     // frames. Post-frame callbacks alone do not request a frame.
@@ -47,19 +53,34 @@ class _TranslatedTextState extends State<TranslatedText> {
         if (_visible) _request(translationCubit);
       },
       child: BlocBuilder<TranslationCubit, TranslationState>(
-        key: ValueKey<String>(widget.source),
+        key: ValueKey<(int, String)>((widget.commentId, widget.source)),
         bloc: translationCubit,
         buildWhen: (TranslationState previous, TranslationState current) =>
             previous.enabled != current.enabled ||
             previous.available != current.available ||
             previous.targetLanguage != current.targetLanguage ||
-            previous.translationFor(widget.source) !=
-                current.translationFor(widget.source) ||
-            previous.failures.contains(widget.source) !=
-                current.failures.contains(widget.source),
+            previous.translationFor(
+                  commentId: widget.commentId,
+                  source: widget.source,
+                ) !=
+                current.translationFor(
+                  commentId: widget.commentId,
+                  source: widget.source,
+                ) ||
+            previous.hasFailed(
+                  commentId: widget.commentId,
+                  source: widget.source,
+                ) !=
+                current.hasFailed(
+                  commentId: widget.commentId,
+                  source: widget.source,
+                ),
         builder: (BuildContext context, TranslationState state) {
           _request(translationCubit);
-          final String? text = state.translationFor(widget.source);
+          final String? text = state.translationFor(
+            commentId: widget.commentId,
+            source: widget.source,
+          );
           return text == null ? widget.child : widget.builder(context, text);
         },
       ),

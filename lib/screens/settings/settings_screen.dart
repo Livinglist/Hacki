@@ -27,6 +27,7 @@ import 'package:hacki/screens/home/home_screen.dart';
 import 'package:hacki/screens/settings/widgets/language_settings.dart';
 import 'package:hacki/screens/settings/widgets/widgets.dart';
 import 'package:hacki/screens/widgets/widgets.dart';
+import 'package:hacki/services/services.dart';
 import 'package:hacki/styles/styles.dart';
 import 'package:hacki/utils/utils.dart';
 import 'package:material_ui/material_ui.dart';
@@ -804,6 +805,7 @@ class _SettingsViewState extends State<SettingsView>
                   ..deleteCachedComments()
                   ..deleteCachedMetadata();
                 locator.get<CollapseStateCacheRepository>().clear();
+                unawaited(NativeTranslationService.instance.clearCache());
 
                 HapticFeedbackUtils.success();
                 showSnackBar(content: 'Cache cleared!'.i18n);

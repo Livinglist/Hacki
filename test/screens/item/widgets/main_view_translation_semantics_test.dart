@@ -41,6 +41,7 @@ class _TranslationService implements TranslationService {
 
   @override
   Future<String> translate({
+    required int commentId,
     required String text,
     required String targetLanguage,
   }) => response.future;

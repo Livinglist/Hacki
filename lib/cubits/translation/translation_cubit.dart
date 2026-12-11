@@ -21,6 +21,7 @@ class TranslationCubit extends Cubit<TranslationState> {
 
   /// Settings configure the target; null/empty means translation is off.
   void setTargetLanguage(String? target) {
+    if (isClosed) return;
     final String? language = target == null || target.isEmpty ? null : target;
     if (language == state.targetLanguage) return;
     _generation++;
@@ -29,11 +30,13 @@ class TranslationCubit extends Cubit<TranslationState> {
         available: state.available,
         targetLanguage: language,
         enabled: language != null,
+        translations: state.translations,
       ),
     );
   }
 
   void toggle({String? targetLanguage}) {
+    if (isClosed) return;
     if (targetLanguage != null && targetLanguage != state.targetLanguage) {
       setTargetLanguage(targetLanguage);
       return;
@@ -43,36 +46,57 @@ class TranslationCubit extends Cubit<TranslationState> {
     emit(
       state.copyWith(
         enabled: !state.enabled,
-        pending: const <String>{},
-        failures: const <String>{},
+        pending: const <(int, String), String>{},
+        failures: const <(int, String), String>{},
         clearError: true,
       ),
     );
   }
 
-  Future<void> translate(String source) async {
+  Future<void> translate({
+    required int commentId,
+    required String source,
+  }) async {
     if (isClosed ||
         !state.enabled ||
         !state.available ||
         state.targetLanguage == null ||
-        source.trim().isEmpty ||
-        state.translations.containsKey(source) ||
-        state.pending.contains(source) ||
-        state.failures.contains(source)) {
+        source.trim().isEmpty) {
       return;
     }
     final int generation = _generation;
     final String target = state.targetLanguage!;
-    emit(state.copyWith(pending: <String>{...state.pending, source}));
+    final (int, String) key = (commentId, target);
+    if (state.translations[key]?.source == source ||
+        state.pending[key] == source ||
+        state.failures[key] == source) {
+      return;
+    }
+    emit(
+      state.copyWith(
+        translations: <(int, String), ({String source, String translation})>{
+          ...state.translations,
+        }..remove(key),
+        pending: <(int, String), String>{...state.pending, key: source},
+        failures: <(int, String), String>{...state.failures}..remove(key),
+      ),
+    );
     try {
       final String translated = await _service.translate(
+        commentId: commentId,
         text: source,
         targetLanguage: target,
       );
-      if (isClosed || generation != _generation || !state.enabled) return;
-      final Map<String, String> translations = <String, String>{
+      if (isClosed ||
+          generation != _generation ||
+          !state.enabled ||
+          state.pending[key] != source) {
+        return;
+      }
+      final Map<(int, String), ({String source, String translation})>
+      translations = <(int, String), ({String source, String translation})>{
         ...state.translations,
-        source: translated,
+        key: (source: source, translation: translated),
       };
       if (translations.length > 256) {
         translations.remove(translations.keys.first);
@@ -80,16 +104,24 @@ class TranslationCubit extends Cubit<TranslationState> {
       emit(
         state.copyWith(
           translations: translations,
-          pending: <String>{...state.pending}..remove(source),
+          pending: <(int, String), String>{...state.pending}..remove(key),
         ),
       );
     } on Object {
-      if (isClosed || generation != _generation || !state.enabled) return;
-      final Set<String> failures = <String>{...state.failures, source};
-      if (failures.length > 256) failures.remove(failures.first);
+      if (isClosed ||
+          generation != _generation ||
+          !state.enabled ||
+          state.pending[key] != source) {
+        return;
+      }
+      final Map<(int, String), String> failures = <(int, String), String>{
+        ...state.failures,
+        key: source,
+      };
+      if (failures.length > 256) failures.remove(failures.keys.first);
       emit(
         state.copyWith(
-          pending: <String>{...state.pending}..remove(source),
+          pending: <(int, String), String>{...state.pending}..remove(key),
           failures: failures,
           error: 'Translation unavailable. Showing original text.',
         ),
@@ -99,7 +131,12 @@ class TranslationCubit extends Cubit<TranslationState> {
 
   void retry() {
     if (isClosed) return;
-    emit(state.copyWith(failures: const <String>{}, clearError: true));
+    emit(
+      state.copyWith(
+        failures: const <(int, String), String>{},
+        clearError: true,
+      ),
+    );
   }
 
   void clearError() {

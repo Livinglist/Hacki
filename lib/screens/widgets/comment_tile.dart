@@ -309,19 +309,9 @@ class CommentTile extends StatelessWidget {
                                             const CenteredText.blocked()
                                           else
                                             Expanded(
-                                              child: Text(
-                                                comment.text,
-                                                style: TextStyle(
-                                                  color: Theme.of(
-                                                    context,
-                                                  ).disabledColor,
-                                                  fontSize: prefState
-                                                      .fontSize
-                                                      .fontSize,
-                                                  overflow:
-                                                      TextOverflow.ellipsis,
-                                                ),
-                                                maxLines: 1,
+                                              child: _collapsedPreview(
+                                                context,
+                                                prefState,
                                               ),
                                             ),
                                         ],
@@ -460,6 +450,32 @@ class CommentTile extends StatelessWidget {
 
             return wrapper;
           },
+    );
+  }
+
+  Widget _collapsedPreview(BuildContext context, PreferenceState preference) {
+    Widget preview(String text) => Text(
+      text,
+      style: TextStyle(
+        color: Theme.of(context).disabledColor,
+        fontSize: preference.fontSize.fontSize,
+        overflow: TextOverflow.ellipsis,
+      ),
+      maxLines: 1,
+    );
+
+    final Widget original = preview(comment.text);
+    if (!translate ||
+        !isActionable ||
+        !comment.isCollapsedByUser ||
+        comment.isPending) {
+      return original;
+    }
+    return TranslatedText(
+      commentId: comment.id,
+      source: comment.text,
+      builder: (_, String text) => preview(text),
+      child: original,
     );
   }
 

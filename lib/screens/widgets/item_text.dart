@@ -33,6 +33,7 @@ class ItemText extends StatelessWidget {
     final Widget original = _buildText(context);
     if (!translate || item.text.isEmpty) return original;
     return TranslatedText(
+      commentId: item.id,
       source: item.text,
       child: original,
       builder: (BuildContext context, String translated) =>

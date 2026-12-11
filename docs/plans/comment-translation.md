@@ -35,9 +35,14 @@ platform's networking rather than Hacki's Dart network proxy.
 ## Flutter integration
 
 `NativeTranslationService` bridges the `hacki/translation` method channel. It
-limits concurrency, deduplicates requests, and keeps a bounded in-memory cache
-keyed by original content and target language. Translation protects URLs, code
-blocks, paragraph breaks, and emphasis markers, splitting prose into bounded
+limits concurrency and deduplicates requests by comment ID, target language,
+and source version. Successful results are saved in a Hive lazy box under the
+comment ID and normalized target language, with a bounded hot memory cache.
+Opening another thread or restarting the app reuses those results without
+native translation work. Each saved entry also records the original source;
+edited comment text requires a new translation. Older in-flight versions cannot
+overwrite a newer cached result. Translation protects URLs, code blocks,
+paragraph breaks, and emphasis markers, splitting prose into bounded
 native requests. Translation quality depends on the context available within
 each prose fragment.
 
@@ -49,23 +54,29 @@ Failures retain readable originals and successful translations. Retry or
 hiding/showing can retry failures.
 
 `TranslatedText` schedules work only for visible opted-in comment bodies,
-including a root comment and lazily loaded replies. Hidden, blocked, deleted,
-collapsed, and pending comments do not start translation. Translation does not
-fetch additional HN comments or mutate `Item.text`, parsed original elements,
+including a root comment, lazily loaded replies, and visible collapsed
+previews. Collapsed previews and expanded bodies share the same comment ID and
+language cache entry. Hidden, blocked, deleted, and pending comments do not
+start translation. Translation does not fetch additional HN comments or mutate
+`Item.text`, parsed original elements,
 offline caches, or reply/edit input.
 
 Translated rendering reconstructs rich spans, retains clickable URLs, and uses
 the displayed text for selection menus and accessibility. Search, ancestor
 dialogs, article content, sharing, story titles, and reply composition retain
-their existing behavior. No translations are persisted across app restarts;
-downloaded native models are managed by the platforms.
+their existing behavior. Settings → Clear cache clears the stored translations
+and hot cache. Failed translations are not cached. The Hive cache uses the app's
+temporary directory, so the operating system may purge it; downloaded native
+models are managed by the platforms.
 
 ## Validation
 
 Deterministic tests cover preference persistence and placement, configured/off
 controls, hiding while pending, content and target cache invalidation,
 deduplication/concurrency, stale completions, failures/retry, source formatting,
-the English-target no-op, and visibility-based scheduling.
+the English-target no-op, and visibility-based scheduling. Cache tests also
+cover ID/language isolation, storage reopen, hot-cache eviction, edits and clear
+races. Collapsed-preview tests verify reuse through collapse and expansion.
 
 Run Flutter formatting, analysis, and the test suite before publishing changes.
 Native compilation and first-use model download/permission flows also require

@@ -4,21 +4,33 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hacki/cubits/cubits.dart';
 import 'package:hacki/services/services.dart';
 
+typedef _Request = ({
+  int commentId,
+  String text,
+  String target,
+  Completer<String> response,
+});
+
 class _FakeTranslationService implements TranslationService {
   bool available = true;
-  final List<(String, String, Completer<String>)> requests =
-      <(String, String, Completer<String>)>[];
+  final List<_Request> requests = <_Request>[];
 
   @override
   Future<bool> isAvailable() async => available;
 
   @override
   Future<String> translate({
+    required int commentId,
     required String text,
     required String targetLanguage,
   }) {
     final Completer<String> response = Completer<String>();
-    requests.add((text, targetLanguage, response));
+    requests.add((
+      commentId: commentId,
+      text: text,
+      target: targetLanguage,
+      response: response,
+    ));
     return response.future;
   }
 }
@@ -40,18 +52,137 @@ void main() {
     'Off does not request translation; selecting a language enables it',
     () async {
       await cubit.initialize();
-      await cubit.translate('Hello');
+      await cubit.translate(commentId: 1, source: 'Hello');
       expect(service.requests, isEmpty);
       cubit.setTargetLanguage('es');
       expect(cubit.state.enabled, isTrue);
-      final Future<void> request = cubit.translate('Hello');
-      expect(service.requests.single.$2, 'es');
-      service.requests.single.$3.complete('Hola');
+      final Future<void> request = cubit.translate(
+        commentId: 1,
+        source: 'Hello',
+      );
+      expect(service.requests.single.commentId, 1);
+      expect(service.requests.single.target, 'es');
+      service.requests.single.response.complete('Hola');
       await request;
-      expect(cubit.state.translationFor('Hello'), 'Hola');
+      expect(cubit.state.translationFor(commentId: 1, source: 'Hello'), 'Hola');
       cubit.setTargetLanguage('');
       expect(cubit.state.configured, isFalse);
-      expect(cubit.state.translationFor('Hello'), isNull);
+      expect(cubit.state.translationFor(commentId: 1, source: 'Hello'), isNull);
+    },
+  );
+
+  test(
+    'duplicate work for the same ID, language and source is skipped',
+    () async {
+      await cubit.initialize(targetLanguage: 'es');
+      final Future<void> request = cubit.translate(
+        commentId: 1,
+        source: 'Hello',
+      );
+      await cubit.translate(commentId: 1, source: 'Hello');
+      expect(service.requests, hasLength(1));
+      service.requests.single.response.complete('Hola');
+      await request;
+      await cubit.translate(commentId: 1, source: 'Hello');
+      expect(service.requests, hasLength(1));
+    },
+  );
+
+  test('comments with identical content retain independent IDs', () async {
+    await cubit.initialize(targetLanguage: 'es');
+    final Future<void> first = cubit.translate(commentId: 1, source: 'Hello');
+    final Future<void> second = cubit.translate(commentId: 2, source: 'Hello');
+    expect(service.requests.map((_Request request) => request.commentId), <int>[
+      1,
+      2,
+    ]);
+    service.requests[0].response.complete('Hola uno');
+    service.requests[1].response.complete('Hola dos');
+    await Future.wait(<Future<void>>[first, second]);
+    expect(
+      cubit.state.translationFor(commentId: 1, source: 'Hello'),
+      'Hola uno',
+    );
+    expect(
+      cubit.state.translationFor(commentId: 2, source: 'Hello'),
+      'Hola dos',
+    );
+  });
+
+  test(
+    'an edited comment requests fresh translation for the same ID',
+    () async {
+      await cubit.initialize(targetLanguage: 'es');
+      final Future<void> first = cubit.translate(commentId: 1, source: 'Hello');
+      service.requests.single.response.complete('Hola');
+      await first;
+      expect(
+        cubit.state.translationFor(commentId: 1, source: 'Edited'),
+        isNull,
+      );
+      final Future<void> edited = cubit.translate(
+        commentId: 1,
+        source: 'Edited',
+      );
+      expect(service.requests.last.text, 'Edited');
+      expect(cubit.state.translations, isEmpty);
+      service.requests.last.response.complete('Editado');
+      await edited;
+      expect(
+        cubit.state.translationFor(commentId: 1, source: 'Edited'),
+        'Editado',
+      );
+      expect(cubit.state.translationFor(commentId: 1, source: 'Hello'), isNull);
+    },
+  );
+
+  for (final bool oldCompletesFirst in <bool>[true, false]) {
+    test('old-source completion cannot replace an edit '
+        '(old completes first: $oldCompletesFirst)', () async {
+      await cubit.initialize(targetLanguage: 'es');
+      final Future<void> old = cubit.translate(commentId: 1, source: 'Hello');
+      final Future<void> edited = cubit.translate(
+        commentId: 1,
+        source: 'Edited',
+      );
+      expect(service.requests, hasLength(2));
+      if (oldCompletesFirst) {
+        service.requests[0].response.complete('Hola');
+        await old;
+        expect(cubit.state.pending[(1, 'es')], 'Edited');
+        expect(cubit.state.translations, isEmpty);
+      }
+      service.requests[1].response.complete('Editado');
+      await edited;
+      if (!oldCompletesFirst) {
+        service.requests[0].response.complete('Hola');
+        await old;
+      }
+      expect(cubit.state.pendingCount, 0);
+      expect(
+        cubit.state.translationFor(commentId: 1, source: 'Edited'),
+        'Editado',
+      );
+      expect(cubit.state.translationFor(commentId: 1, source: 'Hello'), isNull);
+    });
+  }
+
+  test(
+    'an old-source failure does not fail an edited pending comment',
+    () async {
+      await cubit.initialize(targetLanguage: 'es');
+      final Future<void> old = cubit.translate(commentId: 1, source: 'Hello');
+      final Future<void> edited = cubit.translate(
+        commentId: 1,
+        source: 'Edited',
+      );
+      service.requests[0].response.completeError(StateError('Offline'));
+      await old;
+      expect(cubit.state.pending[(1, 'es')], 'Edited');
+      expect(cubit.state.failures, isEmpty);
+      expect(cubit.state.error, isNull);
+      service.requests[1].response.complete('Editado');
+      await edited;
     },
   );
 
@@ -59,14 +190,17 @@ void main() {
     'undo immediately restores originals and ignores late completion',
     () async {
       await cubit.initialize(targetLanguage: 'es');
-      final Future<void> request = cubit.translate('Hello');
+      final Future<void> request = cubit.translate(
+        commentId: 1,
+        source: 'Hello',
+      );
       expect(cubit.state.pendingCount, 1);
       cubit.toggle();
       expect(cubit.state.enabled, isFalse);
       expect(cubit.state.pendingCount, 0);
-      service.requests.single.$3.complete('Hola');
+      service.requests.single.response.complete('Hola');
       await request;
-      expect(cubit.state.translationFor('Hello'), isNull);
+      expect(cubit.state.translationFor(commentId: 1, source: 'Hello'), isNull);
       expect(cubit.state.translations, isEmpty);
     },
   );
@@ -80,56 +214,118 @@ void main() {
   });
 
   test(
-    'changing language ignores stale content and requests new target',
+    'language change ignores stale requests and keeps cached languages',
     () async {
       await cubit.initialize(targetLanguage: 'es');
-      final Future<void> oldRequest = cubit.translate('Hello');
+      final Future<void> cached = cubit.translate(
+        commentId: 2,
+        source: 'Thanks',
+      );
+      service.requests.single.response.complete('Gracias');
+      await cached;
+      final Future<void> old = cubit.translate(commentId: 1, source: 'Hello');
       cubit.setTargetLanguage('fr');
-      final Future<void> newRequest = cubit.translate('Hello');
-      service.requests[0].$3.complete('Hola');
-      service.requests[1].$3.complete('Bonjour');
-      await Future.wait(<Future<void>>[oldRequest, newRequest]);
-      expect(cubit.state.targetLanguage, 'fr');
-      expect(cubit.state.translationFor('Hello'), 'Bonjour');
+      expect(
+        cubit.state.translationFor(commentId: 2, source: 'Thanks'),
+        isNull,
+      );
+      final Future<void> current = cubit.translate(
+        commentId: 1,
+        source: 'Hello',
+      );
+      service.requests[1].response.complete('Hola');
+      service.requests[2].response.complete('Bonjour');
+      await Future.wait(<Future<void>>[old, current]);
+      expect(
+        cubit.state.translationFor(commentId: 1, source: 'Hello'),
+        'Bonjour',
+      );
+      cubit.setTargetLanguage('es');
+      expect(
+        cubit.state.translationFor(commentId: 2, source: 'Thanks'),
+        'Gracias',
+      );
+      await cubit.translate(commentId: 2, source: 'Thanks');
+      expect(service.requests, hasLength(3));
     },
   );
 
   test(
-    'partial failure preserves successes and retry clears failed entries',
+    'partial failure preserves successes and retry permits fresh work',
     () async {
       await cubit.initialize(targetLanguage: 'es');
-      final Future<void> first = cubit.translate('Hello');
-      final Future<void> second = cubit.translate('Goodbye');
-      service.requests[0].$3.complete('Hola');
-      service.requests[1].$3.completeError(StateError('Offline'));
+      final Future<void> first = cubit.translate(commentId: 1, source: 'Hello');
+      final Future<void> second = cubit.translate(
+        commentId: 2,
+        source: 'Goodbye',
+      );
+      service.requests[0].response.complete('Hola');
+      service.requests[1].response.completeError(StateError('Offline'));
       await Future.wait(<Future<void>>[first, second]);
-      expect(cubit.state.translationFor('Hello'), 'Hola');
+      expect(cubit.state.translationFor(commentId: 1, source: 'Hello'), 'Hola');
       expect(cubit.state.error, isNotNull);
-      expect(cubit.state.failures, contains('Goodbye'));
-      await cubit.translate('Goodbye');
+      expect(cubit.state.hasFailed(commentId: 2, source: 'Goodbye'), isTrue);
+      expect(cubit.state.hasFailed(commentId: 2, source: 'Edited'), isFalse);
+      await cubit.translate(commentId: 2, source: 'Goodbye');
       expect(service.requests, hasLength(2));
       cubit.retry();
       expect(cubit.state.error, isNull);
-      final Future<void> retry = cubit.translate('Goodbye');
-      service.requests.last.$3.complete('Adiós');
+      final Future<void> retry = cubit.translate(
+        commentId: 2,
+        source: 'Goodbye',
+      );
+      service.requests.last.response.complete('Adiós');
       await retry;
-      expect(cubit.state.translationFor('Goodbye'), 'Adiós');
+      expect(
+        cubit.state.translationFor(commentId: 2, source: 'Goodbye'),
+        'Adiós',
+      );
     },
   );
+
+  test('edited text does not inherit a failure for its ID', () async {
+    await cubit.initialize(targetLanguage: 'es');
+    final Future<void> first = cubit.translate(commentId: 1, source: 'Hello');
+    service.requests.single.response.completeError(StateError('Offline'));
+    await first;
+    final Future<void> edited = cubit.translate(commentId: 1, source: 'Edited');
+    expect(service.requests, hasLength(2));
+    expect(cubit.state.failures, isEmpty);
+    service.requests.last.response.complete('Editado');
+    await edited;
+  });
+
+  test('state translation cache is bounded', () async {
+    await cubit.initialize(targetLanguage: 'es');
+    for (int id = 1; id <= 257; id++) {
+      final Future<void> request = cubit.translate(
+        commentId: id,
+        source: 'Hello',
+      );
+      service.requests.last.response.complete('Hola $id');
+      await request;
+    }
+    expect(cubit.state.translations, hasLength(256));
+    expect(cubit.state.translationFor(commentId: 1, source: 'Hello'), isNull);
+    expect(
+      cubit.state.translationFor(commentId: 257, source: 'Hello'),
+      'Hola 257',
+    );
+  });
 
   test('unavailable platform never requests translation', () async {
     service.available = false;
     await cubit.initialize(targetLanguage: 'es');
-    await cubit.translate('Hello');
+    await cubit.translate(commentId: 1, source: 'Hello');
     expect(cubit.state.available, isFalse);
     expect(service.requests, isEmpty);
   });
 
   test('completion after disposal does not emit', () async {
     await cubit.initialize(targetLanguage: 'es');
-    final Future<void> request = cubit.translate('Hello');
+    final Future<void> request = cubit.translate(commentId: 1, source: 'Hello');
     await cubit.close();
-    service.requests.single.$3.complete('Hola');
+    service.requests.single.response.complete('Hola');
     await request;
     expect(cubit.state.translations, isEmpty);
   });

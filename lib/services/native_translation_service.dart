@@ -2,11 +2,13 @@ import 'dart:async';
 import 'dart:collection';
 
 import 'package:flutter/services.dart';
+import 'package:hacki/repositories/repositories.dart';
 
 abstract interface class TranslationService {
   Future<bool> isAvailable();
 
   Future<String> translate({
+    required int commentId,
     required String text,
     required String targetLanguage,
   });
@@ -16,24 +18,31 @@ abstract interface class TranslationService {
 class NativeTranslationService implements TranslationService {
   NativeTranslationService({
     MethodChannel channel = const MethodChannel('hacki/translation'),
+    TranslationCacheRepository? cacheRepository,
     this.cacheCapacity = 256,
     this.maxConcurrentRequests = 2,
   }) : assert(cacheCapacity > 0, 'cacheCapacity must be positive'),
        assert(maxConcurrentRequests > 0, 'concurrency must be positive'),
-       _channel = channel;
+       _channel = channel,
+       _cacheRepository = cacheRepository ?? TranslationCacheRepository();
 
   static final NativeTranslationService instance = NativeTranslationService();
 
   final int cacheCapacity;
   final int maxConcurrentRequests;
   final MethodChannel _channel;
-  final LinkedHashMap<(String, String), String> _cache =
-      LinkedHashMap<(String, String), String>();
-  final Map<(String, String), Future<String>> _inFlight =
-      <(String, String), Future<String>>{};
+  final TranslationCacheRepository _cacheRepository;
+  final LinkedHashMap<(int, String), TranslationCacheEntry> _cache =
+      LinkedHashMap<(int, String), TranslationCacheEntry>();
+  final Map<(int, String, String), _TranslationRequest> _inFlight =
+      <(int, String, String), _TranslationRequest>{};
+  final Map<(int, String), _TranslationRequest> _latestRequests =
+      <(int, String), _TranslationRequest>{};
   final Queue<Future<void> Function()> _queue =
       Queue<Future<void> Function()>();
   int _activeRequests = 0;
+  int _cacheGeneration = 0;
+  Future<void> _storageBarrier = Future<void>.value();
 
   @override
   Future<bool> isAvailable() async {
@@ -48,46 +57,138 @@ class NativeTranslationService implements TranslationService {
 
   @override
   Future<String> translate({
+    required int commentId,
     required String text,
     required String targetLanguage,
   }) {
-    final String target = targetLanguage.replaceAll('_', '-');
+    final String target = TranslationCacheRepository.normalizeLanguage(
+      targetLanguage,
+    );
     if (text.trim().isEmpty || target == 'en') {
       return Future<String>.value(text);
     }
-    final (String, String) key = (text, target);
-    final String? cached = _cache.remove(key);
-    if (cached != null) {
+    final (int, String) key = (commentId, target);
+    final (int, String, String) requestKey = (commentId, target, text);
+    final _TranslationRequest? pending = _inFlight[requestKey];
+    final TranslationCacheEntry? cached = _cache.remove(key);
+    if (cached != null && cached.sourceText == text) {
+      // The native result can be hot while its persistent write is pending.
+      // Preserve that version's write token when another caller reuses it.
+      if (pending != null) {
+        _latestRequests[key] = pending;
+      } else {
+        // Returning a saved version invalidates another edit's pending result.
+        _latestRequests.remove(key);
+      }
       _cache[key] = cached;
-      return Future<String>.value(cached);
+      return Future<String>.value(cached.translatedText);
     }
-    final Future<String>? pending = _inFlight[key];
-    if (pending != null) return pending;
+    if (pending != null) {
+      _latestRequests[key] = pending;
+      return pending.completer.future;
+    }
 
-    final Completer<String> completer = Completer<String>();
-    _inFlight[key] = completer.future;
+    final _TranslationRequest request = _TranslationRequest();
+    final int generation = _cacheGeneration;
+    _inFlight[requestKey] = request;
+    _latestRequests[key] = request;
+    bool isCurrent() =>
+        generation == _cacheGeneration &&
+        identical(_latestRequests[key], request);
     _queue.add(() async {
       try {
+        await _storageBarrier;
+        final TranslationCacheEntry? saved = await _loadSaved(
+          commentId,
+          target,
+        );
+        if (saved != null && saved.sourceText == text) {
+          if (isCurrent()) _remember(key, saved);
+          request.completer.complete(saved.translatedText);
+          return;
+        }
         final String translated = await _translatePreservingStructure(
           text,
           target,
         );
-        // Avoid retaining exceptionally large comments in the memory cache.
-        if (text.length + translated.length <= 32768) {
-          _cache[key] = translated;
-          while (_cache.length > cacheCapacity) {
-            _cache.remove(_cache.keys.first);
-          }
+        if (isCurrent()) {
+          final TranslationCacheEntry entry = TranslationCacheEntry(
+            sourceText: text,
+            translatedText: translated,
+          );
+          _remember(key, entry);
+          await _persist(commentId, target, entry, isCurrent);
         }
-        completer.complete(translated);
+        request.completer.complete(translated);
       } on Object catch (error, stackTrace) {
-        completer.completeError(error, stackTrace);
+        request.completer.completeError(error, stackTrace);
       } finally {
-        unawaited(_inFlight.remove(key));
+        // Clear cache and edited-source requests can replace this record while
+        // native work is running. Never remove a newer request's bookkeeping.
+        if (identical(_inFlight[requestKey], request)) {
+          _inFlight.remove(requestKey);
+        }
+        if (identical(_latestRequests[key], request)) {
+          _latestRequests.remove(key);
+        }
       }
     });
     _drainQueue();
-    return completer.future;
+    return request.completer.future;
+  }
+
+  void _remember((int, String) key, TranslationCacheEntry entry) {
+    // Avoid retaining exceptionally large comments in the hot memory cache.
+    if (entry.sourceText.length + entry.translatedText.length > 32768) return;
+    _cache
+      ..remove(key)
+      ..[key] = entry;
+    while (_cache.length > cacheCapacity) {
+      _cache.remove(_cache.keys.first);
+    }
+  }
+
+  Future<TranslationCacheEntry?> _loadSaved(int id, String target) async {
+    try {
+      return await _cacheRepository.load(commentId: id, targetLanguage: target);
+    } on Object {
+      return null;
+    }
+  }
+
+  Future<void> _persist(
+    int id,
+    String target,
+    TranslationCacheEntry entry,
+    bool Function() isCurrent,
+  ) async {
+    try {
+      await _cacheRepository.save(
+        commentId: id,
+        targetLanguage: target,
+        entry: entry,
+        shouldWrite: isCurrent,
+      );
+    } on Object {
+      // Storage is an optimization: a successful native result stays readable.
+      return;
+    }
+  }
+
+  Future<void> clearCache() {
+    _cacheGeneration++;
+    _cache.clear();
+    _latestRequests.clear();
+    _inFlight.clear();
+    return _storageBarrier = _storageBarrier.then((_) => _clearSaved());
+  }
+
+  Future<void> _clearSaved() async {
+    try {
+      await _cacheRepository.clear();
+    } on Object {
+      return;
+    }
   }
 
   void _drainQueue() {
@@ -166,4 +267,8 @@ class NativeTranslationService implements TranslationService {
     output.write(prose.substring(end));
     return output.toString();
   }
+}
+
+class _TranslationRequest {
+  final Completer<String> completer = Completer<String>();
 }

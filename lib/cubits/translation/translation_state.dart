@@ -5,31 +5,42 @@ class TranslationState extends Equatable {
     this.available = false,
     this.enabled = false,
     this.targetLanguage,
-    this.translations = const <String, String>{},
-    this.pending = const <String>{},
-    this.failures = const <String>{},
+    this.translations =
+        const <(int, String), ({String source, String translation})>{},
+    this.pending = const <(int, String), String>{},
+    this.failures = const <(int, String), String>{},
     this.error,
   });
 
   final bool available;
   final bool enabled;
   final String? targetLanguage;
-  final Map<String, String> translations;
-  final Set<String> pending;
-  final Set<String> failures;
+  final Map<(int, String), ({String source, String translation})> translations;
+  final Map<(int, String), String> pending;
+  final Map<(int, String), String> failures;
   final String? error;
 
   bool get configured => targetLanguage != null;
   int get pendingCount => pending.length;
-  String? translationFor(String source) =>
-      enabled ? translations[source] : null;
+  String? translationFor({required int commentId, required String source}) {
+    if (!enabled || targetLanguage == null) return null;
+    final ({String source, String translation})? translated =
+        translations[(commentId, targetLanguage!)];
+    if (translated == null || translated.source != source) return null;
+    return translated.translation;
+  }
+
+  bool hasFailed({required int commentId, required String source}) =>
+      enabled &&
+      targetLanguage != null &&
+      failures[(commentId, targetLanguage!)] == source;
 
   TranslationState copyWith({
     bool? available,
     bool? enabled,
-    Map<String, String>? translations,
-    Set<String>? pending,
-    Set<String>? failures,
+    Map<(int, String), ({String source, String translation})>? translations,
+    Map<(int, String), String>? pending,
+    Map<(int, String), String>? failures,
     String? error,
     bool clearError = false,
   }) => TranslationState(

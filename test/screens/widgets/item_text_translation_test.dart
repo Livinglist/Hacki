@@ -20,6 +20,7 @@ class _FakeTranslationService implements TranslationService {
 
   @override
   Future<String> translate({
+    required int commentId,
     required String text,
     required String targetLanguage,
   }) async => 'Bonjour monde: https://example.com';

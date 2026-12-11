@@ -26,6 +26,7 @@ class _Service implements TranslationService {
 
   @override
   Future<String> translate({
+    required int commentId,
     required String text,
     required String targetLanguage,
   }) => response.future;
@@ -78,7 +79,7 @@ void main() {
     addTearDown(cubit.close);
     await cubit.initialize(targetLanguage: 'fr');
     await pumpAction(tester, cubit);
-    final Future<void> request = cubit.translate('Hello');
+    final Future<void> request = cubit.translate(commentId: 1, source: 'Hello');
     await tester.pump();
     await tester.pump();
     expect(find.byType(CircularProgressIndicator), findsOneWidget);
@@ -89,7 +90,7 @@ void main() {
     expect(cubit.state.enabled, isFalse);
     service.response.complete('Bonjour');
     await request;
-    expect(cubit.state.translationFor('Hello'), isNull);
+    expect(cubit.state.translationFor(commentId: 1, source: 'Hello'), isNull);
   });
 
   testWidgets('unavailable native translation keeps a disabled explanation', (
