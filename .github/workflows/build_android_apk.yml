@@ -1,5 +1,9 @@
 name: Build Android APK
 
+# Produces signed per-ABI APKs and an AAB as workflow artifacts. On an open,
+# same-repository PR, authorized collaborators can request this workflow with
+# /build-android or /build; see build_pr.yml for commands and access rules.
+# Push and manual builds continue to work independently of PR comment builds.
 on:
   # Allow manual builds of this workflow.
   workflow_dispatch: { }
@@ -32,6 +36,15 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
+      # PR builds use the source branch alongside the captured commit SHA;
+      # push/manual builds use the selected branch. Tags, detached builds, and
+      # builds without branch metadata use "unknown".
+      # Every branch except exactly "master" appears as a top-left watermark:
+      # text at 50% opacity, no background, no layout changes or gesture capture,
+      # even when it overlaps app views. "master" suppresses the watermark.
+      # Local Flutter builds accept the same metadata, for example:
+      # submodules/flutter/bin/flutter run --dart-define=HACKI_BUILD_BRANCH=feat/my-change
+      # Use --dart-define=HACKI_BUILD_BRANCH=master for a local unwatermarked build.
       HACKI_BUILD_BRANCH: ${{ inputs.build_branch || (github.ref_type == 'branch' && github.ref_name) || 'unknown' }}
 
     steps:
