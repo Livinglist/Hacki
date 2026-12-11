@@ -1,8 +1,8 @@
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:hacki/cubits/translation/translation_cubit.dart';
-import 'package:hacki/services/native_translation_service.dart';
+import 'package:hacki/cubits/cubits.dart';
+import 'package:hacki/services/services.dart';
 
 class _FakeTranslationService implements TranslationService {
   bool available = true;

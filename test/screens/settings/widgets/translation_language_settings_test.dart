@@ -5,7 +5,7 @@ import 'package:hacki/cubits/cubits.dart';
 import 'package:hacki/l10n/l10n.dart';
 import 'package:hacki/models/models.dart';
 import 'package:hacki/repositories/preference_repository.dart';
-import 'package:hacki/screens/settings/widgets/translation_language_settings.dart';
+import 'package:hacki/screens/settings/widgets/widgets.dart';
 import 'package:hacki/utils/haptic_feedback_utils.dart';
 import 'package:logger/logger.dart';
 import 'package:material_ui/material_ui.dart';

@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:hacki/services/native_translation_service.dart';
+import 'package:hacki/services/services.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

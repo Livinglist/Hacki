@@ -1,6 +1,6 @@
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
-import 'package:hacki/services/native_translation_service.dart';
+import 'package:hacki/services/services.dart';
 
 part 'translation_state.dart';
 

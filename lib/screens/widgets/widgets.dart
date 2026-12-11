@@ -30,4 +30,5 @@ export 'stories_list_view.dart';
 export 'story_tile.dart';
 export 'tap_down_wrapper.dart';
 export 'tips/tips.dart';
+export 'translated_text.dart';
 export 'web_view_bottom_sheet.dart';

@@ -5,11 +5,9 @@ import 'package:feature_discovery/feature_discovery.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hacki/cubits/cubits.dart';
-import 'package:hacki/cubits/translation/translation_cubit.dart';
 import 'package:hacki/models/models.dart';
-import 'package:hacki/screens/item/widgets/custom_app_bar.dart';
-import 'package:hacki/screens/item/widgets/translation_icon_button.dart';
-import 'package:hacki/services/native_translation_service.dart';
+import 'package:hacki/screens/item/widgets/widgets.dart';
+import 'package:hacki/services/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 
