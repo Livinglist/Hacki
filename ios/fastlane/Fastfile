@@ -41,9 +41,17 @@ platform :ios do
       key_id: APPSTORECONNECT_KEY_ID,
       issuer_id: APPSTORECONNECT_ISSUER_ID
     )
-latest_testflight_build_number
-    # Figure out the build number (and optionally build name)
-    new_build_number = ( + 1)
+    # Include uploads still processing, including those from interrupted runs.
+    app = Spaceship::ConnectAPI::App.find(APP_IDENTIFIER)
+    pending_build_numbers = app.get_build_deliveries.map { |build| Integer(build.cf_build_version) }
+    new_build_number = ([latest_testflight_build_number] + pending_build_numbers).max + 1
+    UI.message("iOS build number: #{new_build_number}")
+    github_output = ENV['GITHUB_OUTPUT']
+    if github_output && !github_output.empty?
+      File.open(github_output, 'a') do |output|
+        output.puts("build_number=#{new_build_number}")
+      end
+    end
 
     # Prep the xcodeproject from Flutter without building (`--config-only`)
     flutter_args = [
@@ -51,6 +59,7 @@ latest_testflight_build_number
       "--release", "--no-pub", "--no-codesign",
       "--build-number", new_build_number.to_s
     ]
+    flutter_args << "--dart-define=HACKI_BUILD_BRANCH=#{ENV.fetch('HACKI_BUILD_BRANCH', 'unknown')}"
     backend_url = ENV.fetch('HACKI_BACKEND_URL', '')
     backend_api_key = ENV.fetch('HACKI_BACKEND_API_KEY', '')
     unless backend_url.empty? || backend_api_key.empty?
@@ -67,7 +76,7 @@ latest_testflight_build_number
     )
 
     increment_build_number({
-      build_number: latest_testflight_build_number + 1
+      build_number: new_build_number
     })
   
     # Build & sign using Runner.xcworkspace
@@ -78,9 +87,8 @@ latest_testflight_build_number
     )
 
     upload_to_testflight(
-      # This takes a long time, so don't waste GH runner minutes (but it means manually needing to
-      # set the build live for external testers).
-      skip_waiting_for_build_processing: true,
+      skip_waiting_for_build_processing: false,
+      skip_submission: true,
     )
   end
 end

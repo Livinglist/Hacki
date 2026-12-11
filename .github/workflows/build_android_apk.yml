@@ -3,6 +3,16 @@ name: Build Android APK
 on:
   # Allow manual builds of this workflow.
   workflow_dispatch: { }
+  workflow_call:
+    inputs:
+      build_ref:
+        description: Immutable PR head commit selected by the comment workflow.
+        required: true
+        type: string
+      build_branch:
+        description: PR head branch name used for the in-app build watermark.
+        required: true
+        type: string
   push:
     branches:
       - master
@@ -15,14 +25,16 @@ on:
       - android/**
       - .github/workflows/build_android_apk.yml
 
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      HACKI_BUILD_BRANCH: ${{ inputs.build_branch || (github.ref_type == 'branch' && github.ref_name) || 'unknown' }}
 
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v7
-
       - name: Set up Java
         uses: actions/setup-java@v6
         with:
@@ -32,8 +44,10 @@ jobs:
       - name: Check out from git
         uses: actions/checkout@v7
         with:
+          ref: ${{ inputs.build_ref || github.sha }}
           submodules: recursive
           fetch-depth: 0
+          persist-credentials: false
       - run: submodules/flutter/bin/flutter doctor
       - run: submodules/flutter/bin/flutter pub get
       - run: submodules/flutter/bin/dart format --set-exit-if-changed lib test integration_test
@@ -56,6 +70,7 @@ jobs:
       - name: Build signed release APK
         run: |
           submodules/flutter/bin/flutter build apk --release --split-per-abi \
+            --dart-define="HACKI_BUILD_BRANCH=$HACKI_BUILD_BRANCH" \
             --dart-define="HACKI_BACKEND_URL=$HACKI_BACKEND_URL" \
             --dart-define="HACKI_BACKEND_API_KEY=$HACKI_BACKEND_API_KEY"
         env:
@@ -73,6 +88,7 @@ jobs:
       - name: Build signed release app bundle
         run: |
           submodules/flutter/bin/flutter build appbundle --release \
+            --dart-define="HACKI_BUILD_BRANCH=$HACKI_BUILD_BRANCH" \
             --dart-define="HACKI_BACKEND_URL=$HACKI_BACKEND_URL" \
             --dart-define="HACKI_BACKEND_API_KEY=$HACKI_BACKEND_API_KEY"
         env:

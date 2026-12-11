@@ -1,0 +1,115 @@
+name: Build PR from comment
+run-name: "Build PR #${{ github.event.issue.number }} (${{ github.event.comment.body }})"
+
+on:
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: read
+
+jobs:
+  authorize:
+    # Only a standalone command on a PR starts a build request. Edited
+    # comments, ordinary issues, and commands embedded in prose are ignored.
+    if: >-
+      github.event.issue.pull_request &&
+      contains(fromJSON('["/build-ios", "/build-android", "/build"]'), github.event.comment.body)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      # Only the trusted authorization job can post the run confirmation.
+      pull-requests: write
+    outputs:
+      sha: ${{ steps.request.outputs.sha }}
+      branch: ${{ steps.request.outputs.branch }}
+      ios: ${{ steps.request.outputs.ios }}
+      android: ${{ steps.request.outputs.android }}
+    steps:
+      # This script comes from the default-branch workflow; do not check out
+      # or execute PR code before authorizing access to signing secrets.
+      - name: Authorize request, resolve PR head, and confirm build
+        id: request
+        uses: actions/github-script@v8
+        with:
+          script: |
+            const command = context.payload.comment.body;
+            const commands = new Map([
+              ['/build-ios', { ios: true, android: false }],
+              ['/build-android', { ios: false, android: true }],
+              ['/build', { ios: true, android: true }],
+            ]);
+            const targets = commands.get(command);
+            if (!targets) {
+              core.setFailed('Expected /build-ios, /build-android, or /build.');
+              return;
+            }
+
+            const { data: access } = await github.rest.repos.getCollaboratorPermissionLevel({
+              ...context.repo,
+              username: context.payload.comment.user.login,
+            });
+            if (!['admin', 'maintain', 'write'].includes(access.permission)) {
+              core.setFailed('PR builds require write, maintain, or admin repository permission.');
+              return;
+            }
+
+            const { data: pr } = await github.rest.pulls.get({
+              ...context.repo,
+              pull_number: context.issue.number,
+            });
+            if (pr.state !== 'open') {
+              core.setFailed('Build commands only work on open pull requests.');
+              return;
+            }
+            if (pr.head.repo?.full_name !== `${context.repo.owner}/${context.repo.repo}`) {
+              core.setFailed('Signed builds require a branch in this repository; fork PRs are not supported.');
+              return;
+            }
+
+            const platforms = [
+              targets.ios && 'iOS/TestFlight',
+              targets.android && 'Android APK/AAB',
+            ].filter(Boolean).join(' and ');
+            const runUrl = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            await github.rest.issues.createComment({
+              ...context.repo,
+              issue_number: context.issue.number,
+              body: [
+                `Build request accepted: \`${command}\` for **${platforms}**.`,
+                '',
+                `Commit: \`${pr.head.sha}\``,
+                '',
+                `[View the GitHub Actions run](${runUrl})`,
+              ].join('\n'),
+            });
+
+            // Capture the immutable SHA once so /build uses the same commit
+            // for both platforms even if the PR branch advances afterward.
+            core.setOutput('sha', pr.head.sha);
+            core.setOutput('branch', pr.head.ref);
+            core.setOutput('ios', String(targets.ios));
+            core.setOutput('android', String(targets.android));
+            await core.summary
+              .addHeading(`Build request for PR #${context.issue.number}`)
+              .addRaw(`Command: ${command}\n\nCommit: ${pr.head.sha}\n`)
+              .write();
+
+  ios:
+    needs: authorize
+    if: needs.authorize.outputs.ios == 'true'
+    uses: ./.github/workflows/publish_ios.yml
+    with:
+      build_ref: ${{ needs.authorize.outputs.sha }}
+      build_branch: ${{ needs.authorize.outputs.branch }}
+    secrets: inherit
+
+  android:
+    needs: authorize
+    if: needs.authorize.outputs.android == 'true'
+    uses: ./.github/workflows/build_android_apk.yml
+    with:
+      build_ref: ${{ needs.authorize.outputs.sha }}
+      build_branch: ${{ needs.authorize.outputs.branch }}
+    secrets: inherit

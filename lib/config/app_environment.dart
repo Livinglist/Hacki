@@ -1,5 +1,11 @@
 /// Compile-time configuration supplied with Flutter's `--dart-define` option.
 abstract final class AppEnvironment {
+  /// Source branch supplied by the build workflow or a local `--dart-define`.
+  static const String buildBranch = String.fromEnvironment(
+    'HACKI_BUILD_BRANCH',
+    defaultValue: 'unknown',
+  );
+
   /// Public HTTPS base URL of the optional Hacker News fallback backend.
   static const String backendUrl = String.fromEnvironment('HACKI_BACKEND_URL');
 
