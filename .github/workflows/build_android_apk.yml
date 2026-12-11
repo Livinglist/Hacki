@@ -9,6 +9,10 @@ on:
         description: Immutable PR head commit selected by the comment workflow.
         required: true
         type: string
+      build_branch:
+        description: PR head branch name used for the in-app build watermark.
+        required: true
+        type: string
   push:
     branches:
       - master
@@ -27,6 +31,8 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      HACKI_BUILD_BRANCH: ${{ inputs.build_branch || (github.ref_type == 'branch' && github.ref_name) || 'unknown' }}
 
     steps:
       - name: Set up Java
@@ -64,6 +70,7 @@ jobs:
       - name: Build signed release APK
         run: |
           submodules/flutter/bin/flutter build apk --release --split-per-abi \
+            --dart-define="HACKI_BUILD_BRANCH=$HACKI_BUILD_BRANCH" \
             --dart-define="HACKI_BACKEND_URL=$HACKI_BACKEND_URL" \
             --dart-define="HACKI_BACKEND_API_KEY=$HACKI_BACKEND_API_KEY"
         env:
@@ -81,6 +88,7 @@ jobs:
       - name: Build signed release app bundle
         run: |
           submodules/flutter/bin/flutter build appbundle --release \
+            --dart-define="HACKI_BUILD_BRANCH=$HACKI_BUILD_BRANCH" \
             --dart-define="HACKI_BACKEND_URL=$HACKI_BACKEND_URL" \
             --dart-define="HACKI_BACKEND_API_KEY=$HACKI_BACKEND_API_KEY"
         env:

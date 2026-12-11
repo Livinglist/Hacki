@@ -9,6 +9,10 @@ on:
         description: Immutable PR head commit selected by the comment workflow.
         required: true
         type: string
+      build_branch:
+        description: PR head branch name used for the in-app build watermark.
+        required: true
+        type: string
   push:
     branches:
       - master
@@ -78,4 +82,5 @@ jobs:
           SSH_AUTH_SOCK: /tmp/ssh_agent.sock
           HACKI_BACKEND_URL: ${{ vars.HACKI_BACKEND_URL }}
           HACKI_BACKEND_API_KEY: ${{ secrets.HACKI_BACKEND_API_KEY }}
+          HACKI_BUILD_BRANCH: ${{ inputs.build_branch || (github.ref_type == 'branch' && github.ref_name) || 'unknown' }}
         run: cd ios && bundle exec fastlane beta

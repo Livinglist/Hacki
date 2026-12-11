@@ -52,6 +52,7 @@ platform :ios do
       "--release", "--no-pub", "--no-codesign",
       "--build-number", new_build_number.to_s
     ]
+    flutter_args << "--dart-define=HACKI_BUILD_BRANCH=#{ENV.fetch('HACKI_BUILD_BRANCH', 'unknown')}"
     backend_url = ENV.fetch('HACKI_BACKEND_URL', '')
     backend_api_key = ENV.fetch('HACKI_BACKEND_API_KEY', '')
     unless backend_url.empty? || backend_api_key.empty?

@@ -387,12 +387,14 @@ class HackiApp extends StatelessWidget {
                                     builder:
                                         (BuildContext context, Widget? child) =>
                                             LocaleListener(
-                                              child: state.isDevModeEnabled
-                                                  ? _buildDevOverlay(
-                                                      context,
-                                                      child!,
-                                                    )
-                                                  : child!,
+                                              child: BuildBranchWatermark(
+                                                child: state.isDevModeEnabled
+                                                    ? _buildDevOverlay(
+                                                        context,
+                                                        child!,
+                                                      )
+                                                    : child!,
+                                              ),
                                             ),
                                   ),
                                 ),

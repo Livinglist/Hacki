@@ -23,6 +23,7 @@ jobs:
       pull-requests: write
     outputs:
       sha: ${{ steps.request.outputs.sha }}
+      branch: ${{ steps.request.outputs.branch }}
       ios: ${{ steps.request.outputs.ios }}
       android: ${{ steps.request.outputs.android }}
     steps:
@@ -87,6 +88,7 @@ jobs:
             // Capture the immutable SHA once so /build uses the same commit
             // for both platforms even if the PR branch advances afterward.
             core.setOutput('sha', pr.head.sha);
+            core.setOutput('branch', pr.head.ref);
             core.setOutput('ios', String(targets.ios));
             core.setOutput('android', String(targets.android));
             await core.summary
@@ -100,6 +102,7 @@ jobs:
     uses: ./.github/workflows/publish_ios.yml
     with:
       build_ref: ${{ needs.authorize.outputs.sha }}
+      build_branch: ${{ needs.authorize.outputs.branch }}
     secrets: inherit
 
   android:
@@ -108,4 +111,5 @@ jobs:
     uses: ./.github/workflows/build_android_apk.yml
     with:
       build_ref: ${{ needs.authorize.outputs.sha }}
+      build_branch: ${{ needs.authorize.outputs.branch }}
     secrets: inherit
