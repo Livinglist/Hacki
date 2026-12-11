@@ -21,8 +21,8 @@ abstract class Constants {
       'https://news.ycombinator.com/newsguidelines.html';
   static const String githubIssueLink =
       '$githubLink/issues/new?title=Found+a+bug+in+Hacki&body=Please+describe+the+problem.';
-  static const String wikipediaLink = 'https://en.wikipedia.org/wiki/';
-  static const String wiktionaryLink = 'https://en.wiktionary.org/wiki/';
+  static const String wikipediaDomain = 'wikipedia.org';
+  static const String wiktionaryDomain = 'wiktionary.org';
   static const String hackerNewsHomepageLink = 'https://news.ycombinator.com/';
   static const String hackerNewsItemLinkPrefix =
       'https://news.ycombinator.com/item?id=';

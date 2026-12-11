@@ -13,6 +13,7 @@ extension ContextMenuBuilder on Widget {
     EditableTextState editableTextState, {
     required Item item,
     String? displayedText,
+    String languageCode = 'en',
   }) {
     final int start = editableTextState.textEditingValue.selection.start;
     final int end = editableTextState.textEditingValue.selection.end;
@@ -38,6 +39,19 @@ extension ContextMenuBuilder on Widget {
       final int selectionStart = start.clamp(0, text.length);
       final int selectionEnd = end.clamp(selectionStart, text.length);
       final String selectedText = text.substring(selectionStart, selectionEnd);
+      final String languageTag = languageCode
+          .trim()
+          .replaceAll('_', '-')
+          .toLowerCase();
+      final String language =
+          RegExp(r'^[a-z]{2,3}(?:-[a-z0-9]{2,8})*$').hasMatch(languageTag)
+          ? languageTag.split('-').first
+          : 'en';
+      String wikiLink(String domain) => Uri(
+        scheme: 'https',
+        host: '$language.$domain',
+        pathSegments: <String>['wiki', selectedText],
+      ).toString();
       items
         ..insert(
           0,
@@ -51,17 +65,13 @@ extension ContextMenuBuilder on Widget {
         )
         ..addAll(<ContextMenuButtonItem>[
           ContextMenuButtonItem(
-            onPressed: () => LinkUtils.launch(
-              '''${Constants.wikipediaLink}$selectedText''',
-              context,
-            ),
+            onPressed: () =>
+                LinkUtils.launch(wikiLink(Constants.wikipediaDomain), context),
             label: 'Wikipedia'.i18n,
           ),
           ContextMenuButtonItem(
-            onPressed: () => LinkUtils.launch(
-              '''${Constants.wiktionaryLink}$selectedText''',
-              context,
-            ),
+            onPressed: () =>
+                LinkUtils.launch(wikiLink(Constants.wiktionaryDomain), context),
             label: 'Wiktionary'.i18n,
           ),
         ]);

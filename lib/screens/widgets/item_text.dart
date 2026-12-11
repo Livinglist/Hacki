@@ -36,12 +36,20 @@ class ItemText extends StatelessWidget {
       commentId: item.id,
       source: item.text,
       child: original,
-      builder: (BuildContext context, String translated) =>
-          _buildText(context, translated: translated),
+      builder: (BuildContext context, String translated) => _buildText(
+        context,
+        translated: translated,
+        languageCode:
+            context.read<TranslationCubit>().state.targetLanguage ?? 'en',
+      ),
     );
   }
 
-  Widget _buildText(BuildContext context, {String? translated}) {
+  Widget _buildText(
+    BuildContext context, {
+    String? translated,
+    String languageCode = 'en',
+  }) {
     final PreferenceState prefState = context.read<PreferenceCubit>().state;
     final TextStyle style = TextStyle(fontSize: prefState.fontSize.fontSize);
     final TextStyle linkStyle = TextStyle(
@@ -103,6 +111,7 @@ class ItemText extends StatelessWidget {
                       editableTextState,
                       item: item,
                       displayedText: span.toPlainText(),
+                      languageCode: languageCode,
                     ),
                 semanticsLabel: span.toPlainText(),
               );

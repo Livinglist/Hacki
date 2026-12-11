@@ -73,12 +73,15 @@ fetch additional HN comments or mutate `Item.text`, parsed original elements,
 offline caches, or reply/edit input.
 
 Translated rendering reconstructs rich spans, retains clickable URLs, and uses
-the displayed text for selection menus and accessibility. Search, ancestor
-dialogs, article content, sharing, story titles, and reply composition retain
-their existing behavior. Settings → Clear cache clears the stored translations
-and hot cache. Failed translations are not cached. The Hive cache uses the app's
-temporary directory, so the operating system may purge it; downloaded native
-models are managed by the platforms.
+the displayed text for selection menus and accessibility. Wikipedia and
+Wiktionary lookups use the language currently displayed by the comment; original
+English text opens the English editions, including while a translation is
+pending, failed, or hidden. Selected titles are encoded as URL path segments.
+Search, ancestor dialogs, article content, sharing, story titles, and reply
+composition retain their existing behavior. Settings → Clear cache clears the
+stored translations and hot cache. Failed translations are not cached. The Hive
+cache uses the app's temporary directory, so the operating system may purge it;
+downloaded native models are managed by the platforms.
 
 ## Validation
 
