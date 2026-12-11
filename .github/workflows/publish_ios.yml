@@ -76,6 +76,7 @@ jobs:
             ssh-add - <<< "${{ secrets.SSH_PRIVATE_KEY }}"
 
       - name: Build & Publish to TestFlight with Fastlane
+        id: publish
         env:
           APP_STORE_CONNECT_API_KEY_KEY: ${{ secrets.APP_STORE_CONNECT_API_KEY_KEY }}
           MATCH_PASSWORD: ${{ secrets.MATCH_PASSWORD }}
@@ -84,3 +85,10 @@ jobs:
           HACKI_BACKEND_API_KEY: ${{ secrets.HACKI_BACKEND_API_KEY }}
           HACKI_BUILD_BRANCH: ${{ inputs.build_branch || (github.ref_type == 'branch' && github.ref_name) || 'unknown' }}
         run: cd ios && bundle exec fastlane beta
+
+      - name: Print iOS build number
+        if: ${{ always() && steps.publish.outputs.build_number != '' }}
+        env:
+          IOS_BUILD_NUMBER: ${{ steps.publish.outputs.build_number }}
+        run: |
+          printf 'iOS build number: %s\n' "$IOS_BUILD_NUMBER"
