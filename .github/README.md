@@ -1,0 +1,23 @@
+# PR builds
+
+Post one of these exact commands as a new comment in a pull request's
+Conversation tab:
+
+| Comment | Result |
+| --- | --- |
+| `/build-ios` | Run Publish (iOS), including the signed TestFlight upload. |
+| `/build-android` | Build signed Android APKs and an AAB, saved as workflow artifacts. |
+| `/build` | Run both builds against the same PR head commit. |
+
+The commenter must have write, maintain, or admin access. The PR must be open
+and its branch must belong to this repository. Fork PRs cannot access these
+signed builds. Each request captures the PR head SHA before starting either
+build; later pushes require another comment. Editing a comment does not trigger
+a build, and commands in ordinary issues or embedded in other text are ignored.
+
+Open the **Build PR from comment** run in the repository's Actions tab to see the
+selected commit, build logs, and Android artifacts. A failed authorization job
+explains why a request was rejected. Existing push and manual builds still work.
+
+GitHub only listens for `issue_comment` workflows on the default branch. These
+commands become available after the workflow is merged into `master`.

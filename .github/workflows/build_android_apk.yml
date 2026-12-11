@@ -3,6 +3,12 @@ name: Build Android APK
 on:
   # Allow manual builds of this workflow.
   workflow_dispatch: { }
+  workflow_call:
+    inputs:
+      build_ref:
+        description: Immutable PR head commit selected by the comment workflow.
+        required: true
+        type: string
   push:
     branches:
       - master
@@ -15,14 +21,14 @@ on:
       - android/**
       - .github/workflows/build_android_apk.yml
 
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v7
-
       - name: Set up Java
         uses: actions/setup-java@v6
         with:
@@ -32,8 +38,10 @@ jobs:
       - name: Check out from git
         uses: actions/checkout@v7
         with:
+          ref: ${{ inputs.build_ref || github.sha }}
           submodules: recursive
           fetch-depth: 0
+          persist-credentials: false
       - run: submodules/flutter/bin/flutter doctor
       - run: submodules/flutter/bin/flutter pub get
       - run: submodules/flutter/bin/dart format --set-exit-if-changed lib test integration_test
