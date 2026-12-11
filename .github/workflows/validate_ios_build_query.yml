@@ -28,10 +28,10 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
 
-      - name: Set up the pinned Ruby and Fastlane dependencies
+      - name: Set up Ruby and the pinned Fastlane dependencies
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: '3.3.0'
+          ruby-version: '3.3'
           bundler-cache: true
 
       - name: Validate the supported App Store Connect builds query
