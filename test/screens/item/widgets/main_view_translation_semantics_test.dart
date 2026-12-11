@@ -15,7 +15,6 @@ import 'package:logger/logger.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:scrollable_positioned_list/scrollable_positioned_list.dart';
-import 'package:visibility_detector/visibility_detector.dart';
 
 import '../../../mocks/mocks.dart';
 
@@ -61,17 +60,10 @@ void main() {
   });
 
   for (final bool tablet in <bool>[false, true]) {
-    testWidgets('root comment semantics follow translation on '
+    testWidgets('root comment semantics follow translation and edits on '
         '${tablet ? 'tablet' : 'phone'}', (WidgetTester tester) async {
       L10n.reset();
-      final Duration visibilityInterval =
-          VisibilityDetectorController.instance.updateInterval;
-      VisibilityDetectorController.instance.updateInterval = Duration.zero;
-      addTearDown(() {
-        VisibilityDetectorController.instance.updateInterval =
-            visibilityInterval;
-        L10n.reset();
-      });
+      addTearDown(L10n.reset);
       const String originalBody = 'Unique English root comment body.';
       const String translatedBody = 'Corps unique du commentaire racine.';
       final BuildableComment root = BuildableComment.fromComment(
@@ -84,14 +76,15 @@ void main() {
         elements: LinkifierUtils.linkify(originalBody),
       );
       final _MockCommentsCubit comments = _MockCommentsCubit();
-      when(() => comments.state).thenReturn(
-        CommentsState.init(
-          item: root,
-          isOfflineReading: false,
-          fetchMode: FetchMode.eager,
-          order: CommentsOrder.natural,
-        ).copyWith(status: CommentsStatus.loaded),
-      );
+      final CommentsState initialComments = CommentsState.init(
+        item: root,
+        isOfflineReading: false,
+        fetchMode: FetchMode.eager,
+        order: CommentsOrder.natural,
+      ).copyWith(status: CommentsStatus.loaded);
+      final StreamController<CommentsState> commentStates =
+          StreamController<CommentsState>.broadcast();
+      whenListen(comments, commentStates.stream, initialState: initialComments);
       final ItemScrollController scrollController = ItemScrollController();
       final ItemPositionsListener positions = ItemPositionsListener.create();
       when(() => comments.itemScrollController).thenReturn(scrollController);
@@ -106,6 +99,11 @@ void main() {
       final _TranslationService service = _TranslationService();
       final TranslationCubit translation = TranslationCubit(service: service);
       await translation.initialize(targetLanguage: 'fr');
+      final Future<void> request = translation.translate(
+        commentId: root.id,
+        source: root.text,
+      );
+      unawaited(request);
       final TextEditingController editing = TextEditingController();
       final SemanticsHandle semantics = tester.ensureSemantics();
       try {
@@ -146,6 +144,7 @@ void main() {
         );
         expect(originalSemantics, findsWidgets);
         service.response.complete(translatedBody);
+        await request;
         await tester.pumpAndSettle();
         expect(translatedSemantics, findsWidgets);
         expect(originalSemantics, findsNothing);
@@ -156,10 +155,30 @@ void main() {
         expect(originalSemantics, findsWidgets);
         expect(translatedSemantics, findsNothing);
         expect(root.text, originalBody);
+
+        const String editedBody = 'Edited English root comment body.';
+        final BuildableComment editedRoot = BuildableComment.fromComment(
+          Comment.fromJson(const <String, dynamic>{
+            'id': 1,
+            'by': 'alice',
+            'text': editedBody,
+            'time': 1700000000,
+          }),
+          elements: LinkifierUtils.linkify(editedBody),
+        );
+        commentStates.add(initialComments.copyWith(item: editedRoot));
+        await tester.pumpAndSettle();
+        expect(
+          find.bySemanticsLabel(RegExp(RegExp.escape(editedBody))),
+          findsWidgets,
+        );
+        expect(originalSemantics, findsNothing);
+        expect(translatedSemantics, findsNothing);
         expect(tester.takeException(), isNull);
       } finally {
         semantics.dispose();
         await tester.pumpWidget(const SizedBox.shrink());
+        await commentStates.close();
         editing.dispose();
         await translation.close();
       }

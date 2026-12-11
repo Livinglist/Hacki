@@ -295,22 +295,63 @@ void main() {
     await edited;
   });
 
-  test('state translation cache is bounded', () async {
+  test(
+    'retains all loaded translations and reuses them on display changes',
+    () async {
+      await cubit.initialize(targetLanguage: 'es');
+      for (int id = 1; id <= 300; id++) {
+        final Future<void> request = cubit.translate(
+          commentId: id,
+          source: 'Hello',
+        );
+        service.requests.last.response.complete('Hola $id');
+        await request;
+      }
+      expect(cubit.state.translations, hasLength(300));
+      for (int id = 1; id <= 300; id++) {
+        expect(
+          cubit.state.translationFor(commentId: id, source: 'Hello'),
+          'Hola $id',
+        );
+      }
+      cubit.toggle();
+      expect(cubit.state.translationFor(commentId: 1, source: 'Hello'), isNull);
+      cubit
+        ..toggle()
+        ..setTargetLanguage('fr')
+        ..setTargetLanguage('es');
+      for (int id = 1; id <= 300; id++) {
+        await cubit.translate(commentId: id, source: 'Hello');
+      }
+      expect(service.requests, hasLength(300));
+      expect(
+        cubit.state.translationFor(commentId: 1, source: 'Hello'),
+        'Hola 1',
+      );
+    },
+  );
+
+  test('loaded failures stay suppressed until an explicit retry', () async {
     await cubit.initialize(targetLanguage: 'es');
-    for (int id = 1; id <= 257; id++) {
+    for (int id = 1; id <= 300; id++) {
       final Future<void> request = cubit.translate(
         commentId: id,
         source: 'Hello',
       );
-      service.requests.last.response.complete('Hola $id');
+      service.requests.last.response.completeError(StateError('Unavailable'));
       await request;
     }
-    expect(cubit.state.translations, hasLength(256));
-    expect(cubit.state.translationFor(commentId: 1, source: 'Hello'), isNull);
-    expect(
-      cubit.state.translationFor(commentId: 257, source: 'Hello'),
-      'Hola 257',
-    );
+    expect(cubit.state.failures, hasLength(300));
+    for (int id = 1; id <= 300; id++) {
+      await cubit.translate(commentId: id, source: 'Hello');
+    }
+    expect(service.requests, hasLength(300));
+    cubit.retry();
+    final Future<void> retry = cubit.translate(commentId: 1, source: 'Hello');
+    expect(service.requests, hasLength(301));
+    service.requests.last.response.complete('Hola');
+    await retry;
+    expect(cubit.state.translationFor(commentId: 1, source: 'Hello'), 'Hola');
   });
 
   test('unavailable platform never requests translation', () async {

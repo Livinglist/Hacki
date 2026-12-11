@@ -48,8 +48,12 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
     HackerNewsWebRepository? hackerNewsWebRepository,
     CollapseStateCacheRepository? collapseStateCacheRepository,
     AppLifecycleService? appLifecycleService,
+    TranslationCubit? translationCubit,
+    BlocklistCubit? blocklistCubit,
   }) : _filterCubit = filterCubit,
        _preferenceCubit = preferenceCubit,
+       _translationCubit = translationCubit,
+       _blocklistCubit = blocklistCubit,
        _commentCache = commentCache ?? locator.get<CommentCache>(),
        _offlineRepository =
            offlineRepository ?? locator.get<OfflineRepository>(),
@@ -79,6 +83,25 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
         .skipWhile((bool enabled) => enabled == initialHistoryEnabled)
         .distinct()
         .listen(_onHistoryButtonsChanged);
+    if (_translationCubit != null) {
+      _lastTranslationState = _translationCubit.state;
+      _translationSubscription = _translationCubit.stream.listen(
+        _onTranslationStateChanged,
+      );
+      _translationPreferenceSubscription = _preferenceCubit.stream
+          .map((PreferenceState state) => state.translationLanguageCode)
+          .distinct()
+          .listen(_translationCubit.setTargetLanguage);
+      _translationBlocklistSubscription = _blocklistCubit?.stream.listen(
+        (_) => _queueCommentTranslations(),
+      );
+      unawaited(
+        _translationCubit.initialize(
+          targetLanguage: _preferenceCubit.state.translationLanguageCode,
+        ),
+      );
+      _queueCommentTranslations();
+    }
   }
 
   /// Global keys mapped to comment ids, this is used primarily in
@@ -95,6 +118,18 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
 
   final FilterCubit _filterCubit;
   final PreferenceCubit _preferenceCubit;
+  final TranslationCubit? _translationCubit;
+  final BlocklistCubit? _blocklistCubit;
+  StreamSubscription<TranslationState>? _translationSubscription;
+  StreamSubscription<String>? _translationPreferenceSubscription;
+  StreamSubscription<BlocklistState>? _translationBlocklistSubscription;
+  TranslationState? _lastTranslationState;
+  final Map<int, Comment> _translationQueue = <int, Comment>{};
+  final Map<int, Comment> _loadedTranslationComments = <int, Comment>{};
+  final Set<(int, String, String)> _activeTranslations =
+      <(int, String, String)>{};
+  bool _isTranslationClosing = false;
+  bool _translationRepliesBelongToRoot = true;
   final CommentCache _commentCache;
   final OfflineRepository _offlineRepository;
   final HackerNewsRepository _hackerNewsRepository;
@@ -222,7 +257,140 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
   @override
   void emit(CommentsState state) {
     if (!isClosed) {
+      final CommentsState previous = this.state;
       super.emit(state);
+      if (_translationCubit != null &&
+          !_isTranslationClosing &&
+          (!identical(previous.item, state.item) ||
+              !identical(previous.comments, state.comments))) {
+        if (previous.item.id != state.item.id) {
+          _translationRepliesBelongToRoot = !identical(
+            previous.comments,
+            state.comments,
+          );
+        } else if (!identical(previous.comments, state.comments)) {
+          _translationRepliesBelongToRoot = true;
+        }
+        _queueCommentTranslations();
+      }
+    }
+  }
+
+  void _onTranslationStateChanged(TranslationState current) {
+    final TranslationState? previous = _lastTranslationState;
+    _lastTranslationState = current;
+    if (previous == null ||
+        previous.available != current.available ||
+        previous.enabled != current.enabled ||
+        previous.targetLanguage != current.targetLanguage ||
+        (previous.failures.isNotEmpty &&
+            current.failures.isEmpty &&
+            identical(previous.pending, current.pending))) {
+      _queueCommentTranslations();
+    }
+  }
+
+  bool get _canTranslateComments =>
+      !isClosed &&
+      !_isTranslationClosing &&
+      _translationCubit != null &&
+      !_translationCubit.isClosed &&
+      _translationCubit.state.available &&
+      _translationCubit.state.enabled &&
+      _translationCubit.state.targetLanguage != null;
+
+  bool _isTranslationEligible(Comment comment) =>
+      !comment.isPending &&
+      !comment.deleted &&
+      !comment.dead &&
+      !comment.hidden &&
+      !comment.isHiddenByUser &&
+      !(_blocklistCubit?.state.blocklist.contains(comment.by) ?? false) &&
+      comment.text.trim().isNotEmpty &&
+      comment.text.isValidCommentText;
+
+  bool _needsTranslation(Comment comment) {
+    if (!_canTranslateComments || !_isTranslationEligible(comment)) {
+      return false;
+    }
+    final TranslationState translation = _translationCubit!.state;
+    final (int, String) key = (comment.id, translation.targetLanguage!);
+    return translation.translationFor(
+              commentId: comment.id,
+              source: comment.text,
+            ) ==
+            null &&
+        !translation.hasFailed(commentId: comment.id, source: comment.text) &&
+        translation.pending[key] != comment.text &&
+        !_activeTranslations.contains((
+          comment.id,
+          translation.targetLanguage!,
+          comment.text,
+        ));
+  }
+
+  /// Keep request work beside the loaded comments, independently of row builds.
+  /// Collapsed rows still show a preview; their hidden descendants wait until
+  /// they are revealed.
+  void _queueCommentTranslations() {
+    _translationQueue.clear();
+    _loadedTranslationComments.clear();
+    if (!_canTranslateComments) return;
+    if (state.item case final Comment root) {
+      _addTranslationCandidate(root);
+    }
+    if (_translationRepliesBelongToRoot) {
+      for (final Comment comment in state.comments) {
+        _addTranslationCandidate(comment);
+      }
+    }
+    _pumpCommentTranslations();
+  }
+
+  void _addTranslationCandidate(Comment comment) {
+    if (!_isTranslationEligible(comment)) return;
+    _loadedTranslationComments[comment.id] = comment;
+    if (_needsTranslation(comment)) _translationQueue[comment.id] = comment;
+  }
+
+  void _pumpCommentTranslations() {
+    if (!_canTranslateComments) {
+      _translationQueue.clear();
+      return;
+    }
+    while (_activeTranslations.length < 2 && _translationQueue.isNotEmpty) {
+      final int id = _translationQueue.keys.first;
+      final Comment comment = _translationQueue.remove(id)!;
+      if (!_needsTranslation(comment)) continue;
+      final (int, String, String) request = (
+        id,
+        _translationCubit!.state.targetLanguage!,
+        comment.text,
+      );
+      _activeTranslations.add(request);
+      unawaited(_translateComment(comment, request));
+    }
+  }
+
+  Future<void> _translateComment(
+    Comment comment,
+    (int, String, String) request,
+  ) async {
+    try {
+      await _translationCubit!.translate(
+        commentId: comment.id,
+        source: comment.text,
+      );
+    } finally {
+      _activeTranslations.remove(request);
+      // A hide/show or language round trip invalidates the active result while
+      // leaving this comment loaded. Recheck only that comment, without
+      // rescanning the thread after every successful or failed request.
+      final Comment? current = _loadedTranslationComments[comment.id];
+      if (current != null && _needsTranslation(current)) {
+        _translationQueue[current.id] = current;
+      }
+      _pumpCommentTranslations();
     }
   }
 
@@ -304,6 +472,9 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
                   .then(toBuildable)
                   .onError((_, __) => item) ??
               item;
+    if (isClosed || state.item.id != item.id) return;
+
+    if (updatedItem is Comment) emit(state.copyWith(item: updatedItem));
 
     final List<int> kids = _sortKids(updatedItem.kids);
 
@@ -442,6 +613,9 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
     final Item item = state.item;
     final Item updatedItem =
         await _hackerNewsRepository.fetchItem(id: item.id) ?? item;
+    if (isClosed || state.item.id != item.id) return;
+
+    if (updatedItem is Comment) emit(state.copyWith(item: updatedItem));
 
     /// If descendants has not changed, abort fetching.
     if (item is Story && item.descendants == updatedItem.descendants) {
@@ -877,9 +1051,9 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
     required int id,
     required String text,
   }) async {
-    final Comment? comment = state.comments.firstWhereOrNull(
-      (Comment c) => c.id == id,
-    );
+    final Comment? comment = state.item is Comment && state.item.id == id
+        ? state.item as Comment
+        : state.comments.firstWhereOrNull((Comment c) => c.id == id);
     if (comment == null) return;
 
     final BuildableComment? updatedComment = await toBuildableComment(
@@ -899,6 +1073,20 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
       ),
     );
     if (updatedComment == null || isClosed) return;
+
+    if (state.item is Comment && state.item.id == id) {
+      final Comment current = state.item as Comment;
+      emit(
+        state.copyWith(
+          item: updatedComment.copyWith(
+            isHiddenByUser: current.isHiddenByUser,
+            isCollapsedByUser: current.isCollapsedByUser,
+            isNew: current.isNew,
+          ),
+        ),
+      );
+      return;
+    }
 
     final int index = state.comments.indexWhere((Comment c) => c.id == id);
     if (index == -1) return;
@@ -2002,6 +2190,12 @@ comments length is ${state.comments.length}
 
   @override
   Future<void> close() async {
+    _isTranslationClosing = true;
+    _translationQueue.clear();
+    _loadedTranslationComments.clear();
+    await _translationSubscription?.cancel();
+    await _translationPreferenceSubscription?.cancel();
+    await _translationBlocklistSubscription?.cancel();
     _historyTrackingGeneration++;
     await _historyPreferenceSubscription.cancel();
     await _streamSubscription?.cancel();

@@ -15,6 +15,8 @@ class TranslationState extends Equatable {
   final bool available;
   final bool enabled;
   final String? targetLanguage;
+  // Keep results and failure suppression for the screen's loaded comments.
+  // The shared service owns the bounded hot cache across screens.
   final Map<(int, String), ({String source, String translation})> translations;
   final Map<(int, String), String> pending;
   final Map<(int, String), String> failures;

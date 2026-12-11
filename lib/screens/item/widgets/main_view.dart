@@ -59,6 +59,7 @@ class MainView extends StatelessWidget {
         Positioned.fill(
           child: BlocBuilder<CommentsCubit, CommentsState>(
             buildWhen: (CommentsState previous, CommentsState current) =>
+                previous.item != current.item ||
                 previous.comments != current.comments ||
                 previous.status != current.status,
             builder: (BuildContext context, CommentsState state) {

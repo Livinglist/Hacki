@@ -98,9 +98,6 @@ class TranslationCubit extends Cubit<TranslationState> {
         ...state.translations,
         key: (source: source, translation: translated),
       };
-      if (translations.length > 256) {
-        translations.remove(translations.keys.first);
-      }
       emit(
         state.copyWith(
           translations: translations,
@@ -118,7 +115,6 @@ class TranslationCubit extends Cubit<TranslationState> {
         ...state.failures,
         key: source,
       };
-      if (failures.length > 256) failures.remove(failures.keys.first);
       emit(
         state.copyWith(
           pending: <(int, String), String>{...state.pending}..remove(key),

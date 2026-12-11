@@ -66,18 +66,14 @@ class ItemScreen extends StatefulWidget {
     return MultiBlocProvider(
       providers: <BlocProvider<dynamic>>[
         BlocProvider<TranslationCubit>(
-          create: (BuildContext context) => TranslationCubit()
-            ..initialize(
-              targetLanguage: context
-                  .read<PreferenceCubit>()
-                  .state
-                  .translationLanguageCode,
-            ),
+          create: (BuildContext context) => TranslationCubit(),
         ),
         BlocProvider<CommentsCubit>(
           create: (BuildContext context) =>
               CommentsCubit(
                 filterCubit: context.read<FilterCubit>(),
+                translationCubit: context.read<TranslationCubit>(),
+                blocklistCubit: context.read<BlocklistCubit>(),
                 preferenceCubit: context.read<PreferenceCubit>(),
                 isOfflineReading: context
                     .read<StoriesBloc>()
@@ -124,18 +120,14 @@ class ItemScreen extends StatefulWidget {
         key: ValueKey<ItemScreenArgs>(args),
         providers: <BlocProvider<dynamic>>[
           BlocProvider<TranslationCubit>(
-            create: (BuildContext context) => TranslationCubit()
-              ..initialize(
-                targetLanguage: context
-                    .read<PreferenceCubit>()
-                    .state
-                    .translationLanguageCode,
-              ),
+            create: (BuildContext context) => TranslationCubit(),
           ),
           BlocProvider<CommentsCubit>(
             create: (BuildContext context) =>
                 CommentsCubit(
                   filterCubit: context.read<FilterCubit>(),
+                  translationCubit: context.read<TranslationCubit>(),
+                  blocklistCubit: context.read<BlocklistCubit>(),
                   preferenceCubit: context.read<PreferenceCubit>(),
                   isOfflineReading: context
                       .read<StoriesBloc>()
@@ -289,14 +281,6 @@ class _ItemScreenState extends State<ItemScreen>
                 label: 'Retry'.i18n,
                 action: context.read<TranslationCubit>().retry,
               ),
-        ),
-        BlocListener<PreferenceCubit, PreferenceState>(
-          listenWhen: (PreferenceState previous, PreferenceState current) =>
-              previous.translationLanguageCode !=
-              current.translationLanguageCode,
-          listener: (BuildContext context, PreferenceState state) => context
-              .read<TranslationCubit>()
-              .setTargetLanguage(state.translationLanguageCode),
         ),
         BlocListener<PostCubit, PostState>(
           listener: (BuildContext context, PostState postState) {

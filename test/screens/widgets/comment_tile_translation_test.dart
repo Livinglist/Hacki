@@ -13,7 +13,6 @@ import 'package:hacki/utils/utils.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:scrollable_positioned_list/scrollable_positioned_list.dart';
-import 'package:visibility_detector/visibility_detector.dart';
 
 class _MockPreferenceCubit extends MockCubit<PreferenceState>
     implements PreferenceCubit {}
@@ -69,7 +68,6 @@ void main() {
   late TranslationCubit translation;
   late StreamController<CommentsState> commentStates;
   late CommentsState currentComments;
-  late Duration previousVisibilityInterval;
   late bool previousHapticsEnabled;
 
   setUpAll(() {
@@ -78,9 +76,6 @@ void main() {
 
   setUp(() async {
     L10n.reset();
-    previousVisibilityInterval =
-        VisibilityDetectorController.instance.updateInterval;
-    VisibilityDetectorController.instance.updateInterval = Duration.zero;
     previousHapticsEnabled = HapticFeedbackUtils.enabled;
     HapticFeedbackUtils.enabled = false;
     preferences = _MockPreferenceCubit();
@@ -108,9 +103,6 @@ void main() {
     await preferences.close();
     await blocklist.close();
     await auth.close();
-    VisibilityDetectorController.instance
-      ..notifyNow()
-      ..updateInterval = previousVisibilityInterval;
     HapticFeedbackUtils.enabled = previousHapticsEnabled;
     L10n.reset();
   });
@@ -127,6 +119,7 @@ void main() {
     bool initiallyCollapsed = false,
   }) async {
     final Comment comment = _comment(collapsed: initiallyCollapsed);
+    await translation.translate(commentId: comment.id, source: comment.text);
     currentComments = CommentsState.init(
       isOfflineReading: false,
       item: comment,
@@ -218,7 +211,7 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('initially collapsed visible comment translates only once', (
+  testWidgets('initially collapsed comment reuses controller translation', (
     WidgetTester tester,
   ) async {
     await pumpTile(tester, initiallyCollapsed: true);

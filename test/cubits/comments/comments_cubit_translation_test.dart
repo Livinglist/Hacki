@@ -1,0 +1,470 @@
+import 'dart:async';
+
+import 'package:bloc_test/bloc_test.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:hacki/config/locator.dart';
+import 'package:hacki/cubits/cubits.dart';
+import 'package:hacki/models/models.dart';
+import 'package:hacki/repositories/repositories.dart';
+import 'package:hacki/services/services.dart';
+import 'package:logger/logger.dart';
+import 'package:material_ui/material_ui.dart' show AppLifecycleState;
+import 'package:mocktail/mocktail.dart';
+
+import '../../mocks/mocks.dart';
+
+class _Filter extends MockCubit<FilterState> implements FilterCubit {}
+
+class _Preferences extends MockCubit<PreferenceState>
+    implements PreferenceCubit {}
+
+class _Blocklist extends MockCubit<BlocklistState> implements BlocklistCubit {}
+
+class _Offline extends Mock implements OfflineRepository {}
+
+class _Web extends Mock implements HackerNewsWebRepository {}
+
+class _Collapse extends Mock implements CollapseStateCacheRepository {}
+
+class _Lifecycle extends Mock implements AppLifecycleService {}
+
+typedef _Request = ({
+  int id,
+  String source,
+  String target,
+  Completer<String> response,
+});
+
+class _TranslationService implements TranslationService {
+  final List<_Request> requests = <_Request>[];
+  bool available = true;
+
+  @override
+  Future<bool> isAvailable() async => available;
+
+  @override
+  Future<String> translate({
+    required int commentId,
+    required String text,
+    required String targetLanguage,
+  }) {
+    final Completer<String> response = Completer<String>();
+    requests.add((
+      id: commentId,
+      source: text,
+      target: targetLanguage,
+      response: response,
+    ));
+    return response.future;
+  }
+}
+
+Comment _comment(
+  int id, {
+  String? text,
+  String author = 'author',
+  int parent = 100,
+  int level = 0,
+  List<int> kids = const <int>[],
+  bool hidden = false,
+  bool dead = false,
+  bool deleted = false,
+  bool collapsed = false,
+  bool hiddenByUser = false,
+}) =>
+    Comment.fromJson(<String, dynamic>{
+      'id': id,
+      'parent': parent,
+      'by': author,
+      'text': text ?? 'Comment $id',
+      'kids': kids,
+      'hidden': hidden,
+      'dead': dead,
+      'deleted': deleted,
+    }).copyWith(
+      level: level,
+      isCollapsedByUser: collapsed,
+      isHiddenByUser: hiddenByUser,
+    );
+
+Story _story({int id = 100}) => Story.fromJson(<String, dynamic>{
+  'id': id,
+  'title': 'Story',
+  'kids': const <int>[1],
+});
+
+Future<void> _waitFor(bool Function() condition) async {
+  final Stopwatch stopwatch = Stopwatch()..start();
+  while (!condition()) {
+    if (stopwatch.elapsed > const Duration(seconds: 5)) {
+      fail('Condition was not met in time.');
+    }
+    await Future<void>.delayed(const Duration(milliseconds: 5));
+  }
+}
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  late _TranslationService service;
+  late TranslationCubit translation;
+  late _Preferences preferenceCubit;
+  late PreferenceState preferences;
+  late StreamController<PreferenceState> preferenceChanges;
+  late _Blocklist blocklistCubit;
+  late BlocklistState blocklist;
+  late StreamController<BlocklistState> blocklistChanges;
+  late StreamController<AppLifecycleState> lifecycle;
+  late _Offline offline;
+  late MockHackerNewsRepository repository;
+  late List<CommentsCubit> cubits;
+
+  CommentsCubit build({
+    Item? item,
+    FetchMode mode = FetchMode.eager,
+    bool offlineReading = true,
+  }) {
+    final _Filter filter = _Filter();
+    when(() => filter.state).thenReturn(FilterState.init());
+    final _Lifecycle appLifecycle = _Lifecycle();
+    when(() => appLifecycle.stream).thenAnswer((_) => lifecycle.stream);
+    final CommentsCubit cubit = CommentsCubit(
+      filterCubit: filter,
+      preferenceCubit: preferenceCubit,
+      translationCubit: translation,
+      blocklistCubit: blocklistCubit,
+      isOfflineReading: offlineReading,
+      item: item ?? _story(),
+      defaultFetchMode: mode,
+      defaultCommentsOrder: CommentsOrder.natural,
+      commentCache: CommentCache(),
+      offlineRepository: offline,
+      hackerNewsRepository: repository,
+      hackerNewsWebRepository: _Web(),
+      collapseStateCacheRepository: _Collapse(),
+      appLifecycleService: appLifecycle,
+    );
+    cubits.add(cubit);
+    return cubit;
+  }
+
+  void load(CommentsCubit cubit, List<Comment> comments) {
+    cubit.emit(
+      cubit.state.copyWith(
+        comments: comments,
+        status: CommentsStatus.allLoaded,
+      ),
+    );
+  }
+
+  void setLanguage(String language) {
+    preferences = preferences.copyWithPreference(
+      TranslationLanguagePreference(val: language),
+    );
+    preferenceChanges.add(preferences);
+  }
+
+  setUp(() {
+    locator.registerSingleton<Logger>(MockLogger());
+    cubits = <CommentsCubit>[];
+    service = _TranslationService();
+    translation = TranslationCubit(service: service);
+    preferences = PreferenceState.init()
+        .copyWithPreference(const TranslationLanguagePreference(val: 'es'))
+        .copyWithPreference(
+          const PreserveCollapseStateAfterScreenExit(val: false),
+        )
+        .copyWithPreference(
+          const PersistCollapseStateAcrossSessions(val: false),
+        );
+    preferenceChanges = StreamController<PreferenceState>.broadcast();
+    preferenceCubit = _Preferences();
+    when(() => preferenceCubit.state).thenAnswer((_) => preferences);
+    when(
+      () => preferenceCubit.stream,
+    ).thenAnswer((_) => preferenceChanges.stream);
+    blocklist = const BlocklistState(blocklist: <String>[]);
+    blocklistChanges = StreamController<BlocklistState>.broadcast();
+    blocklistCubit = _Blocklist();
+    when(() => blocklistCubit.state).thenAnswer((_) => blocklist);
+    when(
+      () => blocklistCubit.stream,
+    ).thenAnswer((_) => blocklistChanges.stream);
+    lifecycle = StreamController<AppLifecycleState>.broadcast();
+    offline = _Offline();
+    repository = MockHackerNewsRepository();
+  });
+
+  tearDown(() async {
+    for (final CommentsCubit cubit in cubits) {
+      if (!cubit.isClosed) await cubit.close();
+    }
+    for (final _Request request in service.requests) {
+      if (!request.response.isCompleted) {
+        request.response.complete('Translated');
+      }
+    }
+    await translation.close();
+    await preferenceChanges.close();
+    await blocklistChanges.close();
+    await lifecycle.close();
+    await locator.reset();
+  });
+
+  test(
+    'root and streamed replies translate without building any widgets',
+    () async {
+      final StreamController<Comment> comments = StreamController<Comment>();
+      when(
+        () => offline.getCachedCommentsStream(ids: any(named: 'ids')),
+      ).thenAnswer((_) => comments.stream);
+      final CommentsCubit cubit = build(item: _comment(100, kids: <int>[1]));
+      await cubit.init();
+      await _waitFor(() => service.requests.length == 1);
+      expect(service.requests.single.id, 100);
+      expect(service.requests.single.target, 'es');
+      comments.add(_comment(1));
+      await _waitFor(() => service.requests.length == 2);
+      expect(service.requests.last.id, 1);
+      await comments.close();
+    },
+  );
+
+  test(
+    'lazy replies and comment edits trigger translation headlessly',
+    () async {
+      final StreamController<Comment> replies = StreamController<Comment>();
+      when(
+        () => repository.fetchCommentsStream(ids: any(named: 'ids')),
+      ).thenAnswer((_) => replies.stream);
+      final CommentsCubit cubit = build(mode: FetchMode.lazy);
+      final Comment parent = _comment(1, kids: <int>[2]);
+      load(cubit, <Comment>[parent]);
+      await _waitFor(() => service.requests.length == 1);
+      service.requests.first.response.complete('Uno');
+      cubit.loadMore(comment: parent);
+      replies.add(_comment(2, parent: 1));
+      await _waitFor(() => service.requests.length == 2);
+      expect(service.requests.last.id, 2);
+      service.requests.last.response.complete('Dos');
+      await cubit.updateCommentText(id: 2, text: 'Edited reply');
+      await _waitFor(() => service.requests.length == 3);
+      expect(service.requests.last.source, 'Edited reply');
+      await replies.close();
+    },
+  );
+
+  test('editing the root comment triggers a fresh translation', () async {
+    final CommentsCubit cubit = build(item: _comment(100));
+    await _waitFor(() => service.requests.length == 1);
+    service.requests.single.response.complete('Original translation');
+    await cubit.updateCommentText(id: 100, text: 'Edited root');
+    await _waitFor(() => service.requests.length == 2);
+    expect(cubit.state.item.text, 'Edited root');
+    expect(service.requests.last.source, 'Edited root');
+  });
+
+  test('refreshing a root comment translates its updated source', () async {
+    when(
+      () => repository.fetchItem(id: 100),
+    ).thenAnswer((_) async => _comment(100, text: 'Refreshed root'));
+    when(
+      () => repository.fetchCommentsStream(ids: any(named: 'ids')),
+    ).thenAnswer((_) => const Stream<Comment>.empty());
+    final CommentsCubit cubit = build(
+      item: _comment(100),
+      mode: FetchMode.lazy,
+      offlineReading: false,
+    );
+    await _waitFor(() => service.requests.length == 1);
+    service.requests.first.response.complete('Original translation');
+    await cubit.refresh(onError: null);
+    await _waitFor(() => service.requests.length == 2);
+    expect(cubit.state.item.text, 'Refreshed root');
+    expect(service.requests.last.source, 'Refreshed root');
+  });
+
+  test('dispatch is limited to two and hiding stops queued work', () async {
+    final CommentsCubit cubit = build();
+    load(cubit, <Comment>[for (int id = 1; id <= 5; id++) _comment(id)]);
+    await _waitFor(() => service.requests.length == 2);
+    translation.toggle();
+    service.requests[0].response.complete('One');
+    service.requests[1].response.complete('Two');
+    await Future<void>.delayed(Duration.zero);
+    expect(service.requests, hasLength(2));
+    expect(translation.state.enabled, isFalse);
+    translation.toggle();
+    await _waitFor(() => service.requests.length == 4);
+    expect(service.requests.skip(2).map((_Request r) => r.id), <int>[1, 2]);
+  });
+
+  test('language changes replace queued targets and Off stops work', () async {
+    final CommentsCubit cubit = build();
+    load(cubit, <Comment>[_comment(1), _comment(2), _comment(3)]);
+    await _waitFor(() => service.requests.length == 2);
+    setLanguage('fr');
+    await _waitFor(() => translation.state.targetLanguage == 'fr');
+    service.requests[0].response.complete('Old one');
+    service.requests[1].response.complete('Old two');
+    await _waitFor(() => service.requests.length == 4);
+    expect(
+      service.requests.skip(2).every((_Request r) => r.target == 'fr'),
+      isTrue,
+    );
+    setLanguage('');
+    await _waitFor(() => !translation.state.configured);
+    service.requests[2].response.complete('French one');
+    service.requests[3].response.complete('French two');
+    await Future<void>.delayed(Duration.zero);
+    expect(service.requests, hasLength(4));
+  });
+
+  test(
+    'hide and show before completion retries the invalidated result',
+    () async {
+      final CommentsCubit cubit = build();
+      load(cubit, <Comment>[_comment(1)]);
+      await _waitFor(() => service.requests.length == 1);
+      translation
+        ..toggle()
+        ..toggle();
+      await Future<void>.delayed(Duration.zero);
+      service.requests.first.response.complete('Stale');
+      await _waitFor(() => service.requests.length == 2);
+      service.requests.last.response.complete('Current');
+      await _waitFor(
+        () =>
+            translation.state.translationFor(
+              commentId: 1,
+              source: 'Comment 1',
+            ) ==
+            'Current',
+      );
+    },
+  );
+
+  test('a language round trip retries the invalidated active result', () async {
+    final CommentsCubit cubit = build();
+    load(cubit, <Comment>[_comment(1)]);
+    await _waitFor(() => service.requests.length == 1);
+    setLanguage('fr');
+    await _waitFor(() => translation.state.targetLanguage == 'fr');
+    setLanguage('es');
+    await _waitFor(() => translation.state.targetLanguage == 'es');
+    service.requests.first.response.complete('Stale');
+    await _waitFor(
+      () => service.requests.skip(1).any((_Request r) => r.target == 'es'),
+    );
+    final _Request current = service.requests.lastWhere(
+      (_Request r) => r.target == 'es',
+    );
+    current.response.complete('Actual');
+    await _waitFor(
+      () =>
+          translation.state.translationFor(commentId: 1, source: 'Comment 1') ==
+          'Actual',
+    );
+  });
+
+  test(
+    'failures wait for explicit retry rather than state completion loops',
+    () async {
+      final CommentsCubit cubit = build();
+      load(cubit, <Comment>[_comment(1), _comment(2), _comment(3)]);
+      await _waitFor(() => service.requests.length == 2);
+      service.requests[0].response.completeError(StateError('Offline'));
+      service.requests[1].response.complete('Two');
+      await _waitFor(() => service.requests.length == 3);
+      service.requests[2].response.complete('Three');
+      await _waitFor(() => translation.state.pendingCount == 0);
+      cubit.emit(cubit.state.copyWith(status: CommentsStatus.loaded));
+      cubit.emit(cubit.state.copyWith(navigationIndex: 0));
+      await Future<void>.delayed(Duration.zero);
+      expect(service.requests, hasLength(3));
+      translation.retry();
+      await _waitFor(() => service.requests.length == 4);
+      expect(service.requests.last.id, 1);
+    },
+  );
+
+  test(
+    'collapsed previews translate while excluded comments wait or skip',
+    () async {
+      blocklist = const BlocklistState(blocklist: <String>['blocked']);
+      final CommentsCubit cubit = build();
+      load(cubit, <Comment>[
+        _comment(1, collapsed: true),
+        _comment(2, parent: 1, level: 1, hiddenByUser: true),
+        _comment(3, hidden: true),
+        _comment(4, dead: true),
+        _comment(5, deleted: true),
+        _comment(-1),
+        _comment(6, author: 'blocked'),
+        _comment(7, text: ' '),
+        _comment(8, text: '[delayed]'),
+      ]);
+      await _waitFor(() => service.requests.length == 1);
+      expect(service.requests.single.id, 1);
+      cubit.uncollapse(cubit.state.comments.first);
+      await _waitFor(() => service.requests.length == 2);
+      expect(service.requests.last.id, 2);
+      blocklist = const BlocklistState(blocklist: <String>[]);
+      blocklistChanges.add(blocklist);
+      service.requests.first.response.complete('One');
+      await _waitFor(() => service.requests.length == 3);
+      expect(service.requests.last.id, 6);
+    },
+  );
+
+  test(
+    'root changes discard comments still queued for the old thread',
+    () async {
+      final CommentsCubit cubit = build();
+      load(cubit, <Comment>[_comment(1), _comment(2), _comment(3)]);
+      await _waitFor(() => service.requests.length == 2);
+      cubit.emit(cubit.state.copyWith(item: _story(id: 200)));
+      service.requests[0].response.complete('One');
+      service.requests[1].response.complete('Two');
+      await Future<void>.delayed(Duration.zero);
+      expect(service.requests, hasLength(2));
+      load(cubit, <Comment>[_comment(9, parent: 200)]);
+      await _waitFor(() => service.requests.length == 3);
+      expect(service.requests.last.id, 9);
+    },
+  );
+
+  test(
+    'close cancels orchestration without closing the injected cubit',
+    () async {
+      final CommentsCubit cubit = build();
+      load(cubit, <Comment>[_comment(1), _comment(2), _comment(3)]);
+      await _waitFor(() => service.requests.length == 2);
+      await cubit.close();
+      expect(translation.isClosed, isFalse);
+      expect(preferenceChanges.hasListener, isFalse);
+      expect(blocklistChanges.hasListener, isFalse);
+      setLanguage('fr');
+      service.requests[0].response.complete('One');
+      service.requests[1].response.complete('Two');
+      await Future<void>.delayed(Duration.zero);
+      expect(service.requests, hasLength(2));
+      expect(translation.state.targetLanguage, 'es');
+    },
+  );
+
+  test(
+    'Off and an unavailable engine leave loaded comments untouched',
+    () async {
+      preferences = preferences.copyWithPreference(
+        const TranslationLanguagePreference(),
+      );
+      service.available = false;
+      final CommentsCubit cubit = build(item: _comment(100));
+      load(cubit, <Comment>[_comment(1)]);
+      await Future<void>.delayed(Duration.zero);
+      expect(service.requests, isEmpty);
+      expect(translation.state.available, isFalse);
+    },
+  );
+}

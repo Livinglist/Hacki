@@ -9,7 +9,6 @@ import 'package:hacki/screens/widgets/item_text.dart';
 import 'package:hacki/services/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:visibility_detector/visibility_detector.dart';
 
 class _MockPreferenceCubit extends MockCubit<PreferenceState>
     implements PreferenceCubit {}
@@ -28,7 +27,6 @@ class _FakeTranslationService implements TranslationService {
 
 void main() {
   late _MockPreferenceCubit preferences;
-  late Duration originalVisibilityInterval;
   String? copiedText;
   String? lookupUrl;
 
@@ -38,9 +36,6 @@ void main() {
 
   setUp(() {
     L10n.reset();
-    originalVisibilityInterval =
-        VisibilityDetectorController.instance.updateInterval;
-    VisibilityDetectorController.instance.updateInterval = Duration.zero;
     preferences = _MockPreferenceCubit();
     when(() => preferences.state).thenReturn(PreferenceState.init());
     copiedText = null;
@@ -70,8 +65,6 @@ void main() {
 
   tearDown(() async {
     await preferences.close();
-    VisibilityDetectorController.instance.updateInterval =
-        originalVisibilityInterval;
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
       ..setMockMethodCallHandler(SystemChannels.platform, null)
       ..setMockMethodCallHandler(launcher, null);
@@ -88,6 +81,7 @@ void main() {
       'text': 'Hi.',
       'type': 'comment',
     });
+    await translation.translate(commentId: comment.id, source: comment.text);
     await tester.pumpWidget(
       MultiBlocProvider(
         providers: <BlocProvider<dynamic>>[

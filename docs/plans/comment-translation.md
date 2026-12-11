@@ -4,7 +4,7 @@
 
 Settings → Translation language appears immediately below the app Language
 setting. It defaults to Off and is independent of the app's display language.
-Choosing a target enables automatic translation of visible comments in an Item
+Choosing a target enables automatic translation of loaded comments in an Item
 screen. Choosing Off disables it. The target survives app restarts and resets
 with the other preferences.
 
@@ -46,19 +46,23 @@ paragraph breaks, and emphasis markers, splitting prose into bounded
 native requests. Translation quality depends on the context available within
 each prose fragment.
 
-Each Item screen owns a `TranslationCubit`. Preference changes update that
-screen, while its app bar changes display state only. A generation identity
-prevents requests completed after hide, target changes, or disposal from
-changing the display. Shared native work can finish into the cache after hide.
+Each Item screen provides a `TranslationCubit` for display state and a
+`CommentsCubit` that owns translation orchestration. `CommentsCubit` initializes
+translation from preferences, queues eligible root and loaded comments as data
+arrives or changes, and responds to target changes, show/hide, and retry. The
+queue limits dispatch and stops starting further work while hidden or closing.
+A generation identity prevents requests completed after hide, target changes,
+or disposal from changing the display. Shared native work can finish into the cache after hide.
 Failures retain readable originals and successful translations. Retry or
 hiding/showing can retry failures.
 
-`TranslatedText` schedules work only for visible opted-in comment bodies,
-including a root comment, lazily loaded replies, and visible collapsed
-previews. Collapsed previews and expanded bodies share the same comment ID and
-language cache entry. Hidden, blocked, deleted, and pending comments do not
-start translation. Translation does not fetch additional HN comments or mutate
-`Item.text`, parsed original elements,
+`TranslatedText` only displays translation state. Widgets, visibility changes,
+and rendering callbacks do not start translation work. `CommentsCubit` queues
+the root comment and loaded replies, including collapsed previews; hidden,
+blocked, deleted, dead, and pending comments are excluded. Comments become
+eligible again when unhidden or unblocked. Collapsed previews and expanded
+bodies share the same comment ID and language cache entry. Translation does not
+fetch additional HN comments or mutate `Item.text`, parsed original elements,
 offline caches, or reply/edit input.
 
 Translated rendering reconstructs rich spans, retains clickable URLs, and uses
@@ -74,7 +78,7 @@ models are managed by the platforms.
 Deterministic tests cover preference persistence and placement, configured/off
 controls, hiding while pending, content and target cache invalidation,
 deduplication/concurrency, stale completions, failures/retry, source formatting,
-the English-target no-op, and visibility-based scheduling. Cache tests also
+the English-target no-op, and headless comment-load scheduling. Cache tests also
 cover ID/language isolation, storage reopen, hot-cache eviction, edits and clear
 races. Collapsed-preview tests verify reuse through collapse and expansion.
 
