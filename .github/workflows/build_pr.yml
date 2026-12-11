@@ -19,7 +19,8 @@ jobs:
     timeout-minutes: 5
     permissions:
       contents: read
-      pull-requests: read
+      # Only the trusted authorization job can post the run confirmation.
+      pull-requests: write
     outputs:
       sha: ${{ steps.request.outputs.sha }}
       ios: ${{ steps.request.outputs.ios }}
@@ -27,7 +28,7 @@ jobs:
     steps:
       # This script comes from the default-branch workflow; do not check out
       # or execute PR code before authorizing access to signing secrets.
-      - name: Authorize request and resolve PR head
+      - name: Authorize request, resolve PR head, and confirm build
         id: request
         uses: actions/github-script@v8
         with:
@@ -65,6 +66,23 @@ jobs:
               core.setFailed('Signed builds require a branch in this repository; fork PRs are not supported.');
               return;
             }
+
+            const platforms = [
+              targets.ios && 'iOS/TestFlight',
+              targets.android && 'Android APK/AAB',
+            ].filter(Boolean).join(' and ');
+            const runUrl = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            await github.rest.issues.createComment({
+              ...context.repo,
+              issue_number: context.issue.number,
+              body: [
+                `Build request accepted: \`${command}\` for **${platforms}**.`,
+                '',
+                `Commit: \`${pr.head.sha}\``,
+                '',
+                `[View the GitHub Actions run](${runUrl})`,
+              ].join('\n'),
+            });
 
             // Capture the immutable SHA once so /build uses the same commit
             // for both platforms even if the PR branch advances afterward.

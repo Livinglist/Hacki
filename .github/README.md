@@ -15,9 +15,11 @@ signed builds. Each request captures the PR head SHA before starting either
 build; later pushes require another comment. Editing a comment does not trigger
 a build, and commands in ordinary issues or embedded in other text are ignored.
 
-Open the **Build PR from comment** run in the repository's Actions tab to see the
-selected commit, build logs, and Android artifacts. A failed authorization job
-explains why a request was rejected. Existing push and manual builds still work.
+Each accepted request receives a confirmation comment with the selected
+platforms, commit SHA, and a link to its **Build PR from comment** GitHub Actions
+run. Follow that link to see progress, build logs, and Android artifacts. A failed
+authorization job explains why a request was rejected. Existing push and manual
+builds still work.
 
 GitHub only listens for `issue_comment` workflows on the default branch. These
 commands become available after the workflow is merged into `master`.
