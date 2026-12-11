@@ -27,7 +27,10 @@ permissions:
 jobs:
   build_and_publish:
     runs-on: xcode-27
-    timeout-minutes: 30
+    timeout-minutes: 90
+    concurrency:
+      group: testflight-publish
+      queue: max
 
     env:
       # Point the `ruby/setup-ruby` action at this Gemfile, so it
