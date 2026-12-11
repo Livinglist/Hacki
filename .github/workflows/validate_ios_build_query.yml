@@ -17,7 +17,7 @@ jobs:
       github.event.pull_request.head.repo.full_name == github.repository &&
       github.event.pull_request.head.ref == 'fix/ios-build-number-query' &&
       github.event.pull_request.user.login == 'Livinglist'
-    runs-on: ubuntu-latest
+    runs-on: xcode-27
     timeout-minutes: 20
     env:
       BUNDLE_GEMFILE: ${{ github.workspace }}/ios/Gemfile
@@ -28,10 +28,10 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
 
-      - name: Set up Ruby and the pinned Fastlane dependencies
+      - name: Set up the pinned Ruby and Fastlane dependencies
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: '3.3'
+          ruby-version: '3.3.0'
           bundler-cache: true
 
       - name: Validate the supported App Store Connect builds query
