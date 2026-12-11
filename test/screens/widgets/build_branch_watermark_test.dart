@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 void main() {
   const Key contentKey = Key('content');
+  const Key tapTargetKey = Key('tap-target');
   int taps = 0;
 
   Future<void> pumpWatermark(
@@ -13,6 +14,7 @@ void main() {
     Size size = const Size(390, 844),
     TextDirection direction = TextDirection.ltr,
     bool useSafeArea = false,
+    Brightness brightness = Brightness.light,
   }) async {
     taps = 0;
     tester.view
@@ -24,12 +26,14 @@ void main() {
     addTearDown(tester.view.resetPadding);
     await tester.pumpWidget(
       MaterialApp(
+        theme: ThemeData(brightness: brightness),
         builder: (BuildContext context, Widget? child) => Directionality(
           textDirection: direction,
           child: BuildBranchWatermark(branchName: branchName, child: child!),
         ),
         home: Scaffold(
           body: GestureDetector(
+            key: tapTargetKey,
             behavior: HitTestBehavior.opaque,
             onTap: () => taps++,
             child: useSafeArea
@@ -123,15 +127,45 @@ void main() {
     expect(find.text('unknown'), findsOneWidget);
   });
 
-  testWidgets('app controls remain below the watermark', (
+  testWidgets('watermark preserves app bounds and safe-area insets', (
     WidgetTester tester,
   ) async {
+    await pumpWatermark(tester, branchName: 'master', useSafeArea: true);
+    final Rect originalBounds = tester.getRect(find.byKey(contentKey));
+    final EdgeInsets originalPadding = MediaQuery.paddingOf(
+      tester.element(find.byKey(tapTargetKey)),
+    );
     await pumpWatermark(tester, branchName: 'feature/test', useSafeArea: true);
+    expect(tester.getRect(find.byKey(contentKey)), originalBounds);
     expect(
-      tester.getTopLeft(find.byKey(contentKey)).dy,
-      greaterThan(tester.getBottomLeft(find.text('feature/test')).dy),
+      MediaQuery.paddingOf(tester.element(find.byKey(tapTargetKey))),
+      originalPadding,
     );
   });
+
+  for (final Brightness brightness in Brightness.values) {
+    testWidgets('watermark has no background and 50% opacity in $brightness', (
+      WidgetTester tester,
+    ) async {
+      await pumpWatermark(
+        tester,
+        branchName: 'feature/test',
+        brightness: brightness,
+      );
+      final Finder label = find.text('feature/test');
+      final Text text = tester.widget<Text>(label);
+      final Color onSurface = Theme.of(
+        tester.element(label),
+      ).colorScheme.onSurface;
+      expect(text.style!.color, onSurface.withValues(alpha: 0.5));
+      expect(text.style!.backgroundColor, isNull);
+      expect(text.style!.background, isNull);
+      expect(
+        find.ancestor(of: label, matching: find.byType(DecoratedBox)),
+        findsNothing,
+      );
+    });
+  }
 
   testWidgets('default watermark uses compile-time branch metadata', (
     WidgetTester tester,

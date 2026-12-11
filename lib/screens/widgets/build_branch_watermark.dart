@@ -19,16 +19,7 @@ class BuildBranchWatermark extends StatelessWidget {
     return Stack(
       fit: StackFit.expand,
       children: <Widget>[
-        // Keep controls below the label without moving the watermark when
-        // routes or dialogs replace the app's content.
-        MediaQuery(
-          data: MediaQuery.of(context).copyWith(
-            padding:
-                MediaQuery.paddingOf(context) +
-                const EdgeInsets.only(top: Dimens.pt20),
-          ),
-          child: child,
-        ),
+        child,
         Positioned(
           top: Dimens.zero,
           left: Dimens.zero,
@@ -40,31 +31,21 @@ class BuildBranchWatermark extends StatelessWidget {
                 alignment: Alignment.topLeft,
                 child: Padding(
                   padding: const EdgeInsets.symmetric(horizontal: Dimens.pt8),
-                  child: DecoratedBox(
-                    decoration: BoxDecoration(
-                      color: Palette.black.withValues(alpha: 0.7),
-                      borderRadius: BorderRadius.circular(Dimens.pt4),
-                    ),
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: Dimens.pt6,
-                        vertical: Dimens.pt3,
-                      ),
-                      child: Text(
-                        branchName.isEmpty ? 'unknown' : branchName,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        textDirection: TextDirection.ltr,
-                        textScaler: TextScaler.noScaling,
-                        style: const TextStyle(
-                          inherit: false,
-                          color: Palette.white,
-                          fontFamily: 'UbuntuMono',
-                          fontSize: TextDimens.pt10,
-                          fontWeight: FontWeight.w600,
-                          height: 1.2,
-                        ),
-                      ),
+                  child: Text(
+                    branchName.isEmpty ? 'unknown' : branchName,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    textDirection: TextDirection.ltr,
+                    textScaler: TextScaler.noScaling,
+                    style: TextStyle(
+                      inherit: false,
+                      color: Theme.of(
+                        context,
+                      ).colorScheme.onSurface.withValues(alpha: 0.5),
+                      fontFamily: 'UbuntuMono',
+                      fontSize: TextDimens.pt10,
+                      fontWeight: FontWeight.w600,
+                      height: 1.2,
                     ),
                   ),
                 ),
