@@ -3,6 +3,16 @@ name: Publish (iOS)
 on:
   # Allow manual builds of this workflow.
   workflow_dispatch: {}
+  workflow_call:
+    inputs:
+      build_ref:
+        description: Immutable PR head commit selected by the comment workflow.
+        required: true
+        type: string
+      build_branch:
+        description: PR head branch name used for the in-app build watermark.
+        required: true
+        type: string
   push:
     branches:
       - master
@@ -15,10 +25,16 @@ on:
       - ios/**
       - .github/workflows/publish_ios.yml
 
+permissions:
+  contents: read
+
 jobs:
   build_and_publish:
     runs-on: xcode-27
-    timeout-minutes: 30
+    timeout-minutes: 90
+    concurrency:
+      group: testflight-publish
+      queue: max
 
     env:
       # Point the `ruby/setup-ruby` action at this Gemfile, so it
@@ -34,8 +50,10 @@ jobs:
       - name: Check out from git
         uses: actions/checkout@v7
         with:
+          ref: ${{ inputs.build_ref || github.sha }}
           submodules: recursive
           fetch-depth: 0
+          persist-credentials: false
       - run: submodules/flutter/bin/flutter doctor
       - run: submodules/flutter/bin/flutter pub get
       - run: submodules/flutter/bin/dart format --set-exit-if-changed lib test integration_test
@@ -58,10 +76,19 @@ jobs:
             ssh-add - <<< "${{ secrets.SSH_PRIVATE_KEY }}"
 
       - name: Build & Publish to TestFlight with Fastlane
+        id: publish
         env:
           APP_STORE_CONNECT_API_KEY_KEY: ${{ secrets.APP_STORE_CONNECT_API_KEY_KEY }}
           MATCH_PASSWORD: ${{ secrets.MATCH_PASSWORD }}
           SSH_AUTH_SOCK: /tmp/ssh_agent.sock
           HACKI_BACKEND_URL: ${{ vars.HACKI_BACKEND_URL }}
           HACKI_BACKEND_API_KEY: ${{ secrets.HACKI_BACKEND_API_KEY }}
+          HACKI_BUILD_BRANCH: ${{ inputs.build_branch || (github.ref_type == 'branch' && github.ref_name) || 'unknown' }}
         run: cd ios && bundle exec fastlane beta
+
+      - name: Print iOS build number
+        if: ${{ always() && steps.publish.outputs.build_number != '' }}
+        env:
+          IOS_BUILD_NUMBER: ${{ steps.publish.outputs.build_number }}
+        run: |
+          printf 'iOS build number: %s\n' "$IOS_BUILD_NUMBER"
