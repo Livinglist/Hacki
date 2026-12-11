@@ -1,6 +1,23 @@
 name: Build PR from comment
 run-name: "Build PR #${{ github.event.issue.number }} (${{ github.event.comment.body }})"
 
+# Request a build with one exact command in a new PR Conversation comment:
+#   /build-ios     - Publish (iOS), including the signed TestFlight upload.
+#   /build-android - Signed Android APKs and AAB, saved as workflow artifacts.
+#   /build         - Both platforms against the same captured PR head commit.
+# The commenter needs write, maintain, or admin access. The PR must be open and
+# its branch must belong to this repository; fork PRs cannot use signed builds.
+# Each request captures the head SHA and source branch before starting builds.
+# Later pushes need another comment; editing a comment does not trigger a build.
+# Ordinary issues and commands embedded in other text are ignored.
+#
+# Accepted requests receive a confirmation with selected platforms, commit SHA,
+# and this workflow's run link. Follow it for progress, logs, and Android
+# artifacts. A failed authorization job explains why a request was rejected.
+# Existing push and manual builds remain available in the platform workflows.
+#
+# GitHub listens for issue_comment workflows only on the default branch, so
+# these commands become available after this workflow is merged into master.
 on:
   issue_comment:
     types: [created]

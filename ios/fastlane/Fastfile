@@ -41,10 +41,15 @@ platform :ios do
       key_id: APPSTORECONNECT_KEY_ID,
       issuer_id: APPSTORECONNECT_ISSUER_ID
     )
-    # Include uploads still processing, including those from interrupted runs.
+    # Query the supported builds API, including uploads still processing.
     app = Spaceship::ConnectAPI::App.find(APP_IDENTIFIER)
-    pending_build_numbers = app.get_build_deliveries.map { |build| Integer(build.cf_build_version) }
-    new_build_number = ([latest_testflight_build_number] + pending_build_numbers).max + 1
+    build_numbers = Spaceship::ConnectAPI::Build.all(
+      app_id: app.id,
+      processing_states: "PROCESSING,FAILED,INVALID,VALID",
+      includes: nil,
+      limit: 200
+    ).map { |build| Integer(build.version) }
+    new_build_number = ([latest_testflight_build_number] + build_numbers).max + 1
     UI.message("iOS build number: #{new_build_number}")
     github_output = ENV['GITHUB_OUTPUT']
     if github_output && !github_output.empty?
