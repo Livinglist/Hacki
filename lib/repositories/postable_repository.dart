@@ -4,18 +4,15 @@ import 'package:dio/dio.dart';
 import 'package:hacki/models/models.dart';
 import 'package:hacki/repositories/auth_repository.dart';
 import 'package:hacki/repositories/post_repository.dart';
-import 'package:hacki/utils/dio/adapters/hacker_news_fallback_adapter.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// [PostableRepository] is solely for hosting functionalities shared between
 /// [AuthRepository] and [PostRepository].
 class PostableRepository {
+  // Login and posting send the user's HN password and session cookie, so they
+  // always go straight to Hacker News and never through the fallback backend.
   PostableRepository({Dio? dio, this.authority = 'news.ycombinator.com'})
-    : _dio = dio ?? Dio() {
-    _dio.httpClientAdapter = HackerNewsFallbackAdapter(
-      primary: _dio.httpClientAdapter,
-    );
-  }
+    : _dio = dio ?? Dio();
 
   final Dio _dio;
 

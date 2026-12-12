@@ -86,70 +86,65 @@ void main() {
     },
   );
 
-  test(
-    'POST replays encoded form bytes and preserves cookies and 302',
-    () async {
-      backend.respond = () => ResponseBody.fromString(
-        '',
-        302,
-        isRedirect: true,
-        headers: <String, List<String>>{
-          'location': <String>['/'],
-          'set-cookie': <String>['user=hn-session; HttpOnly; Secure'],
-        },
-      );
+  test('never sends a login or reply form to the backend', () async {
+    final Response<List<int>> response = await dio.post<List<int>>(
+      'https://news.ycombinator.com/comment?next=1',
+      data: <String, String>{'acct': 'alice', 'pw': 'a+b&c', 'text': 'Hi!'},
+      options: Options(
+        contentType: Headers.formUrlEncodedContentType,
+        headers: <String, String>{'Cookie': 'user=hn-session'},
+        responseType: ResponseType.bytes,
+        validateStatus: (_) => true,
+      ),
+    );
 
-      final Response<List<int>> response = await dio.post<List<int>>(
-        'https://news.ycombinator.com/comment?next=1',
-        data: <String, String>{'acct': 'alice', 'pw': 'a+b&c', 'text': 'Hi!'},
-        options: Options(
-          contentType: Headers.formUrlEncodedContentType,
-          headers: <String, String>{'Cookie': 'user=hn-session'},
-          responseType: ResponseType.bytes,
-          validateStatus: (int? status) => status == 302,
-        ),
-      );
+    expect(response.statusCode, 429);
+    expect(primary.requests, hasLength(1));
+    expect(
+      utf8.decode(primary.bodies.single!),
+      'acct=alice&pw=a%2Bb%26c&text=Hi%21',
+    );
+    expect(backend.requests, isEmpty);
+  });
 
-      expect(response.statusCode, 302);
-      expect(response.headers.value('location'), '/');
-      expect(response.headers.value('set-cookie'), contains('user=hn-session'));
-      expect(backend.requests.single.method, 'POST');
-      expect(backend.requests.single.headers['Cookie'], 'user=hn-session');
-      expect(
-        backend.requests.single.contentType,
-        Headers.formUrlEncodedContentType,
-      );
-      expect(backend.bodies.single, primary.bodies.single);
-      expect(
-        utf8.decode(backend.bodies.single!),
-        'acct=alice&pw=a%2Bb%26c&text=Hi%21',
-      );
-      expect(backend.requests.single.followRedirects, isFalse);
-    },
-  );
-
-  test(
-    'replays a single-subscription streaming body without re-encoding',
-    () async {
-      final StreamController<List<int>> body = StreamController<List<int>>()
-        ..add(<int>[0, 255, 127])
-        ..add(<int>[1, 2]);
-      unawaited(body.close());
-
+  test('never sends a request with a body to the backend', () async {
+    for (final String method in <String>['POST', 'PUT', 'PATCH', 'DELETE']) {
       await dio.request<String>(
         'https://news.ycombinator.com/r',
-        data: body.stream,
+        data: Stream<List<int>>.value(<int>[1, 2, 3]),
         options: Options(
-          method: 'PATCH',
+          method: method,
           contentType: 'application/octet-stream',
+          validateStatus: (_) => true,
         ),
       );
+    }
 
-      expect(backend.requests.single.method, 'PATCH');
-      expect(backend.bodies.single, <int>[0, 255, 127, 1, 2]);
-      expect(backend.bodies.single, primary.bodies.single);
-    },
-  );
+    expect(primary.requests, hasLength(4));
+    expect(backend.requests, isEmpty);
+  });
+
+  test('never sends HN cookies or auth headers to the backend', () async {
+    for (final String name in <String>['Cookie', 'cookie', 'Authorization']) {
+      final Response<String> response = await dio.get<String>(
+        'https://news.ycombinator.com/favorites?id=alice',
+        options: Options(
+          headers: <String, String>{name: 'user=hn-session'},
+          validateStatus: (_) => true,
+        ),
+      );
+      expect(response.statusCode, 429);
+    }
+
+    expect(primary.requests, hasLength(3));
+    expect(backend.requests, isEmpty);
+  });
+
+  test('retries anonymous HEAD requests', () async {
+    await dio.head<String>('https://news.ycombinator.com/item?id=1');
+
+    expect(backend.requests.single.method, 'HEAD');
+  });
 
   test('byte responses retain their original bytes', () async {
     backend.respond = () => ResponseBody.fromBytes(<int>[0, 255, 127], 200);
