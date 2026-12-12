@@ -919,6 +919,31 @@ void main() {
     expect(calls, 1);
   });
 
+  test('Chinese scripts keep separate persistent translations', () async {
+    final List<String> targets = <String>[];
+    messenger.setMockMethodCallHandler(channel, (MethodCall call) async {
+      expect(_batchTexts(call).single, 'Book');
+      final Map<Object?, Object?> args =
+          call.arguments as Map<Object?, Object?>;
+      final String target = args['targetLanguage']! as String;
+      targets.add(target);
+      return <String>[if (target == 'zh-hant') '書' else '书'];
+    });
+    final NativeTranslationService service = NativeTranslationService(
+      channel: channel,
+      cacheRepository: repository,
+      cacheCapacity: 1,
+    );
+    Future<String> translate(String target) =>
+        service.translate(commentId: 1, text: 'Book', targetLanguage: target);
+
+    expect(await translate('zh-Hans'), '书');
+    expect(await translate('zh-Hant'), '書');
+    expect(await translate('zh-Hans'), '书');
+    expect(await translate('zh-Hant'), '書');
+    expect(targets, <String>['zh-hans', 'zh-hant']);
+  });
+
   test('normalized language aliases share the comment cache', () async {
     int calls = 0;
     messenger.setMockMethodCallHandler(channel, (MethodCall call) async {

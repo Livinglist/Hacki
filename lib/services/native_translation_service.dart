@@ -73,15 +73,23 @@ class NativeTranslationService
     }
   }
 
+  /// On iOS, check an English language pair without preparing a model.
   @override
-  Future<bool> isAvailable() async {
+  Future<bool> isAvailable({String? targetLanguage}) async {
     try {
-      return await _channel.invokeMethod<bool>('isAvailable') ?? false;
+      if (targetLanguage == null) {
+        return await _channel.invokeMethod<bool>('isAvailable') ?? false;
+      }
+      return await _channel.invokeMethod<bool>(
+            'isLanguageSupported',
+            <String, String>{'targetLanguage': targetLanguage},
+          ) ??
+          false;
     } on MissingPluginException catch (error) {
-      _logFailure(error, stage: 'availability');
+      _logFailure(error, stage: 'availability', target: targetLanguage);
       return false;
     } on PlatformException catch (error) {
-      _logFailure(error, stage: 'availability');
+      _logFailure(error, stage: 'availability', target: targetLanguage);
       return false;
     }
   }

@@ -1,19 +1,20 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hacki/cubits/cubits.dart';
 import 'package:hacki/l10n/l10n.dart';
 import 'package:hacki/models/models.dart';
 import 'package:hacki/screens/settings/widgets/settings_popup_menu_trigger.dart';
+import 'package:hacki/services/services.dart';
 import 'package:hacki/utils/haptic_feedback_utils.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Selects a comment translation language independently of the app language.
-class TranslationLanguageSettings extends StatelessWidget {
+class TranslationLanguageSettings extends StatefulWidget {
   const TranslationLanguageSettings({super.key});
 
   /// Common targets supported by both native translation providers.
-  ///
-  /// Keep script tags explicit: Android's provider supports Simplified Chinese
-  /// and must not present Traditional Chinese as an interchangeable target.
   static const Map<String, String> languageNames = <String, String>{
     'en': 'English',
     'hi': 'हिन्दी',
@@ -23,9 +24,37 @@ class TranslationLanguageSettings extends StatelessWidget {
     'ja': '日本語',
     'ko': '한국어',
     'pt': 'Português',
-    'zh-Hans': '简体中文',
     'it': 'Italiano',
+    'zh-Hans': '简体中文',
   };
+
+  @override
+  State<TranslationLanguageSettings> createState() =>
+      _TranslationLanguageSettingsState();
+}
+
+class _TranslationLanguageSettingsState
+    extends State<TranslationLanguageSettings> {
+  static const String _traditionalChinese = 'zh-Hant';
+  bool _supportsTraditionalChinese = false;
+
+  @override
+  void initState() {
+    super.initState();
+    // Android ML Kit only provides Simplified Chinese.
+    if (defaultTargetPlatform == TargetPlatform.iOS) {
+      unawaited(_checkTraditionalChinese());
+    }
+  }
+
+  Future<void> _checkTraditionalChinese() async {
+    final bool supported = await NativeTranslationService.instance.isAvailable(
+      targetLanguage: _traditionalChinese,
+    );
+    if (mounted && supported) {
+      setState(() => _supportsTraditionalChinese = true);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -36,7 +65,8 @@ class TranslationLanguageSettings extends StatelessWidget {
       builder: (BuildContext context, PreferenceState state) {
         final Map<String, String> languages = <String, String>{
           '': 'Off'.i18n,
-          ...languageNames,
+          ...TranslationLanguageSettings.languageNames,
+          if (_supportsTraditionalChinese) _traditionalChinese: '繁體中文',
         };
         final String languageCode =
             languages.containsKey(state.translationLanguageCode)

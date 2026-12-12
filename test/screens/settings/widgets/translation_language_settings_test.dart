@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hacki/config/locator.dart';
@@ -15,6 +16,18 @@ import '../../../mocks/mocks.dart';
 
 void main() {
   late PreferenceCubit preferences;
+  const MethodChannel channel = MethodChannel('hacki/translation');
+
+  List<MethodCall> mockLanguageSupport(WidgetTester tester, bool supported) {
+    final List<MethodCall> calls = <MethodCall>[];
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(channel, (
+      MethodCall call,
+    ) async {
+      calls.add(call);
+      return supported;
+    });
+    return calls;
+  }
 
   setUp(() async {
     L10n.reset();
@@ -50,13 +63,17 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  Future<void> selectTarget(WidgetTester tester, String label) async {
+  Future<void> openTargets(WidgetTester tester) async {
     await tester.tap(
       find.byKey(
         const ValueKey<String>('settings-translation-language-dropdown'),
       ),
     );
     await tester.pumpAndSettle();
+  }
+
+  Future<void> selectTarget(WidgetTester tester, String label) async {
+    await openTargets(tester);
     final Finder option = find.text(label).last;
     await tester.ensureVisible(option);
     await tester.pumpAndSettle();
@@ -124,6 +141,60 @@ void main() {
     expect(prefs.getString(const TranslationLanguagePreference().key), isEmpty);
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('Android only offers Simplified Chinese without a native check', (
+    WidgetTester tester,
+  ) async {
+    final List<MethodCall> calls = mockLanguageSupport(tester, true);
+    await pumpSetting(tester);
+    await openTargets(tester);
+    expect(find.text('简体中文'), findsOneWidget);
+    expect(find.text('繁體中文'), findsNothing);
+    expect(calls, isEmpty);
+  }, variant: TargetPlatformVariant.only(TargetPlatform.android));
+
+  testWidgets('iOS hides Traditional Chinese for an unsupported pair', (
+    WidgetTester tester,
+  ) async {
+    final List<MethodCall> calls = mockLanguageSupport(tester, false);
+    await pumpSetting(tester);
+    await openTargets(tester);
+    expect(find.text('简体中文'), findsOneWidget);
+    expect(find.text('繁體中文'), findsNothing);
+    expect(calls.single.method, 'isLanguageSupported');
+  }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
+
+  testWidgets('iOS checks support once and saves the Traditional script', (
+    WidgetTester tester,
+  ) async {
+    final List<MethodCall> calls = mockLanguageSupport(tester, true);
+    await pumpSetting(tester);
+    await selectTarget(tester, '繁體中文');
+    expect(preferences.state.translationLanguageCode, 'zh-Hant');
+    expect(preferences.state.languageCode, isEmpty);
+    expect(find.text('繁體中文'), findsOneWidget);
+    expect(calls.single.method, 'isLanguageSupported');
+    expect(calls.single.arguments, <String, String>{
+      'targetLanguage': 'zh-Hant',
+    });
+
+    final PopupMenuButton<String> menu = tester.widget<PopupMenuButton<String>>(
+      find.byKey(
+        const ValueKey<String>('settings-translation-language-dropdown'),
+      ),
+    );
+    expect(menu.initialValue, 'zh-Hant');
+
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    await tester.runAsync(() async {
+      await Future<void>.delayed(Duration.zero);
+    });
+    expect(
+      prefs.getString(const TranslationLanguagePreference().key),
+      'zh-Hant',
+    );
+    expect(tester.takeException(), isNull);
+  }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
 
   testWidgets('automatic display persists independently of the target', (
     WidgetTester tester,

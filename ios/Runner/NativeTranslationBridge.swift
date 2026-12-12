@@ -110,10 +110,44 @@ final class NativeTranslationBridge {
         #endif
     }
 
+    // Check the same pair for the picker and the session without downloading models.
+    @available(iOS 18.0, *)
+    private static func supportsTranslation(
+        from source: Locale.Language, to target: Locale.Language
+    ) async -> Bool {
+        switch await LanguageAvailability().status(from: source, to: target) {
+        case .installed, .supported:
+            return true
+        case .unsupported:
+            return false
+        @unknown default:
+            return false
+        }
+    }
+
     private func handle(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
         switch call.method {
         case "isAvailable":
             result(isAvailable)
+        case "isLanguageSupported":
+            guard isAvailable,
+                  let args = call.arguments as? [String: Any],
+                  let language = args["targetLanguage"] as? String,
+                  !language.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+                  #available(iOS 18.0, *)
+            else {
+                result(false)
+                return
+            }
+            let identifier = language.trimmingCharacters(in: .whitespacesAndNewlines)
+                .replacingOccurrences(of: "_", with: "-")
+            Task { @MainActor in
+                let supported = await Self.supportsTranslation(
+                    from: Locale.Language(identifier: "en"),
+                    to: Locale.Language(identifier: identifier)
+                )
+                result(supported)
+            }
         case "resetFailures":
             // Explicit retry/re-enable can ask Apple to prepare a denied pair
             // again; queued comments after one denial must not each prompt.
@@ -227,7 +261,7 @@ final class NativeTranslationBridge {
         availabilityTask = Task { [weak self] in
             let source = Locale.Language(identifier: "en")
             let target = Locale.Language(identifier: request.targetLanguage)
-            let status = await LanguageAvailability().status(from: source, to: target)
+            let supported = await Self.supportsTranslation(from: source, to: target)
             guard let self, !Task.isCancelled, self.active?.id == request.id else { return }
             self.availabilityTask = nil
             if UIApplication.shared.applicationState == .inactive {
@@ -238,12 +272,9 @@ final class NativeTranslationBridge {
                 self.cancelAll()
                 return
             }
-            switch status {
-            case .installed, .supported:
+            if supported {
                 self.attachHost(for: request, source: source, target: target)
-            case .unsupported:
-                self.failUnsupportedLanguage(request)
-            @unknown default:
+            } else {
                 self.failUnsupportedLanguage(request)
             }
         }
