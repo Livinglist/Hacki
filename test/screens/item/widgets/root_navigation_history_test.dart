@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hacki/blocs/blocs.dart';
+import 'package:hacki/config/constants.dart';
 import 'package:hacki/config/locator.dart';
 import 'package:hacki/cubits/cubits.dart';
 import 'package:hacki/models/models.dart';
@@ -330,8 +331,12 @@ void main() {
       isTrue,
     );
 
-    unawaited(cubit.scrollToRootComment(reply));
+    final Future<void> jump = cubit.scrollToRootComment(reply);
+    await tester.pump();
+    await tester.pump(AppDurations.commentExpansion);
+    expectPosition(0, 0);
     await settleScroll(tester);
+    await jump;
 
     expectPosition(4, 0.15);
     expect(

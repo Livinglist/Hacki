@@ -1058,68 +1058,57 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
     bool recordNavigation = true,
     double alignment = _jumpAlignment,
   }) async {
-    /// Find out the index of the comment in the thread.
     final Comment? matchedComment = state.comments.singleWhereOrNull(
       (Comment c) => c.id == comment.id,
     );
     if (matchedComment == null) return;
-    final int index = state.comments.indexOf(matchedComment);
 
     if (!isRetrying && recordNavigation) {
       _recordNavigationTo(matchedComment, alignment: alignment);
     }
 
+    bool expanded = false;
+    Comment? current = matchedComment;
+    while (current != null) {
+      if (current.isCollapsedByUser) {
+        uncollapse(current);
+        expanded = true;
+      }
+      current = state.comments.singleWhereOrNull(
+        (Comment c) => c.id == current?.parent,
+      );
+    }
+
+    if (expanded && !await _waitForCommentExpansion()) return;
+
+    // A refresh can move or replace the target while the branch opens.
+    final int index = state.comments.indexWhere(
+      (Comment target) => target.id == matchedComment.id,
+    );
+    if (index < 0) return;
+    final Comment target = state.comments.elementAt(index);
+    if (target.isHiddenByUser || target.isCollapsedByUser) {
+      if (!isRetrying) {
+        await scrollToComment(target, isRetrying: true, alignment: alignment);
+      }
+      return;
+    }
+
     final Future<void> initialScroll = scrollTo(
       index: index + 1,
       alignment: alignment,
-      duration: AppDurations.ms300,
+      duration: expanded ? AppDurations.ms400 : AppDurations.ms300,
+      curve: expanded ? Curves.easeInOut : Curves.linear,
     );
     int generation = _scrollGeneration;
     await initialScroll;
     if (isClosed || generation != _scrollGeneration) return;
-
-    // A refresh may have replaced the target during the initial scroll.
-    Comment? curComment = state.comments.singleWhereOrNull(
-      (Comment current) => current.id == matchedComment.id,
-    );
-    if (curComment == null) return;
-    bool unfoldedAncestor = false;
-    while (curComment != null) {
-      if (curComment.isCollapsedByUser) {
-        uncollapse(curComment);
-        if (curComment.id != matchedComment.id) unfoldedAncestor = true;
-      }
-      curComment = state.comments.singleWhereOrNull(
-        (Comment c) => c.id == curComment?.parent,
-      );
-    }
-
-    if (unfoldedAncestor) {
-      // The list can still report the hidden row's position while its
-      // ancestors animate open. Pin the reply so they grow above it.
-      if (!itemScrollController.isAttached) return;
-      final int targetIndex = state.comments.indexWhere(
-        (Comment target) => target.id == matchedComment.id,
-      );
-      if (targetIndex < 0) return;
-      itemScrollController.jumpTo(index: targetIndex + 1, alignment: alignment);
-      await SchedulerBinding.instance.endOfFrame;
-      if (isClosed || generation != _scrollGeneration) return;
-    } else if (globalKeys[matchedComment.id]?.currentContext == null) {
-      return;
-    }
+    if (globalKeys[matchedComment.id]?.currentContext == null) return;
 
     await Future<void>.delayed(AppDurations.ms300);
     if (isClosed || generation != _scrollGeneration) return;
 
-    // AnimatedCrossFade resizes rows without scrolling. After its final
-    // frame, refresh the cached positions even if the reply looks aligned.
-    if (unfoldedAncestor) {
-      await SchedulerBinding.instance.endOfFrame;
-      if (isClosed || generation != _scrollGeneration) return;
-    }
-    if (unfoldedAncestor ||
-        !_isCommentOnScreen(comment, alignment: alignment)) {
+    if (!_isCommentOnScreen(comment, alignment: alignment)) {
       final int targetIndex = state.comments.indexWhere(
         (Comment target) => target.id == matchedComment.id,
       );
@@ -1127,7 +1116,7 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
       final Future<void> correction = scrollTo(
         index: targetIndex + 1,
         alignment: alignment,
-        duration: unfoldedAncestor ? Duration.zero : AppDurations.ms300,
+        duration: AppDurations.ms300,
       );
       generation = _scrollGeneration;
       await correction;
@@ -1143,8 +1132,7 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
         return;
       }
 
-      // Only an animated correction needs another pause before the flash.
-      if (!unfoldedAncestor) await Future<void>.delayed(AppDurations.ms300);
+      await Future<void>.delayed(AppDurations.ms300);
     }
 
     if (isClosed || generation != _scrollGeneration) return;
@@ -1152,6 +1140,31 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
     final BuildContext? context = key?.currentContext;
     if (key != null && context != null && context.mounted) {
       _startShine(context, key);
+    }
+  }
+
+  Future<bool> _waitForCommentExpansion() async {
+    // Back or Forward must supersede this request even while the original
+    // position is still visible.
+    final int generation = ++_scrollGeneration;
+    _activeScrollGeneration = generation;
+    try {
+      await SchedulerBinding.instance.endOfFrame;
+      if (isClosed || generation != _scrollGeneration) return false;
+      await Future<void>.delayed(AppDurations.commentExpansion);
+      if (isClosed || generation != _scrollGeneration) return false;
+
+      // AnimatedCrossFade resizes rows without updating the list's cached
+      // positions. Keep the top row in place while the list measures again.
+      await _reanchorToTopMostVisibleItem(generation);
+      await SchedulerBinding.instance.endOfFrame;
+      return !isClosed &&
+          generation == _scrollGeneration &&
+          itemScrollController.isAttached;
+    } finally {
+      if (_activeScrollGeneration == generation) {
+        _activeScrollGeneration = null;
+      }
     }
   }
 
@@ -1191,17 +1204,13 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
     _activeScrollGeneration = generation;
     debugPrint('scrolling to: $index, alignment: $alignment');
     try {
-      if (duration == Duration.zero) {
-        itemScrollController.jumpTo(index: index, alignment: alignment);
-      } else {
-        await itemScrollController.scrollTo(
-          index: index,
-          alignment: alignment,
-          duration: duration ?? AppDurations.ms400,
-          curve: curve,
-          opacityAnimationWeights: opacityAnimationWeights,
-        );
-      }
+      await itemScrollController.scrollTo(
+        index: index,
+        alignment: alignment,
+        duration: duration ?? AppDurations.ms400,
+        curve: curve,
+        opacityAnimationWeights: opacityAnimationWeights,
+      );
       if (generation != _scrollGeneration || isClosed) return;
       await _reanchorToTopMostVisibleItem(generation);
     } finally {

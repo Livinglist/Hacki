@@ -191,7 +191,7 @@ void main() {
                           if (animateRoots && comment.isRoot) {
                             return AnimatedCrossFade(
                               key: key,
-                              duration: AppDurations.ms300,
+                              duration: AppDurations.commentExpansion,
                               crossFadeState: comment.isCollapsedByUser
                                   ? CrossFadeState.showFirst
                                   : CrossFadeState.showSecond,
@@ -1628,7 +1628,7 @@ void main() {
     expect(cubit.state.navigationStack, same(saved));
   });
 
-  testWidgets('search keeps the first reply aligned as its root expands', (
+  testWidgets('search expands the first root before scrolling to its reply', (
     WidgetTester tester,
   ) async {
     commentHeights[1] = 490;
@@ -1638,30 +1638,57 @@ void main() {
     await pumpThread(tester, animateRoots: true);
     expect(cubit.state.comments[1].isHiddenByUser, isTrue);
 
+    // The list can report the old position even after the tile moves.
     final Rect viewport = tester.getRect(find.byType(ScrollablePositionedList));
-    void expectReplyAligned() {
-      // The list can report the old position even after the tile moves.
-      final double top = tester.getTopLeft(find.text('Comment 2')).dy;
-      expect(top, closeTo(viewport.top + viewport.height * 0.15, 1));
-    }
+    final Finder root = find.byKey(cubit.globalKeys[1]!);
+    final double rootTop = tester.getTopLeft(root).dy;
+    final double destination = viewport.top + viewport.height * 0.15;
+    double replyTop() => tester.getTopLeft(find.text('Comment 2')).dy;
 
     final Future<void> jump = cubit.scrollToComment(cubit.state.comments[1]);
-    for (int i = 0; i < 10 && cubit.state.comments[1].isHiddenByUser; i++) {
-      await tester.pump(AppDurations.ms100);
-    }
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 150));
-    expectReplyAligned();
+    expect(tester.getSize(root).height, inExclusiveRange(40, 490));
+    expect(tester.getTopLeft(root).dy, rootTop);
+
+    await tester.pump(const Duration(milliseconds: 150));
+    expect(tester.getSize(root).height, 490);
+    expect(tester.getTopLeft(root).dy, rootTop);
+    final double expandedTop = replyTop();
+    expect(expandedTop, rootTop + 490);
+
+    await tester.pump();
+    await tester.pump();
+    await tester.pump(AppDurations.ms200);
+    expect(replyTop(), inExclusiveRange(destination, expandedTop));
     await settleCommentJump(tester);
     await jump;
 
-    expect(cubit.state.comments.first.isCollapsedByUser, isFalse);
-    expectReplyAligned();
+    expect(replyTop(), closeTo(destination, 1));
     expectPosition(2, 0.15);
-
     cubit.navigateBack();
     await settleCommentJump(tester);
     expectPosition(0, 0);
+  });
+
+  testWidgets('Back during expansion cancels the pending search scroll', (
+    WidgetTester tester,
+  ) async {
+    cubit.globalKeys[1] = GlobalKey();
+    cubit.globalKeys[2] = GlobalKey();
+    cubit.collapse(cubit.state.comments.first);
+    await pumpThread(tester, animateRoots: true);
+
+    final Future<void> jump = cubit.scrollToComment(cubit.state.comments[1]);
+    await tester.pump();
+    await tester.pump(AppDurations.ms100);
+    expect(cubit.state.comments.first.isCollapsedByUser, isFalse);
+    cubit.navigateBack();
+    await settleCommentJump(tester);
+    await jump;
+
+    expectPosition(0, 0);
+    expect(cubit.state.canNavigateForward, isTrue);
   });
 
   for (final bool hasTargetKey in <bool>[false, true]) {

@@ -272,7 +272,7 @@ class CommentTile extends StatelessWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: <Widget>[
                               AnimatedCrossFade(
-                                duration: AppDurations.ms300,
+                                duration: AppDurations.commentExpansion,
                                 crossFadeState:
                                     isActionable && comment.isCollapsedByUser
                                     ? CrossFadeState.showFirst
@@ -404,7 +404,7 @@ class CommentTile extends StatelessWidget {
                             crossFadeState: _shouldShowLoadButton(context)
                                 ? CrossFadeState.showFirst
                                 : CrossFadeState.showSecond,
-                            duration: AppDurations.ms300,
+                            duration: AppDurations.commentExpansion,
                           ),
                           if (shouldShowDivider)
                             const Divider(height: Dimens.zero),
