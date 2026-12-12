@@ -419,7 +419,7 @@ TextSpan buildTextSpan(
         } else if (element is CodeElement) {
           return TextSpan(
             text: element.text,
-            style: style?.copyWith(fontFamily: Font.ubuntuMono.name),
+            style: style?.copyWith(fontFamily: Font.ubuntuMono.family),
           );
         }
 

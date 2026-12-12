@@ -68,7 +68,11 @@ class _CustomTabBarState extends State<CustomTabBar> {
                 key: ValueKey<StoryType>(state.tabs.elementAt(i)),
                 child: AnimatedDefaultTextStyle(
                   style: TextStyle(
-                    fontFamily: context.read<PreferenceCubit>().state.font.name,
+                    fontFamily: context
+                        .read<PreferenceCubit>()
+                        .state
+                        .font
+                        .family,
                     fontSize: () {
                       if (isHackerNewsThemeEnabled) {
                         return currentIndex == i

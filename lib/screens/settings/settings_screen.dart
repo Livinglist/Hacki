@@ -623,39 +623,7 @@ class _SettingsViewState extends State<SettingsView>
     }
     showDialog<void>(
       context: context,
-      builder: (BuildContext context) {
-        return BlocBuilder<PreferenceCubit, PreferenceState>(
-          buildWhen: (PreferenceState previous, PreferenceState current) =>
-              previous.font != current.font,
-          builder: (BuildContext context, PreferenceState state) {
-            return AlertDialog(
-              content: RadioGroup<Font>(
-                groupValue: state.font,
-                onChanged: (Font? val) {
-                  if (val != null) {
-                    context.read<PreferenceCubit>().update(
-                      FontPreference(val: val.index),
-                    );
-                  }
-                },
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: <Widget>[
-                    for (final Font font in Font.values)
-                      RadioListTile<Font>(
-                        value: font,
-                        title: Text(
-                          font.uiLabel,
-                          style: TextStyle(fontFamily: font.name),
-                        ),
-                      ),
-                  ],
-                ),
-              ),
-            );
-          },
-        );
-      },
+      builder: (BuildContext context) => const FontSettingsDialog(),
     );
   }
 

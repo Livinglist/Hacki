@@ -42,7 +42,7 @@ class AppTheme {
       floatingActionButtonTheme: const FloatingActionButtonThemeData(
         enableFeedback: false,
       ),
-      fontFamily: font.name,
+      fontFamily: font.family,
       scaffoldBackgroundColor: isDarkModeEnabled && isTrueDarkModeEnabled
           ? Palette.black
           : null,
@@ -127,35 +127,35 @@ class HackerNewsTheme {
         color: hnWhite,
         fontSize: TextDimens.pt14,
         fontWeight: FontWeight.bold,
-        fontFamily: Font.courier.name,
+        fontFamily: Font.courier.family,
       ),
     ),
 
-    fontFamily: Font.courier.name,
+    fontFamily: Font.courier.family,
     // Text
     textTheme: TextTheme(
       // Story title
       titleMedium: TextStyle(
         color: hnText,
         fontSize: TextDimens.pt16,
-        fontFamily: Font.courier.name,
+        fontFamily: Font.courier.family,
       ),
       // Points, time, username
       bodySmall: TextStyle(
         color: hnSubtext,
         fontSize: TextDimens.pt14,
-        fontFamily: Font.courier.name,
+        fontFamily: Font.courier.family,
       ),
       // Body
       bodyMedium: TextStyle(
         color: hnText,
         fontSize: TextDimens.pt15,
-        fontFamily: Font.courier.name,
+        fontFamily: Font.courier.family,
       ),
       labelSmall: TextStyle(
         color: hnLink, // for links/points
         fontSize: TextDimens.pt14,
-        fontFamily: Font.courier.name,
+        fontFamily: Font.courier.family,
       ),
     ),
 
@@ -176,12 +176,12 @@ class HackerNewsTheme {
       titleTextStyle: TextStyle(
         color: hnText,
         fontSize: TextDimens.pt16,
-        fontFamily: Font.courier.name,
+        fontFamily: Font.courier.family,
       ),
       subtitleTextStyle: TextStyle(
         color: hnSubtext,
         fontSize: TextDimens.pt14,
-        fontFamily: Font.courier.name,
+        fontFamily: Font.courier.family,
       ),
     ),
 
@@ -191,7 +191,7 @@ class HackerNewsTheme {
         foregroundColor: hnSubtext,
         textStyle: TextStyle(
           fontSize: TextDimens.pt14,
-          fontFamily: Font.courier.name,
+          fontFamily: Font.courier.family,
         ),
       ),
     ),
@@ -248,32 +248,32 @@ class HackerNewsDarkTheme {
         color: hnOrange,
         fontSize: TextDimens.pt14,
         fontWeight: FontWeight.bold,
-        fontFamily: Font.courier.name,
+        fontFamily: Font.courier.family,
       ),
     ),
 
     // Text
-    fontFamily: Font.courier.name,
+    fontFamily: Font.courier.family,
     textTheme: TextTheme(
       titleMedium: TextStyle(
         color: hnText,
         fontSize: TextDimens.pt16,
-        fontFamily: Font.courier.name,
+        fontFamily: Font.courier.family,
       ),
       bodySmall: TextStyle(
         color: hnSubtext,
         fontSize: TextDimens.pt14,
-        fontFamily: Font.courier.name,
+        fontFamily: Font.courier.family,
       ),
       bodyMedium: TextStyle(
         color: hnText,
         fontSize: TextDimens.pt15,
-        fontFamily: Font.courier.name,
+        fontFamily: Font.courier.family,
       ),
       labelSmall: TextStyle(
         color: hnLink, // for links/points
         fontSize: TextDimens.pt14,
-        fontFamily: Font.courier.name,
+        fontFamily: Font.courier.family,
       ),
     ),
 
@@ -294,12 +294,12 @@ class HackerNewsDarkTheme {
       titleTextStyle: TextStyle(
         color: hnText,
         fontSize: TextDimens.pt16,
-        fontFamily: Font.courier.name,
+        fontFamily: Font.courier.family,
       ),
       subtitleTextStyle: TextStyle(
         color: hnSubtext,
         fontSize: TextDimens.pt14,
-        fontFamily: Font.courier.name,
+        fontFamily: Font.courier.family,
       ),
     ),
 
@@ -309,7 +309,7 @@ class HackerNewsDarkTheme {
         foregroundColor: hnOrange,
         textStyle: TextStyle(
           fontSize: TextDimens.pt14,
-          fontFamily: Font.courier.name,
+          fontFamily: Font.courier.family,
         ),
       ),
     ),

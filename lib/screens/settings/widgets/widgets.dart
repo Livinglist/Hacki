@@ -1,5 +1,6 @@
 export 'enter_offline_mode_list_tile.dart';
 export 'filter_domains_dialog.dart';
+export 'font_settings_dialog.dart';
 export 'offline_list_tile.dart';
 export 'proxy_list_tile.dart';
 export 'proxy_settings_dialog.dart';

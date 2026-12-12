@@ -285,7 +285,7 @@ class HackiApp extends StatelessWidget {
               colorScheme: ColorScheme.fromSwatch(
                 primarySwatch: state.appColor,
               ),
-              fontFamily: state.font.name,
+              fontFamily: state.font.family,
             ),
             dark: ThemeData(
               brightness: Brightness.dark,
@@ -294,7 +294,7 @@ class HackiApp extends StatelessWidget {
                 primarySwatch: state.appColor,
                 brightness: Brightness.dark,
               ),
-              fontFamily: state.font.name,
+              fontFamily: state.font.family,
             ),
             initial: savedThemeMode ?? AdaptiveThemeMode.system,
             builder: (ThemeData theme, ThemeData darkTheme) {
