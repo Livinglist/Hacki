@@ -191,6 +191,77 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('explicit non-English app languages append an English hint', (
+    WidgetTester tester,
+  ) async {
+    await pumpSettings(tester);
+    final Finder language = find.byType(LanguageSettings);
+    expect(
+      find.descendant(of: language, matching: find.text('Language')),
+      findsOneWidget,
+    );
+
+    await selectLanguage(tester, 'Español');
+    expect(
+      find.descendant(of: language, matching: find.text('Idioma (Language)')),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(
+        of: find.byType(TranslationLanguageSettings),
+        matching: find.text('Translation Language'.i18n),
+      ),
+      findsOneWidget,
+    );
+
+    await selectLanguage(tester, '日本語');
+    expect(
+      find.descendant(of: language, matching: find.text('言語 (Language)')),
+      findsOneWidget,
+    );
+
+    await selectLanguage(tester, 'English');
+    expect(
+      find.descendant(of: language, matching: find.text('Language')),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(
+        of: language,
+        matching: find.textContaining('(Language)'),
+      ),
+      findsNothing,
+    );
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('System default omits the hint for a non-English device', (
+    WidgetTester tester,
+  ) async {
+    tester.binding.platformDispatcher.localesTestValue = <Locale>[
+      const Locale('ja'),
+    ];
+    addTearDown(tester.binding.platformDispatcher.clearLocalesTestValue);
+    preferences.update(const LanguagePreference());
+    await pumpSettings(tester);
+
+    expect(preferences.state.languageCode, isEmpty);
+    expect(L10n.current.localeName, 'ja');
+    final Finder language = find.byType(LanguageSettings);
+    expect(
+      find.descendant(of: language, matching: find.text('言語')),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(
+        of: language,
+        matching: find.textContaining('(Language)'),
+      ),
+      findsNothing,
+    );
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('Translation section groups controls directly below Language', (
     WidgetTester tester,
   ) async {
