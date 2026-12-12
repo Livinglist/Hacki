@@ -211,7 +211,11 @@ class _SlideActionMenu extends StatelessWidget {
                 children: <Widget>[
                   Icon(
                     val.icon,
-                    color: val == current ? colorScheme.primary : null,
+                    // PopupMenuItem doesn't theme icons, so match the label's
+                    // default onSurface color explicitly.
+                    color: val == current
+                        ? colorScheme.primary
+                        : colorScheme.onSurface,
                   ),
                   SizedBoxes.pt12,
                   Text(
