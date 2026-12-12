@@ -540,6 +540,8 @@ Configuration:
 | `HACKI_LISTEN_ADDR` | `127.0.0.1:8080` | HTTP bind address; TLS terminates at the reverse proxy. |
 | `HACKI_CACHE_PATH` | `./data/cache.sqlite` | SQLite database; its parent directory is created if needed. |
 | `HACKI_CACHE_TTL` | `30m` | Freshness period, as a positive Go duration such as `30m` or `1h`. |
+| `HACKI_CACHE_MAX_AGE` | `168h` | Entries older than this are deleted. A Go duration of at least `HACKI_CACHE_TTL`; use hours, as Go has no day unit. |
+| `HACKI_CACHE_MAX_BYTES` | `1073741824` | Size limit for cached data in bytes (1 GiB by default). Above it, the oldest entries are deleted first. |
 
 ## Configure Hacki
 
@@ -653,8 +655,18 @@ authenticated, and sensitive or unrecognized query requests bypass it so those
 responses are never shared between users.
 
 The TTL is a freshness threshold, not a deletion deadline: stale entries remain
-available across process restarts for rate-limit fallback. Monitor disk usage
-as the number of distinct public URLs grows.
+available across process restarts for rate-limit fallback.
+
+The cache is purged at startup and every five minutes afterwards. A purge
+deletes entries older than `HACKI_CACHE_MAX_AGE`, then the oldest remaining
+entries until the cached data fits within `HACKI_CACHE_MAX_BYTES`. A deleted
+page has no stale copy to fall back on, so a shorter maximum age trades
+rate-limit coverage for disk space. The size limit is enforced only when a
+purge runs, so the database can briefly exceed it by whatever was stored since
+the previous one. SQLite reuses the space freed by a purge instead of returning
+it to the file system: the database file stops growing but does not shrink, and
+its `-wal` sidecar file adds to the total. Allow some headroom on disk beyond
+the limit.
 To reset snapshots, stop the service before deleting its database and any SQLite
 sidecar files, or deliberately remove the Compose volume with `down -v`.
 
