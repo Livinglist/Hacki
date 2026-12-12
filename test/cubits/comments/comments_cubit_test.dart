@@ -334,6 +334,59 @@ void main() {
       expect(state.canNavigateForward, isFalse);
     });
 
+    test('a jump started from a comment keeps that comment as its origin', () {
+      final Comment origin = Comment.fromJson(const <String, dynamic>{
+        'id': 3,
+        'parent': 2,
+      });
+      final NavigationAnchor fromComment = NavigationAnchor.forComment(
+        origin,
+        alignment: 0.6,
+      );
+
+      // Without history, and from a measured reading position.
+      expect(
+        state.copyWithNavigation(from: fromComment, to: b).navigationStack,
+        <NavigationAnchor>[fromComment, b],
+      );
+      state = state
+          .copyWithNavigation(from: a, to: b)
+          .copyWith(navigationIndex: 0)
+          .copyWithNavigation(from: fromComment, to: d);
+      expect(state.navigationStack, <NavigationAnchor>[fromComment, d]);
+      expect(state.navigationStack.first.targetComment, same(origin));
+      expect(state.navigationIndex, 1);
+    });
+
+    test('an origin comment is kept after an explicit destination', () {
+      Comment comment(int id) =>
+          Comment.fromJson(<String, dynamic>{'id': id, 'parent': 1});
+      final NavigationAnchor target = NavigationAnchor.forComment(
+        comment(2),
+        alignment: 0.15,
+      );
+      final NavigationAnchor origin = NavigationAnchor.forComment(
+        comment(3),
+        alignment: 0.6,
+      );
+      state = state.copyWithNavigation(from: a, to: target);
+
+      // The same viewport holds the earlier target and the origin comment.
+      state = state.copyWithNavigation(from: origin, to: d);
+      expect(state.navigationStack, <NavigationAnchor>[a, target, origin, d]);
+      expect(state.navigationIndex, 3);
+
+      // Starting from the explicit target itself adds no duplicate stop.
+      state = state
+          .copyWith(navigationIndex: 1)
+          .copyWithNavigation(
+            from: NavigationAnchor.forComment(comment(2), alignment: 0.15),
+            to: d,
+          );
+      expect(state.navigationStack, <NavigationAnchor>[a, target, d]);
+      expect(state.navigationIndex, 2);
+    });
+
     test('a returning origin preserves backward stops and clears forward', () {
       const NavigationAnchor scrolledA = NavigationAnchor(
         itemId: 1,

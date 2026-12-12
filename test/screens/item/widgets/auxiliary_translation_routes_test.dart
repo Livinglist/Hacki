@@ -243,6 +243,40 @@ void main() {
     expect(service.requests, hasLength(1));
   });
 
+  testWidgets('tapping a Time Machine ancestor jumps from the comment that '
+      'opened it', (WidgetTester tester) async {
+    final Comment root = _comment(_rootId, parent: 1);
+    final Comment ancestor = _comment(_ancestorId, parent: root.id);
+    final Comment target = _comment(_targetId, parent: ancestor.id);
+    cache
+      ..cacheComment(root)
+      ..cacheComment(ancestor)
+      ..cacheComment(target);
+    await cacheTranslations(<Comment>[root, ancestor, target]);
+    when(
+      () => comments.scrollToComment(any(), origin: any(named: 'origin')),
+    ).thenAnswer((_) async {});
+    await pumpThreadRoute(tester, root: root, target: target);
+
+    await tester.tap(find.text('Open ancestors'));
+    await tester.pumpAndSettle();
+    await tester.tap(
+      find.text('Traduit $_ancestorId', findRichText: true).hitTestable(),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.byType(TimeMachineDialog), findsNothing);
+    final List<dynamic> captured = verify(
+      () => comments.scrollToComment(
+        captureAny(),
+        origin: captureAny(named: 'origin'),
+      ),
+    ).captured;
+    expect((captured.first as Comment).id, _ancestorId);
+    expect((captured.last as Comment).id, _targetId);
+    expect(tester.takeException(), isNull);
+  });
+
   for (final bool collapsed in <bool>[false, true]) {
     testWidgets('Time Machine modal retains translated thread state '
         'for ${collapsed ? 'collapsed' : 'expanded'} comments', (

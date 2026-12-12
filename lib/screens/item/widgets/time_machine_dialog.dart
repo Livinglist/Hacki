@@ -137,7 +137,12 @@ class TimeMachineDialog extends StatelessWidget {
                                   fetchMode: FetchMode.eager,
                                   onTap: () {
                                     context.pop();
-                                    commentsCubit.scrollToComment(cmt);
+                                    // Back returns to the comment that opened
+                                    // this dialog.
+                                    commentsCubit.scrollToComment(
+                                      cmt,
+                                      origin: comment,
+                                    );
                                   },
                                 ),
                               ),
