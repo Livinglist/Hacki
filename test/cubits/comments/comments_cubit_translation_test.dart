@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:collection';
 
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter/services.dart';
@@ -29,6 +30,29 @@ class _Collapse extends Mock implements CollapseStateCacheRepository {}
 
 class _Lifecycle extends Mock implements AppLifecycleService {}
 
+class _CountingBlocklist extends ListBase<String> {
+  final List<String> _values = <String>[];
+  int containsCalls = 0;
+
+  @override
+  int get length => _values.length;
+
+  @override
+  set length(int value) => _values.length = value;
+
+  @override
+  String operator [](int index) => _values[index];
+
+  @override
+  void operator []=(int index, String value) => _values[index] = value;
+
+  @override
+  bool contains(Object? element) {
+    containsCalls++;
+    return _values.contains(element);
+  }
+}
+
 typedef _Request = ({
   int id,
   String source,
@@ -39,6 +63,7 @@ typedef _Request = ({
 class _TranslationService implements TranslationService {
   final List<_Request> requests = <_Request>[];
   bool available = true;
+  bool completeAutomatically = false;
   int availabilityRequests = 0;
   Future<bool>? availability;
 
@@ -61,6 +86,7 @@ class _TranslationService implements TranslationService {
       target: targetLanguage,
       response: response,
     ));
+    if (completeAutomatically) response.complete('Translated $commentId');
     return response.future;
   }
 }
@@ -224,6 +250,115 @@ void main() {
     await blocklistChanges.close();
     await lifecycle.close();
     await locator.reset();
+  });
+
+  test(
+    'streamed candidates stay linear and collapse skips lookup work',
+    () async {
+      const int count = 2000;
+      const int rootId = count + 100;
+      final _CountingBlocklist measured = _CountingBlocklist();
+      blocklist = BlocklistState(blocklist: measured);
+      service.completeAutomatically = true;
+      final StreamController<Comment> incoming = StreamController<Comment>();
+      when(
+        () => offline.getCachedCommentsStream(ids: any(named: 'ids')),
+      ).thenAnswer((_) => incoming.stream);
+      final CommentsCubit cubit = build(item: _story(id: rootId));
+      await cubit.init();
+      await _waitFor(() => translation.state.available);
+      measured.containsCalls = 0;
+      final Future<CommentsState> loaded = cubit.stream.firstWhere(
+        (CommentsState state) =>
+            state.comments.length == count &&
+            state.status == CommentsStatus.allLoaded,
+      );
+      for (int id = 1; id <= count; id++) {
+        incoming.add(
+          _comment(id, parent: id == 1 ? rootId : 1, level: id == 1 ? 0 : 1),
+        );
+      }
+      await incoming.close();
+      await loaded;
+      await _waitFor(() => translation.state.translations.length == count);
+      expect(service.requests, hasLength(count));
+      expect(
+        service.requests.map((_Request request) => request.id).toSet(),
+        Set<int>.from(List<int>.generate(count, (int index) => index + 1)),
+      );
+      // Blocklist membership is checked by translation eligibility. A linear
+      // bound catches repeated whole-thread candidate sweeps without timing
+      // the existing list copying, parsing, or native translation work.
+      expect(measured.containsCalls, lessThanOrEqualTo(count * 8));
+
+      measured.containsCalls = 0;
+      cubit.collapse(cubit.state.comments.first);
+      cubit.uncollapse(cubit.state.comments.first);
+      expect(measured.containsCalls, 0);
+      expect(service.requests, hasLength(count));
+      cubit.emit(cubit.state.copyWith(item: _story(id: rootId)));
+      expect(measured.containsCalls, 0);
+
+      await cubit.updateCommentText(id: count, text: 'Edited comment');
+      await _waitFor(
+        () =>
+            translation.state.translationFor(
+              commentId: count,
+              source: 'Edited comment',
+            ) !=
+            null,
+      );
+      expect(service.requests, hasLength(count + 1));
+      expect(service.requests.last.source, 'Edited comment');
+      expect(measured.containsCalls, lessThanOrEqualTo(8));
+    },
+    timeout: const Timeout(Duration(minutes: 2)),
+  );
+
+  test(
+    'an edited empty comment is removed from queued translation work',
+    () async {
+      final CommentsCubit cubit = build();
+      load(cubit, <Comment>[_comment(1), _comment(2), _comment(3)]);
+      await _waitFor(() => service.requests.length == 2);
+      await cubit.updateCommentText(id: 3, text: '');
+      service.requests[0].response.complete('One');
+      service.requests[1].response.complete('Two');
+      await _waitFor(() => translation.state.pendingCount == 0);
+      await Future<void>.delayed(Duration.zero);
+      expect(service.requests, hasLength(2));
+    },
+  );
+
+  test(
+    'bulk replacement removes replies that were waiting in the queue',
+    () async {
+      final CommentsCubit cubit = build();
+      final Comment first = _comment(1);
+      load(cubit, <Comment>[first, _comment(2), _comment(3)]);
+      await _waitFor(() => service.requests.length == 2);
+      load(cubit, <Comment>[first]);
+      service.requests[0].response.complete('One');
+      service.requests[1].response.complete('Two');
+      await _waitFor(() => translation.state.pendingCount == 0);
+      await Future<void>.delayed(Duration.zero);
+      expect(service.requests, hasLength(2));
+    },
+  );
+
+  test('row updates cannot restore replies from the previous root', () async {
+    service.completeAutomatically = true;
+    final CommentsCubit cubit = build();
+    load(cubit, <Comment>[_comment(1), _comment(2)]);
+    await _waitFor(() => translation.state.translations.length == 2);
+    cubit.emit(cubit.state.copyWith(item: _story(id: 200)));
+    cubit.collapse(cubit.state.comments.first);
+    cubit.uncollapse(cubit.state.comments.first);
+    await cubit.updateCommentText(id: 2, text: 'Edited previous-root reply');
+    setLanguage('fr');
+    await _waitFor(() => translation.state.targetLanguage == 'fr');
+    await Future<void>.delayed(Duration.zero);
+    expect(service.requests, hasLength(2));
   });
 
   test(

@@ -206,9 +206,20 @@ class NativeTranslationService implements TranslationService {
 
   // HN text has already been normalized into paragraphs, *emphasis*, URLs,
   // and retained code blocks. Never send protected content to the translator.
+  static const String _emailAtom = r"""[A-Z0-9.!#$%&'*+/=?^_`{|}~-]""";
+  static const String _emailAtomWithoutBacktick =
+      r"""[A-Z0-9.!#$%&'*+/=?^_{|}~-]""";
+  static const String _emailDomain = r'[A-Z0-9.-]+\.[A-Z]{2,}';
   static final RegExp _protected = RegExp(
-    r'<pre><code>[\s\S]*?</code></pre>|`[^`]*`|https?://[^\s<>]+|'
-    r'mailto:[^\s<>]+|[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}|'
+    r'<pre><code>[\s\S]*?</code></pre>|'
+    // A backtick span is code unless the complete span and suffix form an
+    // email local-part. Excluding backticks in the first repetition keeps this
+    // guard from repeatedly backtracking over possible closing delimiters.
+    '(?!`$_emailAtomWithoutBacktick*`$_emailAtom*@$_emailDomain)'
+    r'`[^`]*`|https?://[^\s<>]+|mailto:[^\s<>]+|'
+    '(?:$_emailAtom+|'
+    r'"(?:[^"\\\r\n]|\\[^\r\n])*")@'
+    '$_emailDomain|'
     r'www\.[^\s<>]+|\n+|\*',
     caseSensitive: false,
   );

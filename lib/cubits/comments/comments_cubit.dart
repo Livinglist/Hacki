@@ -262,24 +262,54 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
   }
 
   @override
-  void emit(CommentsState state) {
+  void emit(CommentsState state) => _emitCommentsState(state);
+
+  void _emitCommentsState(
+    CommentsState state, {
+    Iterable<Comment>? translationChanges,
+  }) {
     if (!isClosed) {
       final CommentsState previous = this.state;
       super.emit(state);
-      if (_translationCubit != null &&
-          !_isTranslationClosing &&
-          (!identical(previous.item, state.item) ||
-              !identical(previous.comments, state.comments))) {
-        if (previous.item.id != state.item.id) {
-          _translationRepliesBelongToRoot = !identical(
-            previous.comments,
-            state.comments,
-          );
-        } else if (!identical(previous.comments, state.comments)) {
-          _translationRepliesBelongToRoot = true;
-        }
-        _queueCommentTranslations();
+      if (_translationCubit == null || _isTranslationClosing) return;
+      final bool commentsChanged = !identical(
+        previous.comments,
+        state.comments,
+      );
+      final bool rootChanged = !identical(previous.item, state.item);
+      if (!rootChanged &&
+          (!commentsChanged || (translationChanges?.isEmpty ?? false))) {
+        return;
       }
+      if (previous.item.id != state.item.id) {
+        _translationRepliesBelongToRoot = commentsChanged;
+        _queueCommentTranslations();
+        return;
+      }
+      if (commentsChanged) {
+        if (translationChanges == null) {
+          // Unknown bulk replacements and resets still reconcile every ID.
+          _translationRepliesBelongToRoot = true;
+          _queueCommentTranslations();
+          return;
+        }
+      }
+      if (rootChanged) {
+        if (state.item case final Comment root) {
+          _replaceTranslationCandidate(root);
+        } else if (previous.item is Comment) {
+          _translationQueue.remove(previous.item.id);
+          _loadedTranslationComments.remove(previous.item.id);
+        }
+      }
+      if (commentsChanged &&
+          translationChanges != null &&
+          _translationRepliesBelongToRoot) {
+        for (final Comment comment in translationChanges) {
+          _replaceTranslationCandidate(comment);
+        }
+      }
+      _pumpCommentTranslations();
     }
   }
 
@@ -383,6 +413,12 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
     if (!_isTranslationEligible(comment)) return;
     _loadedTranslationComments[comment.id] = comment;
     if (_needsTranslation(comment)) _translationQueue[comment.id] = comment;
+  }
+
+  void _replaceTranslationCandidate(Comment comment) {
+    _translationQueue.remove(comment.id);
+    _loadedTranslationComments.remove(comment.id);
+    if (_canTranslateComments) _addTranslationCandidate(comment);
   }
 
   void _pumpCommentTranslations() {
@@ -658,7 +694,10 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
           updatedComments.add(cmt.copyWith(isNew: false));
         }
 
-        emit(state.copyWith(comments: updatedComments));
+        _emitCommentsState(
+          state.copyWith(comments: updatedComments),
+          translationChanges: const <Comment>[],
+        );
       }
 
       emit(state.copyWith(status: CommentsStatus.allLoaded));
@@ -787,17 +826,19 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
                   final Map<int, Comment> updatedIdToCommentMap =
                       Map<int, Comment>.from(state.idToCommentMap);
                   updatedIdToCommentMap[comment.id] = comment;
+                  final Comment loadedComment = cmt.copyWith(level: level);
 
-                  emit(
+                  _emitCommentsState(
                     state.copyWith(
                       comments: <Comment>[...state.comments]
                         ..insert(
                           state.comments.indexOf(comment) + offset + 1,
-                          cmt.copyWith(level: level),
+                          loadedComment,
                         ),
                       idToCommentMap: updatedIdToCommentMap,
                       maxLevel: state.maxLevel < level ? level : null,
                     ),
+                    translationChanges: <Comment>[loadedComment],
                   );
                   offset++;
                 })
@@ -839,7 +880,10 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
 
     if (endIndex >= comments.length) {
       comments.replaceRange(commentIndex, comments.length, updatedComments);
-      emit(state.copyWith(comments: comments));
+      _emitCommentsState(
+        state.copyWith(comments: comments),
+        translationChanges: const <Comment>[],
+      );
       return;
     }
 
@@ -858,7 +902,10 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
     }
 
     comments.replaceRange(commentIndex, endIndex, updatedComments);
-    emit(state.copyWith(comments: comments));
+    _emitCommentsState(
+      state.copyWith(comments: comments),
+      translationChanges: const <Comment>[],
+    );
   }
 
   void uncollapse(Comment comment) {
@@ -873,7 +920,10 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
 
     if (endIndex >= comments.length) {
       comments.replaceRange(commentIndex, comments.length, updatedComments);
-      emit(state.copyWith(comments: comments));
+      _emitCommentsState(
+        state.copyWith(comments: comments),
+        translationChanges: const <Comment>[],
+      );
       return;
     }
 
@@ -899,7 +949,10 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
     }
 
     comments.replaceRange(commentIndex, endIndex, updatedComments);
-    emit(state.copyWith(comments: comments));
+    _emitCommentsState(
+      state.copyWith(comments: comments),
+      translationChanges: const <Comment>[],
+    );
   }
 
   /// Hidden and new comments count.
@@ -987,7 +1040,7 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
       debugLabel: 'comment_tile_key_${placeholder.id}_under_${state.item.id}',
     );
 
-    emit(
+    _emitCommentsState(
       state.copyWith(
         comments: <Comment>[...state.comments]
           ..insert(
@@ -1000,6 +1053,7 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
           ),
         maxLevel: state.maxLevel < placeholder.level ? placeholder.level : null,
       ),
+      translationChanges: const <Comment>[],
     );
 
     unawaited(_revealPendingReply(placeholder));
@@ -1069,13 +1123,14 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
     }
     _pendingReplyIds.clear();
 
-    emit(
+    _emitCommentsState(
       state.copyWith(
         comments: state.comments.where((Comment c) => !c.isPending).toList(),
         matchedComments: state.matchedComments
             .where((Comment c) => !c.isPending)
             .toList(),
       ),
+      translationChanges: const <Comment>[],
     );
   }
 
@@ -1131,7 +1186,7 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
       isNew: current.isNew,
     );
 
-    emit(
+    _emitCommentsState(
       state.copyWith(
         comments: <Comment>[...state.comments]..[index] = replacement,
         idToCommentMap: <int, Comment>{
@@ -1139,6 +1194,7 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
           id: replacement,
         },
       ),
+      translationChanges: <Comment>[replacement],
     );
   }
 
@@ -2209,12 +2265,13 @@ comments length is ${state.comments.length}
       );
       updatedIdToCommentMap[comment.id] = comment;
 
-      emit(
+      _emitCommentsState(
         state.copyWith(
           maxLevel: state.maxLevel < comment.level ? comment.level : null,
           comments: updatedComments,
           idToCommentMap: updatedIdToCommentMap,
         ),
+        translationChanges: <Comment>[updatedComments.last],
       );
     }
   }

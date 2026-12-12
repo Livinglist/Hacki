@@ -122,6 +122,68 @@ void main() {
     expect(inputs, <String>['read', 'or', 'and', 'this', 'write', 'end']);
   });
 
+  for (final String address in <String>[
+    'billing=orders@example.com',
+    "o'hara@example.com",
+    r"""!#$%&'*+-/=?^_`{|}~.user@example.com""",
+    '`user`@example.com',
+    '`code`foo@example.com',
+    '`a`.b+c@example.com',
+    '"some code"@example.com',
+    r'"escaped\"quote"@example.com',
+  ]) {
+    test('protects the complete email address $address', () async {
+      final List<String> inputs = <String>[];
+      messenger.setMockMethodCallHandler(channel, (MethodCall call) async {
+        final String source =
+            (call.arguments as Map<Object?, Object?>)['text']! as String;
+        inputs.add(source);
+        return source.toUpperCase();
+      });
+      final NativeTranslationService service = NativeTranslationService(
+        channel: channel,
+        cacheRepository: repository,
+      );
+      expect(
+        await service.translate(
+          commentId: 1,
+          text: 'contact $address for help',
+          targetLanguage: 'es',
+        ),
+        'CONTACT $address FOR HELP',
+      );
+      expect(inputs, <String>['contact', 'for help']);
+    });
+  }
+
+  test(
+    'preserves email-looking inline code and code followed by @text',
+    () async {
+      final List<String> inputs = <String>[];
+      messenger.setMockMethodCallHandler(channel, (MethodCall call) async {
+        final String source =
+            (call.arguments as Map<Object?, Object?>)['text']! as String;
+        inputs.add(source);
+        return source.toUpperCase();
+      });
+      final NativeTranslationService service = NativeTranslationService(
+        channel: channel,
+        cacheRepository: repository,
+      );
+      expect(
+        await service.translate(
+          commentId: 1,
+          text:
+              'read `mail@example.com more code` and '
+              '`some code`@example.com end',
+          targetLanguage: 'es',
+        ),
+        'READ `mail@example.com more code` AND `some code`@EXAMPLE.COM END',
+      );
+      expect(inputs, <String>['read', 'and', '@example.com end']);
+    },
+  );
+
   test('deduplicates in-flight requests and reuses cached results', () async {
     final Completer<String> translated = Completer<String>();
     int calls = 0;

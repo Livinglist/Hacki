@@ -48,17 +48,20 @@ comment ID and normalized target language, with a bounded hot memory cache.
 Opening another thread or restarting the app reuses those results without
 native translation work. Each saved entry also records the original source;
 edited comment text requires a new translation. Older in-flight versions cannot
-overwrite a newer cached result. Translation protects URLs, code blocks,
-paragraph breaks, and emphasis markers, splitting prose into bounded
-native requests. Translation quality depends on the context available within
-each prose fragment.
+overwrite a newer cached result. Translation protects URLs, complete email
+addresses, code blocks, paragraph breaks, and emphasis markers, splitting prose
+into bounded native requests. Translation quality depends on the context
+available within each prose fragment.
 
 Each Item screen provides a `TranslationCubit` for display state and a
 `CommentsCubit` that owns translation orchestration. `CommentsCubit` initializes
 translation from preferences, queues eligible root and loaded comments as data
-arrives or changes, and responds to target changes, show/hide, and retry. The
-queue limits dispatch and stops starting further work while translation display
-is switched off, the app is inactive or backgrounded, or the screen is closing.
+arrives or changes, and responds to target changes, show/hide, and retry.
+Candidates update incrementally for comment arrivals and edits; collapse
+and new-marker changes do not rescan the thread. Controls and bulk data resets
+rebuild the queue. At most two comments translate at once. Dispatch stops while
+translation display is switched off, the app is inactive or backgrounded, or the
+screen is closing.
 A generation identity prevents requests completed after hide, target changes,
 backgrounding, or disposal from changing the display. Shared native work can
 finish into the cache after hide. Returning from the background automatically
