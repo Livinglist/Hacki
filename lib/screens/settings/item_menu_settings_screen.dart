@@ -75,49 +75,51 @@ class ItemMenuSettingsScreen extends StatelessWidget {
               },
               itemBuilder: (BuildContext context, int index) {
                 final ItemMenuAction action = actions[index];
-                return ListTile(
+                // A long press anywhere on the row starts dragging it.
+                return ReorderableDelayedDragStartListener(
                   key: ValueKey<ItemMenuAction>(action),
-                  contentPadding: const EdgeInsets.symmetric(
-                    horizontal: Dimens.pt16,
-                  ),
-                  leading: Icon(action.icon),
-                  title: Text(action.description),
-                  trailing: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: <Widget>[
-                      Semantics(
-                        label: action.description,
-                        child: Switch(
-                          activeThumbColor: Theme.of(
-                            context,
-                          ).colorScheme.primary,
-                          value: state.enabledItemMenuActions.contains(action),
-                          onChanged: (bool enabled) {
-                            context
-                                .read<PreferenceCubit>()
-                                .setItemMenuActionEnabled(
-                                  action,
-                                  enabled: enabled,
-                                );
-                          },
+                  index: index,
+                  child: ListTile(
+                    contentPadding: const EdgeInsets.symmetric(
+                      horizontal: Dimens.pt16,
+                    ),
+                    leading: Icon(action.icon),
+                    title: Text(action.description),
+                    trailing: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: <Widget>[
+                        Semantics(
+                          label: action.description,
+                          child: Switch(
+                            activeThumbColor: Theme.of(
+                              context,
+                            ).colorScheme.primary,
+                            value: state.enabledItemMenuActions.contains(
+                              action,
+                            ),
+                            onChanged: (bool enabled) {
+                              context
+                                  .read<PreferenceCubit>()
+                                  .setItemMenuActionEnabled(
+                                    action,
+                                    enabled: enabled,
+                                  );
+                            },
+                          ),
                         ),
-                      ),
-                      ReorderableDelayedDragStartListener(
-                        index: index,
-                        child: Semantics(
+                        Semantics(
                           label: 'Reorder {action}'.i18nWith(<String, Object>{
                             'action': action.description,
                           }),
                           child: Container(
                             width: Dimens.pt48,
                             height: Dimens.pt48,
-                            color: Palette.transparent,
                             alignment: AlignmentDirectional.centerEnd,
                             child: const Icon(Icons.drag_handle),
                           ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 );
               },
