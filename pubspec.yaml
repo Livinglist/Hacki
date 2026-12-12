@@ -111,14 +111,8 @@ flutter:
   generate: true
 
   licenses:
-    - assets/fonts/noto_sans_sc/OFL.txt
-    - assets/fonts/noto_sans_tc/OFL.txt
-    - assets/fonts/noto_sans_jp/OFL.txt
-    - assets/fonts/noto_sans_kr/OFL.txt
-    - assets/fonts/noto_serif_sc/OFL.txt
-    - assets/fonts/noto_serif_tc/OFL.txt
-    - assets/fonts/noto_serif_jp/OFL.txt
-    - assets/fonts/noto_serif_kr/OFL.txt
+    - assets/fonts/noto_sans_cjk/OFL.txt
+    - assets/fonts/noto_serif_cjk/OFL.txt
 
   assets:
     - assets/images/
@@ -158,46 +152,12 @@ flutter:
         - asset: assets/fonts/atkinson_hyperlegible/AtkinsonHyperlegible-Bold.ttf
           weight: 700
 
-    - family: NotoSansSC
+    - family: NotoSansCJK
       fonts:
-        - asset: assets/fonts/noto_sans_sc/NotoSansSC-Regular.ttf
-        - asset: assets/fonts/noto_sans_sc/NotoSansSC-Bold.ttf
-          weight: 700
-    - family: NotoSansTC
+        - asset: assets/fonts/noto_sans_cjk/NotoSansCJK-Regular.otf
+    - family: NotoSerifCJK
       fonts:
-        - asset: assets/fonts/noto_sans_tc/NotoSansTC-Regular.ttf
-        - asset: assets/fonts/noto_sans_tc/NotoSansTC-Bold.ttf
-          weight: 700
-    - family: NotoSansJP
-      fonts:
-        - asset: assets/fonts/noto_sans_jp/NotoSansJP-Regular.ttf
-        - asset: assets/fonts/noto_sans_jp/NotoSansJP-Bold.ttf
-          weight: 700
-    - family: NotoSansKR
-      fonts:
-        - asset: assets/fonts/noto_sans_kr/NotoSansKR-Regular.ttf
-        - asset: assets/fonts/noto_sans_kr/NotoSansKR-Bold.ttf
-          weight: 700
-    - family: NotoSerifSC
-      fonts:
-        - asset: assets/fonts/noto_serif_sc/NotoSerifSC-Regular.ttf
-        - asset: assets/fonts/noto_serif_sc/NotoSerifSC-Bold.ttf
-          weight: 700
-    - family: NotoSerifTC
-      fonts:
-        - asset: assets/fonts/noto_serif_tc/NotoSerifTC-Regular.ttf
-        - asset: assets/fonts/noto_serif_tc/NotoSerifTC-Bold.ttf
-          weight: 700
-    - family: NotoSerifJP
-      fonts:
-        - asset: assets/fonts/noto_serif_jp/NotoSerifJP-Regular.ttf
-        - asset: assets/fonts/noto_serif_jp/NotoSerifJP-Bold.ttf
-          weight: 700
-    - family: NotoSerifKR
-      fonts:
-        - asset: assets/fonts/noto_serif_kr/NotoSerifKR-Regular.ttf
-        - asset: assets/fonts/noto_serif_kr/NotoSerifKR-Bold.ttf
-          weight: 700
+        - asset: assets/fonts/noto_serif_cjk/NotoSerifCJK-Regular.otf
 
 flutter_native_splash:
   # This package generates native code to customize Flutter's default white native splash screen

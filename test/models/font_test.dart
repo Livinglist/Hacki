@@ -25,33 +25,28 @@ void main() {
     }
   });
 
-  final Map<Locale, List<Font>> alternatives = <Locale, List<Font>>{
-    const Locale('zh', 'CN'): <Font>[Font.notoSansSC, Font.notoSerifSC],
-    const Locale('zh', 'TW'): <Font>[Font.notoSansTC, Font.notoSerifTC],
-    const Locale('zh', 'HK'): <Font>[Font.notoSansTC, Font.notoSerifTC],
-    const Locale.fromSubtags(
+  const List<Locale> cjkLocales = <Locale>[
+    Locale('zh'),
+    Locale('zh', 'CN'),
+    Locale('zh', 'TW'),
+    Locale('zh', 'HK'),
+    Locale.fromSubtags(
       languageCode: 'zh',
       scriptCode: 'Hant',
       countryCode: 'CN',
-    ): <Font>[
-      Font.notoSansTC,
-      Font.notoSerifTC,
-    ],
-    const Locale.fromSubtags(
+    ),
+    Locale.fromSubtags(
       languageCode: 'zh',
       scriptCode: 'Hans',
       countryCode: 'TW',
-    ): <Font>[
-      Font.notoSansSC,
-      Font.notoSerifSC,
-    ],
-    const Locale('ja'): <Font>[Font.notoSansJP, Font.notoSerifJP],
-    const Locale('ko'): <Font>[Font.notoSansKR, Font.notoSerifKR],
-  };
-  for (final MapEntry<Locale, List<Font>> entry in alternatives.entries) {
-    test('${entry.key} offers its regional alternatives first', () {
-      final List<Font> options = Font.optionsForLocale(entry.key);
-      expect(options.take(2), entry.value);
+    ),
+    Locale('ja'),
+    Locale('ko'),
+  ];
+  for (final Locale locale in cjkLocales) {
+    test('$locale offers the shared CJK alternatives first', () {
+      final List<Font> options = Font.optionsForLocale(locale);
+      expect(options.take(2), <Font>[Font.notoSansCJK, Font.notoSerifCJK]);
       expect(options.skip(2), Font.values.take(8));
     });
   }
@@ -69,10 +64,10 @@ void main() {
     ]) {
       final List<Font> options = Font.optionsForLocale(
         locale,
-        selected: Font.notoSerifJP,
+        selected: Font.notoSerifCJK,
       );
       expect(
-        options.where((Font font) => font == Font.notoSerifJP),
+        options.where((Font font) => font == Font.notoSerifCJK),
         hasLength(1),
       );
       expect(options.toSet(), hasLength(options.length));

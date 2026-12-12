@@ -1,5 +1,4 @@
 import 'package:flutter/widgets.dart';
-import 'package:hacki/l10n/l10n.dart';
 
 enum Font {
   roboto('Roboto'),
@@ -11,45 +10,24 @@ enum Font {
   atkinsonHyperlegible('AtkinsonHyperlegible'),
   courier('Courier', isSerif: true),
   // Font preferences store indices. Keep new families after existing entries.
-  notoSansSC('Noto Sans SC', languageCode: 'zh', preview: '中文字体预览'),
-  notoSerifSC(
-    'Noto Serif SC',
-    languageCode: 'zh',
-    preview: '中文字体预览',
-    isSerif: true,
-  ),
-  notoSansTC('Noto Sans TC', languageCode: 'zh_TW', preview: '中文字體預覽'),
-  notoSerifTC(
-    'Noto Serif TC',
-    languageCode: 'zh_TW',
-    preview: '中文字體預覽',
-    isSerif: true,
-  ),
-  notoSansJP('Noto Sans JP', languageCode: 'ja', preview: '日本語のフォント'),
-  notoSerifJP(
-    'Noto Serif JP',
-    languageCode: 'ja',
-    preview: '日本語のフォント',
-    isSerif: true,
-  ),
-  notoSansKR('Noto Sans KR', languageCode: 'ko', preview: '한국어 글꼴 미리보기'),
-  notoSerifKR(
-    'Noto Serif KR',
-    languageCode: 'ko',
-    preview: '한국어 글꼴 미리보기',
+  notoSansCJK('Noto Sans CJK', isCjk: true, preview: '中文・日本語・한국어'),
+  notoSerifCJK(
+    'Noto Serif CJK',
+    isCjk: true,
+    preview: '中文・日本語・한국어',
     isSerif: true,
   );
 
   const Font(
     this.uiLabel, {
     this.isSerif = false,
-    this.languageCode,
+    this.isCjk = false,
     this.preview,
   });
 
   final String uiLabel;
   final bool isSerif;
-  final String? languageCode;
+  final bool isCjk;
   final String? preview;
 
   String get family => uiLabel.replaceAll(' ', '');
@@ -59,16 +37,19 @@ enum Font {
   /// Retains [selected] across language changes so a saved choice can still
   /// be seen and changed in the picker.
   static List<Font> optionsForLocale(Locale locale, {Font? selected}) {
-    final String languageCode = L10n.languageCodeForLocale(locale);
+    final bool showCjk = const <String>{
+      'zh',
+      'ja',
+      'ko',
+    }.contains(locale.languageCode);
     final List<Font> alternatives = values
-        .where((Font font) => font.languageCode == languageCode)
+        .where((Font font) => font.isCjk && showCjk)
         .toList();
     return <Font>[
       ...alternatives,
       ...values.where(
         (Font font) =>
-            !alternatives.contains(font) &&
-            (font.languageCode == null || font == selected),
+            !alternatives.contains(font) && (!font.isCjk || font == selected),
       ),
     ];
   }
