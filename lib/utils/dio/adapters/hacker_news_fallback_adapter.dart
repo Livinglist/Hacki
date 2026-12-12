@@ -8,9 +8,12 @@ import 'package:hacki/config/app_environment.dart';
 
 /// Retries rate limited HTML requests through Hacki's optional VPS backend.
 ///
-/// Working below Dio's interceptors preserves encoded forms and byte responses,
-/// and keeps the backend API key out of request logs and requests to
-/// Hacker News.
+/// Only anonymous reads are retried: GET or HEAD requests with no body and no
+/// `Cookie` or `Authorization` header. Anything carrying the user's HN password
+/// or session goes to Hacker News only, so the backend never sees it.
+///
+/// Working below Dio's interceptors preserves byte responses and keeps the
+/// backend API key out of request logs and requests to Hacker News.
 class HackerNewsFallbackAdapter implements HttpClientAdapter {
   HackerNewsFallbackAdapter({
     required HttpClientAdapter primary,
@@ -32,6 +35,11 @@ class HackerNewsFallbackAdapter implements HttpClientAdapter {
     HttpStatus.forbidden,
     HttpStatus.tooManyRequests,
     HttpStatus.serviceUnavailable,
+  };
+  static const Set<String> _anonymousMethods = <String>{'GET', 'HEAD'};
+  static const Set<String> _credentialHeaders = <String>{
+    'cookie',
+    'authorization',
   };
   static const Set<String> _strippedHeaders = <String>{
     'host',
@@ -70,21 +78,14 @@ class HackerNewsFallbackAdapter implements HttpClientAdapter {
         _apiKey.isEmpty ||
         originalUri.scheme != 'https' ||
         originalUri.host != 'news.ycombinator.com' ||
-        originalUri.port != HttpClient.defaultHttpsPort) {
+        originalUri.port != HttpClient.defaultHttpsPort ||
+        !_isAnonymousRead(options, requestStream)) {
       return _primary.fetch(options, requestStream, cancelFuture);
     }
 
-    // Dio may already have consumed a FormData or caller-supplied stream while
-    // encoding it. Replay the resulting bytes instead of encoding it again.
-    final Uint8List? requestBytes = requestStream == null
-        ? null
-        : await _readBytes(
-            requestStream,
-            timeout: _effectiveTimeout(options.sendTimeout),
-          );
     final ResponseBody original = await _primary.fetch(
       options,
-      _replay(requestBytes),
+      null,
       cancelFuture,
     );
     if (!_rateLimitedStatuses.contains(original.statusCode)) {
@@ -126,7 +127,6 @@ class HackerNewsFallbackAdapter implements HttpClientAdapter {
       queryParameters: <String, dynamic>{},
       headers: headers,
       // Never send the API key along a redirect, including an absolute HN URL.
-      // Forms inspect the original Location/Set-Cookie response themselves.
       followRedirects: false,
       connectTimeout: _timeout,
       sendTimeout: _timeout,
@@ -136,7 +136,7 @@ class HackerNewsFallbackAdapter implements HttpClientAdapter {
     try {
       final ResponseBody response = await _backend.fetch(
         backendOptions,
-        _replay(requestBytes),
+        null,
         cancelFuture,
       );
       final Uint8List bytes = await _readBytes(response.stream);
@@ -152,8 +152,16 @@ class HackerNewsFallbackAdapter implements HttpClientAdapter {
     return original;
   }
 
-  static Stream<Uint8List>? _replay(Uint8List? bytes) =>
-      bytes == null ? null : Stream<Uint8List>.value(bytes);
+  static bool _isAnonymousRead(
+    RequestOptions options,
+    Stream<Uint8List>? requestStream,
+  ) =>
+      _anonymousMethods.contains(options.method.toUpperCase()) &&
+      requestStream == null &&
+      options.data == null &&
+      !options.headers.keys.any(
+        (String key) => _credentialHeaders.contains(key.toLowerCase()),
+      );
 
   static Duration _effectiveTimeout(Duration? value) =>
       value != null && value > Duration.zero ? value : _timeout;

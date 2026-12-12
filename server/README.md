@@ -576,16 +576,20 @@ embedded in the distributed app, so GitHub secret storage protects build-time
 handling rather than preventing extraction from the app.
 
 The app retries through the backend once after a rate-limit response, preserving
-the original request method, path, query, body, and relevant headers. This covers
-the HTML story/comment/favorites clients and the form-based login/post client.
-If the backend also fails, Hacki continues its existing error/API fallback flow.
-The API key is sent only to the configured backend, never to Hacker News.
+the original path, query, and relevant headers. Only anonymous reads are retried:
+GET or HEAD requests from the HTML story/comment/favorites clients with no body
+and no `Cookie` or `Authorization` header. Login, voting, replying, and any other
+request carrying the user's HN password or session cookie always go directly to
+Hacker News and never reach the backend. If the backend also fails, Hacki
+continues its existing error/API fallback flow. The API key is sent only to the
+configured backend, never to Hacker News.
 
 A shared key embedded in a mobile build can be extracted. It gates the service
 but does not prove a request came from an official app. Keep it out of Git, use
 HTTPS, rotate it when needed, and monitor proxy traffic. Changing the key requires
-rebuilding the app with the new value. Since authenticated form requests forward
-HN credentials/cookies, operate the backend on infrastructure you trust.
+rebuilding the app with the new value. The app never forwards HN credentials or
+session cookies, but other callers holding the key could, so the server still
+treats such requests as uncacheable (see below).
 
 ## HTTP contract and cache
 
