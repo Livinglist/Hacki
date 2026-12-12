@@ -23,6 +23,7 @@ class CommentTile extends StatelessWidget {
     super.key,
     this.onMoreTapped,
     this.translate = false,
+    this.searchQuery = '',
     this.onEditTapped,
     this.onTrailingActionTapped,
     this.onLeadingActionTapped,
@@ -45,6 +46,7 @@ class CommentTile extends StatelessWidget {
   });
 
   final bool translate;
+  final String searchQuery;
   final String? opUsername;
   final Comment comment;
   final int level;
@@ -370,6 +372,7 @@ class CommentTile extends StatelessWidget {
                                             item: comment,
                                             translate:
                                                 translate && !comment.isPending,
+                                            searchQuery: searchQuery,
                                             selectable: isSelectable,
                                             textScaler: MediaQuery.of(
                                               context,

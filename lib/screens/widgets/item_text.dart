@@ -15,12 +15,14 @@ class ItemText extends StatelessWidget {
     super.key,
     this.onTap,
     this.translate = false,
+    this.searchQuery = '',
   });
 
   final Item item;
 
   /// Opt in for the root body and replies in the current thread.
   final bool translate;
+  final String searchQuery;
   final TextScaler textScaler;
   final bool selectable;
 
@@ -69,15 +71,23 @@ class ItemText extends StatelessWidget {
       }
     }
 
-    if (translated != null) {
+    if (translated != null || searchQuery.isNotEmpty) {
       return _LinkRecognizerOwner(
         builder:
             (
               BuildContext context,
               ValueChanged<TapGestureRecognizer> onRecognizerCreated,
             ) {
+              final List<LinkifyElement> elements =
+                  translated == null && item is Buildable
+                  ? (item as Buildable).elements
+                  : LinkifierUtils.linkify(translated ?? item.text);
               final TextSpan span = buildTextSpan(
-                LinkifierUtils.linkify(translated),
+                searchQuery.isEmpty
+                    ? elements
+                    : HighlightLinkifier(
+                        highlightedText: searchQuery,
+                      ).parse(elements, LinkifierUtils.linkifyOptions),
                 primaryColor: Theme.of(context).colorScheme.primaryContainer,
                 style: style,
                 linkStyle: linkStyle,
@@ -186,7 +196,7 @@ class ItemText extends StatelessWidget {
   }
 }
 
-/// Owns link recognizers for the lifetime of the translated display subtree.
+/// Owns link recognizers for the lifetime of translated or highlighted text.
 class _LinkRecognizerOwner extends StatefulWidget {
   const _LinkRecognizerOwner({required this.builder});
 

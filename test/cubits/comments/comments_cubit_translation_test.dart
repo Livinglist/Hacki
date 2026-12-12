@@ -206,6 +206,15 @@ void main() {
     preferenceChanges.add(preferences);
   }
 
+  Future<void> search(
+    CommentsCubit cubit,
+    String query, {
+    String author = '',
+  }) async {
+    await cubit.search(query, author: author);
+    await _waitFor(() => cubit.state.inThreadSearchStatus == Status.success);
+  }
+
   setUp(() {
     locator.registerSingleton<Logger>(MockLogger());
     cubits = <CommentsCubit>[];
@@ -376,9 +385,9 @@ void main() {
       load(cubit, <Comment>[selected, _comment(22032)]);
       await _waitFor(() => translation.state.translations.length == 2);
 
-      await cubit.search('Needle');
-      await _waitFor(() => cubit.state.inThreadSearchStatus == Status.success);
+      await search(cubit, 'Translated ${selected.id}');
       expect(cubit.state.matchedComments.single.text, selected.text);
+      expect(cubit.state.matchedComments.single, same(selected));
       expect(service.requests, hasLength(2));
       expect(
         translation.state.translationFor(
@@ -389,6 +398,171 @@ void main() {
       );
     },
   );
+
+  test(
+    'search falls back while pending then matches displayed translation only',
+    () async {
+      final Comment original = _comment(
+        330001,
+        text: 'An English needle in the original body',
+      );
+      CommentCache().cacheComment(original);
+      final CommentsCubit cubit = build();
+      load(cubit, <Comment>[original]);
+      await _waitFor(() => service.requests.length == 1);
+
+      await search(cubit, 'English needle');
+      expect(cubit.state.matchedComments.single, same(original));
+      await search(cubit, 'AGUJA');
+      expect(cubit.state.matchedComments, isEmpty);
+
+      service.requests.single.response.complete('Una aguja en el texto');
+      await _waitFor(() => cubit.state.matchedComments.isNotEmpty);
+      expect(cubit.state.inThreadSearchQuery, 'AGUJA');
+      expect(cubit.state.matchedComments.single, same(original));
+      await search(cubit, 'English needle');
+      expect(cubit.state.matchedComments, isEmpty);
+      expect(cubit.state.comments.single, same(original));
+      expect(CommentCache().getComment(original.id)?.text, original.text);
+      expect(
+        translation.state.translationFor(
+          commentId: original.id,
+          source: original.text,
+        ),
+        'Una aguja en el texto',
+      );
+      expect(service.requests, hasLength(1));
+    },
+  );
+
+  test(
+    'translated search retains author matching and author filters',
+    () async {
+      final Comment alice = _comment(
+        330011,
+        author: 'Alice',
+        text: 'First English body',
+      );
+      final Comment bob = _comment(
+        330012,
+        author: 'Bob',
+        text: 'Second English body',
+      );
+      final CommentsCubit cubit = build();
+      load(cubit, <Comment>[alice, bob]);
+      await _waitFor(() => service.requests.length == 2);
+      service.requests[0].response.complete('Texto compartido uno');
+      service.requests[1].response.complete('Texto compartido dos');
+      await _waitFor(() => translation.state.translations.length == 2);
+
+      await search(cubit, 'COMPARTIDO', author: 'Alice');
+      expect(cubit.state.matchedComments, <Comment>[alice]);
+      await search(cubit, '', author: 'Bob');
+      expect(cubit.state.matchedComments, <Comment>[bob]);
+      await search(cubit, 'alice');
+      expect(cubit.state.matchedComments, <Comment>[alice]);
+      await search(cubit, 'English', author: 'Alice');
+      expect(cubit.state.matchedComments, isEmpty);
+      expect(cubit.state.comments, <Comment>[alice, bob]);
+      expect(service.requests, hasLength(2));
+    },
+  );
+
+  test(
+    'open search follows streamed replies and edits as translations arrive',
+    () async {
+      final StreamController<Comment> incoming = StreamController<Comment>();
+      when(
+        () => offline.getCachedCommentsStream(ids: any(named: 'ids')),
+      ).thenAnswer((_) => incoming.stream);
+      final CommentsCubit cubit = build();
+      await cubit.init();
+      await search(cubit, 'piano');
+      incoming.add(_comment(330013, text: 'A piano'));
+      await incoming.close();
+      await _waitFor(() => service.requests.length == 1);
+      expect(cubit.state.matchedComments.single.text, 'A piano');
+      service.requests.single.response.complete('Un piano');
+      await _waitFor(() => translation.state.translations.isNotEmpty);
+
+      await cubit.updateCommentText(id: 330013, text: 'An instrument');
+      expect(cubit.state.matchedComments, isEmpty);
+      await _waitFor(() => service.requests.length == 2);
+      service.requests.last.response.complete('Un piano de cola');
+      await _waitFor(() => cubit.state.matchedComments.isNotEmpty);
+      expect(cubit.state.matchedComments.single.text, 'An instrument');
+      expect(service.requests, hasLength(2));
+    },
+  );
+
+  test(
+    'matches stay in thread order and refresh on reopening search',
+    () async {
+      final Comment first = _comment(330015, text: 'First reply');
+      final Comment second = _comment(330016, text: 'Second reply');
+      final CommentsCubit cubit = build();
+      load(cubit, <Comment>[first, second]);
+      await _waitFor(() => service.requests.length == 2);
+      await search(cubit, 'respuesta');
+      service.requests.last.response.complete('Segunda respuesta');
+      await _waitFor(() => cubit.state.matchedComments.length == 1);
+      expect(cubit.state.matchedComments.single, same(second));
+      service.requests.first.response.complete('Primera respuesta');
+      await _waitFor(() => cubit.state.matchedComments.length == 2);
+      expect(cubit.state.matchedComments, <Comment>[first, second]);
+
+      cubit.setInThreadSearchActive(false);
+      translation.toggle();
+      await pumpEventQueue();
+      cubit.setInThreadSearchActive(true);
+      expect(cubit.state.inThreadSearchQuery, 'respuesta');
+      expect(cubit.state.matchedComments, isEmpty);
+      expect(service.requests, hasLength(2));
+    },
+  );
+
+  test('active query follows hide, show and target language changes', () async {
+    final Comment original = _comment(330021, text: 'Original forest');
+    final CommentsCubit cubit = build();
+    load(cubit, <Comment>[original]);
+    await _waitFor(() => service.requests.length == 1);
+    service.requests.single.response.complete('Bosque traducido');
+    await _waitFor(() => translation.state.translations.isNotEmpty);
+    await search(cubit, 'Bosque');
+    expect(cubit.state.matchedComments, <Comment>[original]);
+
+    translation.toggle();
+    await _waitFor(() => cubit.state.matchedComments.isEmpty);
+    expect(cubit.state.inThreadSearchQuery, 'Bosque');
+    await search(cubit, 'Original');
+    expect(cubit.state.matchedComments, <Comment>[original]);
+    translation.toggle();
+    await _waitFor(() => cubit.state.matchedComments.isEmpty);
+    await search(cubit, 'Bosque');
+    expect(cubit.state.matchedComments, <Comment>[original]);
+    expect(service.requests, hasLength(1));
+
+    setLanguage('fr');
+    await _waitFor(() => service.requests.length == 2);
+    await _waitFor(() => cubit.state.matchedComments.isEmpty);
+    expect(cubit.state.inThreadSearchQuery, 'Bosque');
+    await search(cubit, 'Original');
+    expect(cubit.state.matchedComments, <Comment>[original]);
+    await search(cubit, 'Forêt');
+    expect(cubit.state.matchedComments, isEmpty);
+    service.requests.last.response.complete('Forêt traduite');
+    await _waitFor(() => cubit.state.matchedComments.isNotEmpty);
+    expect(cubit.state.matchedComments.single, same(original));
+
+    setLanguage('es');
+    await _waitFor(() => translation.state.targetLanguage == 'es');
+    await _waitFor(() => cubit.state.matchedComments.isEmpty);
+    expect(cubit.state.inThreadSearchQuery, 'Forêt');
+    await search(cubit, 'Bosque');
+    expect(cubit.state.matchedComments, <Comment>[original]);
+    expect(cubit.state.comments.single.text, 'Original forest');
+    expect(service.requests, hasLength(2));
+  });
 
   test(
     'streamed candidates stay linear and collapse skips lookup work',

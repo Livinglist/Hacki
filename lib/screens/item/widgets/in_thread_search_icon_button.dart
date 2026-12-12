@@ -86,6 +86,7 @@ class _InThreadSearchViewState extends State<_InThreadSearchView> {
   @override
   void initState() {
     super.initState();
+    widget.commentsCubit.setInThreadSearchActive(true);
     scrollController.addListener(onScroll);
     textEditingController.text = widget.commentsCubit.state.inThreadSearchQuery;
     Future<void>.delayed(AppDurations.ms300, () {
@@ -108,6 +109,7 @@ class _InThreadSearchViewState extends State<_InThreadSearchView> {
   @override
   void dispose() {
     debouncer.dispose();
+    widget.commentsCubit.setInThreadSearchActive(false);
     scrollController
       ..removeListener(onScroll)
       ..dispose();
@@ -128,6 +130,7 @@ class _InThreadSearchViewState extends State<_InThreadSearchView> {
       child: BlocBuilder<CommentsCubit, CommentsState>(
         buildWhen: (CommentsState previous, CommentsState current) =>
             previous.matchedComments != current.matchedComments ||
+            previous.inThreadSearchQuery != current.inThreadSearchQuery ||
             previous.inThreadSearchAuthor != current.inThreadSearchAuthor ||
             previous.inThreadSearchStatus != current.inThreadSearchStatus ||
             previous.isNewInSearchSelected != current.isNewInSearchSelected,
@@ -290,8 +293,10 @@ class _InThreadSearchViewState extends State<_InThreadSearchView> {
                 else
                   for (final Comment comment in state.matchedComments)
                     CommentTile(
+                      key: ValueKey<int>(comment.id),
                       comment: comment,
                       translate: true,
+                      searchQuery: state.inThreadSearchQuery,
                       fetchMode: FetchMode.lazy,
                       isActionable: false,
                       isCollapsable: false,

@@ -121,6 +121,7 @@ void main() {
     WidgetTester tester, {
     required Comment root,
     required Comment target,
+    String query = 'traduit',
   }) async {
     tester.view
       ..physicalSize = const Size(800, 1100)
@@ -136,7 +137,7 @@ void main() {
         ).copyWith(
           comments: <Comment>[target],
           matchedComments: <Comment>[target],
-          inThreadSearchQuery: 'English',
+          inThreadSearchQuery: query,
           inThreadSearchStatus: Status.success,
         );
     when(() => comments.state).thenReturn(state);
@@ -215,6 +216,33 @@ void main() {
     );
   }
 
+  Finder highlightedText(String word) => find.byWidgetPredicate(
+    (Widget widget) =>
+        widget is Text &&
+        widget.textSpan is TextSpan &&
+        ((widget.textSpan! as TextSpan).children ?? const <InlineSpan>[]).any(
+          (InlineSpan span) =>
+              span is TextSpan &&
+              span.text == word &&
+              span.style?.backgroundColor != null,
+        ),
+  );
+
+  testWidgets('hidden translations keep highlights on the original body', (
+    WidgetTester tester,
+  ) async {
+    final Comment root = _comment(_rootId, parent: 1);
+    final Comment target = _comment(_targetId, parent: root.id);
+    await cacheTranslations(<Comment>[target]);
+    translation.toggle();
+    await pumpThreadRoute(tester, root: root, target: target, query: 'english');
+    await tester.tap(find.byTooltip('Search in thread'));
+    await tester.pumpAndSettle();
+    expectDisplayed(target.id, translated: false);
+    expect(highlightedText('English'), findsOneWidget);
+    expect(service.requests, hasLength(1));
+  });
+
   for (final bool collapsed in <bool>[false, true]) {
     testWidgets('Time Machine modal retains translated thread state '
         'for ${collapsed ? 'collapsed' : 'expanded'} comments', (
@@ -277,21 +305,26 @@ void main() {
 
       await tester.tap(find.byTooltip('Search in thread'));
       await tester.pumpAndSettle();
+      verify(() => comments.setInThreadSearchActive(true)).called(1);
       expectThreadProviders(tester, target.id);
       expectDisplayed(target.id, translated: true);
+      expect(highlightedText('Traduit'), findsOneWidget);
       expect(service.requests, hasLength(1));
 
       translation.toggle();
       await tester.pumpAndSettle();
       expectDisplayed(target.id, translated: false);
+      expect(highlightedText('Traduit'), findsNothing);
       translation.toggle();
       await tester.pumpAndSettle();
       expectDisplayed(target.id, translated: true);
+      expect(highlightedText('Traduit'), findsOneWidget);
       expect(service.requests, hasLength(1));
 
       await tester.tap(find.byIcon(Icons.close));
       await tester.pumpAndSettle();
       expect(find.byTooltip('Search in thread'), findsOneWidget);
+      verify(() => comments.setInThreadSearchActive(false)).called(1);
       expect(translation.isClosed, isFalse);
       expect(tester.takeException(), isNull);
     });

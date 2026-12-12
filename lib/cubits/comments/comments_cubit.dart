@@ -155,7 +155,9 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
   /// The [StreamSubscription] for stream (both lazy or eager)
   /// fetching comments posted directly to the story.
   StreamSubscription<Comment>? _streamSubscription;
-  StreamSubscription<Comment?>? _searchStreamSubscription;
+
+  /// Thread positions for incremental results while a search is open.
+  Map<int, int>? _searchOrder;
 
   /// The map of [StreamSubscription] for streams
   /// fetching comments lazily. [int] is the id of parent comment.
@@ -272,11 +274,14 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
     if (!isClosed) {
       final CommentsState previous = this.state;
       super.emit(state);
-      if (_translationCubit == null || _isTranslationClosing) return;
       final bool commentsChanged = !identical(
         previous.comments,
         state.comments,
       );
+      if (commentsChanged && _searchOrder != null) {
+        _refreshSearchComments(previous, translationChanges);
+      }
+      if (_translationCubit == null || _isTranslationClosing) return;
       final bool rootChanged = !identical(previous.item, state.item);
       if (!rootChanged &&
           (!commentsChanged || (translationChanges?.isEmpty ?? false))) {
@@ -337,6 +342,7 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
   void _onTranslationStateChanged(TranslationState current) {
     final TranslationState? previous = _lastTranslationState;
     _lastTranslationState = current;
+    _refreshSearchTranslations(previous, current);
     if (previous == null ||
         previous.available != current.available ||
         previous.enabled != current.enabled ||
@@ -2062,87 +2068,155 @@ comments length is ${state.comments.length}
     String query, {
     String author = '',
     bool isNewSelected = false,
-  }) async {
-    await _searchStreamSubscription?.cancel();
-    resetSearch();
+  }) {
+    if (!isClosed && !_isTranslationClosing) {
+      _rebuildSearchResults(
+        state.copyWith(
+          inThreadSearchQuery: query,
+          inThreadSearchAuthor: author,
+          isNewInSearchSelected: isNewSelected,
+        ),
+      );
+    }
+    return Future<void>.value();
+  }
+
+  /// Keep the query on close and reapply it in the current language on return.
+  void setInThreadSearchActive(bool active) {
+    if (!active) {
+      _searchOrder = null;
+    } else if (!isClosed &&
+        !_isTranslationClosing &&
+        _searchOrder == null &&
+        state.inThreadSearchStatus.isSuccessful) {
+      _rebuildSearchResults(state);
+    }
+  }
+
+  bool _matchesSearch(Comment comment, CommentsState search) {
+    if (search.isNewInSearchSelected && !comment.isNew) return false;
+    final String author = search.inThreadSearchAuthor;
+    if (author.isNotEmpty && comment.by != author) return false;
+    final String query = search.inThreadSearchQuery.toLowerCase();
+    if (query.isEmpty) return author.isNotEmpty || search.isNewInSearchSelected;
+    if (author.isEmpty && comment.by.toLowerCase().contains(query)) return true;
+    final String text =
+        _translationCubit?.state.translationFor(
+          commentId: comment.id,
+          source: comment.text,
+        ) ??
+        comment.text;
+    return text.toLowerCase().contains(query);
+  }
+
+  void _rebuildSearchResults(CommentsState search) {
+    final List<Comment> matched = <Comment>[];
+    final bool active =
+        search.inThreadSearchQuery.isNotEmpty ||
+        search.inThreadSearchAuthor.isNotEmpty ||
+        search.isNewInSearchSelected;
+    _searchOrder = active ? <int, int>{} : null;
+    if (active) {
+      for (final (int index, Comment comment) in search.comments.indexed) {
+        _searchOrder![comment.id] = index;
+        if (_matchesSearch(comment, search)) matched.add(comment);
+      }
+    }
     emit(
-      state.copyWith(
-        inThreadSearchQuery: query,
-        inThreadSearchAuthor: author,
-        inThreadSearchStatus: Status.inProgress,
-        isNewInSearchSelected: isNewSelected,
+      search.copyWith(
+        matchedComments: matched,
+        inThreadSearchStatus: Status.success,
       ),
     );
-    _searchStreamSubscription =
-        _searchStream(
-            query,
-            author: author,
-            isNewSelected: isNewSelected,
-          ).listen((Comment? comment) {
-            emit(
-              state.copyWith(
-                matchedComments: <Comment>[
-                  ...state.matchedComments,
-                  if (comment != null) comment,
-                ],
-              ),
-            );
-          })
-          ..onDone(() {
-            emit(state.copyWith(inThreadSearchStatus: Status.success));
-          });
   }
 
-  Stream<Comment?> _searchStream(
-    String query, {
-    String author = '',
-    bool isNewSelected = false,
-  }) async* {
-    late bool Function(Comment cmt) conditionSatisfied;
-    final String lowercaseQuery = query.toLowerCase();
-    bool newCommentsSelector(Comment cmt) => !isNewSelected || cmt.isNew;
-    if (query.isEmpty && author.isEmpty) {
-      if (isNewSelected) {
-        conditionSatisfied = newCommentsSelector;
-      } else {
+  void _refreshSearchComments(
+    CommentsState previous,
+    Iterable<Comment>? changes,
+  ) {
+    // Streaming appends and edits keep existing positions. Reindex after
+    // insertions, removals, sorting or bulk updates to the "new" filter.
+    if (changes != null && changes.length == 1) {
+      final int id = changes.single.id;
+      if (state.comments.length == previous.comments.length + 1 &&
+          state.comments.last.id == id) {
+        _searchOrder![id] = state.comments.length - 1;
+        _updateSearchResult(id);
         return;
       }
-    } else if (author.isEmpty) {
-      conditionSatisfied = (Comment cmt) =>
-          newCommentsSelector(cmt) &&
-          (cmt.by.toLowerCase().contains(lowercaseQuery) ||
-              cmt.text.toLowerCase().contains(lowercaseQuery));
-    } else if (query.isEmpty) {
-      conditionSatisfied = (Comment cmt) =>
-          newCommentsSelector(cmt) && cmt.by == author;
-    } else {
-      conditionSatisfied = (Comment cmt) =>
-          newCommentsSelector(cmt) &&
-          cmt.text.toLowerCase().contains(lowercaseQuery) &&
-          cmt.by == author;
+      if (state.comments.length == previous.comments.length &&
+          _searchOrder!.containsKey(id)) {
+        _updateSearchResult(id);
+        return;
+      }
     }
+    _rebuildSearchResults(state);
+  }
 
-    for (final int i in 0.to(state.comments.length, inclusive: false)) {
-      final Comment cmt = state.comments.elementAt(i);
-      if (conditionSatisfied(cmt)) {
-        final Comment comment = state.comments.elementAt(i);
-        final BuildableComment? buildableComment = await toBuildableComment(
-          comment,
-          withHighlightedText: query,
-        );
-        yield buildableComment;
+  void _refreshSearchTranslations(
+    TranslationState? previous,
+    TranslationState current,
+  ) {
+    if (_searchOrder == null || state.inThreadSearchQuery.isEmpty) return;
+    if (previous == null ||
+        previous.enabled != current.enabled ||
+        previous.targetLanguage != current.targetLanguage) {
+      _rebuildSearchResults(state);
+      return;
+    }
+    if (identical(previous.translations, current.translations)) return;
+    // Only a pending request can add or replace a displayed translation.
+    // These two small sets also cover edits while a translation is in flight.
+    for (final (int, String) key in <(int, String)>{
+      ...previous.pending.keys,
+      ...current.pending.keys,
+    }) {
+      if (key.$2 == current.targetLanguage &&
+          previous.translations[key] != current.translations[key]) {
+        _updateSearchResult(key.$1);
       }
     }
   }
 
-  void resetSearch() => emit(
-    state.copyWith(
-      matchedComments: <Comment>[],
-      inThreadSearchQuery: '',
-      inThreadSearchAuthor: '',
-      inThreadSearchStatus: Status.idle,
-    ),
-  );
+  void _updateSearchResult(int id) {
+    final Map<int, int> order = _searchOrder!;
+    final int? index = order[id];
+    if (index == null) return; // Root bodies and Time Machine ancestors.
+    final Comment comment = state.comments[index];
+    final List<Comment> matched = state.matchedComments;
+    final int position = matched.lowerBoundBy<num>(
+      comment,
+      (Comment c) => order[c.id]!,
+    );
+    final bool present =
+        position < matched.length && matched[position].id == id;
+    final bool matches = _matchesSearch(comment, state);
+    if (present == matches &&
+        (!present || identical(matched[position], comment))) {
+      return;
+    }
+    emit(
+      state.copyWith(
+        matchedComments: <Comment>[...matched]
+          ..replaceRange(position, position + (present ? 1 : 0), <Comment>[
+            if (matches) comment,
+          ]),
+      ),
+    );
+  }
+
+  void resetSearch() {
+    _searchOrder = null;
+    emit(
+      state.copyWith(
+        matchedComments: <Comment>[],
+        inThreadSearchQuery: '',
+        inThreadSearchAuthor: '',
+        isNewInSearchSelected: false,
+        inThreadSearchStatus: Status.idle,
+      ),
+    );
+  }
 
   void _preserveCollapseState() {
     if (state.status == CommentsStatus.inProgress) return;
@@ -2318,6 +2392,7 @@ comments length is ${state.comments.length}
   @override
   Future<void> close() async {
     _isTranslationClosing = true;
+    _searchOrder = null;
     _translationQueue.clear();
     _loadedTranslationItems.clear();
     _timeMachineTranslationComments.clear();
@@ -2330,7 +2405,6 @@ comments length is ${state.comments.length}
     for (final StreamSubscription<Comment> s in _streamSubscriptions.values) {
       await s.cancel();
     }
-    await _searchStreamSubscription?.cancel();
     await _appStateSubscription.cancel();
     _scrollGeneration++;
     _purgePendingReplies();

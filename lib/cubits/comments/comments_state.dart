@@ -81,7 +81,7 @@ class CommentsState extends Equatable {
   bool get canNavigateForward =>
       navigationIndex >= 0 && navigationIndex < navigationStack.length - 1;
 
-  /// Indexes of comments that matches the query for in-thread search.
+  /// Original comments matching the displayed text or author, in thread order.
   final List<Comment> matchedComments;
 
   CommentsState copyWith({
