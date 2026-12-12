@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "revision": "374e57f89540b9f4577b9f200cb9273c17d408b1",
+  "revision": "6987d5620b6e9fbd428c96c1ad28a4fa4e2ea26a",
   "files": {
     "lib/config/constants.dart": [
       "Added to Pins.",
@@ -195,7 +195,7 @@
       "Thread",
       "Thread Navigation",
       "Trailing slide action",
-      "Translation language",
+      "Translation Language",
       "True Dark Mode",
       "Use Custom Tabs",
       "Web View Bottom Sheet",
@@ -632,7 +632,7 @@
     "lib/screens/settings/widgets/translation_language_settings.dart": [
       "Off",
       "Translate comments on device. Language models may need to download.",
-      "Translation language"
+      "Translation Language"
     ],
     "lib/screens/share/share_screen.dart": [
       "Copy Link to HN on Sharing",

@@ -2,7 +2,7 @@
 
 ## User controls
 
-Settings → Translation language appears immediately below the app Language
+Settings → Translation Language appears immediately below the app Language
 setting. It defaults to Off and is independent of the app's display language.
 Choosing a target enables automatic translation of loaded comments in an Item
 screen. Choosing Off disables it. The target survives app restarts and resets

@@ -1322,7 +1322,7 @@ final class TranslationLanguagePreference extends StringPreference {
   String get key => 'translationLanguagePreference';
 
   @override
-  String get title => 'Translation language'.i18n;
+  String get title => 'Translation Language'.i18n;
 
   @override
   bool get isDisplayable => false;

@@ -65,13 +65,34 @@ void main() {
   ) async {
     await pumpSetting(tester);
 
-    expect(find.text('Translation language'), findsOneWidget);
+    expect(find.text('Translation Language'), findsOneWidget);
     expect(find.text('Off'), findsOneWidget);
     expect(
       find.text(
         'Translate comments on device. Language models may need to download.',
       ),
       findsOneWidget,
+    );
+    final Finder description = find.text(
+      'Translate comments on device. Language models may need to download.',
+    );
+    expect(
+      tester.getBottomLeft(find.text('Translation Language')).dy,
+      lessThanOrEqualTo(tester.getTopLeft(description).dy),
+    );
+    expect(
+      tester.getBottomLeft(description).dy,
+      lessThanOrEqualTo(
+        tester
+            .getTopLeft(
+              find.byKey(
+                const ValueKey<String>(
+                  'settings-translation-language-dropdown',
+                ),
+              ),
+            )
+            .dy,
+      ),
     );
     expect(preferences.state.translationLanguageCode, isEmpty);
     expect(tester.takeException(), isNull);

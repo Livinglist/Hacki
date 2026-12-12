@@ -44,10 +44,16 @@ class TranslationLanguageSettings extends StatelessWidget {
             : '';
         final ColorScheme colorScheme = Theme.of(context).colorScheme;
         return ListTile(
-          title: Text('Translation language'.i18n),
+          title: Text('Translation Language'.i18n),
           subtitle: Column(
+            mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
+              Text(
+                'Translate comments on device. '
+                        'Language models may need to download.'
+                    .i18n,
+              ),
               PopupMenuButton<String>(
                 key: const ValueKey<String>(
                   'settings-translation-language-dropdown',
@@ -81,11 +87,6 @@ class TranslationLanguageSettings extends StatelessWidget {
                     style: TextStyle(color: colorScheme.onSurface),
                   ),
                 ),
-              ),
-              Text(
-                'Translate comments on device. '
-                        'Language models may need to download.'
-                    .i18n,
               ),
             ],
           ),

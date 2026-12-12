@@ -191,7 +191,7 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('Translation language is directly below Language', (
+  testWidgets('Translation Language is directly below Language', (
     WidgetTester tester,
   ) async {
     await pumpSettings(tester);

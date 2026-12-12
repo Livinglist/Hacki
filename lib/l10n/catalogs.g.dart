@@ -491,9 +491,9 @@ translationCatalogs = <String, Map<String, String>>{
             'download.':
         'Kommentare auf dem Gerät übersetzen. Sprachmodelle müssen '
         'möglicherweise heruntergeladen werden.',
+    'Translation Language': 'Übersetzungssprache',
     'Translation is not available on this device.':
         'Übersetzung ist auf diesem Gerät nicht verfügbar.',
-    'Translation language': 'Übersetzungssprache',
     'Translation unavailable. Showing original text.':
         'Übersetzung nicht verfügbar. Originaltext wird angezeigt.',
     'True Dark Mode': 'Echter Dunkelmodus',
@@ -1229,9 +1229,9 @@ translationCatalogs = <String, Map<String, String>>{
             'download.':
         'Translate comments on device. Language models may need to '
         'download.',
+    'Translation Language': 'Translation Language',
     'Translation is not available on this device.':
         'Translation is not available on this device.',
-    'Translation language': 'Translation language',
     'Translation unavailable. Showing original text.':
         'Translation unavailable. Showing original text.',
     'True Dark Mode': 'True Dark Mode',
@@ -1957,9 +1957,9 @@ translationCatalogs = <String, Map<String, String>>{
             'download.':
         'Traduce los comentarios en el dispositivo. Puede ser '
         'necesario descargar modelos de idiomas.',
+    'Translation Language': 'Idioma de traducción',
     'Translation is not available on this device.':
         'La traducción no está disponible en este dispositivo.',
-    'Translation language': 'Idioma de traducción',
     'Translation unavailable. Showing original text.':
         'Traducción no disponible. Se muestra el texto original.',
     'True Dark Mode': 'Modo negro puro',
@@ -2714,9 +2714,9 @@ translationCatalogs = <String, Map<String, String>>{
             'download.':
         'Traduisez les commentaires sur l’appareil. Le '
         'téléchargement de modèles de langue peut être nécessaire.',
+    'Translation Language': 'Langue de traduction',
     'Translation is not available on this device.':
         'La traduction n’est pas disponible sur cet appareil.',
-    'Translation language': 'Langue de traduction',
     'Translation unavailable. Showing original text.':
         'Traduction indisponible. Le texte original est affiché.',
     'True Dark Mode': 'Mode noir intégral',
@@ -3456,9 +3456,9 @@ translationCatalogs = <String, Map<String, String>>{
             'download.':
         'टिप्पणियों का अनुवाद डिवाइस पर करें। भाषा मॉडल डाउनलोड '
         'करने पड़ सकते हैं।',
+    'Translation Language': 'अनुवाद की भाषा',
     'Translation is not available on this device.':
         'इस डिवाइस पर अनुवाद उपलब्ध नहीं है।',
-    'Translation language': 'अनुवाद की भाषा',
     'Translation unavailable. Showing original text.':
         'अनुवाद उपलब्ध नहीं है। मूल पाठ दिखाया जा रहा है।',
     'True Dark Mode': 'पूरी तरह गहरा मोड',
@@ -4137,8 +4137,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Translate comments on device. Language models may need to '
             'download.':
         '端末上でコメントを翻訳します。言語モデルのダウンロードが必要な場合があります。',
+    'Translation Language': '翻訳先の言語',
     'Translation is not available on this device.': 'この端末では翻訳を利用できません。',
-    'Translation language': '翻訳先の言語',
     'Translation unavailable. Showing original text.':
         '翻訳を利用できないため、原文を表示しています。',
     'True Dark Mode': '完全なダークモード',
@@ -4785,8 +4785,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Translate comments on device. Language models may need to '
             'download.':
         '기기에서 댓글을 번역합니다. 언어 모델을 다운로드해야 할 수 있습니다.',
+    'Translation Language': '번역 언어',
     'Translation is not available on this device.': '이 기기에서는 번역을 사용할 수 없습니다.',
-    'Translation language': '번역 언어',
     'Translation unavailable. Showing original text.':
         '번역을 사용할 수 없어 원문을 표시합니다.',
     'True Dark Mode': '완전한 다크 모드',
@@ -5489,9 +5489,9 @@ translationCatalogs = <String, Map<String, String>>{
             'download.':
         'Traduza comentários no dispositivo. Pode ser necessário '
         'baixar modelos de idioma.',
+    'Translation Language': 'Idioma da tradução',
     'Translation is not available on this device.':
         'A tradução não está disponível neste dispositivo.',
-    'Translation language': 'Idioma da tradução',
     'Translation unavailable. Showing original text.':
         'Tradução indisponível. Exibindo o texto original.',
     'True Dark Mode': 'Modo escuro absoluto',
@@ -6169,8 +6169,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Translate comments on device. Language models may need to '
             'download.':
         '在设备上翻译评论。可能需要下载语言模型。',
+    'Translation Language': '翻译目标语言',
     'Translation is not available on this device.': '此设备不支持翻译。',
-    'Translation language': '翻译目标语言',
     'Translation unavailable. Showing original text.': '翻译不可用，正在显示原文。',
     'True Dark Mode': '纯黑深色模式',
     'Turn on True Dark Mode in settings to use black background':
@@ -6789,8 +6789,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Translate comments on device. Language models may need to '
             'download.':
         '在裝置上翻譯留言。可能需要下載語言模型。',
+    'Translation Language': '翻譯目標語言',
     'Translation is not available on this device.': '此裝置不支援翻譯。',
-    'Translation language': '翻譯目標語言',
     'Translation unavailable. Showing original text.': '無法翻譯，正在顯示原文。',
     'True Dark Mode': '純黑深色模式',
     'Turn on True Dark Mode in settings to use black background':
