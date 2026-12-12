@@ -10,6 +10,8 @@ services:
       HACKI_LISTEN_ADDR: 0.0.0.0:8080
       HACKI_CACHE_PATH: /data/cache.sqlite
       HACKI_CACHE_TTL: ${HACKI_CACHE_TTL:-30m}
+      HACKI_CACHE_MAX_AGE: ${HACKI_CACHE_MAX_AGE:-168h}
+      HACKI_CACHE_MAX_BYTES: ${HACKI_CACHE_MAX_BYTES:-1073741824}
     ports:
       - "127.0.0.1:8080:8080"
     volumes:
