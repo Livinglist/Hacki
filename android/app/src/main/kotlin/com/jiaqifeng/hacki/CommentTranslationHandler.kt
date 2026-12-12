@@ -23,17 +23,32 @@ internal class CommentTranslationHandler : MethodChannel.MethodCallHandler, Clos
 
         when (call.method) {
             "isAvailable" -> result.success(true)
-            "translate" -> translate(call, result)
+            "resetFailures" -> result.success(null)
+            "translate", "translateBatch" -> translate(call, result)
             else -> result.notImplemented()
         }
     }
 
     private fun translate(call: MethodCall, result: MethodChannel.Result) {
         val arguments = call.arguments as? Map<*, *>
-        val text = arguments?.get("text") as? String
+        val batch = call.method == "translateBatch"
+        val rawTexts = if (batch) {
+            arguments?.get("texts") as? List<*>
+        } else {
+            (arguments?.get("text") as? String)?.let { listOf(it) }
+        }
         val targetTag = arguments?.get("targetLanguage") as? String
-        if (text == null || targetTag == null || !LANGUAGE_TAG.matches(targetTag)) {
-            result.error("invalid_arguments", "Provide text and a valid targetLanguage.", null)
+        if (
+            rawTexts == null || rawTexts.size > MAX_BATCH_TEXTS ||
+            rawTexts.any { it !is String } || targetTag == null ||
+            !LANGUAGE_TAG.matches(targetTag)
+        ) {
+            result.error("invalid_arguments", "Provide texts and a valid targetLanguage.", null)
+            return
+        }
+        val texts = rawTexts.map { it as String }
+        if (batch && texts.sumOf { it.length.toLong() } > MAX_BATCH_CHARACTERS) {
+            result.error("invalid_arguments", "Translation text is too long.", null)
             return
         }
 
@@ -50,8 +65,8 @@ internal class CommentTranslationHandler : MethodChannel.MethodCallHandler, Clos
             result.error("unsupported_language", "This target language is not supported.", null)
             return
         }
-        if (target == TranslateLanguage.ENGLISH || text.isBlank()) {
-            result.success(text)
+        if (target == TranslateLanguage.ENGLISH || texts.all { it.isBlank() }) {
+            result.success(if (batch) texts else texts.single())
             return
         }
 
@@ -59,33 +74,86 @@ internal class CommentTranslationHandler : MethodChannel.MethodCallHandler, Clos
             .setSourceLanguage(TranslateLanguage.ENGLISH)
             .setTargetLanguage(target)
             .build()
-        val translator = Translation.getClient(options)
-        val request = Request(translator, result)
+        val translator = try {
+            Translation.getClient(options)
+        } catch (_: Exception) {
+            result.error("translation_failed", "Could not translate this comment.", null)
+            return
+        }
+        val request = Request(translator, result, texts, batch)
         requests.add(request)
-        translator.downloadModelIfNeeded(DownloadConditions.Builder().build())
-            .addOnSuccessListener modelReady@ {
-                if (request !in requests) return@modelReady
-                translator.translate(text)
-                    .addOnSuccessListener { translated -> finish(request, translated) }
-                    .addOnFailureListener {
-                        fail(request, "translation_failed", "Could not translate this comment.")
+        request.inFlight = true
+        try {
+            translator.downloadModelIfNeeded(DownloadConditions.Builder().build())
+                .addOnCompleteListener { task ->
+                    request.inFlight = false
+                    if (request.finished) {
+                        release(request)
+                    } else if (task.isSuccessful) {
+                        translateNext(request)
+                    } else {
+                        fail(
+                            request,
+                            "model_download_failed",
+                            "Could not download the translation model.",
+                        )
                     }
-            }
-            .addOnFailureListener {
-                fail(request, "model_download_failed", "Could not download the translation model.")
-            }
+                }
+        } catch (_: Exception) {
+            request.inFlight = false
+            fail(request, "model_download_failed", "Could not download the translation model.")
+        }
     }
 
-    private fun finish(request: Request, text: String) {
-        if (!requests.remove(request)) return
-        request.translator.close()
-        request.result.success(text)
+    private fun translateNext(request: Request) {
+        // Keep empty/whitespace pieces verbatim and avoid extra native calls for them.
+        while (
+            request.translations.size < request.texts.size &&
+            request.texts[request.translations.size].isBlank()
+        ) {
+            request.translations.add(request.texts[request.translations.size])
+        }
+        if (request.translations.size == request.texts.size) {
+            request.finished = true
+            request.result.success(
+                if (request.batch) request.translations else request.translations.single(),
+            )
+            release(request)
+            return
+        }
+        request.inFlight = true
+        try {
+            request.translator.translate(request.texts[request.translations.size])
+                .addOnCompleteListener { task ->
+                    request.inFlight = false
+                    if (request.finished) {
+                        release(request)
+                    } else if (task.isSuccessful) {
+                        request.translations.add(task.result)
+                        translateNext(request)
+                    } else {
+                        fail(request, "translation_failed", "Could not translate this comment.")
+                    }
+                }
+        } catch (_: Exception) {
+            request.inFlight = false
+            fail(request, "translation_failed", "Could not translate this comment.")
+        }
     }
 
     private fun fail(request: Request, code: String, message: String) {
-        if (!requests.remove(request)) return
-        request.translator.close()
+        if (request.finished) return
+        request.finished = true
         request.result.error(code, message, null)
+        release(request)
+    }
+
+    private fun release(request: Request) {
+        // An engine can detach while model download or translation is active.
+        // Reply to cancellation immediately, but keep the native client alive
+        // until its pending Task completes. The late callback then only closes it.
+        if (request.inFlight || !requests.remove(request)) return
+        request.translator.close()
     }
 
     override fun close() {
@@ -96,9 +164,20 @@ internal class CommentTranslationHandler : MethodChannel.MethodCallHandler, Clos
         }
     }
 
-    private class Request(val translator: Translator, val result: MethodChannel.Result)
+    private class Request(
+        val translator: Translator,
+        val result: MethodChannel.Result,
+        val texts: List<String>,
+        val batch: Boolean,
+    ) {
+        val translations = mutableListOf<String>()
+        var inFlight = false
+        var finished = false
+    }
 
     private companion object {
+        const val MAX_BATCH_TEXTS = 32
+        const val MAX_BATCH_CHARACTERS = 16000L
         val LANGUAGE_TAG = Regex("^[a-zA-Z]{2,3}(?:[-_][a-zA-Z0-9]{2,8})*$")
     }
 }

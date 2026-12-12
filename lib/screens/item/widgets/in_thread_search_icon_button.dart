@@ -19,6 +19,8 @@ class InThreadSearchIconButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final TranslationCubit? translationCubit = context
+        .read<TranslationCubit?>();
     return OpenContainer(
       closedColor: Palette.transparent,
       openColor: Theme.of(context).canvasColor,
@@ -46,11 +48,18 @@ class InThreadSearchIconButton extends StatelessWidget {
           ),
         );
       },
-      openBuilder: (_, void Function({Object? returnValue}) action) =>
-          _InThreadSearchView(
-            commentsCubit: context.read<CommentsCubit>(),
-            action: action,
-          ),
+      openBuilder: (_, void Function({Object? returnValue}) action) {
+        final Widget view = _InThreadSearchView(
+          commentsCubit: context.read<CommentsCubit>(),
+          action: action,
+        );
+        return translationCubit == null
+            ? view
+            : BlocProvider<TranslationCubit>.value(
+                value: translationCubit,
+                child: view,
+              );
+      },
     );
   }
 }
@@ -80,6 +89,7 @@ class _InThreadSearchViewState extends State<_InThreadSearchView> {
     scrollController.addListener(onScroll);
     textEditingController.text = widget.commentsCubit.state.inThreadSearchQuery;
     Future<void>.delayed(AppDurations.ms300, () {
+      if (!mounted) return;
       if (textEditingController.text.isEmpty &&
           !widget.commentsCubit.state.isNewInSearchSelected) {
         focusNode.requestFocus();
@@ -97,6 +107,7 @@ class _InThreadSearchViewState extends State<_InThreadSearchView> {
 
   @override
   void dispose() {
+    debouncer.dispose();
     scrollController
       ..removeListener(onScroll)
       ..dispose();
@@ -280,6 +291,7 @@ class _InThreadSearchViewState extends State<_InThreadSearchView> {
                   for (final Comment comment in state.matchedComments)
                     CommentTile(
                       comment: comment,
+                      translate: true,
                       fetchMode: FetchMode.lazy,
                       isActionable: false,
                       isCollapsable: false,

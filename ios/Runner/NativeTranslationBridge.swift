@@ -3,24 +3,48 @@ import SwiftUI
 import Translation
 import UIKit
 
-/// Apple owns the language models and any permission/download UI. A session is
-/// only used inside its SwiftUI translationTask; retaining it outside that task
-/// would outlive the view that gives it permission to translate.
+private struct TranslationBatch: Sendable {
+    let id: UUID
+    let texts: [String]
+}
+
+/// Apple owns the models and their permission/download UI. The SwiftUI task
+/// keeps its session alive while consuming batches; the bridge never retains a
+/// TranslationSession or uses one after its hosting view disappears.
 @MainActor
 final class NativeTranslationBridge {
     private struct Request {
         let id = UUID()
-        let text: String
+        let texts: [String]
         let targetLanguage: String
+        let failureEpoch: Int
+        var inactiveRecoveries = 0
+        let returnsSingleText: Bool
         let result: FlutterResult
+    }
+
+    private struct SessionContext {
+        let id: UUID
+        let targetLanguage: String
+        let failureEpoch: Int
+        let continuation: AsyncStream<TranslationBatch>.Continuation
+        var taskStarted = false
+        var wasInactive = false
     }
 
     private let channel: FlutterMethodChannel
     private var pending: [Request] = []
     private var active: Request?
+    private var context: SessionContext?
+    private var failedPreparations: [String: FlutterError] = [:]
+    private var failureEpoch = 0
+    private var inactiveEpoch = 0
+    private var activeSubmissionEpoch = 0
     private var host: UIViewController?
     private var availabilityTask: Task<Void, Never>?
     private var backgroundObserver: NSObjectProtocol?
+    private var activeObserver: NSObjectProtocol?
+    private var inactiveObserver: NSObjectProtocol?
 
     init(binaryMessenger: FlutterBinaryMessenger) {
         channel = FlutterMethodChannel(
@@ -45,7 +69,23 @@ final class NativeTranslationBridge {
             object: nil,
             queue: .main
         ) { [weak self] _ in
-            Task { @MainActor in self?.cancelAll() }
+            // The observer is delivered on the main queue. Cancel synchronously
+            // before suspension rather than deferring cleanup until resume.
+            MainActor.assumeIsolated { self?.cancelAll() }
+        }
+        activeObserver = NotificationCenter.default.addObserver(
+            forName: UIApplication.didBecomeActiveNotification,
+            object: nil,
+            queue: .main
+        ) { [weak self] _ in
+            MainActor.assumeIsolated { self?.startNext() }
+        }
+        inactiveObserver = NotificationCenter.default.addObserver(
+            forName: UIApplication.willResignActiveNotification,
+            object: nil,
+            queue: .main
+        ) { [weak self] _ in
+            MainActor.assumeIsolated { self?.markInactive() }
         }
     }
 
@@ -53,11 +93,15 @@ final class NativeTranslationBridge {
         if let backgroundObserver {
             NotificationCenter.default.removeObserver(backgroundObserver)
         }
+        if let activeObserver {
+            NotificationCenter.default.removeObserver(activeObserver)
+        }
+        if let inactiveObserver {
+            NotificationCenter.default.removeObserver(inactiveObserver)
+        }
     }
 
     private var isAvailable: Bool {
-        // Apple Translation requires a physical device, including for installed
-        // language models. Keep the simulator usable without attempting a task.
         #if targetEnvironment(simulator)
         return false
         #else
@@ -70,7 +114,13 @@ final class NativeTranslationBridge {
         switch call.method {
         case "isAvailable":
             result(isAvailable)
-        case "translate":
+        case "resetFailures":
+            // Explicit retry/re-enable can ask Apple to prepare a denied pair
+            // again; queued comments after one denial must not each prompt.
+            failureEpoch += 1
+            failedPreparations.removeAll()
+            result(nil)
+        case "translate", "translateBatch":
             guard isAvailable else {
                 result(FlutterError(
                     code: "UNAVAILABLE",
@@ -79,28 +129,59 @@ final class NativeTranslationBridge {
                 ))
                 return
             }
-            guard let args = call.arguments as? [String: Any],
-                  let text = args["text"] as? String,
-                  let language = args["targetLanguage"] as? String,
-                  !language.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-            else {
+            guard UIApplication.shared.applicationState != .background else {
                 result(FlutterError(
-                    code: "INVALID_ARGUMENTS",
-                    message: "Translation requires text and a target language.",
+                    code: "CANCELLED",
+                    message: "Translation is paused while Hacki is in the background.",
                     details: nil
                 ))
                 return
             }
+            let returnsSingleText = call.method == "translate"
+            guard let args = call.arguments as? [String: Any],
+                  let language = args["targetLanguage"] as? String,
+                  !language.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+            else {
+                invalidArguments(result)
+                return
+            }
+            let texts: [String]
+            if returnsSingleText, let text = args["text"] as? String {
+                texts = [text]
+            } else if !returnsSingleText, let batch = args["texts"] as? [String] {
+                texts = batch
+            } else {
+                invalidArguments(result)
+                return
+            }
+            // Bound batches independently of Dart callers. The legacy String
+            // method keeps its input contract; Dart still chunks prose at 3000.
+            if !returnsSingleText && (texts.count > 32 ||
+                texts.reduce(0, { $0 + $1.utf16.count }) > 16000) {
+                invalidArguments(result)
+                return
+            }
             // Preserve BCP 47 script/region subtags, including zh-Hant. Apple
-            // checks the exact pair below; do not silently map it to zh-Hans.
+            // checks the exact pair; never silently map it to zh-Hans.
             let target = language.replacingOccurrences(of: "_", with: "-")
-            if text.isEmpty || Locale.Language(identifier: target).languageCode?.identifier == "en" {
-                result(text)
+            if texts.allSatisfy({ $0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }) ||
+                Locale.Language(identifier: target).languageCode?.identifier == "en" {
+                if returnsSingleText {
+                    result(texts.first ?? "")
+                } else {
+                    result(texts)
+                }
+                return
+            }
+            if let error = failedPreparations[target] {
+                result(error)
                 return
             }
             pending.append(Request(
-                text: text,
+                texts: texts,
                 targetLanguage: target,
+                failureEpoch: failureEpoch,
+                returnsSingleText: returnsSingleText,
                 result: result
             ))
             startNext()
@@ -109,91 +190,339 @@ final class NativeTranslationBridge {
         }
     }
 
+    private func invalidArguments(_ result: FlutterResult) {
+        result(FlutterError(
+            code: "INVALID_ARGUMENTS",
+            message: "Translation requires a target language and at most 32 texts, " +
+                "16000 UTF-16 units per batch.",
+            details: nil
+        ))
+    }
+
     private func startNext() {
-        guard active == nil, !pending.isEmpty else { return }
+        // Inactive includes system permission UI. Hold work until active rather
+        // than returning a quiet failure that Dart would have no reason to retry.
+        guard UIApplication.shared.applicationState == .active,
+              active == nil, !pending.isEmpty else { return }
         let request = pending.removeFirst()
         active = request
-        guard #available(iOS 18.0, *) else { return }
-
+        activeSubmissionEpoch = inactiveEpoch
+        if let error = failedPreparations[request.targetLanguage] {
+            failActive(request.id, error: error)
+            return
+        }
+        if context?.targetLanguage == request.targetLanguage,
+           context?.failureEpoch == failureEpoch, host != nil {
+            submitActiveBatch()
+            return
+        }
+        guard #available(iOS 18.0, *) else {
+            failActive(request.id, error: FlutterError(
+                code: "UNAVAILABLE",
+                message: "Translation requires iOS 18 or later.",
+                details: nil
+            ))
+            return
+        }
         availabilityTask = Task { [weak self] in
             let source = Locale.Language(identifier: "en")
             let target = Locale.Language(identifier: request.targetLanguage)
             let status = await LanguageAvailability().status(from: source, to: target)
             guard let self, !Task.isCancelled, self.active?.id == request.id else { return }
+            self.availabilityTask = nil
+            if UIApplication.shared.applicationState == .inactive {
+                self.parkActive(request.id)
+                return
+            }
+            if UIApplication.shared.applicationState == .background {
+                self.cancelAll()
+                return
+            }
             switch status {
             case .installed, .supported:
                 self.attachHost(for: request, source: source, target: target)
             case .unsupported:
-                self.finish(request.id, value: FlutterError(
-                    code: "UNSUPPORTED_LANGUAGE",
-                    message: "This translation language is not supported on this device.",
-                    details: request.targetLanguage
-                ))
+                self.failUnsupportedLanguage(request)
             @unknown default:
-                self.finish(request.id, value: FlutterError(
-                    code: "UNSUPPORTED_LANGUAGE",
-                    message: "This translation language is not supported on this device.",
-                    details: request.targetLanguage
-                ))
+                self.failUnsupportedLanguage(request)
             }
         }
     }
 
     @available(iOS 18.0, *)
     private func attachHost(for request: Request, source: Locale.Language, target: Locale.Language) {
+        if UIApplication.shared.applicationState == .inactive {
+            parkActive(request.id)
+            return
+        }
+        if UIApplication.shared.applicationState == .background {
+            cancelAll()
+            return
+        }
         guard let parent = Self.activeViewController() else {
-            finish(request.id, value: FlutterError(
+            failActive(request.id, error: FlutterError(
                 code: "UNAVAILABLE",
                 message: "Open Hacki to translate comments.",
                 details: nil
             ))
             return
         }
-        let view = TranslationTaskView(text: request.text, source: source, target: target) { [weak self] value in
-            // Let translationTask return before removing its view/session.
-            DispatchQueue.main.async { self?.finish(request.id, value: value) }
-        }
+        // A different pair replaces an idle session only after its active
+        // request completed. Finish the old stream before removing its view.
+        removeContext()
+        let id = UUID()
+        let batches = AsyncStream<TranslationBatch>.makeStream(
+            bufferingPolicy: .bufferingOldest(1)
+        )
+        context = SessionContext(
+            id: id,
+            targetLanguage: request.targetLanguage,
+            failureEpoch: failureEpoch,
+            continuation: batches.continuation
+        )
+        let view = TranslationTaskView(
+            source: source,
+            target: target,
+            batches: batches.stream,
+            taskStarted: { [weak self] in self?.beginTask(id) ?? false },
+            translated: { [weak self] requestID, texts in
+                self?.completeBatch(contextID: id, requestID: requestID, texts: texts)
+            },
+            preparationFailed: { [weak self] error in self?.failPreparation(id, error: error) },
+            failed: { [weak self] error in self?.taskFailed(id, error: error) },
+            disappeared: { [weak self] in self?.hostDisappeared(id) }
+        )
         let controller = UIHostingController(rootView: view)
         controller.view.backgroundColor = .clear
         controller.view.isUserInteractionEnabled = false
         controller.view.accessibilityElementsHidden = true
+        host = controller
         parent.addChild(controller)
         controller.view.frame = parent.view.bounds
         controller.view.autoresizingMask = [.flexibleWidth, .flexibleHeight]
         parent.view.addSubview(controller.view)
         controller.didMove(toParent: parent)
-        host = controller
+        submitActiveBatch()
     }
 
-    private func finish(_ id: UUID, value: Any) {
-        guard let request = active, request.id == id else { return }
+    private func beginTask(_ id: UUID) -> Bool {
+        guard var current = context, current.id == id else { return false }
+        if UIApplication.shared.applicationState == .inactive {
+            parkContext(id)
+            return false
+        }
+        if UIApplication.shared.applicationState == .background {
+            cancelAll()
+            return false
+        }
+        guard !current.taskStarted else {
+            // A restarted SwiftUI task must not consume the same stream beside
+            // its predecessor or retain work tied to an abandoned session.
+            if current.wasInactive {
+                parkContext(id)
+            } else {
+                failContext(id, error: FlutterError(
+                    code: "CANCELLED",
+                    message: "The translation task restarted.",
+                    details: nil
+                ))
+            }
+            return false
+        }
+        current.taskStarted = true
+        context = current
+        return true
+    }
+
+    private func submitActiveBatch() {
+        guard let request = active, let current = context,
+              current.targetLanguage == request.targetLanguage else { return }
+        switch current.continuation.yield(TranslationBatch(id: request.id, texts: request.texts)) {
+        case .enqueued:
+            break
+        case .dropped, .terminated:
+            failContext(current.id, error: FlutterError(
+                code: "CANCELLED",
+                message: "The translation task is no longer available.",
+                details: nil
+            ))
+        @unknown default:
+            failContext(current.id, error: FlutterError(
+                code: "CANCELLED",
+                message: "The translation task is no longer available.",
+                details: nil
+            ))
+        }
+    }
+
+    private func completeBatch(contextID: UUID, requestID: UUID, texts: [String]) {
+        guard context?.id == contextID, let request = active,
+              request.id == requestID else { return }
+        guard texts.count == request.texts.count else {
+            failContext(contextID, error: FlutterError(
+                code: "TRANSLATION_FAILED",
+                message: "The translator returned an invalid batch response.",
+                details: nil
+            ))
+            return
+        }
+        if UIApplication.shared.applicationState == .active,
+           activeSubmissionEpoch == inactiveEpoch, var current = context {
+            // A batch started before the interruption can return after resume;
+            // only a newer successful batch proves the session recovered.
+            current.wasInactive = false
+            context = current
+        }
         active = nil
-        availabilityTask = nil
-        removeHost()
-        request.result(value)
+        if request.returnsSingleText {
+            request.result(texts.first ?? "")
+        } else {
+            request.result(texts)
+        }
         startNext()
     }
 
-    private func removeHost() {
+    private func failActive(_ id: UUID, error: FlutterError) {
+        guard let request = active, request.id == id else { return }
+        active = nil
+        availabilityTask = nil
+        request.result(error)
+        startNext()
+    }
+
+    private func failUnsupportedLanguage(_ request: Request) {
+        let error = FlutterError(
+            code: "UNSUPPORTED_LANGUAGE",
+            message: "This translation language is not supported on this device.",
+            details: request.targetLanguage
+        )
+        if request.failureEpoch == failureEpoch {
+            failedPreparations[request.targetLanguage] = error
+        }
+        failActive(request.id, error: error)
+    }
+
+    private func failContext(_ id: UUID, error: FlutterError) {
+        guard let current = context, current.id == id else { return }
+        removeContext()
+        // A failed/denied preparation must not repeatedly prompt for every
+        // queued batch of the same language. Other language requests can proceed.
+        // A retry/reset can arrive while old preparation is still finishing.
+        // Preserve requests admitted after that context's retry boundary.
+        var failed = pending.filter {
+            $0.targetLanguage == current.targetLanguage && $0.failureEpoch <= current.failureEpoch
+        }
+        pending.removeAll {
+            $0.targetLanguage == current.targetLanguage && $0.failureEpoch <= current.failureEpoch
+        }
+        if let request = active, request.targetLanguage == current.targetLanguage,
+           request.failureEpoch <= current.failureEpoch {
+            failed.insert(request, at: 0)
+            active = nil
+        }
+        for request in failed { request.result(error) }
+        startNext()
+    }
+
+    private func failPreparation(_ id: UUID, error: FlutterError) {
+        guard let current = context, current.id == id else { return }
+        if UIApplication.shared.applicationState == .background {
+            cancelAll()
+            return
+        }
+        if error.code == "CANCELLED",
+           UIApplication.shared.applicationState == .inactive || current.wasInactive {
+            parkContext(id)
+            return
+        }
+        if current.failureEpoch == failureEpoch {
+            failedPreparations[current.targetLanguage] = error
+        }
+        failContext(id, error: error)
+    }
+
+    private func taskFailed(_ id: UUID, error: FlutterError) {
+        guard let current = context, current.id == id else { return }
+        if UIApplication.shared.applicationState == .background {
+            cancelAll()
+        } else if UIApplication.shared.applicationState == .inactive || current.wasInactive {
+            parkContext(id)
+        } else {
+            failContext(id, error: error)
+        }
+    }
+
+    private func parkActive(_ id: UUID) {
+        guard let request = active, request.id == id else { return }
+        availabilityTask = nil
+        active = nil
+        pending.insert(request, at: 0)
+    }
+
+    private func parkContext(_ id: UUID) {
+        guard let current = context, current.id == id else { return }
+        availabilityTask?.cancel()
+        availabilityTask = nil
+        if var request = active {
+            if request.targetLanguage == current.targetLanguage, current.taskStarted {
+                guard request.inactiveRecoveries == 0 else {
+                    // Permission UI may itself cause inactive/disappearance.
+                    // Never reopen it forever: an explicit retry resets work.
+                    failPreparation(id, error: FlutterError(
+                        code: "TRANSLATION_FAILED",
+                        message: "Translation was interrupted. Please retry.",
+                        details: nil
+                    ))
+                    return
+                }
+                request.inactiveRecoveries += 1
+            }
+            active = nil
+            pending.insert(request, at: 0)
+        }
+        removeContext()
+        startNext()
+    }
+
+    private func markInactive() {
+        inactiveEpoch += 1
+        guard var current = context else { return }
+        current.wasInactive = true
+        context = current
+    }
+
+    private func removeContext() {
+        let continuation = context?.continuation
+        context = nil
+        continuation?.finish()
         host?.willMove(toParent: nil)
         host?.view.removeFromSuperview()
         host?.removeFromParent()
         host = nil
     }
 
-    private func cancelAll() {
+    private func hostDisappeared(_ id: UUID) {
+        guard let current = context, current.id == id else { return }
+        if UIApplication.shared.applicationState == .background {
+            cancelAll()
+        } else if UIApplication.shared.applicationState == .inactive || current.wasInactive {
+            parkContext(id)
+        } else {
+            cancelAll(message: "Translation was cancelled when its view disappeared.")
+        }
+    }
+
+    private func cancelAll(message: String = "Translation was cancelled when Hacki entered the background.") {
         availabilityTask?.cancel()
         availabilityTask = nil
         let requests = (active.map { [$0] } ?? []) + pending
         active = nil
         pending.removeAll()
-        removeHost()
+        failureEpoch += 1
+        failedPreparations.removeAll()
+        removeContext()
         for request in requests {
-            request.result(FlutterError(
-                code: "CANCELLED",
-                message: "Translation was cancelled when Hacki entered the background.",
-                details: nil
-            ))
+            request.result(FlutterError(code: "CANCELLED", message: message, details: nil))
         }
     }
 
@@ -221,39 +550,95 @@ final class NativeTranslationBridge {
     }
 }
 
+private enum InvalidTranslationResponse: LocalizedError {
+    case invalidBatch
+
+    var errorDescription: String? {
+        "The translator returned an invalid batch response."
+    }
+}
+
 @available(iOS 18.0, *)
+@MainActor
 private struct TranslationTaskView: View {
-    let text: String
     let source: Locale.Language
     let target: Locale.Language
-    let completion: (Any) -> Void
+    let batches: AsyncStream<TranslationBatch>
+    let taskStarted: @MainActor () -> Bool
+    let translated: @MainActor (UUID, [String]) -> Void
+    let preparationFailed: @MainActor (FlutterError) -> Void
+    let failed: @MainActor (FlutterError) -> Void
+    let disappeared: @MainActor () -> Void
 
     var body: some View {
         Color.clear
             .translationTask(source: source, target: target) { session in
+                guard await taskStarted() else { return }
                 do {
-                    // This can display Apple's language-model permission sheet.
-                    try await session.prepareTranslation()
-                    let response = try await session.translate(text)
                     try Task.checkCancellation()
-                    await MainActor.run { completion(response.targetText) }
+                    // Prepare once per hosting task, preserving Apple's model
+                    // permission/download sheet on a cold language pair.
+                    try await session.prepareTranslation()
                 } catch {
-                    let code = error is CancellationError ? "CANCELLED" : "TRANSLATION_FAILED"
-                    await MainActor.run {
-                        completion(FlutterError(
-                            code: code,
+                    await preparationFailed(FlutterError(
+                        code: Task.isCancelled ? "CANCELLED" : "TRANSLATION_FAILED",
+                        message: error.localizedDescription,
+                        details: nil
+                    ))
+                    return
+                }
+                for await batch in batches {
+                    do {
+                        try Task.checkCancellation()
+                        let indices = batch.texts.indices.filter {
+                            !batch.texts[$0].trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+                        }
+                        let requests = indices.map {
+                            TranslationSession.Request(
+                                sourceText: batch.texts[$0],
+                                clientIdentifier: String($0)
+                            )
+                        }
+                        let responses = try await session.translations(from: requests)
+                        try Task.checkCancellation()
+                        guard responses.count == requests.count else {
+                            throw InvalidTranslationResponse.invalidBatch
+                        }
+                        var texts = batch.texts
+                        var expected = Set(indices)
+                        // Apple promises request order; also validate/map IDs so
+                        // a missing, duplicate or unexpected result cannot put
+                        // one fragment's translation into another fragment.
+                        for response in responses {
+                            guard let id = response.clientIdentifier,
+                                  let index = Int(id),
+                                  id == String(index),
+                                  expected.remove(index) != nil,
+                                  !response.targetText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+                            else { throw InvalidTranslationResponse.invalidBatch }
+                            texts[index] = response.targetText
+                        }
+                        guard expected.isEmpty else { throw InvalidTranslationResponse.invalidBatch }
+                        await translated(batch.id, texts)
+                    } catch {
+                        await failed(FlutterError(
+                            code: Task.isCancelled ? "CANCELLED" : "TRANSLATION_FAILED",
                             message: error.localizedDescription,
                             details: nil
                         ))
+                        return
                     }
                 }
-            }
-            .onDisappear {
-                completion(FlutterError(
+                // A cancelled consumer can end its AsyncStream iteration without
+                // throwing. Release any held Flutter callback in that case too.
+                await failed(FlutterError(
                     code: "CANCELLED",
-                    message: "Translation was cancelled.",
+                    message: "The translation task ended.",
                     details: nil
                 ))
+            }
+            .onDisappear {
+                disappeared()
             }
     }
 }

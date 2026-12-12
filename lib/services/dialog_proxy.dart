@@ -2,11 +2,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hacki/blocs/stories/stories_bloc.dart';
 import 'package:hacki/config/router.dart';
-import 'package:hacki/cubits/comments/comments_cubit.dart';
-import 'package:hacki/cubits/search/search_cubit.dart';
+import 'package:hacki/cubits/cubits.dart';
 import 'package:hacki/l10n/l10n.dart';
 import 'package:hacki/models/item/item.dart';
-import 'package:hacki/screens/item/widgets/time_machine_dialog.dart';
+import 'package:hacki/screens/item/widgets/widgets.dart';
 import 'package:hacki/screens/screens.dart';
 import 'package:hacki/styles/styles.dart';
 import 'package:hacki/utils/haptic_feedback_utils.dart';
@@ -66,27 +65,37 @@ abstract final class DialogProxy {
   }) {
     final Size size = MediaQuery.of(context).size;
     final DeviceScreenType deviceType = getDeviceType(size);
+    final TranslationCubit? translationCubit = context
+        .read<TranslationCubit?>();
+    commentsCubit.prepareTimeMachineTranslations(comment);
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
       showDragHandle: true,
       builder: (BuildContext context) {
-        return DraggableScrollableSheet(
-          expand: false,
-          initialChildSize: 0.9,
-          maxChildSize: 0.9,
-          minChildSize: 0.7,
-          builder: (BuildContext context, ScrollController scrollController) {
-            return TimeMachineDialog(
-              comment: comment,
-              commentsCubit: commentsCubit,
-              deviceType: deviceType,
-              scrollController: scrollController,
-            );
-          },
+        return MultiBlocProvider(
+          providers: <BlocProvider<dynamic>>[
+            BlocProvider<CommentsCubit>.value(value: commentsCubit),
+            if (translationCubit != null)
+              BlocProvider<TranslationCubit>.value(value: translationCubit),
+          ],
+          child: DraggableScrollableSheet(
+            expand: false,
+            initialChildSize: 0.9,
+            maxChildSize: 0.9,
+            minChildSize: 0.7,
+            builder: (BuildContext context, ScrollController scrollController) {
+              return TimeMachineDialog(
+                comment: comment,
+                commentsCubit: commentsCubit,
+                deviceType: deviceType,
+                scrollController: scrollController,
+              );
+            },
+          ),
         );
       },
-    );
+    ).whenComplete(commentsCubit.clearTimeMachineTranslations);
   }
 
   static void showAbortDownloadDialog([BuildContext? context]) {

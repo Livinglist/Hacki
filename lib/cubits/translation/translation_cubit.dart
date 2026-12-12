@@ -21,7 +21,12 @@ class TranslationCubit extends Cubit<TranslationState> {
   }) async {
     if (isClosed) return;
     _entryInitiallyEnabled = initiallyEnabled;
-    _setTargetLanguage(targetLanguage, enabled: initiallyEnabled);
+    _resetPreparationFailures();
+    _setTargetLanguage(
+      targetLanguage,
+      enabled: initiallyEnabled,
+      resetFailures: false,
+    );
     final bool available = await _service.isAvailable();
     if (isClosed) return;
     emit(state.copyWith(available: available));
@@ -30,7 +35,11 @@ class TranslationCubit extends Cubit<TranslationState> {
   /// Settings change the target while retaining this thread's display choice.
   void setTargetLanguage(String? target) => _setTargetLanguage(target);
 
-  void _setTargetLanguage(String? target, {bool? enabled}) {
+  void _setTargetLanguage(
+    String? target, {
+    bool? enabled,
+    bool resetFailures = true,
+  }) {
     if (isClosed) return;
     final String? language = target == null || target.isEmpty ? null : target;
     final bool shouldEnable =
@@ -39,6 +48,9 @@ class TranslationCubit extends Cubit<TranslationState> {
             (state.configured ? state.enabled : _entryInitiallyEnabled));
     if (language == state.targetLanguage && shouldEnable == state.enabled) {
       return;
+    }
+    if (resetFailures && language != state.targetLanguage) {
+      _resetPreparationFailures();
     }
     _generation++;
     emit(
@@ -59,6 +71,7 @@ class TranslationCubit extends Cubit<TranslationState> {
       return;
     }
     if (state.targetLanguage == null || !state.available) return;
+    if (!state.enabled) _resetPreparationFailures();
     _generation++;
     emit(
       state.copyWith(
@@ -173,12 +186,19 @@ class TranslationCubit extends Cubit<TranslationState> {
 
   void retry() {
     if (isClosed) return;
+    _resetPreparationFailures();
     emit(
       state.copyWith(
         failures: const <(int, String), String>{},
         clearError: true,
       ),
     );
+  }
+
+  void _resetPreparationFailures() {
+    if (_service case final RetryableTranslationService retryable) {
+      retryable.resetFailures();
+    }
   }
 
   void clearError() {

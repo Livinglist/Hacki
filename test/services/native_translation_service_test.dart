@@ -47,6 +47,13 @@ class _GatedCacheRepository extends TranslationCacheRepository {
   }
 }
 
+List<String> _batchTexts(MethodCall call) {
+  expect(call.method, 'translateBatch');
+  final Map<Object?, Object?> arguments =
+      call.arguments as Map<Object?, Object?>;
+  return (arguments['texts']! as List<Object?>).cast<String>();
+}
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -75,11 +82,137 @@ void main() {
     await directory.delete(recursive: true);
   });
 
+  test(
+    'new batches wait for failure reset without invalidating cached results',
+    () async {
+      int translations = 0;
+      int resets = 0;
+      final Completer<void> reset = Completer<void>();
+      messenger.setMockMethodCallHandler(channel, (MethodCall call) async {
+        if (call.method == 'resetFailures') {
+          resets++;
+          await reset.future;
+          return null;
+        }
+        translations++;
+        return _batchTexts(call);
+      });
+      final NativeTranslationService service = NativeTranslationService(
+        channel: channel,
+        cacheRepository: repository,
+      );
+      await service.translate(
+        commentId: 1,
+        text: 'Hello',
+        targetLanguage: 'fr',
+      );
+      service.resetFailures();
+      expect(
+        await service.translate(
+          commentId: 1,
+          text: 'Hello',
+          targetLanguage: 'fr',
+        ),
+        'Hello',
+      );
+      final Future<String> pending = service.translate(
+        commentId: 2,
+        text: 'Goodbye',
+        targetLanguage: 'fr',
+      );
+      await pumpEventQueue();
+      expect(resets, 1);
+      expect(translations, 1);
+      expect(
+        (await repository.load(
+          commentId: 1,
+          targetLanguage: 'fr',
+        ))!.translatedText,
+        'Hello',
+      );
+      reset.complete();
+      expect(await pending, 'Goodbye');
+      expect(translations, 2);
+      expect(resets, 1);
+    },
+  );
+
+  test(
+    'multiple failure resets complete in order before the next batch',
+    () async {
+      final List<Completer<void>> resets = <Completer<void>>[
+        Completer<void>(),
+        Completer<void>(),
+      ];
+      final List<String> calls = <String>[];
+      int resetIndex = 0;
+      messenger.setMockMethodCallHandler(channel, (MethodCall call) async {
+        calls.add(call.method);
+        if (call.method == 'resetFailures') {
+          await resets[resetIndex++].future;
+          return null;
+        }
+        return _batchTexts(call);
+      });
+      final NativeTranslationService service =
+          NativeTranslationService(
+              channel: channel,
+              cacheRepository: repository,
+            )
+            ..resetFailures()
+            ..resetFailures();
+      final Future<String> pending = service.translate(
+        commentId: 1,
+        text: 'Hello',
+        targetLanguage: 'fr',
+      );
+      await pumpEventQueue();
+      expect(calls, <String>['resetFailures']);
+      resets[0].complete();
+      await pumpEventQueue();
+      expect(calls, <String>['resetFailures', 'resetFailures']);
+      resets[1].complete();
+      expect(await pending, 'Hello');
+      expect(calls, <String>[
+        'resetFailures',
+        'resetFailures',
+        'translateBatch',
+      ]);
+    },
+  );
+
+  for (final Exception failure in <Exception>[
+    MissingPluginException(),
+    PlatformException(code: 'reset_unavailable'),
+  ]) {
+    test(
+      'an unsupported failure reset does not prevent translation: $failure',
+      () async {
+        messenger.setMockMethodCallHandler(channel, (MethodCall call) async {
+          if (call.method == 'resetFailures') throw failure;
+          return _batchTexts(call);
+        });
+        final NativeTranslationService service = NativeTranslationService(
+          channel: channel,
+          cacheRepository: repository,
+        )..resetFailures();
+        expect(
+          await service.translate(
+            commentId: 1,
+            text: 'Hello',
+            targetLanguage: 'fr',
+          ),
+          'Hello',
+        );
+      },
+    );
+  }
+
   test('English target preserves the source without native work', () async {
     int calls = 0;
     messenger.setMockMethodCallHandler(channel, (MethodCall call) async {
       calls++;
-      return 'Unexpected native translation';
+      return <String>['Unexpected native translation'];
     });
     final NativeTranslationService service = NativeTranslationService(
       channel: channel,
@@ -99,11 +232,9 @@ void main() {
   test('preserves URLs, code, paragraph breaks and emphasis markers', () async {
     final List<String> inputs = <String>[];
     messenger.setMockMethodCallHandler(channel, (MethodCall call) async {
-      final Map<Object?, Object?> arguments =
-          call.arguments as Map<Object?, Object?>;
-      final String source = arguments['text']! as String;
-      inputs.add(source);
-      return source.toUpperCase();
+      final List<String> sources = _batchTexts(call);
+      inputs.addAll(sources);
+      return sources.map((String source) => source.toUpperCase()).toList();
     });
     final NativeTranslationService service = NativeTranslationService(
       channel: channel,
@@ -122,6 +253,291 @@ void main() {
     expect(inputs, <String>['read', 'or', 'and', 'this', 'write', 'end']);
   });
 
+  test(
+    'reassembles ordered batch results with protected spans unchanged',
+    () async {
+      int calls = 0;
+      messenger.setMockMethodCallHandler(channel, (MethodCall call) async {
+        calls++;
+        final List<String> texts = _batchTexts(call);
+        expect(texts, <String>['First', 'Second', 'Third']);
+        expect(
+          (call.arguments as Map<Object?, Object?>)['targetLanguage'],
+          'fr',
+        );
+        return texts.map((String text) => 'T($text)').toList();
+      });
+      final NativeTranslationService service = NativeTranslationService(
+        channel: channel,
+        cacheRepository: repository,
+      );
+      expect(
+        await service.translate(
+          commentId: 1,
+          text: '  First https://example.com/a?b=1 *Second*.\n\nThird\t ',
+          targetLanguage: 'fr',
+        ),
+        '  T(First) https://example.com/a?b=1 *T(Second)*.\n\nT(Third)\t ',
+      );
+      expect(calls, 1);
+    },
+  );
+
+  test(
+    'keeps punctuation-only runs local and recognizes Unicode text',
+    () async {
+      final List<String> inputs = <String>[];
+      messenger.setMockMethodCallHandler(channel, (MethodCall call) async {
+        final List<String> texts = _batchTexts(call);
+        inputs.addAll(texts);
+        return texts;
+      });
+      final NativeTranslationService service = NativeTranslationService(
+        channel: channel,
+        cacheRepository: repository,
+      );
+      const String punctuation = ' ...!? 🧪\n\n*—* `code`';
+      expect(
+        await service.translate(
+          commentId: 1,
+          text: punctuation,
+          targetLanguage: 'fr',
+        ),
+        punctuation,
+      );
+      expect(inputs, isEmpty);
+      const String source = '中文\n\nΕλληνικά\n\n𐐀\n\n١٢٣\n\n123';
+      expect(
+        await service.translate(
+          commentId: 2,
+          text: source,
+          targetLanguage: 'fr',
+        ),
+        source,
+      );
+      expect(inputs, <String>['中文', 'Ελληνικά', '𐐀', '١٢٣', '123']);
+    },
+  );
+
+  test('limits batch count and total UTF-16 text length', () async {
+    final List<List<String>> batches = <List<String>>[];
+    messenger.setMockMethodCallHandler(channel, (MethodCall call) async {
+      final List<String> texts = _batchTexts(call);
+      batches.add(texts);
+      return texts;
+    });
+    final NativeTranslationService service = NativeTranslationService(
+      channel: channel,
+      cacheRepository: repository,
+    );
+    final String short = List<String>.generate(
+      70,
+      (int index) => 'Part $index',
+    ).join('\n\n');
+    expect(
+      await service.translate(commentId: 1, text: short, targetLanguage: 'fr'),
+      short,
+    );
+    expect(batches.map((List<String> batch) => batch.length), <int>[32, 32, 6]);
+    batches.clear();
+    final String paragraph = List<String>.filled(600, 'word').join(' ');
+    final String long = List<String>.filled(7, paragraph).join('\n\n');
+    expect(
+      await service.translate(commentId: 2, text: long, targetLanguage: 'fr'),
+      long,
+    );
+    expect(batches.map((List<String> batch) => batch.length), <int>[5, 2]);
+    for (final List<String> batch in batches) {
+      expect(batch.length, lessThanOrEqualTo(32));
+      expect(
+        batch.fold<int>(0, (int length, String text) => length + text.length),
+        lessThanOrEqualTo(16000),
+      );
+    }
+  });
+
+  test(
+    'splits long prose without breaking surrogate pairs or whitespace',
+    () async {
+      final List<String> inputs = <String>[];
+      messenger.setMockMethodCallHandler(channel, (MethodCall call) async {
+        final List<String> texts = _batchTexts(call);
+        inputs.addAll(texts);
+        return texts;
+      });
+      final NativeTranslationService service = NativeTranslationService(
+        channel: channel,
+        cacheRepository: repository,
+      );
+      final String source =
+          ' \t${List<String>.filled(2999, 'x').join()}🧪'
+          '${List<String>.filled(3001, 'y').join()}\t ';
+      expect(
+        await service.translate(
+          commentId: 1,
+          text: source,
+          targetLanguage: 'fr',
+        ),
+        source,
+      );
+      expect(inputs, hasLength(3));
+      for (final String text in inputs) {
+        expect(text.length, lessThanOrEqualTo(3000));
+        expect(text.codeUnitAt(0), isNot(inInclusiveRange(0xDC00, 0xDFFF)));
+        expect(
+          text.codeUnitAt(text.length - 1),
+          isNot(inInclusiveRange(0xD800, 0xDBFF)),
+        );
+      }
+    },
+  );
+
+  test(
+    'keeps boundary whitespace local and discards native result padding',
+    () async {
+      messenger.setMockMethodCallHandler(channel, (MethodCall call) async {
+        final List<String> texts = _batchTexts(call);
+        expect(texts.every((String text) => text == text.trim()), isTrue);
+        return texts.map((String text) => ' \t$text \n').toList();
+      });
+      final NativeTranslationService service = NativeTranslationService(
+        channel: channel,
+        cacheRepository: repository,
+      );
+      final String source = ' \t${List<String>.filled(2999, 'x').join()}  y\t ';
+      expect(
+        await service.translate(
+          commentId: 1,
+          text: source,
+          targetLanguage: 'fr',
+        ),
+        source,
+      );
+    },
+  );
+
+  for (final (String, Object?) invalid in <(String, Object?)>[
+    ('null', null),
+    ('not a list', 'invalid'),
+    ('too short', <String>['one']),
+    ('too long', <String>['one', 'two', 'three']),
+    ('empty text', <String>['one', '']),
+    ('whitespace text', <String>['one', '  ']),
+    ('non-string item', <Object>['one', 7]),
+  ]) {
+    test(
+      'invalid ${invalid.$1} batch fails without caching and can retry',
+      () async {
+        messenger.setMockMethodCallHandler(channel, (MethodCall call) async {
+          _batchTexts(call);
+          return invalid.$2;
+        });
+        final NativeTranslationService service = NativeTranslationService(
+          channel: channel,
+          cacheRepository: repository,
+        );
+        await expectLater(
+          service.translate(
+            commentId: 1,
+            text: 'First\n\nSecond',
+            targetLanguage: 'fr',
+          ),
+          throwsA(isA<PlatformException>()),
+        );
+        expect(
+          await repository.load(commentId: 1, targetLanguage: 'fr'),
+          isNull,
+        );
+        messenger.setMockMethodCallHandler(
+          channel,
+          (MethodCall call) async => _batchTexts(call),
+        );
+        expect(
+          await service.translate(
+            commentId: 1,
+            text: 'First\n\nSecond',
+            targetLanguage: 'fr',
+          ),
+          'First\n\nSecond',
+        );
+      },
+    );
+  }
+
+  test(
+    'a later batch failure never persists a partially translated comment',
+    () async {
+      int calls = 0;
+      messenger.setMockMethodCallHandler(channel, (MethodCall call) async {
+        calls++;
+        return calls == 1 ? _batchTexts(call) : null;
+      });
+      final NativeTranslationService service = NativeTranslationService(
+        channel: channel,
+        cacheRepository: repository,
+      );
+      final String source = List<String>.generate(
+        40,
+        (int index) => 'Part $index',
+      ).join('\n\n');
+      await expectLater(
+        service.translate(commentId: 1, text: source, targetLanguage: 'fr'),
+        throwsA(isA<PlatformException>()),
+      );
+      expect(calls, 2);
+      expect(await repository.load(commentId: 1, targetLanguage: 'fr'), isNull);
+    },
+  );
+
+  test(
+    '500 formatted comments use 500 batches and cached revisit uses none',
+    () async {
+      int calls = 0;
+      messenger.setMockMethodCallHandler(channel, (MethodCall call) async {
+        calls++;
+        return _batchTexts(call);
+      });
+      final NativeTranslationService service = NativeTranslationService(
+        channel: channel,
+        cacheRepository: repository,
+      );
+      String source(int id) =>
+          'Read https://example.com and *this*.\n\n'
+          'Contact me@example.com and explain.\n\n'
+          '<pre><code>print($id);</code></pre> Final paragraph $id.';
+      final List<String> translated = await Future.wait<String>(
+        List<Future<String>>.generate(
+          500,
+          (int index) => service.translate(
+            commentId: index + 1,
+            text: source(index + 1),
+            targetLanguage: 'fr',
+          ),
+        ),
+      );
+      expect(
+        translated,
+        List<String>.generate(500, (int index) => source(index + 1)),
+      );
+      expect(calls, 500);
+      final NativeTranslationService revisited = NativeTranslationService(
+        channel: channel,
+        cacheRepository: repository,
+      );
+      await Future.wait<String>(
+        List<Future<String>>.generate(
+          500,
+          (int index) => revisited.translate(
+            commentId: index + 1,
+            text: source(index + 1),
+            targetLanguage: 'fr',
+          ),
+        ),
+      );
+      expect(calls, 500);
+    },
+  );
+
   for (final String address in <String>[
     'billing=orders@example.com',
     "o'hara@example.com",
@@ -135,10 +551,9 @@ void main() {
     test('protects the complete email address $address', () async {
       final List<String> inputs = <String>[];
       messenger.setMockMethodCallHandler(channel, (MethodCall call) async {
-        final String source =
-            (call.arguments as Map<Object?, Object?>)['text']! as String;
-        inputs.add(source);
-        return source.toUpperCase();
+        final List<String> sources = _batchTexts(call);
+        inputs.addAll(sources);
+        return sources.map((String source) => source.toUpperCase()).toList();
       });
       final NativeTranslationService service = NativeTranslationService(
         channel: channel,
@@ -161,10 +576,9 @@ void main() {
     () async {
       final List<String> inputs = <String>[];
       messenger.setMockMethodCallHandler(channel, (MethodCall call) async {
-        final String source =
-            (call.arguments as Map<Object?, Object?>)['text']! as String;
-        inputs.add(source);
-        return source.toUpperCase();
+        final List<String> sources = _batchTexts(call);
+        inputs.addAll(sources);
+        return sources.map((String source) => source.toUpperCase()).toList();
       });
       final NativeTranslationService service = NativeTranslationService(
         channel: channel,
@@ -189,7 +603,7 @@ void main() {
     int calls = 0;
     messenger.setMockMethodCallHandler(channel, (MethodCall call) {
       calls++;
-      return translated.future;
+      return translated.future.then((String text) => <String>[text]);
     });
     final NativeTranslationService service = NativeTranslationService(
       channel: channel,
@@ -225,7 +639,7 @@ void main() {
     int calls = 0;
     messenger.setMockMethodCallHandler(channel, (MethodCall call) async {
       calls++;
-      return 'translated';
+      return <String>['translated'];
     });
     final NativeTranslationService service = NativeTranslationService(
       channel: channel,
@@ -244,7 +658,7 @@ void main() {
     messenger.setMockMethodCallHandler(channel, (MethodCall call) {
       final Completer<String> response = Completer<String>();
       responses.add(response);
-      return response.future;
+      return response.future.then((String text) => <String>[text]);
     });
     final NativeTranslationService service = NativeTranslationService(
       channel: channel,
@@ -289,7 +703,7 @@ void main() {
       expect(await repository.load(commentId: 1, targetLanguage: 'es'), isNull);
       messenger.setMockMethodCallHandler(
         channel,
-        (MethodCall call) async => 'Hola',
+        (MethodCall call) async => <String>['Hola'],
       );
       expect(
         await service.translate(
@@ -306,7 +720,7 @@ void main() {
     int calls = 0;
     messenger.setMockMethodCallHandler(channel, (MethodCall call) async {
       calls++;
-      return 'Hola $calls';
+      return <String>['Hola $calls'];
     });
     final NativeTranslationService service = NativeTranslationService(
       channel: channel,
@@ -343,7 +757,7 @@ void main() {
     int calls = 0;
     messenger.setMockMethodCallHandler(channel, (MethodCall call) async {
       calls++;
-      return 'Translation $calls';
+      return <String>['Translation $calls'];
     });
     final NativeTranslationService service = NativeTranslationService(
       channel: channel,
@@ -380,7 +794,7 @@ void main() {
     int calls = 0;
     messenger.setMockMethodCallHandler(channel, (MethodCall call) async {
       calls++;
-      return 'Hola';
+      return <String>['Hola'];
     });
     final NativeTranslationService initial = NativeTranslationService(
       channel: channel,
@@ -411,7 +825,7 @@ void main() {
     int calls = 0;
     messenger.setMockMethodCallHandler(channel, (MethodCall call) async {
       calls++;
-      return 'Hola';
+      return <String>['Hola'];
     });
     final NativeTranslationService service = NativeTranslationService(
       channel: channel,
@@ -441,9 +855,10 @@ void main() {
       int calls = 0;
       messenger.setMockMethodCallHandler(channel, (MethodCall call) {
         calls++;
-        final String source =
-            (call.arguments as Map<Object?, Object?>)['text']! as String;
-        return (responses[source] = Completer<String>()).future;
+        final String source = _batchTexts(call).single;
+        return (responses[source] = Completer<String>()).future.then(
+          (String text) => <String>[text],
+        );
       });
       final NativeTranslationService service = NativeTranslationService(
         channel: channel,
@@ -488,7 +903,7 @@ void main() {
       messenger.setMockMethodCallHandler(channel, (MethodCall call) {
         final Completer<String> response = Completer<String>();
         responses.add(response);
-        return response.future;
+        return response.future.then((String text) => <String>[text]);
       });
       final NativeTranslationService service = NativeTranslationService(
         channel: channel,
@@ -530,7 +945,7 @@ void main() {
     int calls = 0;
     messenger.setMockMethodCallHandler(channel, (MethodCall call) async {
       calls++;
-      return 'Hola';
+      return <String>['Hola'];
     });
     final _GatedCacheRepository gated = _GatedCacheRepository(
       cacheBox: Future<LazyBox<String>>.value(cacheBox),
@@ -587,7 +1002,7 @@ void main() {
     () async {
       messenger.setMockMethodCallHandler(
         channel,
-        (MethodCall call) async => 'Hola',
+        (MethodCall call) async => <String>['Hola'],
       );
       final NativeTranslationService service = NativeTranslationService(
         channel: channel,

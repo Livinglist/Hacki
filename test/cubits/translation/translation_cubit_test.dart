@@ -37,6 +37,14 @@ class _FakeTranslationService implements TranslationService {
   }
 }
 
+class _RetryableTranslationService extends _FakeTranslationService
+    implements RetryableTranslationService {
+  int resets = 0;
+
+  @override
+  void resetFailures() => resets++;
+}
+
 void main() {
   late _FakeTranslationService service;
   late TranslationCubit cubit;
@@ -49,6 +57,80 @@ void main() {
   tearDown(() async {
     await cubit.close();
   });
+
+  test('resets preparation only at explicit recovery boundaries', () async {
+    final _RetryableTranslationService retryable =
+        _RetryableTranslationService();
+    await cubit.close();
+    service = retryable;
+    cubit = TranslationCubit(service: retryable);
+    await cubit.initialize(targetLanguage: 'es', initiallyEnabled: false);
+    expect(retryable.resets, 1);
+    expect(cubit.state.enabled, isFalse);
+    cubit.toggle();
+    expect(retryable.resets, 2);
+    final Future<void> request = cubit.translate(commentId: 1, source: 'Hello');
+    retryable.requests.single.response.complete('Hola');
+    await request;
+    expect(retryable.resets, 2);
+    cubit.toggle();
+    expect(retryable.resets, 2);
+    expect(cubit.state.enabled, isFalse);
+    cubit.retry();
+    expect(retryable.resets, 3);
+    expect(cubit.state.enabled, isFalse);
+    cubit
+      ..suspend()
+      ..resume()
+      ..resume();
+    expect(retryable.resets, 4);
+    expect(cubit.state.enabled, isFalse);
+    cubit.setTargetLanguage('fr');
+    expect(retryable.resets, 5);
+    expect(cubit.state.enabled, isFalse);
+    cubit.setTargetLanguage('fr');
+    expect(retryable.resets, 5);
+    cubit.toggle(targetLanguage: 'de');
+    expect(retryable.resets, 6);
+    expect(cubit.state.enabled, isTrue);
+    cubit.toggle(targetLanguage: 'de');
+    expect(retryable.resets, 6);
+    expect(cubit.state.enabled, isFalse);
+    cubit.toggle();
+    expect(retryable.resets, 7);
+    cubit.setTargetLanguage('');
+    expect(retryable.resets, 8);
+    expect(cubit.state.configured, isFalse);
+    expect(cubit.state.translations[(1, 'es')]?.translation, 'Hola');
+  });
+
+  test(
+    'ordinary failed comments do not reset native preparation repeatedly',
+    () async {
+      final _RetryableTranslationService retryable =
+          _RetryableTranslationService();
+      await cubit.close();
+      service = retryable;
+      cubit = TranslationCubit(service: retryable);
+      await cubit.initialize(targetLanguage: 'es');
+      for (int id = 1; id <= 3; id++) {
+        final Future<void> request = cubit.translate(
+          commentId: id,
+          source: 'Hello',
+        );
+        retryable.requests.last.response.completeError(
+          PlatformException(code: 'TRANSLATION_FAILED'),
+        );
+        await request;
+      }
+      expect(retryable.resets, 1);
+      expect(cubit.state.failures, hasLength(3));
+      cubit.retry();
+      expect(retryable.resets, 2);
+      expect(cubit.state.failures, isEmpty);
+      expect(cubit.state.enabled, isTrue);
+    },
+  );
 
   test(
     'Off does not request translation; selecting a language enables it',

@@ -38,6 +38,9 @@ jobs:
               - 'test/**'
               - 'integration_test/**'
               - 'pubspec.yaml'
+            ios_translation:
+              - 'ios/Runner/NativeTranslationBridge.swift'
+              - '.github/workflows/commit_check.yml'
 
       - name: Flutter doctor
         if: github.event_name == 'workflow_dispatch' || steps.changes.outputs.flutter == 'true' || steps.changes.outputs.unitTests == 'true'
@@ -46,6 +49,38 @@ jobs:
       - name: Flutter pub get
         if: github.event_name == 'workflow_dispatch' || steps.changes.outputs.flutter == 'true' || steps.changes.outputs.unitTests == 'true'
         run: submodules/flutter/bin/flutter pub get
+
+      # Check Apple's Translation API against real simulator SDK/Flutter headers without signing.
+      - name: Typecheck native iOS translation
+        if: github.event_name == 'workflow_dispatch' || steps.changes.outputs.ios_translation == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          submodules/flutter/bin/flutter precache --ios
+          flutter_simulator_framework="$(python3 - <<'PYFRAMEWORK'
+          import pathlib
+          import plistlib
+
+          xcframework = pathlib.Path("submodules/flutter/bin/cache/artifacts/engine/ios/Flutter.xcframework")
+          with (xcframework / "Info.plist").open("rb") as metadata:
+              libraries = plistlib.load(metadata)["AvailableLibraries"]
+          simulator = [library for library in libraries
+                       if library["SupportedPlatform"] == "ios"
+                       and library.get("SupportedPlatformVariant") == "simulator"
+                       and "arm64" in library["SupportedArchitectures"]]
+          if len(simulator) != 1:
+              raise SystemExit("Expected one arm64 Flutter simulator framework")
+          framework = xcframework / simulator[0]["LibraryIdentifier"] / simulator[0]["LibraryPath"]
+          if not framework.is_dir():
+              raise SystemExit("Flutter simulator framework is missing")
+          print(framework.parent.resolve())
+          PYFRAMEWORK
+          )"
+          xcrun swiftc -swift-version 5 -typecheck \
+            -sdk "$(xcrun --sdk iphonesimulator --show-sdk-path)" \
+            -target arm64-apple-ios18.6-simulator \
+            -F "$flutter_simulator_framework" \
+            ios/Runner/NativeTranslationBridge.swift
 
       - name: Flutter format
         if: github.event_name == 'workflow_dispatch' || steps.changes.outputs.flutter == 'true' || steps.changes.outputs.unitTests == 'true'

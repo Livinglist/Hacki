@@ -130,6 +130,7 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
   TranslationState? _lastTranslationState;
   final Map<int, Comment> _translationQueue = <int, Comment>{};
   final Map<int, Comment> _loadedTranslationComments = <int, Comment>{};
+  final Map<int, Comment> _timeMachineTranslationComments = <int, Comment>{};
   final Set<(int, String, String)> _activeTranslations =
       <(int, String, String)>{};
   bool _isTranslationClosing = false;
@@ -282,6 +283,7 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
         return;
       }
       if (previous.item.id != state.item.id) {
+        _timeMachineTranslationComments.clear();
         _translationRepliesBelongToRoot = commentsChanged;
         _queueCommentTranslations();
         return;
@@ -398,15 +400,52 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
     _translationQueue.clear();
     _loadedTranslationComments.clear();
     if (!_canTranslateComments) return;
+    final Set<int> primaryIds = <int>{};
     if (state.item case final Comment root) {
+      primaryIds.add(root.id);
       _addTranslationCandidate(root);
     }
     if (_translationRepliesBelongToRoot) {
       for (final Comment comment in state.comments) {
+        primaryIds.add(comment.id);
         _addTranslationCandidate(comment);
       }
     }
+    for (final Comment comment in _timeMachineTranslationComments.values) {
+      if (!primaryIds.contains(comment.id)) _addTranslationCandidate(comment);
+    }
     _pumpCommentTranslations();
+  }
+
+  /// Ancestors can exist only in the comment cache when a thread is loaded
+  /// lazily. Keep their translation work owned by this thread's controller.
+  void prepareTimeMachineTranslations(Comment comment) {
+    if (isClosed || _isTranslationClosing) return;
+    if (!_translationRepliesBelongToRoot && comment.id != state.item.id) {
+      clearTimeMachineTranslations();
+      return;
+    }
+    final Map<int, Comment> current = <int, Comment>{
+      if (_translationRepliesBelongToRoot)
+        for (final Comment loaded in state.comments) loaded.id: loaded,
+      if (state.item case final Comment root) root.id: root,
+    };
+    _timeMachineTranslationComments.clear();
+    final Set<int> seen = <int>{state.item.id};
+    Comment? candidate = comment;
+    while (candidate != null && seen.add(candidate.id)) {
+      final Comment canonical = current[candidate.id] ?? candidate;
+      _timeMachineTranslationComments[canonical.id] = canonical;
+      candidate = _commentCache.getComment(canonical.parent);
+    }
+    _queueCommentTranslations();
+  }
+
+  /// Closing the auxiliary view must not keep dispatching cached-only rows.
+  void clearTimeMachineTranslations() {
+    if (_timeMachineTranslationComments.isEmpty) return;
+    _timeMachineTranslationComments.clear();
+    if (!isClosed && !_isTranslationClosing) _queueCommentTranslations();
   }
 
   void _addTranslationCandidate(Comment comment) {
@@ -2297,6 +2336,7 @@ comments length is ${state.comments.length}
     _isTranslationClosing = true;
     _translationQueue.clear();
     _loadedTranslationComments.clear();
+    _timeMachineTranslationComments.clear();
     await _translationSubscription?.cancel();
     await _translationPreferenceSubscription?.cancel();
     await _translationBlocklistSubscription?.cancel();

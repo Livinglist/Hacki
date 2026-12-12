@@ -253,6 +253,142 @@ void main() {
   });
 
   test(
+    'Time Machine queues cached-only ancestors in the owning controller',
+    () async {
+      service.completeAutomatically = true;
+      final Comment ancestor = _comment(22001);
+      final Comment selected = _comment(22002, parent: ancestor.id);
+      CommentCache().cacheComment(ancestor);
+      final CommentsCubit cubit = build();
+      load(cubit, <Comment>[selected]);
+      await _waitFor(() => translation.state.translations.length == 1);
+
+      cubit.prepareTimeMachineTranslations(selected);
+      await _waitFor(() => translation.state.translations.length == 2);
+      expect(service.requests.map((_Request request) => request.id), <int>[
+        selected.id,
+        ancestor.id,
+      ]);
+      expect(cubit.state.comments, <Comment>[selected]);
+
+      translation
+        ..toggle()
+        ..toggle();
+      await Future<void>.delayed(Duration.zero);
+      expect(service.requests, hasLength(2));
+      setLanguage('fr');
+      await _waitFor(() => service.requests.length == 4);
+      await _waitFor(() => translation.state.pendingCount == 0);
+      expect(
+        service.requests.skip(2).map((_Request request) => request.id).toSet(),
+        <int>{selected.id, ancestor.id},
+      );
+
+      cubit.clearTimeMachineTranslations();
+      setLanguage('de');
+      await _waitFor(() => service.requests.length == 5);
+      expect(service.requests.last.id, selected.id);
+    },
+  );
+
+  test(
+    'closing Time Machine discards its queued cached-only ancestors',
+    () async {
+      final Comment ancestor = _comment(22011);
+      final Comment selected = _comment(22012, parent: ancestor.id);
+      CommentCache().cacheComment(ancestor);
+      final CommentsCubit cubit = build();
+      load(cubit, <Comment>[_comment(22013), selected]);
+      await _waitFor(() => service.requests.length == 2);
+
+      cubit
+        ..prepareTimeMachineTranslations(selected)
+        ..clearTimeMachineTranslations();
+      service.requests[0].response.complete('First');
+      service.requests[1].response.complete('Selected');
+      await _waitFor(() => translation.state.pendingCount == 0);
+      await Future<void>.delayed(Duration.zero);
+      expect(service.requests, hasLength(2));
+      expect(
+        service.requests.any((_Request request) => request.id == ancestor.id),
+        isFalse,
+      );
+    },
+  );
+
+  test(
+    'Time Machine keeps the loaded canonical version over older cache text',
+    () async {
+      service.completeAutomatically = true;
+      final Comment oldAncestor = _comment(22021, text: 'Old ancestor');
+      CommentCache().cacheComment(oldAncestor);
+      final Comment currentAncestor = _comment(22021, text: 'Edited ancestor');
+      final Comment selected = _comment(22022, parent: oldAncestor.id);
+      final CommentsCubit cubit = build();
+      load(cubit, <Comment>[currentAncestor, selected]);
+      await _waitFor(() => translation.state.translations.length == 2);
+
+      cubit.prepareTimeMachineTranslations(selected);
+      await Future<void>.delayed(Duration.zero);
+      expect(service.requests, hasLength(2));
+      expect(
+        translation.state.translationFor(
+          commentId: currentAncestor.id,
+          source: currentAncestor.text,
+        ),
+        isNotNull,
+      );
+      expect(
+        service.requests.any(
+          (_Request request) => request.source == 'Old ancestor',
+        ),
+        isFalse,
+      );
+    },
+  );
+
+  test(
+    'Time Machine cannot register stale replies after a root change',
+    () async {
+      service.completeAutomatically = true;
+      final Comment previousReply = _comment(22023);
+      final CommentsCubit cubit = build();
+      load(cubit, <Comment>[previousReply]);
+      await _waitFor(() => translation.state.translations.length == 1);
+      cubit
+        ..emit(cubit.state.copyWith(item: _story(id: 200)))
+        ..prepareTimeMachineTranslations(previousReply);
+      setLanguage('fr');
+      await _waitFor(() => translation.state.targetLanguage == 'fr');
+      await Future<void>.delayed(Duration.zero);
+      expect(service.requests, hasLength(1));
+    },
+  );
+
+  test(
+    'in-thread matches reuse canonical loaded comment translations',
+    () async {
+      service.completeAutomatically = true;
+      final Comment selected = _comment(22031, text: 'Needle in original text');
+      final CommentsCubit cubit = build();
+      load(cubit, <Comment>[selected, _comment(22032)]);
+      await _waitFor(() => translation.state.translations.length == 2);
+
+      await cubit.search('Needle');
+      await _waitFor(() => cubit.state.inThreadSearchStatus == Status.success);
+      expect(cubit.state.matchedComments.single.text, selected.text);
+      expect(service.requests, hasLength(2));
+      expect(
+        translation.state.translationFor(
+          commentId: selected.id,
+          source: cubit.state.matchedComments.single.text,
+        ),
+        isNotNull,
+      );
+    },
+  );
+
+  test(
     'streamed candidates stay linear and collapse skips lookup work',
     () async {
       const int count = 2000;

@@ -14,8 +14,14 @@ abstract interface class TranslationService {
   });
 }
 
+/// Optional recovery for engines that remember failed language preparation.
+abstract interface class RetryableTranslationService {
+  void resetFailures();
+}
+
 /// On-device translation with bounded caching and request deduplication.
-class NativeTranslationService implements TranslationService {
+class NativeTranslationService
+    implements TranslationService, RetryableTranslationService {
   NativeTranslationService({
     MethodChannel channel = const MethodChannel('hacki/translation'),
     TranslationCacheRepository? cacheRepository,
@@ -43,6 +49,24 @@ class NativeTranslationService implements TranslationService {
   int _activeRequests = 0;
   int _cacheGeneration = 0;
   Future<void> _storageBarrier = Future<void>.value();
+  Future<void> _failureResetBarrier = Future<void>.value();
+
+  @override
+  void resetFailures() {
+    _failureResetBarrier = _failureResetBarrier.then(
+      (_) => _resetNativeFailures(),
+    );
+  }
+
+  Future<void> _resetNativeFailures() async {
+    try {
+      await _channel.invokeMethod<void>('resetFailures');
+    } on MissingPluginException {
+      return;
+    } on PlatformException {
+      return;
+    }
+  }
 
   @override
   Future<bool> isAvailable() async {
@@ -224,62 +248,118 @@ class NativeTranslationService implements TranslationService {
     caseSensitive: false,
   );
 
+  static final RegExp _lettersOrNumbers = RegExp(
+    r'[\p{L}\p{N}]',
+    unicode: true,
+  );
+  static const int _maxChunkLength = 3000;
+  static const int _maxBatchTexts = 32;
+  static const int _maxBatchLength = 16000;
+
   Future<String> _translatePreservingStructure(
     String text,
     String target,
   ) async {
-    final StringBuffer output = StringBuffer();
+    final List<_TranslationPart> parts = <_TranslationPart>[];
     int offset = 0;
     for (final RegExpMatch match in _protected.allMatches(text)) {
-      output
-        ..write(
-          await _translateProse(text.substring(offset, match.start), target),
-        )
-        ..write(match.group(0));
+      _planProse(text.substring(offset, match.start), parts);
+      parts.add(_TranslationPart(match.group(0)!));
       offset = match.end;
     }
-    output.write(await _translateProse(text.substring(offset), target));
+    _planProse(text.substring(offset), parts);
+
+    final List<String> texts = <String>[
+      for (final _TranslationPart part in parts)
+        if (part.translate) part.text,
+    ];
+    final List<String> translations = <String>[];
+    int start = 0;
+    while (start < texts.length) {
+      int end = start;
+      int length = 0;
+      while (end < texts.length &&
+          end - start < _maxBatchTexts &&
+          length + texts[end].length <= _maxBatchLength) {
+        length += texts[end].length;
+        end++;
+      }
+      final List<String> batch = texts.sublist(start, end);
+      await _failureResetBarrier;
+      final Object? response = await _channel.invokeMethod<Object?>(
+        'translateBatch',
+        <String, Object>{'texts': batch, 'targetLanguage': target},
+      );
+      if (response is! List<Object?> ||
+          response.length != batch.length ||
+          response.any(
+            (Object? value) => value is! String || value.trim().isEmpty,
+          )) {
+        throw PlatformException(
+          code: 'translation_failed',
+          message: 'The native translator returned an invalid batch.',
+        );
+      }
+      translations.addAll(
+        response.cast<String>().map((String text) => text.trim()),
+      );
+      start = end;
+    }
+
+    final StringBuffer output = StringBuffer();
+    int translatedIndex = 0;
+    for (final _TranslationPart part in parts) {
+      output.write(
+        part.translate ? translations[translatedIndex++] : part.text,
+      );
+    }
     return output.toString();
   }
 
-  Future<String> _translateProse(String prose, String target) async {
-    if (prose.trim().isEmpty) return prose;
+  void _planProse(String prose, List<_TranslationPart> parts) {
+    if (prose.trim().isEmpty) {
+      parts.add(_TranslationPart(prose));
+      return;
+    }
     final int start = prose.length - prose.trimLeft().length;
     final int end = prose.trimRight().length;
-    final StringBuffer output = StringBuffer(prose.substring(0, start));
+    parts.add(_TranslationPart(prose.substring(0, start)));
     String remaining = prose.substring(start, end);
-    // Keep each native request small and split long prose at word boundaries.
     while (remaining.isNotEmpty) {
       int length = remaining.length;
-      if (length > 3000) {
-        length = remaining.lastIndexOf(' ', 3000);
-        if (length <= 0) length = 3000;
-        // Do not split a UTF-16 surrogate pair.
+      if (length > _maxChunkLength) {
+        length = remaining.lastIndexOf(' ', _maxChunkLength);
+        if (length <= 0) length = _maxChunkLength;
+        // Keep UTF-16 surrogate pairs within one native input.
         final int last = remaining.codeUnitAt(length - 1);
         if (last >= 0xD800 && last <= 0xDBFF) length--;
       }
-      final String source = remaining.substring(0, length);
-      final String? translated = await _channel.invokeMethod<String>(
-        'translate',
-        <String, String>{'text': source, 'targetLanguage': target},
-      );
-      if (translated == null || translated.trim().isEmpty) {
-        throw PlatformException(
-          code: 'translation_failed',
-          message: 'The native translator returned no text.',
-        );
-      }
-      output.write(translated);
+      final String chunk = remaining.substring(0, length);
+      final String source = chunk.trimRight();
+      parts
+        ..add(
+          _TranslationPart(
+            source,
+            translate: _lettersOrNumbers.hasMatch(source),
+          ),
+        )
+        ..add(_TranslationPart(chunk.substring(source.length)));
       remaining = remaining.substring(length);
       final int whitespace = remaining.length - remaining.trimLeft().length;
-      output.write(remaining.substring(0, whitespace));
+      parts.add(_TranslationPart(remaining.substring(0, whitespace)));
       remaining = remaining.substring(whitespace);
     }
-    output.write(prose.substring(end));
-    return output.toString();
+    parts.add(_TranslationPart(prose.substring(end)));
   }
 }
 
 class _TranslationRequest {
   final Completer<String> completer = Completer<String>();
+}
+
+class _TranslationPart {
+  const _TranslationPart(this.text, {this.translate = false});
+
+  final String text;
+  final bool translate;
 }
