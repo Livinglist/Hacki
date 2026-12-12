@@ -86,29 +86,26 @@ void main() {
     },
   );
 
-  test(
-    'never sends a login or reply form to the backend',
-    () async {
-      final Response<List<int>> response = await dio.post<List<int>>(
-        'https://news.ycombinator.com/comment?next=1',
-        data: <String, String>{'acct': 'alice', 'pw': 'a+b&c', 'text': 'Hi!'},
-        options: Options(
-          contentType: Headers.formUrlEncodedContentType,
-          headers: <String, String>{'Cookie': 'user=hn-session'},
-          responseType: ResponseType.bytes,
-          validateStatus: (_) => true,
-        ),
-      );
+  test('never sends a login or reply form to the backend', () async {
+    final Response<List<int>> response = await dio.post<List<int>>(
+      'https://news.ycombinator.com/comment?next=1',
+      data: <String, String>{'acct': 'alice', 'pw': 'a+b&c', 'text': 'Hi!'},
+      options: Options(
+        contentType: Headers.formUrlEncodedContentType,
+        headers: <String, String>{'Cookie': 'user=hn-session'},
+        responseType: ResponseType.bytes,
+        validateStatus: (_) => true,
+      ),
+    );
 
-      expect(response.statusCode, 429);
-      expect(primary.requests, hasLength(1));
-      expect(
-        utf8.decode(primary.bodies.single!),
-        'acct=alice&pw=a%2Bb%26c&text=Hi%21',
-      );
-      expect(backend.requests, isEmpty);
-    },
-  );
+    expect(response.statusCode, 429);
+    expect(primary.requests, hasLength(1));
+    expect(
+      utf8.decode(primary.bodies.single!),
+      'acct=alice&pw=a%2Bb%26c&text=Hi%21',
+    );
+    expect(backend.requests, isEmpty);
+  });
 
   test('never sends a request with a body to the backend', () async {
     for (final String method in <String>['POST', 'PUT', 'PATCH', 'DELETE']) {
@@ -127,28 +124,21 @@ void main() {
     expect(backend.requests, isEmpty);
   });
 
-  test(
-    'never sends the HN session cookie or auth header to the backend',
-    () async {
-      for (final String header in <String>[
-        'Cookie',
-        'cookie',
-        'Authorization',
-      ]) {
-        final Response<String> response = await dio.get<String>(
-          'https://news.ycombinator.com/favorites?id=alice',
-          options: Options(
-            headers: <String, String>{header: 'user=hn-session'},
-            validateStatus: (_) => true,
-          ),
-        );
-        expect(response.statusCode, 429);
-      }
+  test('never sends HN cookies or auth headers to the backend', () async {
+    for (final String name in <String>['Cookie', 'cookie', 'Authorization']) {
+      final Response<String> response = await dio.get<String>(
+        'https://news.ycombinator.com/favorites?id=alice',
+        options: Options(
+          headers: <String, String>{name: 'user=hn-session'},
+          validateStatus: (_) => true,
+        ),
+      );
+      expect(response.statusCode, 429);
+    }
 
-      expect(primary.requests, hasLength(3));
-      expect(backend.requests, isEmpty);
-    },
-  );
+    expect(primary.requests, hasLength(3));
+    expect(backend.requests, isEmpty);
+  });
 
   test('retries anonymous HEAD requests', () async {
     await dio.head<String>('https://news.ycombinator.com/item?id=1');
