@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:bloc_test/bloc_test.dart';
 import 'package:feature_discovery/feature_discovery.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_feather_icons/flutter_feather_icons.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hacki/cubits/cubits.dart';
 import 'package:hacki/models/models.dart';
@@ -142,6 +143,8 @@ void main() {
           'title': 'Native translation',
         });
         final GlobalKey fontSizeKey = GlobalKey();
+        final bool expanded = tablet && width >= 600;
+        int zoomTaps = 0;
         int fontSizeTaps = 0;
         await tester.pumpWidget(
           MultiBlocProvider(
@@ -163,7 +166,8 @@ void main() {
                       onFontSizeTap: () => fontSizeTaps++,
                       fontSizeIconButtonKey: fontSizeKey,
                       splitViewEnabled: tablet,
-                      expanded: false,
+                      expanded: expanded,
+                      onZoomTap: () => zoomTaps++,
                     ),
                   ),
                 ),
@@ -177,12 +181,24 @@ void main() {
         final Finder translation = find.byTooltip('Hide translation');
         expect(translation.hitTestable(), findsOneWidget);
         final Rect translationBounds = tester.getRect(translation);
-        expect(translationBounds.left, greaterThanOrEqualTo(0));
+        expect(translationBounds.left, greaterThanOrEqualTo(kToolbarHeight));
         expect(translationBounds.right, lessThanOrEqualTo(width));
-        if (!tablet) {
-          expect(translationBounds.left, greaterThanOrEqualTo(kToolbarHeight));
+        final Finder zoom = find.byIcon(
+          expanded ? FeatherIcons.minimize2 : FeatherIcons.maximize2,
+        );
+        void expectZoomPosition() {
+          if (tablet) {
+            expect(zoom.hitTestable(), findsOneWidget);
+            expect(
+              tester.getCenter(zoom).dx,
+              closeTo(kToolbarHeight / 2, 0.01),
+            );
+          } else {
+            expect(zoom, findsNothing);
+          }
         }
 
+        expectZoomPosition();
         final Finder horizontalStrip = find.byWidgetPredicate(
           (Widget widget) =>
               widget is SingleChildScrollView &&
@@ -210,6 +226,11 @@ void main() {
         );
         expect(tester.getRect(translation), translationBounds);
         expect(translation.hitTestable(), findsOneWidget);
+        expectZoomPosition();
+        if (tablet) {
+          await tester.tap(zoom);
+          expect(zoomTaps, 1);
+        }
         expect(tester.takeException(), isNull);
 
         await tester.drag(horizontalStrip, const Offset(250, 0));
@@ -233,6 +254,7 @@ void main() {
         cubit.setTargetLanguage('');
         await tester.pumpAndSettle();
         expect(find.byIcon(Icons.translate), findsNothing);
+        expectZoomPosition();
         if (width >= 600) {
           expect(
             tester.getRect(settings).right,

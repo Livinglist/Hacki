@@ -24,21 +24,32 @@ class CustomAppBar extends AppBar {
     VoidCallback? onZoomTap,
     bool? expanded,
   }) : super(
-         leading: onBackTap == null || !Platform.isAndroid
-             ? null
-             : IconButton(
-                 icon: const Icon(Icons.arrow_back),
-                 onPressed: onBackTap,
-               ),
+         leading: switch (splitViewEnabled) {
+           true => IconButton(
+             icon: Icon(
+               expanded ?? false
+                   ? FeatherIcons.minimize2
+                   : FeatherIcons.maximize2,
+               size: TextDimens.pt20,
+               color: Theme.of(context).colorScheme.onSurface,
+             ),
+             onPressed: () {
+               HapticFeedbackUtils.light();
+               onZoomTap?.call();
+             },
+           ),
+           false when onBackTap != null && Platform.isAndroid => IconButton(
+             icon: const Icon(Icons.arrow_back),
+             onPressed: onBackTap,
+           ),
+           _ => null,
+         },
          elevation: Dimens.zero,
          actions: <Widget>[
            Flexible(
              child: Padding(
-               // Reserve the phone's leading/back-button area. Tablet panes
-               // provide their own zoom action instead.
-               padding: EdgeInsetsDirectional.only(
-                 start: splitViewEnabled ? 0 : kToolbarHeight,
-               ),
+               // Keep actions clear of the leading back or zoom button.
+               padding: const EdgeInsetsDirectional.only(start: kToolbarHeight),
                child: Row(
                  mainAxisSize: MainAxisSize.min,
                  mainAxisAlignment: MainAxisAlignment.end,
@@ -50,21 +61,6 @@ class CustomAppBar extends AppBar {
                        child: Row(
                          mainAxisSize: MainAxisSize.min,
                          children: <Widget>[
-                           if (splitViewEnabled) ...<Widget>[
-                             IconButton(
-                               icon: Icon(
-                                 expanded ?? false
-                                     ? FeatherIcons.minimize2
-                                     : FeatherIcons.maximize2,
-                                 size: TextDimens.pt20,
-                                 color: Theme.of(context).colorScheme.onSurface,
-                               ),
-                               onPressed: () {
-                                 HapticFeedbackUtils.light();
-                                 onZoomTap?.call();
-                               },
-                             ),
-                           ],
                            BlocBuilder<TipsCubit, TipsState>(
                              builder: (BuildContext context, TipsState state) {
                                if (state.isTipsCompleted(Tips.itemScreen)) {
