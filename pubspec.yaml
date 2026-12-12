@@ -52,7 +52,7 @@ dependencies:
   html: ^0.15.7
   html_unescape: ^2.0.0
   http: ^1.6.0
-  hydrated_bloc: ^11.0.1
+  hydrated_bloc: ^11.0.2
   in_app_review:
     path: components/in_app_review
   intl: ^0.20.3
