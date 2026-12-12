@@ -77,8 +77,10 @@ class ItemMenuSettingsScreen extends StatelessWidget {
                 final ItemMenuAction action = actions[index];
                 return ListTile(
                   key: ValueKey<ItemMenuAction>(action),
-                  contentPadding: const EdgeInsets.symmetric(
-                    horizontal: Dimens.pt16,
+                  // The end padding lives inside the drag handle so the
+                  // handle's touch target reaches the edge of the row.
+                  contentPadding: const EdgeInsetsDirectional.only(
+                    start: Dimens.pt16,
                   ),
                   leading: Icon(action.icon),
                   title: Text(action.description),
@@ -109,8 +111,11 @@ class ItemMenuSettingsScreen extends StatelessWidget {
                             'action': action.description,
                           }),
                           child: Container(
-                            width: Dimens.pt48,
-                            height: Dimens.pt48,
+                            width: Dimens.pt64,
+                            height: double.infinity,
+                            padding: const EdgeInsetsDirectional.only(
+                              end: Dimens.pt16,
+                            ),
                             color: Palette.transparent,
                             alignment: AlignmentDirectional.centerEnd,
                             child: const Icon(Icons.drag_handle),

@@ -399,6 +399,50 @@ void main() {
     );
   });
 
+  testWidgets('handle touch target fills the row end without moving the icon', (
+    WidgetTester tester,
+  ) async {
+    await pumpSettings(tester);
+
+    final Finder row = actionRow(ItemMenuAction.viewProfile);
+    final Finder handle = find.descendant(
+      of: row,
+      matching: find.byType(ReorderableDelayedDragStartListener),
+    );
+    final Rect tileRect = tester.getRect(row);
+    final Rect handleRect = tester.getRect(handle);
+    final Rect switchRect = tester.getRect(
+      actionSwitch(ItemMenuAction.viewProfile),
+    );
+    final Rect dragIconRect = tester.getRect(
+      find.descendant(of: handle, matching: find.byIcon(Icons.drag_handle)),
+    );
+
+    // The target covers everything from the switch to the row's edges.
+    expect(handleRect.left, switchRect.right);
+    expect(handleRect.right, tileRect.right);
+    expect(handleRect.top, tileRect.top);
+    expect(handleRect.bottom, tileRect.bottom);
+    // The icon keeps its inset from the edge and stays vertically centered.
+    expect(tileRect.right - dragIconRect.right, Dimens.pt16);
+    expect(dragIconRect.center.dy, tileRect.center.dy);
+
+    // A press in the margin beside the icon, at the row's corner, still drags.
+    final TestGesture gesture = await tester.startGesture(
+      handleRect.topRight + const Offset(-2, 2),
+    );
+    await tester.pump(kLongPressTimeout + const Duration(milliseconds: 100));
+    for (int step = 0; step < 7; step++) {
+      await gesture.moveBy(const Offset(0, 10));
+      await tester.pump(const Duration(milliseconds: 50));
+    }
+    await gesture.up();
+    await tester.pumpAndSettle();
+
+    expect(cubit.state.itemMenuActions[0], ItemMenuAction.searchOnHackerNews);
+    expect(cubit.state.itemMenuActions[1], ItemMenuAction.viewProfile);
+  });
+
   testWidgets('toggling retains position and reset restores all defaults', (
     WidgetTester tester,
   ) async {
