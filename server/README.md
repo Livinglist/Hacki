@@ -6,7 +6,9 @@ the configured app retries the same request through this service. The existing
 HTML parsers consume the returned HTML; the Firebase and search APIs are unchanged.
 
 The service requires one shared API key and only connects to
-`https://news.ycombinator.com`. It is not a general URL proxy.
+`https://news.ycombinator.com`. It is not a general URL proxy: it serves
+anonymous `GET` and `HEAD` requests for an allowlist of public read pages and
+rejects everything else before contacting Hacker News.
 
 ## Run on a VPS with Docker
 
@@ -580,16 +582,18 @@ the original path, query, and relevant headers. Only anonymous reads are retried
 GET or HEAD requests from the HTML story/comment/favorites clients with no body
 and no `Cookie` or `Authorization` header. Login, voting, replying, and any other
 request carrying the user's HN password or session cookie always go directly to
-Hacker News and never reach the backend. If the backend also fails, Hacki
+Hacker News and never reach the backend; the server rejects such requests as
+well. If the backend also fails, Hacki
 continues its existing error/API fallback flow. The API key is sent only to the
 configured backend, never to Hacker News.
 
 A shared key embedded in a mobile build can be extracted. It gates the service
 but does not prove a request came from an official app. Keep it out of Git, use
 HTTPS, rotate it when needed, and monitor proxy traffic. Changing the key requires
-rebuilding the app with the new value. The app never forwards HN credentials or
-session cookies, but other callers holding the key could, so the server still
-treats such requests as uncacheable (see below).
+rebuilding the app with the new value. Because other callers can obtain the key,
+the server admits only the anonymous public reads the app sends (see below): a
+caller holding the key cannot log in, vote, post, or send HN credentials through
+this server's IP address.
 
 ## HTTP contract and cache
 
@@ -603,30 +607,39 @@ Prepend `/v1/hn` to the original Hacker News path and retain the original query:
 | `GET https://news.ycombinator.com/?p=2` | `GET /v1/hn/?p=2` |
 | `GET https://news.ycombinator.com/item?id=123&p=2` | `GET /v1/hn/item?id=123&p=2` |
 | `GET https://news.ycombinator.com/favorites?id=alice` | `GET /v1/hn/favorites?id=alice` |
-| `POST https://news.ycombinator.com/login` | `POST /v1/hn/login` with the same form body |
 
-GET, HEAD, POST, PUT, PATCH, DELETE, and OPTIONS are supported. CONNECT and TRACE
-are rejected. There is no caller-supplied upstream host. The server forwards the
-method, path, query, request body, and relevant headers, and returns the upstream
-body, status, and relevant headers. It strips the backend key and hop-by-hop
-headers before forwarding. It does not follow upstream redirects; HN `Location`
-and `Set-Cookie` headers remain available to the app's existing form logic.
+Only anonymous public reads are admitted. Anything else is rejected without
+contacting Hacker News:
 
-Request bodies are limited to 1 MiB and upstream response bodies to 8 MiB.
-Oversized requests receive HTTP 413; an oversized upstream response receives
-HTTP 502. Upstream requests have a 30-second timeout. Transport failures receive
-HTTP 502 or 504; stale fallback applies specifically to HN rate-limit statuses.
+| Request | Response |
+| --- | --- |
+| A method other than `GET` or `HEAD` | HTTP 405 with `Allow: GET, HEAD` |
+| A path outside the table below, such as `/login`, `/vote`, or `/comment` | HTTP 404 |
+| A query parameter the path does not list | HTTP 400 |
+| A `Cookie` or `Authorization` header, or a request body | HTTP 400 |
 
-For example, a form request (use your own HN credentials):
+| Hacker News path | Accepted query parameters |
+| --- | --- |
+| `/`, `/news`, `/best`, `/ask`, `/show`, `/jobs`, `/active`, `/classic`, `/asknew`, `/shownew` | `p` |
+| `/newest`, `/newcomments`, `/bestcomments` | `p`, `n`, `next` |
+| `/item` | `id`, `p` |
+| `/user`, `/threads`, `/submitted` | `id`, `p`, `n`, `next` |
+| `/favorites` | `id`, `p`, `comments` |
+| `/from` | `site`, `p`, `n`, `next` |
+| `/front`, `/past` | `day`, `p` |
 
-```sh
-curl -i -H "X-API-Key: $HACKI_API_KEY" \
-  --data-urlencode 'acct=your-hn-username' \
-  --data-urlencode 'pw=your-hn-password' \
-  'https://hacki-api.example.com/v1/hn/login'
-```
+To proxy another page, add it to `allowedQueries` in
+`internal/proxy/proxy.go`. There is no caller-supplied upstream host. The server
+forwards the method, decoded path, query, and relevant headers, and returns the
+upstream body, status, and relevant headers. It strips the backend key and
+hop-by-hop headers before forwarding. It does not follow upstream redirects.
 
-The cache applies to HTTP 200 anonymous GETs for public read pages, including
+Upstream response bodies are limited to 8 MiB; an oversized upstream response
+receives HTTP 502. Upstream requests have a 30-second timeout. Transport
+failures receive HTTP 502 or 504; stale fallback applies specifically to HN
+rate-limit statuses.
+
+The cache applies to HTTP 200 responses to admitted GETs, including
 story lists, items/comments, user profiles, and public favorites. It includes
 the path and complete query in each cache key, so pages/items do not collide.
 It also varies entries by `Accept`, `Accept-Encoding`, `Accept-Language`, and
@@ -642,15 +655,15 @@ or otherwise cannot safely be shared still receive independent fetches.
 * If that request gets HTTP 403, 429, or 503, the latest saved entry is returned,
   even when older than the TTL. Serving it does not reset its age.
 * Without a saved entry, the upstream rate-limit response is returned unchanged.
-* Rate-limit/error responses and non-GET requests are never cached. Requests
-  carrying cookies or upstream authorization, action URLs such as voting, and
-  responses with `Set-Cookie`, `no-store`, or `no-cache` bypass the shared cache.
+* Rate-limit/error responses and HEAD requests are never cached. Conditional,
+  `Range`, and `no-cache` requests, and responses with `Set-Cookie`, `no-store`,
+  or `no-cache` bypass the shared cache.
 
 HN marks even anonymous public pages `Cache-Control: private; max-age=0`. This
 application-level snapshot cache deliberately uses the configured TTL for its
 strictly allowlisted anonymous public reads despite that header. Cookie-bearing,
-authenticated, and sensitive or unrecognized query requests bypass it so those
-responses are never shared between users.
+authenticated, and sensitive or unrecognized query requests are rejected, so
+such responses are never fetched or shared between users.
 
 The TTL is a freshness threshold, not a deletion deadline: stale entries remain
 available across process restarts for rate-limit fallback. Monitor disk usage
