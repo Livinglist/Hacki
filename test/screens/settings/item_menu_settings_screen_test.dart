@@ -355,10 +355,15 @@ void main() {
     await pumpSettings(tester);
 
     final Finder row = actionRow(ItemMenuAction.viewProfile);
-    final Finder handle = find.descendant(
-      of: row,
-      matching: find.byType(ReorderableDelayedDragStartListener),
-    );
+    final Finder handle = find
+        .ancestor(
+          of: find.descendant(
+            of: row,
+            matching: find.byIcon(Icons.drag_handle),
+          ),
+          matching: find.byType(Container),
+        )
+        .first;
     final Rect tileRect = tester.getRect(row);
     final Rect leadingRect = tester.getRect(
       find.descendant(
@@ -399,38 +404,8 @@ void main() {
     );
   });
 
-  testWidgets('handle touch target fills the row end without moving the icon', (
-    WidgetTester tester,
-  ) async {
-    await pumpSettings(tester);
-
-    final Finder row = actionRow(ItemMenuAction.viewProfile);
-    final Finder handle = find.descendant(
-      of: row,
-      matching: find.byType(ReorderableDelayedDragStartListener),
-    );
-    final Rect tileRect = tester.getRect(row);
-    final Rect handleRect = tester.getRect(handle);
-    final Rect switchRect = tester.getRect(
-      actionSwitch(ItemMenuAction.viewProfile),
-    );
-    final Rect dragIconRect = tester.getRect(
-      find.descendant(of: handle, matching: find.byIcon(Icons.drag_handle)),
-    );
-
-    // The target covers everything from the switch to the row's edges.
-    expect(handleRect.left, switchRect.right);
-    expect(handleRect.right, tileRect.right);
-    expect(handleRect.top, tileRect.top);
-    expect(handleRect.bottom, tileRect.bottom);
-    // The icon keeps its inset from the edge and stays vertically centered.
-    expect(tileRect.right - dragIconRect.right, Dimens.pt16);
-    expect(dragIconRect.center.dy, tileRect.center.dy);
-
-    // A press in the margin beside the icon, at the row's corner, still drags.
-    final TestGesture gesture = await tester.startGesture(
-      handleRect.topRight + const Offset(-2, 2),
-    );
+  Future<void> longPressDrag(WidgetTester tester, Offset start) async {
+    final TestGesture gesture = await tester.startGesture(start);
     await tester.pump(kLongPressTimeout + const Duration(milliseconds: 100));
     for (int step = 0; step < 7; step++) {
       await gesture.moveBy(const Offset(0, 10));
@@ -438,9 +413,64 @@ void main() {
     }
     await gesture.up();
     await tester.pumpAndSettle();
+  }
 
-    expect(cubit.state.itemMenuActions[0], ItemMenuAction.searchOnHackerNews);
-    expect(cubit.state.itemMenuActions[1], ItemMenuAction.viewProfile);
+  testWidgets('long pressing anywhere on a row starts dragging it', (
+    WidgetTester tester,
+  ) async {
+    await pumpSettings(tester);
+
+    final Finder row = actionRow(ItemMenuAction.viewProfile);
+    final Rect tileRect = tester.getRect(row);
+    final Map<String, Offset> starts = <String, Offset>{
+      'title': tester.getCenter(find.text('View Profile')),
+      'leading icon': tester.getCenter(
+        find.descendant(
+          of: row,
+          matching: find.byIcon(ItemMenuAction.viewProfile.icon),
+        ),
+      ),
+      'switch': tester.getCenter(actionSwitch(ItemMenuAction.viewProfile)),
+      'start corner': tileRect.topLeft + const Offset(2, 2),
+      'end corner': tileRect.bottomRight - const Offset(2, 2),
+    };
+
+    for (final MapEntry<String, Offset> start in starts.entries) {
+      cubit.resetItemMenuActions();
+      await tester.pumpAndSettle();
+      expect(cubit.state.itemMenuActions[0], ItemMenuAction.viewProfile);
+
+      await longPressDrag(tester, start.value);
+
+      expect(cubit.state.itemMenuActions.take(2), <ItemMenuAction>[
+        ItemMenuAction.searchOnHackerNews,
+        ItemMenuAction.viewProfile,
+      ], reason: 'dragging from the ${start.key}');
+      expect(
+        cubit.state.enabledItemMenuActions,
+        unorderedEquals(ItemMenuAction.values),
+        reason: 'dragging from the ${start.key} must not toggle the action',
+      );
+    }
+  });
+
+  testWidgets('swiping a row scrolls the list instead of reordering', (
+    WidgetTester tester,
+  ) async {
+    await pumpSettings(tester, size: const Size(390, 400));
+
+    await tester.drag(find.text('View Profile'), const Offset(0, -120));
+    await tester.pumpAndSettle();
+
+    final Finder scrollable = find.descendant(
+      of: find.byType(ReorderableListView),
+      matching: find.byType(Scrollable),
+    );
+    expect(
+      tester.state<ScrollableState>(scrollable).position.pixels,
+      greaterThan(0),
+    );
+    expect(cubit.state.itemMenuActions, ItemMenuAction.values);
   });
 
   testWidgets('toggling retains position and reset restores all defaults', (
