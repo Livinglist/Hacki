@@ -119,11 +119,13 @@ Comment _comment(
       isHiddenByUser: hiddenByUser,
     );
 
-Story _story({int id = 100}) => Story.fromJson(<String, dynamic>{
-  'id': id,
-  'title': 'Story',
-  'kids': const <int>[1],
-});
+Story _story({int id = 100, String text = ''}) =>
+    Story.fromJson(<String, dynamic>{
+      'id': id,
+      'title': 'Story',
+      'text': text,
+      'kids': const <int>[1],
+    });
 
 Future<void> _waitFor(bool Function() condition) async {
   final Stopwatch stopwatch = Stopwatch()..start();
@@ -657,6 +659,101 @@ void main() {
       await replies.close();
     },
   );
+
+  test('root story text shares the two-request queue with replies', () async {
+    const String body = 'An Ask HN story body.';
+    final CommentsCubit cubit = build(item: _story(text: body));
+    load(cubit, <Comment>[_comment(1), _comment(2)]);
+    await _waitFor(() => service.requests.length == 2);
+    expect(service.requests.first.id, 100);
+    expect(service.requests.first.source, body);
+    expect(service.requests.last.id, 1);
+    service.requests.first.response.complete('Translated story body');
+    await _waitFor(() => service.requests.length == 3);
+    expect(service.requests.last.id, 2);
+  });
+
+  test(
+    'manual show translates uncached story text and reuses its result',
+    () async {
+      const String body = 'A story body shown only after the action.';
+      preferences = preferences.copyWithPreference(
+        const ShowTranslationsAutomaticallyPreference(val: false),
+      );
+      final CommentsCubit cubit = build(item: _story(text: body));
+      load(cubit, <Comment>[_comment(1)]);
+      await _waitFor(() => translation.state.available);
+      expect(service.requests, isEmpty);
+      translation.toggle();
+      await _waitFor(() => service.requests.length == 2);
+      expect(service.requests.first.id, 100);
+      expect(service.requests.first.source, body);
+      service.requests.first.response.complete('Translated story body');
+      service.requests.last.response.complete('Translated reply');
+      await _waitFor(() => translation.state.pendingCount == 0);
+      translation
+        ..toggle()
+        ..toggle();
+      await Future<void>.delayed(Duration.zero);
+      expect(service.requests, hasLength(2));
+      expect(
+        translation.state.translationFor(commentId: 100, source: body),
+        'Translated story body',
+      );
+    },
+  );
+
+  test('a fetched story body translates before lazy replies finish', () async {
+    const String body = 'A story fetched after opening the thread.';
+    final StreamController<Comment> replies = StreamController<Comment>();
+    when(
+      () => repository.fetchItem(id: 100),
+    ).thenAnswer((_) async => _story(text: body));
+    when(
+      () => repository.fetchCommentsStream(
+        ids: any(named: 'ids'),
+        getFromCache: any(named: 'getFromCache'),
+      ),
+    ).thenAnswer((_) => replies.stream);
+    final CommentsCubit cubit = build(
+      mode: FetchMode.lazy,
+      offlineReading: false,
+    );
+    await cubit.init();
+    expect(cubit.state.item.text, body);
+    await _waitFor(() => service.requests.isNotEmpty);
+    expect(service.requests.single.source, body);
+    await replies.close();
+  });
+
+  test('refresh translates edits even with the same reply count', () async {
+    when(
+      () => repository.fetchItem(id: 100),
+    ).thenAnswer((_) async => _story(text: 'Refreshed story body.'));
+    final CommentsCubit cubit = build(
+      item: _story(text: 'Original story body.'),
+      mode: FetchMode.lazy,
+      offlineReading: false,
+    );
+    await _waitFor(() => service.requests.length == 1);
+    service.requests.first.response.complete('Original translation');
+    await _waitFor(() => translation.state.pendingCount == 0);
+    await cubit.refresh(onError: null);
+    await _waitFor(() => service.requests.length == 2);
+    expect(cubit.state.item.text, 'Refreshed story body.');
+    expect(service.requests.last.id, 100);
+    expect(service.requests.last.source, 'Refreshed story body.');
+  });
+
+  test('a title-only root story never requests title translation', () async {
+    final CommentsCubit cubit = build(item: _story());
+    await _waitFor(() => translation.state.available);
+    expect(service.requests, isEmpty);
+    load(cubit, <Comment>[_comment(1)]);
+    await _waitFor(() => service.requests.length == 1);
+    expect(service.requests.single.id, 1);
+    expect(service.requests.single.source, 'Comment 1');
+  });
 
   test('editing the root comment triggers a fresh translation', () async {
     final CommentsCubit cubit = build(item: _comment(100));

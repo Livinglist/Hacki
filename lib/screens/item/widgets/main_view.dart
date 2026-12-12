@@ -566,13 +566,15 @@ class _ParentItemSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final Item item = state.item;
     return Semantics(
-      label: 'Posted by {author} {time}, {title}. {text}'
-          .i18nWith(<String, Object>{
-            'author': item.by,
-            'time': item.timeAgo,
-            'title': item.title,
-            'text': item is Comment ? '' : item.text,
-          }),
+      label: 'Posted by {author} {time}, {title}. {text}'.i18nWith(
+        <String, Object>{
+          'author': item.by,
+          'time': item.timeAgo,
+          'title': item.title,
+          // ItemText announces the body in the displayed language.
+          'text': '',
+        },
+      ),
       child: Column(
         children: <Widget>[
           if (!splitViewEnabled)
@@ -729,7 +731,7 @@ class _ParentItemSection extends StatelessWidget {
                                   child: ItemText(
                                     item: item,
                                     translate:
-                                        item is Comment && !item.isPending,
+                                        item is! Comment || !item.isPending,
                                     textScaler: MediaQuery.of(
                                       context,
                                     ).textScaler,

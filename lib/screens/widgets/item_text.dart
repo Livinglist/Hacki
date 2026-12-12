@@ -19,7 +19,7 @@ class ItemText extends StatelessWidget {
 
   final Item item;
 
-  /// Opt in only for comment bodies in the current thread.
+  /// Opt in for the root body and replies in the current thread.
   final bool translate;
   final TextScaler textScaler;
   final bool selectable;

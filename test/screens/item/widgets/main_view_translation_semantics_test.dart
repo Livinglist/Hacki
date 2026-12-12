@@ -9,6 +9,7 @@ import 'package:hacki/cubits/cubits.dart';
 import 'package:hacki/l10n/l10n.dart';
 import 'package:hacki/models/models.dart';
 import 'package:hacki/screens/item/widgets/widgets.dart';
+import 'package:hacki/screens/widgets/widgets.dart' show LinkifyElement;
 import 'package:hacki/services/services.dart';
 import 'package:hacki/utils/utils.dart';
 import 'package:logger/logger.dart';
@@ -59,22 +60,33 @@ void main() {
     await locator.reset();
   });
 
-  for (final bool tablet in <bool>[false, true]) {
-    testWidgets('root comment semantics follow translation and edits on '
+  void testRootTranslation({required bool tablet, required bool story}) {
+    final String kind = story ? 'story' : 'comment';
+    testWidgets('root $kind body and semantics follow translation and edits on '
         '${tablet ? 'tablet' : 'phone'}', (WidgetTester tester) async {
       L10n.reset();
       addTearDown(L10n.reset);
-      const String originalBody = 'Unique English root comment body.';
-      const String translatedBody = 'Corps unique du commentaire racine.';
-      final BuildableComment root = BuildableComment.fromComment(
-        Comment.fromJson(const <String, dynamic>{
+      const String title = 'Ask HN: What are you working on?';
+      const String originalBody = 'Unique English root body.';
+      const String translatedBody = 'Texte unique en français.';
+      Item rootWithBody(String body) {
+        final Map<String, dynamic> json = <String, dynamic>{
           'id': 1,
           'by': 'alice',
-          'text': originalBody,
+          'text': body,
           'time': 1700000000,
-        }),
-        elements: LinkifierUtils.linkify(originalBody),
-      );
+          if (story) 'title': title,
+        };
+        final List<LinkifyElement> elements = LinkifierUtils.linkify(body);
+        return story
+            ? BuildableStory.fromStory(Story.fromJson(json), elements: elements)
+            : BuildableComment.fromComment(
+                Comment.fromJson(json),
+                elements: elements,
+              );
+      }
+
+      final Item root = rootWithBody(originalBody);
       final _MockCommentsCubit comments = _MockCommentsCubit();
       final CommentsState initialComments = CommentsState.init(
         item: root,
@@ -148,25 +160,24 @@ void main() {
         await tester.pumpAndSettle();
         expect(translatedSemantics, findsWidgets);
         expect(originalSemantics, findsNothing);
+        expect(find.text(translatedBody), findsOneWidget);
+        if (story) expect(find.text(title), findsOneWidget);
         expect(find.bySemanticsLabel(RegExp('Posted by alice')), findsWidgets);
 
         translation.toggle();
         await tester.pumpAndSettle();
         expect(originalSemantics, findsWidgets);
         expect(translatedSemantics, findsNothing);
+        expect(find.text(originalBody), findsOneWidget);
         expect(root.text, originalBody);
 
-        const String editedBody = 'Edited English root comment body.';
-        final BuildableComment editedRoot = BuildableComment.fromComment(
-          Comment.fromJson(const <String, dynamic>{
-            'id': 1,
-            'by': 'alice',
-            'text': editedBody,
-            'time': 1700000000,
-          }),
-          elements: LinkifierUtils.linkify(editedBody),
+        translation.toggle();
+        await tester.pumpAndSettle();
+        expect(find.text(translatedBody), findsOneWidget);
+        const String editedBody = 'Edited English root body.';
+        commentStates.add(
+          initialComments.copyWith(item: rootWithBody(editedBody)),
         );
-        commentStates.add(initialComments.copyWith(item: editedRoot));
         await tester.pumpAndSettle();
         expect(
           find.bySemanticsLabel(RegExp(RegExp.escape(editedBody))),
@@ -183,5 +194,10 @@ void main() {
         await translation.close();
       }
     });
+  }
+
+  for (final bool tablet in <bool>[false, true]) {
+    testRootTranslation(tablet: tablet, story: false);
+    testRootTranslation(tablet: tablet, story: true);
   }
 }
