@@ -34,12 +34,16 @@ void main() {
     await locator.reset();
   });
 
-  Future<void> pumpSetting(WidgetTester tester) async {
+  Future<void> pumpSetting(WidgetTester tester, {bool grouped = false}) async {
     await tester.pumpWidget(
       BlocProvider<PreferenceCubit>.value(
         value: preferences,
-        child: const MaterialApp(
-          home: Scaffold(body: TranslationLanguageSettings()),
+        child: MaterialApp(
+          home: Scaffold(
+            body: grouped
+                ? const TranslationSettings()
+                : const TranslationLanguageSettings(),
+          ),
         ),
       ),
     );
@@ -118,6 +122,41 @@ void main() {
       await Future<void>.delayed(Duration.zero);
     });
     expect(prefs.getString(const TranslationLanguagePreference().key), isEmpty);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('automatic display persists independently of the target', (
+    WidgetTester tester,
+  ) async {
+    await pumpSetting(tester, grouped: true);
+    final Finder automatic = find.byKey(
+      const ValueKey<String>('showTranslationsAutomaticallyPreference'),
+    );
+    expect(find.text('Translation'), findsOneWidget);
+    expect(automatic, findsOneWidget);
+    expect(tester.widget<SwitchListTile>(automatic).value, isTrue);
+    expect(preferences.state.translationLanguageCode, isEmpty);
+
+    await tester.tap(automatic);
+    await tester.pumpAndSettle();
+    expect(preferences.state.shouldShowTranslationsAutomatically, isFalse);
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    await tester.runAsync(() async {
+      await Future<void>.delayed(Duration.zero);
+    });
+    expect(
+      prefs.getBool(const ShowTranslationsAutomaticallyPreference().key),
+      isFalse,
+    );
+
+    await selectTarget(tester, 'Français');
+    expect(preferences.state.translationLanguageCode, 'fr');
+    expect(tester.widget<SwitchListTile>(automatic).value, isFalse);
+
+    await tester.tap(automatic);
+    await tester.pumpAndSettle();
+    expect(preferences.state.shouldShowTranslationsAutomatically, isTrue);
+    expect(preferences.state.translationLanguageCode, 'fr');
     expect(tester.takeException(), isNull);
   });
 

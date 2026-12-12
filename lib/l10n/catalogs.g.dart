@@ -384,7 +384,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Show Preview Image': 'Vorschaubild anzeigen',
     'Show Rich Story Tile': 'Erweiterte Artikelkachel anzeigen',
     'Show Shared from Hacki Banner': 'Banner „Geteilt mit Hacki“ anzeigen',
+    'Show Translations Automatically': 'Übersetzungen automatisch anzeigen',
     'Show URL': 'URL anzeigen',
+    'Show translated comments when opening a thread.':
+        'Übersetzte Kommentare beim Öffnen eines Threads anzeigen.',
     'Show translation': 'Übersetzung anzeigen',
     'Skip Buttons': 'Sprungtasten',
     'Skip over Collapsed Comments': 'Eingeklappte Kommentare überspringen',
@@ -491,6 +494,7 @@ translationCatalogs = <String, Map<String, String>>{
             'download.':
         'Kommentare auf dem Gerät übersetzen. Sprachmodelle müssen '
         'möglicherweise heruntergeladen werden.',
+    'Translation': 'Übersetzung',
     'Translation Language': 'Übersetzungssprache',
     'Translation is not available on this device.':
         'Übersetzung ist auf diesem Gerät nicht verfügbar.',
@@ -1133,7 +1137,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Show Preview Image': 'Show Preview Image',
     'Show Rich Story Tile': 'Show Rich Story Tile',
     'Show Shared from Hacki Banner': 'Show Shared from Hacki Banner',
+    'Show Translations Automatically': 'Show Translations Automatically',
     'Show URL': 'Show URL',
+    'Show translated comments when opening a thread.':
+        'Show translated comments when opening a thread.',
     'Show translation': 'Show translation',
     'Skip Buttons': 'Skip Buttons',
     'Skip over Collapsed Comments': 'Skip over Collapsed Comments',
@@ -1229,6 +1236,7 @@ translationCatalogs = <String, Map<String, String>>{
             'download.':
         'Translate comments on device. Language models may need to '
         'download.',
+    'Translation': 'Translation',
     'Translation Language': 'Translation Language',
     'Translation is not available on this device.':
         'Translation is not available on this device.',
@@ -1857,7 +1865,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Show Preview Image': 'Mostrar imagen de vista previa',
     'Show Rich Story Tile': 'Mostrar vista enriquecida de historias',
     'Show Shared from Hacki Banner': 'Mostrar banner «Compartido desde Hacki»',
+    'Show Translations Automatically': 'Mostrar traducciones automáticamente',
     'Show URL': 'Mostrar URL',
+    'Show translated comments when opening a thread.':
+        'Mostrar los comentarios traducidos al abrir un hilo.',
     'Show translation': 'Mostrar traducción',
     'Skip Buttons': 'Botones de salto',
     'Skip over Collapsed Comments': 'Omitir comentarios contraídos',
@@ -1957,6 +1968,7 @@ translationCatalogs = <String, Map<String, String>>{
             'download.':
         'Traduce los comentarios en el dispositivo. Puede ser '
         'necesario descargar modelos de idiomas.',
+    'Translation': 'Traducción',
     'Translation Language': 'Idioma de traducción',
     'Translation is not available on this device.':
         'La traducción no está disponible en este dispositivo.',
@@ -2612,7 +2624,12 @@ translationCatalogs = <String, Map<String, String>>{
     'Show Rich Story Tile': 'Afficher les publications enrichies',
     'Show Shared from Hacki Banner':
         'Afficher la bannière « Partagé depuis Hacki »',
+    'Show Translations Automatically':
+        'Afficher les traductions automatiquement',
     'Show URL': 'Afficher l’URL',
+    'Show translated comments when opening a thread.':
+        'Afficher les commentaires traduits à l’ouverture d’une '
+        'discussion.',
     'Show translation': 'Afficher la traduction',
     'Skip Buttons': 'Boutons de saut',
     'Skip over Collapsed Comments': 'Ignorer les commentaires repliés',
@@ -2714,6 +2731,7 @@ translationCatalogs = <String, Map<String, String>>{
             'download.':
         'Traduisez les commentaires sur l’appareil. Le '
         'téléchargement de modèles de langue peut être nécessaire.',
+    'Translation': 'Traduction',
     'Translation Language': 'Langue de traduction',
     'Translation is not available on this device.':
         'La traduction n’est pas disponible sur cet appareil.',
@@ -3360,7 +3378,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Show Preview Image': 'पूर्वावलोकन तस्वीर दिखाएँ',
     'Show Rich Story Tile': 'विस्तृत लेख टाइल दिखाएँ',
     'Show Shared from Hacki Banner': 'Hacki से साझा किया गया बैनर दिखाएँ',
+    'Show Translations Automatically': 'अनुवाद अपने आप दिखाएँ',
     'Show URL': 'URL दिखाएँ',
+    'Show translated comments when opening a thread.':
+        'थ्रेड खोलते समय अनुवाद की गई टिप्पणियाँ दिखाएँ।',
     'Show translation': 'अनुवाद दिखाएँ',
     'Skip Buttons': 'आगे-पीछे जाने के बटन',
     'Skip over Collapsed Comments': 'समेटी गई टिप्पणियाँ छोड़ें',
@@ -3456,6 +3477,7 @@ translationCatalogs = <String, Map<String, String>>{
             'download.':
         'टिप्पणियों का अनुवाद डिवाइस पर करें। भाषा मॉडल डाउनलोड '
         'करने पड़ सकते हैं।',
+    'Translation': 'अनुवाद',
     'Translation Language': 'अनुवाद की भाषा',
     'Translation is not available on this device.':
         'इस डिवाइस पर अनुवाद उपलब्ध नहीं है।',
@@ -4057,7 +4079,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Show Preview Image': 'プレビュー画像を表示',
     'Show Rich Story Tile': 'リッチな記事タイルを表示',
     'Show Shared from Hacki Banner': '「Hacki から共有」バナーを表示',
+    'Show Translations Automatically': '翻訳を自動表示',
     'Show URL': 'URL を表示',
+    'Show translated comments when opening a thread.':
+        'スレッドを開いたときに翻訳されたコメントを表示します。',
     'Show translation': '翻訳を表示',
     'Skip Buttons': '移動ボタン',
     'Skip over Collapsed Comments': '折りたたんだコメントをスキップ',
@@ -4137,6 +4162,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Translate comments on device. Language models may need to '
             'download.':
         '端末上でコメントを翻訳します。言語モデルのダウンロードが必要な場合があります。',
+    'Translation': '翻訳',
     'Translation Language': '翻訳先の言語',
     'Translation is not available on this device.': 'この端末では翻訳を利用できません。',
     'Translation unavailable. Showing original text.':
@@ -4701,7 +4727,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Show Preview Image': '미리 보기 이미지 표시',
     'Show Rich Story Tile': '확장 게시글 타일 표시',
     'Show Shared from Hacki Banner': 'Hacki 공유 배너 표시',
+    'Show Translations Automatically': '번역 자동 표시',
     'Show URL': 'URL 표시',
+    'Show translated comments when opening a thread.':
+        '스레드를 열 때 번역된 댓글을 표시합니다.',
     'Show translation': '번역 표시',
     'Skip Buttons': '댓글 이동 버튼',
     'Skip over Collapsed Comments': '접힌 댓글 건너뛰기',
@@ -4785,6 +4814,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Translate comments on device. Language models may need to '
             'download.':
         '기기에서 댓글을 번역합니다. 언어 모델을 다운로드해야 할 수 있습니다.',
+    'Translation': '번역',
     'Translation Language': '번역 언어',
     'Translation is not available on this device.': '이 기기에서는 번역을 사용할 수 없습니다.',
     'Translation unavailable. Showing original text.':
@@ -5388,7 +5418,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Show Preview Image': 'Mostrar imagem de prévia',
     'Show Rich Story Tile': 'Mostrar cartão detalhado da publicação',
     'Show Shared from Hacki Banner': 'Mostrar faixa Compartilhado pelo Hacki',
+    'Show Translations Automatically': 'Mostrar traduções automaticamente',
     'Show URL': 'Mostrar URL',
+    'Show translated comments when opening a thread.':
+        'Mostrar comentários traduzidos ao abrir uma discussão.',
     'Show translation': 'Mostrar tradução',
     'Skip Buttons': 'Botões de navegação entre comentários',
     'Skip over Collapsed Comments': 'Pular comentários recolhidos',
@@ -5489,6 +5522,7 @@ translationCatalogs = <String, Map<String, String>>{
             'download.':
         'Traduza comentários no dispositivo. Pode ser necessário '
         'baixar modelos de idioma.',
+    'Translation': 'Tradução',
     'Translation Language': 'Idioma da tradução',
     'Translation is not available on this device.':
         'A tradução não está disponível neste dispositivo.',
@@ -6092,7 +6126,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Show Preview Image': '显示预览图片',
     'Show Rich Story Tile': '显示丰富文章卡片',
     'Show Shared from Hacki Banner': '显示“分享自 Hacki”横幅',
+    'Show Translations Automatically': '自动显示翻译',
     'Show URL': '显示网址',
+    'Show translated comments when opening a thread.': '打开讨论串时显示已翻译的评论。',
     'Show translation': '显示翻译',
     'Skip Buttons': '跳转按钮',
     'Skip over Collapsed Comments': '跳过已折叠的评论',
@@ -6169,6 +6205,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Translate comments on device. Language models may need to '
             'download.':
         '在设备上翻译评论。可能需要下载语言模型。',
+    'Translation': '翻译',
     'Translation Language': '翻译目标语言',
     'Translation is not available on this device.': '此设备不支持翻译。',
     'Translation unavailable. Showing original text.': '翻译不可用，正在显示原文。',
@@ -6712,7 +6749,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Show Preview Image': '顯示預覽圖片',
     'Show Rich Story Tile': '顯示圖文文章卡片',
     'Show Shared from Hacki Banner': '顯示「分享自 Hacki」橫幅',
+    'Show Translations Automatically': '自動顯示翻譯',
     'Show URL': '顯示網址',
+    'Show translated comments when opening a thread.': '開啟討論串時顯示已翻譯的留言。',
     'Show translation': '顯示翻譯',
     'Skip Buttons': '跳轉按鈕',
     'Skip over Collapsed Comments': '跳過已收合的留言',
@@ -6789,6 +6828,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Translate comments on device. Language models may need to '
             'download.':
         '在裝置上翻譯留言。可能需要下載語言模型。',
+    'Translation': '翻譯',
     'Translation Language': '翻譯目標語言',
     'Translation is not available on this device.': '此裝置不支援翻譯。',
     'Translation unavailable. Showing original text.': '無法翻譯，正在顯示原文。',

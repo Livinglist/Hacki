@@ -97,18 +97,13 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
       _translationSubscription = _translationCubit.stream.listen(
         _onTranslationStateChanged,
       );
-      _translationPreferenceSubscription = _preferenceCubit.stream
-          .map((PreferenceState state) => state.translationLanguageCode)
-          .distinct()
-          .listen(_translationCubit.setTargetLanguage);
+      _translationPreferenceSubscription = _preferenceCubit.stream.listen(
+        _onTranslationPreferencesChanged,
+      );
       _translationBlocklistSubscription = _blocklistCubit?.stream.listen(
         (_) => _queueCommentTranslations(),
       );
-      unawaited(
-        _translationCubit.initialize(
-          targetLanguage: _preferenceCubit.state.translationLanguageCode,
-        ),
-      );
+      _onTranslationPreferencesChanged(_preferenceCubit.state);
       _queueCommentTranslations();
     }
   }
@@ -130,7 +125,7 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
   final TranslationCubit? _translationCubit;
   final BlocklistCubit? _blocklistCubit;
   StreamSubscription<TranslationState>? _translationSubscription;
-  StreamSubscription<String>? _translationPreferenceSubscription;
+  StreamSubscription<PreferenceState>? _translationPreferenceSubscription;
   StreamSubscription<BlocklistState>? _translationBlocklistSubscription;
   TranslationState? _lastTranslationState;
   final Map<int, Comment> _translationQueue = <int, Comment>{};
@@ -138,6 +133,8 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
   final Set<(int, String, String)> _activeTranslations =
       <(int, String, String)>{};
   bool _isTranslationClosing = false;
+  bool _translationPreferencesReady = false;
+  String? _translationPreferenceLanguage;
   bool _areTranslationsPaused = false;
   bool _translationRepliesBelongToRoot = true;
   final CommentCache _commentCache;
@@ -286,6 +283,32 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
     }
   }
 
+  void _onTranslationPreferencesChanged(PreferenceState preferences) {
+    if (isClosed ||
+        _isTranslationClosing ||
+        _translationCubit == null ||
+        _translationCubit.isClosed) {
+      return;
+    }
+    if (!_translationPreferencesReady) {
+      // Preferences load individual booleans before the target language. Wait
+      // for the complete saved snapshot instead of applying transient defaults.
+      if (preferences.status != Status.success) return;
+      _translationPreferencesReady = true;
+      _translationPreferenceLanguage = preferences.translationLanguageCode;
+      unawaited(
+        _translationCubit.initialize(
+          targetLanguage: preferences.translationLanguageCode,
+          initiallyEnabled: preferences.shouldShowTranslationsAutomatically,
+        ),
+      );
+    } else if (_translationPreferenceLanguage !=
+        preferences.translationLanguageCode) {
+      _translationPreferenceLanguage = preferences.translationLanguageCode;
+      _translationCubit.setTargetLanguage(preferences.translationLanguageCode);
+    }
+  }
+
   void _onTranslationStateChanged(TranslationState current) {
     final TranslationState? previous = _lastTranslationState;
     _lastTranslationState = current;
@@ -303,6 +326,7 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
   bool get _canTranslateComments =>
       !isClosed &&
       !_isTranslationClosing &&
+      _translationPreferencesReady &&
       !_areTranslationsPaused &&
       _translationCubit != null &&
       !_translationCubit.isClosed &&

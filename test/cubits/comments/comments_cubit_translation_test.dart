@@ -39,9 +39,14 @@ typedef _Request = ({
 class _TranslationService implements TranslationService {
   final List<_Request> requests = <_Request>[];
   bool available = true;
+  int availabilityRequests = 0;
+  Future<bool>? availability;
 
   @override
-  Future<bool> isAvailable() async => available;
+  Future<bool> isAvailable() {
+    availabilityRequests++;
+    return availability ?? Future<bool>.value(available);
+  }
 
   @override
   Future<String> translate({
@@ -166,6 +171,13 @@ void main() {
     preferenceChanges.add(preferences);
   }
 
+  void setAutomatic(bool automatic) {
+    preferences = preferences.copyWithPreference(
+      ShowTranslationsAutomaticallyPreference(val: automatic),
+    );
+    preferenceChanges.add(preferences);
+  }
+
   setUp(() {
     locator.registerSingleton<Logger>(MockLogger());
     cubits = <CommentsCubit>[];
@@ -178,7 +190,8 @@ void main() {
         )
         .copyWithPreference(
           const PersistCollapseStateAcrossSessions(val: false),
-        );
+        )
+        .copyWith(status: Status.success);
     preferenceChanges = StreamController<PreferenceState>.broadcast();
     preferenceCubit = _Preferences();
     when(() => preferenceCubit.state).thenAnswer((_) => preferences);
@@ -212,6 +225,124 @@ void main() {
     await lifecycle.close();
     await locator.reset();
   });
+
+  test(
+    'manual entry waits for the complete saved preference snapshot',
+    () async {
+      preferences = preferences
+          .copyWith(status: Status.inProgress)
+          .copyWithPreference(const TranslationLanguagePreference());
+      final CommentsCubit cubit = build(item: _comment(100));
+      load(cubit, <Comment>[_comment(1)]);
+      await Future<void>.delayed(Duration.zero);
+      expect(service.availabilityRequests, 0);
+      expect(translation.state.configured, isFalse);
+      setAutomatic(false);
+      setLanguage('es');
+      await Future<void>.delayed(Duration.zero);
+      expect(service.availabilityRequests, 0);
+      expect(service.requests, isEmpty);
+      preferences = preferences.copyWith(status: Status.success);
+      preferenceChanges.add(preferences);
+      await _waitFor(() => translation.state.available);
+      expect(translation.state.targetLanguage, 'es');
+      expect(translation.state.enabled, isFalse);
+      expect(service.requests, isEmpty);
+      translation.toggle();
+      await _waitFor(() => service.requests.length == 2);
+      expect(service.requests.map((_Request request) => request.id), <int>[
+        100,
+        1,
+      ]);
+    },
+  );
+
+  test(
+    'availability and later Auto changes cannot bypass manual entry',
+    () async {
+      final Completer<bool> availability = Completer<bool>();
+      service.availability = availability.future;
+      preferences = preferences.copyWithPreference(
+        const ShowTranslationsAutomaticallyPreference(val: false),
+      );
+      build(item: _comment(100));
+      setLanguage('fr');
+      setAutomatic(true);
+      await Future<void>.delayed(Duration.zero);
+      availability.complete(true);
+      await _waitFor(() => translation.state.available);
+      expect(translation.state.targetLanguage, 'fr');
+      expect(translation.state.enabled, isFalse);
+      expect(service.requests, isEmpty);
+      translation.toggle();
+      await _waitFor(() => service.requests.length == 1);
+      expect(service.requests.single.target, 'fr');
+    },
+  );
+
+  test(
+    'reentry reapplies the saved Auto default without changing open choices',
+    () async {
+      preferences = preferences.copyWithPreference(
+        const ShowTranslationsAutomaticallyPreference(val: false),
+      );
+      final CommentsCubit first = build(item: _comment(100));
+      await _waitFor(() => translation.state.available);
+      expect(translation.state.enabled, isFalse);
+      translation.toggle();
+      await _waitFor(() => service.requests.length == 1);
+      service.requests.single.response.complete('Uno');
+      await _waitFor(() => translation.state.pendingCount == 0);
+      await first.close();
+      await translation.close();
+      translation = TranslationCubit(service: service);
+      final CommentsCubit second = build(item: _comment(100));
+      await _waitFor(() => translation.state.available);
+      expect(translation.state.enabled, isFalse);
+      expect(service.requests, hasLength(1));
+
+      // Restoring this default affects the next entry, not the current display.
+      setAutomatic(true);
+      setLanguage('');
+      setLanguage('es');
+      await Future<void>.delayed(Duration.zero);
+      expect(translation.state.enabled, isFalse);
+      expect(service.requests, hasLength(1));
+      await second.close();
+      await translation.close();
+      translation = TranslationCubit(service: service);
+      build(item: _comment(100));
+      await _waitFor(() => service.requests.length == 2);
+      expect(translation.state.enabled, isTrue);
+    },
+  );
+
+  test(
+    'resume and new loaded comments preserve manual hidden display',
+    () async {
+      preferences = preferences.copyWithPreference(
+        const ShowTranslationsAutomaticallyPreference(val: false),
+      );
+      final CommentsCubit cubit = build(item: _comment(100));
+      load(cubit, <Comment>[_comment(1)]);
+      await _waitFor(() => translation.state.available);
+      lifecycle
+        ..add(AppLifecycleState.paused)
+        ..add(AppLifecycleState.resumed);
+      load(cubit, <Comment>[_comment(1), _comment(2)]);
+      setLanguage('fr');
+      await Future<void>.delayed(Duration.zero);
+      expect(translation.state.enabled, isFalse);
+      expect(translation.state.targetLanguage, 'fr');
+      expect(service.requests, isEmpty);
+      translation.toggle();
+      await _waitFor(() => service.requests.length == 2);
+      expect(
+        service.requests.every((_Request request) => request.target == 'fr'),
+        isTrue,
+      );
+    },
+  );
 
   test(
     'root and streamed replies translate without building any widgets',

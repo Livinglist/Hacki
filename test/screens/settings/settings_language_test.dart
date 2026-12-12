@@ -191,16 +191,34 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('Translation Language is directly below Language', (
+  testWidgets('Translation section groups controls directly below Language', (
     WidgetTester tester,
   ) async {
     await pumpSettings(tester);
-    final Finder translation = find.byType(TranslationLanguageSettings);
+    final Finder translation = find.byType(TranslationSettings);
     await tester.ensureVisible(translation);
     await tester.pumpAndSettle();
     expect(
       tester.getTopLeft(translation).dy,
       closeTo(tester.getBottomLeft(find.byType(LanguageSettings)).dy, 0.01),
+    );
+    final Finder divider = find.descendant(
+      of: translation,
+      matching: find.text('Translation'),
+    );
+    final Finder language = find.byType(TranslationLanguageSettings);
+    final Finder automatic = find.byKey(
+      const ValueKey<String>('showTranslationsAutomaticallyPreference'),
+    );
+    expect(divider, findsOneWidget);
+    expect(automatic, findsOneWidget);
+    expect(
+      tester.getBottomLeft(divider).dy,
+      lessThanOrEqualTo(tester.getTopLeft(language).dy),
+    );
+    expect(
+      tester.getBottomLeft(language).dy,
+      lessThanOrEqualTo(tester.getTopLeft(automatic).dy),
     );
     expect(tester.takeException(), isNull);
   });

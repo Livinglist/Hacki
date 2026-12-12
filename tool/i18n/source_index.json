@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "revision": "6987d5620b6e9fbd428c96c1ad28a4fa4e2ea26a",
+  "revision": "cb140bc56bbf7225e62392d965ad2ad3ae31c700",
   "files": {
     "lib/config/constants.dart": [
       "Added to Pins.",
@@ -184,7 +184,9 @@
       "Show Favicon",
       "Show Metadata",
       "Show Preview Image",
+      "Show Translations Automatically",
       "Show URL",
+      "Show translated comments when opening a thread.",
       "Skip Buttons",
       "Skip over Collapsed Comments",
       "Split View",
@@ -633,6 +635,9 @@
       "Off",
       "Translate comments on device. Language models may need to download.",
       "Translation Language"
+    ],
+    "lib/screens/settings/widgets/translation_settings.dart": [
+      "Translation"
     ],
     "lib/screens/share/share_screen.dart": [
       "Copy Link to HN on Sharing",

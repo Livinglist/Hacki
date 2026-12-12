@@ -13,25 +13,39 @@ class TranslationCubit extends Cubit<TranslationState> {
   final TranslationService _service;
   int _generation = 0;
   bool _suspended = false;
+  bool _entryInitiallyEnabled = true;
 
-  Future<void> initialize({String? targetLanguage}) async {
-    setTargetLanguage(targetLanguage);
+  Future<void> initialize({
+    String? targetLanguage,
+    bool initiallyEnabled = true,
+  }) async {
+    if (isClosed) return;
+    _entryInitiallyEnabled = initiallyEnabled;
+    _setTargetLanguage(targetLanguage, enabled: initiallyEnabled);
     final bool available = await _service.isAvailable();
     if (isClosed) return;
     emit(state.copyWith(available: available));
   }
 
-  /// Settings configure the target; null/empty means translation is off.
-  void setTargetLanguage(String? target) {
+  /// Settings change the target while retaining this thread's display choice.
+  void setTargetLanguage(String? target) => _setTargetLanguage(target);
+
+  void _setTargetLanguage(String? target, {bool? enabled}) {
     if (isClosed) return;
     final String? language = target == null || target.isEmpty ? null : target;
-    if (language == state.targetLanguage) return;
+    final bool shouldEnable =
+        language != null &&
+        (enabled ??
+            (state.configured ? state.enabled : _entryInitiallyEnabled));
+    if (language == state.targetLanguage && shouldEnable == state.enabled) {
+      return;
+    }
     _generation++;
     emit(
       TranslationState(
         available: state.available,
         targetLanguage: language,
-        enabled: language != null,
+        enabled: shouldEnable,
         translations: state.translations,
       ),
     );
@@ -40,7 +54,8 @@ class TranslationCubit extends Cubit<TranslationState> {
   void toggle({String? targetLanguage}) {
     if (isClosed) return;
     if (targetLanguage != null && targetLanguage != state.targetLanguage) {
-      setTargetLanguage(targetLanguage);
+      // A new target supplied to this action explicitly requests its display.
+      _setTargetLanguage(targetLanguage, enabled: true);
       return;
     }
     if (state.targetLanguage == null || !state.available) return;

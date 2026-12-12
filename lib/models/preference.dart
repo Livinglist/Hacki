@@ -56,6 +56,7 @@ abstract final class Preference<T> extends Equatable with SettingsDisplayable {
         const ItemMenuActionsPreference(),
         const LanguagePreference(),
         const TranslationLanguagePreference(),
+        const ShowTranslationsAutomaticallyPreference(),
 
         ///
         /// !!! NOTE !!!
@@ -1330,4 +1331,26 @@ final class TranslationLanguagePreference extends StringPreference {
   @override
   TranslationLanguagePreference copyWith({required String? val}) =>
       TranslationLanguagePreference(val: val);
+}
+
+/// Controls initial comment visibility independently of the translation target.
+final class ShowTranslationsAutomaticallyPreference extends BooleanPreference {
+  const ShowTranslationsAutomaticallyPreference({bool? val})
+    : super(val: val ?? true);
+
+  @override
+  String get key => 'showTranslationsAutomaticallyPreference';
+
+  @override
+  String get title => 'Show Translations Automatically'.i18n;
+
+  @override
+  String get subtitle => 'Show translated comments when opening a thread.'.i18n;
+
+  @override
+  bool get isDisplayable => false;
+
+  @override
+  ShowTranslationsAutomaticallyPreference copyWith({required bool? val}) =>
+      ShowTranslationsAutomaticallyPreference(val: val);
 }

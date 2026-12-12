@@ -2,18 +2,25 @@
 
 ## User controls
 
-Settings → Translation Language appears immediately below the app Language
-setting. It defaults to Off and is independent of the app's display language.
-Choosing a target enables automatic translation of loaded comments in an Item
-screen. Choosing Off disables it. The target survives app restarts and resets
-with the other preferences.
+Settings has a Translation section immediately below the app Language setting.
+It groups Translation Language with Show Translations Automatically. The target
+defaults to Off and is independent of the app's display language. Choosing a
+target makes comment translation available; choosing Off disables it. Both
+translation preferences survive app restarts and reset with other preferences.
+
+Show Translations Automatically defaults to on. When on, newly opened threads
+show translated comments if a target is configured. When off, threads start with
+original English comments and the user taps the app bar action to show their
+translations. This setting controls new threads; changing it leaves an open
+thread's current show/hide choice intact.
 
 The Item app bar has a translation action when a target is configured. It hides
 or displays translations for that thread without changing the saved target.
 Hiding is available while translation is in progress and immediately restores
-original text. A new Item screen starts with translation displayed if enabled
-in Settings. Both phone and tablet Item screens use these controls; Home has no
-translation action.
+original text. Target-language changes preserve an open thread's current display
+choice; changing from Off to a target uses the thread's initial display default.
+Both phone and tablet Item screens use these controls; Home has no translation
+action.
 
 ## Native engines
 

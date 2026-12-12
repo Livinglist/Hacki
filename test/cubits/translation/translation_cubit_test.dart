@@ -14,10 +14,11 @@ typedef _Request = ({
 
 class _FakeTranslationService implements TranslationService {
   bool available = true;
+  Future<bool>? availability;
   final List<_Request> requests = <_Request>[];
 
   @override
-  Future<bool> isAvailable() async => available;
+  Future<bool> isAvailable() => availability ?? Future<bool>.value(available);
 
   @override
   Future<String> translate({
@@ -69,6 +70,116 @@ void main() {
       cubit.setTargetLanguage('');
       expect(cubit.state.configured, isFalse);
       expect(cubit.state.translationFor(commentId: 1, source: 'Hello'), isNull);
+    },
+  );
+
+  test('manual entry applies target and hidden display atomically', () async {
+    final Completer<bool> availability = Completer<bool>();
+    service.availability = availability.future;
+    final List<TranslationState> states = <TranslationState>[];
+    final StreamSubscription<TranslationState> subscription = cubit.stream
+        .listen(states.add);
+    final Future<void> initializing = cubit.initialize(
+      targetLanguage: 'es',
+      initiallyEnabled: false,
+    );
+    expect(cubit.state.configured, isTrue);
+    expect(cubit.state.enabled, isFalse);
+    availability.complete(true);
+    await initializing;
+    await cubit.translate(commentId: 1, source: 'Hello');
+    expect(cubit.state.available, isTrue);
+    expect(cubit.state.enabled, isFalse);
+    expect(states.every((TranslationState state) => !state.enabled), isTrue);
+    expect(service.requests, isEmpty);
+    cubit.toggle();
+    final Future<void> request = cubit.translate(commentId: 1, source: 'Hello');
+    service.requests.single.response.complete('Hola');
+    await request;
+    expect(cubit.state.translationFor(commentId: 1, source: 'Hello'), 'Hola');
+    await subscription.cancel();
+  });
+
+  test(
+    'target changes preserve display and Off restores the entry default',
+    () async {
+      await cubit.initialize(targetLanguage: 'es', initiallyEnabled: false);
+      cubit.setTargetLanguage('fr');
+      expect(cubit.state.enabled, isFalse);
+      cubit
+        ..toggle()
+        ..setTargetLanguage('de');
+      expect(cubit.state.enabled, isTrue);
+      cubit
+        ..toggle()
+        ..setTargetLanguage('fr');
+      expect(cubit.state.enabled, isFalse);
+      cubit
+        ..setTargetLanguage('')
+        ..setTargetLanguage('es');
+      expect(cubit.state.configured, isTrue);
+      expect(cubit.state.enabled, isFalse);
+      expect(service.requests, isEmpty);
+    },
+  );
+
+  test(
+    'automatic entry remains the default for newly configured targets',
+    () async {
+      await cubit.initialize(targetLanguage: 'es');
+      expect(cubit.state.enabled, isTrue);
+      cubit
+        ..toggle()
+        ..setTargetLanguage('fr');
+      expect(cubit.state.enabled, isFalse);
+      cubit
+        ..setTargetLanguage('')
+        ..setTargetLanguage('es');
+      expect(cubit.state.enabled, isTrue);
+    },
+  );
+
+  test('an explicit action with a new target shows that translation', () async {
+    await cubit.initialize(targetLanguage: 'es', initiallyEnabled: false);
+    cubit.toggle(targetLanguage: 'fr');
+    expect(cubit.state.targetLanguage, 'fr');
+    expect(cubit.state.enabled, isTrue);
+    cubit.toggle(targetLanguage: 'fr');
+    expect(cubit.state.enabled, isFalse);
+  });
+
+  test('availability, retry and resume cannot unhide a manual entry', () async {
+    final Completer<bool> availability = Completer<bool>();
+    service.availability = availability.future;
+    final Future<void> initializing = cubit.initialize(
+      targetLanguage: 'es',
+      initiallyEnabled: false,
+    );
+    cubit
+      ..setTargetLanguage('fr')
+      ..suspend()
+      ..resume()
+      ..retry();
+    availability.complete(true);
+    await initializing;
+    expect(cubit.state.targetLanguage, 'fr');
+    expect(cubit.state.enabled, isFalse);
+    await cubit.translate(commentId: 1, source: 'Hello');
+    expect(service.requests, isEmpty);
+  });
+
+  test(
+    'a fresh thread reapplies manual entry after the previous thread showed it',
+    () async {
+      await cubit.initialize(targetLanguage: 'es', initiallyEnabled: false);
+      cubit.toggle();
+      expect(cubit.state.enabled, isTrue);
+      await cubit.close();
+      cubit = TranslationCubit(service: service);
+      await cubit.initialize(targetLanguage: 'es', initiallyEnabled: false);
+      expect(cubit.state.available, isTrue);
+      expect(cubit.state.configured, isTrue);
+      expect(cubit.state.enabled, isFalse);
     },
   );
 
