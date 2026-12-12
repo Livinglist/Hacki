@@ -35,6 +35,12 @@ class _LogsScreenState extends State<LogsScreen> {
     }
   }
 
+  Future<void> _copyLogs(String text) async {
+    await Clipboard.setData(ClipboardData(text: text));
+    HapticFeedbackUtils.selection();
+    if (mounted) context.showSnackBar(content: 'Logs copied.'.i18n);
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -50,16 +56,7 @@ class _LogsScreenState extends State<LogsScreen> {
             ),
           ),
           IconButton(
-            onPressed: () {
-              if (_logs.isEmpty) return;
-              final String data = _logs.reduce(
-                (String lhs, String rhs) => lhs + rhs,
-              );
-              Clipboard.setData(
-                ClipboardData(text: data),
-              ).whenComplete(HapticFeedbackUtils.selection);
-              context.showSnackBar(content: 'Logs copied.'.i18n);
-            },
+            onPressed: _logs.isEmpty ? null : () => _copyLogs(_logs.join('\n')),
             icon: Icon(
               Icons.copy,
               color: _logs.isEmpty
@@ -85,7 +82,15 @@ class _LogsScreenState extends State<LogsScreen> {
               )
             : ListView(
                 reverse: true,
-                children: _logs.reversed.map(Text.new).toList(),
+                children: _logs.reversed
+                    .map(
+                      (String log) => GestureDetector(
+                        behavior: HitTestBehavior.opaque,
+                        onLongPress: () => _copyLogs(log),
+                        child: Text(log),
+                      ),
+                    )
+                    .toList(),
               ),
       ),
     );

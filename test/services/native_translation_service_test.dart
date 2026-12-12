@@ -3,9 +3,14 @@ import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hacki/config/locator.dart';
 import 'package:hacki/repositories/repositories.dart';
 import 'package:hacki/services/services.dart';
 import 'package:hive/hive.dart';
+import 'package:logger/logger.dart';
+import 'package:mocktail/mocktail.dart';
+
+import '../mocks/logger.dart';
 
 class _UnavailableCacheRepository extends TranslationCacheRepository {
   @override
@@ -80,6 +85,99 @@ void main() {
     messenger.setMockMethodCallHandler(channel, null);
     await Hive.close();
     await directory.delete(recursive: true);
+  });
+
+  group('translation diagnostics', () {
+    late NativeTranslationService service;
+    late MockLogger logger;
+
+    setUp(() {
+      logger = MockLogger();
+      locator.registerSingleton<Logger>(logger);
+      service = NativeTranslationService(
+        channel: channel,
+        cacheRepository: repository,
+      );
+    });
+    tearDown(locator.reset);
+
+    Future<void> failTranslation(int id) => expectLater(
+      service.translate(
+        commentId: id,
+        text: 'Private comment $id',
+        targetLanguage: 'fr',
+      ),
+      throwsA(isA<PlatformException>()),
+    );
+
+    test('logs safe ML Kit diagnostics once until retry', () async {
+      messenger.setMockMethodCallHandler(channel, (MethodCall call) async {
+        if (call.method == 'resetFailures') return null;
+        throw PlatformException(
+          code: 'model_download_failed',
+          message: 'Sensitive URL https://example.com',
+          details: <String, Object>{
+            'stage': 'model_download',
+            'exception': 'MlKitException>IOException',
+            'mlKitCode': 13,
+            'downloadCode': 1008,
+            'reason': 'unexpected user data',
+            'text': 'Private comment',
+          },
+        );
+      });
+
+      await failTranslation(1);
+      await failTranslation(2);
+      final String entry =
+          verify(() => logger.e(captureAny<String>())).captured.single
+              as String;
+      expect(entry, startsWith('[Translation] platform='));
+      expect(
+        entry,
+        contains(
+          'source=en target=fr stage=model_download code=model_download_failed',
+        ),
+      );
+      expect(
+        entry,
+        contains(
+          'exception=MlKitException>IOException mlKitCode=13 downloadCode=1008',
+        ),
+      );
+      expect(entry, isNot(contains('Private')));
+      expect(entry, isNot(contains('example.com')));
+      expect(entry, isNot(contains('user data')));
+
+      service.resetFailures();
+      await failTranslation(1);
+      verify(() => logger.e(entry)).called(1);
+    });
+
+    test(
+      'distinguishes plugin and invalid response errors, ignoring cancellation',
+      () async {
+        expect(await service.isAvailable(), isFalse);
+        messenger.setMockMethodCallHandler(channel, (_) async {
+          throw PlatformException(code: 'translation_cancelled');
+        });
+        await failTranslation(1);
+        messenger.setMockMethodCallHandler(channel, (_) async => <String>[]);
+        await failTranslation(2);
+        final List<dynamic> entries = verify(
+          () => logger.e(captureAny<String>()),
+        ).captured;
+        expect(entries, hasLength(2));
+        expect(
+          entries.first,
+          contains('stage=availability code=MissingPluginException'),
+        );
+        expect(
+          entries.last,
+          contains('stage=response code=translation_failed'),
+        );
+      },
+    );
   });
 
   test(

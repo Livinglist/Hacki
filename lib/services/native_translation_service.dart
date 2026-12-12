@@ -1,8 +1,11 @@
 import 'dart:async';
 import 'dart:collection';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
+import 'package:hacki/config/locator.dart';
 import 'package:hacki/repositories/repositories.dart';
+import 'package:logger/logger.dart';
 
 abstract interface class TranslationService {
   Future<bool> isAvailable();
@@ -50,9 +53,11 @@ class NativeTranslationService
   int _cacheGeneration = 0;
   Future<void> _storageBarrier = Future<void>.value();
   Future<void> _failureResetBarrier = Future<void>.value();
+  final Set<String> _loggedFailures = <String>{};
 
   @override
   void resetFailures() {
+    _loggedFailures.clear();
     _failureResetBarrier = _failureResetBarrier.then(
       (_) => _resetNativeFailures(),
     );
@@ -72,10 +77,54 @@ class NativeTranslationService
   Future<bool> isAvailable() async {
     try {
       return await _channel.invokeMethod<bool>('isAvailable') ?? false;
-    } on MissingPluginException {
+    } on MissingPluginException catch (error) {
+      _logFailure(error, stage: 'availability');
       return false;
-    } on PlatformException {
+    } on PlatformException catch (error) {
+      _logFailure(error, stage: 'availability');
       return false;
+    }
+  }
+
+  // Only record diagnostic identifiers. Platform messages, arbitrary details
+  // and stack traces can include the text being translated.
+  static final RegExp _identifier = RegExp(r'^[a-zA-Z0-9_>.-]{1,160}$');
+
+  void _logFailure(Object error, {required String stage, String? target}) {
+    final PlatformException? platform = error is PlatformException
+        ? error
+        : null;
+    final String code = platform?.code ?? error.runtimeType.toString();
+    if (const <String>{
+      'cancelled',
+      'translation_cancelled',
+    }.contains(code.toLowerCase())) {
+      return;
+    }
+    final Object? details = platform?.details;
+    final Map<Object?, Object?> fields = details is Map<Object?, Object?>
+        ? details
+        : const <Object?, Object?>{};
+    final String message = <String>[
+      '[Translation] platform=${defaultTargetPlatform.name}',
+      'source=en',
+      if (target != null && _identifier.hasMatch(target)) 'target=$target',
+      if (fields['stage'] case final String value
+          when _identifier.hasMatch(value))
+        'stage=$value'
+      else
+        'stage=$stage',
+      if (_identifier.hasMatch(code)) 'code=$code',
+      for (final String name in const <String>['exception', 'reason'])
+        if (fields[name] case final String value
+            when _identifier.hasMatch(value))
+          '$name=$value',
+      for (final String name in const <String>['mlKitCode', 'downloadCode'])
+        if (fields[name] case final int value) '$name=$value',
+    ].join(' ');
+    // A failed model can affect hundreds of comments in the same thread.
+    if (_loggedFailures.length < 16 && _loggedFailures.add(message)) {
+      locator.maybeGet<Logger>()?.e(message);
     }
   }
 
@@ -146,6 +195,7 @@ class NativeTranslationService
         request.completer.complete(translated);
       } on Object catch (error, stackTrace) {
         request.completer.completeError(error, stackTrace);
+        _logFailure(error, stage: 'translateBatch', target: target);
       } finally {
         // Clear cache and edited-source requests can replace this record while
         // native work is running. Never remove a newer request's bookkeeping.
@@ -298,6 +348,7 @@ class NativeTranslationService
         throw PlatformException(
           code: 'translation_failed',
           message: 'The native translator returned an invalid batch.',
+          details: const <String, String>{'stage': 'response'},
         );
       }
       translations.addAll(

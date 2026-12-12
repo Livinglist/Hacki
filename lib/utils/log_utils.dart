@@ -53,11 +53,21 @@ abstract final class LogUtils {
     final File currentSessionLog = File(logPath);
     final File previousSessionLog = File(previousLogPath);
 
-    final List<String> currentLog = await currentSessionLog.readAsLines();
-    final List<String> prevLog = await previousSessionLog.readAsLines();
+    Future<List<String>> readSession(File file) async {
+      try {
+        return await file.readAsLines();
+      } on PathNotFoundException {
+        // A fresh install has no previous log. Temporary files can also expire.
+        return <String>[];
+      }
+    }
+
+    final List<String> currentLog = await readSession(currentSessionLog);
+    final List<String> prevLog = await readSession(previousSessionLog);
     return <String>[
       ...prevLog,
-      '\n=============== Current session logs ===============\n',
+      if (currentLog.isNotEmpty)
+        '=============== Current session logs ===============',
       ...currentLog,
     ];
   }

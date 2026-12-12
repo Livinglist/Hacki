@@ -1,5 +1,6 @@
 package com.jiaqifeng.hacki
 
+import com.google.mlkit.common.MlKitException
 import com.google.mlkit.common.model.DownloadConditions
 import com.google.mlkit.nl.translate.TranslateLanguage
 import com.google.mlkit.nl.translate.Translation
@@ -43,12 +44,20 @@ internal class CommentTranslationHandler : MethodChannel.MethodCallHandler, Clos
             rawTexts.any { it !is String } || targetTag == null ||
             !LANGUAGE_TAG.matches(targetTag)
         ) {
-            result.error("invalid_arguments", "Provide texts and a valid targetLanguage.", null)
+            result.error(
+                "invalid_arguments",
+                "Provide texts and a valid targetLanguage.",
+                errorDetails("validation"),
+            )
             return
         }
         val texts = rawTexts.map { it as String }
         if (batch && texts.sumOf { it.length.toLong() } > MAX_BATCH_CHARACTERS) {
-            result.error("invalid_arguments", "Translation text is too long.", null)
+            result.error(
+                "invalid_arguments",
+                "Translation text is too long.",
+                errorDetails("validation"),
+            )
             return
         }
 
@@ -60,9 +69,18 @@ internal class CommentTranslationHandler : MethodChannel.MethodCallHandler, Clos
                 (!locale.script.equals("Hans", ignoreCase = true) &&
                     locale.country in setOf("TW", "HK", "MO"))
             )
-        val target = TranslateLanguage.fromLanguageTag(locale.toLanguageTag())
+        // ML Kit 17.0.3 does not resolve the settings tag zh-Hans itself.
+        val target = if (locale.language == "zh" && locale.script == "Hans") {
+            TranslateLanguage.CHINESE
+        } else {
+            TranslateLanguage.fromLanguageTag(locale.toLanguageTag())
+        }
         if (traditionalChinese || target == null) {
-            result.error("unsupported_language", "This target language is not supported.", null)
+            result.error(
+                "unsupported_language",
+                "This target language is not supported.",
+                errorDetails("language"),
+            )
             return
         }
         if (target == TranslateLanguage.ENGLISH || texts.all { it.isBlank() }) {
@@ -70,14 +88,18 @@ internal class CommentTranslationHandler : MethodChannel.MethodCallHandler, Clos
             return
         }
 
-        val options = TranslatorOptions.Builder()
-            .setSourceLanguage(TranslateLanguage.ENGLISH)
-            .setTargetLanguage(target)
-            .build()
         val translator = try {
+            val options = TranslatorOptions.Builder()
+                .setSourceLanguage(TranslateLanguage.ENGLISH)
+                .setTargetLanguage(target)
+                .build()
             Translation.getClient(options)
-        } catch (_: Exception) {
-            result.error("translation_failed", "Could not translate this comment.", null)
+        } catch (error: Exception) {
+            result.error(
+                "translation_failed",
+                "Could not translate this comment.",
+                errorDetails("initialize", error),
+            )
             return
         }
         val request = Request(translator, result, texts, batch)
@@ -92,16 +114,12 @@ internal class CommentTranslationHandler : MethodChannel.MethodCallHandler, Clos
                     } else if (task.isSuccessful) {
                         translateNext(request)
                     } else {
-                        fail(
-                            request,
-                            "model_download_failed",
-                            "Could not download the translation model.",
-                        )
+                        failDownload(request, task.exception)
                     }
                 }
-        } catch (_: Exception) {
+        } catch (error: Exception) {
             request.inFlight = false
-            fail(request, "model_download_failed", "Could not download the translation model.")
+            failDownload(request, error)
         }
     }
 
@@ -132,19 +150,70 @@ internal class CommentTranslationHandler : MethodChannel.MethodCallHandler, Clos
                         request.translations.add(task.result)
                         translateNext(request)
                     } else {
-                        fail(request, "translation_failed", "Could not translate this comment.")
+                        failTranslation(request, task.exception)
                     }
                 }
-        } catch (_: Exception) {
+        } catch (error: Exception) {
             request.inFlight = false
-            fail(request, "translation_failed", "Could not translate this comment.")
+            failTranslation(request, error)
         }
     }
 
-    private fun fail(request: Request, code: String, message: String) {
+    // Dart logs these fields once per distinct failure. Never forward raw messages,
+    // stack traces or input text: SDK exceptions may contain URLs or user content.
+    private fun errorDetails(stage: String, error: Throwable? = null): Map<String, Any> {
+        val details = mutableMapOf<String, Any>("stage" to stage)
+        if (error == null) return details
+        val causes = generateSequence(error) { it.cause }.take(5).toList()
+        details["exception"] = causes.joinToString(">") {
+            if (it is MlKitException) "MlKitException" else it.javaClass.simpleName
+        }
+        causes.filterIsInstance<MlKitException>().firstOrNull()?.let {
+            details["mlKitCode"] = it.errorCode
+        }
+        if (stage == "model_download") {
+            // ML Kit embeds the Android DownloadManager reason in its message.
+            for (cause in causes) {
+                val message = cause.message ?: continue
+                DOWNLOAD_ERROR.find(message)?.groupValues?.get(1)?.toIntOrNull()?.let {
+                    details["downloadCode"] = it
+                }
+                when {
+                    message.startsWith("Download manager service is not available") ->
+                        details["reason"] = "download_manager_unavailable"
+                    message.startsWith("Could not unzip translate model") ->
+                        details["reason"] = "unzip_failed"
+                    message.startsWith("Downloaded file is not found") ->
+                        details["reason"] = "file_missing"
+                }
+            }
+        }
+        return details
+    }
+
+    private fun failDownload(request: Request, error: Exception?) = fail(
+        request,
+        "model_download_failed",
+        "Could not download the translation model.",
+        errorDetails("model_download", error),
+    )
+
+    private fun failTranslation(request: Request, error: Exception?) = fail(
+        request,
+        "translation_failed",
+        "Could not translate this comment.",
+        errorDetails("translate", error),
+    )
+
+    private fun fail(
+        request: Request,
+        code: String,
+        message: String,
+        details: Map<String, Any>? = null,
+    ) {
         if (request.finished) return
         request.finished = true
-        request.result.error(code, message, null)
+        request.result.error(code, message, details)
         release(request)
     }
 
@@ -178,6 +247,9 @@ internal class CommentTranslationHandler : MethodChannel.MethodCallHandler, Clos
     private companion object {
         const val MAX_BATCH_TEXTS = 32
         const val MAX_BATCH_CHARACTERS = 16000L
+        val DOWNLOAD_ERROR = Regex(
+            """(?:Downloading error |Model downloading failed due to error code: )(\d+)""",
+        )
         val LANGUAGE_TAG = Regex("^[a-zA-Z]{2,3}(?:[-_][a-zA-Z0-9]{2,8})*$")
     }
 }
