@@ -204,23 +204,30 @@ class _SlideActionMenu extends StatelessWidget {
         onChanged(action);
       },
       itemBuilder: (BuildContext context) => SlideAction.displayOrder
-          .map((SlideAction val) {
-            // Match the other settings menus, whose unselected entries use
-            // onSurface instead of the ambient icon/text colors.
-            final Color color = val == current
-                ? colorScheme.primary
-                : colorScheme.onSurface;
-            return PopupMenuItem<SlideAction>(
+          .map(
+            (SlideAction val) => PopupMenuItem<SlideAction>(
               value: val,
               child: Row(
                 children: <Widget>[
-                  Icon(val.icon, color: color),
+                  Icon(
+                    val.icon,
+                    // PopupMenuItem doesn't theme icons, so match the label's
+                    // default onSurface color explicitly.
+                    color: val == current
+                        ? colorScheme.primary
+                        : colorScheme.onSurface,
+                  ),
                   SizedBoxes.pt12,
-                  Text(val.description, style: TextStyle(color: color)),
+                  Text(
+                    val.description,
+                    style: TextStyle(
+                      color: val == current ? colorScheme.primary : null,
+                    ),
+                  ),
                 ],
               ),
-            );
-          })
+            ),
+          )
           .toList(),
       child: SettingsPopupMenuTrigger(
         child: Icon(current.icon, color: colorScheme.primary),
