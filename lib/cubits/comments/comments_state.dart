@@ -139,9 +139,6 @@ class CommentsState extends Equatable {
   /// comment destinations are retained. Manual scrolling is recorded separately
   /// before the next jump so its starting stop survives.
   ///
-  /// A [from] with a target comment is the comment the jump was started from.
-  /// It is kept as its own stop, even after an explicit destination.
-  ///
   /// A new jump keeps earlier stops and discards forward positions. Replaying
   /// history or recording manual scrolling does not use this method.
   CommentsState copyWithNavigation({
@@ -183,10 +180,6 @@ class CommentsState extends Equatable {
           // Refresh reading-position stops, keeping explicit targets intact.
           stack[index] = from;
         }
-      } else if (from.targetComment != null &&
-          stack.elementAt(index).itemId != from.itemId) {
-        // The jump started from another comment in the same viewport.
-        stack.insert(++index, from);
       }
     }
 

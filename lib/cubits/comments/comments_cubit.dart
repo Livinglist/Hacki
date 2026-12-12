@@ -1361,8 +1361,8 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
   /// Scrolls to [comment], revealing it if its branch is collapsed.
   ///
   /// [origin] is the comment the jump was started from, such as the one whose
-  /// ancestors are listed by the Time Machine. Going back returns to it rather
-  /// than to whichever comment happened to be at the top of the viewport.
+  /// ancestors are listed by the Time Machine. It is recorded as a stop of its
+  /// own so that going back returns to it.
   Future<void> scrollToComment(
     Comment comment, {
     bool isRetrying = false,
@@ -1376,7 +1376,10 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
     if (matchedComment == null) return;
 
     if (!isRetrying && recordNavigation) {
-      _recordNavigationTo(matchedComment, alignment: alignment, origin: origin);
+      if (origin != null && origin.id != matchedComment.id) {
+        _recordNavigationTo(origin);
+      }
+      _recordNavigationTo(matchedComment, alignment: alignment);
     }
 
     bool expanded = false;
@@ -1645,60 +1648,24 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
   /// Records the user's current position and [comment], which they are
   /// about to jump to, so that they can navigate back and forward between
   /// the two.
-  ///
-  /// When the jump was started from a specific [origin] comment, that comment
-  /// is remembered as the position to go back to.
   void _recordNavigationTo(
     Comment comment, {
     double alignment = _jumpAlignment,
-    Comment? origin,
   }) {
     if (!_isNavigationHistoryEnabled) return;
-    _recordJump(
-      NavigationAnchor.forComment(comment, alignment: alignment),
-      origin: origin?.id == comment.id ? null : origin,
-    );
+    _recordJump(NavigationAnchor.forComment(comment, alignment: alignment));
   }
 
-  void _recordJump(NavigationAnchor destination, {Comment? origin}) {
+  void _recordJump(NavigationAnchor destination) {
     if (!_isNavigationHistoryEnabled) return;
     _recordScrolledPosition();
     emit(
       state.copyWithNavigation(
         // Different comments can describe the same viewport. A jump that is
         // already at its destination retains that target without another stop.
-        from: _isAtNavigationAnchor(destination)
-            ? destination
-            : _visibleAnchorFor(origin) ?? _currentAnchor,
+        from: _isAtNavigationAnchor(destination) ? destination : _currentAnchor,
         to: destination,
       ),
-    );
-  }
-
-  /// Where [comment] currently sits in the viewport, kept as an explicit
-  /// target so that returning to it restores the viewport and highlights it.
-  ///
-  /// Returns null when the comment is not on screen, in which case the
-  /// measured reading position describes where the user is.
-  NavigationAnchor? _visibleAnchorFor(Comment? comment) {
-    if (comment == null) return null;
-    final int index = state.comments.indexWhere(
-      (Comment c) => c.id == comment.id,
-    );
-    if (index < 0) return null;
-    final ItemPosition? position = itemPositionsListener.itemPositions.value
-        .firstWhereOrNull(
-          (ItemPosition position) => position.index == index + 1,
-        );
-    if (position == null ||
-        !position.itemLeadingEdge.isFinite ||
-        position.itemTrailingEdge <= 0 ||
-        position.itemLeadingEdge >= 1) {
-      return null;
-    }
-    return NavigationAnchor.forComment(
-      state.comments.elementAt(index),
-      alignment: position.itemLeadingEdge,
     );
   }
 

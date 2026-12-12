@@ -944,8 +944,7 @@ void main() {
     // The Time Machine is opened from a reply below the top of the viewport
     // and one of its ancestors is selected.
     final Comment origin = cubit.state.comments[3];
-    final double originAlignment = alignmentOf(4);
-    expect(originAlignment, greaterThan(0.5));
+    expect(alignmentOf(4), greaterThan(0.5));
     final Future<void> jump = cubit.scrollToComment(
       cubit.state.comments.first,
       origin: origin,
@@ -963,77 +962,36 @@ void main() {
 
     cubit.navigateBack();
     await settleCommentJump(tester);
-    expectPosition(4, originAlignment);
-    expectPosition(3, 0.15);
+    expectPosition(4, 0.15);
     expect(cubit.state.navigationIndex, 2);
-
-    // The root above shares this viewport, so Back skips straight past it.
     cubit.navigateBack();
     await settleCommentJump(tester);
-    expectPosition(0, 0);
-    expect(cubit.state.navigationIndex, 0);
+    expectPosition(3, 0.15);
 
     cubit.navigateForward();
     await settleCommentJump(tester);
-    expectPosition(3, 0.15);
+    expectPosition(4, 0.15);
     cubit.navigateForward();
     await settleCommentJump(tester);
     expectPosition(1, 0.15);
-    expect(cubit.state.navigationIndex, 3);
+    expect(cubit.state.canNavigateForward, isFalse);
   });
 
-  testWidgets('a jump from the reading position replaces it with its origin', (
+  testWidgets('a jump to its own origin records a single stop', (
     WidgetTester tester,
   ) async {
     await pumpThread(tester);
-    cubit.scrollToNextRoot();
-    await settleScroll(tester);
-    await tester.drag(
-      find.byType(ScrollablePositionedList),
-      const Offset(0, -100),
-    );
-    await settleScroll(tester);
-    expect(cubit.state.hasScrolledFromNavigation, isTrue);
-    final Comment origin = cubit.state.comments[3];
-    final double originAlignment = alignmentOf(4);
-
-    final Future<void> jump = cubit.scrollToComment(
-      cubit.state.comments.first,
-      origin: origin,
-    );
+    final Comment target = cubit.state.comments[2];
+    final Future<void> jump = cubit.scrollToComment(target, origin: target);
     await settleCommentJump(tester);
     await jump;
+
     expect(
       cubit.state.navigationStack.map(
         (NavigationAnchor anchor) => anchor.itemId,
       ),
-      <int>[_storyId, 3, 4, 1],
+      <int>[_storyId, 3],
     );
-    expect(cubit.state.navigationStack[2].targetComment, same(origin));
-
-    cubit.navigateBack();
-    await settleCommentJump(tester);
-    expectPosition(4, originAlignment);
-    cubit.navigateBack();
-    await settleCommentJump(tester);
-    expectPosition(3, 0.15);
-  });
-
-  testWidgets('an origin outside the viewport falls back to the reading '
-      'position', (WidgetTester tester) async {
-    await pumpThread(tester);
-    final Future<void> jump = cubit.scrollToComment(
-      cubit.state.comments[2],
-      origin: cubit.state.comments.last,
-    );
-    await settleCommentJump(tester);
-    await jump;
-
-    expect(cubit.state.navigationStack.first.itemId, _storyId);
-    expect(cubit.state.navigationStack.first.targetComment, isNull);
-    cubit.navigateBack();
-    await settleCommentJump(tester);
-    expectPosition(0, 0);
   });
 
   testWidgets('repeating the next root skip after Back replaces its future', (
