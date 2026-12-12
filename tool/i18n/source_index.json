@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "revision": "a46907d7a13208ade9e2bd89a0c73603a7f8fcae",
+  "revision": "cb140bc56bbf7225e62392d965ad2ad3ae31c700",
   "files": {
     "lib/config/constants.dart": [
       "Added to Pins.",
@@ -184,7 +184,9 @@
       "Show Favicon",
       "Show Metadata",
       "Show Preview Image",
+      "Show Translations Automatically",
       "Show URL",
+      "Show translated comments when opening a thread.",
       "Skip Buttons",
       "Skip over Collapsed Comments",
       "Split View",
@@ -195,6 +197,7 @@
       "Thread",
       "Thread Navigation",
       "Trailing slide action",
+      "Translation Language",
       "True Dark Mode",
       "Use Custom Tabs",
       "Web View Bottom Sheet",
@@ -287,7 +290,9 @@
     ],
     "lib/screens/item/item_screen.dart": [
       "Comment submitted! {face}",
-      "Comment updated! {face}"
+      "Comment updated! {face}",
+      "Retry",
+      "Translation unavailable. Showing original text."
     ],
     "lib/screens/item/widgets/fav_icon_button.dart": [
       "Add to favorites"
@@ -385,6 +390,11 @@
     ],
     "lib/screens/item/widgets/time_machine_dialog.dart": [
       "Ancestors:"
+    ],
+    "lib/screens/item/widgets/translation_icon_button.dart": [
+      "Hide translation",
+      "Show translation",
+      "Translation is not available on this device."
     ],
     "lib/screens/logs/logs_screen.dart": [
       "Logs copied.",
@@ -620,6 +630,14 @@
     "lib/screens/settings/widgets/text_scale_factor_settings.dart": [
       "Text scale factor: {label}",
       "system default"
+    ],
+    "lib/screens/settings/widgets/translation_language_settings.dart": [
+      "Off",
+      "Translate comments on device. Language models may need to download.",
+      "Translation Language"
+    ],
+    "lib/screens/settings/widgets/translation_settings.dart": [
+      "Translation"
     ],
     "lib/screens/share/share_screen.dart": [
       "Copy Link to HN on Sharing",

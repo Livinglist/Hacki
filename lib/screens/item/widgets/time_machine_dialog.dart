@@ -4,8 +4,7 @@ import 'package:hacki/config/constants.dart';
 import 'package:hacki/cubits/cubits.dart';
 import 'package:hacki/extensions/extensions.dart';
 import 'package:hacki/models/models.dart';
-import 'package:hacki/screens/widgets/comment_tile.dart';
-import 'package:hacki/screens/widgets/story_tile.dart';
+import 'package:hacki/screens/widgets/widgets.dart';
 import 'package:hacki/styles/styles.dart';
 import 'package:hacki/utils/link_utils.dart';
 import 'package:material_ui/material_ui.dart';
@@ -28,10 +27,16 @@ class TimeMachineDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider<TimeMachineCubit>.value(
-      value: TimeMachineCubit()..activateTimeMachine(comment, rootItem),
+    return BlocProvider<TimeMachineCubit>(
+      create: (BuildContext context) =>
+          TimeMachineCubit()..activateTimeMachine(comment, rootItem),
       child: BlocBuilder<TimeMachineCubit, TimeMachineState>(
         builder: (BuildContext context, TimeMachineState state) {
+          final Map<int, Comment> current = <int, Comment>{
+            for (final Comment loaded in commentsCubit.state.comments)
+              loaded.id: loaded,
+            if (rootItem case final Comment root) root.id: root,
+          };
           return Material(
             color: Palette.transparent,
             child: Container(
@@ -88,6 +93,7 @@ class TimeMachineDialog extends StatelessWidget {
                             padding: const EdgeInsets.only(right: Dimens.pt4),
                             child: CommentTile(
                               comment: rootItem as Comment,
+                              translate: true,
                               isActionable: false,
                               isCollapsable: false,
                               fetchMode: FetchMode.eager,
@@ -96,8 +102,11 @@ class TimeMachineDialog extends StatelessWidget {
                           Item() => const SizedBox.shrink(),
                         },
                         for (final (int i, Comment cmt) in <Comment>[
-                          ...state.ancestors,
-                          comment,
+                          ...state.ancestors.map(
+                            (Comment ancestor) =>
+                                current[ancestor.id] ?? ancestor,
+                          ),
+                          current[comment.id] ?? comment,
                         ].indexed) ...<Widget>[
                           Row(
                             mainAxisSize: MainAxisSize.min,
@@ -120,9 +129,8 @@ class TimeMachineDialog extends StatelessWidget {
                               ),
                               Expanded(
                                 child: CommentTile(
-                                  comment: i == state.ancestors.length
-                                      ? comment
-                                      : cmt,
+                                  comment: cmt,
+                                  translate: true,
                                   isActionable: false,
                                   isCollapsable: false,
                                   isSelectable: false,

@@ -25,8 +25,11 @@ class LanguageSettings extends StatelessWidget {
           ...L10n.languageNames,
         };
         final ColorScheme colorScheme = Theme.of(context).colorScheme;
+        final String title = 'Language'.i18n;
+        final bool showEnglishHint =
+            languageCode.isNotEmpty && languageCode != 'en';
         return ListTile(
-          title: Text('Language'.i18n),
+          title: Text(showEnglishHint ? '$title (Language)' : title),
           subtitle: Align(
             alignment: AlignmentDirectional.centerStart,
             child: PopupMenuButton<String>(

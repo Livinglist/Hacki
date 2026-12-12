@@ -9,6 +9,7 @@ import 'package:hacki/models/models.dart';
 import 'package:hacki/repositories/preference_repository.dart';
 import 'package:hacki/screens/settings/settings_screen.dart';
 import 'package:hacki/screens/settings/widgets/language_settings.dart';
+import 'package:hacki/screens/settings/widgets/widgets.dart';
 import 'package:hacki/styles/styles.dart';
 import 'package:hacki/utils/haptic_feedback_utils.dart';
 import 'package:logger/logger.dart';
@@ -186,6 +187,109 @@ void main() {
         matching: find.byIcon(Icons.language),
       ),
       findsNothing,
+    );
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('explicit non-English app languages append an English hint', (
+    WidgetTester tester,
+  ) async {
+    await pumpSettings(tester);
+    final Finder language = find.byType(LanguageSettings);
+    expect(
+      find.descendant(of: language, matching: find.text('Language')),
+      findsOneWidget,
+    );
+
+    await selectLanguage(tester, 'Español');
+    expect(
+      find.descendant(of: language, matching: find.text('Idioma (Language)')),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(
+        of: find.byType(TranslationLanguageSettings),
+        matching: find.text('Translation Language'.i18n),
+      ),
+      findsOneWidget,
+    );
+
+    await selectLanguage(tester, '日本語');
+    expect(
+      find.descendant(of: language, matching: find.text('言語 (Language)')),
+      findsOneWidget,
+    );
+
+    await selectLanguage(tester, 'English');
+    expect(
+      find.descendant(of: language, matching: find.text('Language')),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(
+        of: language,
+        matching: find.textContaining('(Language)'),
+      ),
+      findsNothing,
+    );
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('System default omits the hint for a non-English device', (
+    WidgetTester tester,
+  ) async {
+    tester.binding.platformDispatcher.localesTestValue = <Locale>[
+      const Locale('ja'),
+    ];
+    addTearDown(tester.binding.platformDispatcher.clearLocalesTestValue);
+    preferences.update(const LanguagePreference());
+    await pumpSettings(tester);
+
+    expect(preferences.state.languageCode, isEmpty);
+    expect(L10n.current.localeName, 'ja');
+    final Finder language = find.byType(LanguageSettings);
+    expect(
+      find.descendant(of: language, matching: find.text('言語')),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(
+        of: language,
+        matching: find.textContaining('(Language)'),
+      ),
+      findsNothing,
+    );
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Translation section groups controls directly below Language', (
+    WidgetTester tester,
+  ) async {
+    await pumpSettings(tester);
+    final Finder translation = find.byType(TranslationSettings);
+    await tester.ensureVisible(translation);
+    await tester.pumpAndSettle();
+    expect(
+      tester.getTopLeft(translation).dy,
+      closeTo(tester.getBottomLeft(find.byType(LanguageSettings)).dy, 0.01),
+    );
+    final Finder divider = find.descendant(
+      of: translation,
+      matching: find.text('Translation'),
+    );
+    final Finder language = find.byType(TranslationLanguageSettings);
+    final Finder automatic = find.byKey(
+      const ValueKey<String>('showTranslationsAutomaticallyPreference'),
+    );
+    expect(divider, findsOneWidget);
+    expect(automatic, findsOneWidget);
+    expect(
+      tester.getBottomLeft(divider).dy,
+      lessThanOrEqualTo(tester.getTopLeft(language).dy),
+    );
+    expect(
+      tester.getBottomLeft(language).dy,
+      lessThanOrEqualTo(tester.getTopLeft(automatic).dy),
     );
     expect(tester.takeException(), isNull);
   });

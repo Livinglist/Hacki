@@ -6,3 +6,5 @@ export 'proxy_settings_dialog.dart';
 export 'slide_action_settings.dart';
 export 'tab_bar_settings.dart';
 export 'text_scale_factor_settings.dart';
+export 'translation_language_settings.dart';
+export 'translation_settings.dart';

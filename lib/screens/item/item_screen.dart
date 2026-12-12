@@ -65,10 +65,15 @@ class ItemScreen extends StatefulWidget {
   static Widget phone(ItemScreenArgs args, {bool showBackButton = false}) {
     return MultiBlocProvider(
       providers: <BlocProvider<dynamic>>[
+        BlocProvider<TranslationCubit>(
+          create: (BuildContext context) => TranslationCubit(),
+        ),
         BlocProvider<CommentsCubit>(
           create: (BuildContext context) =>
               CommentsCubit(
                 filterCubit: context.read<FilterCubit>(),
+                translationCubit: context.read<TranslationCubit>(),
+                blocklistCubit: context.read<BlocklistCubit>(),
                 preferenceCubit: context.read<PreferenceCubit>(),
                 isOfflineReading: context
                     .read<StoriesBloc>()
@@ -114,10 +119,15 @@ class ItemScreen extends StatefulWidget {
       child: MultiBlocProvider(
         key: ValueKey<ItemScreenArgs>(args),
         providers: <BlocProvider<dynamic>>[
+          BlocProvider<TranslationCubit>(
+            create: (BuildContext context) => TranslationCubit(),
+          ),
           BlocProvider<CommentsCubit>(
             create: (BuildContext context) =>
                 CommentsCubit(
                   filterCubit: context.read<FilterCubit>(),
+                  translationCubit: context.read<TranslationCubit>(),
+                  blocklistCubit: context.read<BlocklistCubit>(),
                   preferenceCubit: context.read<PreferenceCubit>(),
                   isOfflineReading: context
                       .read<StoriesBloc>()
@@ -262,6 +272,16 @@ class _ItemScreenState extends State<ItemScreen>
     /// strips the bottom view inset from the [MediaQuery] of its body.
     return MultiBlocListener(
       listeners: <BlocListener<dynamic, dynamic>>[
+        BlocListener<TranslationCubit, TranslationState>(
+          listenWhen: (TranslationState previous, TranslationState current) =>
+              previous.error == null && current.error != null,
+          listener: (BuildContext context, TranslationState state) =>
+              context.showSnackBar(
+                content: 'Translation unavailable. Showing original text.'.i18n,
+                label: 'Retry'.i18n,
+                action: context.read<TranslationCubit>().retry,
+              ),
+        ),
         BlocListener<PostCubit, PostState>(
           listener: (BuildContext context, PostState postState) {
             if (postState.status == Status.success) {

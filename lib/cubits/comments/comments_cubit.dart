@@ -47,8 +47,12 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
     HackerNewsWebRepository? hackerNewsWebRepository,
     CollapseStateCacheRepository? collapseStateCacheRepository,
     AppLifecycleService? appLifecycleService,
+    TranslationCubit? translationCubit,
+    BlocklistCubit? blocklistCubit,
   }) : _filterCubit = filterCubit,
        _preferenceCubit = preferenceCubit,
+       _translationCubit = translationCubit,
+       _blocklistCubit = blocklistCubit,
        _commentCache = commentCache ?? locator.get<CommentCache>(),
        _offlineRepository =
            offlineRepository ?? locator.get<OfflineRepository>(),
@@ -69,15 +73,38 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
            order: defaultCommentsOrder,
          ),
        ) {
-    _appStateSubscription = _appLifecycleService.stream
-        .where((AppLifecycleState s) => s == AppLifecycleState.inactive)
-        .listen(_onAppHidden);
+    final AppLifecycleState? initialAppState = _translationCubit == null
+        ? null
+        : WidgetsBinding.instance.lifecycleState;
+    _areTranslationsPaused =
+        initialAppState != null && initialAppState != AppLifecycleState.resumed;
+    _appStateSubscription = _appLifecycleService.stream.listen(
+      _onAppLifecycleChanged,
+    );
     final bool initialHistoryEnabled = _isNavigationHistoryEnabled;
     _historyPreferenceSubscription = _preferenceCubit.stream
         .map((PreferenceState state) => state.areHistoryButtonsEnabled)
         .skipWhile((bool enabled) => enabled == initialHistoryEnabled)
         .distinct()
         .listen(_onHistoryButtonsChanged);
+    if (_translationCubit != null) {
+      if (_areTranslationsPaused &&
+          initialAppState != AppLifecycleState.inactive) {
+        _translationCubit.suspend();
+      }
+      _lastTranslationState = _translationCubit.state;
+      _translationSubscription = _translationCubit.stream.listen(
+        _onTranslationStateChanged,
+      );
+      _translationPreferenceSubscription = _preferenceCubit.stream.listen(
+        _onTranslationPreferencesChanged,
+      );
+      _translationBlocklistSubscription = _blocklistCubit?.stream.listen(
+        (_) => _queueTranslations(),
+      );
+      _onTranslationPreferencesChanged(_preferenceCubit.state);
+      _queueTranslations();
+    }
   }
 
   /// Global keys mapped to comment ids, this is used primarily in
@@ -94,6 +121,22 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
 
   final FilterCubit _filterCubit;
   final PreferenceCubit _preferenceCubit;
+  final TranslationCubit? _translationCubit;
+  final BlocklistCubit? _blocklistCubit;
+  StreamSubscription<TranslationState>? _translationSubscription;
+  StreamSubscription<PreferenceState>? _translationPreferenceSubscription;
+  StreamSubscription<BlocklistState>? _translationBlocklistSubscription;
+  TranslationState? _lastTranslationState;
+  final Map<int, Item> _translationQueue = <int, Item>{};
+  final Map<int, Item> _loadedTranslationItems = <int, Item>{};
+  final Map<int, Comment> _timeMachineTranslationComments = <int, Comment>{};
+  final Set<(int, String, String)> _activeTranslations =
+      <(int, String, String)>{};
+  bool _isTranslationClosing = false;
+  bool _translationPreferencesReady = false;
+  String? _translationPreferenceLanguage;
+  bool _areTranslationsPaused = false;
+  bool _translationRepliesBelongToRoot = true;
   final CommentCache _commentCache;
   final OfflineRepository _offlineRepository;
   final HackerNewsRepository _hackerNewsRepository;
@@ -111,7 +154,9 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
   /// The [StreamSubscription] for stream (both lazy or eager)
   /// fetching comments posted directly to the story.
   StreamSubscription<Comment>? _streamSubscription;
-  StreamSubscription<Comment?>? _searchStreamSubscription;
+
+  /// Thread positions for incremental results while a search is open.
+  Map<int, int>? _searchOrder;
 
   /// The map of [StreamSubscription] for streams
   /// fetching comments lazily. [int] is the id of parent comment.
@@ -219,9 +264,225 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
   }
 
   @override
-  void emit(CommentsState state) {
+  void emit(CommentsState state) => _emitCommentsState(state);
+
+  void _emitCommentsState(
+    CommentsState state, {
+    Iterable<Comment>? translationChanges,
+  }) {
     if (!isClosed) {
+      final CommentsState previous = this.state;
       super.emit(state);
+      final bool commentsChanged = !identical(
+        previous.comments,
+        state.comments,
+      );
+      if (commentsChanged && _searchOrder != null) {
+        _refreshSearchComments(previous, translationChanges);
+      }
+      if (_translationCubit == null || _isTranslationClosing) return;
+      final bool rootChanged = !identical(previous.item, state.item);
+      if (!rootChanged &&
+          (!commentsChanged || (translationChanges?.isEmpty ?? false))) {
+        return;
+      }
+      if (previous.item.id != state.item.id) {
+        _timeMachineTranslationComments.clear();
+        _translationRepliesBelongToRoot = commentsChanged;
+        _queueTranslations();
+        return;
+      }
+      if (commentsChanged) {
+        if (translationChanges == null) {
+          // Unknown bulk replacements and resets still reconcile every ID.
+          _translationRepliesBelongToRoot = true;
+          _queueTranslations();
+          return;
+        }
+      }
+      if (rootChanged) _replaceTranslationCandidate(state.item);
+      if (commentsChanged &&
+          translationChanges != null &&
+          _translationRepliesBelongToRoot) {
+        for (final Comment comment in translationChanges) {
+          _replaceTranslationCandidate(comment);
+        }
+      }
+      _pumpTranslations();
+    }
+  }
+
+  void _onTranslationPreferencesChanged(PreferenceState preferences) {
+    if (isClosed ||
+        _isTranslationClosing ||
+        _translationCubit == null ||
+        _translationCubit.isClosed) {
+      return;
+    }
+    if (!_translationPreferencesReady) {
+      // Preferences load individual booleans before the target language. Wait
+      // for the complete saved snapshot instead of applying transient defaults.
+      if (preferences.status != Status.success) return;
+      _translationPreferencesReady = true;
+      _translationPreferenceLanguage = preferences.translationLanguageCode;
+      unawaited(
+        _translationCubit.initialize(
+          targetLanguage: preferences.translationLanguageCode,
+          initiallyEnabled: preferences.shouldShowTranslationsAutomatically,
+        ),
+      );
+    } else if (_translationPreferenceLanguage !=
+        preferences.translationLanguageCode) {
+      _translationPreferenceLanguage = preferences.translationLanguageCode;
+      _translationCubit.setTargetLanguage(preferences.translationLanguageCode);
+    }
+  }
+
+  void _onTranslationStateChanged(TranslationState current) {
+    final TranslationState? previous = _lastTranslationState;
+    _lastTranslationState = current;
+    _refreshSearchTranslations(previous, current);
+    if (previous == null ||
+        previous.available != current.available ||
+        previous.enabled != current.enabled ||
+        previous.targetLanguage != current.targetLanguage ||
+        (previous.failures.isNotEmpty &&
+            current.failures.isEmpty &&
+            identical(previous.pending, current.pending))) {
+      _queueTranslations();
+    }
+  }
+
+  bool get _canTranslate =>
+      !isClosed &&
+      !_isTranslationClosing &&
+      _translationPreferencesReady &&
+      !_areTranslationsPaused &&
+      _translationCubit != null &&
+      !_translationCubit.isClosed &&
+      _translationCubit.state.available &&
+      _translationCubit.state.enabled &&
+      _translationCubit.state.targetLanguage != null;
+
+  bool _isTranslationEligible(Item item) =>
+      (item is! Comment || !item.isPending) &&
+      !item.deleted &&
+      !item.dead &&
+      item.text.trim().isNotEmpty &&
+      item.text.isValidCommentText &&
+      !(_blocklistCubit?.state.blocklist.contains(item.by) ?? false);
+
+  bool _needsTranslation(Item item) {
+    if (!_canTranslate || !_isTranslationEligible(item)) {
+      return false;
+    }
+    final TranslationState translation = _translationCubit!.state;
+    final (int, String) key = (item.id, translation.targetLanguage!);
+    return translation.translationFor(commentId: item.id, source: item.text) ==
+            null &&
+        !translation.hasFailed(commentId: item.id, source: item.text) &&
+        translation.pending[key] != item.text &&
+        !_activeTranslations.contains((
+          item.id,
+          translation.targetLanguage!,
+          item.text,
+        ));
+  }
+
+  /// Queue the root body before replies, independently of widget builds.
+  /// Hidden comments and collapsed descendants translate as soon as they load.
+  void _queueTranslations() {
+    _translationQueue.clear();
+    _loadedTranslationItems.clear();
+    if (!_canTranslate) return;
+    final Set<int> primaryIds = <int>{state.item.id};
+    _addTranslationCandidate(state.item);
+    if (_translationRepliesBelongToRoot) {
+      for (final Comment comment in state.comments) {
+        primaryIds.add(comment.id);
+        _addTranslationCandidate(comment);
+      }
+    }
+    for (final Comment comment in _timeMachineTranslationComments.values) {
+      if (!primaryIds.contains(comment.id)) _addTranslationCandidate(comment);
+    }
+    _pumpTranslations();
+  }
+
+  /// Ancestors can exist only in the comment cache when a thread is loaded
+  /// lazily. Keep their translation work owned by this thread's controller.
+  void prepareTimeMachineTranslations(Comment comment) {
+    if (isClosed || _isTranslationClosing) return;
+    if (!_translationRepliesBelongToRoot && comment.id != state.item.id) {
+      clearTimeMachineTranslations();
+      return;
+    }
+    final Map<int, Comment> current = <int, Comment>{
+      if (_translationRepliesBelongToRoot)
+        for (final Comment loaded in state.comments) loaded.id: loaded,
+      if (state.item case final Comment root) root.id: root,
+    };
+    _timeMachineTranslationComments.clear();
+    final Set<int> seen = <int>{state.item.id};
+    Comment? candidate = comment;
+    while (candidate != null && seen.add(candidate.id)) {
+      final Comment canonical = current[candidate.id] ?? candidate;
+      _timeMachineTranslationComments[canonical.id] = canonical;
+      candidate = _commentCache.getComment(canonical.parent);
+    }
+    _queueTranslations();
+  }
+
+  /// Closing the auxiliary view must not keep dispatching cached-only rows.
+  void clearTimeMachineTranslations() {
+    if (_timeMachineTranslationComments.isEmpty) return;
+    _timeMachineTranslationComments.clear();
+    if (!isClosed && !_isTranslationClosing) _queueTranslations();
+  }
+
+  void _addTranslationCandidate(Item item) {
+    if (!_isTranslationEligible(item)) return;
+    _loadedTranslationItems[item.id] = item;
+    if (_needsTranslation(item)) _translationQueue[item.id] = item;
+  }
+
+  void _replaceTranslationCandidate(Item item) {
+    _translationQueue.remove(item.id);
+    _loadedTranslationItems.remove(item.id);
+    if (_canTranslate) _addTranslationCandidate(item);
+  }
+
+  void _pumpTranslations() {
+    if (!_canTranslate) {
+      _translationQueue.clear();
+      return;
+    }
+    while (_activeTranslations.length < 2 && _translationQueue.isNotEmpty) {
+      final int id = _translationQueue.keys.first;
+      final Item item = _translationQueue.remove(id)!;
+      if (!_needsTranslation(item)) continue;
+      final (int, String, String) request = (
+        id,
+        _translationCubit!.state.targetLanguage!,
+        item.text,
+      );
+      _activeTranslations.add(request);
+      unawaited(_translateItem(item, request));
+    }
+  }
+
+  Future<void> _translateItem(Item item, (int, String, String) request) async {
+    try {
+      await _translationCubit!.translate(commentId: item.id, source: item.text);
+    } finally {
+      _activeTranslations.remove(request);
+      // A hide/show or language round trip can invalidate the active result.
+      // Recheck just this item to avoid rescanning the entire thread.
+      final Item? current = _loadedTranslationItems[item.id];
+      if (current != null && _needsTranslation(current)) {
+        _translationQueue[current.id] = current;
+      }
+      _pumpTranslations();
     }
   }
 
@@ -303,6 +564,11 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
                   .then(toBuildable)
                   .onError((_, __) => item) ??
               item;
+    if (isClosed || state.item.id != item.id) return;
+
+    if (updatedItem is Comment || updatedItem.text != item.text) {
+      emit(state.copyWith(item: updatedItem));
+    }
 
     final List<int> kids = _sortKids(updatedItem.kids);
 
@@ -440,7 +706,13 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
 
     final Item item = state.item;
     final Item updatedItem =
-        await _hackerNewsRepository.fetchItem(id: item.id) ?? item;
+        await _hackerNewsRepository.fetchItem(id: item.id).then(toBuildable) ??
+        item;
+    if (isClosed || state.item.id != item.id) return;
+
+    if (updatedItem is Comment || updatedItem.text != item.text) {
+      emit(state.copyWith(item: updatedItem));
+    }
 
     /// If descendants has not changed, abort fetching.
     if (item is Story && item.descendants == updatedItem.descendants) {
@@ -450,7 +722,10 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
           updatedComments.add(cmt.copyWith(isNew: false));
         }
 
-        emit(state.copyWith(comments: updatedComments));
+        _emitCommentsState(
+          state.copyWith(comments: updatedComments),
+          translationChanges: const <Comment>[],
+        );
       }
 
       emit(state.copyWith(status: CommentsStatus.allLoaded));
@@ -579,17 +854,19 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
                   final Map<int, Comment> updatedIdToCommentMap =
                       Map<int, Comment>.from(state.idToCommentMap);
                   updatedIdToCommentMap[comment.id] = comment;
+                  final Comment loadedComment = cmt.copyWith(level: level);
 
-                  emit(
+                  _emitCommentsState(
                     state.copyWith(
                       comments: <Comment>[...state.comments]
                         ..insert(
                           state.comments.indexOf(comment) + offset + 1,
-                          cmt.copyWith(level: level),
+                          loadedComment,
                         ),
                       idToCommentMap: updatedIdToCommentMap,
                       maxLevel: state.maxLevel < level ? level : null,
                     ),
+                    translationChanges: <Comment>[loadedComment],
                   );
                   offset++;
                 })
@@ -631,7 +908,10 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
 
     if (endIndex >= comments.length) {
       comments.replaceRange(commentIndex, comments.length, updatedComments);
-      emit(state.copyWith(comments: comments));
+      _emitCommentsState(
+        state.copyWith(comments: comments),
+        translationChanges: const <Comment>[],
+      );
       return;
     }
 
@@ -650,7 +930,10 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
     }
 
     comments.replaceRange(commentIndex, endIndex, updatedComments);
-    emit(state.copyWith(comments: comments));
+    _emitCommentsState(
+      state.copyWith(comments: comments),
+      translationChanges: const <Comment>[],
+    );
   }
 
   void uncollapse(Comment comment) {
@@ -665,7 +948,10 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
 
     if (endIndex >= comments.length) {
       comments.replaceRange(commentIndex, comments.length, updatedComments);
-      emit(state.copyWith(comments: comments));
+      _emitCommentsState(
+        state.copyWith(comments: comments),
+        translationChanges: const <Comment>[],
+      );
       return;
     }
 
@@ -691,7 +977,10 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
     }
 
     comments.replaceRange(commentIndex, endIndex, updatedComments);
-    emit(state.copyWith(comments: comments));
+    _emitCommentsState(
+      state.copyWith(comments: comments),
+      translationChanges: const <Comment>[],
+    );
   }
 
   /// Hidden and new comments count.
@@ -779,7 +1068,7 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
       debugLabel: 'comment_tile_key_${placeholder.id}_under_${state.item.id}',
     );
 
-    emit(
+    _emitCommentsState(
       state.copyWith(
         comments: <Comment>[...state.comments]
           ..insert(
@@ -792,6 +1081,7 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
           ),
         maxLevel: state.maxLevel < placeholder.level ? placeholder.level : null,
       ),
+      translationChanges: const <Comment>[],
     );
 
     unawaited(_revealPendingReply(placeholder));
@@ -861,13 +1151,14 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
     }
     _pendingReplyIds.clear();
 
-    emit(
+    _emitCommentsState(
       state.copyWith(
         comments: state.comments.where((Comment c) => !c.isPending).toList(),
         matchedComments: state.matchedComments
             .where((Comment c) => !c.isPending)
             .toList(),
       ),
+      translationChanges: const <Comment>[],
     );
   }
 
@@ -876,9 +1167,9 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
     required int id,
     required String text,
   }) async {
-    final Comment? comment = state.comments.firstWhereOrNull(
-      (Comment c) => c.id == id,
-    );
+    final Comment? comment = state.item is Comment && state.item.id == id
+        ? state.item as Comment
+        : state.comments.firstWhereOrNull((Comment c) => c.id == id);
     if (comment == null) return;
 
     final BuildableComment? updatedComment = await toBuildableComment(
@@ -899,6 +1190,20 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
     );
     if (updatedComment == null || isClosed) return;
 
+    if (state.item is Comment && state.item.id == id) {
+      final Comment current = state.item as Comment;
+      emit(
+        state.copyWith(
+          item: updatedComment.copyWith(
+            isHiddenByUser: current.isHiddenByUser,
+            isCollapsedByUser: current.isCollapsedByUser,
+            isNew: current.isNew,
+          ),
+        ),
+      );
+      return;
+    }
+
     final int index = state.comments.indexWhere((Comment c) => c.id == id);
     if (index == -1) return;
 
@@ -909,7 +1214,7 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
       isNew: current.isNew,
     );
 
-    emit(
+    _emitCommentsState(
       state.copyWith(
         comments: <Comment>[...state.comments]..[index] = replacement,
         idToCommentMap: <int, Comment>{
@@ -917,6 +1222,7 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
           id: replacement,
         },
       ),
+      translationChanges: <Comment>[replacement],
     );
   }
 
@@ -1737,87 +2043,155 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
     String query, {
     String author = '',
     bool isNewSelected = false,
-  }) async {
-    await _searchStreamSubscription?.cancel();
-    resetSearch();
+  }) {
+    if (!isClosed && !_isTranslationClosing) {
+      _rebuildSearchResults(
+        state.copyWith(
+          inThreadSearchQuery: query,
+          inThreadSearchAuthor: author,
+          isNewInSearchSelected: isNewSelected,
+        ),
+      );
+    }
+    return Future<void>.value();
+  }
+
+  /// Keep the query on close and reapply it in the current language on return.
+  void setInThreadSearchActive(bool active) {
+    if (!active) {
+      _searchOrder = null;
+    } else if (!isClosed &&
+        !_isTranslationClosing &&
+        _searchOrder == null &&
+        state.inThreadSearchStatus.isSuccessful) {
+      _rebuildSearchResults(state);
+    }
+  }
+
+  bool _matchesSearch(Comment comment, CommentsState search) {
+    if (search.isNewInSearchSelected && !comment.isNew) return false;
+    final String author = search.inThreadSearchAuthor;
+    if (author.isNotEmpty && comment.by != author) return false;
+    final String query = search.inThreadSearchQuery.toLowerCase();
+    if (query.isEmpty) return author.isNotEmpty || search.isNewInSearchSelected;
+    if (author.isEmpty && comment.by.toLowerCase().contains(query)) return true;
+    final String text =
+        _translationCubit?.state.translationFor(
+          commentId: comment.id,
+          source: comment.text,
+        ) ??
+        comment.text;
+    return text.toLowerCase().contains(query);
+  }
+
+  void _rebuildSearchResults(CommentsState search) {
+    final List<Comment> matched = <Comment>[];
+    final bool active =
+        search.inThreadSearchQuery.isNotEmpty ||
+        search.inThreadSearchAuthor.isNotEmpty ||
+        search.isNewInSearchSelected;
+    _searchOrder = active ? <int, int>{} : null;
+    if (active) {
+      for (final (int index, Comment comment) in search.comments.indexed) {
+        _searchOrder![comment.id] = index;
+        if (_matchesSearch(comment, search)) matched.add(comment);
+      }
+    }
     emit(
-      state.copyWith(
-        inThreadSearchQuery: query,
-        inThreadSearchAuthor: author,
-        inThreadSearchStatus: Status.inProgress,
-        isNewInSearchSelected: isNewSelected,
+      search.copyWith(
+        matchedComments: matched,
+        inThreadSearchStatus: Status.success,
       ),
     );
-    _searchStreamSubscription =
-        _searchStream(
-            query,
-            author: author,
-            isNewSelected: isNewSelected,
-          ).listen((Comment? comment) {
-            emit(
-              state.copyWith(
-                matchedComments: <Comment>[
-                  ...state.matchedComments,
-                  if (comment != null) comment,
-                ],
-              ),
-            );
-          })
-          ..onDone(() {
-            emit(state.copyWith(inThreadSearchStatus: Status.success));
-          });
   }
 
-  Stream<Comment?> _searchStream(
-    String query, {
-    String author = '',
-    bool isNewSelected = false,
-  }) async* {
-    late bool Function(Comment cmt) conditionSatisfied;
-    final String lowercaseQuery = query.toLowerCase();
-    bool newCommentsSelector(Comment cmt) => !isNewSelected || cmt.isNew;
-    if (query.isEmpty && author.isEmpty) {
-      if (isNewSelected) {
-        conditionSatisfied = newCommentsSelector;
-      } else {
+  void _refreshSearchComments(
+    CommentsState previous,
+    Iterable<Comment>? changes,
+  ) {
+    // Streaming appends and edits keep existing positions. Reindex after
+    // insertions, removals, sorting or bulk updates to the "new" filter.
+    if (changes != null && changes.length == 1) {
+      final int id = changes.single.id;
+      if (state.comments.length == previous.comments.length + 1 &&
+          state.comments.last.id == id) {
+        _searchOrder![id] = state.comments.length - 1;
+        _updateSearchResult(id);
         return;
       }
-    } else if (author.isEmpty) {
-      conditionSatisfied = (Comment cmt) =>
-          newCommentsSelector(cmt) &&
-          (cmt.by.toLowerCase().contains(lowercaseQuery) ||
-              cmt.text.toLowerCase().contains(lowercaseQuery));
-    } else if (query.isEmpty) {
-      conditionSatisfied = (Comment cmt) =>
-          newCommentsSelector(cmt) && cmt.by == author;
-    } else {
-      conditionSatisfied = (Comment cmt) =>
-          newCommentsSelector(cmt) &&
-          cmt.text.toLowerCase().contains(lowercaseQuery) &&
-          cmt.by == author;
+      if (state.comments.length == previous.comments.length &&
+          _searchOrder!.containsKey(id)) {
+        _updateSearchResult(id);
+        return;
+      }
     }
+    _rebuildSearchResults(state);
+  }
 
-    for (final int i in 0.to(state.comments.length, inclusive: false)) {
-      final Comment cmt = state.comments.elementAt(i);
-      if (conditionSatisfied(cmt)) {
-        final Comment comment = state.comments.elementAt(i);
-        final BuildableComment? buildableComment = await toBuildableComment(
-          comment,
-          withHighlightedText: query,
-        );
-        yield buildableComment;
+  void _refreshSearchTranslations(
+    TranslationState? previous,
+    TranslationState current,
+  ) {
+    if (_searchOrder == null || state.inThreadSearchQuery.isEmpty) return;
+    if (previous == null ||
+        previous.enabled != current.enabled ||
+        previous.targetLanguage != current.targetLanguage) {
+      _rebuildSearchResults(state);
+      return;
+    }
+    if (identical(previous.translations, current.translations)) return;
+    // Only a pending request can add or replace a displayed translation.
+    // These two small sets also cover edits while a translation is in flight.
+    for (final (int, String) key in <(int, String)>{
+      ...previous.pending.keys,
+      ...current.pending.keys,
+    }) {
+      if (key.$2 == current.targetLanguage &&
+          previous.translations[key] != current.translations[key]) {
+        _updateSearchResult(key.$1);
       }
     }
   }
 
-  void resetSearch() => emit(
-    state.copyWith(
-      matchedComments: <Comment>[],
-      inThreadSearchQuery: '',
-      inThreadSearchAuthor: '',
-      inThreadSearchStatus: Status.idle,
-    ),
-  );
+  void _updateSearchResult(int id) {
+    final Map<int, int> order = _searchOrder!;
+    final int? index = order[id];
+    if (index == null) return; // Root bodies and Time Machine ancestors.
+    final Comment comment = state.comments[index];
+    final List<Comment> matched = state.matchedComments;
+    final int position = matched.lowerBoundBy<num>(
+      comment,
+      (Comment c) => order[c.id]!,
+    );
+    final bool present =
+        position < matched.length && matched[position].id == id;
+    final bool matches = _matchesSearch(comment, state);
+    if (present == matches &&
+        (!present || identical(matched[position], comment))) {
+      return;
+    }
+    emit(
+      state.copyWith(
+        matchedComments: <Comment>[...matched]
+          ..replaceRange(position, position + (present ? 1 : 0), <Comment>[
+            if (matches) comment,
+          ]),
+      ),
+    );
+  }
+
+  void resetSearch() {
+    _searchOrder = null;
+    emit(
+      state.copyWith(
+        matchedComments: <Comment>[],
+        inThreadSearchQuery: '',
+        inThreadSearchAuthor: '',
+        isNewInSearchSelected: false,
+        inThreadSearchStatus: Status.idle,
+      ),
+    );
+  }
 
   void _preserveCollapseState() {
     if (state.status == CommentsStatus.inProgress) return;
@@ -1963,27 +2337,49 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
       );
       updatedIdToCommentMap[comment.id] = comment;
 
-      emit(
+      _emitCommentsState(
         state.copyWith(
           maxLevel: state.maxLevel < comment.level ? comment.level : null,
           comments: updatedComments,
           idToCommentMap: updatedIdToCommentMap,
         ),
+        translationChanges: <Comment>[updatedComments.last],
       );
     }
   }
 
-  void _onAppHidden(AppLifecycleState _) => _preserveCollapseState();
+  void _onAppLifecycleChanged(AppLifecycleState appState) {
+    if (isClosed || _isTranslationClosing) return;
+    if (appState == AppLifecycleState.inactive) _preserveCollapseState();
+    final bool wasPaused = _areTranslationsPaused;
+    _areTranslationsPaused = appState != AppLifecycleState.resumed;
+    if (_areTranslationsPaused) {
+      _translationQueue.clear();
+      // A permission sheet can make the app inactive without interrupting its
+      // active translation. Invalidate requests only after entering background.
+      if (appState != AppLifecycleState.inactive) _translationCubit?.suspend();
+    } else if (wasPaused) {
+      _translationCubit?.resume();
+      _queueTranslations();
+    }
+  }
 
   @override
   Future<void> close() async {
+    _isTranslationClosing = true;
+    _searchOrder = null;
+    _translationQueue.clear();
+    _loadedTranslationItems.clear();
+    _timeMachineTranslationComments.clear();
+    await _translationSubscription?.cancel();
+    await _translationPreferenceSubscription?.cancel();
+    await _translationBlocklistSubscription?.cancel();
     _historyTrackingGeneration++;
     await _historyPreferenceSubscription.cancel();
     await _streamSubscription?.cancel();
     for (final StreamSubscription<Comment> s in _streamSubscriptions.values) {
       await s.cancel();
     }
-    await _searchStreamSubscription?.cancel();
     await _appStateSubscription.cancel();
     _scrollGeneration++;
     _purgePendingReplies();

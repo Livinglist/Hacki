@@ -12,8 +12,10 @@ extension ContextMenuBuilder on Widget {
     BuildContext context,
     EditableTextState editableTextState, {
     required Item item,
+    String? displayedText,
+    String languageCode = 'en',
   }) {
-    final int start = editableTextState.textEditingValue.selection.base.offset;
+    final int start = editableTextState.textEditingValue.selection.start;
     final int end = editableTextState.textEditingValue.selection.end;
 
     final List<ContextMenuButtonItem> items = <ContextMenuButtonItem>[
@@ -22,7 +24,9 @@ extension ContextMenuBuilder on Widget {
 
     if (start != -1 && end != -1) {
       late final String text;
-      if (item is Buildable) {
+      if (displayedText != null) {
+        text = displayedText;
+      } else if (item is Buildable) {
         text = (item as Buildable).elements
             .map((LinkifyElement e) => e.text)
             .reduce((String value, String e) => '$value$e');
@@ -30,7 +34,24 @@ extension ContextMenuBuilder on Widget {
         text = item.text;
       }
 
-      final String selectedText = text.substring(start, end);
+      // Selection offsets belong to the displayed text, which can differ
+      // from the canonical comment when translated.
+      final int selectionStart = start.clamp(0, text.length);
+      final int selectionEnd = end.clamp(selectionStart, text.length);
+      final String selectedText = text.substring(selectionStart, selectionEnd);
+      final String languageTag = languageCode
+          .trim()
+          .replaceAll('_', '-')
+          .toLowerCase();
+      final String language =
+          RegExp(r'^[a-z]{2,3}(?:-[a-z0-9]{2,8})*$').hasMatch(languageTag)
+          ? languageTag.split('-').first
+          : 'en';
+      String wikiLink(String domain) => Uri(
+        scheme: 'https',
+        host: '$language.$domain',
+        pathSegments: <String>['wiki', selectedText],
+      ).toString();
       items
         ..insert(
           0,
@@ -44,17 +65,13 @@ extension ContextMenuBuilder on Widget {
         )
         ..addAll(<ContextMenuButtonItem>[
           ContextMenuButtonItem(
-            onPressed: () => LinkUtils.launch(
-              '''${Constants.wikipediaLink}$selectedText''',
-              context,
-            ),
+            onPressed: () =>
+                LinkUtils.launch(wikiLink(Constants.wikipediaDomain), context),
             label: 'Wikipedia'.i18n,
           ),
           ContextMenuButtonItem(
-            onPressed: () => LinkUtils.launch(
-              '''${Constants.wiktionaryLink}$selectedText''',
-              context,
-            ),
+            onPressed: () =>
+                LinkUtils.launch(wikiLink(Constants.wiktionaryDomain), context),
             label: 'Wiktionary'.i18n,
           ),
         ]);

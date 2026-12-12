@@ -13,9 +13,19 @@ import java.io.FileOutputStream
 
 class MainActivity : FlutterActivity() {
     private val CHANNEL = "image_saver"
+    private var translationChannel: MethodChannel? = null
+    private var translationHandler: CommentTranslationHandler? = null
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+
+        translationChannel?.setMethodCallHandler(null)
+        translationHandler?.close()
+        translationHandler = CommentTranslationHandler()
+        translationChannel = MethodChannel(
+            flutterEngine.dartExecutor.binaryMessenger,
+            "hacki/translation",
+        ).also { it.setMethodCallHandler(translationHandler) }
 
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, CHANNEL)
             .setMethodCallHandler { call, result ->
@@ -28,6 +38,14 @@ class MainActivity : FlutterActivity() {
                     result.notImplemented()
                 }
             }
+    }
+
+    override fun cleanUpFlutterEngine(flutterEngine: FlutterEngine) {
+        translationChannel?.setMethodCallHandler(null)
+        translationChannel = null
+        translationHandler?.close()
+        translationHandler = null
+        super.cleanUpFlutterEngine(flutterEngine)
     }
 
     private fun saveImageToGallery(bytes: ByteArray, name: String): Boolean {

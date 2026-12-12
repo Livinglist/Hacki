@@ -186,6 +186,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Haptic Feedback': 'Haptisches Feedback',
     'Hide Preview on Collapse': 'Vorschau beim Einklappen ausblenden',
     'Hide Read Stories': 'Gelesene Artikel ausblenden',
+    'Hide translation': 'Übersetzung ausblenden',
     'Highlight New Comments': 'Neue Kommentare hervorheben',
     'History': 'Verlauf',
     'Host': 'Host',
@@ -276,6 +277,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Notification on New Reply': 'Benachrichtigung bei neuer Antwort',
     'Number of comments': 'Anzahl der Kommentare',
     'OP': 'OP',
+    'Off': 'Aus',
     'Offline Mode': 'Offlinemodus',
     'Offline mode activated.': 'Offlinemodus aktiviert.',
     'Offline mode deactivated.': 'Offlinemodus deaktiviert.',
@@ -343,6 +345,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Reset item actions': 'Beitragsaktionen zurücksetzen',
     'Restore Default Settings': 'Standardeinstellungen wiederherstellen',
     'Restore default settings?': 'Standardeinstellungen wiederherstellen?',
+    'Retry': 'Erneut versuchen',
     'Rich Story Tile': 'Erweiterte Artikelkachel',
     'Right': 'Rechts',
     'SHOW': 'ZEIGEN',
@@ -381,7 +384,11 @@ translationCatalogs = <String, Map<String, String>>{
     'Show Preview Image': 'Vorschaubild anzeigen',
     'Show Rich Story Tile': 'Erweiterte Artikelkachel anzeigen',
     'Show Shared from Hacki Banner': 'Banner „Geteilt mit Hacki“ anzeigen',
+    'Show Translations Automatically': 'Übersetzungen automatisch anzeigen',
     'Show URL': 'URL anzeigen',
+    'Show translated comments when opening a thread.':
+        'Übersetzte Kommentare beim Öffnen eines Threads anzeigen.',
+    'Show translation': 'Übersetzung anzeigen',
     'Skip Buttons': 'Sprungtasten',
     'Skip over Collapsed Comments': 'Eingeklappte Kommentare überspringen',
     'Small': 'Klein',
@@ -483,6 +490,16 @@ translationCatalogs = <String, Map<String, String>>{
         'versuchen. Daten werden stattdessen über die API geladen …',
     'Total votes: {count}': 'Stimmen insgesamt: {count}',
     'Trailing slide action': 'Hintere Wischaktion',
+    'Translate comments on device. Language models may need to '
+            'download.':
+        'Kommentare auf dem Gerät übersetzen. Sprachmodelle müssen '
+        'möglicherweise heruntergeladen werden.',
+    'Translation': 'Übersetzung',
+    'Translation Language': 'Übersetzungssprache',
+    'Translation is not available on this device.':
+        'Übersetzung ist auf diesem Gerät nicht verfügbar.',
+    'Translation unavailable. Showing original text.':
+        'Übersetzung nicht verfügbar. Originaltext wird angezeigt.',
     'True Dark Mode': 'Echter Dunkelmodus',
     'Turn on True Dark Mode in settings to use black background':
         'Echten Dunkelmodus in den Einstellungen aktivieren, um '
@@ -934,6 +951,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Haptic Feedback': 'Haptic Feedback',
     'Hide Preview on Collapse': 'Hide Preview on Collapse',
     'Hide Read Stories': 'Hide Read Stories',
+    'Hide translation': 'Hide translation',
     'Highlight New Comments': 'Highlight New Comments',
     'History': 'History',
     'Host': 'Host',
@@ -1016,6 +1034,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Notification on New Reply': 'Notification on New Reply',
     'Number of comments': 'Number of comments',
     'OP': 'OP',
+    'Off': 'Off',
     'Offline Mode': 'Offline Mode',
     'Offline mode activated.': 'Offline mode activated.',
     'Offline mode deactivated.': 'Offline mode deactivated.',
@@ -1080,6 +1099,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Reset item actions': 'Reset item actions',
     'Restore Default Settings': 'Restore Default Settings',
     'Restore default settings?': 'Restore default settings?',
+    'Retry': 'Retry',
     'Rich Story Tile': 'Rich Story Tile',
     'Right': 'Right',
     'SHOW': 'SHOW',
@@ -1117,7 +1137,11 @@ translationCatalogs = <String, Map<String, String>>{
     'Show Preview Image': 'Show Preview Image',
     'Show Rich Story Tile': 'Show Rich Story Tile',
     'Show Shared from Hacki Banner': 'Show Shared from Hacki Banner',
+    'Show Translations Automatically': 'Show Translations Automatically',
     'Show URL': 'Show URL',
+    'Show translated comments when opening a thread.':
+        'Show translated comments when opening a thread.',
+    'Show translation': 'Show translation',
     'Skip Buttons': 'Skip Buttons',
     'Skip over Collapsed Comments': 'Skip over Collapsed Comments',
     'Small': 'Small',
@@ -1208,6 +1232,16 @@ translationCatalogs = <String, Map<String, String>>{
         'fetching from API instead...',
     'Total votes: {count}': 'Total votes: {count}',
     'Trailing slide action': 'Trailing slide action',
+    'Translate comments on device. Language models may need to '
+            'download.':
+        'Translate comments on device. Language models may need to '
+        'download.',
+    'Translation': 'Translation',
+    'Translation Language': 'Translation Language',
+    'Translation is not available on this device.':
+        'Translation is not available on this device.',
+    'Translation unavailable. Showing original text.':
+        'Translation unavailable. Showing original text.',
     'True Dark Mode': 'True Dark Mode',
     'Turn on True Dark Mode in settings to use black background':
         'Turn on True Dark Mode in settings to use black background',
@@ -1638,6 +1672,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Haptic Feedback': 'Respuesta háptica',
     'Hide Preview on Collapse': 'Ocultar vista previa al contraer',
     'Hide Read Stories': 'Ocultar historias leídas',
+    'Hide translation': 'Ocultar traducción',
     'Highlight New Comments': 'Resaltar comentarios nuevos',
     'History': 'Historial',
     'Host': 'Servidor',
@@ -1724,6 +1759,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Notification on New Reply': 'Notificar nuevas respuestas',
     'Number of comments': 'Número de comentarios',
     'OP': 'Autor',
+    'Off': 'Desactivado',
     'Offline Mode': 'Modo sin conexión',
     'Offline mode activated.': 'Modo sin conexión activado.',
     'Offline mode deactivated.': 'Modo sin conexión desactivado.',
@@ -1791,6 +1827,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Reset item actions': 'Restablecer acciones de elementos',
     'Restore Default Settings': 'Restablecer ajustes predeterminados',
     'Restore default settings?': '¿Restablecer los ajustes predeterminados?',
+    'Retry': 'Reintentar',
     'Rich Story Tile': 'Vista enriquecida de historias',
     'Right': 'Derecha',
     'SHOW': 'PROYECTOS',
@@ -1828,7 +1865,11 @@ translationCatalogs = <String, Map<String, String>>{
     'Show Preview Image': 'Mostrar imagen de vista previa',
     'Show Rich Story Tile': 'Mostrar vista enriquecida de historias',
     'Show Shared from Hacki Banner': 'Mostrar banner «Compartido desde Hacki»',
+    'Show Translations Automatically': 'Mostrar traducciones automáticamente',
     'Show URL': 'Mostrar URL',
+    'Show translated comments when opening a thread.':
+        'Mostrar los comentarios traducidos al abrir un hilo.',
+    'Show translation': 'Mostrar traducción',
     'Skip Buttons': 'Botones de salto',
     'Skip over Collapsed Comments': 'Omitir comentarios contraídos',
     'Small': 'Pequeño',
@@ -1923,6 +1964,16 @@ translationCatalogs = <String, Map<String, String>>{
         '{retryAfter}, cargando desde la API...',
     'Total votes: {count}': 'Votos totales: {count}',
     'Trailing slide action': 'Acción al deslizar al final',
+    'Translate comments on device. Language models may need to '
+            'download.':
+        'Traduce los comentarios en el dispositivo. Puede ser '
+        'necesario descargar modelos de idiomas.',
+    'Translation': 'Traducción',
+    'Translation Language': 'Idioma de traducción',
+    'Translation is not available on this device.':
+        'La traducción no está disponible en este dispositivo.',
+    'Translation unavailable. Showing original text.':
+        'Traducción no disponible. Se muestra el texto original.',
     'True Dark Mode': 'Modo negro puro',
     'Turn on True Dark Mode in settings to use black background':
         'Activa el modo negro puro en ajustes para usar un fondo '
@@ -2371,6 +2422,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Haptic Feedback': 'Retour haptique',
     'Hide Preview on Collapse': 'Masquer l’aperçu après repli',
     'Hide Read Stories': 'Masquer les publications lues',
+    'Hide translation': 'Masquer la traduction',
     'Highlight New Comments': 'Surligner les nouveaux commentaires',
     'History': 'Historique',
     'Host': 'Hôte',
@@ -2463,6 +2515,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Notification on New Reply': 'Notifier les nouvelles réponses',
     'Number of comments': 'Nombre de commentaires',
     'OP': 'Auteur',
+    'Off': 'Désactivé',
     'Offline Mode': 'Mode hors ligne',
     'Offline mode activated.': 'Mode hors ligne activé.',
     'Offline mode deactivated.': 'Mode hors ligne désactivé.',
@@ -2532,6 +2585,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Reset item actions': 'Réinitialiser les actions des éléments',
     'Restore Default Settings': 'Rétablir les paramètres par défaut',
     'Restore default settings?': 'Rétablir les paramètres par défaut ?',
+    'Retry': 'Réessayer',
     'Rich Story Tile': 'Affichage enrichi des publications',
     'Right': 'Droite',
     'SHOW': 'PROJETS',
@@ -2570,7 +2624,13 @@ translationCatalogs = <String, Map<String, String>>{
     'Show Rich Story Tile': 'Afficher les publications enrichies',
     'Show Shared from Hacki Banner':
         'Afficher la bannière « Partagé depuis Hacki »',
+    'Show Translations Automatically':
+        'Afficher les traductions automatiquement',
     'Show URL': 'Afficher l’URL',
+    'Show translated comments when opening a thread.':
+        'Afficher les commentaires traduits à l’ouverture d’une '
+        'discussion.',
+    'Show translation': 'Afficher la traduction',
     'Skip Buttons': 'Boutons de saut',
     'Skip over Collapsed Comments': 'Ignorer les commentaires repliés',
     'Small': 'Petit',
@@ -2667,6 +2727,16 @@ translationCatalogs = <String, Map<String, String>>{
         'chargement depuis l’API…',
     'Total votes: {count}': 'Total des votes : {count}',
     'Trailing slide action': 'Action de glissement finale',
+    'Translate comments on device. Language models may need to '
+            'download.':
+        'Traduisez les commentaires sur l’appareil. Le '
+        'téléchargement de modèles de langue peut être nécessaire.',
+    'Translation': 'Traduction',
+    'Translation Language': 'Langue de traduction',
+    'Translation is not available on this device.':
+        'La traduction n’est pas disponible sur cet appareil.',
+    'Translation unavailable. Showing original text.':
+        'Traduction indisponible. Le texte original est affiché.',
     'True Dark Mode': 'Mode noir intégral',
     'Turn on True Dark Mode in settings to use black background':
         'Activez le mode noir intégral dans les paramètres pour '
@@ -3118,6 +3188,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Haptic Feedback': 'स्पर्श प्रतिक्रिया',
     'Hide Preview on Collapse': 'समेटने पर पूर्वावलोकन छिपाएँ',
     'Hide Read Stories': 'पढ़े गए लेख छिपाएँ',
+    'Hide translation': 'अनुवाद छिपाएँ',
     'Highlight New Comments': 'नई टिप्पणियाँ हाइलाइट करें',
     'History': 'इतिहास',
     'Host': 'होस्ट',
@@ -3203,6 +3274,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Notification on New Reply': 'नए जवाब की सूचना',
     'Number of comments': 'टिप्पणियों की संख्या',
     'OP': 'मूल लेखक',
+    'Off': 'बंद',
     'Offline Mode': 'ऑफ़लाइन मोड',
     'Offline mode activated.': 'ऑफ़लाइन मोड चालू है।',
     'Offline mode deactivated.': 'ऑफ़लाइन मोड बंद है।',
@@ -3268,6 +3340,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Reset item actions': 'पोस्ट की कार्रवाइयाँ रीसेट करें',
     'Restore Default Settings': 'डिफ़ॉल्ट सेटिंग्स बहाल करें',
     'Restore default settings?': 'डिफ़ॉल्ट सेटिंग्स बहाल करें?',
+    'Retry': 'फिर से कोशिश करें',
     'Rich Story Tile': 'विस्तृत लेख टाइल',
     'Right': 'दाएँ',
     'SHOW': 'प्रदर्शन',
@@ -3305,7 +3378,11 @@ translationCatalogs = <String, Map<String, String>>{
     'Show Preview Image': 'पूर्वावलोकन तस्वीर दिखाएँ',
     'Show Rich Story Tile': 'विस्तृत लेख टाइल दिखाएँ',
     'Show Shared from Hacki Banner': 'Hacki से साझा किया गया बैनर दिखाएँ',
+    'Show Translations Automatically': 'अनुवाद अपने आप दिखाएँ',
     'Show URL': 'URL दिखाएँ',
+    'Show translated comments when opening a thread.':
+        'थ्रेड खोलते समय अनुवाद की गई टिप्पणियाँ दिखाएँ।',
+    'Show translation': 'अनुवाद दिखाएँ',
     'Skip Buttons': 'आगे-पीछे जाने के बटन',
     'Skip over Collapsed Comments': 'समेटी गई टिप्पणियाँ छोड़ें',
     'Small': 'छोटा',
@@ -3396,6 +3473,16 @@ translationCatalogs = <String, Map<String, String>>{
         'करें, अब API से लोड किया जा रहा है…',
     'Total votes: {count}': 'कुल वोट: {count}',
     'Trailing slide action': 'अंतिम स्वाइप कार्रवाई',
+    'Translate comments on device. Language models may need to '
+            'download.':
+        'टिप्पणियों का अनुवाद डिवाइस पर करें। भाषा मॉडल डाउनलोड '
+        'करने पड़ सकते हैं।',
+    'Translation': 'अनुवाद',
+    'Translation Language': 'अनुवाद की भाषा',
+    'Translation is not available on this device.':
+        'इस डिवाइस पर अनुवाद उपलब्ध नहीं है।',
+    'Translation unavailable. Showing original text.':
+        'अनुवाद उपलब्ध नहीं है। मूल पाठ दिखाया जा रहा है।',
     'True Dark Mode': 'पूरी तरह गहरा मोड',
     'Turn on True Dark Mode in settings to use black background':
         'काला बैकग्राउंड इस्तेमाल करने के लिए सेटिंग्स में पूरी '
@@ -3814,6 +3901,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Haptic Feedback': '触覚フィードバック',
     'Hide Preview on Collapse': '折りたたみ時にプレビューを非表示',
     'Hide Read Stories': '既読の記事を非表示',
+    'Hide translation': '翻訳を非表示',
     'Highlight New Comments': '新しいコメントを強調表示',
     'History': '履歴',
     'Host': 'ホスト',
@@ -3893,6 +3981,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Notification on New Reply': '新しい返信の通知',
     'Number of comments': 'コメント数',
     'OP': '投稿者',
+    'Off': 'オフ',
     'Offline Mode': 'オフラインモード',
     'Offline mode activated.': 'オフラインモードを有効にしました。',
     'Offline mode deactivated.': 'オフラインモードを無効にしました。',
@@ -3955,6 +4044,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Reset item actions': '項目の操作をリセット',
     'Restore Default Settings': '既定の設定に戻す',
     'Restore default settings?': '既定の設定に戻しますか？',
+    'Retry': '再試行',
     'Rich Story Tile': 'リッチな記事タイル',
     'Right': '右',
     'SHOW': '紹介',
@@ -3989,7 +4079,11 @@ translationCatalogs = <String, Map<String, String>>{
     'Show Preview Image': 'プレビュー画像を表示',
     'Show Rich Story Tile': 'リッチな記事タイルを表示',
     'Show Shared from Hacki Banner': '「Hacki から共有」バナーを表示',
+    'Show Translations Automatically': '翻訳を自動表示',
     'Show URL': 'URL を表示',
+    'Show translated comments when opening a thread.':
+        'スレッドを開いたときに翻訳されたコメントを表示します。',
+    'Show translation': '翻訳を表示',
     'Skip Buttons': '移動ボタン',
     'Skip over Collapsed Comments': '折りたたんだコメントをスキップ',
     'Small': '小',
@@ -4065,6 +4159,14 @@ translationCatalogs = <String, Map<String, String>>{
         'リクエストが多すぎます（429）。{retryAfter} 後に再試行してください。代わりに API から取得中…',
     'Total votes: {count}': '総投票数：{count}',
     'Trailing slide action': '末尾側のスワイプ操作',
+    'Translate comments on device. Language models may need to '
+            'download.':
+        '端末上でコメントを翻訳します。言語モデルのダウンロードが必要な場合があります。',
+    'Translation': '翻訳',
+    'Translation Language': '翻訳先の言語',
+    'Translation is not available on this device.': 'この端末では翻訳を利用できません。',
+    'Translation unavailable. Showing original text.':
+        '翻訳を利用できないため、原文を表示しています。',
     'True Dark Mode': '完全なダークモード',
     'Turn on True Dark Mode in settings to use black background':
         '設定で完全なダークモードを有効にすると背景を黒にできます',
@@ -4447,6 +4549,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Haptic Feedback': '햅틱 피드백',
     'Hide Preview on Collapse': '접힌 댓글 미리 보기 숨기기',
     'Hide Read Stories': '읽은 게시글 숨기기',
+    'Hide translation': '번역 숨기기',
     'Highlight New Comments': '새 댓글 강조',
     'History': '기록',
     'Host': '호스트',
@@ -4526,6 +4629,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Notification on New Reply': '새 답글 알림',
     'Number of comments': '댓글 수',
     'OP': '작성자',
+    'Off': '끄기',
     'Offline Mode': '오프라인 모드',
     'Offline mode activated.': '오프라인 모드를 켰습니다.',
     'Offline mode deactivated.': '오프라인 모드를 껐습니다.',
@@ -4588,6 +4692,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Reset item actions': '항목 동작 초기화',
     'Restore Default Settings': '기본 설정 복원',
     'Restore default settings?': '기본 설정을 복원할까요?',
+    'Retry': '다시 시도',
     'Rich Story Tile': '확장 게시글 타일',
     'Right': '오른쪽',
     'SHOW': '소개',
@@ -4622,7 +4727,11 @@ translationCatalogs = <String, Map<String, String>>{
     'Show Preview Image': '미리 보기 이미지 표시',
     'Show Rich Story Tile': '확장 게시글 타일 표시',
     'Show Shared from Hacki Banner': 'Hacki 공유 배너 표시',
+    'Show Translations Automatically': '번역 자동 표시',
     'Show URL': 'URL 표시',
+    'Show translated comments when opening a thread.':
+        '스레드를 열 때 번역된 댓글을 표시합니다.',
+    'Show translation': '번역 표시',
     'Skip Buttons': '댓글 이동 버튼',
     'Skip over Collapsed Comments': '접힌 댓글 건너뛰기',
     'Small': '작게',
@@ -4702,6 +4811,14 @@ translationCatalogs = <String, Map<String, String>>{
         '중...',
     'Total votes: {count}': '총 투표 수: {count}',
     'Trailing slide action': '끝 방향 스와이프 동작',
+    'Translate comments on device. Language models may need to '
+            'download.':
+        '기기에서 댓글을 번역합니다. 언어 모델을 다운로드해야 할 수 있습니다.',
+    'Translation': '번역',
+    'Translation Language': '번역 언어',
+    'Translation is not available on this device.': '이 기기에서는 번역을 사용할 수 없습니다.',
+    'Translation unavailable. Showing original text.':
+        '번역을 사용할 수 없어 원문을 표시합니다.',
     'True Dark Mode': '완전한 다크 모드',
     'Turn on True Dark Mode in settings to use black background':
         '설정에서 완전한 다크 모드를 켜면 검은색 배경을 사용할 수 있습니다',
@@ -5104,6 +5221,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Haptic Feedback': 'Resposta tátil',
     'Hide Preview on Collapse': 'Ocultar prévia ao recolher',
     'Hide Read Stories': 'Ocultar publicações lidas',
+    'Hide translation': 'Ocultar tradução',
     'Highlight New Comments': 'Destacar novos comentários',
     'History': 'Histórico',
     'Host': 'Servidor',
@@ -5193,6 +5311,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Notification on New Reply': 'Notificar novas respostas',
     'Number of comments': 'Número de comentários',
     'OP': 'Autor',
+    'Off': 'Desativado',
     'Offline Mode': 'Modo offline',
     'Offline mode activated.': 'Modo offline ativado.',
     'Offline mode deactivated.': 'Modo offline desativado.',
@@ -5260,6 +5379,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Reset item actions': 'Redefinir ações dos itens',
     'Restore Default Settings': 'Restaurar configurações padrão',
     'Restore default settings?': 'Restaurar configurações padrão?',
+    'Retry': 'Tentar novamente',
     'Rich Story Tile': 'Cartão detalhado de publicação',
     'Right': 'Direita',
     'SHOW': 'PROJETOS',
@@ -5298,7 +5418,11 @@ translationCatalogs = <String, Map<String, String>>{
     'Show Preview Image': 'Mostrar imagem de prévia',
     'Show Rich Story Tile': 'Mostrar cartão detalhado da publicação',
     'Show Shared from Hacki Banner': 'Mostrar faixa Compartilhado pelo Hacki',
+    'Show Translations Automatically': 'Mostrar traduções automaticamente',
     'Show URL': 'Mostrar URL',
+    'Show translated comments when opening a thread.':
+        'Mostrar comentários traduzidos ao abrir uma discussão.',
+    'Show translation': 'Mostrar tradução',
     'Skip Buttons': 'Botões de navegação entre comentários',
     'Skip over Collapsed Comments': 'Pular comentários recolhidos',
     'Small': 'Pequena',
@@ -5394,6 +5518,16 @@ translationCatalogs = <String, Map<String, String>>{
         '{retryAfter}, buscando pela API...',
     'Total votes: {count}': 'Total de votos: {count}',
     'Trailing slide action': 'Ação ao deslizar no fim',
+    'Translate comments on device. Language models may need to '
+            'download.':
+        'Traduza comentários no dispositivo. Pode ser necessário '
+        'baixar modelos de idioma.',
+    'Translation': 'Tradução',
+    'Translation Language': 'Idioma da tradução',
+    'Translation is not available on this device.':
+        'A tradução não está disponível neste dispositivo.',
+    'Translation unavailable. Showing original text.':
+        'Tradução indisponível. Exibindo o texto original.',
     'True Dark Mode': 'Modo escuro absoluto',
     'Turn on True Dark Mode in settings to use black background':
         'Ative o modo escuro absoluto nas configurações para usar '
@@ -5819,6 +5953,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Haptic Feedback': '触觉反馈',
     'Hide Preview on Collapse': '折叠时隐藏预览',
     'Hide Read Stories': '隐藏已读文章',
+    'Hide translation': '隐藏翻译',
     'Highlight New Comments': '突出显示新评论',
     'History': '历史记录',
     'Host': '主机',
@@ -5893,6 +6028,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Notification on New Reply': '新回复通知',
     'Number of comments': '评论数量',
     'OP': '原作者',
+    'Off': '关闭',
     'Offline Mode': '离线模式',
     'Offline mode activated.': '离线模式已开启。',
     'Offline mode deactivated.': '离线模式已关闭。',
@@ -5955,6 +6091,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Reset item actions': '重置条目操作',
     'Restore Default Settings': '恢复默认设置',
     'Restore default settings?': '恢复默认设置？',
+    'Retry': '重试',
     'Rich Story Tile': '丰富文章卡片',
     'Right': '右侧',
     'SHOW': '展示',
@@ -5989,7 +6126,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Show Preview Image': '显示预览图片',
     'Show Rich Story Tile': '显示丰富文章卡片',
     'Show Shared from Hacki Banner': '显示“分享自 Hacki”横幅',
+    'Show Translations Automatically': '自动显示翻译',
     'Show URL': '显示网址',
+    'Show translated comments when opening a thread.': '打开讨论串时显示已翻译的评论。',
+    'Show translation': '显示翻译',
     'Skip Buttons': '跳转按钮',
     'Skip over Collapsed Comments': '跳过已折叠的评论',
     'Small': '小',
@@ -6062,6 +6202,13 @@ translationCatalogs = <String, Map<String, String>>{
         '请求过多（429），请在 {retryAfter} 后重试，正在改用 API 获取……',
     'Total votes: {count}': '总票数：{count}',
     'Trailing slide action': '后侧滑动操作',
+    'Translate comments on device. Language models may need to '
+            'download.':
+        '在设备上翻译评论。可能需要下载语言模型。',
+    'Translation': '翻译',
+    'Translation Language': '翻译目标语言',
+    'Translation is not available on this device.': '此设备不支持翻译。',
+    'Translation unavailable. Showing original text.': '翻译不可用，正在显示原文。',
     'True Dark Mode': '纯黑深色模式',
     'Turn on True Dark Mode in settings to use black background':
         '在设置中开启纯黑深色模式可使用黑色背景',
@@ -6429,6 +6576,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Haptic Feedback': '觸覺回饋',
     'Hide Preview on Collapse': '收合時隱藏預覽',
     'Hide Read Stories': '隱藏已讀文章',
+    'Hide translation': '隱藏翻譯',
     'Highlight New Comments': '醒目標示新留言',
     'History': '歷史紀錄',
     'Host': '主機',
@@ -6503,6 +6651,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Notification on New Reply': '新回覆通知',
     'Number of comments': '留言數量',
     'OP': '原作者',
+    'Off': '關閉',
     'Offline Mode': '離線模式',
     'Offline mode activated.': '離線模式已開啟。',
     'Offline mode deactivated.': '離線模式已關閉。',
@@ -6565,6 +6714,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Reset item actions': '重設項目操作',
     'Restore Default Settings': '還原預設設定',
     'Restore default settings?': '還原預設設定？',
+    'Retry': '重試',
     'Rich Story Tile': '圖文文章卡片',
     'Right': '右側',
     'SHOW': '展示',
@@ -6599,7 +6749,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Show Preview Image': '顯示預覽圖片',
     'Show Rich Story Tile': '顯示圖文文章卡片',
     'Show Shared from Hacki Banner': '顯示「分享自 Hacki」橫幅',
+    'Show Translations Automatically': '自動顯示翻譯',
     'Show URL': '顯示網址',
+    'Show translated comments when opening a thread.': '開啟討論串時顯示已翻譯的留言。',
+    'Show translation': '顯示翻譯',
     'Skip Buttons': '跳轉按鈕',
     'Skip over Collapsed Comments': '跳過已收合的留言',
     'Small': '小',
@@ -6672,6 +6825,13 @@ translationCatalogs = <String, Map<String, String>>{
         '請求過多（429），請在 {retryAfter} 後重試，正在改用 API 取得……',
     'Total votes: {count}': '總票數：{count}',
     'Trailing slide action': '後側滑動操作',
+    'Translate comments on device. Language models may need to '
+            'download.':
+        '在裝置上翻譯留言。可能需要下載語言模型。',
+    'Translation': '翻譯',
+    'Translation Language': '翻譯目標語言',
+    'Translation is not available on this device.': '此裝置不支援翻譯。',
+    'Translation unavailable. Showing original text.': '無法翻譯，正在顯示原文。',
     'True Dark Mode': '純黑深色模式',
     'Turn on True Dark Mode in settings to use black background':
         '在設定中開啟純黑深色模式可使用黑色背景',

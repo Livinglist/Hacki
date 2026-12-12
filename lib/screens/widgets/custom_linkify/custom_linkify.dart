@@ -348,7 +348,10 @@ class LinkableSpan extends WidgetSpan {
        );
 }
 
-/// Raw TextSpan builder for more control on the RichText
+/// Raw TextSpan builder for more control on the RichText.
+///
+/// When using text spans for links, the caller owns the recognizers reported
+/// through [onLinkRecognizerCreated] and must dispose them with the display.
 TextSpan buildTextSpan(
   List<LinkifyElement> elements, {
   required Color primaryColor,
@@ -356,10 +359,23 @@ TextSpan buildTextSpan(
   TextStyle? linkStyle,
   LinkCallback? onOpen,
   bool shouldUseMouseRegion = false,
+  bool useTextSpansForLinks = false,
+  ValueChanged<TapGestureRecognizer>? onLinkRecognizerCreated,
 }) {
   return TextSpan(
     children: elements.map<InlineSpan>((LinkifyElement element) {
       if (element is LinkableElement) {
+        if (useTextSpansForLinks) {
+          final TapGestureRecognizer? recognizer = onOpen == null
+              ? null
+              : (TapGestureRecognizer()..onTap = () => onOpen(element));
+          if (recognizer != null) onLinkRecognizerCreated?.call(recognizer);
+          return TextSpan(
+            text: element.text,
+            style: linkStyle,
+            recognizer: recognizer,
+          );
+        }
         if (shouldUseMouseRegion) {
           return LinkableSpan(
             mouseCursor: SystemMouseCursors.click,

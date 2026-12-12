@@ -107,6 +107,133 @@ void main() {
     );
   });
 
+  group('translation language', () {
+    test('starts off independently of the app language', () async {
+      SharedPreferences.setMockInitialValues(<String, Object>{
+        const LanguagePreference().key: 'fr',
+      });
+      final PreferenceCubit cubit = await loadCubit();
+
+      expect(cubit.state.languageCode, 'fr');
+      expect(cubit.state.translationLanguageCode, isEmpty);
+    });
+
+    test('persists a target and Off across launches', () async {
+      final PreferenceCubit cubit = await loadCubit();
+      cubit.update(const TranslationLanguagePreference(val: 'zh-Hans'));
+
+      final PreferenceCubit restored = await loadCubit();
+      expect(restored.state.translationLanguageCode, 'zh-Hans');
+
+      restored.update(const TranslationLanguagePreference());
+      expect((await loadCubit()).state.translationLanguageCode, isEmpty);
+      final SharedPreferences prefs = await SharedPreferences.getInstance();
+      expect(
+        prefs.getString(const TranslationLanguagePreference().key),
+        isEmpty,
+      );
+    });
+
+    test('changing the app language leaves the target unchanged', () async {
+      final PreferenceCubit cubit = await loadCubit();
+      cubit
+        ..update(const TranslationLanguagePreference(val: 'de'))
+        ..update(const LanguagePreference(val: 'ja'));
+
+      final PreferenceState restored = (await loadCubit()).state;
+      expect(restored.languageCode, 'ja');
+      expect(restored.translationLanguageCode, 'de');
+    });
+
+    test('restoring defaults disables translation', () async {
+      final PreferenceCubit cubit = await loadCubit();
+      cubit
+        ..update(const TranslationLanguagePreference(val: 'es'))
+        ..restoreDefaultSettings();
+
+      expect(cubit.state.translationLanguageCode, isEmpty);
+      expect((await loadCubit()).state.translationLanguageCode, isEmpty);
+    });
+  });
+
+  group('automatic translation visibility', () {
+    test('defaults on independently of target and app language', () async {
+      expect(
+        PreferenceState.init().shouldShowTranslationsAutomatically,
+        isTrue,
+      );
+      SharedPreferences.setMockInitialValues(<String, Object>{
+        const LanguagePreference().key: 'fr',
+      });
+      final PreferenceCubit cubit = await loadCubit();
+
+      expect(cubit.state.shouldShowTranslationsAutomatically, isTrue);
+      expect(cubit.state.translationLanguageCode, isEmpty);
+      expect(cubit.state.languageCode, 'fr');
+      expect(
+        cubit.state.settingsPreferences
+            .whereType<ShowTranslationsAutomaticallyPreference>(),
+        isEmpty,
+      );
+    });
+
+    test('persists off without changing the target or app language', () async {
+      final PreferenceCubit cubit = await loadCubit();
+      cubit
+        ..update(const TranslationLanguagePreference(val: 'zh-Hans'))
+        ..update(const LanguagePreference(val: 'ja'))
+        ..update(const ShowTranslationsAutomaticallyPreference(val: false));
+
+      final PreferenceState restored = (await loadCubit()).state;
+      expect(restored.shouldShowTranslationsAutomatically, isFalse);
+      expect(restored.translationLanguageCode, 'zh-Hans');
+      expect(restored.languageCode, 'ja');
+      final SharedPreferences prefs = await SharedPreferences.getInstance();
+      expect(
+        prefs.getBool(const ShowTranslationsAutomaticallyPreference().key),
+        isFalse,
+      );
+    });
+
+    test(
+      'target and app language changes preserve visibility choice',
+      () async {
+        final PreferenceCubit cubit = await loadCubit();
+        cubit
+          ..update(const ShowTranslationsAutomaticallyPreference(val: false))
+          ..update(const TranslationLanguagePreference(val: 'de'))
+          ..update(const LanguagePreference(val: 'ja'));
+        expect(cubit.state.shouldShowTranslationsAutomatically, isFalse);
+
+        cubit.update(const TranslationLanguagePreference());
+        final PreferenceState restored = (await loadCubit()).state;
+        expect(restored.shouldShowTranslationsAutomatically, isFalse);
+        expect(restored.translationLanguageCode, isEmpty);
+        expect(restored.languageCode, 'ja');
+      },
+    );
+
+    test('restoring defaults turns automatic visibility back on', () async {
+      final PreferenceCubit cubit = await loadCubit();
+      cubit
+        ..update(const ShowTranslationsAutomaticallyPreference(val: false))
+        ..update(const TranslationLanguagePreference(val: 'es'))
+        ..update(const LanguagePreference(val: 'ja'))
+        ..restoreDefaultSettings();
+
+      expect(cubit.state.shouldShowTranslationsAutomatically, isTrue);
+      final PreferenceState restored = (await loadCubit()).state;
+      expect(restored.shouldShowTranslationsAutomatically, isTrue);
+      expect(restored.translationLanguageCode, isEmpty);
+      expect(restored.languageCode, isEmpty);
+      final SharedPreferences prefs = await SharedPreferences.getInstance();
+      expect(
+        prefs.getBool(const ShowTranslationsAutomaticallyPreference().key),
+        isTrue,
+      );
+    });
+  });
+
   test('persists order and visibility across preference reloads', () async {
     final PreferenceCubit original = await loadCubit();
     final List<ItemMenuAction> order = ItemMenuAction.values.reversed.toList();

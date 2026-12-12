@@ -22,6 +22,8 @@ class CommentTile extends StatelessWidget {
     required this.fetchMode,
     super.key,
     this.onMoreTapped,
+    this.translate = false,
+    this.searchQuery = '',
     this.onEditTapped,
     this.onTrailingActionTapped,
     this.onLeadingActionTapped,
@@ -43,6 +45,8 @@ class CommentTile extends StatelessWidget {
     this.commentBackgroundColor = Colors.transparent,
   });
 
+  final bool translate;
+  final String searchQuery;
   final String? opUsername;
   final Comment comment;
   final int level;
@@ -271,6 +275,8 @@ class CommentTile extends StatelessWidget {
                           Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: <Widget>[
+                              // Keep both text views translated while one
+                              // fades out during the collapse animation.
                               AnimatedCrossFade(
                                 duration: AppDurations.commentExpansion,
                                 crossFadeState:
@@ -307,19 +313,9 @@ class CommentTile extends StatelessWidget {
                                             const CenteredText.blocked()
                                           else
                                             Expanded(
-                                              child: Text(
-                                                comment.text,
-                                                style: TextStyle(
-                                                  color: Theme.of(
-                                                    context,
-                                                  ).disabledColor,
-                                                  fontSize: prefState
-                                                      .fontSize
-                                                      .fontSize,
-                                                  overflow:
-                                                      TextOverflow.ellipsis,
-                                                ),
-                                                maxLines: 1,
+                                              child: _collapsedPreview(
+                                                context,
+                                                prefState,
                                               ),
                                             ),
                                         ],
@@ -374,6 +370,9 @@ class CommentTile extends StatelessWidget {
                                           return ItemText(
                                             key: ValueKey<int>(comment.id),
                                             item: comment,
+                                            translate:
+                                                translate && !comment.isPending,
+                                            searchQuery: searchQuery,
                                             selectable: isSelectable,
                                             textScaler: MediaQuery.of(
                                               context,
@@ -454,6 +453,29 @@ class CommentTile extends StatelessWidget {
 
             return wrapper;
           },
+    );
+  }
+
+  Widget _collapsedPreview(BuildContext context, PreferenceState preference) {
+    Widget preview(String text) => Text(
+      text,
+      style: TextStyle(
+        color: Theme.of(context).disabledColor,
+        fontSize: preference.fontSize.fontSize,
+        overflow: TextOverflow.ellipsis,
+      ),
+      maxLines: 1,
+    );
+
+    final Widget original = preview(comment.text);
+    if (!translate || !isActionable || comment.isPending) {
+      return original;
+    }
+    return TranslatedText(
+      commentId: comment.id,
+      source: comment.text,
+      builder: (_, String text) => preview(text),
+      child: original,
     );
   }
 

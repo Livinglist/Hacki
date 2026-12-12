@@ -24,57 +24,78 @@ class CustomAppBar extends AppBar {
     VoidCallback? onZoomTap,
     bool? expanded,
   }) : super(
-         leading: onBackTap == null || !Platform.isAndroid
-             ? null
-             : IconButton(
-                 icon: const Icon(Icons.arrow_back),
-                 onPressed: onBackTap,
-               ),
-         elevation: Dimens.zero,
-         actions: <Widget>[
-           if (splitViewEnabled) ...<Widget>[
-             IconButton(
-               icon: Icon(
-                 expanded ?? false
-                     ? FeatherIcons.minimize2
-                     : FeatherIcons.maximize2,
-                 size: TextDimens.pt20,
-                 color: Theme.of(context).colorScheme.onSurface,
-               ),
-               onPressed: () {
-                 HapticFeedbackUtils.light();
-                 onZoomTap?.call();
-               },
+         leading: switch (splitViewEnabled) {
+           true => IconButton(
+             icon: Icon(
+               expanded ?? false
+                   ? FeatherIcons.minimize2
+                   : FeatherIcons.maximize2,
+               size: TextDimens.pt20,
+               color: Theme.of(context).colorScheme.onSurface,
              ),
-             const Spacer(),
-           ],
-           BlocBuilder<TipsCubit, TipsState>(
-             builder: (BuildContext context, TipsState state) {
-               if (state.isTipsCompleted(Tips.itemScreen)) {
-                 return const SizedBox.shrink();
-               }
-               return const ItemScreenTips();
+             onPressed: () {
+               HapticFeedbackUtils.light();
+               onZoomTap?.call();
              },
            ),
-           const InThreadSearchIconButton(),
-           IconButton(
-             key: fontSizeIconButtonKey,
-             icon: Text(
-               String.fromCharCode(FeatherIcons.type.codePoint),
-               style: TextStyle(
-                 fontWeight: FontWeight.w800,
-                 fontSize: TextDimens.pt18,
-                 fontFamily: FeatherIcons.type.fontFamily,
-                 package: FeatherIcons.type.fontPackage,
-                 color: Theme.of(context).colorScheme.onSurface,
-               ),
-               textScaler: TextScaler.noScaling,
-             ),
-             onPressed: onFontSizeTap,
+           false when onBackTap != null && Platform.isAndroid => IconButton(
+             icon: const Icon(Icons.arrow_back),
+             onPressed: onBackTap,
            ),
-           PinIconButton(item: item),
-           FavIconButton(storyId: item.id),
-           const SettingsButton(),
+           _ => null,
+         },
+         elevation: Dimens.zero,
+         actions: <Widget>[
+           Flexible(
+             child: Padding(
+               // Keep actions clear of the leading back or zoom button.
+               padding: const EdgeInsetsDirectional.only(start: kToolbarHeight),
+               child: Row(
+                 mainAxisSize: MainAxisSize.min,
+                 mainAxisAlignment: MainAxisAlignment.end,
+                 children: <Widget>[
+                   const TranslationIconButton(),
+                   Flexible(
+                     child: SingleChildScrollView(
+                       scrollDirection: Axis.horizontal,
+                       child: Row(
+                         mainAxisSize: MainAxisSize.min,
+                         children: <Widget>[
+                           BlocBuilder<TipsCubit, TipsState>(
+                             builder: (BuildContext context, TipsState state) {
+                               if (state.isTipsCompleted(Tips.itemScreen)) {
+                                 return const SizedBox.shrink();
+                               }
+                               return const ItemScreenTips();
+                             },
+                           ),
+                           const InThreadSearchIconButton(),
+                           IconButton(
+                             key: fontSizeIconButtonKey,
+                             icon: Text(
+                               String.fromCharCode(FeatherIcons.type.codePoint),
+                               style: TextStyle(
+                                 fontWeight: FontWeight.w800,
+                                 fontSize: TextDimens.pt18,
+                                 fontFamily: FeatherIcons.type.fontFamily,
+                                 package: FeatherIcons.type.fontPackage,
+                                 color: Theme.of(context).colorScheme.onSurface,
+                               ),
+                               textScaler: TextScaler.noScaling,
+                             ),
+                             onPressed: onFontSizeTap,
+                           ),
+                           PinIconButton(item: item),
+                           FavIconButton(storyId: item.id),
+                           const SettingsButton(),
+                         ],
+                       ),
+                     ),
+                   ),
+                 ],
+               ),
+             ),
+           ),
          ],
        );
 }

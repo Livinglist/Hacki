@@ -59,6 +59,7 @@ class MainView extends StatelessWidget {
         Positioned.fill(
           child: BlocBuilder<CommentsCubit, CommentsState>(
             buildWhen: (CommentsState previous, CommentsState current) =>
+                previous.item != current.item ||
                 previous.comments != current.comments ||
                 previous.status != current.status,
             builder: (BuildContext context, CommentsState state) {
@@ -216,6 +217,7 @@ class MainView extends StatelessWidget {
                         ),
                         child: CommentTile(
                           comment: comment,
+                          translate: true,
                           commentBackgroundColor: Theme.of(context).canvasColor,
                           index: index,
                           level: comment.level,
@@ -564,13 +566,15 @@ class _ParentItemSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final Item item = state.item;
     return Semantics(
-      label: 'Posted by {author} {time}, {title}. {text}'
-          .i18nWith(<String, Object>{
-            'author': item.by,
-            'time': item.timeAgo,
-            'title': item.title,
-            'text': item.text,
-          }),
+      label: 'Posted by {author} {time}, {title}. {text}'.i18nWith(
+        <String, Object>{
+          'author': item.by,
+          'time': item.timeAgo,
+          'title': item.title,
+          // ItemText announces the body in the displayed language.
+          'text': '',
+        },
+      ),
       child: Column(
         children: <Widget>[
           if (!splitViewEnabled)
@@ -726,6 +730,8 @@ class _ParentItemSection extends StatelessWidget {
                                   ),
                                   child: ItemText(
                                     item: item,
+                                    translate:
+                                        item is! Comment || !item.isPending,
                                     textScaler: MediaQuery.of(
                                       context,
                                     ).textScaler,

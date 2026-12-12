@@ -198,7 +198,7 @@ void main() {
       expect(cubit.state.languageCode, 'zh_TW');
       expect((await loadCubit()).state.languageCode, 'zh_TW');
       expect(L10n.current.localeName, 'zh_TW');
-      expect(find.text('語言'), findsOneWidget);
+      expect(find.text('語言 (Language)'), findsOneWidget);
       final BuildContext traditional = tester.element(
         find.byType(LanguageSettings),
       );
@@ -215,7 +215,7 @@ void main() {
       expect(cubit.state.languageCode, 'zh');
       expect((await loadCubit()).state.languageCode, 'zh');
       expect(L10n.current.localeName, 'zh');
-      expect(find.text('语言'), findsOneWidget);
+      expect(find.text('语言 (Language)'), findsOneWidget);
 
       tester.binding.platformDispatcher.localesTestValue = <Locale>[
         const Locale.fromSubtags(languageCode: 'zh', scriptCode: 'Hant'),
@@ -275,7 +275,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(cubit.state.languageCode, 'es');
     expect(L10n.current.localeName, 'es');
-    expect(find.text('Language'.i18n), findsOneWidget);
+    expect(find.text('Idioma (Language)'), findsOneWidget);
     // The app-level listener must refresh the const child too.
     expect(find.text('empty'.i18n), findsOneWidget);
 
@@ -354,7 +354,11 @@ void main() {
       for (final String code in L10n.languageNames.keys) {
         cubit.update(LanguagePreference(val: code));
         await tester.pumpAndSettle();
-        expect(find.text('Language'.i18n), findsOneWidget);
+        final String title = 'Language'.i18n;
+        expect(
+          find.text(code == 'en' ? title : '$title (Language)'),
+          findsOneWidget,
+        );
         expect(tester.takeException(), isNull, reason: code);
       }
     },

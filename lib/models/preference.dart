@@ -55,6 +55,8 @@ abstract final class Preference<T> extends Equatable with SettingsDisplayable {
         const SwappedSlidePanesPreference(),
         const ItemMenuActionsPreference(),
         const LanguagePreference(),
+        const TranslationLanguagePreference(),
+        const ShowTranslationsAutomaticallyPreference(),
 
         ///
         /// !!! NOTE !!!
@@ -1311,4 +1313,44 @@ final class LanguagePreference extends StringPreference {
   @override
   LanguagePreference copyWith({required String? val}) =>
       LanguagePreference(val: val);
+}
+
+/// An empty value disables comment translation; other values are BCP 47 tags.
+final class TranslationLanguagePreference extends StringPreference {
+  const TranslationLanguagePreference({String? val}) : super(val: val ?? '');
+
+  @override
+  String get key => 'translationLanguagePreference';
+
+  @override
+  String get title => 'Translation Language'.i18n;
+
+  @override
+  bool get isDisplayable => false;
+
+  @override
+  TranslationLanguagePreference copyWith({required String? val}) =>
+      TranslationLanguagePreference(val: val);
+}
+
+/// Controls initial comment visibility independently of the translation target.
+final class ShowTranslationsAutomaticallyPreference extends BooleanPreference {
+  const ShowTranslationsAutomaticallyPreference({bool? val})
+    : super(val: val ?? true);
+
+  @override
+  String get key => 'showTranslationsAutomaticallyPreference';
+
+  @override
+  String get title => 'Show Translations Automatically'.i18n;
+
+  @override
+  String get subtitle => 'Show translated comments when opening a thread.'.i18n;
+
+  @override
+  bool get isDisplayable => false;
+
+  @override
+  ShowTranslationsAutomaticallyPreference copyWith({required bool? val}) =>
+      ShowTranslationsAutomaticallyPreference(val: val);
 }
