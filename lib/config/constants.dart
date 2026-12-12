@@ -166,6 +166,8 @@ abstract class AppDurations {
   static const Duration twoMinutes = Duration(minutes: 2);
   static const Duration threeMinutes = Duration(minutes: 3);
   static const Duration fiveMinutes = Duration(minutes: 5);
+
+  static const Duration commentExpansion = ms300;
 }
 
 abstract class HeroTags {

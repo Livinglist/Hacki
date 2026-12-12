@@ -8,6 +8,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hacki/config/constants.dart';
 import 'package:hacki/config/locator.dart';
 import 'package:hacki/cubits/cubits.dart';
 import 'package:hacki/models/models.dart';
@@ -148,6 +149,7 @@ void main() {
 
   Future<void> pumpThread(
     WidgetTester tester, {
+    bool animateRoots = false,
     GlobalKey? captureKey,
     ThemeData? theme,
   }) async {
@@ -185,6 +187,19 @@ void main() {
                           final GlobalKey? key = cubit.globalKeys[comment.id];
                           if (comment.isHiddenByUser) {
                             return SizedBox.shrink(key: key);
+                          }
+                          if (animateRoots && comment.isRoot) {
+                            return AnimatedCrossFade(
+                              key: key,
+                              duration: AppDurations.commentExpansion,
+                              crossFadeState: comment.isCollapsedByUser
+                                  ? CrossFadeState.showFirst
+                                  : CrossFadeState.showSecond,
+                              firstChild: const SizedBox(height: 40),
+                              secondChild: SizedBox(
+                                height: commentHeights[comment.id] ?? 240,
+                              ),
+                            );
                           }
                           return SizedBox(
                             key: key,
@@ -1613,6 +1628,69 @@ void main() {
     expect(cubit.state.navigationStack, same(saved));
   });
 
+  testWidgets('search expands the first root before scrolling to its reply', (
+    WidgetTester tester,
+  ) async {
+    commentHeights[1] = 490;
+    cubit.globalKeys[1] = GlobalKey();
+    cubit.globalKeys[2] = GlobalKey();
+    cubit.collapse(cubit.state.comments.first);
+    await pumpThread(tester, animateRoots: true);
+    expect(cubit.state.comments[1].isHiddenByUser, isTrue);
+
+    // The list can report the old position even after the tile moves.
+    final Rect viewport = tester.getRect(find.byType(ScrollablePositionedList));
+    final Finder root = find.byKey(cubit.globalKeys[1]!);
+    final double rootTop = tester.getTopLeft(root).dy;
+    final double destination = viewport.top + viewport.height * 0.15;
+    double replyTop() => tester.getTopLeft(find.text('Comment 2')).dy;
+
+    final Future<void> jump = cubit.scrollToComment(cubit.state.comments[1]);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 150));
+    expect(tester.getSize(root).height, inExclusiveRange(40, 490));
+    expect(tester.getTopLeft(root).dy, rootTop);
+
+    await tester.pump(const Duration(milliseconds: 150));
+    expect(tester.getSize(root).height, 490);
+    expect(tester.getTopLeft(root).dy, rootTop);
+    final double expandedTop = replyTop();
+    expect(expandedTop, rootTop + 490);
+
+    await tester.pump();
+    await tester.pump();
+    await tester.pump(AppDurations.ms200);
+    expect(replyTop(), inExclusiveRange(destination, expandedTop));
+    await settleCommentJump(tester);
+    await jump;
+
+    expect(replyTop(), closeTo(destination, 1));
+    expectPosition(2, 0.15);
+    cubit.navigateBack();
+    await settleCommentJump(tester);
+    expectPosition(0, 0);
+  });
+
+  testWidgets('Back during expansion cancels the pending search scroll', (
+    WidgetTester tester,
+  ) async {
+    cubit.globalKeys[1] = GlobalKey();
+    cubit.globalKeys[2] = GlobalKey();
+    cubit.collapse(cubit.state.comments.first);
+    await pumpThread(tester, animateRoots: true);
+
+    final Future<void> jump = cubit.scrollToComment(cubit.state.comments[1]);
+    await tester.pump();
+    await tester.pump(AppDurations.ms100);
+    expect(cubit.state.comments.first.isCollapsedByUser, isFalse);
+    cubit.navigateBack();
+    await settleCommentJump(tester);
+    await jump;
+
+    expectPosition(0, 0);
+    expect(cubit.state.canNavigateForward, isTrue);
+  });
+
   for (final bool hasTargetKey in <bool>[false, true]) {
     testWidgets('Back reveals a saved target hidden by its collapsed parent '
         '${hasTargetKey ? 'with' : 'without'} a target key', (
@@ -1740,7 +1818,7 @@ void main() {
         }).toList(),
       ),
     );
-    await settleScroll(tester);
+    await settleCommentJump(tester);
     await jump;
     expect(cubit.state.comments[2].isCollapsedByUser, isFalse);
     expect(cubit.state.comments[3].isHiddenByUser, isFalse);

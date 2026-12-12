@@ -5,7 +5,6 @@ import 'package:bloc/bloc.dart';
 import 'package:collection/collection.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:equatable/equatable.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/rendering.dart' show ScrollDirection;
 import 'package:flutter/scheduler.dart';
 import 'package:hacki/config/constants.dart';
@@ -1059,137 +1058,113 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
     bool recordNavigation = true,
     double alignment = _jumpAlignment,
   }) async {
-    /// Find out the index of the comment in the thread.
     final Comment? matchedComment = state.comments.singleWhereOrNull(
       (Comment c) => c.id == comment.id,
     );
     if (matchedComment == null) return;
-    final int index = state.comments.indexOf(matchedComment);
 
     if (!isRetrying && recordNavigation) {
       _recordNavigationTo(matchedComment, alignment: alignment);
     }
 
+    bool expanded = false;
+    Comment? current = matchedComment;
+    while (current != null) {
+      if (current.isCollapsedByUser) {
+        uncollapse(current);
+        expanded = true;
+      }
+      current = state.comments.singleWhereOrNull(
+        (Comment c) => c.id == current?.parent,
+      );
+    }
+
+    if (expanded && !await _waitForCommentExpansion()) return;
+
+    // A refresh can move or replace the target while the branch opens.
+    final int index = state.comments.indexWhere(
+      (Comment target) => target.id == matchedComment.id,
+    );
+    if (index < 0) return;
+    final Comment target = state.comments.elementAt(index);
+    if (target.isHiddenByUser || target.isCollapsedByUser) {
+      if (!isRetrying) {
+        await scrollToComment(target, isRetrying: true, alignment: alignment);
+      }
+      return;
+    }
+
     final Future<void> initialScroll = scrollTo(
       index: index + 1,
       alignment: alignment,
-      duration: AppDurations.ms300,
+      duration: expanded ? AppDurations.ms400 : AppDurations.ms300,
+      curve: expanded ? Curves.easeInOut : Curves.linear,
     );
     int generation = _scrollGeneration;
     await initialScroll;
     if (isClosed || generation != _scrollGeneration) return;
+    if (globalKeys[matchedComment.id]?.currentContext == null) return;
 
-    /// Find out all of its ancestors, uncollapse them if they
-    /// are collapsed.
-    Comment? curComment = state.comments.singleWhereOrNull(
-      (Comment current) => current.id == matchedComment.id,
-    );
-    if (curComment == null) return;
-    bool unfolded = false;
-    while (curComment != null) {
-      if (curComment.isCollapsedByUser) {
-        uncollapse(curComment);
-        unfolded = true;
-      }
-      curComment = state.comments.singleWhereOrNull(
-        (Comment c) => c.id == curComment?.parent,
+    await Future<void>.delayed(AppDurations.ms300);
+    if (isClosed || generation != _scrollGeneration) return;
+
+    if (!_isCommentOnScreen(comment, alignment: alignment)) {
+      final int targetIndex = state.comments.indexWhere(
+        (Comment target) => target.id == matchedComment.id,
       );
-
-      if (curComment == null) break;
-    }
-
-    if (unfolded) {
-      await SchedulerBinding.instance.endOfFrame;
+      if (targetIndex < 0) return;
+      final Future<void> correction = scrollTo(
+        index: targetIndex + 1,
+        alignment: alignment,
+        duration: AppDurations.ms300,
+      );
+      generation = _scrollGeneration;
+      await correction;
       if (isClosed || generation != _scrollGeneration) return;
-      if (!_isCommentOnScreen(comment, alignment: alignment)) {
-        // Unfolding ancestors can move the target. Resolve it again by id;
-        // positioning must also work before a rendered GlobalKey exists.
-        final int targetIndex = state.comments.indexWhere(
-          (Comment target) => target.id == matchedComment.id,
-        );
-        if (targetIndex < 0) return;
-        final Future<void> correction = scrollTo(
-          index: targetIndex + 1,
+
+      if (!isRetrying && !_isCommentOnScreen(comment, alignment: alignment)) {
+        await scrollToComment(
+          comment,
+          isRetrying: true,
+          recordNavigation: recordNavigation,
           alignment: alignment,
-          duration: AppDurations.ms300,
         );
-        generation = _scrollGeneration;
-        await correction;
-        if (isClosed || generation != _scrollGeneration) return;
+        return;
       }
+
+      await Future<void>.delayed(AppDurations.ms300);
     }
 
-    final GlobalKey<State<StatefulWidget>>? targetCommentGlobalKey =
-        globalKeys[matchedComment.id];
-    final BuildContext? targetCommentContext =
-        targetCommentGlobalKey?.currentContext;
+    if (isClosed || generation != _scrollGeneration) return;
+    final GlobalKey? key = globalKeys[matchedComment.id];
+    final BuildContext? context = key?.currentContext;
+    if (key != null && context != null && context.mounted) {
+      _startShine(context, key);
+    }
+  }
 
-    /// After uncollapsing all the ancestors,
-    /// once again, ensure the target comment is visible.
-    /// Then gently flash the widget to
-    /// briefly highlight the target comment tile.
-    if (targetCommentContext != null) {
-      /// Delay here so `itemPositionsListener` can be up to date.
-      await Future<void>.delayed(AppDurations.ms300, () async {
-        if (isClosed || generation != _scrollGeneration) return;
+  Future<bool> _waitForCommentExpansion() async {
+    // Back or Forward must supersede this request even while the original
+    // position is still visible.
+    final int generation = ++_scrollGeneration;
+    _activeScrollGeneration = generation;
+    try {
+      await SchedulerBinding.instance.endOfFrame;
+      if (isClosed || generation != _scrollGeneration) return false;
+      await Future<void>.delayed(AppDurations.commentExpansion);
+      if (isClosed || generation != _scrollGeneration) return false;
 
-        /// Make sure the comment tile's leading edge is within an
-        /// acceptable view point.
-        final bool isCommentOnScreen = _isCommentOnScreen(
-          comment,
-          alignment: alignment,
-        );
-
-        if (kDebugMode) {
-          debugPrint('''
-target comment is ${comment.id}
-target comment is in range? $isCommentOnScreen
-index is $index
-comments length is ${state.comments.length}            
-            ''');
-        }
-
-        if (!isCommentOnScreen) {
-          final int targetIndex = state.comments.indexWhere(
-            (Comment target) => target.id == matchedComment.id,
-          );
-          if (targetIndex < 0) return;
-          final Future<void> correction = scrollTo(
-            index: targetIndex + 1,
-            alignment: alignment,
-            duration: AppDurations.ms300,
-          );
-          generation = _scrollGeneration;
-          await correction;
-          if (isClosed || generation != _scrollGeneration) return;
-
-          final bool isCommentOnScreen = _isCommentOnScreen(
-            comment,
-            alignment: alignment,
-          );
-          if (!isCommentOnScreen && !isRetrying) {
-            await scrollToComment(
-              comment,
-              isRetrying: true,
-              recordNavigation: recordNavigation,
-              alignment: alignment,
-            );
-            return;
-          }
-
-          // Keep the same pause after the final corrective scroll.
-          await Future<void>.delayed(AppDurations.ms300);
-        }
-
-        if (isClosed || generation != _scrollGeneration) return;
-        final BuildContext? newTargetCommentContext =
-            targetCommentGlobalKey?.currentContext;
-        if (targetCommentGlobalKey != null &&
-            newTargetCommentContext != null &&
-            newTargetCommentContext.mounted) {
-          _startShine(newTargetCommentContext, targetCommentGlobalKey);
-        }
-      });
+      // AnimatedCrossFade resizes rows without updating the list's cached
+      // positions. Keep the top row in place while the list measures again.
+      await _reanchorToTopMostVisibleItem(generation);
+      await SchedulerBinding.instance.endOfFrame;
+      return !isClosed &&
+          generation == _scrollGeneration &&
+          itemScrollController.isAttached;
+    } finally {
+      if (_activeScrollGeneration == generation) {
+        _activeScrollGeneration = null;
+      }
     }
   }
 
