@@ -89,10 +89,10 @@ func TestAuthenticationAndRoutes(t *testing.T) {
 			t.Fatalf("key %q: status %d", key, w.Code)
 		}
 	}
-	for _, method := range []string{http.MethodConnect, http.MethodTrace} {
-		w := p.request(method, "/v1/hn/item?id=1", nil, nil)
-		if w.Code != http.StatusMethodNotAllowed {
-			t.Fatalf("%s: status %d", method, w.Code)
+	for _, method := range []string{"POST", "PUT", "PATCH", "DELETE", "OPTIONS", "CONNECT", "TRACE", "CUSTOM"} {
+		w := p.request(method, "/v1/hn/item?id=1", []byte("acct=alice&pw=secret"), nil)
+		if w.Code != http.StatusMethodNotAllowed || w.Header().Get("Allow") != "GET, HEAD" {
+			t.Fatalf("%s: status %d allow %q", method, w.Code, w.Header().Get("Allow"))
 		}
 	}
 	for _, path := range []string{"/item?id=1", "/v1/hn-other/item?id=1", "/v1/h%6e/item?id=1"} {
@@ -117,16 +117,15 @@ func TestAuthenticationAndRoutes(t *testing.T) {
 	assertResponse(t, p.request(http.MethodGet, "/v1/hn/", nil, nil), http.StatusOK, "public", "HIT")
 }
 
-func TestForwardMethodsRawPathQueryBodyAndHeaders(t *testing.T) {
-	for _, method := range []string{"GET", "POST", "PUT", "PATCH", "DELETE", "HEAD", "OPTIONS", "CUSTOM"} {
+func TestForwardReadMethodsPathQueryAndHeaders(t *testing.T) {
+	for _, method := range []string{"GET", "HEAD"} {
 		t.Run(method, func(t *testing.T) {
-			body := []byte("a=hello%20world&x=1&x=2\x00\xff")
 			p := newTestProxy(t, func(w http.ResponseWriter, r *http.Request) {
-				if r.Method != method || r.RequestURI != "/encoded%2Fpath?x=a%2Bb&x=2&blank=" {
+				if r.Method != method || r.RequestURI != "/item?p=2&id=a%2Bb&id=" {
 					t.Errorf("upstream request = %s %s", r.Method, r.RequestURI)
 				}
 				gotBody, err := io.ReadAll(r.Body)
-				if err != nil || !bytes.Equal(gotBody, body) {
+				if err != nil || len(gotBody) != 0 {
 					t.Errorf("upstream body = %q, error %v", gotBody, err)
 				}
 				for _, name := range []string{"X-Api-Key", "X-Forwarded-For", "Forwarded", "X-Real-IP", "X-Remove-Me"} {
@@ -134,8 +133,7 @@ func TestForwardMethodsRawPathQueryBodyAndHeaders(t *testing.T) {
 						t.Errorf("forwarded forbidden header %s", name)
 					}
 				}
-				if r.Header.Get("Content-Type") != "application/x-www-form-urlencoded" ||
-					r.Header.Get("Cookie") != "user=hn-session" || r.Header.Get("Referer") != "https://news.ycombinator.com/item?id=1" {
+				if r.Header.Get("User-Agent") != "Hacki" || r.Header.Get("Referer") != "https://news.ycombinator.com/item?id=1" {
 					t.Errorf("lost end-to-end headers: %v", r.Header)
 				}
 				w.Header().Set("Content-Type", "application/octet-stream")
@@ -147,9 +145,9 @@ func TestForwardMethodsRawPathQueryBodyAndHeaders(t *testing.T) {
 				w.WriteHeader(http.StatusAccepted)
 				w.Write([]byte("raw\x00\xff"))
 			})
-			response := p.request(method, "/v1/hn/encoded%2Fpath?x=a%2Bb&x=2&blank=", body, http.Header{
-				"Content-Type":    {"application/x-www-form-urlencoded"},
-				"Cookie":          {"user=hn-session"},
+			// An escaped spelling of an allowed path is forwarded in its decoded form.
+			response := p.request(method, "/v1/hn/%69tem?p=2&id=a%2Bb&id=", nil, http.Header{
+				"User-Agent":      {"Hacki"},
 				"Referer":         {"https://news.ycombinator.com/item?id=1"},
 				"Connection":      {"X-Remove-Me"},
 				"X-Remove-Me":     {"secret"},
@@ -170,6 +168,79 @@ func TestForwardMethodsRawPathQueryBodyAndHeaders(t *testing.T) {
 	}
 }
 
+func TestOnlyAnonymousPublicReadsReachUpstream(t *testing.T) {
+	cases := []struct {
+		name, method, path string
+		headers            http.Header
+		body               []byte
+		status             int
+	}{
+		{name: "login POST", method: "POST", path: "/login", body: []byte("acct=alice&pw=secret"), status: 405},
+		{name: "comment POST", method: "POST", path: "/comment", body: []byte("text=hello"), status: 405},
+		{name: "allowed path POST", method: "POST", path: "/item?id=1", body: []byte("text=hello"), status: 405},
+		{name: "vote GET", method: "GET", path: "/vote?id=1&auth=secret", status: 404},
+		{name: "logout GET", method: "GET", path: "/logout", status: 404},
+		{name: "favorite GET", method: "GET", path: "/fave?id=1", status: 404},
+		{name: "login GET", method: "GET", path: "/login", status: 404},
+		{name: "login HEAD", method: "HEAD", path: "/login", status: 404},
+		{name: "unknown path", method: "GET", path: "/encoded%2Fpath", status: 404},
+		{name: "allowed path prefix", method: "GET", path: "/item/extra?id=1", status: 404},
+		{name: "double slash", method: "GET", path: "//attacker.invalid/item?id=1", status: 404},
+		{name: "absolute-looking path", method: "GET", path: "/https:%2F%2Fattacker.invalid/item?id=1", status: 404},
+		{name: "credential query", method: "GET", path: "/item?id=1&auth=secret", status: 400},
+		{name: "password query", method: "GET", path: "/item?id=1&pw=secret", status: 400},
+		{name: "unknown query", method: "GET", path: "/item?id=1&unknown=value", status: 400},
+		{name: "other path's query", method: "GET", path: "/news?id=1", status: 400},
+		{name: "invalid query", method: "GET", path: "/item?id=1;p=2", status: 400},
+		{name: "cookie", method: "GET", path: "/item?id=1", headers: http.Header{"Cookie": {"user=alice"}}, status: 400},
+		{name: "empty cookie", method: "GET", path: "/item?id=1", headers: http.Header{"Cookie": {""}}, status: 400},
+		{name: "authorization", method: "GET", path: "/item?id=1", headers: http.Header{"Authorization": {"Bearer hn-user"}}, status: 400},
+		{name: "empty authorization", method: "GET", path: "/item?id=1", headers: http.Header{"Authorization": {""}}, status: 400},
+		{name: "GET body", method: "GET", path: "/item?id=1", body: []byte("body"), status: 400},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			var calls atomic.Int32
+			p := newTestProxy(t, func(w http.ResponseWriter, _ *http.Request) {
+				calls.Add(1)
+			})
+			w := p.request(tc.method, "/v1/hn"+tc.path, tc.body, tc.headers)
+			if w.Code != tc.status || w.Header().Get("Cache-Control") != "no-store" {
+				t.Fatalf("status %d, want %d; headers %v", w.Code, tc.status, w.Header())
+			}
+			if calls.Load() != 0 {
+				t.Fatal("rejected request reached origin")
+			}
+		})
+	}
+	// A body without a Content-Length must be rejected as well.
+	var calls atomic.Int32
+	p := newTestProxy(t, func(w http.ResponseWriter, _ *http.Request) { calls.Add(1) })
+	r := httptest.NewRequest("GET", "http://proxy.test/v1/hn/item?id=1", strings.NewReader("body"))
+	r.Header.Set("X-API-Key", testAPIKey)
+	r.ContentLength = -1
+	r.TransferEncoding = []string{"chunked"}
+	w := httptest.NewRecorder()
+	p.handler.ServeHTTP(w, r)
+	if w.Code != http.StatusBadRequest || calls.Load() != 0 {
+		t.Fatalf("chunked body: status %d, origin calls %d", w.Code, calls.Load())
+	}
+}
+
+func TestEveryAllowedPathAndParameterIsProxied(t *testing.T) {
+	p := newTestProxy(t, func(w http.ResponseWriter, r *http.Request) {
+		io.WriteString(w, r.RequestURI)
+	})
+	for path, parameters := range allowedQueries {
+		query := url.Values{}
+		for _, name := range parameters {
+			query.Set(name, "1")
+		}
+		want := path + "?" + query.Encode()
+		assertResponse(t, p.request("GET", "/v1/hn"+want, nil, nil), 200, want, "MISS")
+	}
+}
+
 func TestUpstreamRedirectIsReturnedWithoutFollowing(t *testing.T) {
 	var followed atomic.Int32
 	destination := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -183,7 +254,7 @@ func TestUpstreamRedirectIsReturnedWithoutFollowing(t *testing.T) {
 		w.WriteHeader(http.StatusFound)
 		io.WriteString(w, "redirect body")
 	})
-	w := p.request(http.MethodPost, "/v1/hn/login", []byte("acct=alice&pw=secret"), nil)
+	w := p.request(http.MethodGet, "/v1/hn/item?id=1", nil, nil)
 	assertResponse(t, w, http.StatusFound, "redirect body", "BYPASS")
 	if followed.Load() != 0 || w.Header().Get("Location") != destination.URL+"/private" || w.Header().Get("Set-Cookie") == "" {
 		t.Fatalf("redirect/cookie not preserved: %v", w.Header())
@@ -311,27 +382,16 @@ func TestSQLiteCacheSurvivesRestartIncludingStaleFallback(t *testing.T) {
 	}
 }
 
-func TestPersonalizedAndMutatingRequestsBypassSharedCache(t *testing.T) {
+func TestRequestsDemandingFreshResponsesBypassSharedCache(t *testing.T) {
 	cases := []struct {
 		name, method, path string
 		headers            http.Header
 		body               []byte
 	}{
-		{name: "cookie", method: "GET", path: "/item?id=1", headers: http.Header{"Cookie": {"user=alice"}}},
-		{name: "empty cookie", method: "GET", path: "/item?id=1", headers: http.Header{"Cookie": {""}}},
-		{name: "authorization", method: "GET", path: "/item?id=1", headers: http.Header{"Authorization": {"Bearer hn-user"}}},
-		{name: "empty authorization", method: "GET", path: "/item?id=1", headers: http.Header{"Authorization": {""}}},
-		{name: "vote GET", method: "GET", path: "/vote?id=1&auth=secret"},
-		{name: "logout GET", method: "GET", path: "/logout"},
-		{name: "favorite GET", method: "GET", path: "/fave?id=1"},
-		{name: "credential query", method: "GET", path: "/item?id=1&auth=secret"},
-		{name: "password query", method: "GET", path: "/item?id=1&pw=secret"},
-		{name: "unknown query", method: "GET", path: "/item?id=1&unknown=value"},
-		{name: "POST", method: "POST", path: "/item?id=1", body: []byte("text=hello")},
-		{name: "GET body", method: "GET", path: "/item?id=1", body: []byte("body")},
 		{name: "conditional", method: "GET", path: "/item?id=1", headers: http.Header{"If-None-Match": {"etag"}}},
 		{name: "range", method: "GET", path: "/item?id=1", headers: http.Header{"Range": {"bytes=0-20"}}},
 		{name: "no-cache", method: "GET", path: "/item?id=1", headers: http.Header{"Cache-Control": {"no-cache"}}},
+		{name: "pragma", method: "GET", path: "/item?id=1", headers: http.Header{"Pragma": {"no-cache"}}},
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
@@ -595,47 +655,10 @@ func TestConcurrentUncacheableResponsesNeverShareSessionCookies(t *testing.T) {
 	}
 }
 
-func TestDoubleSlashAndAbsoluteLookingPathsKeepFixedUpstreamHost(t *testing.T) {
-	for _, path := range []string{"//attacker.invalid/item?id=1", "/https:%2F%2Fattacker.invalid/item?id=1"} {
-		t.Run(path, func(t *testing.T) {
-			var seen atomic.Bool
-			p := newTestProxy(t, func(w http.ResponseWriter, r *http.Request) {
-				seen.Store(true)
-				if r.RequestURI != path {
-					t.Errorf("path changed: %q, want %q", r.RequestURI, path)
-				}
-				io.WriteString(w, "fixed upstream")
-			})
-			assertResponse(t, p.request("GET", "/v1/hn"+path, nil, nil), 200, "fixed upstream", "BYPASS")
-			if !seen.Load() {
-				t.Fatal("request did not reach fixed upstream host")
-			}
-		})
-	}
-}
-
-func TestBodySizeLimits(t *testing.T) {
-	var calls atomic.Int32
+func TestResponseBodySizeLimit(t *testing.T) {
 	p := newTestProxy(t, func(w http.ResponseWriter, _ *http.Request) {
-		calls.Add(1)
 		w.Write(bytes.Repeat([]byte("x"), responseLimit+1))
 	})
-	for _, chunked := range []bool{false, true} {
-		r := httptest.NewRequest("POST", "http://proxy.test/v1/hn/comment", bytes.NewReader(bytes.Repeat([]byte("x"), requestLimit+1)))
-		r.Header.Set("X-API-Key", testAPIKey)
-		if chunked {
-			r.ContentLength = -1
-			r.TransferEncoding = []string{"chunked"}
-		}
-		w := httptest.NewRecorder()
-		p.handler.ServeHTTP(w, r)
-		if w.Code != http.StatusRequestEntityTooLarge {
-			t.Fatalf("oversize request (chunked=%t) returned %d", chunked, w.Code)
-		}
-	}
-	if calls.Load() != 0 {
-		t.Fatal("oversize request reached origin")
-	}
 	if w := p.request("GET", "/v1/hn/item?id=1", nil, nil); w.Code != http.StatusBadGateway {
 		t.Fatalf("oversize response returned %d", w.Code)
 	}

@@ -1,7 +1,6 @@
 package proxy
 
 import (
-	"bytes"
 	"context"
 	"crypto/sha256"
 	"crypto/subtle"
@@ -12,6 +11,7 @@ import (
 	"log/slog"
 	"net/http"
 	"net/url"
+	"slices"
 	"strconv"
 	"strings"
 	"sync"
@@ -20,13 +20,40 @@ import (
 
 const (
 	DefaultTTL      = 30 * time.Minute
-	requestLimit    = 1 << 20
 	responseLimit   = 8 << 20
 	upstreamTimeout = 30 * time.Second
 	proxyPrefix     = "/v1/hn"
 )
 
 var variantHeaders = []string{"Accept", "Accept-Encoding", "Accept-Language", "User-Agent"}
+
+// allowedQueries maps each Hacker News path this service proxies to the query
+// parameters it accepts. The API key ships inside the app and can be extracted,
+// so it must not unlock anything beyond the anonymous public reads Hacki sends:
+// HN also has GET endpoints which mutate state (vote, fave, hide, logout).
+var allowedQueries = map[string][]string{
+	"/":             {"p"},
+	"/news":         {"p"},
+	"/best":         {"p"},
+	"/ask":          {"p"},
+	"/show":         {"p"},
+	"/jobs":         {"p"},
+	"/active":       {"p"},
+	"/classic":      {"p"},
+	"/asknew":       {"p"},
+	"/shownew":      {"p"},
+	"/newest":       {"p", "n", "next"},
+	"/newcomments":  {"p", "n", "next"},
+	"/bestcomments": {"p", "n", "next"},
+	"/item":         {"id", "p"},
+	"/user":         {"id", "p", "n", "next"},
+	"/threads":      {"id", "p", "n", "next"},
+	"/submitted":    {"id", "p", "n", "next"},
+	"/favorites":    {"id", "p", "comments"},
+	"/from":         {"site", "p", "n", "next"},
+	"/front":        {"day", "p"},
+	"/past":         {"day", "p"},
+}
 
 // Config deliberately has no upstream URL option: production requests can only
 // reach Hacker News, even if a caller supplies an absolute URL or redirect.
@@ -104,7 +131,8 @@ func (h *Handler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "invalid API key", http.StatusUnauthorized)
 		return
 	}
-	if r.Method == http.MethodConnect || r.Method == http.MethodTrace {
+	if r.Method != http.MethodGet && r.Method != http.MethodHead {
+		w.Header().Set("Allow", "GET, HEAD")
 		http.Error(w, "method not supported", http.StatusMethodNotAllowed)
 		return
 	}
@@ -113,34 +141,48 @@ func (h *Handler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		http.NotFound(w, r)
 		return
 	}
-	escapedPath = strings.TrimPrefix(escapedPath, proxyPrefix)
-	if escapedPath == "" {
-		escapedPath = "/"
-	}
-	path, err := url.PathUnescape(escapedPath)
+	path, err := url.PathUnescape(strings.TrimPrefix(escapedPath, proxyPrefix))
 	if err != nil {
 		http.Error(w, "invalid request path", http.StatusBadRequest)
 		return
 	}
-	if r.ContentLength > requestLimit {
-		http.Error(w, "request body too large", http.StatusRequestEntityTooLarge)
+	if path == "" {
+		path = "/"
+	}
+	parameters, ok := allowedQueries[path]
+	if !ok {
+		http.NotFound(w, r)
 		return
 	}
-	// Limits chunked requests as well as requests with a Content-Length.
-	r.Body = http.MaxBytesReader(w, r.Body, requestLimit)
-	body, err := io.ReadAll(r.Body)
+	query, err := url.ParseQuery(r.URL.RawQuery)
 	if err != nil {
-		var maxBytesErr *http.MaxBytesError
-		if errors.As(err, &maxBytesErr) {
-			http.Error(w, "request body too large", http.StatusRequestEntityTooLarge)
-		} else {
-			http.Error(w, "could not read request body", http.StatusBadRequest)
-		}
+		http.Error(w, "invalid query", http.StatusBadRequest)
 		return
 	}
+	for name := range query {
+		if !slices.Contains(parameters, name) {
+			http.Error(w, "query parameter not supported", http.StatusBadRequest)
+			return
+		}
+	}
+	// Refusing credentials keeps a caller holding the key from acting as an HN
+	// user through this server's IP address.
+	if len(r.Header.Values("Cookie")) != 0 || len(r.Header.Values("Authorization")) != 0 {
+		http.Error(w, "credentials are not accepted", http.StatusBadRequest)
+		return
+	}
+	// One byte is enough to detect a body, including a chunked one that has no
+	// Content-Length.
+	var probe [1]byte
+	if n, _ := io.ReadFull(r.Body, probe[:]); n != 0 {
+		http.Error(w, "request body is not accepted", http.StatusBadRequest)
+		return
+	}
+	// Forward the decoded allowlisted path, so that differently escaped
+	// spellings of one page cannot reach HN or occupy separate cache entries.
 	target := *h.upstream
-	target.Path, target.RawPath, target.RawQuery, target.ForceQuery = path, escapedPath, r.URL.RawQuery, r.URL.ForceQuery
-	request, err := http.NewRequestWithContext(r.Context(), r.Method, target.String(), bytes.NewReader(body))
+	target.Path, target.RawQuery, target.ForceQuery = path, r.URL.RawQuery, r.URL.ForceQuery
+	request, err := http.NewRequestWithContext(r.Context(), r.Method, target.String(), nil)
 	if err != nil {
 		http.Error(w, "invalid upstream request", http.StatusBadRequest)
 		return
@@ -156,14 +198,14 @@ func (h *Handler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	}
 	var response *cachedResponse
 	state := "BYPASS"
-	if cacheableRequest(request, len(body)) {
+	if cacheableRequest(request) {
 		response, state, err = h.cached(r.Context(), cacheKey(request), request)
 	} else {
 		response, err = h.fetch(request)
 	}
 	if err != nil {
-		// Do not log URLs, bodies, headers, or error strings: all may contain
-		// usernames, HN credentials, or other request secrets.
+		// Do not log URLs, headers, or error strings: they may contain
+		// usernames or the API key.
 		h.logger.Warn("upstream request failed")
 		status := http.StatusBadGateway
 		if errors.Is(err, context.DeadlineExceeded) {
@@ -290,45 +332,16 @@ func (h *Handler) fetch(request *http.Request) (*cachedResponse, error) {
 	}, nil
 }
 
-func cacheableRequest(request *http.Request, bodyLength int) bool {
-	if request.Method != http.MethodGet || bodyLength != 0 ||
-		len(request.Header.Values("Cookie")) != 0 || len(request.Header.Values("Authorization")) != 0 ||
-		request.Header.Get("Range") != "" || disallowsCaching(strings.Join(request.Header.Values("Cache-Control"), ","), false) ||
+// cacheableRequest reports whether an admitted request may use the shared
+// cache. ServeHTTP has already limited it to an anonymous public read.
+func cacheableRequest(request *http.Request) bool {
+	if request.Method != http.MethodGet || request.Header.Get("Range") != "" ||
+		disallowsCaching(strings.Join(request.Header.Values("Cache-Control"), ","), false) ||
 		strings.Contains(strings.ToLower(request.Header.Get("Pragma")), "no-cache") {
 		return false
 	}
 	for name := range request.Header {
 		if strings.HasPrefix(strings.ToLower(name), "if-") {
-			return false
-		}
-	}
-	// HN has GET endpoints which mutate state (vote, fave, hide, logout).
-	// Only known public read paths and query parameters enter the shared cache.
-	var allowed string
-	switch request.URL.Path {
-	case "/", "/news", "/best", "/ask", "/show", "/jobs", "/active", "/classic", "/asknew", "/shownew":
-		allowed = "p"
-	case "/newest", "/newcomments", "/bestcomments":
-		allowed = "p,n,next"
-	case "/item":
-		allowed = "id,p"
-	case "/user", "/threads", "/submitted":
-		allowed = "id,p,n,next"
-	case "/favorites":
-		allowed = "id,p,comments"
-	case "/from":
-		allowed = "site,p,n,next"
-	case "/front", "/past":
-		allowed = "day,p"
-	default:
-		return false
-	}
-	query, err := url.ParseQuery(request.URL.RawQuery)
-	if err != nil {
-		return false
-	}
-	for name := range query {
-		if !strings.Contains(","+allowed+",", ","+name+",") {
 			return false
 		}
 	}
