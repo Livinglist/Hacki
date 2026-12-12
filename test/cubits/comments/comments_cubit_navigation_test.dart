@@ -8,6 +8,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hacki/config/constants.dart';
 import 'package:hacki/config/locator.dart';
 import 'package:hacki/cubits/cubits.dart';
 import 'package:hacki/models/models.dart';
@@ -148,6 +149,7 @@ void main() {
 
   Future<void> pumpThread(
     WidgetTester tester, {
+    bool animateRoots = false,
     GlobalKey? captureKey,
     ThemeData? theme,
   }) async {
@@ -185,6 +187,19 @@ void main() {
                           final GlobalKey? key = cubit.globalKeys[comment.id];
                           if (comment.isHiddenByUser) {
                             return SizedBox.shrink(key: key);
+                          }
+                          if (animateRoots && comment.isRoot) {
+                            return AnimatedCrossFade(
+                              key: key,
+                              duration: AppDurations.ms300,
+                              crossFadeState: comment.isCollapsedByUser
+                                  ? CrossFadeState.showFirst
+                                  : CrossFadeState.showSecond,
+                              firstChild: const SizedBox(height: 40),
+                              secondChild: SizedBox(
+                                height: commentHeights[comment.id] ?? 240,
+                              ),
+                            );
                           }
                           return SizedBox(
                             key: key,
@@ -1613,6 +1628,42 @@ void main() {
     expect(cubit.state.navigationStack, same(saved));
   });
 
+  testWidgets('search keeps the first reply aligned as its root expands', (
+    WidgetTester tester,
+  ) async {
+    commentHeights[1] = 490;
+    cubit.globalKeys[1] = GlobalKey();
+    cubit.globalKeys[2] = GlobalKey();
+    cubit.collapse(cubit.state.comments.first);
+    await pumpThread(tester, animateRoots: true);
+    expect(cubit.state.comments[1].isHiddenByUser, isTrue);
+
+    final Rect viewport = tester.getRect(find.byType(ScrollablePositionedList));
+    void expectReplyAligned() {
+      // The list can report the old position even after the tile moves.
+      final double top = tester.getTopLeft(find.text('Comment 2')).dy;
+      expect(top, closeTo(viewport.top + viewport.height * 0.15, 1));
+    }
+
+    final Future<void> jump = cubit.scrollToComment(cubit.state.comments[1]);
+    for (int i = 0; i < 10 && cubit.state.comments[1].isHiddenByUser; i++) {
+      await tester.pump(AppDurations.ms100);
+    }
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 150));
+    expectReplyAligned();
+    await settleCommentJump(tester);
+    await jump;
+
+    expect(cubit.state.comments.first.isCollapsedByUser, isFalse);
+    expectReplyAligned();
+    expectPosition(2, 0.15);
+
+    cubit.navigateBack();
+    await settleCommentJump(tester);
+    expectPosition(0, 0);
+  });
+
   for (final bool hasTargetKey in <bool>[false, true]) {
     testWidgets('Back reveals a saved target hidden by its collapsed parent '
         '${hasTargetKey ? 'with' : 'without'} a target key', (
@@ -1740,7 +1791,7 @@ void main() {
         }).toList(),
       ),
     );
-    await settleScroll(tester);
+    await settleCommentJump(tester);
     await jump;
     expect(cubit.state.comments[2].isCollapsedByUser, isFalse);
     expect(cubit.state.comments[3].isHiddenByUser, isFalse);
