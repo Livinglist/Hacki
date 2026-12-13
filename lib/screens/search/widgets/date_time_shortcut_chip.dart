@@ -102,14 +102,14 @@ class DateTimeShortcutChip extends StatelessWidget {
   final int? _shortcut;
 
   String _localizedLabel(BuildContext context) => switch (_shortcut) {
-    0 => '− day'.i18n,
+    0 => '- day'.i18n,
     1 => '+ day'.i18n,
-    2 => '− week'.i18n,
+    2 => '- week'.i18n,
     3 => '+ week'.i18n,
-    4 => '− 30 days'.i18n,
+    4 => '- 30 days'.i18n,
     5 => '+ 30 days'.i18n,
     6 => '+ 1 year'.i18n,
-    7 => '− 1 year'.i18n,
+    7 => '- 1 year'.i18n,
     _ => _label ?? '',
   };
   final Calculator _calculator;

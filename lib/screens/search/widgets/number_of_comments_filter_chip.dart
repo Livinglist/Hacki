@@ -27,7 +27,7 @@ class NumberOfCommentsFilterChip extends StatelessWidget {
       },
       selected: filter != null,
       label: filter == null
-          ? 'Number of comments'.i18n
+          ? 'num_cmt'.i18n
           : '{operator} {count, plural, one{{count} comment} '
                     'other{{count} comments}}'
                 .i18nWith(<String, Object>{

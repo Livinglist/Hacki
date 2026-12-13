@@ -10,6 +10,10 @@ translationCatalogs = <String, Map<String, String>>{
     '+ 30 days': '+ 30 Tage',
     '+ day': '+ Tag',
     '+ week': '+ Woche',
+    '- 1 year': '− 1 Jahr',
+    '- 30 days': '− 30 Tage',
+    '- day': '− Tag',
+    '- week': '− Woche',
     'API': 'API',
     'ASK': 'FRAGEN',
     'Abort downloading?': 'Download abbrechen?',
@@ -64,7 +68,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Data source': 'Datenquelle',
     'Date Format': 'Datumsformat',
     'Date Source': 'Datenquelle',
-    'Date range': 'Datumsbereich',
     'Date time display of comments': 'Datums- und Zeitanzeige für Kommentare',
     'Default comments order': 'Standardreihenfolge der Kommentare',
     'Default fetch mode': 'Standardlademodus',
@@ -150,8 +153,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Found a bug in Hacki': 'Fehler in Hacki gefunden',
     'From File': 'Aus Datei',
     'From Hacker News:': 'Von Hacker News:',
-    'From {date}': 'Ab {date}',
-    'From {start} to {end}': 'Von {start} bis {end}',
     'Go To Parent': 'Zum übergeordneten Beitrag',
     'Go to Settings': 'Zu den Einstellungen',
     'Go to settings': 'Zu den Einstellungen',
@@ -288,10 +289,6 @@ translationCatalogs = <String, Map<String, String>>{
         'Hacker News-Links über das Teilen-Menü des Systems in '
         'Hacki öffnen',
     'Password': 'Passwort',
-    'Past day': 'Letzter Tag',
-    'Past month': 'Letzter Monat',
-    'Past week': 'Letzte Woche',
-    'Past year': 'Letztes Jahr',
     'Persist Collapse State': 'Einklappzustand dauerhaft speichern',
     'Pick up where you left off': 'Dort weiterlesen, wo du aufgehört hast',
     'Pin': 'Anheften',
@@ -305,13 +302,11 @@ translationCatalogs = <String, Map<String, String>>{
         'oder was du vor seinem Auftreten getan hast:',
     'Please {dependencies} first.': 'Bitte zuerst {dependencies}.',
     'Points': 'Punkte',
-    'Poll': 'Umfrage',
     'Port': 'Port',
     'Possible parsing failure for item with id {itemId}...':
         'Möglicher Verarbeitungsfehler für Beitrag mit ID {itemId} '
         '…',
     'Post submitted.': 'Beitrag veröffentlicht.',
-    'Posted by {author}': 'Veröffentlicht von {author}',
     'Posted by {author} {time}, {title}. {text}':
         'Von {author} {time} veröffentlicht, {title}. {text}',
     'Preserve Collapse State': 'Einklappzustand beibehalten',
@@ -578,11 +573,15 @@ translationCatalogs = <String, Map<String, String>>{
     'Your past comments and stories will show up here.':
         'Deine bisherigen Kommentare und Artikel werden hier '
         'angezeigt.',
+    'ask_hn': 'FRAGEN',
     'blocked': 'blockiert',
     'by OP': 'vom OP',
     'by me': 'von mir',
     'by {author} {time}': 'von {author} {time}',
+    'clear': 'Leeren',
     'close': 'schließen',
+    'comment': 'Kommentar',
+    'date range': 'Datumsbereich',
     'dead': 'gesperrt',
     'deleted': 'gelöscht',
     'disable {preference}': '{preference} deaktivieren',
@@ -609,6 +608,9 @@ translationCatalogs = <String, Map<String, String>>{
     'exact match': 'genaue Übereinstimmung',
     'expand': 'erweitern',
     'experimental.': 'Experimentell.',
+    'from {date}': 'Ab {date}',
+    'from {start} to {end}': 'Von {start} bis {end}',
+    'front_page': 'TOP',
     'grey out stories you have read.':
         'Bereits gelesene Artikel grau anzeigen.',
     'hidden': 'ausgeblendet',
@@ -634,10 +636,18 @@ translationCatalogs = <String, Map<String, String>>{
     'no comment yet.': 'noch kein Kommentar.',
     'no preview text for collapsed comments.':
         'Keinen Vorschautext für eingeklappte Kommentare anzeigen.',
+    'num_cmt': 'Anzahl der Kommentare',
     'or': 'oder',
+    'past day': 'Letzter Tag',
+    'past month': 'Letzter Monat',
+    'past week': 'Letzte Woche',
+    'past year': 'Letztes Jahr',
     'persist collapse state of comments upon leaving the app.':
         'Einklappzustand von Kommentaren beim Verlassen der App '
         'speichern.',
+    'points': 'Punkte',
+    'poll': 'Umfrage',
+    'posted by {author}': 'Veröffentlicht von {author}',
     'preserve collapse state of comments upon leaving a thread.':
         'Einklappzustand von Kommentaren beim Verlassen eines '
         'Threads beibehalten.',
@@ -669,10 +679,12 @@ translationCatalogs = <String, Map<String, String>>{
         'Vorschaubild auf erweiterten Artikelkacheln anzeigen.',
     'show web preview on story tile.':
         'Webvorschau auf der Artikelkachel anzeigen.',
+    'show_hn': 'ZEIGEN',
     'skip over collapsed comments during navigation.':
         'Eingeklappte Kommentare bei der Navigation überspringen.',
     'so you can get stuff done.':
         'Damit du auch mal etwas anderes erledigen kannst.',
+    'story': 'Artikel',
     'swipe gesture only': 'Nur per Wischgeste',
     'swipe left on story tile or tap on the trash can icon to '
             'hide the story instead of marking it gray.':
@@ -768,10 +780,6 @@ translationCatalogs = <String, Map<String, String>>{
         'hat {score, plural, one{1 Punkt} other{{score} Punkte}} '
         'und {comments, plural, one{1 Kommentar} other{{comments} '
         'Kommentare}}.',
-    '− 1 year': '− 1 Jahr',
-    '− 30 days': '− 30 Tage',
-    '− day': '− Tag',
-    '− week': '− Woche',
   },
   'en': <String, String>{
     ' Go To Root': ' Go To Root',
@@ -779,6 +787,10 @@ translationCatalogs = <String, Map<String, String>>{
     '+ 30 days': '+ 30 days',
     '+ day': '+ day',
     '+ week': '+ week',
+    '- 1 year': '- 1 year',
+    '- 30 days': '- 30 days',
+    '- day': '- day',
+    '- week': '- week',
     'API': 'API',
     'ASK': 'ASK',
     'Abort downloading?': 'Abort downloading?',
@@ -831,7 +843,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Data source': 'Data source',
     'Date Format': 'Date Format',
     'Date Source': 'Date Source',
-    'Date range': 'Date range',
     'Date time display of comments': 'Date time display of comments',
     'Default comments order': 'Default comments order',
     'Default fetch mode': 'Default fetch mode',
@@ -915,8 +926,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Found a bug in Hacki': 'Found a bug in Hacki',
     'From File': 'From File',
     'From Hacker News:': 'From Hacker News:',
-    'From {date}': 'From {date}',
-    'From {start} to {end}': 'From {start} to {end}',
     'Go To Parent': 'Go To Parent',
     'Go to Settings': 'Go to Settings',
     'Go to settings': 'Go to settings',
@@ -1045,10 +1054,6 @@ translationCatalogs = <String, Map<String, String>>{
         'Open any Hacker News links in Hacki via the system share '
         'menu',
     'Password': 'Password',
-    'Past day': 'Past day',
-    'Past month': 'Past month',
-    'Past week': 'Past week',
-    'Past year': 'Past year',
     'Persist Collapse State': 'Persist Collapse State',
     'Pick up where you left off': 'Pick up where you left off',
     'Pin': 'Pin',
@@ -1062,12 +1067,10 @@ translationCatalogs = <String, Map<String, String>>{
         'before the bug occurred:',
     'Please {dependencies} first.': 'Please {dependencies} first.',
     'Points': 'Points',
-    'Poll': 'Poll',
     'Port': 'Port',
     'Possible parsing failure for item with id {itemId}...':
         'Possible parsing failure for item with id {itemId}...',
     'Post submitted.': 'Post submitted.',
-    'Posted by {author}': 'Posted by {author}',
     'Posted by {author} {time}, {title}. {text}':
         'Posted by {author} {time}, {title}. {text}',
     'Preserve Collapse State': 'Preserve Collapse State',
@@ -1314,11 +1317,15 @@ translationCatalogs = <String, Map<String, String>>{
         'Your latest 50 visited stories will show up here.',
     'Your past comments and stories will show up here.':
         'Your past comments and stories will show up here.',
+    'ask_hn': 'ask_hn',
     'blocked': 'blocked',
     'by OP': 'by OP',
     'by me': 'by me',
     'by {author} {time}': 'by {author} {time}',
+    'clear': 'clear',
     'close': 'close',
+    'comment': 'comment',
+    'date range': 'date range',
     'dead': 'dead',
     'deleted': 'deleted',
     'disable {preference}': 'disable {preference}',
@@ -1345,6 +1352,9 @@ translationCatalogs = <String, Map<String, String>>{
     'exact match': 'exact match',
     'expand': 'expand',
     'experimental.': 'experimental.',
+    'from {date}': 'from {date}',
+    'from {start} to {end}': 'from {start} to {end}',
+    'front_page': 'front_page',
     'grey out stories you have read.': 'grey out stories you have read.',
     'hidden': 'hidden',
     'highlight new comments since your last visit.':
@@ -1367,9 +1377,17 @@ translationCatalogs = <String, Map<String, String>>{
     'no comment yet.': 'no comment yet.',
     'no preview text for collapsed comments.':
         'no preview text for collapsed comments.',
+    'num_cmt': 'num_cmt',
     'or': 'or',
+    'past day': 'past day',
+    'past month': 'past month',
+    'past week': 'past week',
+    'past year': 'past year',
     'persist collapse state of comments upon leaving the app.':
         'persist collapse state of comments upon leaving the app.',
+    'points': 'points',
+    'poll': 'poll',
+    'posted by {author}': 'posted by {author}',
     'preserve collapse state of comments upon leaving a thread.':
         'preserve collapse state of comments upon leaving a thread.',
     'quote': 'quote',
@@ -1395,9 +1413,11 @@ translationCatalogs = <String, Map<String, String>>{
     'show preview image on rich story tile.':
         'show preview image on rich story tile.',
     'show web preview on story tile.': 'show web preview on story tile.',
+    'show_hn': 'show_hn',
     'skip over collapsed comments during navigation.':
         'skip over collapsed comments during navigation.',
     'so you can get stuff done.': 'so you can get stuff done.',
+    'story': 'story',
     'swipe gesture only': 'swipe gesture only',
     'swipe left on story tile or tap on the trash can icon to '
             'hide the story instead of marking it gray.':
@@ -1488,10 +1508,6 @@ translationCatalogs = <String, Map<String, String>>{
         '{score, plural, one{1 point} other{{score} points}} and '
         '{comments, plural, one{1 comment} other{{comments} '
         'comments}}.',
-    '− 1 year': '− 1 year',
-    '− 30 days': '− 30 days',
-    '− day': '− day',
-    '− week': '− week',
   },
   'es': <String, String>{
     ' Go To Root': 'Ir a la raíz',
@@ -1499,6 +1515,10 @@ translationCatalogs = <String, Map<String, String>>{
     '+ 30 days': '+ 30 días',
     '+ day': '+ día',
     '+ week': '+ semana',
+    '- 1 year': '− 1 año',
+    '- 30 days': '− 30 días',
+    '- day': '− día',
+    '- week': '− semana',
     'API': 'API',
     'ASK': 'PREGUNTAS',
     'Abort downloading?': '¿Cancelar la descarga?',
@@ -1553,7 +1573,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Data source': 'Fuente de datos',
     'Date Format': 'Formato de fecha',
     'Date Source': 'Fuente de datos',
-    'Date range': 'Intervalo de fechas',
     'Date time display of comments': 'Formato de fecha de los comentarios',
     'Default comments order': 'Orden de comentarios predeterminado',
     'Default fetch mode': 'Modo de carga predeterminado',
@@ -1636,8 +1655,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Found a bug in Hacki': 'Encontré un error en Hacki',
     'From File': 'Desde un archivo',
     'From Hacker News:': 'Desde Hacker News:',
-    'From {date}': 'Desde {date}',
-    'From {start} to {end}': 'Del {start} al {end}',
     'Go To Parent': 'Ir al comentario superior',
     'Go to Settings': 'Ir a ajustes',
     'Go to settings': 'Ir a ajustes',
@@ -1770,10 +1787,6 @@ translationCatalogs = <String, Map<String, String>>{
         'Abre cualquier enlace de Hacker News en Hacki desde el '
         'menú de compartir del sistema',
     'Password': 'Contraseña',
-    'Past day': 'Último día',
-    'Past month': 'Último mes',
-    'Past week': 'Última semana',
-    'Past year': 'Último año',
     'Persist Collapse State': 'Guardar estado de contracción',
     'Pick up where you left off': 'Continúa donde lo dejaste',
     'Pin': 'Fijar',
@@ -1787,12 +1800,10 @@ translationCatalogs = <String, Map<String, String>>{
         'que ocurriera:',
     'Please {dependencies} first.': 'Primero debes {dependencies}.',
     'Points': 'Puntos',
-    'Poll': 'Encuesta',
     'Port': 'Puerto',
     'Possible parsing failure for item with id {itemId}...':
         'Posible error al procesar el elemento con ID {itemId}...',
     'Post submitted.': 'Publicación enviada.',
-    'Posted by {author}': 'Publicado por {author}',
     'Posted by {author} {time}, {title}. {text}':
         'Publicado por {author} {time}, {title}. {text}',
     'Preserve Collapse State': 'Conservar estado de contracción',
@@ -2048,11 +2059,15 @@ translationCatalogs = <String, Map<String, String>>{
         'visitado.',
     'Your past comments and stories will show up here.':
         'Aquí aparecerán tus comentarios e historias anteriores.',
+    'ask_hn': 'PREGUNTAS',
     'blocked': 'bloqueado',
     'by OP': 'del autor',
     'by me': 'míos',
     'by {author} {time}': 'por {author} {time}',
+    'clear': 'Borrar',
     'close': 'cerrar',
+    'comment': 'Comentario',
+    'date range': 'Intervalo de fechas',
     'dead': 'inactivo',
     'deleted': 'eliminado',
     'disable {preference}': 'desactivar {preference}',
@@ -2080,6 +2095,9 @@ translationCatalogs = <String, Map<String, String>>{
     'exact match': 'coincidencia exacta',
     'expand': 'expandir',
     'experimental.': 'Experimental.',
+    'from {date}': 'Desde {date}',
+    'from {start} to {end}': 'Del {start} al {end}',
+    'front_page': 'PRINCIPALES',
     'grey out stories you have read.': 'Atenúa las historias que has leído.',
     'hidden': 'oculto',
     'highlight new comments since your last visit.':
@@ -2104,10 +2122,18 @@ translationCatalogs = <String, Map<String, String>>{
     'no comment yet.': 'Sin comentarios aún.',
     'no preview text for collapsed comments.':
         'Sin vista previa de texto en los comentarios contraídos.',
+    'num_cmt': 'Número de comentarios',
     'or': 'o',
+    'past day': 'Último día',
+    'past month': 'Último mes',
+    'past week': 'Última semana',
+    'past year': 'Último año',
     'persist collapse state of comments upon leaving the app.':
         'Guarda el estado de contracción de los comentarios al '
         'salir de la aplicación.',
+    'points': 'Puntos',
+    'poll': 'Encuesta',
+    'posted by {author}': 'Publicado por {author}',
     'preserve collapse state of comments upon leaving a thread.':
         'Conserva el estado de contracción de los comentarios al '
         'salir de un hilo.',
@@ -2140,9 +2166,11 @@ translationCatalogs = <String, Map<String, String>>{
         'enriquecida de historias.',
     'show web preview on story tile.':
         'Muestra una vista previa web en cada historia.',
+    'show_hn': 'PROYECTOS',
     'skip over collapsed comments during navigation.':
         'Omite los comentarios contraídos durante la navegación.',
     'so you can get stuff done.': 'Para que puedas hacer otras cosas.',
+    'story': 'Historia',
     'swipe gesture only': 'solo deslizar',
     'swipe left on story tile or tap on the trash can icon to '
             'hide the story instead of marking it gray.':
@@ -2236,10 +2264,6 @@ translationCatalogs = <String, Map<String, String>>{
         'tiene {score, plural, one{1 punto} other{{score} puntos}} '
         'y {comments, plural, one{1 comentario} other{{comments} '
         'comentarios}}.',
-    '− 1 year': '− 1 año',
-    '− 30 days': '− 30 días',
-    '− day': '− día',
-    '− week': '− semana',
   },
   'fr': <String, String>{
     ' Go To Root': 'Aller à la racine',
@@ -2247,6 +2271,10 @@ translationCatalogs = <String, Map<String, String>>{
     '+ 30 days': '+ 30 jours',
     '+ day': '+ jour',
     '+ week': '+ semaine',
+    '- 1 year': '− 1 an',
+    '- 30 days': '− 30 jours',
+    '- day': '− jour',
+    '- week': '− semaine',
     'API': 'API',
     'ASK': 'QUESTIONS',
     'Abort downloading?': 'Annuler le téléchargement ?',
@@ -2301,7 +2329,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Data source': 'Source des données',
     'Date Format': 'Format de date',
     'Date Source': 'Source des données',
-    'Date range': 'Période',
     'Date time display of comments': 'Format de date des commentaires',
     'Default comments order': 'Ordre des commentaires par défaut',
     'Default fetch mode': 'Mode de chargement par défaut',
@@ -2386,8 +2413,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Found a bug in Hacki': 'Problème rencontré dans Hacki',
     'From File': 'Depuis un fichier',
     'From Hacker News:': 'Depuis Hacker News :',
-    'From {date}': 'Depuis le {date}',
-    'From {start} to {end}': 'Du {start} au {end}',
     'Go To Parent': 'Aller au parent',
     'Go to Settings': 'Aller aux paramètres',
     'Go to settings': 'Aller aux paramètres',
@@ -2526,10 +2551,6 @@ translationCatalogs = <String, Map<String, String>>{
         'Ouvrez les liens Hacker News dans Hacki depuis le menu de '
         'partage du système',
     'Password': 'Mot de passe',
-    'Past day': 'Dernières 24 heures',
-    'Past month': 'Mois passé',
-    'Past week': 'Semaine passée',
-    'Past year': 'Année passée',
     'Persist Collapse State': 'Mémoriser les commentaires repliés',
     'Pick up where you left off': 'Reprenez là où vous en étiez',
     'Pin': 'Épingler',
@@ -2543,13 +2564,11 @@ translationCatalogs = <String, Map<String, String>>{
         'faisiez avant qu’il ne survienne :',
     'Please {dependencies} first.': 'Veuillez d’abord {dependencies}.',
     'Points': 'Points',
-    'Poll': 'Sondage',
     'Port': 'Port',
     'Possible parsing failure for item with id {itemId}...':
         'Échec possible du traitement de l’élément d’identifiant '
         '{itemId}…',
     'Post submitted.': 'Publication envoyée.',
-    'Posted by {author}': 'Publié par {author}',
     'Posted by {author} {time}, {title}. {text}':
         'Publié par {author} {time}, {title}. {text}',
     'Preserve Collapse State': 'Conserver les commentaires repliés',
@@ -2813,11 +2832,15 @@ translationCatalogs = <String, Map<String, String>>{
     'Your past comments and stories will show up here.':
         'Vos commentaires et publications précédents apparaîtront '
         'ici.',
+    'ask_hn': 'QUESTIONS',
     'blocked': 'bloqué',
     'by OP': 'de l’auteur',
     'by me': 'de moi',
     'by {author} {time}': 'par {author} {time}',
+    'clear': 'Effacer',
     'close': 'fermer',
+    'comment': 'Commentaire',
+    'date range': 'Période',
     'dead': 'désactivé',
     'deleted': 'supprimé',
     'disable {preference}': 'désactiver {preference}',
@@ -2845,6 +2868,9 @@ translationCatalogs = <String, Map<String, String>>{
     'exact match': 'correspondance exacte',
     'expand': 'déplier',
     'experimental.': 'Expérimental.',
+    'from {date}': 'Depuis le {date}',
+    'from {start} to {end}': 'Du {start} au {end}',
+    'front_page': 'À LA UNE',
     'grey out stories you have read.':
         'Griser les publications que vous avez lues.',
     'hidden': 'masqué',
@@ -2871,10 +2897,18 @@ translationCatalogs = <String, Map<String, String>>{
     'no preview text for collapsed comments.':
         'Ne pas afficher d’aperçu du texte des commentaires '
         'repliés.',
+    'num_cmt': 'Nombre de commentaires',
     'or': 'ou',
+    'past day': 'Dernières 24 heures',
+    'past month': 'Mois passé',
+    'past week': 'Semaine passée',
+    'past year': 'Année passée',
     'persist collapse state of comments upon leaving the app.':
         'Mémoriser l’état de repli des commentaires lorsque vous '
         'quittez l’application.',
+    'points': 'Points',
+    'poll': 'Sondage',
+    'posted by {author}': 'Publié par {author}',
     'preserve collapse state of comments upon leaving a thread.':
         'Conserver l’état de repli des commentaires lorsque vous '
         'quittez un fil.',
@@ -2908,9 +2942,11 @@ translationCatalogs = <String, Map<String, String>>{
         'publications.',
     'show web preview on story tile.':
         'Afficher un aperçu web pour chaque publication.',
+    'show_hn': 'PROJETS',
     'skip over collapsed comments during navigation.':
         'Ignorer les commentaires repliés pendant la navigation.',
     'so you can get stuff done.': 'Pour vous laisser faire autre chose.',
+    'story': 'Publication',
     'swipe gesture only': 'balayant uniquement',
     'swipe left on story tile or tap on the trash can icon to '
             'hide the story instead of marking it gray.':
@@ -3008,10 +3044,6 @@ translationCatalogs = <String, Map<String, String>>{
         'other{{score} points}} et {comments, plural, '
         'one{{comments} commentaire} other{{comments} '
         'commentaires}}.',
-    '− 1 year': '− 1 an',
-    '− 30 days': '− 30 jours',
-    '− day': '− jour',
-    '− week': '− semaine',
   },
   'hi': <String, String>{
     ' Go To Root': 'मूल पोस्ट पर जाएँ',
@@ -3019,6 +3051,10 @@ translationCatalogs = <String, Map<String, String>>{
     '+ 30 days': '+ 30 दिन',
     '+ day': '+ दिन',
     '+ week': '+ सप्ताह',
+    '- 1 year': '− 1 साल',
+    '- 30 days': '− 30 दिन',
+    '- day': '− दिन',
+    '- week': '− सप्ताह',
     'API': 'API',
     'ASK': 'सवाल',
     'Abort downloading?': 'डाउनलोड रोकें?',
@@ -3071,7 +3107,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Data source': 'डेटा स्रोत',
     'Date Format': 'तारीख का प्रारूप',
     'Date Source': 'डेटा स्रोत',
-    'Date range': 'तारीख की सीमा',
     'Date time display of comments': 'टिप्पणियों की तारीख और समय का प्रारूप',
     'Default comments order': 'टिप्पणियों का डिफ़ॉल्ट क्रम',
     'Default fetch mode': 'डिफ़ॉल्ट लोडिंग मोड',
@@ -3153,8 +3188,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Found a bug in Hacki': 'Hacki में एक समस्या मिली',
     'From File': 'फ़ाइल से',
     'From Hacker News:': 'Hacker News से:',
-    'From {date}': '{date} से',
-    'From {start} to {end}': '{start} से {end} तक',
     'Go To Parent': 'पिछली पोस्ट पर जाएँ',
     'Go to Settings': 'सेटिंग्स खोलें',
     'Go to settings': 'सेटिंग्स खोलें',
@@ -3285,10 +3318,6 @@ translationCatalogs = <String, Map<String, String>>{
         'सिस्टम के साझा करें मेन्यू से Hacker News के लिंक Hacki '
         'में खोलें',
     'Password': 'पासवर्ड',
-    'Past day': 'पिछला दिन',
-    'Past month': 'पिछला महीना',
-    'Past week': 'पिछला सप्ताह',
-    'Past year': 'पिछला साल',
     'Persist Collapse State': 'समेटी गई स्थिति सहेजें',
     'Pick up where you left off': 'जहाँ छोड़ा था, वहीं से पढ़ें',
     'Pin': 'पिन करें',
@@ -3302,12 +3331,10 @@ translationCatalogs = <String, Map<String, String>>{
         'पहले आपने क्या किया था:',
     'Please {dependencies} first.': 'कृपया पहले {dependencies}।',
     'Points': 'अंक',
-    'Poll': 'मतदान',
     'Port': 'पोर्ट',
     'Possible parsing failure for item with id {itemId}...':
         'आईडी {itemId} वाली पोस्ट समझने में समस्या हो सकती है…',
     'Post submitted.': 'पोस्ट भेज दी गई।',
-    'Posted by {author}': '{author} द्वारा पोस्ट किया गया',
     'Posted by {author} {time}, {title}. {text}':
         '{author} ने {time} पोस्ट किया, {title}। {text}',
     'Preserve Collapse State': 'समेटी गई स्थिति बनाए रखें',
@@ -3557,11 +3584,15 @@ translationCatalogs = <String, Map<String, String>>{
         'आपके देखे गए पिछले 50 लेख यहाँ दिखेंगे।',
     'Your past comments and stories will show up here.':
         'आपकी पिछली टिप्पणियाँ और लेख यहाँ दिखेंगे।',
+    'ask_hn': 'सवाल',
     'blocked': 'ब्लॉक किया गया',
     'by OP': 'मूल लेखक द्वारा',
     'by me': 'मेरे द्वारा',
     'by {author} {time}': '{author} द्वारा {time}',
+    'clear': 'साफ़ करें',
     'close': 'बंद करें',
+    'comment': 'टिप्पणी',
+    'date range': 'तारीख की सीमा',
     'dead': 'निष्क्रिय',
     'deleted': 'हटाया गया',
     'disable {preference}': '{preference} बंद करें',
@@ -3587,6 +3618,9 @@ translationCatalogs = <String, Map<String, String>>{
     'exact match': 'सटीक मिलान',
     'expand': 'विस्तृत करें',
     'experimental.': 'प्रयोगात्मक।',
+    'from {date}': '{date} से',
+    'from {start} to {end}': '{start} से {end} तक',
+    'front_page': 'शीर्ष',
     'grey out stories you have read.': 'आपके पढ़े गए लेख धूसर रंग में दिखाएँ।',
     'hidden': 'छिपा हुआ',
     'highlight new comments since your last visit.':
@@ -3609,9 +3643,17 @@ translationCatalogs = <String, Map<String, String>>{
     'no comment yet.': 'अभी कोई टिप्पणी नहीं।',
     'no preview text for collapsed comments.':
         'समेटी गई टिप्पणियों का टेक्स्ट पूर्वावलोकन न दिखाएँ।',
+    'num_cmt': 'टिप्पणियों की संख्या',
     'or': 'या',
+    'past day': 'पिछला दिन',
+    'past month': 'पिछला महीना',
+    'past week': 'पिछला सप्ताह',
+    'past year': 'पिछला साल',
     'persist collapse state of comments upon leaving the app.':
         'ऐप से बाहर जाने पर टिप्पणियों की समेटी गई स्थिति सहेजें।',
+    'points': 'अंक',
+    'poll': 'मतदान',
+    'posted by {author}': '{author} द्वारा पोस्ट किया गया',
     'preserve collapse state of comments upon leaving a thread.':
         'चर्चा छोड़ने पर टिप्पणियों की समेटी गई स्थिति बनाए रखें।',
     'quote': 'उद्धृत करें',
@@ -3639,9 +3681,11 @@ translationCatalogs = <String, Map<String, String>>{
     'show preview image on rich story tile.':
         'विस्तृत लेख टाइल पर पूर्वावलोकन तस्वीर दिखाएँ।',
     'show web preview on story tile.': 'लेख की टाइल पर वेब पूर्वावलोकन दिखाएँ।',
+    'show_hn': 'प्रदर्शन',
     'skip over collapsed comments during navigation.':
         'आगे-पीछे जाते समय समेटी गई टिप्पणियाँ छोड़ दें।',
     'so you can get stuff done.': 'ताकि आप दूसरे काम भी कर सकें।',
+    'story': 'लेख',
     'swipe gesture only': 'केवल स्वाइप करने पर',
     'swipe left on story tile or tap on the trash can icon to '
             'hide the story instead of marking it gray.':
@@ -3734,10 +3778,6 @@ translationCatalogs = <String, Map<String, String>>{
         '{score, plural, one{{score} अंक} other{{score} अंक}} और '
         '{comments, plural, one{{comments} टिप्पणी} '
         'other{{comments} टिप्पणियाँ}} हैं।',
-    '− 1 year': '− 1 साल',
-    '− 30 days': '− 30 दिन',
-    '− day': '− दिन',
-    '− week': '− सप्ताह',
   },
   'ja': <String, String>{
     ' Go To Root': 'ルートに移動',
@@ -3745,6 +3785,10 @@ translationCatalogs = <String, Map<String, String>>{
     '+ 30 days': '+ 30 日',
     '+ day': '+ 1 日',
     '+ week': '+ 1 週間',
+    '- 1 year': '− 1 年',
+    '- 30 days': '− 30 日',
+    '- day': '− 1 日',
+    '- week': '− 1 週間',
     'API': 'API',
     'ASK': '質問',
     'Abort downloading?': 'ダウンロードを中止しますか？',
@@ -3796,7 +3840,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Data source': 'データソース',
     'Date Format': '日付の形式',
     'Date Source': 'データソース',
-    'Date range': '日付の範囲',
     'Date time display of comments': 'コメントの日時表示',
     'Default comments order': '既定のコメント順',
     'Default fetch mode': '既定の取得モード',
@@ -3871,8 +3914,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Found a bug in Hacki': 'Hacki の不具合を発見',
     'From File': 'ファイルから',
     'From Hacker News:': 'Hacker News より：',
-    'From {date}': '{date} 以降',
-    'From {start} to {end}': '{start} から {end} まで',
     'Go To Parent': '親に移動',
     'Go to Settings': '設定を開く',
     'Go to settings': '設定を開く',
@@ -3991,10 +4032,6 @@ translationCatalogs = <String, Map<String, String>>{
             'menu':
         'システムの共有メニューから Hacker News のリンクを Hacki で開けます',
     'Password': 'パスワード',
-    'Past day': '過去 1 日',
-    'Past month': '過去 1 か月',
-    'Past week': '過去 1 週間',
-    'Past year': '過去 1 年',
     'Persist Collapse State': '折りたたみ状態を永続保存',
     'Pick up where you left off': '前回の続きから読む',
     'Pin': 'ピン留め',
@@ -4007,12 +4044,10 @@ translationCatalogs = <String, Map<String, String>>{
         '不具合の再現手順、または不具合が発生する前に行った操作をご記入ください：',
     'Please {dependencies} first.': '先に次の設定を変更してください：{dependencies}。',
     'Points': 'ポイント',
-    'Poll': 'アンケート',
     'Port': 'ポート',
     'Possible parsing failure for item with id {itemId}...':
         'ID {itemId} の項目を解析できなかった可能性があります…',
     'Post submitted.': '投稿しました。',
-    'Posted by {author}': '{author} の投稿',
     'Posted by {author} {time}, {title}. {text}':
         '{author} が {time} に投稿、{title}。{text}',
     'Preserve Collapse State': '折りたたみ状態を保持',
@@ -4231,11 +4266,15 @@ translationCatalogs = <String, Map<String, String>>{
         '最近閲覧した 50 件の記事がここに表示されます。',
     'Your past comments and stories will show up here.':
         '過去に投稿したコメントや記事がここに表示されます。',
+    'ask_hn': '質問',
     'blocked': 'ブロック済み',
     'by OP': '投稿者のコメント',
     'by me': '自分のコメント',
     'by {author} {time}': '{author} が {time} に投稿',
+    'clear': 'クリア',
     'close': '閉じる',
+    'comment': 'コメント',
+    'date range': '日付の範囲',
     'dead': '無効',
     'deleted': '削除済み',
     'disable {preference}': '「{preference}」を無効にする',
@@ -4258,6 +4297,9 @@ translationCatalogs = <String, Map<String, String>>{
     'exact match': '完全一致',
     'expand': '展開',
     'experimental.': '試験的な機能です。',
+    'from {date}': '{date} 以降',
+    'from {start} to {end}': '{start} から {end} まで',
+    'front_page': '人気',
     'grey out stories you have read.': '既読の記事をグレーで表示します。',
     'hidden': '非表示',
     'highlight new comments since your last visit.':
@@ -4277,9 +4319,17 @@ translationCatalogs = <String, Map<String, String>>{
     'no comment yet': 'コメントはまだありません',
     'no comment yet.': 'コメントはまだありません。',
     'no preview text for collapsed comments.': '折りたたんだコメントのプレビュー文字を表示しません。',
+    'num_cmt': 'コメント数',
     'or': 'または',
+    'past day': '過去 1 日',
+    'past month': '過去 1 か月',
+    'past week': '過去 1 週間',
+    'past year': '過去 1 年',
     'persist collapse state of comments upon leaving the app.':
         'アプリを終了してもコメントの折りたたみ状態を保存します。',
+    'points': 'ポイント',
+    'poll': 'アンケート',
+    'posted by {author}': '{author} の投稿',
     'preserve collapse state of comments upon leaving a thread.':
         'スレッドを離れてもコメントの折りたたみ状態を保持します。',
     'quote': '引用',
@@ -4302,9 +4352,11 @@ translationCatalogs = <String, Map<String, String>>{
         '記事タイルにコメント数と投稿日を表示します。',
     'show preview image on rich story tile.': 'リッチな記事タイルにプレビュー画像を表示します。',
     'show web preview on story tile.': '記事タイルに Web ページのプレビューを表示します。',
+    'show_hn': '紹介',
     'skip over collapsed comments during navigation.':
         '移動時に折りたたまれたコメントをスキップします。',
     'so you can get stuff done.': 'ほかのことをする時間も大切に。',
+    'story': '記事',
     'swipe gesture only': 'スワイプ操作のみ',
     'swipe left on story tile or tap on the trash can icon to '
             'hide the story instead of marking it gray.':
@@ -4381,10 +4433,6 @@ translationCatalogs = <String, Map<String, String>>{
         '{title}、URL {url}、{author} が {time} に投稿。この記事は{score, '
         'plural, other{{score} ポイント}}、{comments, plural, '
         'other{コメント {comments} 件}}です。',
-    '− 1 year': '− 1 年',
-    '− 30 days': '− 30 日',
-    '− day': '− 1 日',
-    '− week': '− 1 週間',
   },
   'ko': <String, String>{
     ' Go To Root': '최상위로 이동',
@@ -4392,6 +4440,10 @@ translationCatalogs = <String, Map<String, String>>{
     '+ 30 days': '+ 30일',
     '+ day': '+ 하루',
     '+ week': '+ 일주일',
+    '- 1 year': '− 1년',
+    '- 30 days': '− 30일',
+    '- day': '− 하루',
+    '- week': '− 일주일',
     'API': 'API',
     'ASK': '질문',
     'Abort downloading?': '다운로드를 중단할까요?',
@@ -4443,7 +4495,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Data source': '데이터 소스',
     'Date Format': '날짜 형식',
     'Date Source': '데이터 소스',
-    'Date range': '날짜 범위',
     'Date time display of comments': '댓글 날짜 및 시간 표시',
     'Default comments order': '기본 댓글 정렬',
     'Default fetch mode': '기본 불러오기 방식',
@@ -4518,8 +4569,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Found a bug in Hacki': 'Hacki에서 버그를 발견했습니다',
     'From File': '파일에서 가져오기',
     'From Hacker News:': 'Hacker News에서:',
-    'From {date}': '{date}부터',
-    'From {start} to {end}': '{start}부터 {end}까지',
     'Go To Parent': '상위 댓글로 이동',
     'Go to Settings': '설정으로 이동',
     'Go to settings': '설정으로 이동',
@@ -4639,10 +4688,6 @@ translationCatalogs = <String, Map<String, String>>{
             'menu':
         '시스템 공유 메뉴를 통해 Hacker News 링크를 Hacki에서 여세요',
     'Password': '비밀번호',
-    'Past day': '지난 하루',
-    'Past month': '지난 한 달',
-    'Past week': '지난 일주일',
-    'Past year': '지난 일 년',
     'Persist Collapse State': '접기 상태 저장',
     'Pick up where you left off': '읽던 곳에서 계속하기',
     'Pin': '고정',
@@ -4655,12 +4700,10 @@ translationCatalogs = <String, Map<String, String>>{
         '문제를 재현하는 방법이나 문제가 발생하기 전에 수행한 작업을 설명해 주세요:',
     'Please {dependencies} first.': '먼저 다음 설정을 변경해 주세요: {dependencies}.',
     'Points': '점수',
-    'Poll': '설문',
     'Port': '포트',
     'Possible parsing failure for item with id {itemId}...':
         'ID가 {itemId}인 항목을 분석하지 못한 것 같습니다...',
     'Post submitted.': '게시글을 등록했습니다.',
-    'Posted by {author}': '작성자: {author}',
     'Posted by {author} {time}, {title}. {text}':
         '{author} 작성 · {time}, {title}. {text}',
     'Preserve Collapse State': '접기 상태 유지',
@@ -4884,11 +4927,15 @@ translationCatalogs = <String, Map<String, String>>{
         '최근에 방문한 게시글 50개가 여기에 표시됩니다.',
     'Your past comments and stories will show up here.':
         '이전에 작성한 댓글과 게시글이 여기에 표시됩니다.',
+    'ask_hn': '질문',
     'blocked': '차단됨',
     'by OP': '게시글 작성자',
     'by me': '내 댓글',
     'by {author} {time}': '{author} 작성 · {time}',
+    'clear': '지우기',
     'close': '닫기',
+    'comment': '댓글',
+    'date range': '날짜 범위',
     'dead': '비활성',
     'deleted': '삭제됨',
     'disable {preference}': '{preference} 끄기',
@@ -4911,6 +4958,9 @@ translationCatalogs = <String, Map<String, String>>{
     'exact match': '정확히 일치',
     'expand': '펼치기',
     'experimental.': '실험적 기능입니다.',
+    'from {date}': '{date}부터',
+    'from {start} to {end}': '{start}부터 {end}까지',
+    'front_page': '인기',
     'grey out stories you have read.': '이미 읽은 게시글을 회색으로 표시합니다.',
     'hidden': '숨김',
     'highlight new comments since your last visit.':
@@ -4931,9 +4981,17 @@ translationCatalogs = <String, Map<String, String>>{
     'no comment yet': '아직 댓글이 없습니다',
     'no comment yet.': '아직 댓글이 없습니다.',
     'no preview text for collapsed comments.': '접힌 댓글의 미리 보기 텍스트를 표시하지 않습니다.',
+    'num_cmt': '댓글 수',
     'or': '또는',
+    'past day': '지난 하루',
+    'past month': '지난 한 달',
+    'past week': '지난 일주일',
+    'past year': '지난 일 년',
     'persist collapse state of comments upon leaving the app.':
         '앱을 종료해도 댓글 접기 상태를 저장합니다.',
+    'points': '점수',
+    'poll': '설문',
+    'posted by {author}': '작성자: {author}',
     'preserve collapse state of comments upon leaving a thread.':
         '스레드를 나가도 댓글 접기 상태를 유지합니다.',
     'quote': '인용',
@@ -4956,9 +5014,11 @@ translationCatalogs = <String, Map<String, String>>{
         '게시글 타일에 댓글 수와 게시 날짜를 표시합니다.',
     'show preview image on rich story tile.': '확장 게시글 타일에 미리 보기 이미지를 표시합니다.',
     'show web preview on story tile.': '게시글 타일에 웹 미리 보기를 표시합니다.',
+    'show_hn': '소개',
     'skip over collapsed comments during navigation.':
         '댓글 간 이동 시 접힌 댓글을 건너뜁니다.',
     'so you can get stuff done.': '잠시 쉬어 가며 다른 일도 해 보세요.',
+    'story': '게시글',
     'swipe gesture only': '스와이프할 때만',
     'swipe left on story tile or tap on the trash can icon to '
             'hide the story instead of marking it gray.':
@@ -5035,10 +5095,6 @@ translationCatalogs = <String, Map<String, String>>{
         '{title}, {url}, 작성자 {author}, {time}. {score, plural, '
         'other{점수 {score}점}}, {comments, plural, other{댓글 '
         '{comments}개}}.',
-    '− 1 year': '− 1년',
-    '− 30 days': '− 30일',
-    '− day': '− 하루',
-    '− week': '− 일주일',
   },
   'pt': <String, String>{
     ' Go To Root': 'Ir ao início',
@@ -5046,6 +5102,10 @@ translationCatalogs = <String, Map<String, String>>{
     '+ 30 days': '+ 30 dias',
     '+ day': '+ dia',
     '+ week': '+ semana',
+    '- 1 year': '− 1 ano',
+    '- 30 days': '− 30 dias',
+    '- day': '− dia',
+    '- week': '− semana',
     'API': 'API',
     'ASK': 'PERGUNTAS',
     'Abort downloading?': 'Cancelar o download?',
@@ -5100,7 +5160,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Data source': 'Fonte de dados',
     'Date Format': 'Formato de data',
     'Date Source': 'Fonte de dados',
-    'Date range': 'Intervalo de datas',
     'Date time display of comments': 'Exibição de data e hora dos comentários',
     'Default comments order': 'Ordem padrão dos comentários',
     'Default fetch mode': 'Modo de carregamento padrão',
@@ -5185,8 +5244,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Found a bug in Hacki': 'Encontrei um erro no Hacki',
     'From File': 'De um arquivo',
     'From Hacker News:': 'Do Hacker News:',
-    'From {date}': 'De {date}',
-    'From {start} to {end}': 'De {start} a {end}',
     'Go To Parent': 'Ir ao comentário pai',
     'Go to Settings': 'Ir às configurações',
     'Go to settings': 'Ir às configurações',
@@ -5322,10 +5379,6 @@ translationCatalogs = <String, Map<String, String>>{
         'Abra links do Hacker News no Hacki pelo menu de '
         'compartilhamento do sistema',
     'Password': 'Senha',
-    'Past day': 'Último dia',
-    'Past month': 'Último mês',
-    'Past week': 'Última semana',
-    'Past year': 'Último ano',
     'Persist Collapse State': 'Salvar estado de recolhimento',
     'Pick up where you left off': 'Continue de onde parou',
     'Pin': 'Fixar',
@@ -5339,12 +5392,10 @@ translationCatalogs = <String, Map<String, String>>{
         'de ele ocorrer:',
     'Please {dependencies} first.': 'Primeiro, {dependencies}.',
     'Points': 'Pontos',
-    'Poll': 'Enquete',
     'Port': 'Porta',
     'Possible parsing failure for item with id {itemId}...':
         'Possível falha de análise no item de ID {itemId}...',
     'Post submitted.': 'Publicação enviada.',
-    'Posted by {author}': 'Publicado por {author}',
     'Posted by {author} {time}, {title}. {text}':
         'Publicado por {author} {time}, {title}. {text}',
     'Preserve Collapse State': 'Manter estado de recolhimento',
@@ -5605,11 +5656,15 @@ translationCatalogs = <String, Map<String, String>>{
         'aqui.',
     'Your past comments and stories will show up here.':
         'Seus comentários e publicações anteriores aparecerão aqui.',
+    'ask_hn': 'PERGUNTAS',
     'blocked': 'bloqueado',
     'by OP': 'pelo autor da publicação',
     'by me': 'por mim',
     'by {author} {time}': 'por {author} {time}',
+    'clear': 'Limpar',
     'close': 'fechar',
+    'comment': 'Comentário',
+    'date range': 'Intervalo de datas',
     'dead': 'removido',
     'deleted': 'excluído',
     'disable {preference}': 'desative {preference}',
@@ -5637,6 +5692,9 @@ translationCatalogs = <String, Map<String, String>>{
     'exact match': 'correspondência exata',
     'expand': 'expandir',
     'experimental.': 'experimental.',
+    'from {date}': 'De {date}',
+    'from {start} to {end}': 'De {start} a {end}',
+    'front_page': 'DESTAQUES',
     'grey out stories you have read.':
         'esmaecer as publicações que você já leu.',
     'hidden': 'oculto',
@@ -5661,10 +5719,18 @@ translationCatalogs = <String, Map<String, String>>{
     'no comment yet.': 'ainda sem comentários.',
     'no preview text for collapsed comments.':
         'não mostrar a prévia do texto em comentários recolhidos.',
+    'num_cmt': 'Número de comentários',
     'or': 'ou',
+    'past day': 'Último dia',
+    'past month': 'Último mês',
+    'past week': 'Última semana',
+    'past year': 'Último ano',
     'persist collapse state of comments upon leaving the app.':
         'salvar o estado de recolhimento dos comentários ao sair '
         'do aplicativo.',
+    'points': 'Pontos',
+    'poll': 'Enquete',
+    'posted by {author}': 'Publicado por {author}',
     'preserve collapse state of comments upon leaving a thread.':
         'manter o estado de recolhimento dos comentários ao sair '
         'de uma discussão.',
@@ -5696,9 +5762,11 @@ translationCatalogs = <String, Map<String, String>>{
         'publicação.',
     'show web preview on story tile.':
         'mostrar uma prévia da web no cartão da publicação.',
+    'show_hn': 'PROJETOS',
     'skip over collapsed comments during navigation.':
         'pular os comentários recolhidos durante a navegação.',
     'so you can get stuff done.': 'para você conseguir fazer outras coisas.',
+    'story': 'Publicação',
     'swipe gesture only': 'apenas com gesto de deslizar',
     'swipe left on story tile or tap on the trash can icon to '
             'hide the story instead of marking it gray.':
@@ -5791,10 +5859,6 @@ translationCatalogs = <String, Map<String, String>>{
         'tem {score, plural, one{{score} ponto} other{{score} '
         'pontos}} e {comments, plural, one{{comments} comentário} '
         'other{{comments} comentários}}.',
-    '− 1 year': '− 1 ano',
-    '− 30 days': '− 30 dias',
-    '− day': '− dia',
-    '− week': '− semana',
   },
   'zh': <String, String>{
     ' Go To Root': '前往根节点',
@@ -5802,6 +5866,10 @@ translationCatalogs = <String, Map<String, String>>{
     '+ 30 days': '+ 30 天',
     '+ day': '+ 一天',
     '+ week': '+ 一周',
+    '- 1 year': '− 一年',
+    '- 30 days': '− 30 天',
+    '- day': '− 一天',
+    '- week': '− 一周',
     'API': 'API',
     'ASK': '问答',
     'Abort downloading?': '中止下载？',
@@ -5851,7 +5919,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Data source': '数据来源',
     'Date Format': '日期格式',
     'Date Source': '数据来源',
-    'Date range': '日期范围',
     'Date time display of comments': '评论日期时间显示',
     'Default comments order': '默认评论顺序',
     'Default fetch mode': '默认加载模式',
@@ -5923,8 +5990,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Found a bug in Hacki': '发现 Hacki 的一个问题',
     'From File': '从文件导入',
     'From Hacker News:': '来自 Hacker News：',
-    'From {date}': '从 {date} 起',
-    'From {start} to {end}': '从 {start} 到 {end}',
     'Go To Parent': '前往上级',
     'Go to Settings': '前往设置',
     'Go to settings': '前往设置',
@@ -6038,10 +6103,6 @@ translationCatalogs = <String, Map<String, String>>{
             'menu':
         '通过系统分享菜单，可在 Hacki 中打开任何 Hacker News 链接',
     'Password': '密码',
-    'Past day': '过去一天',
-    'Past month': '过去一个月',
-    'Past week': '过去一周',
-    'Past year': '过去一年',
     'Persist Collapse State': '持久保存折叠状态',
     'Pick up where you left off': '继续上次阅读',
     'Pin': '置顶',
@@ -6054,12 +6115,10 @@ translationCatalogs = <String, Map<String, String>>{
         '请说明如何重现此问题，或问题发生前你进行了哪些操作：',
     'Please {dependencies} first.': '请先{dependencies}。',
     'Points': '分数',
-    'Poll': '投票',
     'Port': '端口',
     'Possible parsing failure for item with id {itemId}...':
         'ID 为 {itemId} 的条目可能解析失败……',
     'Post submitted.': '帖子已提交。',
-    'Posted by {author}': '由 {author} 发布',
     'Posted by {author} {time}, {title}. {text}':
         '{author} 于{time}发布，{title}。{text}',
     'Preserve Collapse State': '保留折叠状态',
@@ -6269,11 +6328,15 @@ translationCatalogs = <String, Map<String, String>>{
         '收藏的文章将显示在这里。\n登录后，它们会同步到你的 Hacker News 账号。',
     'Your latest 50 visited stories will show up here.': '最近浏览的 50 篇文章将显示在这里。',
     'Your past comments and stories will show up here.': '你过去发布的评论和文章将显示在这里。',
+    'ask_hn': '问答',
     'blocked': '已屏蔽',
     'by OP': '原作者',
     'by me': '我发布的',
     'by {author} {time}': '{author} 于{time}发布',
+    'clear': '清除',
     'close': '关闭',
+    'comment': '评论',
+    'date range': '日期范围',
     'dead': '已失效',
     'deleted': '已删除',
     'disable {preference}': '关闭“{preference}”',
@@ -6295,6 +6358,9 @@ translationCatalogs = <String, Map<String, String>>{
     'exact match': '完全匹配',
     'expand': '展开',
     'experimental.': '实验性功能。',
+    'from {date}': '从 {date} 起',
+    'from {start} to {end}': '从 {start} 到 {end}',
+    'front_page': '热门',
     'grey out stories you have read.': '将你已阅读的文章显示为灰色。',
     'hidden': '已隐藏',
     'highlight new comments since your last visit.': '突出显示自上次访问以来的新评论。',
@@ -6312,9 +6378,17 @@ translationCatalogs = <String, Map<String, String>>{
     'no comment yet': '暂无评论',
     'no comment yet.': '暂无评论。',
     'no preview text for collapsed comments.': '不显示已折叠评论的预览文字。',
+    'num_cmt': '评论数量',
     'or': '或',
+    'past day': '过去一天',
+    'past month': '过去一个月',
+    'past week': '过去一周',
+    'past year': '过去一年',
     'persist collapse state of comments upon leaving the app.':
         '退出应用后仍保留评论的折叠状态。',
+    'points': '分数',
+    'poll': '投票',
+    'posted by {author}': '由 {author} 发布',
     'preserve collapse state of comments upon leaving a thread.':
         '离开讨论串后仍保留评论的折叠状态。',
     'quote': '引用',
@@ -6336,8 +6410,10 @@ translationCatalogs = <String, Map<String, String>>{
     'show number of comments and post date on story tile.': '在文章卡片上显示评论数和发布日期。',
     'show preview image on rich story tile.': '在丰富文章卡片上显示预览图片。',
     'show web preview on story tile.': '在文章卡片上显示网页预览。',
+    'show_hn': '展示',
     'skip over collapsed comments during navigation.': '导航时跳过已折叠的评论。',
     'so you can get stuff done.': '让你有时间去做其他事情。',
+    'story': '文章',
     'swipe gesture only': '仅滑动手势',
     'swipe left on story tile or tap on the trash can icon to '
             'hide the story instead of marking it gray.':
@@ -6414,10 +6490,6 @@ translationCatalogs = <String, Map<String, String>>{
         '{title}，网址 {url}，由 {author} 于{time}发布。本文有{score, plural, '
         'other{{score} 分}}和{comments, plural, other{{comments} '
         '条评论}}。',
-    '− 1 year': '− 一年',
-    '− 30 days': '− 30 天',
-    '− day': '− 一天',
-    '− week': '− 一周',
   },
   'zh_TW': <String, String>{
     ' Go To Root': ' 前往最上層',
@@ -6425,6 +6497,10 @@ translationCatalogs = <String, Map<String, String>>{
     '+ 30 days': '+ 30 天',
     '+ day': '+ 一天',
     '+ week': '+ 一週',
+    '- 1 year': '− 一年',
+    '- 30 days': '− 30 天',
+    '- day': '− 一天',
+    '- week': '− 一週',
     'API': 'API',
     'ASK': '問答',
     'Abort downloading?': '中止下載？',
@@ -6474,7 +6550,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Data source': '資料來源',
     'Date Format': '日期格式',
     'Date Source': '資料來源',
-    'Date range': '日期範圍',
     'Date time display of comments': '留言日期時間格式',
     'Default comments order': '預設留言順序',
     'Default fetch mode': '預設載入模式',
@@ -6546,8 +6621,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Found a bug in Hacki': '發現 Hacki 的一個問題',
     'From File': '從檔案匯入',
     'From Hacker News:': '來自 Hacker News：',
-    'From {date}': '從 {date} 起',
-    'From {start} to {end}': '從 {start} 到 {end}',
     'Go To Parent': '前往上層',
     'Go to Settings': '前往設定',
     'Go to settings': '前往設定',
@@ -6661,10 +6734,6 @@ translationCatalogs = <String, Map<String, String>>{
             'menu':
         '透過系統分享選單，可在 Hacki 中開啟任何 Hacker News 連結',
     'Password': '密碼',
-    'Past day': '過去一天',
-    'Past month': '過去一個月',
-    'Past week': '過去一週',
-    'Past year': '過去一年',
     'Persist Collapse State': '儲存收合狀態',
     'Pick up where you left off': '繼續上次閱讀',
     'Pin': '釘選',
@@ -6677,12 +6746,10 @@ translationCatalogs = <String, Map<String, String>>{
         '請說明如何重現此問題，或問題發生前你進行了哪些操作：',
     'Please {dependencies} first.': '請先{dependencies}。',
     'Points': '分數',
-    'Poll': '投票',
     'Port': '連接埠',
     'Possible parsing failure for item with id {itemId}...':
         'ID 為 {itemId} 的項目可能解析失敗……',
     'Post submitted.': '貼文已送出。',
-    'Posted by {author}': '由 {author} 發表',
     'Posted by {author} {time}, {title}. {text}':
         '{author} 於 {time} 發表，{title}。{text}',
     'Preserve Collapse State': '保留收合狀態',
@@ -6893,11 +6960,15 @@ translationCatalogs = <String, Map<String, String>>{
         '收藏的文章將顯示在這裡。\n登入後，它們會同步到你的 Hacker News 帳號。',
     'Your latest 50 visited stories will show up here.': '最近瀏覽的 50 篇文章將顯示在這裡。',
     'Your past comments and stories will show up here.': '你過去發表的留言和文章將顯示在這裡。',
+    'ask_hn': '問答',
     'blocked': '已封鎖',
     'by OP': '原作者',
     'by me': '我發表的',
     'by {author} {time}': '{author} 於 {time} 發表',
+    'clear': '清除',
     'close': '關閉',
+    'comment': '留言',
+    'date range': '日期範圍',
     'dead': '已失效',
     'deleted': '已刪除',
     'disable {preference}': '關閉「{preference}」',
@@ -6919,6 +6990,9 @@ translationCatalogs = <String, Map<String, String>>{
     'exact match': '完全比對',
     'expand': '展開',
     'experimental.': '實驗性功能。',
+    'from {date}': '從 {date} 起',
+    'from {start} to {end}': '從 {start} 到 {end}',
+    'front_page': '熱門',
     'grey out stories you have read.': '將你已閱讀的文章顯示為灰色。',
     'hidden': '已隱藏',
     'highlight new comments since your last visit.': '醒目標示自上次瀏覽後新增的留言。',
@@ -6936,9 +7010,17 @@ translationCatalogs = <String, Map<String, String>>{
     'no comment yet': '尚無留言',
     'no comment yet.': '尚無留言。',
     'no preview text for collapsed comments.': '不顯示已收合留言的預覽文字。',
+    'num_cmt': '留言數量',
     'or': '或',
+    'past day': '過去一天',
+    'past month': '過去一個月',
+    'past week': '過去一週',
+    'past year': '過去一年',
     'persist collapse state of comments upon leaving the app.':
         '離開 App後仍保留留言的收合狀態。',
+    'points': '分數',
+    'poll': '投票',
+    'posted by {author}': '由 {author} 發表',
     'preserve collapse state of comments upon leaving a thread.':
         '離開討論串後仍保留留言的收合狀態。',
     'quote': '引用',
@@ -6960,8 +7042,10 @@ translationCatalogs = <String, Map<String, String>>{
     'show number of comments and post date on story tile.': '在文章卡片上顯示留言數和發表日期。',
     'show preview image on rich story tile.': '在圖文文章卡片上顯示預覽圖片。',
     'show web preview on story tile.': '在文章卡片上顯示網頁預覽。',
+    'show_hn': '展示',
     'skip over collapsed comments during navigation.': '導覽時跳過已收合的留言。',
     'so you can get stuff done.': '讓你有時間去做其他事情。',
+    'story': '文章',
     'swipe gesture only': '僅滑動手勢',
     'swipe left on story tile or tap on the trash can icon to '
             'hide the story instead of marking it gray.':
@@ -7038,9 +7122,5 @@ translationCatalogs = <String, Map<String, String>>{
         '{title}，網址為 {url}，由 {author} 於 {time} 發表。這篇文章有 {score, '
         'plural, other{{score} 分}}及 {comments, plural, '
         'other{{comments} 則留言}}。',
-    '− 1 year': '− 一年',
-    '− 30 days': '− 30 天',
-    '− day': '− 一天',
-    '− week': '− 一週',
   },
 };

@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "revision": "cb140bc56bbf7225e62392d965ad2ad3ae31c700",
+  "revision": "0f64b48641f8c16054c7e7f92811e430c8e4d224",
   "files": {
     "lib/config/constants.dart": [
       "Added to Pins.",
@@ -303,12 +303,12 @@
       "No more root level comment below."
     ],
     "lib/screens/item/widgets/in_thread_search_icon_button.dart": [
-      "Clear",
       "Nothing found...",
       "Search in this thread",
       "Search in thread",
       "by OP",
       "by me",
+      "clear",
       "new",
       "{count, plural, one{{count} result} other{{count} results}}"
     ],
@@ -443,45 +443,46 @@
       "{time} from {author}:"
     ],
     "lib/screens/search/search_screen.dart": [
-      "ASK",
-      "Comment",
       "Nothing found...",
-      "Poll",
-      "SHOW",
       "Search Hacker News",
-      "Story",
-      "TOP",
+      "ask_hn",
+      "comment",
       "exact match",
+      "front_page",
       "loading failed.",
       "newest first",
-      "reset"
+      "poll",
+      "reset",
+      "show_hn",
+      "story"
     ],
     "lib/screens/search/widgets/custom_range_filter_chip.dart": [
-      "Past day",
-      "Past month",
-      "Past week",
-      "Past year"
+      "past day",
+      "past month",
+      "past week",
+      "past year"
     ],
     "lib/screens/search/widgets/date_time_range_filter_chip.dart": [
-      "Date range",
-      "From {date}",
-      "From {start} to {end}"
+      "date range",
+      "from {date}",
+      "from {start} to {end}"
     ],
     "lib/screens/search/widgets/date_time_shortcut_chip.dart": [
       "+ 1 year",
       "+ 30 days",
       "+ day",
       "+ week",
-      "− 1 year",
-      "− 30 days",
-      "− day",
-      "− week"
+      "- 1 year",
+      "- 30 days",
+      "- day",
+      "- week"
     ],
     "lib/screens/search/widgets/number_of_comments_filter_chip.dart": [
       "Cancel",
       "Confirm",
       "Number of comments",
       "Remove",
+      "num_cmt",
       "{operator} {count, plural, one{{count} comment} other{{count} comments}}"
     ],
     "lib/screens/search/widgets/points_filter_chip.dart": [
@@ -489,14 +490,15 @@
       "Confirm",
       "Points",
       "Remove",
+      "points",
       "{operator} {count, plural, one{{count} point} other{{count} points}}"
     ],
     "lib/screens/search/widgets/posted_by_filter_chip.dart": [
       "Cancel",
       "Clear",
       "Confirm",
-      "Posted by {author}",
-      "Username"
+      "Username",
+      "posted by {author}"
     ],
     "lib/screens/settings/item_menu_settings_screen.dart": [
       "Item Actions",

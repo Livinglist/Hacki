@@ -48,13 +48,13 @@ class DateTimeRangeFilterChip extends StatelessWidget {
     final DateTime? start = filter?.startTime;
     final DateTime? end = filter?.endTime;
     if (start == null && end == null) {
-      return 'Date range'.i18n;
+      return 'date range'.i18n;
     } else if (start == end) {
-      return 'From {date}'.i18nWith(<String, Object>{
+      return 'from {date}'.i18nWith(<String, Object>{
         'date': _formatDateTime(start, context),
       });
     } else {
-      return 'From {start} to {end}'.i18nWith(<String, Object>{
+      return 'from {start} to {end}'.i18nWith(<String, Object>{
         'start': _formatDateTime(start, context),
         'end': _formatDateTime(end, context),
       });

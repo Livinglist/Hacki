@@ -359,12 +359,12 @@ class _SearchScreenState extends State<SearchScreen> with ItemActionMixin {
                                               .get<TypeTagFilter>() ==
                                           filter,
                                       label: switch (filter) {
-                                        StoryFilter() => 'Story'.i18n,
-                                        PollFilter() => 'Poll'.i18n,
-                                        CommentFilter() => 'Comment'.i18n,
-                                        FrontPageFilter() => 'TOP'.i18n,
-                                        AskHnFilter() => 'ASK'.i18n,
-                                        ShowHnFilter() => 'SHOW'.i18n,
+                                        StoryFilter() => 'story'.i18n,
+                                        PollFilter() => 'poll'.i18n,
+                                        CommentFilter() => 'comment'.i18n,
+                                        FrontPageFilter() => 'front_page'.i18n,
+                                        AskHnFilter() => 'ask_hn'.i18n,
+                                        ShowHnFilter() => 'show_hn'.i18n,
                                         _ => filter.query,
                                       },
                                     ),
