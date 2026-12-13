@@ -1551,8 +1551,14 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
   /// After [ItemScrollController.scrollTo], [ScrollablePositionedList] may
   /// pin a mid-list item as its layout center. Collapse then changes item
   /// heights in the reverse sliver, and the viewport fights the animation.
-  /// Jumping to the topmost visible item keeps later size changes in the
-  /// trailing sliver so collapse stays smooth.
+  /// Centering the list on the topmost visible item keeps later size changes
+  /// in the trailing sliver so collapse stays smooth.
+  ///
+  /// The list is rebuilt from that item instead of being moved with
+  /// [ItemScrollController.jumpTo]. A jump keeps the rows the list has
+  /// already laid out, at offsets measured from the previous center. Once
+  /// the reader has scrolled past the cache extent, those offsets no longer
+  /// lead back to the new center and the list shows other comments.
   Future<void> _reanchorToTopMostVisibleItem(int generation) async {
     await SchedulerBinding.instance.endOfFrame;
     if (generation != _scrollGeneration ||
@@ -1568,9 +1574,14 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
       return;
     }
 
-    itemScrollController.jumpTo(
-      index: anchor.index,
-      alignment: anchor.itemLeadingEdge,
+    emit(
+      state.copyWith(
+        listAnchor: ThreadListAnchor(
+          revision: state.listAnchor.revision + 1,
+          index: anchor.index,
+          alignment: anchor.itemLeadingEdge,
+        ),
+      ),
     );
   }
 

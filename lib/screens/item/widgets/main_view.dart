@@ -61,7 +61,8 @@ class MainView extends StatelessWidget {
             buildWhen: (CommentsState previous, CommentsState current) =>
                 previous.item != current.item ||
                 previous.comments != current.comments ||
-                previous.status != current.status,
+                previous.status != current.status ||
+                previous.listAnchor != current.listAnchor,
             builder: (BuildContext context, CommentsState state) {
               return RefreshIndicator(
                 displacement: 200,
@@ -85,6 +86,11 @@ class MainView extends StatelessWidget {
                   }
                 },
                 child: ScrollablePositionedList.builder(
+                  // A new anchor starts a new list, which measures every row
+                  // again. Comments keep their state through their GlobalKeys.
+                  key: ValueKey<int>(state.listAnchor.revision),
+                  initialScrollIndex: state.listAnchor.index,
+                  initialAlignment: state.listAnchor.alignment,
                   physics: const ClampingScrollPhysics(),
                   itemScrollController: context
                       .read<CommentsCubit>()
@@ -98,6 +104,7 @@ class MainView extends StatelessWidget {
                   itemBuilder: (BuildContext context, int index) {
                     if (index == 0) {
                       return Material(
+                        key: _ThreadHeaderKey(context.read<CommentsCubit>()),
                         color: Theme.of(context).canvasColor,
                         child: Padding(
                           padding: EdgeInsets.only(top: topPadding),
@@ -541,6 +548,14 @@ class MainView extends StatelessWidget {
     commentEditingController.clear();
     context.read<EditCubit>().onEditTapped(cmt);
   }
+}
+
+/// Identifies the header of the thread that [value] holds.
+///
+/// Like the comment keys, it lets the header keep its state when the list
+/// that contains it is rebuilt.
+class _ThreadHeaderKey extends GlobalObjectKey {
+  const _ThreadHeaderKey(CommentsCubit super.value);
 }
 
 class _ParentItemSection extends StatelessWidget {

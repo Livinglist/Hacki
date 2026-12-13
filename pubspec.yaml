@@ -76,8 +76,7 @@ dependencies:
   responsive_builder: ^0.7.1
   rxdart: ^0.28.0
   screenshot: ^3.0.0
-  scrollable_positioned_list:
-    path: components/scrollable_positioned_list
+  scrollable_positioned_list: ^0.3.8
   scrolls_to_top: ^2.1.1
   sembast: ^3.10.1
   share_plus: ^13.3.1

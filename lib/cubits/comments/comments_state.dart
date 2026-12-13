@@ -2,6 +2,31 @@ part of 'comments_cubit.dart';
 
 enum CommentsStatus { idle, inProgress, loaded, allLoaded, error }
 
+/// The row a newly built comment list is laid out from.
+///
+/// The comment list is rebuilt whenever [revision] changes, placing the row
+/// at [index] with its top at [alignment], a fraction of the viewport height.
+class ThreadListAnchor extends Equatable {
+  const ThreadListAnchor({
+    required this.revision,
+    required this.index,
+    required this.alignment,
+  });
+
+  static const ThreadListAnchor initial = ThreadListAnchor(
+    revision: 0,
+    index: 0,
+    alignment: 0,
+  );
+
+  final int revision;
+  final int index;
+  final double alignment;
+
+  @override
+  List<Object?> get props => <Object?>[revision, index, alignment];
+}
+
 class CommentsState extends Equatable {
   const CommentsState({
     required this.item,
@@ -24,6 +49,7 @@ class CommentsState extends Equatable {
     required this.navigationStack,
     required this.navigationIndex,
     required this.hasScrolledFromNavigation,
+    required this.listAnchor,
   });
 
   CommentsState.init({
@@ -46,7 +72,8 @@ class CommentsState extends Equatable {
        maxLevel = 0,
        navigationStack = <NavigationAnchor>[],
        navigationIndex = -1,
-       hasScrolledFromNavigation = false;
+       hasScrolledFromNavigation = false,
+       listAnchor = ThreadListAnchor.initial;
 
   final Item item;
   final List<Comment> comments;
@@ -75,6 +102,9 @@ class CommentsState extends Equatable {
 
   /// Manual scrolling has moved away from the current recorded stop.
   final bool hasScrolledFromNavigation;
+
+  /// Where the comment list starts each time it is rebuilt.
+  final ThreadListAnchor listAnchor;
 
   bool get canNavigateBack => navigationIndex > 0 || hasScrolledFromNavigation;
 
@@ -105,6 +135,7 @@ class CommentsState extends Equatable {
     List<NavigationAnchor>? navigationStack,
     int? navigationIndex,
     bool? hasScrolledFromNavigation,
+    ThreadListAnchor? listAnchor,
   }) {
     return CommentsState(
       item: item ?? this.item,
@@ -130,6 +161,7 @@ class CommentsState extends Equatable {
       navigationIndex: navigationIndex ?? this.navigationIndex,
       hasScrolledFromNavigation:
           hasScrolledFromNavigation ?? this.hasScrolledFromNavigation,
+      listAnchor: listAnchor ?? this.listAnchor,
     );
   }
 
@@ -242,5 +274,6 @@ class CommentsState extends Equatable {
     navigationStack,
     navigationIndex,
     hasScrolledFromNavigation,
+    listAnchor,
   ];
 }
