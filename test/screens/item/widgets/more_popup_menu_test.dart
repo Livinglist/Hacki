@@ -175,7 +175,7 @@ void main() {
 
     expect(find.text('Search in thread'), findsNothing);
     expect(find.text('Reply'), findsNothing);
-    expect(find.text('View In Separate Thread'), findsNothing);
+    expect(find.text('View in separate thread'), findsNothing);
     expect(find.text('Search on HN'), findsOneWidget);
   });
 
@@ -185,7 +185,7 @@ void main() {
     await openMenu(tester, item: Story.placeholder());
 
     expect(find.text('Reply'), findsOneWidget);
-    expect(find.text('View In Separate Thread'), findsNothing);
+    expect(find.text('View in separate thread'), findsNothing);
   });
 
   testWidgets('Cancel remains available when every action is disabled', (

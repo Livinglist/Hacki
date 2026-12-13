@@ -272,7 +272,7 @@ class MorePopupMenu extends StatelessWidget {
                 if (onViewInSeparateThreadTapped != null && item is Comment)
                   ItemMenuAction.viewInSeparateThread: ListTile(
                     leading: const Icon(Icons.list),
-                    title: Text('View In Separate Thread'.i18n),
+                    title: Text('View in separate thread'.i18n),
                     onTap: () {
                       context.pop();
                       onViewInSeparateThreadTapped?.call();
@@ -280,7 +280,7 @@ class MorePopupMenu extends StatelessWidget {
                   ),
                 ItemMenuAction.viewInBrowser: ListTile(
                   leading: const Icon(Icons.open_in_browser),
-                  title: Text('View in Browser'.i18n),
+                  title: Text('View in browser'.i18n),
                   onTap: () {
                     context.pop();
                     final String url =

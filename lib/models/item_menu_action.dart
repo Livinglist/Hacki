@@ -22,7 +22,7 @@ enum ItemMenuAction {
   const ItemMenuAction({required this.icon});
 
   String get description => switch (this) {
-    viewProfile => 'View Profile'.i18n,
+    viewProfile => 'View profile'.i18n,
     searchOnHackerNews => 'Search on HN'.i18n,
     searchInThread => 'Search in thread'.i18n,
     reply => 'Reply'.i18n,
@@ -32,8 +32,8 @@ enum ItemMenuAction {
     share => 'Share'.i18n,
     flag => 'Flag'.i18n,
     block => 'Block'.i18n,
-    viewInSeparateThread => 'View In Separate Thread'.i18n,
-    viewInBrowser => 'View in Browser'.i18n,
+    viewInSeparateThread => 'View in separate thread'.i18n,
+    viewInBrowser => 'View in browser'.i18n,
   };
   final IconData icon;
 }
