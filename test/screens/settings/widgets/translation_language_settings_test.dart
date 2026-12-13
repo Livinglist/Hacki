@@ -142,6 +142,23 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('English is not offered and a saved English target shows Off', (
+    WidgetTester tester,
+  ) async {
+    expect(
+      TranslationLanguageSettings.languageNames.containsKey('en'),
+      isFalse,
+    );
+    preferences.update(const TranslationLanguagePreference(val: 'en'));
+    await pumpSetting(tester);
+
+    expect(find.text('Off'), findsOneWidget);
+    await openTargets(tester);
+    expect(find.text('English'), findsNothing);
+    expect(find.text('Deutsch'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('Android only offers Simplified Chinese without a native check', (
     WidgetTester tester,
   ) async {

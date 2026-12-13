@@ -39,7 +39,8 @@ action.
   every queued comment.
 
 Comment source text is always English. Both native engines use English
-explicitly; selecting English as the target leaves the text unchanged.
+explicitly, so English is not offered as a target; a previously saved English
+target shows as Off and leaves the text unchanged.
 Language-pair support and first-use model downloads depend on the native engine. A configured target that is unavailable on the device
 retains originals and exposes an error/retry path. There is no remote
 translation service or provider API key. Native model downloads use the

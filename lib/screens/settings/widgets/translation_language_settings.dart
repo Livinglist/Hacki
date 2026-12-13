@@ -15,8 +15,9 @@ class TranslationLanguageSettings extends StatefulWidget {
   const TranslationLanguageSettings({super.key});
 
   /// Common targets supported by both native translation providers.
+  ///
+  /// English is the comment source language, so it is not offered as a target.
   static const Map<String, String> languageNames = <String, String>{
-    'en': 'English',
     'hi': 'हिन्दी',
     'de': 'Deutsch',
     'es': 'Español',
