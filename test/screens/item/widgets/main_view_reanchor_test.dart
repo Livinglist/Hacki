@@ -55,7 +55,7 @@ const String _paragraph =
 /// offsets measured from the previous center. After the reader has scrolled
 /// by hand for more than the cache extent, those offsets no longer lead back
 /// to the new center, and the list used to show comments far above or below
-/// the jump target. The list is now rebuilt from the new center instead.
+/// the jump target.
 void main() {
   late CommentsCubit cubit;
   late _MockPreferenceCubit preferences;
@@ -269,24 +269,5 @@ void main() {
     await dragBy(tester, -3000);
 
     await jumpToAncestor(tester, generations: 2);
-  });
-
-  testWidgets('rebuilding the list after a jump keeps the header and comment '
-      'state', (WidgetTester tester) async {
-    seedThread(isLong: (int id) => false);
-    await pumpThread(tester);
-    final Finder title = find.textContaining('A thread', findRichText: true);
-    final Finder comment = find.byKey(cubit.globalKeys[1]!);
-    final Element titleBefore = tester.element(title);
-    final Element commentBefore = tester.element(comment);
-
-    // The header stays on screen above the first comment.
-    unawaited(cubit.scrollTo(index: 1, alignment: 0.3));
-    await settle(tester);
-
-    expect(cubit.state.listAnchor.revision, 1);
-    expect(tester.element(title), same(titleBefore));
-    expect(tester.element(comment), same(commentBefore));
-    expect(tester.takeException(), isNull);
   });
 }

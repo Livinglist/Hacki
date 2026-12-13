@@ -1472,7 +1472,6 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
       // AnimatedCrossFade resizes rows without updating the list's cached
       // positions. Keep the top row in place while the list measures again.
       await _reanchorToTopMostVisibleItem(generation);
-      await SchedulerBinding.instance.endOfFrame;
       return !isClosed &&
           generation == _scrollGeneration &&
           itemScrollController.isAttached;
@@ -1551,14 +1550,16 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
   /// After [ItemScrollController.scrollTo], [ScrollablePositionedList] may
   /// pin a mid-list item as its layout center. Collapse then changes item
   /// heights in the reverse sliver, and the viewport fights the animation.
-  /// Centering the list on the topmost visible item keeps later size changes
-  /// in the trailing sliver so collapse stays smooth.
+  /// Jumping to the topmost visible item keeps later size changes in the
+  /// trailing sliver so collapse stays smooth.
   ///
-  /// The list is rebuilt from that item instead of being moved with
-  /// [ItemScrollController.jumpTo]. A jump keeps the rows the list has
-  /// already laid out, at offsets measured from the previous center. Once
-  /// the reader has scrolled past the cache extent, those offsets no longer
-  /// lead back to the new center and the list shows other comments.
+  /// The jump is repeated until that item is back where it was. A jump keeps
+  /// the rows the list has already laid out, at offsets measured from the
+  /// previous center. Once the reader has scrolled past the cache extent,
+  /// those offsets no longer lead back to the new center, so the first jump
+  /// can show other comments.
+  ///
+  /// Completes after the frame that lays out the last jump.
   Future<void> _reanchorToTopMostVisibleItem(int generation) async {
     await SchedulerBinding.instance.endOfFrame;
     if (generation != _scrollGeneration ||
@@ -1574,16 +1575,33 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
       return;
     }
 
-    emit(
-      state.copyWith(
-        listAnchor: ThreadListAnchor(
-          revision: state.listAnchor.revision + 1,
-          index: anchor.index,
-          alignment: anchor.itemLeadingEdge,
-        ),
-      ),
-    );
+    for (int attempt = 0; attempt < _maxReanchorAttempts; attempt++) {
+      itemScrollController.jumpTo(
+        index: anchor.index,
+        alignment: anchor.itemLeadingEdge,
+      );
+      await SchedulerBinding.instance.endOfFrame;
+      if (generation != _scrollGeneration ||
+          isClosed ||
+          !itemScrollController.isAttached) {
+        return;
+      }
+
+      final ItemPosition? landed = itemPositionsListener.itemPositions.value
+          .firstWhereOrNull((ItemPosition e) => e.index == anchor.index);
+      if (landed != null &&
+          (landed.itemLeadingEdge - anchor.itemLeadingEdge).abs() <
+              _reanchorTolerance) {
+        return;
+      }
+    }
   }
+
+  /// In testing, a misplaced jump needed at most four more to settle.
+  static const int _maxReanchorAttempts = 8;
+
+  /// As a fraction of the viewport height.
+  static const double _reanchorTolerance = 0.005;
 
   @visibleForTesting
   static ItemPosition? topMostVisibleItem(Iterable<ItemPosition> positions) {
