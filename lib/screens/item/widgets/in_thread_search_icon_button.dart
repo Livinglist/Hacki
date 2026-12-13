@@ -257,7 +257,7 @@ class _InThreadSearchViewState extends State<_InThreadSearchView> {
                     const SizedBox(width: Dimens.pt12),
                     CustomChip(
                       selected: false,
-                      label: 'Clear'.i18n,
+                      label: 'clear'.i18n,
                       onSelected: (_) {
                         HapticFeedbackUtils.selection();
                         if (textEditingController.text.isNotEmpty) {

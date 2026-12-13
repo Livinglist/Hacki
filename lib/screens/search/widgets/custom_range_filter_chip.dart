@@ -14,10 +14,10 @@ enum CustomDateTimeRange {
 
   final Duration duration;
   String get label => switch (this) {
-    pastDay => 'Past day'.i18n,
-    pastWeek => 'Past week'.i18n,
-    pastMonth => 'Past month'.i18n,
-    pastYear => 'Past year'.i18n,
+    pastDay => 'past day'.i18n,
+    pastWeek => 'past week'.i18n,
+    pastMonth => 'past month'.i18n,
+    pastYear => 'past year'.i18n,
   };
 }
 

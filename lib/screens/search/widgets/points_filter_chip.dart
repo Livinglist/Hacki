@@ -26,7 +26,7 @@ class PointsFilterChip extends StatelessWidget {
       },
       selected: filter != null,
       label: filter == null
-          ? 'Points'.i18n
+          ? 'points'.i18n
           : '{operator} {count, plural, one{{count} point} '
                     'other{{count} points}}'
                 .i18nWith(<String, Object>{

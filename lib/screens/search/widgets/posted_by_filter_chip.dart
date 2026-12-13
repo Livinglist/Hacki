@@ -26,7 +26,7 @@ class PostedByFilterChip extends StatelessWidget {
         onChanged(username);
       },
       selected: filter != null,
-      label: 'Posted by {author}'.i18nWith(<String, Object>{
+      label: 'posted by {author}'.i18nWith(<String, Object>{
         'author': filter?.author ?? '',
       }).trimRight(),
     );
