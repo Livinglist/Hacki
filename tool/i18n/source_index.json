@@ -136,9 +136,9 @@
       "Search on HN",
       "Share",
       "Upvote",
-      "View In Separate Thread",
       "View Profile",
-      "View in Browser"
+      "View in browser",
+      "View in separate thread"
     ],
     "lib/models/max_offline_stories_count.dart": [
       "All"
@@ -360,8 +360,8 @@
       "Unfavorite",
       "Upvote",
       "Upvoted",
-      "View In Separate Thread",
-      "View in Browser",
+      "View in browser",
+      "View in separate thread",
       "empty"
     ],
     "lib/screens/item/widgets/pin_icon_button.dart": [

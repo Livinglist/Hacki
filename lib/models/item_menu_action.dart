@@ -32,8 +32,8 @@ enum ItemMenuAction {
     share => 'Share'.i18n,
     flag => 'Flag'.i18n,
     block => 'Block'.i18n,
-    viewInSeparateThread => 'View In Separate Thread'.i18n,
-    viewInBrowser => 'View in Browser'.i18n,
+    viewInSeparateThread => 'View in separate thread'.i18n,
+    viewInBrowser => 'View in browser'.i18n,
   };
   final IconData icon;
 }
