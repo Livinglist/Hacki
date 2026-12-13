@@ -26,7 +26,7 @@ void main() {
       ];
 
   for (final (SlideAction current, Preference<int> preference) in slots) {
-    testWidgets('offers Go To Root for ${preference.key}', (
+    testWidgets('offers Go to root for ${preference.key}', (
       WidgetTester tester,
     ) async {
       await tester.pumpGolden(
@@ -40,7 +40,7 @@ void main() {
 
       await tester.tap(find.byIcon(current.icon));
       await tester.pumpAndSettle();
-      final Finder rootAction = find.text(' Go To Root');
+      final Finder rootAction = find.text('Go to root');
       expect(rootAction, findsOneWidget);
       await tester.ensureVisible(rootAction);
       await tester.tap(rootAction);

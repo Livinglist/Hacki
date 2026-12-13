@@ -22,7 +22,7 @@ enum ItemMenuAction {
   const ItemMenuAction({required this.icon});
 
   String get description => switch (this) {
-    viewProfile => 'View Profile'.i18n,
+    viewProfile => 'View profile'.i18n,
     searchOnHackerNews => 'Search on HN'.i18n,
     searchInThread => 'Search in thread'.i18n,
     reply => 'Reply'.i18n,

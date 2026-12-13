@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "revision": "0f64b48641f8c16054c7e7f92811e430c8e4d224",
+  "revision": "5eaa5b7e8c8779a9902444a4a78f92776e0c780c",
   "files": {
     "lib/config/constants.dart": [
       "Added to Pins.",
@@ -136,9 +136,9 @@
       "Search on HN",
       "Share",
       "Upvote",
-      "View Profile",
       "View in browser",
-      "View in separate thread"
+      "View in separate thread",
+      "View profile"
     ],
     "lib/models/max_offline_stories_count.dart": [
       "All"
@@ -234,19 +234,19 @@
       "{previous} and {next}"
     ],
     "lib/models/slide_action.dart": [
-      " Go To Root",
       "Downvote",
       "Favorite",
-      "Go To Parent",
+      "Go to parent",
+      "Go to root",
       "Reply",
-      "Search in Thread",
+      "Search in thread",
       "Search on HN",
       "Share",
       "Time Machine",
       "Upvote",
-      "View In Separate Thread",
-      "View Profile",
-      "View in Browser"
+      "View in browser",
+      "View in separate thread",
+      "View profile"
     ],
     "lib/models/story_marking_mode.dart": [
       "scrolling past",

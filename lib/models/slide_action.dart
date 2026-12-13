@@ -42,16 +42,16 @@ enum SlideAction {
     upvote => 'Upvote'.i18n,
     downvote => 'Downvote'.i18n,
     timeMachine => 'Time Machine'.i18n,
-    goToParent => 'Go To Parent'.i18n,
-    viewProfile => 'View Profile'.i18n,
+    goToParent => 'Go to parent'.i18n,
+    viewProfile => 'View profile'.i18n,
     searchOnHackerNews => 'Search on HN'.i18n,
-    searchInThread => 'Search in Thread'.i18n,
+    searchInThread => 'Search in thread'.i18n,
     favorite => 'Favorite'.i18n,
     share => 'Share'.i18n,
-    viewInBrowser => 'View in Browser'.i18n,
+    viewInBrowser => 'View in browser'.i18n,
     reply => 'Reply'.i18n,
-    viewInSeparateThread => 'View In Separate Thread'.i18n,
-    goToRoot => ' Go To Root'.i18n,
+    viewInSeparateThread => 'View in separate thread'.i18n,
+    goToRoot => 'Go to root'.i18n,
   };
   final IconData icon;
 

@@ -388,7 +388,7 @@ void main() {
       tester.getRect(handle).centerLeft + const Offset(6, 0),
     );
     await tester.pump(kLongPressTimeout + const Duration(milliseconds: 100));
-    expect(find.text('Reorder View Profile'), findsNothing);
+    expect(find.text('Reorder View profile'), findsNothing);
     for (int step = 0; step < 7; step++) {
       await gesture.moveBy(const Offset(0, 10));
       await tester.pump(const Duration(milliseconds: 50));
@@ -423,7 +423,7 @@ void main() {
     final Finder row = actionRow(ItemMenuAction.viewProfile);
     final Rect tileRect = tester.getRect(row);
     final Map<String, Offset> starts = <String, Offset>{
-      'title': tester.getCenter(find.text('View Profile')),
+      'title': tester.getCenter(find.text('View profile')),
       'leading icon': tester.getCenter(
         find.descendant(
           of: row,
@@ -459,7 +459,7 @@ void main() {
   ) async {
     await pumpSettings(tester, size: const Size(390, 400));
 
-    await tester.drag(find.text('View Profile'), const Offset(0, -120));
+    await tester.drag(find.text('View profile'), const Offset(0, -120));
     await tester.pumpAndSettle();
 
     final Finder scrollable = find.descendant(
