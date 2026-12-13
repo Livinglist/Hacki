@@ -1358,11 +1358,17 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
     }
   }
 
+  /// Scrolls to [comment], revealing it if its branch is collapsed.
+  ///
+  /// [origin] is the comment the jump was started from, such as the one whose
+  /// ancestors are listed by the Time Machine. It is recorded as a stop of its
+  /// own so that going back returns to it.
   Future<void> scrollToComment(
     Comment comment, {
     bool isRetrying = false,
     bool recordNavigation = true,
     double alignment = _jumpAlignment,
+    Comment? origin,
   }) async {
     final Comment? matchedComment = state.comments.singleWhereOrNull(
       (Comment c) => c.id == comment.id,
@@ -1370,6 +1376,9 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
     if (matchedComment == null) return;
 
     if (!isRetrying && recordNavigation) {
+      if (origin != null && origin.id != matchedComment.id) {
+        _recordNavigationTo(origin);
+      }
       _recordNavigationTo(matchedComment, alignment: alignment);
     }
 

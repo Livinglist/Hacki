@@ -933,6 +933,67 @@ void main() {
     expect(cubit.state.navigationStack, hasLength(3));
   });
 
+  testWidgets('Back returns to the comment a jump was started from', (
+    WidgetTester tester,
+  ) async {
+    await pumpThread(tester);
+    cubit.scrollToNextRoot();
+    await settleScroll(tester);
+    expectPosition(3, 0.15);
+
+    // The Time Machine is opened from a reply below the top of the viewport
+    // and one of its ancestors is selected.
+    final Comment origin = cubit.state.comments[3];
+    expect(alignmentOf(4), greaterThan(0.5));
+    final Future<void> jump = cubit.scrollToComment(
+      cubit.state.comments.first,
+      origin: origin,
+    );
+    await settleCommentJump(tester);
+    await jump;
+    expectPosition(1, 0.15);
+    expect(
+      cubit.state.navigationStack.map(
+        (NavigationAnchor anchor) => anchor.itemId,
+      ),
+      <int>[_storyId, 3, 4, 1],
+    );
+    expect(cubit.state.navigationStack[2].targetComment, same(origin));
+
+    cubit.navigateBack();
+    await settleCommentJump(tester);
+    expectPosition(4, 0.15);
+    expect(cubit.state.navigationIndex, 2);
+    cubit.navigateBack();
+    await settleCommentJump(tester);
+    expectPosition(3, 0.15);
+
+    cubit.navigateForward();
+    await settleCommentJump(tester);
+    expectPosition(4, 0.15);
+    cubit.navigateForward();
+    await settleCommentJump(tester);
+    expectPosition(1, 0.15);
+    expect(cubit.state.canNavigateForward, isFalse);
+  });
+
+  testWidgets('a jump to its own origin records a single stop', (
+    WidgetTester tester,
+  ) async {
+    await pumpThread(tester);
+    final Comment target = cubit.state.comments[2];
+    final Future<void> jump = cubit.scrollToComment(target, origin: target);
+    await settleCommentJump(tester);
+    await jump;
+
+    expect(
+      cubit.state.navigationStack.map(
+        (NavigationAnchor anchor) => anchor.itemId,
+      ),
+      <int>[_storyId, 3],
+    );
+  });
+
   testWidgets('repeating the next root skip after Back replaces its future', (
     WidgetTester tester,
   ) async {
