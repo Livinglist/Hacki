@@ -9,6 +9,8 @@ run-name: "Build PR #${{ github.event.issue.number }} (${{ github.event.comment.
 # its branch must belong to this repository; fork PRs cannot use signed builds.
 # Each request captures the head SHA and source branch before starting builds.
 # Later pushes need another comment; editing a comment does not trigger a build.
+# A newer accepted request on the same PR cancels that PR's earlier build for
+# the same platform, whether it is queued or running. Other PRs are unaffected.
 # Ordinary issues and commands embedded in other text are ignored.
 #
 # Accepted requests receive a confirmation with selected platforms, commit SHA,
@@ -116,6 +118,13 @@ jobs:
   ios:
     needs: authorize
     if: needs.authorize.outputs.ios == 'true'
+    # An accepted request supersedes this PR's earlier iOS build. The group is
+    # per platform because both jobs of one /build run would otherwise cancel
+    # each other, and it sits on the job, after authorization, so that ordinary
+    # comments and rejected requests cannot cancel a build.
+    concurrency:
+      group: build-pr-${{ github.event.issue.number }}-ios
+      cancel-in-progress: true
     uses: ./.github/workflows/publish_ios.yml
     with:
       build_ref: ${{ needs.authorize.outputs.sha }}
@@ -125,6 +134,10 @@ jobs:
   android:
     needs: authorize
     if: needs.authorize.outputs.android == 'true'
+    # Same as the iOS job: one Android build per PR, newest request wins.
+    concurrency:
+      group: build-pr-${{ github.event.issue.number }}-android
+      cancel-in-progress: true
     uses: ./.github/workflows/build_android_apk.yml
     with:
       build_ref: ${{ needs.authorize.outputs.sha }}
