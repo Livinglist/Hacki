@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -267,5 +268,81 @@ void main() {
         verify: (AuthBloc bloc) => expect(bloc.state, loggedInState),
       );
     }
+  });
+
+  group('AuthVouch', () {
+    final Comment deadComment = Comment.fromJson(const <String, dynamic>{
+      'id': 42,
+      'by': 'someone',
+      'text': 'A dead comment',
+      'dead': true,
+    });
+
+    AuthBloc buildBloc() => AuthBloc(
+      authRepository: mockAuthRepository,
+      preferenceRepository: mockPreferenceRepository,
+      hackerNewsRepository: mockHackerNewsRepository,
+      sembastRepository: mockSembastRepository,
+    );
+
+    Future<bool> vouch(AuthBloc bloc) {
+      final Completer<bool> result = Completer<bool>();
+      bloc.add(
+        AuthVouch(
+          item: deadComment,
+          onResult: ({required bool success}) => result.complete(success),
+        ),
+      );
+      return result.future;
+    }
+
+    setUp(() {
+      reset(mockAuthRepository);
+      when(
+        () => mockAuthRepository.username,
+      ).thenAnswer((_) async => 'username');
+      when(
+        () => mockHackerNewsRepository.fetchUser(id: 'username'),
+      ).thenAnswer((_) async => tUser);
+    });
+
+    test('reports what Hacker News answered', () async {
+      when(() => mockAuthRepository.loggedIn).thenAnswer((_) async => true);
+      when(
+        () => mockAuthRepository.vouch(id: 42),
+      ).thenAnswer((_) async => true);
+      final AuthBloc bloc = buildBloc();
+      addTearDown(bloc.close);
+      await bloc.stream.firstWhere((AuthState state) => state.isLoggedIn);
+
+      expect(await vouch(bloc), isTrue);
+
+      when(
+        () => mockAuthRepository.vouch(id: 42),
+      ).thenAnswer((_) async => false);
+      expect(await vouch(bloc), isFalse);
+      verify(() => mockAuthRepository.vouch(id: 42)).called(2);
+    });
+
+    test('fails without asking Hacker News when logged out', () async {
+      when(() => mockAuthRepository.loggedIn).thenAnswer((_) async => false);
+      final AuthBloc bloc = buildBloc();
+      addTearDown(bloc.close);
+
+      expect(await vouch(bloc), isFalse);
+      verifyNever(() => mockAuthRepository.vouch(id: any(named: 'id')));
+    });
+
+    test('a failed request is reported, not thrown', () async {
+      when(() => mockAuthRepository.loggedIn).thenAnswer((_) async => true);
+      when(
+        () => mockAuthRepository.vouch(id: 42),
+      ).thenThrow(const SocketException('offline'));
+      final AuthBloc bloc = buildBloc();
+      addTearDown(bloc.close);
+      await bloc.stream.firstWhere((AuthState state) => state.isLoggedIn);
+
+      expect(await vouch(bloc), isFalse);
+    });
   });
 }
