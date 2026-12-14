@@ -31,6 +31,18 @@ class AuthFlag extends AuthEvent {
   List<Object?> get props => <Object?>[item];
 }
 
+class AuthVouch extends AuthEvent {
+  AuthVouch({required this.item, this.onResult});
+
+  final Item item;
+
+  /// Called with whether Hacker News accepted the vouch.
+  final void Function({required bool success})? onResult;
+
+  @override
+  List<Object?> get props => <Object?>[item];
+}
+
 class AuthLogout extends AuthEvent {
   @override
   List<Object?> get props => <Object?>[];

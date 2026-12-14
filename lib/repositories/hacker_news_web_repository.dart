@@ -378,7 +378,17 @@ class HackerNewsWebRepository with Loggable {
   String get _commentIndentSelector =>
       _remoteConfigCubit.state.commentIndentSelector;
 
-  Stream<Comment> fetchCommentsStream(Item item) async* {
+  /// The marker Hacker News prints in the head of a dead comment. It is only
+  /// present on pages requested by a user who turned on showdead.
+  static const String _deadMarker = '[dead]';
+
+  /// Fetches the comments of [item] from its Hacker News page.
+  ///
+  /// When [cookie] holds the session of a user who has showdead turned on in
+  /// their Hacker News profile, the page includes dead comments with their
+  /// text and they are yielded with [Comment.dead] set. A request carrying
+  /// [cookie] is never cached and never leaves for the fallback backend.
+  Stream<Comment> fetchCommentsStream(Item item, {String? cookie}) async* {
     final bool isOnWifi = await _isOnWifi;
     final int itemId = item.id;
     final int? descendants = item is Story ? item.descendants : null;
@@ -388,7 +398,10 @@ class HackerNewsWebRepository with Loggable {
       try {
         final Uri url = Uri.parse('$_itemBaseUrl$itemId&p=$page');
         final Options option = Options(
-          headers: _headers,
+          headers: <String, String>{
+            ..._headers,
+            HttpHeaders.cookieHeader: ?cookie,
+          },
           persistentConnection: true,
         );
 
@@ -439,6 +452,9 @@ class HackerNewsWebRepository with Loggable {
     if (descendants == 0 && item.kids.isEmpty) return;
 
     final Set<int> fetchedCommentIds = <int>{};
+
+    /// Dead comments are not part of a story's comment count.
+    int liveCommentCount = 0;
     int page = 1;
     Iterable<Element> elements = await fetchElements(page);
     final Map<int, int> indentToParentId = <int, int>{};
@@ -467,6 +483,10 @@ class HackerNewsWebRepository with Loggable {
           _commentHeadSelector,
         );
         final String? cmtAuthor = cmtHeadElement?.text;
+        final bool isDead =
+            (cmtHeadElement?.parent ?? element.querySelector('.comhead'))?.text
+                .contains(_deadMarker) ??
+            false;
 
         /// Get comment age.
         final Element? cmtAgeElement = element.querySelector(
@@ -502,7 +522,7 @@ class HackerNewsWebRepository with Loggable {
           by: cmtAuthor ?? '',
           text: parsedText,
           kids: const <int>[],
-          dead: false,
+          dead: isDead,
           deleted: false,
           hidden: false,
           level: indent,
@@ -518,6 +538,7 @@ class HackerNewsWebRepository with Loggable {
         if (fetchedCommentIds.contains(cmt.id)) return;
 
         fetchedCommentIds.add(cmt.id);
+        if (!isDead) liveCommentCount++;
         yield cmt;
       }
 
@@ -530,7 +551,7 @@ class HackerNewsWebRepository with Loggable {
         throw ParsingException(itemId: itemId);
       }
 
-      if (descendants != null && fetchedCommentIds.length >= descendants) {
+      if (descendants != null && liveCommentCount >= descendants) {
         return;
       }
 

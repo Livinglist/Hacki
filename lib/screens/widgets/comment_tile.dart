@@ -86,6 +86,9 @@ class CommentTile extends StatelessWidget {
   /// Override for search screen.
   final VoidCallback? onTap;
 
+  /// Hacker News renders dead comments in a faded color as well.
+  static const double _deadTextOpacity = 0.6;
+
   @override
   Widget build(BuildContext context) {
     return BlocBuilder2<
@@ -114,6 +117,12 @@ class CommentTile extends StatelessWidget {
                   );
             final Color backgroundColor = slidableColors.$1;
             final Color foregroundColor = slidableColors.$2;
+
+            /// A dead comment read with showdead is displayed like any other
+            /// comment, dimmed and marked as dead.
+            final bool isDeadShown =
+                comment.isDeadWithText && prefState.isShowDeadEnabled;
+            final bool isDeadConcealed = comment.dead && !isDeadShown;
 
             int newCommentsCount = 0;
             int hiddenCommentsCount = 0;
@@ -185,6 +194,14 @@ class CommentTile extends StatelessWidget {
                                   ),
                                   textScaler: MediaQuery.of(context).textScaler,
                                 ),
+                                if (isDeadShown)
+                                  Text(
+                                    ' [${'dead'.i18n}]',
+                                    style: const TextStyle(color: Palette.grey),
+                                    textScaler: MediaQuery.of(
+                                      context,
+                                    ).textScaler,
+                                  ),
                                 if (comment.by == opUsername) ...<Widget>[
                                   SizedBoxes.pt6,
                                   const Icon(
@@ -306,7 +323,7 @@ class CommentTile extends StatelessWidget {
                                             const CenteredText.hidden()
                                           else if (comment.deleted)
                                             const CenteredText.deleted()
-                                          else if (comment.dead)
+                                          else if (isDeadConcealed)
                                             const CenteredText.dead()
                                           else if (blocklistState.blocklist
                                               .contains(comment.by))
@@ -361,13 +378,13 @@ class CommentTile extends StatelessWidget {
                                           return const CenteredText.hidden();
                                         } else if (comment.deleted) {
                                           return const CenteredText.deleted();
-                                        } else if (comment.dead) {
+                                        } else if (isDeadConcealed) {
                                           return const CenteredText.dead();
                                         } else if (blocklistState.blocklist
                                             .contains(comment.by)) {
                                           return const CenteredText.blocked();
                                         } else {
-                                          return ItemText(
+                                          final Widget text = ItemText(
                                             key: ValueKey<int>(comment.id),
                                             item: comment,
                                             translate:
@@ -386,6 +403,12 @@ class CommentTile extends StatelessWidget {
                                               }
                                             },
                                           );
+                                          return isDeadShown
+                                              ? Opacity(
+                                                  opacity: _deadTextOpacity,
+                                                  child: text,
+                                                )
+                                              : text;
                                         }
                                       }(),
                                     ),

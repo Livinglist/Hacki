@@ -15,6 +15,9 @@ enum ItemMenuAction {
   favorite(icon: Icons.favorite_border),
   share(icon: FeatherIcons.share),
   flag(icon: Icons.local_police),
+
+  /// Only offered for dead comments, in place of [flag].
+  vouch(icon: Icons.verified_user_outlined),
   block(icon: Icons.visibility_off),
   viewInSeparateThread(icon: Icons.list),
   viewInBrowser(icon: Icons.open_in_browser);
@@ -31,6 +34,7 @@ enum ItemMenuAction {
     favorite => 'Favorite'.i18n,
     share => 'Share'.i18n,
     flag => 'Flag'.i18n,
+    vouch => 'Vouch'.i18n,
     block => 'Block'.i18n,
     viewInSeparateThread => 'View in separate thread'.i18n,
     viewInBrowser => 'View in browser'.i18n,

@@ -45,6 +45,7 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
     OfflineRepository? offlineRepository,
     HackerNewsRepository? hackerNewsRepository,
     HackerNewsWebRepository? hackerNewsWebRepository,
+    AuthRepository? authRepository,
     CollapseStateCacheRepository? collapseStateCacheRepository,
     AppLifecycleService? appLifecycleService,
     TranslationCubit? translationCubit,
@@ -60,6 +61,7 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
            hackerNewsRepository ?? locator.get<HackerNewsRepository>(),
        _hackerNewsWebRepository =
            hackerNewsWebRepository ?? locator.get<HackerNewsWebRepository>(),
+       _authRepository = authRepository,
        _collapseStateCacheRepository =
            collapseStateCacheRepository ??
            locator.get<CollapseStateCacheRepository>(),
@@ -141,6 +143,9 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
   final OfflineRepository _offlineRepository;
   final HackerNewsRepository _hackerNewsRepository;
   final HackerNewsWebRepository _hackerNewsWebRepository;
+
+  /// Resolved lazily, it is only needed when dead comments are to be shown.
+  final AuthRepository? _authRepository;
   final CollapseStateCacheRepository _collapseStateCacheRepository;
   final AppLifecycleService _appLifecycleService;
   late final StreamSubscription<AppLifecycleState> _appStateSubscription;
@@ -237,11 +242,31 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
 
   bool get hasNewComment => state.comments.any((Comment c) => c.isNew);
 
-  Future<bool> get _shouldFetchFromWeb async {
+  /// The session to request the thread's pages with, or null to request them
+  /// anonymously. Hacker News includes dead comments, with their text, only in
+  /// pages requested by a logged in user who turned on showdead.
+  Future<String?> get _showDeadSession async {
+    if (!_preferenceCubit.state.isShowDeadEnabled) return null;
+
+    try {
+      return await (_authRepository ?? locator.get<AuthRepository>())
+          .sessionCookie();
+    } on Object catch (e) {
+      logError('failed to get a session for dead comments: ${e.runtimeType}');
+      return null;
+    }
+  }
+
+  /// With [canShowDead], the web is preferred even for the short threads the
+  /// API otherwise serves on Wi-Fi, because the API withholds the text of
+  /// dead comments.
+  Future<bool> _shouldFetchFromWeb({required bool canShowDead}) async {
     final bool isOnWifi = await _isOnWifi;
     final bool isPastRetryAfterDateTime =
         _hackerNewsWebRetryAfterDateTime == null ||
         DateTime.now().isAfter(_hackerNewsWebRetryAfterDateTime!);
+    if (canShowDead) return isPastRetryAfterDateTime;
+
     if (isOnWifi && isPastRetryAfterDateTime) {
       return switch (state.item) {
         Story(descendants: final int descendants)
@@ -608,13 +633,16 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
         case FetchMode.eager:
           switch (state.order) {
             case CommentsOrder.natural:
-              final bool shouldFetchFromWeb = await _shouldFetchFromWeb;
+              final String? session = await _showDeadSession;
+              final bool shouldFetchFromWeb = await _shouldFetchFromWeb(
+                canShowDead: session != null,
+              );
               if (isFetchingFromWebAllowed &&
                   shouldFetchFromWeb &&
                   !shouldPrioritizeCache) {
                 logInfo('fetching comments of ${item.id} from web.');
                 commentStream = _hackerNewsWebRepository
-                    .fetchCommentsStream(updatedItem)
+                    .fetchCommentsStream(updatedItem, cookie: session)
                     .handleError((dynamic e) {
                       _streamSubscription?.cancel();
 
@@ -752,11 +780,14 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
       case FetchMode.eager:
         switch (state.order) {
           case CommentsOrder.natural:
-            final bool shouldFetchFromWeb = await _shouldFetchFromWeb;
+            final String? session = await _showDeadSession;
+            final bool shouldFetchFromWeb = await _shouldFetchFromWeb(
+              canShowDead: session != null,
+            );
             if (fetchFromWeb && shouldFetchFromWeb) {
               logInfo('fetching comments of ${item.id} from web.');
               commentStream = _hackerNewsWebRepository
-                  .fetchCommentsStream(updatedItem)
+                  .fetchCommentsStream(updatedItem, cookie: session)
                   .handleError((dynamic e) {
                     logError(e);
 
