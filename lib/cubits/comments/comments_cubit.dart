@@ -1553,13 +1553,13 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
   /// Jumping to the topmost visible item keeps later size changes in the
   /// trailing sliver so collapse stays smooth.
   ///
-  /// The jump is repeated until that item is back where it was. A jump keeps
-  /// the rows the list has already laid out, at offsets measured from the
-  /// previous center. Once the reader has scrolled past the cache extent,
-  /// those offsets no longer lead back to the new center, so the first jump
-  /// can show other comments.
+  /// A jump keeps the rows the list has already laid out, at offsets measured
+  /// from the previous center. Once the reader has scrolled past the cache
+  /// extent, those offsets no longer lead back to the new center, so the jump
+  /// can show other comments. The list is then scrolled back until the item
+  /// is where it was.
   ///
-  /// Completes after the frame that lays out the last jump.
+  /// Completes after the frame that lays out the last jump or scroll.
   Future<void> _reanchorToTopMostVisibleItem(int generation) async {
     await SchedulerBinding.instance.endOfFrame;
     if (generation != _scrollGeneration ||
@@ -1576,10 +1576,25 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
     }
 
     for (int attempt = 0; attempt < _maxReanchorAttempts; attempt++) {
-      itemScrollController.jumpTo(
-        index: anchor.index,
-        alignment: anchor.itemLeadingEdge,
-      );
+      if (attempt == 0) {
+        itemScrollController.jumpTo(
+          index: anchor.index,
+          alignment: anchor.itemLeadingEdge,
+        );
+      } else {
+        // The jump moved the list, so scroll back instead of jumping again.
+        await itemScrollController.scrollTo(
+          index: anchor.index,
+          alignment: anchor.itemLeadingEdge,
+          duration: AppDurations.ms200,
+          curve: Curves.easeOut,
+        );
+        if (generation != _scrollGeneration ||
+            isClosed ||
+            !itemScrollController.isAttached) {
+          return;
+        }
+      }
       await SchedulerBinding.instance.endOfFrame;
       if (generation != _scrollGeneration ||
           isClosed ||
@@ -1597,8 +1612,9 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
     }
   }
 
-  /// In testing, a misplaced jump needed at most four more to settle.
-  static const int _maxReanchorAttempts = 8;
+  /// The jump and the scrolls that follow it. In testing, a misplaced jump
+  /// needed at most two scrolls to settle.
+  static const int _maxReanchorAttempts = 4;
 
   /// As a fraction of the viewport height.
   static const double _reanchorTolerance = 0.005;
