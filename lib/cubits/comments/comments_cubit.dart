@@ -1472,7 +1472,6 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
       // AnimatedCrossFade resizes rows without updating the list's cached
       // positions. Keep the top row in place while the list measures again.
       await _reanchorToTopMostVisibleItem(generation);
-      await SchedulerBinding.instance.endOfFrame;
       return !isClosed &&
           generation == _scrollGeneration &&
           itemScrollController.isAttached;
@@ -1553,6 +1552,14 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
   /// heights in the reverse sliver, and the viewport fights the animation.
   /// Jumping to the topmost visible item keeps later size changes in the
   /// trailing sliver so collapse stays smooth.
+  ///
+  /// A jump keeps the rows the list has already laid out, at offsets measured
+  /// from the previous center. Once the reader has scrolled past the cache
+  /// extent, those offsets no longer lead back to the new center, so the jump
+  /// can show other comments. The list is then scrolled back until the item
+  /// is where it was.
+  ///
+  /// Completes after the frame that lays out the last jump or scroll.
   Future<void> _reanchorToTopMostVisibleItem(int generation) async {
     await SchedulerBinding.instance.endOfFrame;
     if (generation != _scrollGeneration ||
@@ -1568,11 +1575,49 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
       return;
     }
 
-    itemScrollController.jumpTo(
-      index: anchor.index,
-      alignment: anchor.itemLeadingEdge,
-    );
+    for (int attempt = 0; attempt < _maxReanchorAttempts; attempt++) {
+      if (attempt == 0) {
+        itemScrollController.jumpTo(
+          index: anchor.index,
+          alignment: anchor.itemLeadingEdge,
+        );
+      } else {
+        // The jump moved the list, so scroll back instead of jumping again.
+        await itemScrollController.scrollTo(
+          index: anchor.index,
+          alignment: anchor.itemLeadingEdge,
+          duration: AppDurations.ms200,
+          curve: Curves.easeOut,
+        );
+        if (generation != _scrollGeneration ||
+            isClosed ||
+            !itemScrollController.isAttached) {
+          return;
+        }
+      }
+      await SchedulerBinding.instance.endOfFrame;
+      if (generation != _scrollGeneration ||
+          isClosed ||
+          !itemScrollController.isAttached) {
+        return;
+      }
+
+      final ItemPosition? landed = itemPositionsListener.itemPositions.value
+          .firstWhereOrNull((ItemPosition e) => e.index == anchor.index);
+      if (landed != null &&
+          (landed.itemLeadingEdge - anchor.itemLeadingEdge).abs() <
+              _reanchorTolerance) {
+        return;
+      }
+    }
   }
+
+  /// The jump and the scrolls that follow it. In testing, a misplaced jump
+  /// needed at most two scrolls to settle.
+  static const int _maxReanchorAttempts = 4;
+
+  /// As a fraction of the viewport height.
+  static const double _reanchorTolerance = 0.005;
 
   @visibleForTesting
   static ItemPosition? topMostVisibleItem(Iterable<ItemPosition> positions) {
