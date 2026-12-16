@@ -495,6 +495,16 @@ class CommentTile extends StatelessWidget {
       return;
     }
 
+    // Tapping the text focuses its SelectableText, which then asks to have
+    // its caret shown on screen.
+    final FocusNode? focus = FocusManager.instance.primaryFocus;
+    commentsCubit.logCollapseTap(
+      'tile tap id=${comment.id} '
+      'wasCollapsed=${comment.isCollapsedByUser} '
+      'focus=${focus?.context?.widget.runtimeType}'
+      '(${focus?.debugLabel})',
+    );
+
     if (comment.isCollapsedByUser) {
       commentsCubit.uncollapse(comment);
     } else {
@@ -514,6 +524,11 @@ class CommentTile extends StatelessWidget {
           ?.itemLeadingEdge;
       final bool willBeOutsideOfScreen =
           leadingEdge != null && leadingEdge < 0.1;
+      commentsCubit.logCollapseTap(
+        'tile tap id=${comment.id} listIndex=${indexOfComment + 1} '
+        'leadingEdge=$leadingEdge '
+        'followUpScroll=$willBeOutsideOfScreen',
+      );
 
       if (willBeOutsideOfScreen) {
         Future<void>.delayed(AppDurations.ms200, () {

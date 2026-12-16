@@ -903,6 +903,11 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
     );
     final int commentLevel = comment.level;
     final Comment updatedComment = comment.copyWith(isCollapsedByUser: true);
+    logInfo(
+      '$_scrollDebugTag collapse id=${comment.id} '
+      'listIndex=${commentIndex + 1} level=$commentLevel | '
+      '$_scrollDebugSnapshot',
+    );
     final List<Comment> updatedComments = <Comment>[updatedComment];
     int endIndex = commentIndex + 1;
 
@@ -943,6 +948,11 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
     );
     final int commentLevel = comment.level;
     final Comment updatedComment = comment.copyWith(isCollapsedByUser: false);
+    logInfo(
+      '$_scrollDebugTag uncollapse id=${comment.id} '
+      'listIndex=${commentIndex + 1} level=$commentLevel | '
+      '$_scrollDebugSnapshot',
+    );
     final List<Comment> updatedComments = <Comment>[updatedComment];
     int endIndex = commentIndex + 1;
 
@@ -1123,6 +1133,10 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
     // cannot share the comment GlobalKeys. Jump using the updated list instead.
     // Index zero is the thread header.
     if (_isNavigationHistoryEnabled) _resetManualScrollTracking();
+    logInfo(
+      '$_scrollDebugTag pending reply jumpTo index=${index + 1} '
+      'alignment=$_jumpAlignment | $_scrollDebugSnapshot',
+    );
     itemScrollController.jumpTo(index: index + 1, alignment: _jumpAlignment);
 
     await SchedulerBinding.instance.endOfFrame;
@@ -1517,6 +1531,11 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
     final int generation = ++_scrollGeneration;
     _activeScrollGeneration = generation;
     debugPrint('scrolling to: $index, alignment: $alignment');
+    logInfo(
+      '$_scrollDebugTag scrollTo start gen=$generation index=$index '
+      'alignment=$alignment duration=${duration ?? AppDurations.ms400} | '
+      '$_scrollDebugSnapshot',
+    );
     try {
       await itemScrollController.scrollTo(
         index: index,
@@ -1524,6 +1543,11 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
         duration: duration ?? AppDurations.ms400,
         curve: curve,
         opacityAnimationWeights: opacityAnimationWeights,
+      );
+      logInfo(
+        '$_scrollDebugTag scrollTo done gen=$generation '
+        'superseded=${generation != _scrollGeneration} | '
+        '$_scrollDebugSnapshot',
       );
       if (generation != _scrollGeneration || isClosed) return;
       await _reanchorToTopMostVisibleItem(generation);
@@ -1572,8 +1596,16 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
       itemPositionsListener.itemPositions.value,
     );
     if (anchor == null || !anchor.itemLeadingEdge.isFinite) {
+      logInfo('$_scrollDebugTag reanchor gen=$generation skipped: no anchor');
       return;
     }
+
+    // The list's viewport anchor becomes this leading edge. A value far
+    // outside 0..1 means the chosen item is laid out but off screen.
+    logInfo(
+      '$_scrollDebugTag reanchor gen=$generation chose '
+      '${_describePosition(anchor)} | $_scrollDebugSnapshot',
+    );
 
     for (int attempt = 0; attempt < _maxReanchorAttempts; attempt++) {
       if (attempt == 0) {
@@ -1604,6 +1636,12 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
 
       final ItemPosition? landed = itemPositionsListener.itemPositions.value
           .firstWhereOrNull((ItemPosition e) => e.index == anchor.index);
+      logInfo(
+        '$_scrollDebugTag reanchor gen=$generation attempt=$attempt '
+        '${attempt == 0 ? 'jumpTo' : 'scrollTo'} index=${anchor.index} '
+        'alignment=${anchor.itemLeadingEdge.toStringAsFixed(3)} landed='
+        '${landed == null ? 'not laid out' : _describePosition(landed)}',
+      );
       if (landed != null &&
           (landed.itemLeadingEdge - anchor.itemLeadingEdge).abs() <
               _reanchorTolerance) {
@@ -1618,6 +1656,42 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
 
   /// As a fraction of the viewport height.
   static const double _reanchorTolerance = 0.005;
+
+  /// Marks the temporary logs that trace unexpected thread jumps, so they
+  /// can be filtered out of an exported log.
+  static const String _scrollDebugTag = '[scroll-debug]';
+
+  String _describePosition(ItemPosition position) {
+    final int index = position.index;
+    final String item = index == 0
+        ? 'root'
+        : index <= state.comments.length
+        ? 'id=${state.comments.elementAt(index - 1).id}'
+        : 'footer';
+    return '$index($item)@${position.itemLeadingEdge.toStringAsFixed(3)}..'
+        '${position.itemTrailingEdge.toStringAsFixed(3)}';
+  }
+
+  /// What the list last reported as laid out. Edges are fractions of the
+  /// viewport height. Positions are only refreshed when the list scrolls or
+  /// rebuilds, so they can lag behind a size animation.
+  String get _scrollDebugSnapshot {
+    final List<ItemPosition> positions = itemPositionsListener
+        .itemPositions
+        .value
+        .sorted((ItemPosition a, ItemPosition b) => a.index.compareTo(b.index));
+    if (positions.isEmpty) return 'no positions';
+    final Iterable<ItemPosition> visible = positions.where(
+      (ItemPosition e) => e.itemTrailingEdge > 0 && e.itemLeadingEdge < 1,
+    );
+    return 'laidOut=${positions.length} lowest='
+        '${_describePosition(positions.first)} visible=['
+        '${visible.map(_describePosition).join(', ')}]';
+  }
+
+  /// Logs a tap that toggles a comment, as seen by the tile.
+  void logCollapseTap(String message) =>
+      logInfo('$_scrollDebugTag $message | $_scrollDebugSnapshot');
 
   @visibleForTesting
   static ItemPosition? topMostVisibleItem(Iterable<ItemPosition> positions) {
@@ -1719,6 +1793,24 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
   bool onThreadScrollNotification(ScrollNotification notification) {
     if (notification.depth != 0 || notification.metrics.axis != Axis.vertical) {
       return false;
+    }
+
+    // A scroll that starts without a drag was started by code: a jump, a
+    // layout correction, or a descendant asking to be shown on screen.
+    if (notification is ScrollStartNotification ||
+        notification is ScrollEndNotification) {
+      final ScrollMetrics metrics = notification.metrics;
+      final String kind = notification is ScrollStartNotification
+          ? 'start byDrag=${notification.dragDetails != null}'
+          : 'end';
+      logInfo(
+        '$_scrollDebugTag scroll $kind activeGen=$_activeScrollGeneration '
+        'pixels=${metrics.pixels.toStringAsFixed(1)} '
+        'min=${metrics.minScrollExtent.toStringAsFixed(1)} '
+        'max=${metrics.maxScrollExtent.toStringAsFixed(1)} '
+        'viewport=${metrics.viewportDimension.toStringAsFixed(1)} | '
+        '$_scrollDebugSnapshot',
+      );
     }
 
     if ((notification is ScrollStartNotification &&
