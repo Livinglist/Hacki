@@ -31,7 +31,12 @@ class ItemText extends StatelessWidget {
   final VoidCallback? onTap;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => ShowOnScreenLogger(
+    label: '${item is Comment ? 'comment' : 'root'} ${item.id}',
+    child: _build(context),
+  );
+
+  Widget _build(BuildContext context) {
     final Widget original = _buildText(context);
     if (!translate || item.text.isEmpty) return original;
     return TranslatedText(
