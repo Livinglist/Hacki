@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:collection/collection.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_fadein/flutter_fadein.dart';
@@ -96,176 +97,191 @@ class MainView extends StatelessWidget {
                   scrollOffsetListener: scrollOffsetListener,
                   minCacheExtent: WidgetUtils.calculateCacheExtent(context),
                   itemBuilder: (BuildContext context, int index) {
-                    if (index == 0) {
-                      return Material(
-                        color: Theme.of(context).canvasColor,
-                        child: Padding(
-                          padding: EdgeInsets.only(top: topPadding),
-                          child: _ParentItemSection(
-                            state: state,
-                            authState: authState,
-                            preferenceState: preferenceState,
-                            splitViewEnabled: splitViewEnabled,
-                            onMoreTapped: onMoreTapped,
-                            onSlideActionTapped:
-                                (Item item, SlideAction action) =>
-                                    onSlideActionTapped(context, item, action),
-                            onStoryUrlTapped: onStoryUrlTapped,
-                          ),
-                        ),
-                      );
-                    } else if (index == state.comments.length + 1) {
-                      return Container(
-                        color: Theme.of(context).canvasColor,
-                        height:
-                            MediaQuery.of(context).size.height -
-                            MediaQuery.of(context).padding.top,
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: Dimens.pt48,
-                        ),
-                        margin: EdgeInsets.only(
-                          left: state.status == CommentsStatus.allLoaded
-                              ? Dimens.zero
-                              : indentLineWidth,
-                        ),
-                        child: state.status == CommentsStatus.allLoaded
-                            ? Column(
-                                mainAxisSize: MainAxisSize.min,
-                                children: <Widget>[
-                                  SizedBoxes.pt100,
-                                  if (preferenceState.isEyeCandyEnabled)
-                                    GestureDetector(
-                                      onTap: () => unawaited(
-                                        HapticFeedbackUtils.loadAndPlay(),
+                    Widget buildRow(int index) {
+                      if (index == 0) {
+                        return Material(
+                          color: Theme.of(context).canvasColor,
+                          child: Padding(
+                            padding: EdgeInsets.only(top: topPadding),
+                            child: _ParentItemSection(
+                              state: state,
+                              authState: authState,
+                              preferenceState: preferenceState,
+                              splitViewEnabled: splitViewEnabled,
+                              onMoreTapped: onMoreTapped,
+                              onSlideActionTapped:
+                                  (Item item, SlideAction action) =>
+                                      onSlideActionTapped(
+                                        context,
+                                        item,
+                                        action,
                                       ),
-                                      child: Center(
-                                        child: Padding(
-                                          padding: const EdgeInsets.all(
-                                            Dimens.pt24,
-                                          ),
-                                          child: FaIcon(
-                                            FontAwesomeIcons.heartPulse,
-                                            applyTextScaling: false,
-                                            color: Theme.of(context).hintColor,
-                                            size: Dimens.pt36,
+                              onStoryUrlTapped: onStoryUrlTapped,
+                            ),
+                          ),
+                        );
+                      } else if (index == state.comments.length + 1) {
+                        return Container(
+                          color: Theme.of(context).canvasColor,
+                          height:
+                              MediaQuery.of(context).size.height -
+                              MediaQuery.of(context).padding.top,
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: Dimens.pt48,
+                          ),
+                          margin: EdgeInsets.only(
+                            left: state.status == CommentsStatus.allLoaded
+                                ? Dimens.zero
+                                : indentLineWidth,
+                          ),
+                          child: state.status == CommentsStatus.allLoaded
+                              ? Column(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: <Widget>[
+                                    SizedBoxes.pt100,
+                                    if (preferenceState.isEyeCandyEnabled)
+                                      GestureDetector(
+                                        onTap: () => unawaited(
+                                          HapticFeedbackUtils.loadAndPlay(),
+                                        ),
+                                        child: Center(
+                                          child: Padding(
+                                            padding: const EdgeInsets.all(
+                                              Dimens.pt24,
+                                            ),
+                                            child: FaIcon(
+                                              FontAwesomeIcons.heartPulse,
+                                              applyTextScaling: false,
+                                              color: Theme.of(
+                                                context,
+                                              ).hintColor,
+                                              size: Dimens.pt36,
+                                            ),
                                           ),
                                         ),
+                                      )
+                                    else if (DateUtils.isMidnight)
+                                      Text(
+                                        'Time for bed'.i18n,
+                                        style: TextStyle(
+                                          color: Theme.of(context).hintColor,
+                                          fontSize: TextDimens.pt10,
+                                        ),
+                                        textScaler: TextScaler.noScaling,
+                                        textAlign: TextAlign.center,
+                                      )
+                                    else if (DateUtils.isTodayAnniversary)
+                                      Text(
+                                        'Hacki turns {years} today!'.i18nWith(
+                                          <String, Object>{
+                                            'years':
+                                                DateUtils.yearsSinceFirstCommit,
+                                          },
+                                        ),
+                                        style: TextStyle(
+                                          color: Theme.of(context).hintColor,
+                                          fontSize: TextDimens.pt10,
+                                        ),
+                                        textScaler: TextScaler.noScaling,
+                                        textAlign: TextAlign.center,
+                                      )
+                                    else
+                                      Text(
+                                        Constants.happyFace,
+                                        style: TextStyle(
+                                          color: Theme.of(context).hintColor,
+                                        ),
                                       ),
-                                    )
-                                  else if (DateUtils.isMidnight)
+                                    SizedBoxes.pt36,
                                     Text(
-                                      'Time for bed'.i18n,
+                                      context.read<CommentsCubit>().currentTips,
                                       style: TextStyle(
-                                        color: Theme.of(context).hintColor,
                                         fontSize: TextDimens.pt10,
+                                        color: Theme.of(context).hintColor,
                                       ),
                                       textScaler: TextScaler.noScaling,
                                       textAlign: TextAlign.center,
-                                    )
-                                  else if (DateUtils.isTodayAnniversary)
-                                    Text(
-                                      'Hacki turns {years} today!'.i18nWith(
-                                        <String, Object>{
-                                          'years':
-                                              DateUtils.yearsSinceFirstCommit,
-                                        },
-                                      ),
-                                      style: TextStyle(
-                                        color: Theme.of(context).hintColor,
-                                        fontSize: TextDimens.pt10,
-                                      ),
-                                      textScaler: TextScaler.noScaling,
-                                      textAlign: TextAlign.center,
-                                    )
-                                  else
-                                    Text(
-                                      Constants.happyFace,
-                                      style: TextStyle(
-                                        color: Theme.of(context).hintColor,
-                                      ),
                                     ),
-                                  SizedBoxes.pt36,
-                                  Text(
-                                    context.read<CommentsCubit>().currentTips,
-                                    style: TextStyle(
-                                      fontSize: TextDimens.pt10,
-                                      color: Theme.of(context).hintColor,
-                                    ),
-                                    textScaler: TextScaler.noScaling,
-                                    textAlign: TextAlign.center,
-                                  ),
-                                ],
-                              )
-                            : const SizedBox.shrink(),
-                      );
+                                  ],
+                                )
+                              : const SizedBox.shrink(),
+                        );
+                      }
+
+                      index = index - 1;
+                      final Comment comment = state.comments.elementAt(index);
+                      final GlobalKey<State<StatefulWidget>>? key = context
+                          .read<CommentsCubit>()
+                          .globalKeys[comment.id];
+                      if (comment.isHiddenByUser) {
+                        return SizedBox.shrink(key: key);
+                      } else {
+                        return Padding(
+                          key: key,
+                          padding: EdgeInsets.only(
+                            left: splitViewEnabled
+                                ? comment.level * indentPadding
+                                : comment.level * indentPadding +
+                                      indentLineWidth,
+                          ),
+                          child: CommentTile(
+                            comment: comment,
+                            translate: true,
+                            commentBackgroundColor: Theme.of(
+                              context,
+                            ).canvasColor,
+                            index: index,
+                            level: comment.level,
+                            opUsername: state.item.by,
+                            fetchMode: state.fetchMode,
+                            isResponse: state.isResponse(comment),
+                            isCompactCollapsedTileEnabled:
+                                preferenceState.isCompactCollapsedTileEnabled,
+                            shouldHighlightNewComments:
+                                preferenceState.shouldHighlightNewComments,
+                            isDev: preferenceState.isDevModeEnabled,
+                            isNew: shouldMarkNewComment && !comment.isFromCache,
+                            isEyeCandyEnabled:
+                                preferenceState.isEyeCandyEnabled,
+                            isActionable: !comment.isPending,
+                            isCollapsable: !comment.isPending,
+                            onLeadingActionTapped: (Comment cmt) =>
+                                onSlideActionTapped(
+                                  context,
+                                  cmt,
+                                  context
+                                      .read<PreferenceCubit>()
+                                      .state
+                                      .leadingAction,
+                                ),
+                            onTrailingActionTapped: (Comment cmt) =>
+                                onSlideActionTapped(
+                                  context,
+                                  cmt,
+                                  context
+                                      .read<PreferenceCubit>()
+                                      .state
+                                      .trailingAction,
+                                ),
+                            onSecondaryActionTapped: (Comment cmt) =>
+                                onSlideActionTapped(
+                                  context,
+                                  cmt,
+                                  context
+                                      .read<PreferenceCubit>()
+                                      .state
+                                      .secondaryAction,
+                                ),
+                            onEditTapped: (Comment cmt) =>
+                                onEditTapped(context, cmt),
+                            onMoreTapped: onMoreTapped,
+                          ),
+                        );
+                      }
                     }
 
-                    index = index - 1;
-                    final Comment comment = state.comments.elementAt(index);
-                    final GlobalKey<State<StatefulWidget>>? key = context
-                        .read<CommentsCubit>()
-                        .globalKeys[comment.id];
-                    if (comment.isHiddenByUser) {
-                      return SizedBox.shrink(key: key);
-                    } else {
-                      return Padding(
-                        key: key,
-                        padding: EdgeInsets.only(
-                          left: splitViewEnabled
-                              ? comment.level * indentPadding
-                              : comment.level * indentPadding + indentLineWidth,
-                        ),
-                        child: CommentTile(
-                          comment: comment,
-                          translate: true,
-                          commentBackgroundColor: Theme.of(context).canvasColor,
-                          index: index,
-                          level: comment.level,
-                          opUsername: state.item.by,
-                          fetchMode: state.fetchMode,
-                          isResponse: state.isResponse(comment),
-                          isCompactCollapsedTileEnabled:
-                              preferenceState.isCompactCollapsedTileEnabled,
-                          shouldHighlightNewComments:
-                              preferenceState.shouldHighlightNewComments,
-                          isDev: preferenceState.isDevModeEnabled,
-                          isNew: shouldMarkNewComment && !comment.isFromCache,
-                          isEyeCandyEnabled: preferenceState.isEyeCandyEnabled,
-                          isActionable: !comment.isPending,
-                          isCollapsable: !comment.isPending,
-                          onLeadingActionTapped: (Comment cmt) =>
-                              onSlideActionTapped(
-                                context,
-                                cmt,
-                                context
-                                    .read<PreferenceCubit>()
-                                    .state
-                                    .leadingAction,
-                              ),
-                          onTrailingActionTapped: (Comment cmt) =>
-                              onSlideActionTapped(
-                                context,
-                                cmt,
-                                context
-                                    .read<PreferenceCubit>()
-                                    .state
-                                    .trailingAction,
-                              ),
-                          onSecondaryActionTapped: (Comment cmt) =>
-                              onSlideActionTapped(
-                                context,
-                                cmt,
-                                context
-                                    .read<PreferenceCubit>()
-                                    .state
-                                    .secondaryAction,
-                              ),
-                          onEditTapped: (Comment cmt) =>
-                              onEditTapped(context, cmt),
-                          onMoreTapped: onMoreTapped,
-                        ),
-                      );
-                    }
+                    // A row must not scroll the thread to show itself.
+                    return _IgnoreShowOnScreen(child: buildRow(index));
                   },
                 ),
               );
@@ -881,4 +897,36 @@ class _ParentItemSection extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Keeps a row of the thread from scrolling the thread to bring part of
+/// itself into view.
+///
+/// Tapping the text of a comment focuses its [SelectableText], which then
+/// asks to have its caret shown on screen. The thread's viewport is centered
+/// on whichever row the last jump settled on, and
+/// [RenderViewportBase.getOffsetToReveal] does not account for where on
+/// screen that center sits. The viewport therefore misjudges the position of
+/// the caret by that distance and scrolls to reveal a caret that was already
+/// visible, which moved the thread when a comment was tapped to collapse it.
+///
+/// After a tap the caret is under the finger that placed it, so dropping the
+/// request loses nothing there. The cost is that dragging a selection handle
+/// to the edge of the screen no longer scrolls the thread.
+class _IgnoreShowOnScreen extends SingleChildRenderObjectWidget {
+  const _IgnoreShowOnScreen({required Widget super.child});
+
+  @override
+  RenderObject createRenderObject(BuildContext context) =>
+      _RenderIgnoreShowOnScreen();
+}
+
+class _RenderIgnoreShowOnScreen extends RenderProxyBox {
+  @override
+  void showOnScreen({
+    RenderObject? descendant,
+    Rect? rect,
+    Duration duration = Duration.zero,
+    Curve curve = Curves.ease,
+  }) {}
 }
