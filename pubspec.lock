@@ -1306,10 +1306,10 @@ packages:
     dependency: "direct main"
     description:
       name: sembast
-      sha256: "4f71f8c95105918fa207065429c913f38d0fb05fec9f3a745bbf4c113f5d482b"
+      sha256: "9fe1093a0116fb7e0d4dfe9c814890ecfe577f582d75830c6a8a2200a407f44c"
       url: "https://pub.dev"
     source: hosted
-    version: "3.10.1"
+    version: "3.10.3+1"
   share_plus:
     dependency: "direct main"
     description:
