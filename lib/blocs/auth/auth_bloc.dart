@@ -27,6 +27,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> with Loggable {
     on<AuthLogout>(onLogout);
     on<AuthToggleAgreeToEULA>(onToggleAgreeToEULA);
     on<AuthFlag>(onFlag);
+    on<AuthVouch>(onVouch);
     add(AuthInitialize());
   }
 
@@ -72,6 +73,20 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> with Loggable {
       final bool flagged = event.item.dead;
       await _authRepository.flag(id: event.item.id, flag: !flagged);
     }
+  }
+
+  Future<void> onVouch(AuthVouch event, Emitter<AuthState> emit) async {
+    bool success = false;
+
+    if (state.isLoggedIn) {
+      try {
+        success = await _authRepository.vouch(id: event.item.id);
+      } on Object catch (e) {
+        logError('failed to vouch for ${event.item.id}: ${e.runtimeType}');
+      }
+    }
+
+    event.onResult?.call(success: success);
   }
 
   Future<void> onLogin(AuthLogin event, Emitter<AuthState> emit) async {

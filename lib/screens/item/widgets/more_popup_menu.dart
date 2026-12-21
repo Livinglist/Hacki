@@ -189,7 +189,7 @@ class MorePopupMenu extends StatelessWidget {
                     title: Text('Search in thread'.i18n),
                     onTap: onSearchInThreadTapped,
                   ),
-                if (onReplyTapped != null)
+                if (onReplyTapped != null && !item.dead)
                   ItemMenuAction.reply: ListTile(
                     leading: const Icon(Icons.message),
                     title: Text('Reply'.i18n),
@@ -198,45 +198,50 @@ class MorePopupMenu extends StatelessWidget {
                       onReplyTapped?.call();
                     },
                   ),
-                ItemMenuAction.upvote: ListTile(
-                  leading: Icon(
-                    upvoted
-                        ? Icons.thumb_up_rounded
-                        : Icons.thumb_up_off_alt_outlined,
-                    color: upvoted
-                        ? Theme.of(context).colorScheme.primary
+                // Hacker News accepts neither votes nor flags on a dead item.
+                if (!item.dead)
+                  ItemMenuAction.upvote: ListTile(
+                    leading: Icon(
+                      upvoted
+                          ? Icons.thumb_up_rounded
+                          : Icons.thumb_up_off_alt_outlined,
+                      color: upvoted
+                          ? Theme.of(context).colorScheme.primary
+                          : null,
+                    ),
+                    title: Text(
+                      upvoted ? 'Upvoted'.i18n : 'Upvote'.i18n,
+                      style: upvoted
+                          ? TextStyle(
+                              color: Theme.of(context).colorScheme.primary,
+                            )
+                          : null,
+                    ),
+                    subtitle: item is Story
+                        ? Text(item.score.toString())
                         : null,
+                    onTap: context.read<VoteCubit>().upvote,
                   ),
-                  title: Text(
-                    upvoted ? 'Upvoted'.i18n : 'Upvote'.i18n,
-                    style: upvoted
-                        ? TextStyle(
-                            color: Theme.of(context).colorScheme.primary,
-                          )
-                        : null,
+                if (!item.dead)
+                  ItemMenuAction.downvote: ListTile(
+                    leading: Icon(
+                      downvoted
+                          ? Icons.thumb_down_rounded
+                          : Icons.thumb_down_off_alt_outlined,
+                      color: downvoted
+                          ? Theme.of(context).colorScheme.primary
+                          : null,
+                    ),
+                    title: Text(
+                      downvoted ? 'Downvoted'.i18n : 'Downvote'.i18n,
+                      style: downvoted
+                          ? TextStyle(
+                              color: Theme.of(context).colorScheme.primary,
+                            )
+                          : null,
+                    ),
+                    onTap: context.read<VoteCubit>().downvote,
                   ),
-                  subtitle: item is Story ? Text(item.score.toString()) : null,
-                  onTap: context.read<VoteCubit>().upvote,
-                ),
-                ItemMenuAction.downvote: ListTile(
-                  leading: Icon(
-                    downvoted
-                        ? Icons.thumb_down_rounded
-                        : Icons.thumb_down_off_alt_outlined,
-                    color: downvoted
-                        ? Theme.of(context).colorScheme.primary
-                        : null,
-                  ),
-                  title: Text(
-                    downvoted ? 'Downvoted'.i18n : 'Downvote'.i18n,
-                    style: downvoted
-                        ? TextStyle(
-                            color: Theme.of(context).colorScheme.primary,
-                          )
-                        : null,
-                  ),
-                  onTap: context.read<VoteCubit>().downvote,
-                ),
                 ItemMenuAction.favorite: BlocBuilder<FavCubit, FavState>(
                   builder: (BuildContext context, FavState state) {
                     final bool isFav = state.favIds.contains(item.id);
@@ -257,11 +262,18 @@ class MorePopupMenu extends StatelessWidget {
                   title: Text('Share'.i18n),
                   onTap: () => context.pop(MenuAction.share),
                 ),
-                ItemMenuAction.flag: ListTile(
-                  leading: const Icon(Icons.local_police),
-                  title: Text('Flag'.i18n),
-                  onTap: () => context.pop(MenuAction.flag),
-                ),
+                if (item.dead)
+                  ItemMenuAction.vouch: ListTile(
+                    leading: Icon(ItemMenuAction.vouch.icon),
+                    title: Text('Vouch'.i18n),
+                    onTap: () => context.pop(MenuAction.vouch),
+                  )
+                else
+                  ItemMenuAction.flag: ListTile(
+                    leading: const Icon(Icons.local_police),
+                    title: Text('Flag'.i18n),
+                    onTap: () => context.pop(MenuAction.flag),
+                  ),
                 ItemMenuAction.block: ListTile(
                   leading: Icon(
                     isBlocked ? Icons.visibility : Icons.visibility_off,
