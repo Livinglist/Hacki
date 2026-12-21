@@ -442,7 +442,7 @@
   "scrolling past or tapping": "捲動經過或點選",
   "send": "傳送",
   "show URL on story tile.": "在文章卡片上顯示網址。",
-  "show dead comments. needs login and showdead turned on in your HN profile.": "顯示已失效的留言。需要登入並在 HN 個人檔案中開啟 showdead。",
+  "show dead comments when logged in with showdead turned on in your HN profile.": "登入並在 HN 個人檔案中開啟 showdead 後，顯示已失效的留言。",
   "show divider between story tiles.": "在文章卡片之間顯示分隔線。",
   "show favicon on simple story tile.": "在簡潔文章卡片上顯示網站圖示。",
   "show floating buttons on the thread screen to go back or forward between the positions you jumped from.": "在討論串頁面顯示浮動按鈕，以在曾跳轉的位置之間後退或前進。",

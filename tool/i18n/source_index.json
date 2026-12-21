@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "revision": "ff6ae1dabdcc447285cbf6f30a2987303c9663b9",
+  "revision": "ece1577ad246d30a766d63cbf159ad335ae37972",
   "files": {
     "lib/config/constants.dart": [
       "Added to Pins.",
@@ -226,7 +226,7 @@
       "preserve collapse state of comments upon leaving a thread.",
       "real dark.",
       "show URL on story tile.",
-      "show dead comments. needs login and showdead turned on in your HN profile.",
+      "show dead comments when logged in with showdead turned on in your HN profile.",
       "show divider between story tiles.",
       "show favicon on simple story tile.",
       "show floating buttons on the thread screen to go back or forward between the positions you jumped from.",

@@ -442,7 +442,7 @@
   "scrolling past or tapping": "Vorbeiscrollen oder Tippen",
   "send": "senden",
   "show URL on story tile.": "URL auf der Artikelkachel anzeigen.",
-  "show dead comments. needs login and showdead turned on in your HN profile.": "Gesperrte Kommentare anzeigen. Erfordert Anmeldung und aktiviertes showdead in deinem HN-Profil.",
+  "show dead comments when logged in with showdead turned on in your HN profile.": "Gesperrte Kommentare anzeigen, wenn du angemeldet bist und showdead in deinem HN-Profil aktiviert ist.",
   "show divider between story tiles.": "Trennlinien zwischen Artikelkacheln anzeigen.",
   "show favicon on simple story tile.": "Favicon auf einfachen Artikelkacheln anzeigen.",
   "show floating buttons on the thread screen to go back or forward between the positions you jumped from.": "Schwebende Tasten im Thread anzeigen, um zwischen den Positionen zurück- und vorzuspringen, von denen du gesprungen bist.",

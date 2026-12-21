@@ -914,7 +914,7 @@ final class ShowDeadPreference extends BooleanPreference {
 
   @override
   String get subtitle =>
-      'show dead comments. needs login and showdead turned on in '
+      'show dead comments when logged in with showdead turned on in '
               'your HN profile.'
           .i18n;
 }

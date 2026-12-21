@@ -669,10 +669,10 @@ translationCatalogs = <String, Map<String, String>>{
     'scrolling past or tapping': 'Vorbeiscrollen oder Tippen',
     'send': 'senden',
     'show URL on story tile.': 'URL auf der Artikelkachel anzeigen.',
-    'show dead comments. needs login and showdead turned on in '
-            'your HN profile.':
-        'Gesperrte Kommentare anzeigen. Erfordert Anmeldung und '
-        'aktiviertes showdead in deinem HN-Profil.',
+    'show dead comments when logged in with showdead turned on '
+            'in your HN profile.':
+        'Gesperrte Kommentare anzeigen, wenn du angemeldet bist '
+        'und showdead in deinem HN-Profil aktiviert ist.',
     'show divider between story tiles.':
         'Trennlinien zwischen Artikelkacheln anzeigen.',
     'show favicon on simple story tile.':
@@ -1423,10 +1423,10 @@ translationCatalogs = <String, Map<String, String>>{
     'scrolling past or tapping': 'scrolling past or tapping',
     'send': 'send',
     'show URL on story tile.': 'show URL on story tile.',
-    'show dead comments. needs login and showdead turned on in '
-            'your HN profile.':
-        'show dead comments. needs login and showdead turned on in '
-        'your HN profile.',
+    'show dead comments when logged in with showdead turned on '
+            'in your HN profile.':
+        'show dead comments when logged in with showdead turned on '
+        'in your HN profile.',
     'show divider between story tiles.': 'show divider between story tiles.',
     'show favicon on simple story tile.': 'show favicon on simple story tile.',
     'show floating buttons on the thread screen to go back or '
@@ -2185,10 +2185,10 @@ translationCatalogs = <String, Map<String, String>>{
     'scrolling past or tapping': 'pasar al desplazarse o tocar',
     'send': 'enviar',
     'show URL on story tile.': 'Muestra la URL en cada historia.',
-    'show dead comments. needs login and showdead turned on in '
-            'your HN profile.':
-        'Muestra los comentarios inactivos. Requiere iniciar '
-        'sesión y activar showdead en tu perfil de HN.',
+    'show dead comments when logged in with showdead turned on '
+            'in your HN profile.':
+        'Muestra los comentarios inactivos cuando has iniciado '
+        'sesión y showdead está activado en tu perfil de HN.',
     'show divider between story tiles.':
         'Muestra un separador entre las historias.',
     'show favicon on simple story tile.':
@@ -2976,10 +2976,10 @@ translationCatalogs = <String, Map<String, String>>{
     'scrolling past or tapping': 'faisant défiler ou touchant',
     'send': 'envoyer',
     'show URL on story tile.': 'Afficher l’URL de chaque publication.',
-    'show dead comments. needs login and showdead turned on in '
-            'your HN profile.':
-        'Afficher les commentaires désactivés. Nécessite d’être '
-        'connecté et d’activer showdead dans votre profil HN.',
+    'show dead comments when logged in with showdead turned on '
+            'in your HN profile.':
+        'Afficher les commentaires désactivés lorsque vous êtes '
+        'connecté et que showdead est activé dans votre profil HN.',
     'show divider between story tiles.':
         'Afficher un séparateur entre les publications.',
     'show favicon on simple story tile.':
@@ -3736,10 +3736,10 @@ translationCatalogs = <String, Map<String, String>>{
     'scrolling past or tapping': 'आगे स्क्रॉल या टैप करने पर',
     'send': 'भेजें',
     'show URL on story tile.': 'लेख की टाइल पर URL दिखाएँ।',
-    'show dead comments. needs login and showdead turned on in '
-            'your HN profile.':
-        'निष्क्रिय टिप्पणियाँ दिखाएँ। इसके लिए लॉग इन करना और अपनी '
-        'HN प्रोफ़ाइल में showdead चालू करना ज़रूरी है।',
+    'show dead comments when logged in with showdead turned on '
+            'in your HN profile.':
+        'लॉग इन होने और अपनी HN प्रोफ़ाइल में showdead चालू होने '
+        'पर निष्क्रिय टिप्पणियाँ दिखाएँ।',
     'show divider between story tiles.': 'लेख की टाइलों के बीच विभाजक दिखाएँ।',
     'show favicon on simple story tile.':
         'साधारण लेख टाइल पर वेबसाइट का चिह्न दिखाएँ।',
@@ -4426,9 +4426,9 @@ translationCatalogs = <String, Map<String, String>>{
     'scrolling past or tapping': 'スクロールで通過またはタップ',
     'send': '送信',
     'show URL on story tile.': '記事タイルに URL を表示します。',
-    'show dead comments. needs login and showdead turned on in '
-            'your HN profile.':
-        '無効なコメントを表示します。ログインし、HN のプロフィールで showdead を有効にする必要があります。',
+    'show dead comments when logged in with showdead turned on '
+            'in your HN profile.':
+        'ログイン中で、HN のプロフィールで showdead が有効な場合に、無効なコメントを表示します。',
     'show divider between story tiles.': '記事タイルの間に区切り線を表示します。',
     'show favicon on simple story tile.': 'シンプルな記事タイルにサイトアイコンを表示します。',
     'show floating buttons on the thread screen to go back or '
@@ -5101,9 +5101,9 @@ translationCatalogs = <String, Map<String, String>>{
     'scrolling past or tapping': '스크롤하여 지나가거나 탭할 때',
     'send': '보내기',
     'show URL on story tile.': '게시글 타일에 URL을 표시합니다.',
-    'show dead comments. needs login and showdead turned on in '
-            'your HN profile.':
-        '비활성 댓글을 표시합니다. 로그인하고 HN 프로필에서 showdead를 켜야 합니다.',
+    'show dead comments when logged in with showdead turned on '
+            'in your HN profile.':
+        '로그인한 상태에서 HN 프로필의 showdead가 켜져 있으면 비활성 댓글을 표시합니다.',
     'show divider between story tiles.': '게시글 타일 사이에 구분선을 표시합니다.',
     'show favicon on simple story tile.': '기본 게시글 타일에 파비콘을 표시합니다.',
     'show floating buttons on the thread screen to go back or '
@@ -5855,10 +5855,10 @@ translationCatalogs = <String, Map<String, String>>{
     'scrolling past or tapping': 'passar pela publicação ou tocar',
     'send': 'enviar',
     'show URL on story tile.': 'mostrar a URL no cartão da publicação.',
-    'show dead comments. needs login and showdead turned on in '
-            'your HN profile.':
-        'mostrar comentários removidos. requer login e o showdead '
-        'ativado no seu perfil do HN.',
+    'show dead comments when logged in with showdead turned on '
+            'in your HN profile.':
+        'mostrar comentários removidos quando você está conectado '
+        'e o showdead está ativado no seu perfil do HN.',
     'show divider between story tiles.':
         'mostrar um divisor entre os cartões de publicações.',
     'show favicon on simple story tile.':
@@ -6525,9 +6525,9 @@ translationCatalogs = <String, Map<String, String>>{
     'scrolling past or tapping': '滚动经过或点击',
     'send': '发送',
     'show URL on story tile.': '在文章卡片上显示网址。',
-    'show dead comments. needs login and showdead turned on in '
-            'your HN profile.':
-        '显示已失效的评论。需要登录并在 HN 个人资料中开启 showdead。',
+    'show dead comments when logged in with showdead turned on '
+            'in your HN profile.':
+        '登录并在 HN 个人资料中开启 showdead 后，显示已失效的评论。',
     'show divider between story tiles.': '在文章卡片之间显示分隔线。',
     'show favicon on simple story tile.': '在简洁文章卡片上显示网站图标。',
     'show floating buttons on the thread screen to go back or '
@@ -7169,9 +7169,9 @@ translationCatalogs = <String, Map<String, String>>{
     'scrolling past or tapping': '捲動經過或點選',
     'send': '傳送',
     'show URL on story tile.': '在文章卡片上顯示網址。',
-    'show dead comments. needs login and showdead turned on in '
-            'your HN profile.':
-        '顯示已失效的留言。需要登入並在 HN 個人檔案中開啟 showdead。',
+    'show dead comments when logged in with showdead turned on '
+            'in your HN profile.':
+        '登入並在 HN 個人檔案中開啟 showdead 後，顯示已失效的留言。',
     'show divider between story tiles.': '在文章卡片之間顯示分隔線。',
     'show favicon on simple story tile.': '在簡潔文章卡片上顯示網站圖示。',
     'show floating buttons on the thread screen to go back or '

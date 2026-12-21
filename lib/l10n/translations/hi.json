@@ -442,7 +442,7 @@
   "scrolling past or tapping": "आगे स्क्रॉल या टैप करने पर",
   "send": "भेजें",
   "show URL on story tile.": "लेख की टाइल पर URL दिखाएँ।",
-  "show dead comments. needs login and showdead turned on in your HN profile.": "निष्क्रिय टिप्पणियाँ दिखाएँ। इसके लिए लॉग इन करना और अपनी HN प्रोफ़ाइल में showdead चालू करना ज़रूरी है।",
+  "show dead comments when logged in with showdead turned on in your HN profile.": "लॉग इन होने और अपनी HN प्रोफ़ाइल में showdead चालू होने पर निष्क्रिय टिप्पणियाँ दिखाएँ।",
   "show divider between story tiles.": "लेख की टाइलों के बीच विभाजक दिखाएँ।",
   "show favicon on simple story tile.": "साधारण लेख टाइल पर वेबसाइट का चिह्न दिखाएँ।",
   "show floating buttons on the thread screen to go back or forward between the positions you jumped from.": "चर्चा में उन जगहों के बीच आगे-पीछे जाने के लिए तैरते बटन दिखाएँ जहाँ से आपने छलाँग लगाई थी।",

@@ -442,7 +442,7 @@
   "scrolling past or tapping": "スクロールで通過またはタップ",
   "send": "送信",
   "show URL on story tile.": "記事タイルに URL を表示します。",
-  "show dead comments. needs login and showdead turned on in your HN profile.": "無効なコメントを表示します。ログインし、HN のプロフィールで showdead を有効にする必要があります。",
+  "show dead comments when logged in with showdead turned on in your HN profile.": "ログイン中で、HN のプロフィールで showdead が有効な場合に、無効なコメントを表示します。",
   "show divider between story tiles.": "記事タイルの間に区切り線を表示します。",
   "show favicon on simple story tile.": "シンプルな記事タイルにサイトアイコンを表示します。",
   "show floating buttons on the thread screen to go back or forward between the positions you jumped from.": "スレッド画面にフローティングボタンを表示し、移動前の位置と移動先の位置の間を行き来します。",

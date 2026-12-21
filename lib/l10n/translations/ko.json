@@ -442,7 +442,7 @@
   "scrolling past or tapping": "스크롤하여 지나가거나 탭할 때",
   "send": "보내기",
   "show URL on story tile.": "게시글 타일에 URL을 표시합니다.",
-  "show dead comments. needs login and showdead turned on in your HN profile.": "비활성 댓글을 표시합니다. 로그인하고 HN 프로필에서 showdead를 켜야 합니다.",
+  "show dead comments when logged in with showdead turned on in your HN profile.": "로그인한 상태에서 HN 프로필의 showdead가 켜져 있으면 비활성 댓글을 표시합니다.",
   "show divider between story tiles.": "게시글 타일 사이에 구분선을 표시합니다.",
   "show favicon on simple story tile.": "기본 게시글 타일에 파비콘을 표시합니다.",
   "show floating buttons on the thread screen to go back or forward between the positions you jumped from.": "스레드 화면에 플로팅 버튼을 표시하여 이동하기 전 위치로 돌아가거나 다시 앞으로 이동합니다.",

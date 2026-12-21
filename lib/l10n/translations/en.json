@@ -442,7 +442,7 @@
   "scrolling past or tapping": "scrolling past or tapping",
   "send": "send",
   "show URL on story tile.": "show URL on story tile.",
-  "show dead comments. needs login and showdead turned on in your HN profile.": "show dead comments. needs login and showdead turned on in your HN profile.",
+  "show dead comments when logged in with showdead turned on in your HN profile.": "show dead comments when logged in with showdead turned on in your HN profile.",
   "show divider between story tiles.": "show divider between story tiles.",
   "show favicon on simple story tile.": "show favicon on simple story tile.",
   "show floating buttons on the thread screen to go back or forward between the positions you jumped from.": "show floating buttons on the thread screen to go back or forward between the positions you jumped from.",

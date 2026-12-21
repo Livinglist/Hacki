@@ -442,7 +442,7 @@
   "scrolling past or tapping": "滚动经过或点击",
   "send": "发送",
   "show URL on story tile.": "在文章卡片上显示网址。",
-  "show dead comments. needs login and showdead turned on in your HN profile.": "显示已失效的评论。需要登录并在 HN 个人资料中开启 showdead。",
+  "show dead comments when logged in with showdead turned on in your HN profile.": "登录并在 HN 个人资料中开启 showdead 后，显示已失效的评论。",
   "show divider between story tiles.": "在文章卡片之间显示分隔线。",
   "show favicon on simple story tile.": "在简洁文章卡片上显示网站图标。",
   "show floating buttons on the thread screen to go back or forward between the positions you jumped from.": "在讨论串页面显示浮动按钮，以在曾跳转的位置之间后退或前进。",
