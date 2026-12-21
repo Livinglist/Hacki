@@ -108,8 +108,17 @@ abstract class Constants {
     '(ㆆ_ㆆ)',
   ].randomlyPicked!;
 
+  static const String catGalleryHint =
+      'long press to see the cutest cat in the world';
+  static const List<String> galleryTiles = <String>[
+    '$_imagePath/tile_01.bin',
+    '$_imagePath/tile_02.bin',
+    '$_imagePath/tile_03.bin',
+    '$_imagePath/tile_04.bin',
+  ];
+
   // Keep these random About phrases in their original languages.
-  static final String magicWord = <String>[
+  static const List<String> _aboutPhrases = <String>[
     'Seek The Light',
     '1577712900',
     '37.83195° N, 122.47774° W',
@@ -121,6 +130,12 @@ abstract class Constants {
     'Enjoy it while it lasts',
     'There is no fear in love',
     'Life is too short, carpe diem',
+  ];
+
+  static final String fallbackMagicWord = _aboutPhrases.randomlyPicked!;
+  static final String magicWord = <String>[
+    ..._aboutPhrases,
+    catGalleryHint,
   ].randomlyPicked!;
 
   static String get errorMessage => 'Something went wrong...{face}'.i18nWith(
