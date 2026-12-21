@@ -98,24 +98,8 @@ class _Tribute extends StatelessWidget {
             ),
             SizedBoxes.pt16,
             Text(
-              'Taro was my cat. She loved sleeping on our backpacks. '
-                      'Sometimes she curled up with her nose tucked into her '
-                      'tail. Other times she stretched out on her back as if '
-                      'the whole bag belonged to her.'
-                  .i18n,
-              textAlign: TextAlign.center,
-            ),
-            SizedBoxes.pt12,
-            Text(
-              'These are the little moments I want to remember. An ordinary '
-                      'day, a backpack on the floor, and Taro fast asleep on '
-                      'top of it.'
-                  .i18n,
-              textAlign: TextAlign.center,
-            ),
-            SizedBoxes.pt12,
-            Text(
-              'She taught us what unconditional love feels like. '
+              'She loved sleeping on our backpacks. '
+                      'She taught us what unconditional love feels like. '
                       'We miss you, Taro.'
                   .i18n,
               textAlign: TextAlign.center,
