@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "revision": "ece1577ad246d30a766d63cbf159ad335ae37972",
+  "revision": "a5baa812334b6dae2e00bc892b72008f4dcbaffb",
   "files": {
     "lib/config/constants.dart": [
       "Added to Pins.",
@@ -277,6 +277,13 @@
       "Download timed out.",
       "Web page not available."
     ],
+    "lib/screens/cat_gallery/cat_gallery_screen.dart": [
+      "Cat curled up asleep on a black backpack",
+      "Cat lying belly up on a black backpack",
+      "Cat resting on a brown bag",
+      "Cat sitting on a yellow bag in a cubby",
+      "The cutest cat in the world"
+    ],
     "lib/screens/home/home_screen.dart": [
       "No",
       "Take a quick tour to see what Hacki can do?",
@@ -337,14 +344,12 @@
     "lib/screens/item/widgets/main_view.dart": [
       "About {username}",
       "Added to favorites.",
-      "Hacki turns {years} today!",
       "Link copied.",
       "Log in",
       "Nothing yet",
       "Okay",
       "Posted by {author} {time}, {title}. {text}",
       "Removed from favorites.",
-      "Time for bed",
       "View Parent",
       "View Root",
       "View all comments",
@@ -398,6 +403,10 @@
     ],
     "lib/screens/item/widgets/settings_button.dart": [
       "Go to settings"
+    ],
+    "lib/screens/item/widgets/thread_footer.dart": [
+      "Hacki turns {years} today!",
+      "Time for bed"
     ],
     "lib/screens/item/widgets/time_machine_dialog.dart": [
       "Ancestors:"
@@ -518,7 +527,6 @@
       "Reset item actions"
     ],
     "lib/screens/settings/settings_screen.dart": [
-      "About",
       "Accent Color",
       "Add keyword",
       "All favorites have been removed.",
@@ -582,6 +590,9 @@
       "You are a dev now.",
       "You don't have any favorite item.",
       "Your existing settings will be wiped out."
+    ],
+    "lib/screens/settings/widgets/about_hacki_list_tile.dart": [
+      "About"
     ],
     "lib/screens/settings/widgets/enter_offline_mode_list_tile.dart": [
       "Offline Mode",

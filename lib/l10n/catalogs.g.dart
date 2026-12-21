@@ -38,6 +38,13 @@ translationCatalogs = <String, Map<String, String>>{
     'Block this user?': 'Diesen Nutzer sperren?',
     'Cache cleared!': 'Cache geleert!',
     'Cancel': 'Abbrechen',
+    'Cat curled up asleep on a black backpack':
+        'Katze schläft zusammengerollt auf einem schwarzen Rucksack',
+    'Cat lying belly up on a black backpack':
+        'Katze liegt auf dem Rücken auf einem schwarzen Rucksack',
+    'Cat resting on a brown bag': 'Katze ruht auf einer braunen Tasche',
+    'Cat sitting on a yellow bag in a cubby':
+        'Katze sitzt auf einer gelben Tasche in einem Regalfach',
     'Clear': 'Leeren',
     'Clear Cache': 'Cache leeren',
     'Clear Favorites': 'Favoriten löschen',
@@ -470,6 +477,7 @@ translationCatalogs = <String, Map<String, String>>{
         'Die Textvorschau eingeklappter Kommentare lässt sich in '
         'den Einstellungen ausschalten',
     'Text scale factor: {label}': 'Textskalierung: {label}',
+    'The cutest cat in the world': 'Die süßeste Katze der Welt',
     'Theme': 'Design',
     'This will not affect favorites saved in your Hacker News '
             'account.':
@@ -830,6 +838,13 @@ translationCatalogs = <String, Map<String, String>>{
     'Block this user?': 'Block this user?',
     'Cache cleared!': 'Cache cleared!',
     'Cancel': 'Cancel',
+    'Cat curled up asleep on a black backpack':
+        'Cat curled up asleep on a black backpack',
+    'Cat lying belly up on a black backpack':
+        'Cat lying belly up on a black backpack',
+    'Cat resting on a brown bag': 'Cat resting on a brown bag',
+    'Cat sitting on a yellow bag in a cubby':
+        'Cat sitting on a yellow bag in a cubby',
     'Clear': 'Clear',
     'Clear Cache': 'Clear Cache',
     'Clear Favorites': 'Clear Favorites',
@@ -1235,6 +1250,7 @@ translationCatalogs = <String, Map<String, String>>{
         'Text preview on collapsed comment can be turned off in '
         'settings',
     'Text scale factor: {label}': 'Text scale factor: {label}',
+    'The cutest cat in the world': 'The cutest cat in the world',
     'Theme': 'Theme',
     'This will not affect favorites saved in your Hacker News '
             'account.':
@@ -1573,6 +1589,13 @@ translationCatalogs = <String, Map<String, String>>{
     'Block this user?': '¿Bloquear a este usuario?',
     'Cache cleared!': '¡Caché borrada!',
     'Cancel': 'Cancelar',
+    'Cat curled up asleep on a black backpack':
+        'Gato dormido y acurrucado sobre una mochila negra',
+    'Cat lying belly up on a black backpack':
+        'Gato tumbado boca arriba sobre una mochila negra',
+    'Cat resting on a brown bag': 'Gato descansando sobre una bolsa marrón',
+    'Cat sitting on a yellow bag in a cubby':
+        'Gato sentado sobre una bolsa amarilla en un estante',
     'Clear': 'Borrar',
     'Clear Cache': 'Borrar caché',
     'Clear Favorites': 'Borrar favoritos',
@@ -1990,6 +2013,7 @@ translationCatalogs = <String, Map<String, String>>{
         'Puedes desactivar en ajustes la vista previa de los '
         'comentarios contraídos',
     'Text scale factor: {label}': 'Escala del texto: {label}',
+    'The cutest cat in the world': 'El gato más bonito del mundo',
     'Theme': 'Tema',
     'This will not affect favorites saved in your Hacker News '
             'account.':
@@ -2344,6 +2368,13 @@ translationCatalogs = <String, Map<String, String>>{
     'Block this user?': 'Bloquer cet utilisateur ?',
     'Cache cleared!': 'Cache vidé !',
     'Cancel': 'Annuler',
+    'Cat curled up asleep on a black backpack':
+        'Chat endormi en boule sur un sac à dos noir',
+    'Cat lying belly up on a black backpack':
+        'Chat couché sur le dos sur un sac à dos noir',
+    'Cat resting on a brown bag': 'Chat qui se repose sur un sac marron',
+    'Cat sitting on a yellow bag in a cubby':
+        'Chat assis sur un sac jaune dans un casier',
     'Clear': 'Effacer',
     'Clear Cache': 'Vider le cache',
     'Clear Favorites': 'Effacer les favoris',
@@ -2776,6 +2807,7 @@ translationCatalogs = <String, Map<String, String>>{
         'L’aperçu des commentaires repliés peut être désactivé '
         'dans les paramètres',
     'Text scale factor: {label}': 'Échelle du texte : {label}',
+    'The cutest cat in the world': 'Le chat le plus mignon du monde',
     'Theme': 'Thème',
     'This will not affect favorites saved in your Hacker News '
             'account.':
@@ -3140,6 +3172,13 @@ translationCatalogs = <String, Map<String, String>>{
     'Block this user?': 'इस उपयोगकर्ता को ब्लॉक करें?',
     'Cache cleared!': 'कैश साफ़ हो गया!',
     'Cancel': 'रद्द करें',
+    'Cat curled up asleep on a black backpack':
+        'काले बैग पर गोल होकर सोती बिल्ली',
+    'Cat lying belly up on a black backpack':
+        'काले बैग पर पीठ के बल लेटी बिल्ली',
+    'Cat resting on a brown bag': 'भूरे बैग पर आराम करती बिल्ली',
+    'Cat sitting on a yellow bag in a cubby':
+        'शेल्फ़ के एक खाने में पीले बैग पर बैठी बिल्ली',
     'Clear': 'साफ़ करें',
     'Clear Cache': 'कैश साफ़ करें',
     'Clear Favorites': 'पसंदीदा हटाएँ',
@@ -3546,6 +3585,7 @@ translationCatalogs = <String, Map<String, String>>{
         'सेटिंग्स में समेटी गई टिप्पणी का टेक्स्ट पूर्वावलोकन बंद '
         'कर सकते हैं',
     'Text scale factor: {label}': 'टेक्स्ट का आकार: {label}',
+    'The cutest cat in the world': 'दुनिया की सबसे प्यारी बिल्ली',
     'Theme': 'थीम',
     'This will not affect favorites saved in your Hacker News '
             'account.':
@@ -3890,6 +3930,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Block this user?': 'このユーザーをブロックしますか？',
     'Cache cleared!': 'キャッシュを削除しました！',
     'Cancel': 'キャンセル',
+    'Cat curled up asleep on a black backpack': '黒いリュックの上で丸くなって眠る猫',
+    'Cat lying belly up on a black backpack': '黒いリュックの上で仰向けに寝転ぶ猫',
+    'Cat resting on a brown bag': '茶色いバッグの上でくつろぐ猫',
+    'Cat sitting on a yellow bag in a cubby': '棚の中の黄色いバッグの上に座る猫',
     'Clear': 'クリア',
     'Clear Cache': 'キャッシュを削除',
     'Clear Favorites': 'お気に入りをすべて削除',
@@ -4258,6 +4302,7 @@ translationCatalogs = <String, Map<String, String>>{
             'settings':
         '折りたたんだコメントの文字プレビューは設定で無効にできます',
     'Text scale factor: {label}': '文字の拡大率：{label}',
+    'The cutest cat in the world': '世界一かわいい猫',
     'Theme': 'テーマ',
     'This will not affect favorites saved in your Hacker News '
             'account.':
@@ -4558,6 +4603,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Block this user?': '이 사용자를 차단할까요?',
     'Cache cleared!': '캐시를 지웠습니다!',
     'Cancel': '취소',
+    'Cat curled up asleep on a black backpack': '검은 배낭 위에 몸을 둥글게 말고 잠든 고양이',
+    'Cat lying belly up on a black backpack': '검은 배낭 위에 배를 드러내고 누운 고양이',
+    'Cat resting on a brown bag': '갈색 가방 위에서 쉬는 고양이',
+    'Cat sitting on a yellow bag in a cubby': '수납장 안의 노란 가방 위에 앉아 있는 고양이',
     'Clear': '지우기',
     'Clear Cache': '캐시 지우기',
     'Clear Favorites': '즐겨찾기 비우기',
@@ -4930,6 +4979,7 @@ translationCatalogs = <String, Map<String, String>>{
             'settings':
         '설정에서 접힌 댓글의 텍스트 미리 보기를 끌 수 있습니다',
     'Text scale factor: {label}': '텍스트 배율: {label}',
+    'The cutest cat in the world': '세상에서 가장 귀여운 고양이',
     'Theme': '테마',
     'This will not affect favorites saved in your Hacker News '
             'account.':
@@ -5233,6 +5283,13 @@ translationCatalogs = <String, Map<String, String>>{
     'Block this user?': 'Bloquear este usuário?',
     'Cache cleared!': 'Cache limpo!',
     'Cancel': 'Cancelar',
+    'Cat curled up asleep on a black backpack':
+        'Gato dormindo enrolado em uma mochila preta',
+    'Cat lying belly up on a black backpack':
+        'Gato deitado de barriga para cima em uma mochila preta',
+    'Cat resting on a brown bag': 'Gato descansando em uma bolsa marrom',
+    'Cat sitting on a yellow bag in a cubby':
+        'Gato sentado em uma bolsa amarela em um nicho da estante',
     'Clear': 'Limpar',
     'Clear Cache': 'Limpar cache',
     'Clear Favorites': 'Limpar favoritos',
@@ -5657,6 +5714,7 @@ translationCatalogs = <String, Map<String, String>>{
         'A prévia do texto em comentários recolhidos pode ser '
         'desativada nas configurações',
     'Text scale factor: {label}': 'Escala do texto: {label}',
+    'The cutest cat in the world': 'O gato mais fofo do mundo',
     'Theme': 'Tema',
     'This will not affect favorites saved in your Hacker News '
             'account.':
@@ -6012,6 +6070,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Block this user?': '屏蔽此用户？',
     'Cache cleared!': '缓存已清除！',
     'Cancel': '取消',
+    'Cat curled up asleep on a black backpack': '蜷缩在黑色双肩包上熟睡的猫',
+    'Cat lying belly up on a black backpack': '仰躺在黑色双肩包上的猫',
+    'Cat resting on a brown bag': '趴在棕色包包上休息的猫',
+    'Cat sitting on a yellow bag in a cubby': '坐在柜格里黄色包包上的猫',
     'Clear': '清除',
     'Clear Cache': '清除缓存',
     'Clear Favorites': '清空收藏',
@@ -6366,6 +6428,7 @@ translationCatalogs = <String, Map<String, String>>{
             'settings':
         '可以在设置中关闭已折叠评论的文字预览',
     'Text scale factor: {label}': '文字缩放比例：{label}',
+    'The cutest cat in the world': '世界上最可爱的猫',
     'Theme': '主题',
     'This will not affect favorites saved in your Hacker News '
             'account.':
@@ -6655,6 +6718,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Block this user?': '封鎖此使用者？',
     'Cache cleared!': '快取已清除！',
     'Cancel': '取消',
+    'Cat curled up asleep on a black backpack': '蜷縮在黑色後背包上熟睡的貓',
+    'Cat lying belly up on a black backpack': '仰躺在黑色後背包上的貓',
+    'Cat resting on a brown bag': '趴在棕色包包上休息的貓',
+    'Cat sitting on a yellow bag in a cubby': '坐在櫃子裡黃色包包上的貓',
     'Clear': '清除',
     'Clear Cache': '清除快取',
     'Clear Favorites': '清空收藏',
@@ -7009,6 +7076,7 @@ translationCatalogs = <String, Map<String, String>>{
             'settings':
         '可以在設定中關閉已收合留言的文字預覽',
     'Text scale factor: {label}': '文字縮放比例：{label}',
+    'The cutest cat in the world': '世界上最可愛的貓',
     'Theme': '主題',
     'This will not affect favorites saved in your Hacker News '
             'account.':
