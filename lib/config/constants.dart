@@ -89,7 +89,7 @@ abstract class Constants {
             'clear your existing read history'
         .i18n,
     "What's beyond the universe?".i18n,
-    catGalleryHint,
+    catGalleryTip,
   ];
 
   static final String happyFace = <String>[
@@ -113,8 +113,9 @@ abstract class Constants {
     '(ㆆ_ㆆ)',
   ].randomlyPicked!;
 
-  static const String catGalleryHint =
-      'long press to see the cutest cat in the world';
+  static const String catGalleryTip =
+      'Long press to see the cutest cat in the world';
+  static final String catGalleryHint = catGalleryTip.toLowerCase();
   static const List<String> galleryTiles = <String>[
     '$_imagePath/tile_01.bin',
     '$_imagePath/tile_02.bin',

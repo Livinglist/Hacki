@@ -23,7 +23,7 @@ void main() {
       Constants.tipAt,
     );
     final String hint = tips.singleWhere(
-      (String tip) => tip == Constants.catGalleryHint,
+      (String tip) => tip == 'Long press to see the cutest cat in the world',
     );
     await pumpFooter(tester, hint);
     expect(find.text(hint), findsOneWidget);
@@ -49,6 +49,6 @@ void main() {
     await pumpFooter(tester, tip);
     expect(find.text(tip), findsOneWidget);
     expect(find.text(cat), findsNothing);
-    expect(find.text(Constants.catGalleryHint), findsNothing);
+    expect(find.text(Constants.catGalleryTip), findsNothing);
   });
 }

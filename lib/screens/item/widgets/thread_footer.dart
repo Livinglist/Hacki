@@ -33,7 +33,7 @@ class ThreadFooter extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: <Widget>[
         SizedBoxes.pt100,
-        if (tip == Constants.catGalleryHint)
+        if (tip == Constants.catGalleryTip)
           GestureDetector(
             behavior: HitTestBehavior.opaque,
             onLongPress: () => CatGalleryScreen.open(context),
