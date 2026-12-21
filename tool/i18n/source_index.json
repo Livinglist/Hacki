@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "revision": "5764298fc7589b5d918bf1d4cc07c630fbdb3e1c",
+  "revision": "348b80446a259d42bc17d9375fef5237f713a0f8",
   "files": {
     "lib/config/constants.dart": [
       "Added to Pins.",
@@ -283,10 +283,8 @@
       "Cat resting on a brown bag",
       "Cat sitting on a yellow bag in a cubby",
       "October 2020 – November 2026",
-      "She taught us what unconditional love feels like. We miss you, Taro.",
-      "Taro was my cat. She loved sleeping on our backpacks. Sometimes she curled up with her nose tucked into her tail. Other times she stretched out on her back as if the whole bag belonged to her.",
-      "The cutest cat in the world",
-      "These are the little moments I want to remember. An ordinary day, a backpack on the floor, and Taro fast asleep on top of it."
+      "She loved sleeping on our backpacks. She taught us what unconditional love feels like. We miss you, Taro.",
+      "The cutest cat in the world"
     ],
     "lib/screens/home/home_screen.dart": [
       "No",
