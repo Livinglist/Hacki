@@ -61,7 +61,15 @@ void main() {
   String? username;
   String? password;
 
+  /// What the device keeps between launches.
+  ({String username, String cookie})? saved;
+
+  /// The app after a restart: nothing in memory, the same device storage.
+  AuthRepository relaunch() =>
+      AuthRepository(dio: dio, preferenceRepository: preferenceRepository);
+
   setUp(() {
+    saved = null;
     locator.registerSingleton<Logger>(MockLogger());
     username = 'alice';
     password = 'hunter2';
@@ -71,6 +79,39 @@ void main() {
     when(preferenceRepository.removeAuth).thenAnswer((_) async {
       username = null;
       password = null;
+      saved = null;
+    });
+    when(
+      () =>
+          preferenceRepository.sessionCookie(username: any(named: 'username')),
+    ).thenAnswer(
+      (Invocation invocation) async =>
+          saved?.username == invocation.namedArguments[#username]
+          ? saved?.cookie
+          : null,
+    );
+    when(
+      () => preferenceRepository.setSessionCookie(
+        username: any(named: 'username'),
+        cookie: any(named: 'cookie'),
+      ),
+    ).thenAnswer((Invocation invocation) async {
+      saved = (
+        username: invocation.namedArguments[#username] as String,
+        cookie: invocation.namedArguments[#cookie] as String,
+      );
+    });
+    when(
+      preferenceRepository.removeSessionCookie,
+    ).thenAnswer((_) async => saved = null);
+    when(
+      () => preferenceRepository.setAuth(
+        username: any(named: 'username'),
+        password: any(named: 'password'),
+      ),
+    ).thenAnswer((Invocation invocation) async {
+      username = invocation.namedArguments[#username] as String;
+      password = invocation.namedArguments[#password] as String;
     });
     adapter = _HackerNewsAdapter();
     dio = Dio()..httpClientAdapter = adapter;
@@ -145,6 +186,95 @@ void main() {
 
       expect(await repository.sessionCookie(), 'user=bob&4567ef');
       expect(adapter.requests, hasLength(2));
+    });
+  });
+
+  group('saved session', () {
+    test('a later launch reuses the session without logging in', () async {
+      expect(await repository.sessionCookie(), 'user=alice&0123abcd');
+      expect(saved, (username: 'alice', cookie: 'user=alice&0123abcd'));
+
+      for (int launch = 0; launch < 3; launch++) {
+        expect(await relaunch().sessionCookie(), 'user=alice&0123abcd');
+      }
+      expect(adapter.requests, hasLength(1));
+    });
+
+    test('a session saved for another account is not used', () async {
+      saved = (username: 'bob', cookie: 'user=bob&4567ef');
+
+      expect(await repository.sessionCookie(), 'user=alice&0123abcd');
+      expect(adapter.requests, hasLength(1));
+      expect(saved?.username, 'alice');
+    });
+
+    test('an expired saved session is replaced by logging in once', () async {
+      saved = (username: 'alice', cookie: 'user=alice&expired');
+      expect(await repository.sessionCookie(), 'user=alice&expired');
+      expect(adapter.requests, isEmpty);
+
+      await repository.invalidateSession('user=alice&expired');
+      expect(saved, isNull);
+
+      expect(await repository.sessionCookie(), 'user=alice&0123abcd');
+      expect(await repository.sessionCookie(), 'user=alice&0123abcd');
+      expect(adapter.requests, hasLength(1));
+      expect(saved?.cookie, 'user=alice&0123abcd');
+    });
+
+    test('a new session that is rejected is not asked for again', () async {
+      final String? session = await repository.sessionCookie();
+      await repository.invalidateSession(session!);
+
+      expect(await repository.sessionCookie(), isNull);
+      expect(await repository.sessionCookie(), isNull);
+      expect(adapter.requests, hasLength(1));
+    });
+
+    test(
+      'reporting a session that is no longer used changes nothing',
+      () async {
+        expect(await repository.sessionCookie(), 'user=alice&0123abcd');
+
+        await repository.invalidateSession('user=alice&older');
+
+        expect(await repository.sessionCookie(), 'user=alice&0123abcd');
+        expect(saved?.cookie, 'user=alice&0123abcd');
+        expect(adapter.requests, hasLength(1));
+      },
+    );
+
+    test('a failure of the device storage does not cost the session', () async {
+      when(
+        () => preferenceRepository.sessionCookie(
+          username: any(named: 'username'),
+        ),
+      ).thenThrow(Exception('keystore'));
+      when(
+        () => preferenceRepository.setSessionCookie(
+          username: any(named: 'username'),
+          cookie: any(named: 'cookie'),
+        ),
+      ).thenThrow(Exception('keystore'));
+
+      expect(await repository.sessionCookie(), 'user=alice&0123abcd');
+      expect(await repository.sessionCookie(), 'user=alice&0123abcd');
+      expect(adapter.requests, hasLength(1));
+    });
+
+    test('logging in or out removes the saved session', () async {
+      await repository.sessionCookie();
+      expect(saved, isNotNull);
+
+      await repository.logout();
+      expect(saved, isNull);
+
+      saved = (username: 'bob', cookie: 'user=bob&stale');
+      expect(
+        await repository.login(username: 'bob', password: 'correct horse'),
+        isTrue,
+      );
+      expect(saved, isNull);
     });
   });
 

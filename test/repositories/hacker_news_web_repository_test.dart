@@ -296,6 +296,54 @@ by <a href="user?id=alice">
       },
     );
 
+    test('reports a session that Hacker News no longer accepts', () async {
+      final String row = _commentRow(id: 2, author: 'alice', text: 'Alive');
+      pages[1] = _page(row, topBar: _loggedOutTopBar);
+      pages[2] = _page(
+        _commentRow(id: 3, author: 'carol', text: 'More'),
+        topBar: _loggedOutTopBar,
+      );
+      int expired = 0;
+
+      final List<Comment> comments = await repository
+          .fetchCommentsStream(
+            story(descendants: 2),
+            cookie: 'user=session',
+            onSessionExpired: () => expired++,
+          )
+          .toList();
+
+      expect(comments.map((Comment comment) => comment.id), <int>[2, 3]);
+      expect(expired, 1);
+    });
+
+    test(
+      'an accepted session or an anonymous request reports nothing',
+      () async {
+        final String row = _commentRow(id: 2, author: 'alice', text: 'Alive');
+        int expired = 0;
+
+        pages[1] = _page(row, topBar: _loggedInTopBar);
+        await repository
+            .fetchCommentsStream(
+              story(descendants: 1),
+              cookie: 'user=session',
+              onSessionExpired: () => expired++,
+            )
+            .toList();
+
+        pages[1] = _page(row, topBar: _loggedOutTopBar);
+        await repository
+            .fetchCommentsStream(
+              story(descendants: 1),
+              onSessionExpired: () => expired++,
+            )
+            .toList();
+
+        expect(expired, 0);
+      },
+    );
+
     test('a comment that quotes the marker is not dead', () async {
       pages[1] = _page(
         _commentRow(id: 2, author: 'alice', text: 'Why is this [dead]?'),
@@ -344,9 +392,17 @@ by <a href="user?id=alice">
 
 const String _classlessAuthor = 'by <a href="user?id=alice">alice</a>';
 
-String _page(String rows) =>
+/// The right side of the top bar as an anonymous visitor gets it.
+const String _loggedOutTopBar =
+    '<span class="pagetop"><a href="login?goto=item%3Fid%3D1">login</a></span>';
+
+const String _loggedInTopBar = '''
+<span class="pagetop"><a id="me" href="user?id=alice">alice</a> (1) |
+<a id="logout" href="logout?auth=0&amp;goto=item%3Fid%3D1">logout</a></span>''';
+
+String _page(String rows, {String topBar = ''}) =>
     '''
-<table id="hnmain"><tbody><tr><td><table><tbody>
+<table id="hnmain"><tbody><tr><td>$topBar</td></tr><tr><td><table><tbody>
 $rows
 </tbody></table></td></tr></tbody></table>''';
 

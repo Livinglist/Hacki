@@ -257,6 +257,18 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
     }
   }
 
+  /// Has the expired [session] replaced the next time a thread is loaded.
+  void _onShowDeadSessionExpired(String session) {
+    logInfo('the session for dead comments has expired.');
+    unawaited(
+      (_authRepository ?? locator.get<AuthRepository>())
+          .invalidateSession(session)
+          .catchError((Object e) {
+            logError('failed to drop the expired session: ${e.runtimeType}');
+          }),
+    );
+  }
+
   /// With [canShowDead], the web is preferred even for the short threads the
   /// API otherwise serves on Wi-Fi, because the API withholds the text of
   /// dead comments.
@@ -648,7 +660,13 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
                   !shouldPrioritizeCache) {
                 logInfo('fetching comments of ${item.id} from web.');
                 commentStream = _hackerNewsWebRepository
-                    .fetchCommentsStream(updatedItem, cookie: session)
+                    .fetchCommentsStream(
+                      updatedItem,
+                      cookie: session,
+                      onSessionExpired: session == null
+                          ? null
+                          : () => _onShowDeadSessionExpired(session),
+                    )
                     .handleError((dynamic e) {
                       _streamSubscription?.cancel();
 
@@ -793,7 +811,13 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
             if (fetchFromWeb && shouldFetchFromWeb) {
               logInfo('fetching comments of ${item.id} from web.');
               commentStream = _hackerNewsWebRepository
-                  .fetchCommentsStream(updatedItem, cookie: session)
+                  .fetchCommentsStream(
+                    updatedItem,
+                    cookie: session,
+                    onSessionExpired: session == null
+                        ? null
+                        : () => _onShowDeadSessionExpired(session),
+                  )
                   .handleError((dynamic e) {
                     logError(e);
 

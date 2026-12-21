@@ -382,14 +382,25 @@ class HackerNewsWebRepository with Loggable {
   /// present on pages requested by a user who turned on showdead.
   static const String _deadMarker = '[dead]';
 
+  /// The login link of the top bar, which a logged in user does not get.
+  static const String _loginLinkSelector = '.pagetop a[href^="login"]';
+
   /// Fetches the comments of [item] from its Hacker News page.
   ///
   /// When [cookie] holds the session of a user who has showdead turned on in
   /// their Hacker News profile, the page includes dead comments with their
   /// text and they are yielded with [Comment.dead] set. A request carrying
   /// [cookie] is never cached and never leaves for the fallback backend.
-  Stream<Comment> fetchCommentsStream(Item item, {String? cookie}) async* {
+  ///
+  /// [onSessionExpired] is called, at most once, when Hacker News answers a
+  /// request carrying [cookie] with the page it shows to logged out visitors.
+  Stream<Comment> fetchCommentsStream(
+    Item item, {
+    String? cookie,
+    VoidCallback? onSessionExpired,
+  }) async* {
     final bool isOnWifi = await _isOnWifi;
+    bool isSessionChecked = cookie == null;
     final int itemId = item.id;
     final int? descendants = item is Story ? item.descendants : null;
     int parentTextCount = 0;
@@ -419,6 +430,14 @@ class HackerNewsWebRepository with Loggable {
         }
 
         final Document document = parse(data);
+
+        if (!isSessionChecked) {
+          isSessionChecked = true;
+          if (document.querySelector(_loginLinkSelector) != null) {
+            onSessionExpired?.call();
+          }
+        }
+
         final List<Element> elements = document.querySelectorAll(
           _athingComtrSelector,
         );

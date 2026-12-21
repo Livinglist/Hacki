@@ -21,14 +21,14 @@ class AuthRepository extends PostableRepository with Loggable {
 
   final PreferenceRepository _preferenceRepository;
 
-  /// How long to wait after a failed attempt before asking Hacker News for a
-  /// session again. Repeated failed logins get an address challenged.
+  /// The shortest time between two logins made to get a session. Frequent
+  /// logins get an address challenged with a captcha.
   static const Duration _sessionRetryDelay = Duration(minutes: 5);
   static const String _sessionCookieName = 'user';
 
   String? _sessionUsername;
   String? _sessionCookie;
-  DateTime? _sessionFailedAt;
+  DateTime? _sessionRequestedAt;
   Future<String?>? _pendingSession;
 
   Future<bool> get loggedIn async => _preferenceRepository.loggedIn;
@@ -51,8 +51,9 @@ class AuthRepository extends PostableRepository with Loggable {
     final bool success = await performDefaultPost(uri, data);
 
     if (success) {
-      _clearSession();
+      _forgetSession();
       try {
+        await _preferenceRepository.removeSessionCookie();
         await _preferenceRepository.setAuth(
           username: username,
           password: password,
@@ -69,7 +70,7 @@ class AuthRepository extends PostableRepository with Loggable {
   Future<bool> hasLoggedIn() => _preferenceRepository.loggedIn;
 
   Future<void> logout() async {
-    _clearSession();
+    _forgetSession();
     await _preferenceRepository.removeAuth();
   }
 
@@ -78,34 +79,84 @@ class AuthRepository extends PostableRepository with Loggable {
   ///
   /// Pages requested with it are rendered the way that user sees them on the
   /// website, which is the only place the text of dead comments is published.
-  /// The session is kept in memory for as long as the app runs, so the user's
-  /// password is sent at most once per launch for this purpose.
+  ///
+  /// The session is saved on the device and reused across launches, so the
+  /// app only logs in for it when none is saved or after the saved one was
+  /// reported expired with [invalidateSession], and never more often than
+  /// once per [_sessionRetryDelay].
   Future<String?> sessionCookie() async {
     final String? username = await _preferenceRepository.username;
     final String? password = await _preferenceRepository.password;
 
     if (username == null || password == null) {
-      _clearSession();
+      _forgetSession();
       return null;
     }
 
     if (_sessionUsername != username) {
-      _clearSession();
+      _forgetSession();
       _sessionUsername = username;
     }
 
     if (_sessionCookie != null) return _sessionCookie;
 
-    final DateTime? failedAt = _sessionFailedAt;
-    if (failedAt != null &&
-        DateTime.now().difference(failedAt) < _sessionRetryDelay) {
-      return null;
-    }
-
-    return _pendingSession ??= _requestSession(
+    return _pendingSession ??= _loadSession(
       username: username,
       password: password,
     ).whenComplete(() => _pendingSession = null);
+  }
+
+  /// Reports that Hacker News no longer accepts [cookie], so that the next
+  /// call to [sessionCookie] asks for a new session.
+  Future<void> invalidateSession(String cookie) async {
+    if (_sessionCookie != cookie) return;
+
+    _sessionCookie = null;
+    try {
+      await _preferenceRepository.removeSessionCookie();
+    } on Exception catch (e) {
+      logError('failed to remove the expired session: ${e.runtimeType}');
+    }
+  }
+
+  Future<String?> _loadSession({
+    required String username,
+    required String password,
+  }) async {
+    String? cookie;
+
+    try {
+      cookie = await _preferenceRepository.sessionCookie(username: username);
+    } on Exception catch (e) {
+      logError('failed to read the saved session: ${e.runtimeType}');
+    }
+
+    if (cookie == null) {
+      final DateTime? requestedAt = _sessionRequestedAt;
+      if (requestedAt != null &&
+          DateTime.now().difference(requestedAt) < _sessionRetryDelay) {
+        return null;
+      }
+
+      _sessionRequestedAt = DateTime.now();
+      cookie = await _requestSession(username: username, password: password);
+
+      // The user may have logged out or switched account in the meantime.
+      if (cookie == null || _sessionUsername != username) return null;
+
+      try {
+        await _preferenceRepository.setSessionCookie(
+          username: username,
+          cookie: cookie,
+        );
+      } on Exception catch (e) {
+        logError('failed to save the session: ${e.runtimeType}');
+      }
+    }
+
+    if (_sessionUsername != username) return null;
+
+    return _sessionCookie = cookie;
   }
 
   Future<String?> _requestSession({
@@ -134,22 +185,14 @@ class AuthRepository extends PostableRepository with Loggable {
       logError('failed to get a session: ${e.runtimeType}');
     }
 
-    // The user may have logged out or switched account in the meantime.
-    if (_sessionUsername != username) return null;
-
-    if (cookie == null) {
-      _sessionFailedAt = DateTime.now();
-    } else {
-      _sessionCookie = cookie;
-    }
-
     return cookie;
   }
 
-  void _clearSession() {
+  /// Forgets the session held in memory, along with when it was asked for.
+  void _forgetSession() {
     _sessionUsername = null;
     _sessionCookie = null;
-    _sessionFailedAt = null;
+    _sessionRequestedAt = null;
   }
 
   Future<bool> flag({required int id, required bool flag}) async {
