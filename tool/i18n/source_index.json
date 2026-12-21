@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "revision": "a5baa812334b6dae2e00bc892b72008f4dcbaffb",
+  "revision": "5764298fc7589b5d918bf1d4cc07c630fbdb3e1c",
   "files": {
     "lib/config/constants.dart": [
       "Added to Pins.",
@@ -282,7 +282,11 @@
       "Cat lying belly up on a black backpack",
       "Cat resting on a brown bag",
       "Cat sitting on a yellow bag in a cubby",
-      "The cutest cat in the world"
+      "October 2020 – November 2026",
+      "She taught us what unconditional love feels like. We miss you, Taro.",
+      "Taro was my cat. She loved sleeping on our backpacks. Sometimes she curled up with her nose tucked into her tail. Other times she stretched out on her back as if the whole bag belonged to her.",
+      "The cutest cat in the world",
+      "These are the little moments I want to remember. An ordinary day, a backpack on the floor, and Taro fast asleep on top of it."
     ],
     "lib/screens/home/home_screen.dart": [
       "No",

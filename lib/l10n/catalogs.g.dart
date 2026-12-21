@@ -286,6 +286,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Notification on New Reply': 'Benachrichtigung bei neuer Antwort',
     'Number of comments': 'Anzahl der Kommentare',
     'OP': 'OP',
+    'October 2020 – November 2026': 'Oktober 2020 – November 2026',
     'Off': 'Aus',
     'Offline Mode': 'Offlinemodus',
     'Offline mode activated.': 'Offlinemodus aktiviert.',
@@ -380,6 +381,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Share as image': 'Als Bild teilen',
     'Shared from Hacki, an open-source Hacker News client.':
         'Geteilt mit Hacki, einem quelloffenen Hacker News-Client.',
+    'She taught us what unconditional love feels like. We miss '
+            'you, Taro.':
+        'Sie hat uns gezeigt, wie sich bedingungslose Liebe '
+        'anfühlt. Du fehlst uns, Taro.',
     'Shortcut': 'Kurzbefehl',
     'Show Dead Comments': 'Gesperrte Kommentare anzeigen',
     'Show Favicon': 'Favicon anzeigen',
@@ -470,6 +475,15 @@ translationCatalogs = <String, Map<String, String>>{
     'Tap to adjust thread appearance in Settings.':
         'Tippe hier, um die Threaddarstellung in den Einstellungen '
         'anzupassen.',
+    'Taro was my cat. She loved sleeping on our backpacks. '
+            'Sometimes she curled up with her nose tucked into her '
+            'tail. Other times she stretched out on her back as if the '
+            'whole bag belonged to her.':
+        'Taro war meine Katze. Sie liebte es, auf unseren '
+        'Rucksäcken zu schlafen. Manchmal rollte sie sich zusammen '
+        'und vergrub die Nase im Fell ihres Schwanzes. Manchmal '
+        'lag sie lang ausgestreckt auf dem Rücken, als gehörte der '
+        'ganze Rucksack ihr.',
     'Text': 'Text',
     'Text Scaling': 'Textskalierung',
     'Text preview on collapsed comment can be turned off in '
@@ -479,6 +493,12 @@ translationCatalogs = <String, Map<String, String>>{
     'Text scale factor: {label}': 'Textskalierung: {label}',
     'The cutest cat in the world': 'Die süßeste Katze der Welt',
     'Theme': 'Design',
+    'These are the little moments I want to remember. An '
+            'ordinary day, a backpack on the floor, and Taro fast '
+            'asleep on top of it.':
+        'Das sind die kleinen Momente, an die ich mich erinnern '
+        'möchte. Ein ganz gewöhnlicher Tag, ein Rucksack auf dem '
+        'Boden und Taro, die darauf tief und fest schläft.',
     'This will not affect favorites saved in your Hacker News '
             'account.':
         'Dies hat keine Auswirkung auf die in deinem Hacker '
@@ -1074,6 +1094,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Notification on New Reply': 'Notification on New Reply',
     'Number of comments': 'Number of comments',
     'OP': 'OP',
+    'October 2020 – November 2026': 'October 2020 – November 2026',
     'Off': 'Off',
     'Offline Mode': 'Offline Mode',
     'Offline mode activated.': 'Offline mode activated.',
@@ -1164,6 +1185,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Share as image': 'Share as image',
     'Shared from Hacki, an open-source Hacker News client.':
         'Shared from Hacki, an open-source Hacker News client.',
+    'She taught us what unconditional love feels like. We miss '
+            'you, Taro.':
+        'She taught us what unconditional love feels like. We miss '
+        'you, Taro.',
     'Shortcut': 'Shortcut',
     'Show Dead Comments': 'Show Dead Comments',
     'Show Favicon': 'Show Favicon',
@@ -1243,6 +1268,14 @@ translationCatalogs = <String, Map<String, String>>{
         'thread.\n\nDrag to move the button around.',
     'Tap to adjust thread appearance in Settings.':
         'Tap to adjust thread appearance in Settings.',
+    'Taro was my cat. She loved sleeping on our backpacks. '
+            'Sometimes she curled up with her nose tucked into her '
+            'tail. Other times she stretched out on her back as if the '
+            'whole bag belonged to her.':
+        'Taro was my cat. She loved sleeping on our backpacks. '
+        'Sometimes she curled up with her nose tucked into her '
+        'tail. Other times she stretched out on her back as if the '
+        'whole bag belonged to her.',
     'Text': 'Text',
     'Text Scaling': 'Text Scaling',
     'Text preview on collapsed comment can be turned off in '
@@ -1252,6 +1285,12 @@ translationCatalogs = <String, Map<String, String>>{
     'Text scale factor: {label}': 'Text scale factor: {label}',
     'The cutest cat in the world': 'The cutest cat in the world',
     'Theme': 'Theme',
+    'These are the little moments I want to remember. An '
+            'ordinary day, a backpack on the floor, and Taro fast '
+            'asleep on top of it.':
+        'These are the little moments I want to remember. An '
+        'ordinary day, a backpack on the floor, and Taro fast '
+        'asleep on top of it.',
     'This will not affect favorites saved in your Hacker News '
             'account.':
         'This will not affect favorites saved in your Hacker News '
@@ -1830,6 +1869,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Notification on New Reply': 'Notificar nuevas respuestas',
     'Number of comments': 'Número de comentarios',
     'OP': 'Autor',
+    'October 2020 – November 2026': 'Octubre de 2020 – noviembre de 2026',
     'Off': 'Desactivado',
     'Offline Mode': 'Modo sin conexión',
     'Offline mode activated.': 'Modo sin conexión activado.',
@@ -1923,6 +1963,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Shared from Hacki, an open-source Hacker News client.':
         'Compartido desde Hacki, un cliente de Hacker News de '
         'código abierto.',
+    'She taught us what unconditional love feels like. We miss '
+            'you, Taro.':
+        'Ella nos enseñó lo que se siente cuando te quieren sin '
+        'condiciones. Te extrañamos, Taro.',
     'Shortcut': 'Atajo',
     'Show Dead Comments': 'Mostrar comentarios inactivos',
     'Show Favicon': 'Mostrar icono del sitio',
@@ -2006,6 +2050,14 @@ translationCatalogs = <String, Map<String, String>>{
         'para mover el botón.',
     'Tap to adjust thread appearance in Settings.':
         'Toca para ajustar la apariencia del hilo en Ajustes.',
+    'Taro was my cat. She loved sleeping on our backpacks. '
+            'Sometimes she curled up with her nose tucked into her '
+            'tail. Other times she stretched out on her back as if the '
+            'whole bag belonged to her.':
+        'Taro era mi gata. Le encantaba dormir sobre nuestras '
+        'mochilas. A veces se hacía un ovillo y se tapaba la nariz '
+        'con la cola. Otras veces se estiraba panza arriba, como '
+        'si la mochila entera fuera suya.',
     'Text': 'Texto',
     'Text Scaling': 'Escala de texto',
     'Text preview on collapsed comment can be turned off in '
@@ -2015,6 +2067,12 @@ translationCatalogs = <String, Map<String, String>>{
     'Text scale factor: {label}': 'Escala del texto: {label}',
     'The cutest cat in the world': 'El gato más bonito del mundo',
     'Theme': 'Tema',
+    'These are the little moments I want to remember. An '
+            'ordinary day, a backpack on the floor, and Taro fast '
+            'asleep on top of it.':
+        'Son esos pequeños momentos los que quiero recordar. Un '
+        'día cualquiera, una mochila en el suelo y Taro '
+        'profundamente dormida encima.',
     'This will not affect favorites saved in your Hacker News '
             'account.':
         'Esto no afectará a los favoritos guardados en tu cuenta '
@@ -2617,6 +2675,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Notification on New Reply': 'Notifier les nouvelles réponses',
     'Number of comments': 'Nombre de commentaires',
     'OP': 'Auteur',
+    'October 2020 – November 2026': 'Octobre 2020 – novembre 2026',
     'Off': 'Désactivé',
     'Offline Mode': 'Mode hors ligne',
     'Offline mode activated.': 'Mode hors ligne activé.',
@@ -2712,6 +2771,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Share as image': 'Partager en image',
     'Shared from Hacki, an open-source Hacker News client.':
         'Partagé depuis Hacki, un client Hacker News open source.',
+    'She taught us what unconditional love feels like. We miss '
+            'you, Taro.':
+        'Elle nous a fait découvrir ce qu’on ressent quand on est '
+        'aimé sans condition. Tu nous manques, Taro.',
     'Shortcut': 'Raccourci',
     'Show Dead Comments': 'Afficher les commentaires désactivés',
     'Show Favicon': 'Afficher l’icône du site',
@@ -2800,6 +2863,15 @@ translationCatalogs = <String, Map<String, String>>{
     'Tap to adjust thread appearance in Settings.':
         'Touchez pour ajuster l’apparence du fil dans les '
         'paramètres.',
+    'Taro was my cat. She loved sleeping on our backpacks. '
+            'Sometimes she curled up with her nose tucked into her '
+            'tail. Other times she stretched out on her back as if the '
+            'whole bag belonged to her.':
+        'Taro était ma chatte. Elle adorait dormir sur nos sacs à '
+        'dos. Parfois, elle se roulait en boule, le nez enfoui '
+        'dans sa queue. D’autres fois, elle s’étalait de tout son '
+        'long sur le dos, comme si le sac tout entier lui '
+        'appartenait.',
     'Text': 'Texte',
     'Text Scaling': 'Échelle du texte',
     'Text preview on collapsed comment can be turned off in '
@@ -2809,6 +2881,12 @@ translationCatalogs = <String, Map<String, String>>{
     'Text scale factor: {label}': 'Échelle du texte : {label}',
     'The cutest cat in the world': 'Le chat le plus mignon du monde',
     'Theme': 'Thème',
+    'These are the little moments I want to remember. An '
+            'ordinary day, a backpack on the floor, and Taro fast '
+            'asleep on top of it.':
+        'Ce sont ces petits moments que je veux garder en mémoire. '
+        'Un jour comme les autres, un sac à dos par terre et Taro '
+        'qui dort dessus à poings fermés.',
     'This will not affect favorites saved in your Hacker News '
             'account.':
         'Cela n’affectera pas les favoris enregistrés dans votre '
@@ -3408,6 +3486,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Notification on New Reply': 'नए जवाब की सूचना',
     'Number of comments': 'टिप्पणियों की संख्या',
     'OP': 'मूल लेखक',
+    'October 2020 – November 2026': 'अक्टूबर 2020 – नवंबर 2026',
     'Off': 'बंद',
     'Offline Mode': 'ऑफ़लाइन मोड',
     'Offline mode activated.': 'ऑफ़लाइन मोड चालू है।',
@@ -3499,6 +3578,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Shared from Hacki, an open-source Hacker News client.':
         'Hacki से साझा किया गया, जो एक ओपन सोर्स Hacker News '
         'क्लाइंट है।',
+    'She taught us what unconditional love feels like. We miss '
+            'you, Taro.':
+        'उसने हमें सिखाया कि बिना किसी शर्त के प्यार पाना कैसा '
+        'लगता है। Taro, हमें तुम्हारी बहुत याद आती है।',
     'Shortcut': 'शॉर्टकट',
     'Show Dead Comments': 'निष्क्रिय टिप्पणियाँ दिखाएँ',
     'Show Favicon': 'फ़ेविकॉन दिखाएँ',
@@ -3578,6 +3661,13 @@ translationCatalogs = <String, Map<String, String>>{
         'बदलने के लिए खींचें।',
     'Tap to adjust thread appearance in Settings.':
         'सेटिंग्स में चर्चा का रूप बदलने के लिए टैप करें।',
+    'Taro was my cat. She loved sleeping on our backpacks. '
+            'Sometimes she curled up with her nose tucked into her '
+            'tail. Other times she stretched out on her back as if the '
+            'whole bag belonged to her.':
+        'Taro मेरी बिल्ली थी। उसे हमारे बैकपैक पर सोना बहुत पसंद '
+        'था। कभी वह गोल होकर अपनी पूँछ में नाक छिपा लेती थी। कभी '
+        'पीठ के बल ऐसे पसर जाती थी जैसे पूरा बैकपैक उसी का हो।',
     'Text': 'टेक्स्ट',
     'Text Scaling': 'टेक्स्ट का आकार',
     'Text preview on collapsed comment can be turned off in '
@@ -3587,6 +3677,12 @@ translationCatalogs = <String, Map<String, String>>{
     'Text scale factor: {label}': 'टेक्स्ट का आकार: {label}',
     'The cutest cat in the world': 'दुनिया की सबसे प्यारी बिल्ली',
     'Theme': 'थीम',
+    'These are the little moments I want to remember. An '
+            'ordinary day, a backpack on the floor, and Taro fast '
+            'asleep on top of it.':
+        'बस यही छोटे-छोटे पल मेरी यादों में हमेशा बसे रहें। एक '
+        'आम-सा दिन, फ़र्श पर रखा एक बैकपैक और उसके ऊपर गहरी नींद '
+        'में सोई हुई Taro।',
     'This will not affect favorites saved in your Hacker News '
             'account.':
         'इससे आपके Hacker News खाते में सहेजे गए पसंदीदा प्रभावित '
@@ -4144,6 +4240,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Notification on New Reply': '新しい返信の通知',
     'Number of comments': 'コメント数',
     'OP': '投稿者',
+    'October 2020 – November 2026': '2020年10月～2026年11月',
     'Off': 'オフ',
     'Offline Mode': 'オフラインモード',
     'Offline mode activated.': 'オフラインモードを有効にしました。',
@@ -4229,6 +4326,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Share as image': '画像として共有',
     'Shared from Hacki, an open-source Hacker News client.':
         'オープンソースの Hacker News クライアント、Hacki から共有。',
+    'She taught us what unconditional love feels like. We miss '
+            'you, Taro.':
+        '無条件の愛がどんなものか、Taroが私たちに教えてくれました。Taro、あなたがいなくてみんな寂しいよ。',
     'Shortcut': 'ショートカット',
     'Show Dead Comments': '無効なコメントを表示',
     'Show Favicon': 'サイトアイコンを表示',
@@ -4296,6 +4396,11 @@ translationCatalogs = <String, Map<String, String>>{
         'タップすると前のルート階層のコメントに移動します。\n\n長押しするとスレッドの先頭に移動します。\n\n'
         'ドラッグしてボタンの位置を変更できます。',
     'Tap to adjust thread appearance in Settings.': 'タップして設定でスレッドの表示を調整できます。',
+    'Taro was my cat. She loved sleeping on our backpacks. '
+            'Sometimes she curled up with her nose tucked into her '
+            'tail. Other times she stretched out on her back as if the '
+            'whole bag belonged to her.':
+        'Taroは私の愛猫でした。私たちのリュックの上で眠るのが大好きな女の子でした。しっぽに鼻をうずめて、くるんと丸まることもありました。かと思えば、リュックはまるごと自分のものとばかりに、仰向けになって手足を伸ばしていることもありました。',
     'Text': '本文',
     'Text Scaling': '文字の拡大率',
     'Text preview on collapsed comment can be turned off in '
@@ -4304,6 +4409,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Text scale factor: {label}': '文字の拡大率：{label}',
     'The cutest cat in the world': '世界一かわいい猫',
     'Theme': 'テーマ',
+    'These are the little moments I want to remember. An '
+            'ordinary day, a backpack on the floor, and Taro fast '
+            'asleep on top of it.':
+        'ずっと覚えていたいのは、こんなささやかなひとときです。なんでもない一日。床に置いたリュックと、その上でぐっすり眠るTaro。',
     'This will not affect favorites saved in your Hacker News '
             'account.':
         'Hacker News アカウントに保存されたお気に入りには影響しません。',
@@ -4818,6 +4927,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Notification on New Reply': '새 답글 알림',
     'Number of comments': '댓글 수',
     'OP': '작성자',
+    'October 2020 – November 2026': '2020년 10월 – 2026년 11월',
     'Off': '끄기',
     'Offline Mode': '오프라인 모드',
     'Offline mode activated.': '오프라인 모드를 켰습니다.',
@@ -4903,6 +5013,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Share as image': '이미지로 공유',
     'Shared from Hacki, an open-source Hacker News client.':
         '오픈 소스 Hacker News 클라이언트 Hacki에서 공유했습니다.',
+    'She taught us what unconditional love feels like. We miss '
+            'you, Taro.':
+        '조건 없는 사랑이 어떤 건지 우리에게 가르쳐 준 건 Taro였어요. Taro야, 우리 모두 네가 보고 '
+        '싶어.',
     'Shortcut': '바로가기',
     'Show Dead Comments': '비활성 댓글 표시',
     'Show Favicon': '파비콘 표시',
@@ -4973,6 +5087,13 @@ translationCatalogs = <String, Map<String, String>>{
         '이 버튼을 탭하면 이전 최상위 댓글로 이동합니다.\n\n길게 누르면 스레드의 처음으로 이동합니다.\n\n'
         '드래그하여 버튼 위치를 바꿀 수 있습니다.',
     'Tap to adjust thread appearance in Settings.': '탭하여 설정에서 스레드 모양을 조정하세요.',
+    'Taro was my cat. She loved sleeping on our backpacks. '
+            'Sometimes she curled up with her nose tucked into her '
+            'tail. Other times she stretched out on her back as if the '
+            'whole bag belonged to her.':
+        'Taro는 제가 키우던 고양이예요. 우리 배낭 위에서 자는 걸 무척 좋아했어요. 가끔은 꼬리에 코를 '
+        '파묻고 몸을 동그랗게 말았어요. 또 어떤 때는 배낭이 온전히 자기 것인 양 벌렁 누워 팔다리를 쭉 '
+        '뻗기도 했어요.',
     'Text': '내용',
     'Text Scaling': '텍스트 배율',
     'Text preview on collapsed comment can be turned off in '
@@ -4981,6 +5102,11 @@ translationCatalogs = <String, Map<String, String>>{
     'Text scale factor: {label}': '텍스트 배율: {label}',
     'The cutest cat in the world': '세상에서 가장 귀여운 고양이',
     'Theme': '테마',
+    'These are the little moments I want to remember. An '
+            'ordinary day, a backpack on the floor, and Taro fast '
+            'asleep on top of it.':
+        '제가 기억하고 싶은 건 이런 소소한 순간들이에요. 평범한 어느 날, 바닥에 놓인 배낭 하나, 그리고 그 '
+        '위에서 곤히 잠든 Taro.',
     'This will not affect favorites saved in your Hacker News '
             'account.':
         'Hacker News 계정에 저장된 즐겨찾기에는 영향을 주지 않습니다.',
@@ -5529,6 +5655,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Notification on New Reply': 'Notificar novas respostas',
     'Number of comments': 'Número de comentários',
     'OP': 'Autor',
+    'October 2020 – November 2026': 'Outubro de 2020 – novembro de 2026',
     'Off': 'Desativado',
     'Offline Mode': 'Modo offline',
     'Offline mode activated.': 'Modo offline ativado.',
@@ -5623,6 +5750,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Shared from Hacki, an open-source Hacker News client.':
         'Compartilhado pelo Hacki, um cliente de código aberto '
         'para o Hacker News.',
+    'She taught us what unconditional love feels like. We miss '
+            'you, Taro.':
+        'Ela nos ensinou como é sentir o amor incondicional. '
+        'Estamos com saudade de você, Taro.',
     'Shortcut': 'Atalho',
     'Show Dead Comments': 'Mostrar comentários removidos',
     'Show Favicon': 'Mostrar ícone do site',
@@ -5707,6 +5838,14 @@ translationCatalogs = <String, Map<String, String>>{
     'Tap to adjust thread appearance in Settings.':
         'Toque para ajustar a aparência das discussões nas '
         'configurações.',
+    'Taro was my cat. She loved sleeping on our backpacks. '
+            'Sometimes she curled up with her nose tucked into her '
+            'tail. Other times she stretched out on her back as if the '
+            'whole bag belonged to her.':
+        'A Taro era minha gata. Ela adorava dormir em cima das '
+        'nossas mochilas. Às vezes, ela se enroscava toda, com o '
+        'focinho escondido na cauda. Outras vezes, se esticava de '
+        'barriga para cima, como se a mochila inteira fosse dela.',
     'Text': 'Texto',
     'Text Scaling': 'Escala do texto',
     'Text preview on collapsed comment can be turned off in '
@@ -5716,6 +5855,12 @@ translationCatalogs = <String, Map<String, String>>{
     'Text scale factor: {label}': 'Escala do texto: {label}',
     'The cutest cat in the world': 'O gato mais fofo do mundo',
     'Theme': 'Tema',
+    'These are the little moments I want to remember. An '
+            'ordinary day, a backpack on the floor, and Taro fast '
+            'asleep on top of it.':
+        'É desses pequenos momentos que quero me lembrar. Um dia '
+        'qualquer, uma mochila no chão e a Taro dormindo '
+        'profundamente em cima dela.',
     'This will not affect favorites saved in your Hacker News '
             'account.':
         'Isso não afetará os favoritos salvos na sua conta do '
@@ -6274,6 +6419,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Notification on New Reply': '新回复通知',
     'Number of comments': '评论数量',
     'OP': '原作者',
+    'October 2020 – November 2026': '2020年10月 – 2026年11月',
     'Off': '关闭',
     'Offline Mode': '离线模式',
     'Offline mode activated.': '离线模式已开启。',
@@ -6359,6 +6505,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Share as image': '分享为图片',
     'Shared from Hacki, an open-source Hacker News client.':
         '分享自 Hacki，一款开源的 Hacker News 客户端。',
+    'She taught us what unconditional love feels like. We miss '
+            'you, Taro.':
+        '是她让我们体会到了无条件的爱是什么感觉。Taro，我们好想你。',
     'Shortcut': '快捷操作',
     'Show Dead Comments': '显示已失效的评论',
     'Show Favicon': '显示网站图标',
@@ -6422,6 +6571,12 @@ translationCatalogs = <String, Map<String, String>>{
             'thread.\n\nDrag to move the button around.':
         '点击此按钮可前往上一条根评论。\n\n长按可跳至讨论串开头。\n\n拖动可调整按钮位置。',
     'Tap to adjust thread appearance in Settings.': '点击可在设置中调整讨论串外观。',
+    'Taro was my cat. She loved sleeping on our backpacks. '
+            'Sometimes she curled up with her nose tucked into her '
+            'tail. Other times she stretched out on her back as if the '
+            'whole bag belonged to her.':
+        'Taro '
+        '是我养的猫。她最喜欢睡在我们的双肩包上。有时，她会蜷成一团，把鼻尖埋进尾巴里。有时，她又会仰面躺着，四爪伸得长长的，好像整个包都是她的。',
     'Text': '正文',
     'Text Scaling': '文字缩放',
     'Text preview on collapsed comment can be turned off in '
@@ -6430,6 +6585,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Text scale factor: {label}': '文字缩放比例：{label}',
     'The cutest cat in the world': '世界上最可爱的猫',
     'Theme': '主题',
+    'These are the little moments I want to remember. An '
+            'ordinary day, a backpack on the floor, and Taro fast '
+            'asleep on top of it.':
+        '我想记住的，就是这些小小的瞬间。平平常常的一天，一个放在地上的双肩包，还有在包上睡得正香的 Taro。',
     'This will not affect favorites saved in your Hacker News '
             'account.':
         '这不会影响你在 Hacker News 账号中保存的收藏。',
@@ -6922,6 +7081,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Notification on New Reply': '新回覆通知',
     'Number of comments': '留言數量',
     'OP': '原作者',
+    'October 2020 – November 2026': '2020年10月 – 2026年11月',
     'Off': '關閉',
     'Offline Mode': '離線模式',
     'Offline mode activated.': '離線模式已開啟。',
@@ -7007,6 +7167,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Share as image': '分享為圖片',
     'Shared from Hacki, an open-source Hacker News client.':
         '分享自 Hacki，一款開放原始碼的 Hacker News 用戶端。',
+    'She taught us what unconditional love feels like. We miss '
+            'you, Taro.':
+        '是她讓我們體會到，無條件的愛是什麼感覺。Taro，我們好想妳。',
     'Shortcut': '快捷操作',
     'Show Dead Comments': '顯示已失效的留言',
     'Show Favicon': '顯示網站圖示',
@@ -7070,6 +7233,12 @@ translationCatalogs = <String, Map<String, String>>{
             'thread.\n\nDrag to move the button around.':
         '點選這個按鈕可前往上一則頂層留言。\n\n長按可跳至討論串開頭。\n\n拖曳可調整按鈕的位置。',
     'Tap to adjust thread appearance in Settings.': '點選可在設定中調整討論串外觀。',
+    'Taro was my cat. She loved sleeping on our backpacks. '
+            'Sometimes she curled up with her nose tucked into her '
+            'tail. Other times she stretched out on her back as if the '
+            'whole bag belonged to her.':
+        'Taro '
+        '是我養的貓。她最喜歡睡在我們的後背包上。有時候，她會蜷成一團，把鼻尖埋進尾巴裡。有時候，她又會肚皮朝天，四隻腳伸得長長的，好像整個背包都是她的。',
     'Text': '正文',
     'Text Scaling': '文字縮放',
     'Text preview on collapsed comment can be turned off in '
@@ -7078,6 +7247,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Text scale factor: {label}': '文字縮放比例：{label}',
     'The cutest cat in the world': '世界上最可愛的貓',
     'Theme': '主題',
+    'These are the little moments I want to remember. An '
+            'ordinary day, a backpack on the floor, and Taro fast '
+            'asleep on top of it.':
+        '我想記住的，就是這些小小的片刻。平凡的一天，一個放在地上的後背包，還有在背包上睡得正香的 Taro。',
     'This will not affect favorites saved in your Hacker News '
             'account.':
         '這不會影響你在 Hacker News 帳號中儲存的收藏。',
