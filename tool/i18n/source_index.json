@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "revision": "5eaa5b7e8c8779a9902444a4a78f92776e0c780c",
+  "revision": "ece1577ad246d30a766d63cbf159ad335ae37972",
   "files": {
     "lib/config/constants.dart": [
       "Added to Pins.",
@@ -49,18 +49,24 @@
       "Block this user?",
       "Cancel",
       "Comment flagged!",
+      "Comment vouched!",
       "Do you want to block {author} and hide comments posted by this user?",
       "Do you want to unblock {author} and display comments posted by this user?",
       "Flag this comment posted by {author}?",
       "Flag this comment?",
       "Link to HN",
       "Link to article",
+      "Log in",
       "Removed from favorites.",
       "Share as image",
       "Unblock this user?",
       "User blocked!",
       "User unblocked!",
-      "Yes"
+      "Vouch for this comment?",
+      "Vouch for this dead comment posted by {author} so that it may be restored?",
+      "Yes",
+      "You need more than {karma} karma to vouch.",
+      "You need to log in to vouch."
     ],
     "lib/extensions/widget_extension.dart": [
       "Search HN",
@@ -138,7 +144,8 @@
       "Upvote",
       "View in browser",
       "View in separate thread",
-      "View profile"
+      "View profile",
+      "Vouch"
     ],
     "lib/models/max_offline_stories_count.dart": [
       "All"
@@ -181,6 +188,7 @@
       "Rich Story Tile",
       "Safari Reader",
       "Secondary slide action",
+      "Show Dead Comments",
       "Show Favicon",
       "Show Metadata",
       "Show Preview Image",
@@ -218,6 +226,7 @@
       "preserve collapse state of comments upon leaving a thread.",
       "real dark.",
       "show URL on story tile.",
+      "show dead comments when logged in with showdead turned on in your HN profile.",
       "show divider between story tiles.",
       "show favicon on simple story tile.",
       "show floating buttons on the thread screen to go back or forward between the positions you jumped from.",
@@ -309,6 +318,7 @@
       "by OP",
       "by me",
       "clear",
+      "dead",
       "new",
       "{count, plural, one{{count} result} other{{count} results}}"
     ],
@@ -362,6 +372,7 @@
       "Upvoted",
       "View in browser",
       "View in separate thread",
+      "Vouch",
       "empty"
     ],
     "lib/screens/item/widgets/pin_icon_button.dart": [
@@ -677,6 +688,7 @@
     "lib/screens/widgets/comment_tile.dart": [
       "At level {level}.",
       "OP",
+      "dead",
       "{newCount, plural, =0 {collapsed ({hiddenCount})} other {collapsed ({hiddenCount} + {newCount} new)}}"
     ],
     "lib/screens/widgets/countdown_reminder.dart": [

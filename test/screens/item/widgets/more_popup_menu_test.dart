@@ -188,6 +188,46 @@ void main() {
     expect(find.text('View in separate thread'), findsNothing);
   });
 
+  testWidgets('offers Vouch instead of Flag only for a dead comment', (
+    WidgetTester tester,
+  ) async {
+    await openMenu(tester);
+
+    expect(find.text('Flag'), findsOneWidget);
+    expect(find.text('Vouch'), findsNothing);
+  });
+
+  testWidgets('a dead comment can be vouched for but not voted on', (
+    WidgetTester tester,
+  ) async {
+    MenuAction? result;
+    await openMenu(
+      tester,
+      item: Comment.fromJson(const <String, dynamic>{
+        'id': 2,
+        'by': 'pg',
+        'text': 'A dead comment',
+        'dead': true,
+      }),
+      onResult: (MenuAction? value) => result = value,
+    );
+
+    for (final String label in <String>[
+      'Reply',
+      'Upvote',
+      'Downvote',
+      'Flag',
+    ]) {
+      expect(find.text(label), findsNothing, reason: label);
+    }
+    expect(find.text('Share'), findsOneWidget);
+    expect(find.text('Block'), findsOneWidget);
+
+    await tester.tap(find.text('Vouch'));
+    await tester.pumpAndSettle();
+    expect(result, MenuAction.vouch);
+  });
+
   testWidgets('Cancel remains available when every action is disabled', (
     WidgetTester tester,
   ) async {

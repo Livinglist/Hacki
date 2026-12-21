@@ -17,6 +17,9 @@ import 'package:share_plus/share_plus.dart';
 
 @optionalTypeArgs
 mixin ItemActionMixin<T extends StatefulWidget> on State<T> {
+  /// Hacker News only lets users with more karma than this vouch.
+  static const int _vouchKarmaThreshold = 30;
+
   void showSnackBar({
     required String content,
     VoidCallback? action,
@@ -58,7 +61,7 @@ mixin ItemActionMixin<T extends StatefulWidget> on State<T> {
   }) {
     HapticFeedbackUtils.light();
 
-    if (item.dead || item.deleted) {
+    if (item.deleted || (item.dead && !_isDeadShown(item))) {
       return;
     }
 
@@ -98,6 +101,8 @@ mixin ItemActionMixin<T extends StatefulWidget> on State<T> {
             onShareTapped(item, rect, parent: parent);
           case MenuAction.flag:
             onFlagTapped(item);
+          case MenuAction.vouch:
+            onVouchTapped(item);
           case MenuAction.block:
             onBlockTapped(item, isBlocked: isBlocked);
           case MenuAction.cancel:
@@ -192,6 +197,79 @@ mixin ItemActionMixin<T extends StatefulWidget> on State<T> {
         context.read<AuthBloc>().add(AuthFlag(item: item));
         showSnackBar(content: 'Comment flagged!'.i18n);
         HapticFeedbackUtils.success();
+      }
+    });
+  }
+
+  /// Whether [item] is dead and displayed with its text, which makes it
+  /// actionable again.
+  bool _isDeadShown(Item item) =>
+      item.isDeadWithText &&
+      context.read<PreferenceCubit>().state.isShowDeadEnabled;
+
+  void onVouchTapped(Item item) {
+    final AuthState authState = context.read<AuthBloc>().state;
+
+    if (!authState.isLoggedIn) {
+      showSnackBar(
+        content: 'You need to log in to vouch.'.i18n,
+        persist: false,
+        action: onLoginTapped,
+        label: 'Log in'.i18n,
+      );
+      return;
+    }
+
+    if (authState.user.karma <= _vouchKarmaThreshold) {
+      HapticFeedbackUtils.error();
+      showSnackBar(
+        content: 'You need more than {karma} karma to vouch.'.i18nWith(
+          <String, Object>{'karma': _vouchKarmaThreshold},
+        ),
+      );
+      return;
+    }
+
+    showDialog<bool>(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: Text('Vouch for this comment?'.i18n),
+          content: Text(
+            'Vouch for this dead comment posted by {author} so that it '
+                    'may be restored?'
+                .i18nWith(<String, Object>{'author': item.by}),
+            style: const TextStyle(color: Palette.grey),
+          ),
+          actions: <Widget>[
+            TextButton(
+              onPressed: () => context.pop(false),
+              child: Text('Cancel'.i18n),
+            ),
+            TextButton(
+              onPressed: () => context.pop(true),
+              child: Text('Yes'.i18n),
+            ),
+          ],
+        );
+      },
+    ).then((bool? yesTapped) {
+      if (mounted && (yesTapped ?? false)) {
+        context.read<AuthBloc>().add(
+          AuthVouch(
+            item: item,
+            onResult: ({required bool success}) {
+              if (!mounted) return;
+              if (success) {
+                showSnackBar(content: 'Comment vouched!'.i18n);
+                HapticFeedbackUtils.success();
+              } else {
+                showErrorSnackBar();
+                HapticFeedbackUtils.error();
+              }
+            },
+          ),
+        );
       }
     });
   }

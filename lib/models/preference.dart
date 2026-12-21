@@ -84,6 +84,7 @@ abstract final class Preference<T> extends Equatable with SettingsDisplayable {
         const DividerPlaceholder(label: 'Thread'),
         const CompactCollapsedTile(),
         const HighlightNewComments(),
+        const ShowDeadPreference(),
         const PersistCollapseStateAcrossSessions(),
         const PreserveCollapseStateAfterScreenExit(),
         const ReaderModePreference(),
@@ -889,6 +890,33 @@ final class HighlightNewComments extends BooleanPreference {
 
   @override
   String get subtitle => 'highlight new comments since your last visit.'.i18n;
+}
+
+/// Whether or not to show dead comments, like showdead on Hacker News.
+///
+/// Hacker News only publishes the text of dead comments on its website, to
+/// logged in users who turned on showdead in their profile there.
+final class ShowDeadPreference extends BooleanPreference {
+  const ShowDeadPreference({bool? val}) : super(val: val ?? _defaultValue);
+
+  static const bool _defaultValue = false;
+
+  @override
+  ShowDeadPreference copyWith({required bool? val}) {
+    return ShowDeadPreference(val: val);
+  }
+
+  @override
+  String get key => 'showDead';
+
+  @override
+  String get title => 'Show Dead Comments'.i18n;
+
+  @override
+  String get subtitle =>
+      'show dead comments when logged in with showdead turned on in '
+              'your HN profile.'
+          .i18n;
 }
 
 /// Whether or not to use Custom Tabs for launching URLs.

@@ -34,11 +34,22 @@ class CacheInterceptor extends Interceptor with Loggable {
 
   final Duration _maxStale;
 
+  /// A page requested with the user's session is personal to that user, and
+  /// the cache is keyed by URL alone, so such a request must neither be
+  /// answered from the cache nor stored for an anonymous request to find.
+  static bool _hasSession(RequestOptions options) => options.headers.keys.any(
+    (String key) => key.toLowerCase() == HttpHeaders.cookieHeader,
+  );
+
   @override
   Future<void> onRequest(
     RequestOptions options,
     RequestInterceptorHandler handler,
   ) async {
+    if (_hasSession(options)) {
+      return handler.next(options);
+    }
+
     final String key = options.uri.toString();
     final CachedResponse<dynamic>? cachedResponse = _cache[key];
     final bool isCacheValid =
@@ -65,7 +76,8 @@ url: $key''');
   ) async {
     final String key = response.requestOptions.uri.toString();
 
-    if (response.statusCode == HttpStatus.ok) {
+    if (response.statusCode == HttpStatus.ok &&
+        !_hasSession(response.requestOptions)) {
       final CachedResponse<dynamic> cachedResponse =
           CachedResponse<dynamic>.fromResponse(response);
       _cache[key] = cachedResponse;

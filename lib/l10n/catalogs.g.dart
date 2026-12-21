@@ -51,6 +51,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Comment flagged!': 'Kommentar gemeldet!',
     'Comment submitted! {face}': 'Kommentar veröffentlicht! {face}',
     'Comment updated! {face}': 'Kommentar aktualisiert! {face}',
+    'Comment vouched!': 'Für Kommentar gebürgt!',
     'Confirm': 'Bestätigen',
     'Connections now go through {address}, except for web '
             "views, which can't use a proxy on this device.":
@@ -373,6 +374,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Shared from Hacki, an open-source Hacker News client.':
         'Geteilt mit Hacki, einem quelloffenen Hacker News-Client.',
     'Shortcut': 'Kurzbefehl',
+    'Show Dead Comments': 'Gesperrte Kommentare anzeigen',
     'Show Favicon': 'Favicon anzeigen',
     'Show Metadata': 'Metadaten anzeigen',
     'Show Parent Story': 'Übergeordneten Artikel anzeigen',
@@ -523,6 +525,12 @@ translationCatalogs = <String, Map<String, String>>{
     'View thread': 'Thread anzeigen',
     'Vote canceled.': 'Stimme zurückgenommen.',
     'Vote submitted.': 'Stimme abgegeben.',
+    'Vouch': 'Bürgen',
+    'Vouch for this comment?': 'Für diesen Kommentar bürgen?',
+    'Vouch for this dead comment posted by {author} so that it '
+            'may be restored?':
+        'Für diesen gesperrten Kommentar von {author} bürgen, '
+        'damit er wiederhergestellt werden kann?',
     'Web': 'Web',
     'Web View Bottom Sheet': 'Webansicht am unteren Rand',
     'Web page not available.': 'Webseite nicht verfügbar.',
@@ -560,7 +568,10 @@ translationCatalogs = <String, Map<String, String>>{
         'Karma hast.',
     "You don't have any favorite item.": 'Du hast noch keine Favoriten.',
     'You have a new reply! {face}': 'Du hast eine neue Antwort! {face}',
+    'You need more than {karma} karma to vouch.':
+        'Du brauchst mehr als {karma} Karma, um zu bürgen.',
     'You need to log in first.': 'Du musst dich zuerst anmelden.',
+    'You need to log in to vouch.': 'Du musst dich anmelden, um zu bürgen.',
     'Your existing settings will be wiped out.':
         'Deine bisherigen Einstellungen werden gelöscht.',
     'Your favorite stories will show up here.\nThey will be '
@@ -658,6 +669,10 @@ translationCatalogs = <String, Map<String, String>>{
     'scrolling past or tapping': 'Vorbeiscrollen oder Tippen',
     'send': 'senden',
     'show URL on story tile.': 'URL auf der Artikelkachel anzeigen.',
+    'show dead comments when logged in with showdead turned on '
+            'in your HN profile.':
+        'Gesperrte Kommentare anzeigen, wenn du angemeldet bist '
+        'und showdead in deinem HN-Profil aktiviert ist.',
     'show divider between story tiles.':
         'Trennlinien zwischen Artikelkacheln anzeigen.',
     'show favicon on simple story tile.':
@@ -827,6 +842,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Comment flagged!': 'Comment flagged!',
     'Comment submitted! {face}': 'Comment submitted! {face}',
     'Comment updated! {face}': 'Comment updated! {face}',
+    'Comment vouched!': 'Comment vouched!',
     'Confirm': 'Confirm',
     'Connections now go through {address}, except for web '
             "views, which can't use a proxy on this device.":
@@ -1134,6 +1150,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Shared from Hacki, an open-source Hacker News client.':
         'Shared from Hacki, an open-source Hacker News client.',
     'Shortcut': 'Shortcut',
+    'Show Dead Comments': 'Show Dead Comments',
     'Show Favicon': 'Show Favicon',
     'Show Metadata': 'Show Metadata',
     'Show Parent Story': 'Show Parent Story',
@@ -1271,6 +1288,12 @@ translationCatalogs = <String, Map<String, String>>{
     'View thread': 'View thread',
     'Vote canceled.': 'Vote canceled.',
     'Vote submitted.': 'Vote submitted.',
+    'Vouch': 'Vouch',
+    'Vouch for this comment?': 'Vouch for this comment?',
+    'Vouch for this dead comment posted by {author} so that it '
+            'may be restored?':
+        'Vouch for this dead comment posted by {author} so that it '
+        'may be restored?',
     'Web': 'Web',
     'Web View Bottom Sheet': 'Web View Bottom Sheet',
     'Web page not available.': 'Web page not available.',
@@ -1306,7 +1329,10 @@ translationCatalogs = <String, Map<String, String>>{
         "You can't downvote because you are karmaly broke.",
     "You don't have any favorite item.": "You don't have any favorite item.",
     'You have a new reply! {face}': 'You have a new reply! {face}',
+    'You need more than {karma} karma to vouch.':
+        'You need more than {karma} karma to vouch.',
     'You need to log in first.': 'You need to log in first.',
+    'You need to log in to vouch.': 'You need to log in to vouch.',
     'Your existing settings will be wiped out.':
         'Your existing settings will be wiped out.',
     'Your favorite stories will show up here.\nThey will be '
@@ -1397,6 +1423,10 @@ translationCatalogs = <String, Map<String, String>>{
     'scrolling past or tapping': 'scrolling past or tapping',
     'send': 'send',
     'show URL on story tile.': 'show URL on story tile.',
+    'show dead comments when logged in with showdead turned on '
+            'in your HN profile.':
+        'show dead comments when logged in with showdead turned on '
+        'in your HN profile.',
     'show divider between story tiles.': 'show divider between story tiles.',
     'show favicon on simple story tile.': 'show favicon on simple story tile.',
     'show floating buttons on the thread screen to go back or '
@@ -1556,6 +1586,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Comment flagged!': '¡Comentario denunciado!',
     'Comment submitted! {face}': '¡Comentario enviado! {face}',
     'Comment updated! {face}': '¡Comentario actualizado! {face}',
+    'Comment vouched!': '¡Comentario avalado!',
     'Confirm': 'Confirmar',
     'Connections now go through {address}, except for web '
             "views, which can't use a proxy on this device.":
@@ -1870,6 +1901,7 @@ translationCatalogs = <String, Map<String, String>>{
         'Compartido desde Hacki, un cliente de Hacker News de '
         'código abierto.',
     'Shortcut': 'Atajo',
+    'Show Dead Comments': 'Mostrar comentarios inactivos',
     'Show Favicon': 'Mostrar icono del sitio',
     'Show Metadata': 'Mostrar metadatos',
     'Show Parent Story': 'Mostrar historia superior',
@@ -2013,6 +2045,12 @@ translationCatalogs = <String, Map<String, String>>{
     'View thread': 'Ver hilo',
     'Vote canceled.': 'Voto cancelado.',
     'Vote submitted.': 'Voto enviado.',
+    'Vouch': 'Avalar',
+    'Vouch for this comment?': '¿Avalar este comentario?',
+    'Vouch for this dead comment posted by {author} so that it '
+            'may be restored?':
+        '¿Avalar este comentario inactivo de {author} para que '
+        'pueda restaurarse?',
     'Web': 'Web',
     'Web View Bottom Sheet': 'Vista web en panel inferior',
     'Web page not available.': 'Página web no disponible.',
@@ -2047,7 +2085,10 @@ translationCatalogs = <String, Map<String, String>>{
         'No tienes suficiente karma para votar en contra.',
     "You don't have any favorite item.": 'No tienes ningún favorito.',
     'You have a new reply! {face}': '¡Tienes una nueva respuesta! {face}',
+    'You need more than {karma} karma to vouch.':
+        'Necesitas más de {karma} de karma para avalar.',
     'You need to log in first.': 'Primero debes iniciar sesión.',
+    'You need to log in to vouch.': 'Debes iniciar sesión para avalar.',
     'Your existing settings will be wiped out.':
         'Se borrarán tus ajustes actuales.',
     'Your favorite stories will show up here.\nThey will be '
@@ -2144,6 +2185,10 @@ translationCatalogs = <String, Map<String, String>>{
     'scrolling past or tapping': 'pasar al desplazarse o tocar',
     'send': 'enviar',
     'show URL on story tile.': 'Muestra la URL en cada historia.',
+    'show dead comments when logged in with showdead turned on '
+            'in your HN profile.':
+        'Muestra los comentarios inactivos cuando has iniciado '
+        'sesión y showdead está activado en tu perfil de HN.',
     'show divider between story tiles.':
         'Muestra un separador entre las historias.',
     'show favicon on simple story tile.':
@@ -2312,6 +2357,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Comment flagged!': 'Commentaire signalé !',
     'Comment submitted! {face}': 'Commentaire envoyé ! {face}',
     'Comment updated! {face}': 'Commentaire mis à jour ! {face}',
+    'Comment vouched!': 'Commentaire cautionné !',
     'Confirm': 'Confirmer',
     'Connections now go through {address}, except for web '
             "views, which can't use a proxy on this device.":
@@ -2636,6 +2682,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Shared from Hacki, an open-source Hacker News client.':
         'Partagé depuis Hacki, un client Hacker News open source.',
     'Shortcut': 'Raccourci',
+    'Show Dead Comments': 'Afficher les commentaires désactivés',
     'Show Favicon': 'Afficher l’icône du site',
     'Show Metadata': 'Afficher les métadonnées',
     'Show Parent Story': 'Afficher la publication parente',
@@ -2784,6 +2831,12 @@ translationCatalogs = <String, Map<String, String>>{
     'View thread': 'Voir le fil',
     'Vote canceled.': 'Vote annulé.',
     'Vote submitted.': 'Vote envoyé.',
+    'Vouch': 'Cautionner',
+    'Vouch for this comment?': 'Cautionner ce commentaire ?',
+    'Vouch for this dead comment posted by {author} so that it '
+            'may be restored?':
+        'Cautionner ce commentaire désactivé publié par {author} '
+        'afin qu’il puisse être rétabli ?',
     'Web': 'Web',
     'Web View Bottom Sheet': 'Vue web dans un volet inférieur',
     'Web page not available.': 'Page web indisponible.',
@@ -2819,7 +2872,11 @@ translationCatalogs = <String, Map<String, String>>{
         'Vous n’avez pas assez de karma pour voter contre.',
     "You don't have any favorite item.": 'Vous n’avez aucun favori.',
     'You have a new reply! {face}': 'Vous avez une nouvelle réponse ! {face}',
+    'You need more than {karma} karma to vouch.':
+        'Il vous faut plus de {karma} de karma pour cautionner.',
     'You need to log in first.': 'Vous devez d’abord vous connecter.',
+    'You need to log in to vouch.':
+        'Vous devez vous connecter pour cautionner.',
     'Your existing settings will be wiped out.':
         'Vos paramètres actuels seront effacés.',
     'Your favorite stories will show up here.\nThey will be '
@@ -2919,6 +2976,10 @@ translationCatalogs = <String, Map<String, String>>{
     'scrolling past or tapping': 'faisant défiler ou touchant',
     'send': 'envoyer',
     'show URL on story tile.': 'Afficher l’URL de chaque publication.',
+    'show dead comments when logged in with showdead turned on '
+            'in your HN profile.':
+        'Afficher les commentaires désactivés lorsque vous êtes '
+        'connecté et que showdead est activé dans votre profil HN.',
     'show divider between story tiles.':
         'Afficher un séparateur entre les publications.',
     'show favicon on simple story tile.':
@@ -3091,6 +3152,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Comment flagged!': 'टिप्पणी की रिपोर्ट हो गई!',
     'Comment submitted! {face}': 'टिप्पणी भेजी गई! {face}',
     'Comment updated! {face}': 'टिप्पणी अपडेट हुई! {face}',
+    'Comment vouched!': 'टिप्पणी का समर्थन हो गया!',
     'Confirm': 'पुष्टि करें',
     'Connections now go through {address}, except for web '
             "views, which can't use a proxy on this device.":
@@ -3399,6 +3461,7 @@ translationCatalogs = <String, Map<String, String>>{
         'Hacki से साझा किया गया, जो एक ओपन सोर्स Hacker News '
         'क्लाइंट है।',
     'Shortcut': 'शॉर्टकट',
+    'Show Dead Comments': 'निष्क्रिय टिप्पणियाँ दिखाएँ',
     'Show Favicon': 'फ़ेविकॉन दिखाएँ',
     'Show Metadata': 'अतिरिक्त जानकारी दिखाएँ',
     'Show Parent Story': 'मूल लेख दिखाएँ',
@@ -3538,6 +3601,12 @@ translationCatalogs = <String, Map<String, String>>{
     'View thread': 'चर्चा देखें',
     'Vote canceled.': 'वोट रद्द किया गया।',
     'Vote submitted.': 'वोट भेजा गया।',
+    'Vouch': 'समर्थन करें',
+    'Vouch for this comment?': 'इस टिप्पणी का समर्थन करें?',
+    'Vouch for this dead comment posted by {author} so that it '
+            'may be restored?':
+        '{author} की इस निष्क्रिय टिप्पणी का समर्थन करें ताकि इसे '
+        'बहाल किया जा सके?',
     'Web': 'वेब',
     'Web View Bottom Sheet': 'नीचे खिसकने वाला वेब व्यू',
     'Web page not available.': 'वेब पेज उपलब्ध नहीं है।',
@@ -3573,7 +3642,11 @@ translationCatalogs = <String, Map<String, String>>{
         'सकते।',
     "You don't have any favorite item.": 'आपके पास कोई पसंदीदा पोस्ट नहीं है।',
     'You have a new reply! {face}': 'आपको नया जवाब मिला है! {face}',
+    'You need more than {karma} karma to vouch.':
+        'समर्थन करने के लिए आपके पास {karma} से ज़्यादा कर्मा होना '
+        'चाहिए।',
     'You need to log in first.': 'पहले लॉग इन करें।',
+    'You need to log in to vouch.': 'समर्थन करने के लिए आपको लॉग इन करना होगा।',
     'Your existing settings will be wiped out.':
         'आपकी मौजूदा सेटिंग्स मिट जाएँगी।',
     'Your favorite stories will show up here.\nThey will be '
@@ -3663,6 +3736,10 @@ translationCatalogs = <String, Map<String, String>>{
     'scrolling past or tapping': 'आगे स्क्रॉल या टैप करने पर',
     'send': 'भेजें',
     'show URL on story tile.': 'लेख की टाइल पर URL दिखाएँ।',
+    'show dead comments when logged in with showdead turned on '
+            'in your HN profile.':
+        'लॉग इन होने और अपनी HN प्रोफ़ाइल में showdead चालू होने '
+        'पर निष्क्रिय टिप्पणियाँ दिखाएँ।',
     'show divider between story tiles.': 'लेख की टाइलों के बीच विभाजक दिखाएँ।',
     'show favicon on simple story tile.':
         'साधारण लेख टाइल पर वेबसाइट का चिह्न दिखाएँ।',
@@ -3825,6 +3902,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Comment flagged!': 'コメントを通報しました！',
     'Comment submitted! {face}': 'コメントを投稿しました！{face}',
     'Comment updated! {face}': 'コメントを更新しました！{face}',
+    'Comment vouched!': 'コメントを保証しました！',
     'Confirm': '確認',
     'Connections now go through {address}, except for web '
             "views, which can't use a proxy on this device.":
@@ -4108,6 +4186,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Shared from Hacki, an open-source Hacker News client.':
         'オープンソースの Hacker News クライアント、Hacki から共有。',
     'Shortcut': 'ショートカット',
+    'Show Dead Comments': '無効なコメントを表示',
     'Show Favicon': 'サイトアイコンを表示',
     'Show Metadata': 'メタデータを表示',
     'Show Parent Story': '親の記事を表示',
@@ -4228,6 +4307,11 @@ translationCatalogs = <String, Map<String, String>>{
     'View thread': 'スレッドを表示',
     'Vote canceled.': '投票を取り消しました。',
     'Vote submitted.': '投票しました。',
+    'Vouch': '保証',
+    'Vouch for this comment?': 'このコメントを保証しますか？',
+    'Vouch for this dead comment posted by {author} so that it '
+            'may be restored?':
+        '{author} のこの無効なコメントが復元されるよう保証しますか？',
     'Web': 'Web',
     'Web View Bottom Sheet': 'Web ビューのボトムシート',
     'Web page not available.': 'Web ページを表示できません。',
@@ -4257,7 +4341,10 @@ translationCatalogs = <String, Map<String, String>>{
         'カルマが足りないため低評価を付けられません。',
     "You don't have any favorite item.": 'お気に入りの項目はありません。',
     'You have a new reply! {face}': '新しい返信があります！{face}',
+    'You need more than {karma} karma to vouch.':
+        '保証するには {karma} を超えるカルマが必要です。',
     'You need to log in first.': '先にログインしてください。',
+    'You need to log in to vouch.': '保証するにはログインが必要です。',
     'Your existing settings will be wiped out.': '現在の設定は消去されます。',
     'Your favorite stories will show up here.\nThey will be '
             'synced to your Hacker News account if you are logged in.':
@@ -4339,6 +4426,9 @@ translationCatalogs = <String, Map<String, String>>{
     'scrolling past or tapping': 'スクロールで通過またはタップ',
     'send': '送信',
     'show URL on story tile.': '記事タイルに URL を表示します。',
+    'show dead comments when logged in with showdead turned on '
+            'in your HN profile.':
+        'ログイン中で、HN のプロフィールで showdead が有効な場合に、無効なコメントを表示します。',
     'show divider between story tiles.': '記事タイルの間に区切り線を表示します。',
     'show favicon on simple story tile.': 'シンプルな記事タイルにサイトアイコンを表示します。',
     'show floating buttons on the thread screen to go back or '
@@ -4480,6 +4570,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Comment flagged!': '댓글을 신고했습니다!',
     'Comment submitted! {face}': '댓글을 등록했습니다! {face}',
     'Comment updated! {face}': '댓글을 수정했습니다! {face}',
+    'Comment vouched!': '댓글을 보증했습니다!',
     'Confirm': '확인',
     'Connections now go through {address}, except for web '
             "views, which can't use a proxy on this device.":
@@ -4764,6 +4855,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Shared from Hacki, an open-source Hacker News client.':
         '오픈 소스 Hacker News 클라이언트 Hacki에서 공유했습니다.',
     'Shortcut': '바로가기',
+    'Show Dead Comments': '비활성 댓글 표시',
     'Show Favicon': '파비콘 표시',
     'Show Metadata': '메타데이터 표시',
     'Show Parent Story': '상위 게시글 표시',
@@ -4888,6 +4980,11 @@ translationCatalogs = <String, Map<String, String>>{
     'View thread': '스레드 보기',
     'Vote canceled.': '투표를 취소했습니다.',
     'Vote submitted.': '투표했습니다.',
+    'Vouch': '보증',
+    'Vouch for this comment?': '이 댓글을 보증할까요?',
+    'Vouch for this dead comment posted by {author} so that it '
+            'may be restored?':
+        '{author} 님이 작성한 이 비활성 댓글이 복원될 수 있도록 보증할까요?',
     'Web': '웹',
     'Web View Bottom Sheet': '웹 보기 하단 시트',
     'Web page not available.': '웹 페이지를 사용할 수 없습니다.',
@@ -4918,7 +5015,10 @@ translationCatalogs = <String, Map<String, String>>{
         '카르마가 부족하여 비추천할 수 없습니다.',
     "You don't have any favorite item.": '즐겨찾기에 추가한 항목이 없습니다.',
     'You have a new reply! {face}': '새 답글이 있습니다! {face}',
+    'You need more than {karma} karma to vouch.':
+        '보증하려면 카르마가 {karma}보다 많아야 합니다.',
     'You need to log in first.': '먼저 로그인해 주세요.',
+    'You need to log in to vouch.': '보증하려면 로그인해야 합니다.',
     'Your existing settings will be wiped out.': '현재 설정이 모두 초기화됩니다.',
     'Your favorite stories will show up here.\nThey will be '
             'synced to your Hacker News account if you are logged in.':
@@ -5001,6 +5101,9 @@ translationCatalogs = <String, Map<String, String>>{
     'scrolling past or tapping': '스크롤하여 지나가거나 탭할 때',
     'send': '보내기',
     'show URL on story tile.': '게시글 타일에 URL을 표시합니다.',
+    'show dead comments when logged in with showdead turned on '
+            'in your HN profile.':
+        '로그인한 상태에서 HN 프로필의 showdead가 켜져 있으면 비활성 댓글을 표시합니다.',
     'show divider between story tiles.': '게시글 타일 사이에 구분선을 표시합니다.',
     'show favicon on simple story tile.': '기본 게시글 타일에 파비콘을 표시합니다.',
     'show floating buttons on the thread screen to go back or '
@@ -5143,6 +5246,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Comment flagged!': 'Comentário denunciado!',
     'Comment submitted! {face}': 'Comentário enviado! {face}',
     'Comment updated! {face}': 'Comentário atualizado! {face}',
+    'Comment vouched!': 'Comentário endossado!',
     'Confirm': 'Confirmar',
     'Connections now go through {address}, except for web '
             "views, which can't use a proxy on this device.":
@@ -5463,6 +5567,7 @@ translationCatalogs = <String, Map<String, String>>{
         'Compartilhado pelo Hacki, um cliente de código aberto '
         'para o Hacker News.',
     'Shortcut': 'Atalho',
+    'Show Dead Comments': 'Mostrar comentários removidos',
     'Show Favicon': 'Mostrar ícone do site',
     'Show Metadata': 'Mostrar metadados',
     'Show Parent Story': 'Mostrar publicação original',
@@ -5607,6 +5712,12 @@ translationCatalogs = <String, Map<String, String>>{
     'View thread': 'Ver discussão',
     'Vote canceled.': 'Voto cancelado.',
     'Vote submitted.': 'Voto enviado.',
+    'Vouch': 'Endossar',
+    'Vouch for this comment?': 'Endossar este comentário?',
+    'Vouch for this dead comment posted by {author} so that it '
+            'may be restored?':
+        'Endossar este comentário removido de {author} para que '
+        'ele possa ser restaurado?',
     'Web': 'Web',
     'Web View Bottom Sheet': 'Painel inferior de navegação',
     'Web page not available.': 'Página da web indisponível.',
@@ -5643,7 +5754,10 @@ translationCatalogs = <String, Map<String, String>>{
         'Você não tem karma suficiente para votar contra.',
     "You don't have any favorite item.": 'Você não tem nenhum item favorito.',
     'You have a new reply! {face}': 'Você recebeu uma nova resposta! {face}',
+    'You need more than {karma} karma to vouch.':
+        'Você precisa de mais de {karma} de karma para endossar.',
     'You need to log in first.': 'Você precisa entrar na sua conta primeiro.',
+    'You need to log in to vouch.': 'Você precisa entrar para endossar.',
     'Your existing settings will be wiped out.':
         'Suas configurações atuais serão apagadas.',
     'Your favorite stories will show up here.\nThey will be '
@@ -5741,6 +5855,10 @@ translationCatalogs = <String, Map<String, String>>{
     'scrolling past or tapping': 'passar pela publicação ou tocar',
     'send': 'enviar',
     'show URL on story tile.': 'mostrar a URL no cartão da publicação.',
+    'show dead comments when logged in with showdead turned on '
+            'in your HN profile.':
+        'mostrar comentários removidos quando você está conectado '
+        'e o showdead está ativado no seu perfil do HN.',
     'show divider between story tiles.':
         'mostrar um divisor entre os cartões de publicações.',
     'show favicon on simple story tile.':
@@ -5905,6 +6023,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Comment flagged!': '评论已举报！',
     'Comment submitted! {face}': '评论已提交！{face}',
     'Comment updated! {face}': '评论已更新！{face}',
+    'Comment vouched!': '已为评论担保！',
     'Confirm': '确认',
     'Connections now go through {address}, except for web '
             "views, which can't use a proxy on this device.":
@@ -6179,6 +6298,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Shared from Hacki, an open-source Hacker News client.':
         '分享自 Hacki，一款开源的 Hacker News 客户端。',
     'Shortcut': '快捷操作',
+    'Show Dead Comments': '显示已失效的评论',
     'Show Favicon': '显示网站图标',
     'Show Metadata': '显示附加信息',
     'Show Parent Story': '显示上级文章',
@@ -6293,6 +6413,11 @@ translationCatalogs = <String, Map<String, String>>{
     'View thread': '查看讨论串',
     'Vote canceled.': '投票已取消。',
     'Vote submitted.': '投票已提交。',
+    'Vouch': '担保',
+    'Vouch for this comment?': '为此评论担保？',
+    'Vouch for this dead comment posted by {author} so that it '
+            'may be restored?':
+        '为 {author} 发布的这条已失效评论担保，以便将其恢复？',
     'Web': '网页',
     'Web View Bottom Sheet': '底部网页面板',
     'Web page not available.': '网页不可用。',
@@ -6321,7 +6446,9 @@ translationCatalogs = <String, Map<String, String>>{
     "You can't downvote because you are karmaly broke.": '你的业力不足，无法投反对票。',
     "You don't have any favorite item.": '你还没有收藏任何条目。',
     'You have a new reply! {face}': '你收到了一条新回复！{face}',
+    'You need more than {karma} karma to vouch.': '你需要超过 {karma} 点业力才能担保。',
     'You need to log in first.': '请先登录。',
+    'You need to log in to vouch.': '需要登录才能担保。',
     'Your existing settings will be wiped out.': '现有设置将被清除。',
     'Your favorite stories will show up here.\nThey will be '
             'synced to your Hacker News account if you are logged in.':
@@ -6398,6 +6525,9 @@ translationCatalogs = <String, Map<String, String>>{
     'scrolling past or tapping': '滚动经过或点击',
     'send': '发送',
     'show URL on story tile.': '在文章卡片上显示网址。',
+    'show dead comments when logged in with showdead turned on '
+            'in your HN profile.':
+        '登录并在 HN 个人资料中开启 showdead 后，显示已失效的评论。',
     'show divider between story tiles.': '在文章卡片之间显示分隔线。',
     'show favicon on simple story tile.': '在简洁文章卡片上显示网站图标。',
     'show floating buttons on the thread screen to go back or '
@@ -6536,6 +6666,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Comment flagged!': '留言已檢舉！',
     'Comment submitted! {face}': '留言已送出！{face}',
     'Comment updated! {face}': '留言已更新！{face}',
+    'Comment vouched!': '已為留言擔保！',
     'Confirm': '確認',
     'Connections now go through {address}, except for web '
             "views, which can't use a proxy on this device.":
@@ -6810,6 +6941,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Shared from Hacki, an open-source Hacker News client.':
         '分享自 Hacki，一款開放原始碼的 Hacker News 用戶端。',
     'Shortcut': '快捷操作',
+    'Show Dead Comments': '顯示已失效的留言',
     'Show Favicon': '顯示網站圖示',
     'Show Metadata': '顯示文章資訊',
     'Show Parent Story': '顯示所屬文章',
@@ -6924,6 +7056,11 @@ translationCatalogs = <String, Map<String, String>>{
     'View thread': '檢視討論串',
     'Vote canceled.': '投票已取消。',
     'Vote submitted.': '投票已送出。',
+    'Vouch': '擔保',
+    'Vouch for this comment?': '要為這則留言擔保嗎？',
+    'Vouch for this dead comment posted by {author} so that it '
+            'may be restored?':
+        '要為 {author} 發表的這則已失效留言擔保，讓它得以恢復嗎？',
     'Web': '網頁',
     'Web View Bottom Sheet': '底部網頁面板',
     'Web page not available.': '無法顯示網頁。',
@@ -6953,7 +7090,9 @@ translationCatalogs = <String, Map<String, String>>{
         '你的 karma 點數不足，無法投反對票。',
     "You don't have any favorite item.": '你還沒有收藏任何項目。',
     'You have a new reply! {face}': '你收到了一則新回覆！{face}',
+    'You need more than {karma} karma to vouch.': '你需要超過 {karma} 點 karma 才能擔保。',
     'You need to log in first.': '請先登入。',
+    'You need to log in to vouch.': '需要登入才能擔保。',
     'Your existing settings will be wiped out.': '現有設定將被清除。',
     'Your favorite stories will show up here.\nThey will be '
             'synced to your Hacker News account if you are logged in.':
@@ -7030,6 +7169,9 @@ translationCatalogs = <String, Map<String, String>>{
     'scrolling past or tapping': '捲動經過或點選',
     'send': '傳送',
     'show URL on story tile.': '在文章卡片上顯示網址。',
+    'show dead comments when logged in with showdead turned on '
+            'in your HN profile.':
+        '登入並在 HN 個人檔案中開啟 showdead 後，顯示已失效的留言。',
     'show divider between story tiles.': '在文章卡片之間顯示分隔線。',
     'show favicon on simple story tile.': '在簡潔文章卡片上顯示網站圖示。',
     'show floating buttons on the thread screen to go back or '

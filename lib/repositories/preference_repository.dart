@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -19,6 +20,7 @@ class PreferenceRepository with Loggable {
 
   static const String _usernameKey = 'username';
   static const String _passwordKey = 'password';
+  static const String _sessionKey = 'session';
   static const String _blocklistKey = 'blocklist';
   static const String _filterKeywordsKey = 'filterKeywords';
   static const String _filterDomainsKey = 'filterDomains';
@@ -146,7 +148,38 @@ class PreferenceRepository with Loggable {
   Future<void> removeAuth() async {
     await _secureStorage.delete(key: _usernameKey);
     await _secureStorage.delete(key: _passwordKey);
+    await removeSessionCookie();
   }
+
+  /// The Hacker News session saved for [username], if there is one. It is
+  /// kept next to the password so that the app does not have to log in again
+  /// on every launch.
+  Future<String?> sessionCookie({required String username}) async {
+    final String? saved = await _secureStorage.read(key: _sessionKey);
+    if (saved == null) return null;
+
+    try {
+      final Object? session = jsonDecode(saved);
+      if (session is Map<String, dynamic> && session['username'] == username) {
+        final Object? cookie = session['cookie'];
+        if (cookie is String && cookie.isNotEmpty) return cookie;
+      }
+    } on FormatException {
+      // Treated as no session.
+    }
+    return null;
+  }
+
+  Future<void> setSessionCookie({
+    required String username,
+    required String cookie,
+  }) => _secureStorage.write(
+    key: _sessionKey,
+    value: jsonEncode(<String, String>{'username': username, 'cookie': cookie}),
+    aOptions: AndroidOptions.defaultOptions,
+  );
+
+  Future<void> removeSessionCookie() => _secureStorage.delete(key: _sessionKey);
 
   //#region fav
 

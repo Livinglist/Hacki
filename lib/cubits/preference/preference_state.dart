@@ -130,6 +130,8 @@ class PreferenceState extends Equatable {
 
   bool get shouldHighlightNewComments => _isOn<HighlightNewComments>();
 
+  bool get isShowDeadEnabled => _isOn<ShowDeadPreference>();
+
   bool get shouldPreserveCollapseStateAfterScreenExit =>
       _isOn<PreserveCollapseStateAfterScreenExit>();
 
