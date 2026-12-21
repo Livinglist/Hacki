@@ -8,16 +8,7 @@ void main() {
   late int taps;
   late int toggles;
 
-  Future<void> pumpAbout(
-    WidgetTester tester,
-    String subtitle, {
-    List<String> photos = const <String>[
-      Constants.hackiIconPath,
-      Constants.hackerNewsLogoPath,
-      Constants.commentTileLeftSlidePath,
-      Constants.commentTileRightSlidePath,
-    ],
-  }) async {
+  Future<void> pumpAbout(WidgetTester tester, String subtitle) async {
     taps = 0;
     toggles = 0;
     await tester.pumpWidget(
@@ -25,7 +16,6 @@ void main() {
         home: Scaffold(
           body: AboutHackiListTile(
             subtitle: subtitle,
-            photos: Future<List<String>>.value(photos),
             onTap: () => taps++,
             onToggleDevMode: () => toggles++,
           ),
@@ -34,17 +24,6 @@ void main() {
     );
     await tester.pumpAndSettle();
   }
-
-  testWidgets('an empty gallery never advertises a long press', (
-    WidgetTester tester,
-  ) async {
-    await pumpAbout(tester, Constants.catGalleryHint, photos: const <String>[]);
-    expect(find.text(Constants.catGalleryHint), findsNothing);
-    await tester.longPress(find.text('About'));
-    await tester.pumpAndSettle();
-    expect(toggles, 1);
-    expect(find.byType(CatGalleryScreen), findsNothing);
-  });
 
   testWidgets('other About phrases keep the developer mode shortcut', (
     WidgetTester tester,
@@ -97,6 +76,22 @@ void main() {
           .widgetList<Image>(photos)
           .map((Image image) => image.image)
           .toList();
+      await tester.runAsync(() async {
+        for (final ImageProvider image in images.toSet()) {
+          await precacheImage(
+            image,
+            tester.element(find.byType(CatGalleryScreen)),
+            onError: (Object error, StackTrace? stack) => fail('$error'),
+          );
+        }
+      });
+      await tester.pumpAndSettle();
+      expect(
+        tester
+            .widgetList<RawImage>(find.byType(RawImage))
+            .every((RawImage image) => image.image != null),
+        isTrue,
+      );
       for (int i = 0; i < 4; i++) {
         expect(images.skip(i * 4).take(4).toSet(), hasLength(4));
         expect(<ImageProvider>{

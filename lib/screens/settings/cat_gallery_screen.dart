@@ -1,18 +1,28 @@
+import 'package:hacki/config/constants.dart';
+import 'package:hacki/l10n/l10n.dart';
 import 'package:hacki/styles/styles.dart';
 import 'package:material_ui/material_ui.dart';
 
 class CatGalleryScreen extends StatelessWidget {
-  const CatGalleryScreen({required this.photos, super.key});
+  const CatGalleryScreen({super.key});
 
   static const int _side = 4;
-  final List<String> photos;
 
   @override
   Widget build(BuildContext context) {
+    final double width = MediaQuery.sizeOf(context).shortestSide / _side;
+    final int tileWidth = (width * MediaQuery.devicePixelRatioOf(context))
+        .ceil();
+    final List<String> descriptions = <String>[
+      'Cat lying belly up on a black backpack'.i18n,
+      'Cat curled up asleep on a black backpack'.i18n,
+      'Cat sitting on a yellow bag in a cubby'.i18n,
+      'Cat resting on a brown bag'.i18n,
+    ];
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Theme.of(context).canvasColor,
-        title: const Text('The cutest cat in the world'),
+        title: Text('The cutest cat in the world'.i18n),
       ),
       body: SafeArea(
         child: Center(
@@ -30,11 +40,12 @@ class CatGalleryScreen extends StatelessWidget {
               itemBuilder: (BuildContext context, int index) {
                 final int row = index ~/ _side;
                 final int column = index % _side;
-                final int photo = (row + column) % photos.length;
+                final int photo = (row + column) % _side;
                 return Image.asset(
-                  photos[photo],
+                  Constants.galleryTiles[photo],
+                  cacheWidth: tileWidth,
                   fit: BoxFit.cover,
-                  semanticLabel: 'Cat photo ${photo + 1} of ${photos.length}',
+                  semanticLabel: descriptions[photo],
                 );
               },
             ),
