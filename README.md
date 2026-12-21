@@ -23,6 +23,7 @@ A [Hacker News](https://news.ycombinator.com/) client built with Flutter.
 - [x] [Favorites sync](#login-reply-notification-favorites-sync-and-more)
 - [x] [Hacker News Search](#hacker-news-search)
 - [x] [In-thread search](#in-thread-local-and-global-search)
+- [x] On-device translation
 - [x] [Ancestor lookup](#ancestor-lookup) so you don't have to scroll back up to regain context
 - [x] [In-thread notification for new comments](#new-comments-notification-and-lookup) since your last visit
 - [x] [In-app notification for new replies](#login-reply-notification-favorites-sync-and-more) to your comments or stories
@@ -33,6 +34,7 @@ A [Hacker News](https://news.ycombinator.com/) client built with Flutter.
 - [x] Open Hacker News link in Hacki via system share dialog
 - [x] [Share story or comment as image](#share-story-or-comment-as-image)
 - [x] [Reply](#reply-to-comment-or-story), vote, filter, block
+- [x] View and vouch for dead comments
 - [x] [Polls](#polls)
 - [x] [True dark mode](#true-dark-mode)
 - [x] [Tablet support](#tablet-support)
