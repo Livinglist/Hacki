@@ -37,7 +37,7 @@ void main() {
     expect(find.byType(CatGalleryScreen), findsNothing);
   });
 
-  testWidgets('only a long press on the cat hint opens the 4x4 gallery', (
+  testWidgets('only a long press on the cat hint opens the 2x2 gallery', (
     WidgetTester tester,
   ) async {
     await pumpAbout(tester, Constants.catGalleryHint);
@@ -64,20 +64,21 @@ void main() {
       tester.view.physicalSize = size;
       await tester.pumpAndSettle();
       final Finder photos = find.byType(Image);
-      expect(photos, findsNWidgets(16));
+      expect(photos, findsNWidgets(4));
       final List<Offset> centers = List<Offset>.generate(
-        16,
+        4,
         (int i) => tester.getCenter(photos.at(i)),
       );
-      expect(centers.map((Offset p) => p.dx).toSet(), hasLength(4));
-      expect(centers.map((Offset p) => p.dy).toSet(), hasLength(4));
+      expect(centers.map((Offset p) => p.dx).toSet(), hasLength(2));
+      expect(centers.map((Offset p) => p.dy).toSet(), hasLength(2));
       expect(centers.every(size.contains), isTrue);
-      final List<ImageProvider> images = tester
+      final Set<ImageProvider> images = tester
           .widgetList<Image>(photos)
           .map((Image image) => image.image)
-          .toList();
+          .toSet();
+      expect(images, hasLength(4));
       await tester.runAsync(() async {
-        for (final ImageProvider image in images.toSet()) {
+        for (final ImageProvider image in images) {
           await precacheImage(
             image,
             tester.element(find.byType(CatGalleryScreen)),
@@ -92,12 +93,6 @@ void main() {
             .every((RawImage image) => image.image != null),
         isTrue,
       );
-      for (int i = 0; i < 4; i++) {
-        expect(images.skip(i * 4).take(4).toSet(), hasLength(4));
-        expect(<ImageProvider>{
-          for (int row = 0; row < 4; row++) images[row * 4 + i],
-        }, hasLength(4));
-      }
     }
 
     await tester.pageBack();

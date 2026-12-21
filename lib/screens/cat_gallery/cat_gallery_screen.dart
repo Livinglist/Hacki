@@ -6,7 +6,7 @@ import 'package:material_ui/material_ui.dart';
 class CatGalleryScreen extends StatelessWidget {
   const CatGalleryScreen({super.key});
 
-  static const int _side = 4;
+  static const int _side = 2;
 
   static void open(BuildContext context) {
     Navigator.of(context).push<void>(
@@ -42,18 +42,13 @@ class CatGalleryScreen extends StatelessWidget {
                 mainAxisSpacing: Dimens.pt4,
                 crossAxisSpacing: Dimens.pt4,
               ),
-              itemCount: _side * _side,
-              itemBuilder: (BuildContext context, int index) {
-                final int row = index ~/ _side;
-                final int column = index % _side;
-                final int photo = (row + column) % _side;
-                return Image.asset(
-                  Constants.galleryTiles[photo],
-                  cacheWidth: tileWidth,
-                  fit: BoxFit.cover,
-                  semanticLabel: descriptions[photo],
-                );
-              },
+              itemCount: Constants.galleryTiles.length,
+              itemBuilder: (BuildContext context, int index) => Image.asset(
+                Constants.galleryTiles[index],
+                cacheWidth: tileWidth,
+                fit: BoxFit.cover,
+                semanticLabel: descriptions[index],
+              ),
             ),
           ),
         ),
