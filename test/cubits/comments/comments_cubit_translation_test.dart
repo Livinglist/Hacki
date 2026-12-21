@@ -1295,6 +1295,25 @@ void main() {
     },
   );
 
+  test('dead comments translate only while they are shown', () async {
+    final List<Comment> comments = <Comment>[
+      _comment(1, text: 'What the author wrote', dead: true),
+      _comment(2, text: '[dead]', dead: true),
+    ];
+    load(build(), comments);
+    await Future<void>.delayed(const Duration(milliseconds: 50));
+    expect(service.requests, isEmpty);
+
+    preferences = preferences.copyWithPreference(
+      const ShowDeadPreference(val: true),
+    );
+    load(build(), comments);
+    await _waitFor(() => service.requests.isNotEmpty);
+    await Future<void>.delayed(const Duration(milliseconds: 50));
+    expect(service.requests.map((_Request r) => r.id), <int>[1]);
+    expect(service.requests.single.source, 'What the author wrote');
+  });
+
   for (final bool collapsedParent in <bool>[true, false]) {
     test(
       'new replies under a ${collapsedParent ? 'collapsed' : 'hidden'} parent '

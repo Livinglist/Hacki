@@ -389,10 +389,16 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
       _translationCubit.state.enabled &&
       _translationCubit.state.targetLanguage != null;
 
+  /// A dead comment is only translated when it is displayed, which takes its
+  /// text and the Show Dead Comments setting.
+  bool _isDeadConcealed(Item item) =>
+      item.dead &&
+      !(item.isDeadWithText && _preferenceCubit.state.isShowDeadEnabled);
+
   bool _isTranslationEligible(Item item) =>
       (item is! Comment || !item.isPending) &&
       !item.deleted &&
-      !item.dead &&
+      !_isDeadConcealed(item) &&
       item.text.trim().isNotEmpty &&
       item.text.isValidCommentText &&
       !(_blocklistCubit?.state.blocklist.contains(item.by) ?? false);
