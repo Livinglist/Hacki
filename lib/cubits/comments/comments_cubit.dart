@@ -2128,6 +2128,7 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
     String query, {
     String author = '',
     bool isNewSelected = false,
+    bool isDeadSelected = false,
   }) {
     if (!isClosed && !_isTranslationClosing) {
       _rebuildSearchResults(
@@ -2135,6 +2136,7 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
           inThreadSearchQuery: query,
           inThreadSearchAuthor: author,
           isNewInSearchSelected: isNewSelected,
+          isDeadInSearchSelected: isDeadSelected,
         ),
       );
     }
@@ -2153,12 +2155,23 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
     }
   }
 
+  /// The dead filter is only offered, and so only applies, while dead
+  /// comments are shown.
+  bool _isDeadFilterOn(CommentsState search) =>
+      search.isDeadInSearchSelected && _preferenceCubit.state.isShowDeadEnabled;
+
   bool _matchesSearch(Comment comment, CommentsState search) {
     if (search.isNewInSearchSelected && !comment.isNew) return false;
+    final bool isDeadFilterOn = _isDeadFilterOn(search);
+    if (isDeadFilterOn && !comment.dead) return false;
     final String author = search.inThreadSearchAuthor;
     if (author.isNotEmpty && comment.by != author) return false;
     final String query = search.inThreadSearchQuery.toLowerCase();
-    if (query.isEmpty) return author.isNotEmpty || search.isNewInSearchSelected;
+    if (query.isEmpty) {
+      return author.isNotEmpty ||
+          search.isNewInSearchSelected ||
+          isDeadFilterOn;
+    }
     if (author.isEmpty && comment.by.toLowerCase().contains(query)) return true;
     final String text =
         _translationCubit?.state.translationFor(
@@ -2174,7 +2187,8 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
     final bool active =
         search.inThreadSearchQuery.isNotEmpty ||
         search.inThreadSearchAuthor.isNotEmpty ||
-        search.isNewInSearchSelected;
+        search.isNewInSearchSelected ||
+        _isDeadFilterOn(search);
     _searchOrder = active ? <int, int>{} : null;
     if (active) {
       for (final (int index, Comment comment) in search.comments.indexed) {
@@ -2273,6 +2287,7 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
         inThreadSearchQuery: '',
         inThreadSearchAuthor: '',
         isNewInSearchSelected: false,
+        isDeadInSearchSelected: false,
         inThreadSearchStatus: Status.idle,
       ),
     );

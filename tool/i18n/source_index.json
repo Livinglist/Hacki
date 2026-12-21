@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "revision": "10b691c9c5d63836b5ed6c12c13f991a5459171e",
+  "revision": "ff6ae1dabdcc447285cbf6f30a2987303c9663b9",
   "files": {
     "lib/config/constants.dart": [
       "Added to Pins.",
@@ -318,6 +318,7 @@
       "by OP",
       "by me",
       "clear",
+      "dead",
       "new",
       "{count, plural, one{{count} result} other{{count} results}}"
     ],
