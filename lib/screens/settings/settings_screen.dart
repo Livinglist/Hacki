@@ -537,11 +537,10 @@ class _SettingsViewState extends State<SettingsView>
                   );
                 },
               ),
-              ListTile(
-                title: Text('About'.i18n),
-                subtitle: Text(Constants.magicWord),
+              AboutHackiListTile(
+                subtitle: Constants.magicWord,
                 onTap: showAboutHackiDialog,
-                onLongPress: () {
+                onToggleDevMode: () {
                   context.go(HomeScreen.routeName);
                   final DevMode updatedDevMode = DevMode(
                     val: !preferenceState.isDevModeEnabled,

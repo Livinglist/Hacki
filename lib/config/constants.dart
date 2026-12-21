@@ -57,35 +57,40 @@ abstract class Constants {
 
   static String get tips => tipAt(null);
 
+  static int get tipCount => _itemTips.length;
+
   static String tipAt(int? index) {
-    final List<String> tips = <String>[
-      'Swipe right on story title to vote or share'.i18n,
-      'Long press on story title to copy its article URL'.i18n,
-      'Long press on any link in comment or story to copy'.i18n,
-      'Long press and select text in comment to search on HN'.i18n,
-      'Text preview on collapsed comment can be turned off '
-              'in settings'
-          .i18n,
-      'Use lazy fetching to fetch only the root level '
-              'comments'
-          .i18n,
-      'Turn on True Dark Mode in settings to use black '
-              'background'
-          .i18n,
-      'Download stories in settings to read stories offline'.i18n,
-      'Open any Hacker News links in Hacki via the system '
-              'share menu'
-          .i18n,
-      'Swipe right on a comment and tap the dots icon to '
-              'search for the poster within the thread or across HN'
-          .i18n,
-      'Disabling `Mark Read Stories` in settings will '
-              'clear your existing read history'
-          .i18n,
-      "What's beyond the universe?".i18n,
-    ];
+    final List<String> tips = _itemTips;
     return index == null ? tips.randomlyPicked! : tips[index];
   }
+
+  static List<String> get _itemTips => <String>[
+    'Swipe right on story title to vote or share'.i18n,
+    'Long press on story title to copy its article URL'.i18n,
+    'Long press on any link in comment or story to copy'.i18n,
+    'Long press and select text in comment to search on HN'.i18n,
+    'Text preview on collapsed comment can be turned off '
+            'in settings'
+        .i18n,
+    'Use lazy fetching to fetch only the root level '
+            'comments'
+        .i18n,
+    'Turn on True Dark Mode in settings to use black '
+            'background'
+        .i18n,
+    'Download stories in settings to read stories offline'.i18n,
+    'Open any Hacker News links in Hacki via the system '
+            'share menu'
+        .i18n,
+    'Swipe right on a comment and tap the dots icon to '
+            'search for the poster within the thread or across HN'
+        .i18n,
+    'Disabling `Mark Read Stories` in settings will '
+            'clear your existing read history'
+        .i18n,
+    "What's beyond the universe?".i18n,
+    catGalleryHint,
+  ];
 
   static final String happyFace = <String>[
     '(๑•̀ㅂ•́)و✧',
@@ -108,6 +113,15 @@ abstract class Constants {
     '(ㆆ_ㆆ)',
   ].randomlyPicked!;
 
+  static const String catGalleryHint =
+      'long press to see the cutest cat in the world';
+  static const List<String> galleryTiles = <String>[
+    '$_imagePath/tile_01.bin',
+    '$_imagePath/tile_02.bin',
+    '$_imagePath/tile_03.bin',
+    '$_imagePath/tile_04.bin',
+  ];
+
   // Keep these random About phrases in their original languages.
   static final String magicWord = <String>[
     'Seek The Light',
@@ -121,6 +135,7 @@ abstract class Constants {
     'Enjoy it while it lasts',
     'There is no fear in love',
     'Life is too short, carpe diem',
+    catGalleryHint,
   ].randomlyPicked!;
 
   static String get errorMessage => 'Something went wrong...{face}'.i18nWith(
