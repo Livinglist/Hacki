@@ -34,6 +34,7 @@ A [Hacker News](https://news.ycombinator.com/) client built with Flutter.
 - [x] Open Hacker News link in Hacki via system share dialog
 - [x] [Share story or comment as image](#share-story-or-comment-as-image)
 - [x] [Reply](#reply-to-comment-or-story), vote, filter, block
+- [x] View and vouch for dead comments
 - [x] [Polls](#polls)
 - [x] [True dark mode](#true-dark-mode)
 - [x] [Tablet support](#tablet-support)
