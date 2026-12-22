@@ -131,22 +131,6 @@ class _Tribute extends StatelessWidget {
               textAlign: TextAlign.center,
               style: textTheme.bodySmall,
             ),
-            SizedBoxes.pt16,
-            Text(
-              'Our backpacks were your favorite place to nap. Now, every '
-                      'time we set one down, we wish you were here to curl up '
-                      'on it again.'
-                  .i18n,
-              textAlign: TextAlign.center,
-            ),
-            SizedBoxes.pt12,
-            Text(
-              'Thank you for teaching us what unconditional love feels like.'
-                  .i18n,
-              textAlign: TextAlign.center,
-            ),
-            SizedBoxes.pt12,
-            Text('We miss you, Taro.'.i18n, textAlign: TextAlign.center),
           ],
         ),
       ),
