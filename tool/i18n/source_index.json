@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "revision": "1861e5a920ca5e42a80e2050dbe1cb49e08351d6",
+  "revision": "bf0b4bc68692560f96712b9a84be0db4c31cca43",
   "files": {
     "lib/config/constants.dart": [
       "Added to Pins.",
@@ -295,6 +295,11 @@
       "Thank you for teaching us what unconditional love feels like.",
       "The cutest cat in the world",
       "We miss you, Taro."
+    ],
+    "lib/screens/cat_gallery/gallery_video.dart": [
+      "Pause video",
+      "Play video of Taro beside a laptop",
+      "Retry"
     ],
     "lib/screens/home/home_screen.dart": [
       "No",

@@ -305,6 +305,7 @@ translationCatalogs = <String, Map<String, String>>{
         'abstellen, du wärst hier und würdest dich wieder darauf '
         'zusammenrollen.',
     'Password': 'Passwort',
+    'Pause video': 'Video pausieren',
     'Persist Collapse State': 'Einklappzustand dauerhaft speichern',
     'Pick up where you left off': 'Dort weiterlesen, wo du aufgehört hast',
     'Pin': 'Anheften',
@@ -312,6 +313,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Pin to home screen': 'Auf dem Startbildschirm anheften',
     'Pinned Items on Hacker News': 'Angeheftete Beiträge auf Hacker News',
     'Pins': 'Angeheftet',
+    'Play video of Taro beside a laptop':
+        'Video von Taro neben einem Laptop abspielen',
     'Please describe how to reproduce the bug or what you did '
             'before the bug occurred:':
         'Bitte beschreibe, wie sich der Fehler reproduzieren lässt '
@@ -1124,6 +1127,7 @@ translationCatalogs = <String, Map<String, String>>{
         'time we set one down, we wish you were here to curl up on '
         'it again.',
     'Password': 'Password',
+    'Pause video': 'Pause video',
     'Persist Collapse State': 'Persist Collapse State',
     'Pick up where you left off': 'Pick up where you left off',
     'Pin': 'Pin',
@@ -1131,6 +1135,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Pin to home screen': 'Pin to home screen',
     'Pinned Items on Hacker News': 'Pinned Items on Hacker News',
     'Pins': 'Pins',
+    'Play video of Taro beside a laptop': 'Play video of Taro beside a laptop',
     'Please describe how to reproduce the bug or what you did '
             'before the bug occurred:':
         'Please describe how to reproduce the bug or what you did '
@@ -1909,6 +1914,7 @@ translationCatalogs = <String, Map<String, String>>{
         'gustaría tanto que estuvieras aquí para volver a hacerte '
         'un ovillo encima.',
     'Password': 'Contraseña',
+    'Pause video': 'Pausar video',
     'Persist Collapse State': 'Guardar estado de contracción',
     'Pick up where you left off': 'Continúa donde lo dejaste',
     'Pin': 'Fijar',
@@ -1916,6 +1922,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Pin to home screen': 'Fijar en la pantalla de inicio',
     'Pinned Items on Hacker News': 'Elementos fijados en Hacker News',
     'Pins': 'Fijados',
+    'Play video of Taro beside a laptop':
+        'Reproducir el video de Taro junto a una computadora '
+        'portátil',
     'Please describe how to reproduce the bug or what you did '
             'before the bug occurred:':
         'Describe cómo reproducir el error o qué hiciste antes de '
@@ -2727,6 +2736,7 @@ translationCatalogs = <String, Map<String, String>>{
         'terre, on aimerait tant que tu sois là pour te rouler à '
         'nouveau en boule dessus.',
     'Password': 'Mot de passe',
+    'Pause video': 'Mettre la vidéo en pause',
     'Persist Collapse State': 'Mémoriser les commentaires repliés',
     'Pick up where you left off': 'Reprenez là où vous en étiez',
     'Pin': 'Épingler',
@@ -2734,6 +2744,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Pin to home screen': 'Épingler sur l’écran d’accueil',
     'Pinned Items on Hacker News': 'Éléments épinglés sur Hacker News',
     'Pins': 'Épinglés',
+    'Play video of Taro beside a laptop':
+        'Lire la vidéo de Taro à côté d’un ordinateur portable',
     'Please describe how to reproduce the bug or what you did '
             'before the bug occurred:':
         'Décrivez comment reproduire le problème ou ce que vous '
@@ -3547,6 +3559,7 @@ translationCatalogs = <String, Map<String, String>>{
         'आता है कि काश तुम यहाँ होतीं और फिर से उस पर गोल होकर लेट '
         'जातीं।',
     'Password': 'पासवर्ड',
+    'Pause video': 'वीडियो रोकें',
     'Persist Collapse State': 'समेटी गई स्थिति सहेजें',
     'Pick up where you left off': 'जहाँ छोड़ा था, वहीं से पढ़ें',
     'Pin': 'पिन करें',
@@ -3554,6 +3567,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Pin to home screen': 'होम स्क्रीन पर पिन करें',
     'Pinned Items on Hacker News': 'Hacker News पर पिन की गई पोस्ट',
     'Pins': 'पिन',
+    'Play video of Taro beside a laptop':
+        'लैपटॉप के पास बैठी Taro का वीडियो चलाएँ',
     'Please describe how to reproduce the bug or what you did '
             'before the bug occurred:':
         'कृपया बताएँ कि समस्या दोबारा कैसे आती है या समस्या आने से '
@@ -4311,6 +4326,7 @@ translationCatalogs = <String, Map<String, String>>{
             'it again.':
         '私たちのリュックの上が、いちばんお気に入りのお昼寝場所だったね。今はリュックを下ろすたびに、ここにいて、またその上で丸くなってくれたらなって思うよ。',
     'Password': 'パスワード',
+    'Pause video': '動画を一時停止',
     'Persist Collapse State': '折りたたみ状態を永続保存',
     'Pick up where you left off': '前回の続きから読む',
     'Pin': 'ピン留め',
@@ -4318,6 +4334,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Pin to home screen': 'ホーム画面にピン留め',
     'Pinned Items on Hacker News': 'Hacker News のピン留め項目',
     'Pins': 'ピン留め',
+    'Play video of Taro beside a laptop': 'ノートパソコンのそばにいるTaroの動画を再生',
     'Please describe how to reproduce the bug or what you did '
             'before the bug occurred:':
         '不具合の再現手順、または不具合が発生する前に行った操作をご記入ください：',
@@ -5006,6 +5023,7 @@ translationCatalogs = <String, Map<String, String>>{
         '우리 배낭 위가 네가 제일 좋아하는 낮잠 자리였지. 이제는 배낭을 내려놓을 때마다 네가 여기서 다시 그 '
         '위에 동그랗게 몸을 말고 누워 주면 얼마나 좋을까 싶어.',
     'Password': '비밀번호',
+    'Pause video': '동영상 일시 정지',
     'Persist Collapse State': '접기 상태 저장',
     'Pick up where you left off': '읽던 곳에서 계속하기',
     'Pin': '고정',
@@ -5013,6 +5031,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Pin to home screen': '홈 화면에 고정',
     'Pinned Items on Hacker News': 'Hacker News의 고정 항목',
     'Pins': '고정 목록',
+    'Play video of Taro beside a laptop': '노트북 옆에 있는 Taro의 동영상 재생',
     'Please describe how to reproduce the bug or what you did '
             'before the bug occurred:':
         '문제를 재현하는 방법이나 문제가 발생하기 전에 수행한 작업을 설명해 주세요:',
@@ -5745,6 +5764,7 @@ translationCatalogs = <String, Map<String, String>>{
         'chão, queremos tanto que você esteja aqui para se '
         'enroscar de novo em cima dela.',
     'Password': 'Senha',
+    'Pause video': 'Pausar vídeo',
     'Persist Collapse State': 'Salvar estado de recolhimento',
     'Pick up where you left off': 'Continue de onde parou',
     'Pin': 'Fixar',
@@ -5752,6 +5772,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Pin to home screen': 'Fixar na tela inicial',
     'Pinned Items on Hacker News': 'Itens fixados do Hacker News',
     'Pins': 'Itens fixados',
+    'Play video of Taro beside a laptop':
+        'Reproduzir o vídeo de Taro ao lado de um notebook',
     'Please describe how to reproduce the bug or what you did '
             'before the bug occurred:':
         'Descreva como reproduzir o erro ou o que você fez antes '
@@ -6519,6 +6541,7 @@ translationCatalogs = <String, Map<String, String>>{
             'it again.':
         '你最喜欢在我们的双肩包上打盹。现在，每次放下背包，我们都好希望你还在这里，能再一次蜷在上面。',
     'Password': '密码',
+    'Pause video': '暂停视频',
     'Persist Collapse State': '持久保存折叠状态',
     'Pick up where you left off': '继续上次阅读',
     'Pin': '置顶',
@@ -6526,6 +6549,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Pin to home screen': '置顶到首页',
     'Pinned Items on Hacker News': 'Hacker News 上的置顶条目',
     'Pins': '置顶',
+    'Play video of Taro beside a laptop': '播放 Taro 在笔记本电脑旁的视频',
     'Please describe how to reproduce the bug or what you did '
             'before the bug occurred:':
         '请说明如何重现此问题，或问题发生前你进行了哪些操作：',
@@ -7185,6 +7209,7 @@ translationCatalogs = <String, Map<String, String>>{
             'it again.':
         '妳最喜歡在我們的後背包上打盹。現在，每次放下背包，我們都好希望妳還在這裡，能再一次蜷在上面。',
     'Password': '密碼',
+    'Pause video': '暫停影片',
     'Persist Collapse State': '儲存收合狀態',
     'Pick up where you left off': '繼續上次閱讀',
     'Pin': '釘選',
@@ -7192,6 +7217,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Pin to home screen': '釘選至首頁',
     'Pinned Items on Hacker News': 'Hacker News 上的釘選項目',
     'Pins': '釘選',
+    'Play video of Taro beside a laptop': '播放 Taro 在筆記型電腦旁的影片',
     'Please describe how to reproduce the bug or what you did '
             'before the bug occurred:':
         '請說明如何重現此問題，或問題發生前你進行了哪些操作：',
