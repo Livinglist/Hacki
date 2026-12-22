@@ -20,18 +20,24 @@ void main() {
         greaterThan(tester.getBottomLeft(find.byType(GridView)).dy),
       );
       expect(tester.getCenter(name).dx, tester.getCenter(dates).dx);
-      final Finder tribute = find.text(
-        'She loved sleeping on our backpacks. '
-        'She taught us what unconditional love feels like. '
-        'We miss you, Taro.',
+      final Finder memory = find.text(
+        'Our backpacks were your favorite place to nap. Now, every time '
+        'we set one down, we wish you were here to curl up on it again.',
       );
-      for (final Finder line in <Finder>[dates, tribute]) {
+      final Finder thanks = find.text(
+        'Thank you for teaching us what unconditional love feels like.',
+      );
+      final Finder closing = find.text('We miss you, Taro.');
+      double previousBottom = tester.getBottomLeft(name).dy;
+      for (final Finder line in <Finder>[dates, memory, thanks, closing]) {
         expect(tester.widget<Text>(line).textAlign, TextAlign.center);
         expect(tester.getCenter(line).dx, 160);
+        expect(tester.getTopLeft(line).dy, greaterThan(previousBottom));
+        previousBottom = tester.getBottomLeft(line).dy;
       }
       await tester.drag(find.byType(GridView), const Offset(0, -600));
       await tester.pumpAndSettle();
-      expect(tribute.hitTestable(), findsOneWidget);
+      expect(closing.hitTestable(), findsOneWidget);
       expect(tester.takeException(), isNull);
     },
   );
