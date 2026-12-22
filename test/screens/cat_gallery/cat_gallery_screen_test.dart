@@ -15,6 +15,7 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
     await tester.pumpWidget(const MaterialApp(home: CatGalleryScreen()));
 
+    expect(find.widgetWithText(AppBar, 'In memory of Taro'), findsOneWidget);
     final Finder photos = find.descendant(
       of: find.byType(GridView),
       matching: find.byType(Image),
@@ -26,6 +27,10 @@ void main() {
     );
     final Finder name = find.text('Taro');
     final Finder dates = find.text('October 2020 – November 2026');
+    expect(
+      tester.widget<Text>(dates).style!.fontSize,
+      greaterThan(tester.widget<Text>(recorded).style!.fontSize!),
+    );
     for (final Finder line in <Finder>[recorded, caption, dates]) {
       expect(tester.widget<Text>(line).textAlign, TextAlign.center);
       expect(tester.getCenter(line).dx, tester.getCenter(preview).dx);

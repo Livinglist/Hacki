@@ -59,7 +59,7 @@ class CatGalleryScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         backgroundColor: theme.canvasColor,
-        title: Text('The cutest cat in the world'.i18n),
+        title: Text('In memory of Taro'.i18n),
       ),
       body: SafeArea(
         child: LayoutBuilder(
@@ -129,7 +129,7 @@ class _Tribute extends StatelessWidget {
             Text(
               'October 2020 – November 2026'.i18n,
               textAlign: TextAlign.center,
-              style: textTheme.bodySmall,
+              style: textTheme.bodyLarge,
             ),
           ],
         ),
