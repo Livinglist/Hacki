@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "revision": "c2a2abcb7375db024adfaae9190b703fe239c413",
+  "revision": "950c5c712cb3f6efc01fe7967b912be298199abf",
   "files": {
     "lib/config/constants.dart": [
       "Added to Pins.",
@@ -284,7 +284,6 @@
       "Cat sitting on a yellow bag in a cubby",
       "February 11, 2022",
       "October 2020 – November 2026",
-      "Our backpacks were your favorite place to nap. Now, every time we set one down, we wish you were here to curl up on it again.",
       "Taro and a dog curled up asleep, back to back",
       "Taro and a dog napping together on a pet bed",
       "Taro asleep on a fluffy gray blanket",
@@ -294,9 +293,7 @@
       "Taro on a green sofa with a brown dog behind her",
       "Taro sharing a cushion with a cream-colored dog",
       "Taro sleeping on her back beside a gray blanket",
-      "Thank you for teaching us what unconditional love feels like.",
-      "The cutest cat in the world",
-      "We miss you, Taro."
+      "The cutest cat in the world"
     ],
     "lib/screens/cat_gallery/gallery_video.dart": [
       "Pause video",
