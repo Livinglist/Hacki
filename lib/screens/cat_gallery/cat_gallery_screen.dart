@@ -1,5 +1,6 @@
 import 'package:hacki/config/constants.dart';
 import 'package:hacki/l10n/l10n.dart';
+import 'package:hacki/screens/cat_gallery/gallery_video.dart';
 import 'package:hacki/styles/styles.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -36,7 +37,7 @@ class CatGalleryScreen extends StatelessWidget {
     final Widget grid = GridView.builder(
       primary: false,
       shrinkWrap: true,
-      padding: const EdgeInsets.all(Dimens.pt8),
+      padding: EdgeInsets.zero,
       physics: const NeverScrollableScrollPhysics(),
       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: _columns,
@@ -66,7 +67,16 @@ class CatGalleryScreen extends StatelessWidget {
                   children: <Widget>[
                     SizedBox(
                       width: constraints.biggest.shortestSide,
-                      child: grid,
+                      child: Padding(
+                        padding: const EdgeInsets.all(Dimens.pt8),
+                        child: Column(
+                          children: <Widget>[
+                            grid,
+                            SizedBoxes.pt4,
+                            const GalleryVideo(),
+                          ],
+                        ),
+                      ),
                     ),
                     const _Tribute(),
                   ],

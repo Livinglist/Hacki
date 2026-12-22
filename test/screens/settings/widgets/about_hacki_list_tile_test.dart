@@ -63,7 +63,10 @@ void main() {
     for (final Size size in const <Size>[Size(390, 844), Size(844, 390)]) {
       tester.view.physicalSize = size;
       await tester.pumpAndSettle();
-      final Finder photos = find.byType(Image);
+      final Finder photos = find.descendant(
+        of: find.byType(GridView),
+        matching: find.byType(Image),
+      );
       expect(photos, findsNWidgets(12));
       final List<Offset> centers = List<Offset>.generate(
         12,
@@ -72,11 +75,23 @@ void main() {
       expect(centers.map((Offset p) => p.dx).toSet(), hasLength(2));
       expect(centers.map((Offset p) => p.dy).toSet(), hasLength(6));
       expect(centers.take(4).every(size.contains), isTrue);
+
+      final Finder poster = find.descendant(
+        of: find.byType(AspectRatio),
+        matching: find.byType(Image),
+      );
+      final Rect preview = tester.getRect(poster);
+      final Rect lastPhoto = tester.getRect(photos.last);
+      expect(preview.left, tester.getRect(photos.first).left);
+      expect(preview.right, lastPhoto.right);
+      expect(preview.top, lastPhoto.bottom + 4);
+      expect(preview.height, closeTo(preview.width * 9 / 16, 0.01));
+
       final Set<ImageProvider> images = tester
-          .widgetList<Image>(photos)
+          .widgetList<Image>(find.byType(Image))
           .map((Image image) => image.image)
           .toSet();
-      expect(images, hasLength(12));
+      expect(images, hasLength(13));
       await tester.runAsync(() async {
         for (final ImageProvider image in images) {
           await precacheImage(

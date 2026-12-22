@@ -116,6 +116,8 @@ abstract class Constants {
   static const String catGalleryTip =
       'Long press to see the cutest cat in the world';
   static final String catGalleryHint = catGalleryTip.toLowerCase();
+  static const String galleryVideo = '$_videoPath/tile_13.mp4';
+  static const String galleryVideoPreview = '$_imagePath/tile_13.bin';
   static const List<String> galleryTiles = <String>[
     '$_imagePath/tile_01.bin',
     '$_imagePath/tile_02.bin',
