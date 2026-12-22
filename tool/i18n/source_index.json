@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "revision": "950c5c712cb3f6efc01fe7967b912be298199abf",
+  "revision": "b47fbc43dbfccd702b6894ce9ab2f5dd2b55db59",
   "files": {
     "lib/config/constants.dart": [
       "Added to Pins.",
@@ -283,6 +283,7 @@
       "Cat resting on a brown bag",
       "Cat sitting on a yellow bag in a cubby",
       "February 11, 2022",
+      "In memory of Taro",
       "October 2020 – November 2026",
       "Taro and a dog curled up asleep, back to back",
       "Taro and a dog napping together on a pet bed",
@@ -292,8 +293,7 @@
       "Taro looking at the camera with a white dog behind her",
       "Taro on a green sofa with a brown dog behind her",
       "Taro sharing a cushion with a cream-colored dog",
-      "Taro sleeping on her back beside a gray blanket",
-      "The cutest cat in the world"
+      "Taro sleeping on her back beside a gray blanket"
     ],
     "lib/screens/cat_gallery/gallery_video.dart": [
       "Pause video",

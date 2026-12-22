@@ -210,6 +210,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Image Alignment': 'Bildausrichtung',
     'Image saved.': 'Bild gespeichert.',
     'Import Favorites': 'Favoriten importieren',
+    'In memory of Taro': 'In Erinnerung an Taro',
     'Inbox: {count}': 'Posteingang: {count}',
     'Indexed Story Tile': 'Nummerierte Artikelkachel',
     'Interesting': 'Interessant',
@@ -504,7 +505,6 @@ translationCatalogs = <String, Map<String, String>>{
         'Die Textvorschau eingeklappter Kommentare lässt sich in '
         'den Einstellungen ausschalten',
     'Text scale factor: {label}': 'Textskalierung: {label}',
-    'The cutest cat in the world': 'Die süßeste Katze der Welt',
     'Theme': 'Design',
     'This will not affect favorites saved in your Hacker News '
             'account.':
@@ -1032,6 +1032,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Image Alignment': 'Image Alignment',
     'Image saved.': 'Image saved.',
     'Import Favorites': 'Import Favorites',
+    'In memory of Taro': 'In memory of Taro',
     'Inbox: {count}': 'Inbox: {count}',
     'Indexed Story Tile': 'Indexed Story Tile',
     'Interesting': 'Interesting',
@@ -1299,7 +1300,6 @@ translationCatalogs = <String, Map<String, String>>{
         'Text preview on collapsed comment can be turned off in '
         'settings',
     'Text scale factor: {label}': 'Text scale factor: {label}',
-    'The cutest cat in the world': 'The cutest cat in the world',
     'Theme': 'Theme',
     'This will not affect favorites saved in your Hacker News '
             'account.':
@@ -1806,6 +1806,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Image Alignment': 'Alineación de la imagen',
     'Image saved.': 'Imagen guardada.',
     'Import Favorites': 'Importar favoritos',
+    'In memory of Taro': 'En memoria de Taro',
     'Inbox: {count}': 'Bandeja de entrada: {count}',
     'Indexed Story Tile': 'Numerar historias',
     'Interesting': 'Interesante',
@@ -2088,7 +2089,6 @@ translationCatalogs = <String, Map<String, String>>{
         'Puedes desactivar en ajustes la vista previa de los '
         'comentarios contraídos',
     'Text scale factor: {label}': 'Escala del texto: {label}',
-    'The cutest cat in the world': 'El gato más bonito del mundo',
     'Theme': 'Tema',
     'This will not affect favorites saved in your Hacker News '
             'account.':
@@ -2615,6 +2615,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Image Alignment': 'Alignement de l’image',
     'Image saved.': 'Image enregistrée.',
     'Import Favorites': 'Importer des favoris',
+    'In memory of Taro': 'En mémoire de Taro',
     'Inbox: {count}': 'Boîte de réception : {count}',
     'Indexed Story Tile': 'Numéroter les publications',
     'Interesting': 'Intéressant',
@@ -2906,7 +2907,6 @@ translationCatalogs = <String, Map<String, String>>{
         'L’aperçu des commentaires repliés peut être désactivé '
         'dans les paramètres',
     'Text scale factor: {label}': 'Échelle du texte : {label}',
-    'The cutest cat in the world': 'Le chat le plus mignon du monde',
     'Theme': 'Thème',
     'This will not affect favorites saved in your Hacker News '
             'account.':
@@ -3435,6 +3435,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Image Alignment': 'तस्वीर का संरेखण',
     'Image saved.': 'तस्वीर सहेजी गई।',
     'Import Favorites': 'पसंदीदा आयात करें',
+    'In memory of Taro': 'Taro की याद में',
     'Inbox: {count}': 'इनबॉक्स: {count}',
     'Indexed Story Tile': 'क्रमांक वाली लेख टाइल',
     'Interesting': 'दिलचस्प',
@@ -3710,7 +3711,6 @@ translationCatalogs = <String, Map<String, String>>{
         'सेटिंग्स में समेटी गई टिप्पणी का टेक्स्ट पूर्वावलोकन बंद '
         'कर सकते हैं',
     'Text scale factor: {label}': 'टेक्स्ट का आकार: {label}',
-    'The cutest cat in the world': 'दुनिया की सबसे प्यारी बिल्ली',
     'Theme': 'थीम',
     'This will not affect favorites saved in your Hacker News '
             'account.':
@@ -4202,6 +4202,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Image Alignment': '画像の配置',
     'Image saved.': '画像を保存しました。',
     'Import Favorites': 'お気に入りをインポート',
+    'In memory of Taro': 'Taroを偲んで',
     'Inbox: {count}': '受信トレイ：{count}',
     'Indexed Story Tile': '記事タイルの番号',
     'Interesting': 'なるほど',
@@ -4444,7 +4445,6 @@ translationCatalogs = <String, Map<String, String>>{
             'settings':
         '折りたたんだコメントの文字プレビューは設定で無効にできます',
     'Text scale factor: {label}': '文字の拡大率：{label}',
-    'The cutest cat in the world': '世界一かわいい猫',
     'Theme': 'テーマ',
     'This will not affect favorites saved in your Hacker News '
             'account.':
@@ -4893,6 +4893,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Image Alignment': '이미지 정렬',
     'Image saved.': '이미지를 저장했습니다.',
     'Import Favorites': '즐겨찾기 가져오기',
+    'In memory of Taro': 'Taro를 추억하며',
     'Inbox: {count}': '받은 편지함: {count}',
     'Indexed Story Tile': '게시글 번호 표시',
     'Interesting': '흥미롭네요',
@@ -5142,7 +5143,6 @@ translationCatalogs = <String, Map<String, String>>{
             'settings':
         '설정에서 접힌 댓글의 텍스트 미리 보기를 끌 수 있습니다',
     'Text scale factor: {label}': '텍스트 배율: {label}',
-    'The cutest cat in the world': '세상에서 가장 귀여운 고양이',
     'Theme': '테마',
     'This will not affect favorites saved in your Hacker News '
             'account.':
@@ -5617,6 +5617,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Image Alignment': 'Alinhamento da imagem',
     'Image saved.': 'Imagem salva.',
     'Import Favorites': 'Importar favoritos',
+    'In memory of Taro': 'Em memória de Taro',
     'Inbox: {count}': 'Caixa de entrada: {count}',
     'Indexed Story Tile': 'Numerar cartões de publicações',
     'Interesting': 'Interessante',
@@ -5904,7 +5905,6 @@ translationCatalogs = <String, Map<String, String>>{
         'A prévia do texto em comentários recolhidos pode ser '
         'desativada nas configurações',
     'Text scale factor: {label}': 'Escala do texto: {label}',
-    'The cutest cat in the world': 'O gato mais fofo do mundo',
     'Theme': 'Tema',
     'This will not affect favorites saved in your Hacker News '
             'account.':
@@ -6401,6 +6401,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Image Alignment': '图片对齐方式',
     'Image saved.': '图片已保存。',
     'Import Favorites': '导入收藏',
+    'In memory of Taro': '怀念 Taro',
     'Inbox: {count}': '收件箱：{count}',
     'Indexed Story Tile': '文章卡片序号',
     'Interesting': '有意思',
@@ -6633,7 +6634,6 @@ translationCatalogs = <String, Map<String, String>>{
             'settings':
         '可以在设置中关闭已折叠评论的文字预览',
     'Text scale factor: {label}': '文字缩放比例：{label}',
-    'The cutest cat in the world': '世界上最可爱的猫',
     'Theme': '主题',
     'This will not affect favorites saved in your Hacker News '
             'account.':
@@ -7064,6 +7064,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Image Alignment': '圖片對齊方式',
     'Image saved.': '圖片已儲存。',
     'Import Favorites': '匯入收藏',
+    'In memory of Taro': '懷念 Taro',
     'Inbox: {count}': '收件匣：{count}',
     'Indexed Story Tile': '文章卡片序號',
     'Interesting': '有意思',
@@ -7296,7 +7297,6 @@ translationCatalogs = <String, Map<String, String>>{
             'settings':
         '可以在設定中關閉已收合留言的文字預覽',
     'Text scale factor: {label}': '文字縮放比例：{label}',
-    'The cutest cat in the world': '世界上最可愛的貓',
     'Theme': '主題',
     'This will not affect favorites saved in your Hacker News '
             'account.':
