@@ -6,7 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 void main() {
   testWidgets(
-    'the video and centered tribute follow the grid on a small phone',
+    'the video, caption and tribute follow the grid on a small phone',
     (WidgetTester tester) async {
       tester.view
         ..physicalSize = const Size(320, 568)
@@ -20,11 +20,27 @@ void main() {
         matching: find.byType(Image),
       );
       final Finder preview = find.byType(AspectRatio);
+      final Finder recorded = find.text('February 11, 2022');
+      final Finder caption = find.text(
+        'Taro kept me company while I worked on Hacki.',
+      );
       final Finder name = find.text('Taro');
       final Finder dates = find.text('October 2020 – November 2026');
+      for (final Finder line in <Finder>[recorded, caption]) {
+        expect(tester.widget<Text>(line).textAlign, TextAlign.center);
+        expect(tester.getCenter(line).dx, tester.getCenter(preview).dx);
+      }
+      expect(
+        tester.getTopLeft(recorded).dy,
+        greaterThan(tester.getBottomLeft(preview).dy),
+      );
+      expect(
+        tester.getTopLeft(caption).dy,
+        greaterThanOrEqualTo(tester.getBottomLeft(recorded).dy),
+      );
       expect(
         tester.getTopLeft(name).dy,
-        greaterThan(tester.getBottomLeft(preview).dy),
+        greaterThan(tester.getBottomLeft(caption).dy),
       );
       expect(tester.getCenter(name).dx, tester.getCenter(dates).dx);
       final Finder memory = find.text(

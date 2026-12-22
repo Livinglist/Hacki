@@ -17,6 +17,10 @@ class CatGalleryScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final ThemeData theme = Theme.of(context);
+    final TextStyle? captionStyle = theme.textTheme.bodySmall?.copyWith(
+      color: theme.metadataColor,
+    );
     final double width = MediaQuery.sizeOf(context).shortestSide / _columns;
     final int tileWidth = (width * MediaQuery.devicePixelRatioOf(context))
         .ceil();
@@ -54,7 +58,7 @@ class CatGalleryScreen extends StatelessWidget {
     );
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Theme.of(context).canvasColor,
+        backgroundColor: theme.canvasColor,
         title: Text('The cutest cat in the world'.i18n),
       ),
       body: SafeArea(
@@ -74,6 +78,18 @@ class CatGalleryScreen extends StatelessWidget {
                             grid,
                             SizedBoxes.pt4,
                             const GalleryVideo(),
+                            SizedBoxes.pt8,
+                            Text(
+                              'February 11, 2022'.i18n,
+                              textAlign: TextAlign.center,
+                              style: captionStyle,
+                            ),
+                            Text(
+                              'Taro kept me company while I worked on Hacki.'
+                                  .i18n,
+                              textAlign: TextAlign.center,
+                              style: captionStyle,
+                            ),
                           ],
                         ),
                       ),
