@@ -6,7 +6,7 @@ import 'package:material_ui/material_ui.dart';
 class CatGalleryScreen extends StatelessWidget {
   const CatGalleryScreen({super.key});
 
-  static const int _side = 2;
+  static const int _columns = 2;
 
   static void open(BuildContext context) {
     Navigator.of(context).push<void>(
@@ -16,7 +16,7 @@ class CatGalleryScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final double width = MediaQuery.sizeOf(context).shortestSide / _side;
+    final double width = MediaQuery.sizeOf(context).shortestSide / _columns;
     final int tileWidth = (width * MediaQuery.devicePixelRatioOf(context))
         .ceil();
     final List<String> descriptions = <String>[
@@ -24,13 +24,22 @@ class CatGalleryScreen extends StatelessWidget {
       'Cat curled up asleep on a black backpack'.i18n,
       'Cat sitting on a yellow bag in a cubby'.i18n,
       'Cat resting on a brown bag'.i18n,
+      'Taro sleeping on her back beside a gray blanket'.i18n,
+      'Taro sharing a cushion with a cream-colored dog'.i18n,
+      'Taro looking at the camera with a white dog behind her'.i18n,
+      'Taro asleep on a fluffy gray blanket'.i18n,
+      'Taro on a green sofa with a brown dog behind her'.i18n,
+      'Taro and a dog curled up asleep, back to back'.i18n,
+      'Taro and a dog napping together on a pet bed'.i18n,
+      'Taro curled up on an orange plaid blanket'.i18n,
     ];
     final Widget grid = GridView.builder(
       primary: false,
+      shrinkWrap: true,
       padding: const EdgeInsets.all(Dimens.pt8),
       physics: const NeverScrollableScrollPhysics(),
       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: _side,
+        crossAxisCount: _columns,
         mainAxisSpacing: Dimens.pt4,
         crossAxisSpacing: Dimens.pt4,
       ),
@@ -55,8 +64,8 @@ class CatGalleryScreen extends StatelessWidget {
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: <Widget>[
-                    SizedBox.square(
-                      dimension: constraints.biggest.shortestSide,
+                    SizedBox(
+                      width: constraints.biggest.shortestSide,
                       child: grid,
                     ),
                     const _Tribute(),

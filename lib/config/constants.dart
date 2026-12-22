@@ -121,6 +121,14 @@ abstract class Constants {
     '$_imagePath/tile_02.bin',
     '$_imagePath/tile_03.bin',
     '$_imagePath/tile_04.bin',
+    '$_imagePath/tile_05.bin',
+    '$_imagePath/tile_06.bin',
+    '$_imagePath/tile_07.bin',
+    '$_imagePath/tile_08.bin',
+    '$_imagePath/tile_09.bin',
+    '$_imagePath/tile_10.bin',
+    '$_imagePath/tile_11.bin',
+    '$_imagePath/tile_12.bin',
   ];
 
   // Keep these random About phrases in their original languages.

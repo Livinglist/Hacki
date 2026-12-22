@@ -35,7 +35,10 @@ void main() {
         expect(tester.getTopLeft(line).dy, greaterThan(previousBottom));
         previousBottom = tester.getBottomLeft(line).dy;
       }
-      await tester.drag(find.byType(GridView), const Offset(0, -600));
+      await tester.drag(find.byType(Image).first, const Offset(0, -500));
+      await tester.pumpAndSettle();
+      expect(find.byType(Image).last.hitTestable(), findsOneWidget);
+      await tester.ensureVisible(closing);
       await tester.pumpAndSettle();
       expect(closing.hitTestable(), findsOneWidget);
       expect(tester.takeException(), isNull);
