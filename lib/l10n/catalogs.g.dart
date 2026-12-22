@@ -148,6 +148,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Favorite': 'Favorit',
     'Favorites imported successfully.': 'Favoriten erfolgreich importiert.',
     'Feature Request': 'Funktion vorschlagen',
+    'February 11, 2022': '11. Februar 2022',
     'Fetching data...': 'Daten werden geladen …',
     'Filter Domains': 'Domains filtern',
     'Filter Keywords': 'Schlüsselwörter filtern',
@@ -492,6 +493,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Taro curled up on an orange plaid blanket':
         'Taro liegt zusammengerollt auf einer orange karierten '
         'Decke',
+    'Taro kept me company while I worked on Hacki.':
+        'Taro leistete mir Gesellschaft, während ich an Hacki '
+        'arbeitete.',
     'Taro looking at the camera with a white dog behind her':
         'Taro schaut in die Kamera, hinter ihr ist ein weißer Hund',
     'Taro on a green sofa with a brown dog behind her':
@@ -979,6 +983,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Favorite': 'Favorite',
     'Favorites imported successfully.': 'Favorites imported successfully.',
     'Feature Request': 'Feature Request',
+    'February 11, 2022': 'February 11, 2022',
     'Fetching data...': 'Fetching data...',
     'Filter Domains': 'Filter Domains',
     'Filter Keywords': 'Filter Keywords',
@@ -1295,6 +1300,8 @@ translationCatalogs = <String, Map<String, String>>{
         'Taro asleep on a fluffy gray blanket',
     'Taro curled up on an orange plaid blanket':
         'Taro curled up on an orange plaid blanket',
+    'Taro kept me company while I worked on Hacki.':
+        'Taro kept me company while I worked on Hacki.',
     'Taro looking at the camera with a white dog behind her':
         'Taro looking at the camera with a white dog behind her',
     'Taro on a green sofa with a brown dog behind her':
@@ -1761,6 +1768,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Favorite': 'Favorito',
     'Favorites imported successfully.': 'Favoritos importados correctamente.',
     'Feature Request': 'Solicitar función',
+    'February 11, 2022': '11 de febrero de 2022',
     'Fetching data...': 'Cargando datos...',
     'Filter Domains': 'Filtrar dominios',
     'Filter Keywords': 'Filtrar palabras clave',
@@ -2093,6 +2101,8 @@ translationCatalogs = <String, Map<String, String>>{
         'Taro duerme sobre una manta gris y mullida',
     'Taro curled up on an orange plaid blanket':
         'Taro acurrucada sobre una manta naranja de cuadros',
+    'Taro kept me company while I worked on Hacki.':
+        'Taro me hacía compañía mientras trabajaba en Hacki.',
     'Taro looking at the camera with a white dog behind her':
         'Taro mira a la cámara con un perro blanco detrás de ella',
     'Taro on a green sofa with a brown dog behind her':
@@ -2577,6 +2587,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Favorite': 'Favori',
     'Favorites imported successfully.': 'Favoris importés avec succès.',
     'Feature Request': 'Demander une fonctionnalité',
+    'February 11, 2022': '11 février 2022',
     'Fetching data...': 'Chargement des données…',
     'Filter Domains': 'Filtrer les domaines',
     'Filter Keywords': 'Filtrer les mots-clés',
@@ -2919,6 +2930,9 @@ translationCatalogs = <String, Map<String, String>>{
         'Taro dort sur une couverture grise moelleuse',
     'Taro curled up on an orange plaid blanket':
         'Taro en boule sur une couverture orange à carreaux',
+    'Taro kept me company while I worked on Hacki.':
+        'Taro me tenait compagnie pendant que je travaillais sur '
+        'Hacki.',
     'Taro looking at the camera with a white dog behind her':
         'Taro regarde l’objectif, un chien blanc derrière elle',
     'Taro on a green sofa with a brown dog behind her':
@@ -3408,6 +3422,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Favorite': 'पसंदीदा',
     'Favorites imported successfully.': 'पसंदीदा आयात हो गए।',
     'Feature Request': 'फ़ीचर का अनुरोध करें',
+    'February 11, 2022': '11 फ़रवरी 2022',
     'Fetching data...': 'डेटा लोड हो रहा है…',
     'Filter Domains': 'डोमेन फ़िल्टर करें',
     'Filter Keywords': 'कीवर्ड फ़िल्टर करें',
@@ -3731,6 +3746,8 @@ translationCatalogs = <String, Map<String, String>>{
         'Taro एक मुलायम, फूले हुए स्लेटी कंबल पर सो रही है',
     'Taro curled up on an orange plaid blanket':
         'Taro नारंगी रंग के चौखानेदार कंबल पर गोल होकर लेटी है',
+    'Taro kept me company while I worked on Hacki.':
+        'Hacki पर काम के दौरान Taro मेरे साथ थी।',
     'Taro looking at the camera with a white dog behind her':
         'Taro कैमरे की ओर देख रही है और उसके पीछे एक सफ़ेद कुत्ता '
         'है',
@@ -4191,6 +4208,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Favorite': 'お気に入り',
     'Favorites imported successfully.': 'お気に入りをインポートしました。',
     'Feature Request': '機能のリクエスト',
+    'February 11, 2022': '2022年2月11日',
     'Fetching data...': 'データを取得中…',
     'Filter Domains': 'ドメインフィルター',
     'Filter Keywords': 'キーワードフィルター',
@@ -4474,6 +4492,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Taro and a dog napping together on a pet bed': 'ペット用ベッドで一緒にお昼寝するTaroと犬',
     'Taro asleep on a fluffy gray blanket': 'ふわふわのグレーの毛布の上で眠るTaro',
     'Taro curled up on an orange plaid blanket': 'オレンジ色のチェック柄の毛布の上で丸くなるTaro',
+    'Taro kept me company while I worked on Hacki.':
+        'Hackiを開発していたとき、Taroがそばにいてくれました。',
     'Taro looking at the camera with a white dog behind her':
         'カメラを見つめるTaroと、その後ろにいる白い犬',
     'Taro on a green sofa with a brown dog behind her':
@@ -4886,6 +4906,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Favorite': '즐겨찾기',
     'Favorites imported successfully.': '즐겨찾기를 가져왔습니다.',
     'Feature Request': '기능 요청',
+    'February 11, 2022': '2022년 2월 11일',
     'Fetching data...': '데이터를 불러오는 중...',
     'Filter Domains': '도메인 필터',
     'Filter Keywords': '키워드 필터',
@@ -5177,6 +5198,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Taro asleep on a fluffy gray blanket': '폭신한 회색 담요 위에서 자는 Taro',
     'Taro curled up on an orange plaid blanket':
         '주황색 체크무늬 담요 위에 몸을 동그랗게 말고 있는 Taro',
+    'Taro kept me company while I worked on Hacki.':
+        'Hacki를 개발하는 동안 Taro가 제 곁을 지켜 줬어요.',
     'Taro looking at the camera with a white dog behind her':
         '카메라를 바라보는 Taro와 그 뒤에 있는 흰 강아지',
     'Taro on a green sofa with a brown dog behind her':
@@ -5608,6 +5631,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Favorite': 'Favorito',
     'Favorites imported successfully.': 'Favoritos importados com sucesso.',
     'Feature Request': 'Sugerir recurso',
+    'February 11, 2022': '11 de fevereiro de 2022',
     'Fetching data...': 'Carregando dados...',
     'Filter Domains': 'Filtrar domínios',
     'Filter Keywords': 'Filtrar palavras-chave',
@@ -5944,6 +5968,8 @@ translationCatalogs = <String, Map<String, String>>{
         'Taro dormindo em uma manta cinza felpuda',
     'Taro curled up on an orange plaid blanket':
         'Taro enroscada em uma manta xadrez laranja',
+    'Taro kept me company while I worked on Hacki.':
+        'A Taro me fazia companhia enquanto eu trabalhava no Hacki.',
     'Taro looking at the camera with a white dog behind her':
         'Taro olhando para a câmera com um cachorro branco atrás '
         'dela',
@@ -6411,6 +6437,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Favorite': '收藏',
     'Favorites imported successfully.': '收藏已成功导入。',
     'Feature Request': '功能建议',
+    'February 11, 2022': '2022年2月11日',
     'Fetching data...': '正在获取数据……',
     'Filter Domains': '过滤域名',
     'Filter Keywords': '过滤关键词',
@@ -6685,6 +6712,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Taro and a dog napping together on a pet bed': 'Taro 和一只狗在宠物床上一起打盹',
     'Taro asleep on a fluffy gray blanket': 'Taro 睡在毛茸茸的灰色毯子上',
     'Taro curled up on an orange plaid blanket': 'Taro 蜷在橙色格子毯上',
+    'Taro kept me company while I worked on Hacki.':
+        '我开发 Hacki 的时候，Taro 就在旁边陪着我。',
     'Taro looking at the camera with a white dog behind her':
         'Taro 看着镜头，身后有一只白色的狗',
     'Taro on a green sofa with a brown dog behind her': 'Taro 在绿色沙发上，身后有一只棕色的狗',
@@ -7079,6 +7108,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Favorite': '收藏',
     'Favorites imported successfully.': '收藏已成功匯入。',
     'Feature Request': '功能建議',
+    'February 11, 2022': '2022年2月11日',
     'Fetching data...': '正在取得資料……',
     'Filter Domains': '過濾網域',
     'Filter Keywords': '過濾關鍵字',
@@ -7353,6 +7383,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Taro and a dog napping together on a pet bed': 'Taro 和一隻狗在寵物床上一起打盹',
     'Taro asleep on a fluffy gray blanket': 'Taro 睡在毛茸茸的灰色毯子上',
     'Taro curled up on an orange plaid blanket': 'Taro 蜷在橘色格子毯上',
+    'Taro kept me company while I worked on Hacki.':
+        '我開發 Hacki 的時候，Taro 就在旁邊陪著我。',
     'Taro looking at the camera with a white dog behind her':
         'Taro 看著鏡頭，身後有一隻白色的狗',
     'Taro on a green sofa with a brown dog behind her': 'Taro 在綠色沙發上，身後有一隻棕色的狗',
