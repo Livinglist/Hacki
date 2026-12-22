@@ -478,6 +478,25 @@ translationCatalogs = <String, Map<String, String>>{
     'Tap to adjust thread appearance in Settings.':
         'Tippe hier, um die Threaddarstellung in den Einstellungen '
         'anzupassen.',
+    'Taro and a dog curled up asleep, back to back':
+        'Taro und ein Hund schlafen zusammengerollt Rücken an '
+        'Rücken',
+    'Taro and a dog napping together on a pet bed':
+        'Taro und ein Hund machen gemeinsam ein Nickerchen im '
+        'Körbchen',
+    'Taro asleep on a fluffy gray blanket':
+        'Taro schläft auf einer flauschigen grauen Decke',
+    'Taro curled up on an orange plaid blanket':
+        'Taro liegt zusammengerollt auf einer orange karierten '
+        'Decke',
+    'Taro looking at the camera with a white dog behind her':
+        'Taro schaut in die Kamera, hinter ihr ist ein weißer Hund',
+    'Taro on a green sofa with a brown dog behind her':
+        'Taro auf einem grünen Sofa, hinter ihr ein brauner Hund',
+    'Taro sharing a cushion with a cream-colored dog':
+        'Taro teilt sich ein Kissen mit einem cremefarbenen Hund',
+    'Taro sleeping on her back beside a gray blanket':
+        'Taro schläft auf dem Rücken neben einer grauen Decke',
     'Text': 'Text',
     'Text Scaling': 'Textskalierung',
     'Text preview on collapsed comment can be turned off in '
@@ -1263,6 +1282,22 @@ translationCatalogs = <String, Map<String, String>>{
         'thread.\n\nDrag to move the button around.',
     'Tap to adjust thread appearance in Settings.':
         'Tap to adjust thread appearance in Settings.',
+    'Taro and a dog curled up asleep, back to back':
+        'Taro and a dog curled up asleep, back to back',
+    'Taro and a dog napping together on a pet bed':
+        'Taro and a dog napping together on a pet bed',
+    'Taro asleep on a fluffy gray blanket':
+        'Taro asleep on a fluffy gray blanket',
+    'Taro curled up on an orange plaid blanket':
+        'Taro curled up on an orange plaid blanket',
+    'Taro looking at the camera with a white dog behind her':
+        'Taro looking at the camera with a white dog behind her',
+    'Taro on a green sofa with a brown dog behind her':
+        'Taro on a green sofa with a brown dog behind her',
+    'Taro sharing a cushion with a cream-colored dog':
+        'Taro sharing a cushion with a cream-colored dog',
+    'Taro sleeping on her back beside a gray blanket':
+        'Taro sleeping on her back beside a gray blanket',
     'Text': 'Text',
     'Text Scaling': 'Text Scaling',
     'Text preview on collapsed comment can be turned off in '
@@ -2039,6 +2074,24 @@ translationCatalogs = <String, Map<String, String>>{
         'para mover el botón.',
     'Tap to adjust thread appearance in Settings.':
         'Toca para ajustar la apariencia del hilo en Ajustes.',
+    'Taro and a dog curled up asleep, back to back':
+        'Taro y un perro duermen hechos un ovillo, espalda contra '
+        'espalda',
+    'Taro and a dog napping together on a pet bed':
+        'Taro y un perro duermen la siesta juntos en una cama para '
+        'mascotas',
+    'Taro asleep on a fluffy gray blanket':
+        'Taro duerme sobre una manta gris y mullida',
+    'Taro curled up on an orange plaid blanket':
+        'Taro acurrucada sobre una manta naranja de cuadros',
+    'Taro looking at the camera with a white dog behind her':
+        'Taro mira a la cámara con un perro blanco detrás de ella',
+    'Taro on a green sofa with a brown dog behind her':
+        'Taro en un sofá verde con un perro marrón detrás de ella',
+    'Taro sharing a cushion with a cream-colored dog':
+        'Taro comparte un cojín con un perro de color crema',
+    'Taro sleeping on her back beside a gray blanket':
+        'Taro duerme boca arriba junto a una manta gris',
     'Text': 'Texto',
     'Text Scaling': 'Escala de texto',
     'Text preview on collapsed comment can be turned off in '
@@ -2846,6 +2899,22 @@ translationCatalogs = <String, Map<String, String>>{
     'Tap to adjust thread appearance in Settings.':
         'Touchez pour ajuster l’apparence du fil dans les '
         'paramètres.',
+    'Taro and a dog curled up asleep, back to back':
+        'Taro et un chien dorment en boule, dos à dos',
+    'Taro and a dog napping together on a pet bed':
+        'Taro et un chien font la sieste ensemble dans un panier',
+    'Taro asleep on a fluffy gray blanket':
+        'Taro dort sur une couverture grise moelleuse',
+    'Taro curled up on an orange plaid blanket':
+        'Taro en boule sur une couverture orange à carreaux',
+    'Taro looking at the camera with a white dog behind her':
+        'Taro regarde l’objectif, un chien blanc derrière elle',
+    'Taro on a green sofa with a brown dog behind her':
+        'Taro sur un canapé vert avec un chien brun derrière elle',
+    'Taro sharing a cushion with a cream-colored dog':
+        'Taro partage un coussin avec un chien couleur crème',
+    'Taro sleeping on her back beside a gray blanket':
+        'Taro dort sur le dos à côté d’une couverture grise',
     'Text': 'Texte',
     'Text Scaling': 'Échelle du texte',
     'Text preview on collapsed comment can be turned off in '
@@ -3637,6 +3706,25 @@ translationCatalogs = <String, Map<String, String>>{
         'बदलने के लिए खींचें।',
     'Tap to adjust thread appearance in Settings.':
         'सेटिंग्स में चर्चा का रूप बदलने के लिए टैप करें।',
+    'Taro and a dog curled up asleep, back to back':
+        'Taro और एक कुत्ता एक-दूसरे से पीठ सटाकर गोल होकर सो रहे '
+        'हैं',
+    'Taro and a dog napping together on a pet bed':
+        'Taro और एक कुत्ता पालतू जानवरों के बिस्तर पर साथ में झपकी '
+        'ले रहे हैं',
+    'Taro asleep on a fluffy gray blanket':
+        'Taro एक मुलायम, फूले हुए स्लेटी कंबल पर सो रही है',
+    'Taro curled up on an orange plaid blanket':
+        'Taro नारंगी रंग के चौखानेदार कंबल पर गोल होकर लेटी है',
+    'Taro looking at the camera with a white dog behind her':
+        'Taro कैमरे की ओर देख रही है और उसके पीछे एक सफ़ेद कुत्ता '
+        'है',
+    'Taro on a green sofa with a brown dog behind her':
+        'Taro हरे सोफ़े पर है और उसके पीछे एक भूरा कुत्ता है',
+    'Taro sharing a cushion with a cream-colored dog':
+        'Taro और क्रीम रंग का एक कुत्ता एक ही गद्दी पर हैं',
+    'Taro sleeping on her back beside a gray blanket':
+        'Taro एक स्लेटी कंबल के पास पीठ के बल सो रही है',
     'Text': 'टेक्स्ट',
     'Text Scaling': 'टेक्स्ट का आकार',
     'Text preview on collapsed comment can be turned off in '
@@ -4365,6 +4453,17 @@ translationCatalogs = <String, Map<String, String>>{
         'タップすると前のルート階層のコメントに移動します。\n\n長押しするとスレッドの先頭に移動します。\n\n'
         'ドラッグしてボタンの位置を変更できます。',
     'Tap to adjust thread appearance in Settings.': 'タップして設定でスレッドの表示を調整できます。',
+    'Taro and a dog curled up asleep, back to back': '背中合わせに丸くなって眠るTaroと犬',
+    'Taro and a dog napping together on a pet bed': 'ペット用ベッドで一緒にお昼寝するTaroと犬',
+    'Taro asleep on a fluffy gray blanket': 'ふわふわのグレーの毛布の上で眠るTaro',
+    'Taro curled up on an orange plaid blanket': 'オレンジ色のチェック柄の毛布の上で丸くなるTaro',
+    'Taro looking at the camera with a white dog behind her':
+        'カメラを見つめるTaroと、その後ろにいる白い犬',
+    'Taro on a green sofa with a brown dog behind her':
+        '緑のソファにいるTaroと、その後ろにいる茶色の犬',
+    'Taro sharing a cushion with a cream-colored dog':
+        'クリーム色の犬とひとつのクッションを分け合うTaro',
+    'Taro sleeping on her back beside a gray blanket': 'グレーの毛布のそばで仰向けに眠るTaro',
     'Text': '本文',
     'Text Scaling': '文字の拡大率',
     'Text preview on collapsed comment can be turned off in '
@@ -5052,6 +5151,21 @@ translationCatalogs = <String, Map<String, String>>{
         '이 버튼을 탭하면 이전 최상위 댓글로 이동합니다.\n\n길게 누르면 스레드의 처음으로 이동합니다.\n\n'
         '드래그하여 버튼 위치를 바꿀 수 있습니다.',
     'Tap to adjust thread appearance in Settings.': '탭하여 설정에서 스레드 모양을 조정하세요.',
+    'Taro and a dog curled up asleep, back to back':
+        '서로 등을 맞대고 몸을 웅크린 채 자는 Taro와 강아지',
+    'Taro and a dog napping together on a pet bed':
+        '반려동물 침대에서 함께 낮잠 자는 Taro와 강아지',
+    'Taro asleep on a fluffy gray blanket': '폭신한 회색 담요 위에서 자는 Taro',
+    'Taro curled up on an orange plaid blanket':
+        '주황색 체크무늬 담요 위에 몸을 동그랗게 말고 있는 Taro',
+    'Taro looking at the camera with a white dog behind her':
+        '카메라를 바라보는 Taro와 그 뒤에 있는 흰 강아지',
+    'Taro on a green sofa with a brown dog behind her':
+        '초록색 소파 위의 Taro와 그 뒤에 있는 갈색 강아지',
+    'Taro sharing a cushion with a cream-colored dog':
+        '크림색 강아지와 같은 쿠션 위에 있는 Taro',
+    'Taro sleeping on her back beside a gray blanket':
+        '회색 담요 옆에서 배를 위로 하고 자는 Taro',
     'Text': '내용',
     'Text Scaling': '텍스트 배율',
     'Text preview on collapsed comment can be turned off in '
@@ -5798,6 +5912,26 @@ translationCatalogs = <String, Map<String, String>>{
     'Tap to adjust thread appearance in Settings.':
         'Toque para ajustar a aparência das discussões nas '
         'configurações.',
+    'Taro and a dog curled up asleep, back to back':
+        'Taro e um cachorro dormindo enroscados, de costas um para '
+        'o outro',
+    'Taro and a dog napping together on a pet bed':
+        'Taro e um cachorro tirando uma soneca juntos em uma '
+        'caminha',
+    'Taro asleep on a fluffy gray blanket':
+        'Taro dormindo em uma manta cinza felpuda',
+    'Taro curled up on an orange plaid blanket':
+        'Taro enroscada em uma manta xadrez laranja',
+    'Taro looking at the camera with a white dog behind her':
+        'Taro olhando para a câmera com um cachorro branco atrás '
+        'dela',
+    'Taro on a green sofa with a brown dog behind her':
+        'Taro em um sofá verde com um cachorro marrom atrás dela',
+    'Taro sharing a cushion with a cream-colored dog':
+        'Taro dividindo uma almofada com um cachorro de cor creme',
+    'Taro sleeping on her back beside a gray blanket':
+        'Taro dormindo de barriga para cima ao lado de uma manta '
+        'cinza',
     'Text': 'Texto',
     'Text Scaling': 'Escala do texto',
     'Text preview on collapsed comment can be turned off in '
@@ -6523,6 +6657,15 @@ translationCatalogs = <String, Map<String, String>>{
             'thread.\n\nDrag to move the button around.':
         '点击此按钮可前往上一条根评论。\n\n长按可跳至讨论串开头。\n\n拖动可调整按钮位置。',
     'Tap to adjust thread appearance in Settings.': '点击可在设置中调整讨论串外观。',
+    'Taro and a dog curled up asleep, back to back': 'Taro 和一只狗背靠背，各自蜷成一团睡着了',
+    'Taro and a dog napping together on a pet bed': 'Taro 和一只狗在宠物床上一起打盹',
+    'Taro asleep on a fluffy gray blanket': 'Taro 睡在毛茸茸的灰色毯子上',
+    'Taro curled up on an orange plaid blanket': 'Taro 蜷在橙色格子毯上',
+    'Taro looking at the camera with a white dog behind her':
+        'Taro 看着镜头，身后有一只白色的狗',
+    'Taro on a green sofa with a brown dog behind her': 'Taro 在绿色沙发上，身后有一只棕色的狗',
+    'Taro sharing a cushion with a cream-colored dog': 'Taro 和一只奶油色的狗共用一个坐垫',
+    'Taro sleeping on her back beside a gray blanket': 'Taro 仰躺在灰色毯子旁睡觉',
     'Text': '正文',
     'Text Scaling': '文字缩放',
     'Text preview on collapsed comment can be turned off in '
@@ -7180,6 +7323,15 @@ translationCatalogs = <String, Map<String, String>>{
             'thread.\n\nDrag to move the button around.':
         '點選這個按鈕可前往上一則頂層留言。\n\n長按可跳至討論串開頭。\n\n拖曳可調整按鈕的位置。',
     'Tap to adjust thread appearance in Settings.': '點選可在設定中調整討論串外觀。',
+    'Taro and a dog curled up asleep, back to back': 'Taro 和一隻狗背靠背，各自蜷成一團睡著了',
+    'Taro and a dog napping together on a pet bed': 'Taro 和一隻狗在寵物床上一起打盹',
+    'Taro asleep on a fluffy gray blanket': 'Taro 睡在毛茸茸的灰色毯子上',
+    'Taro curled up on an orange plaid blanket': 'Taro 蜷在橘色格子毯上',
+    'Taro looking at the camera with a white dog behind her':
+        'Taro 看著鏡頭，身後有一隻白色的狗',
+    'Taro on a green sofa with a brown dog behind her': 'Taro 在綠色沙發上，身後有一隻棕色的狗',
+    'Taro sharing a cushion with a cream-colored dog': 'Taro 和一隻奶油色的狗共用一個坐墊',
+    'Taro sleeping on her back beside a gray blanket': 'Taro 仰躺在灰色毯子旁睡覺',
     'Text': '正文',
     'Text Scaling': '文字縮放',
     'Text preview on collapsed comment can be turned off in '
