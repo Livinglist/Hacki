@@ -168,7 +168,7 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
   final Map<int, StreamSubscription<Comment>> _streamSubscriptions =
       <int, StreamSubscription<Comment>>{};
 
-  final int _tipIndex = Random().nextInt(12);
+  final int _tipIndex = Random().nextInt(Constants.tipCount);
 
   String get currentTips => Constants.tipAt(_tipIndex);
 
