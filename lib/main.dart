@@ -19,9 +19,11 @@ import 'package:hacki/config/router.dart';
 import 'package:hacki/cubits/cubits.dart';
 import 'package:hacki/l10n/l10n.dart';
 import 'package:hacki/models/preference.dart';
+import 'package:hacki/models/status.dart';
 import 'package:hacki/repositories/preference_repository.dart';
 import 'package:hacki/screens/widgets/widgets.dart';
 import 'package:hacki/services/fetcher.dart';
+import 'package:hacki/services/story_widget_service.dart';
 import 'package:hacki/styles/styles.dart';
 import 'package:hacki/utils/utils.dart';
 import 'package:hive/hive.dart';
@@ -268,6 +270,7 @@ class HackiApp extends StatelessWidget {
           HapticFeedbackUtils.enabled = state.isHapticFeedbackEnabled;
         },
         buildWhen: (PreferenceState previous, PreferenceState current) =>
+            previous.status != current.status ||
             previous.languageCode != current.languageCode ||
             previous.appColor != current.appColor ||
             previous.font != current.font ||
@@ -298,110 +301,115 @@ class HackiApp extends StatelessWidget {
             ),
             initial: savedThemeMode ?? AdaptiveThemeMode.system,
             builder: (ThemeData theme, ThemeData darkTheme) {
-              return FutureBuilder<AdaptiveThemeMode?>(
-                future: AdaptiveTheme.getThemeMode(),
-                builder:
-                    (
-                      BuildContext context,
-                      AsyncSnapshot<AdaptiveThemeMode?> snapshot,
-                    ) {
-                      final AdaptiveThemeMode? mode = snapshot.data;
-                      ThemeUtils.updateStatusBarSetting(
-                        SchedulerBinding
-                            .instance
-                            .platformDispatcher
-                            .platformBrightness,
-                        mode,
-                      );
-                      final bool isDarkModeEnabled = () {
-                        if (mode == null) {
-                          return View.of(
-                                context,
-                              ).platformDispatcher.platformBrightness ==
-                              Brightness.dark;
-                        } else {
-                          return mode == AdaptiveThemeMode.dark ||
-                              (mode == AdaptiveThemeMode.system &&
-                                  View.of(
-                                        context,
-                                      ).platformDispatcher.platformBrightness ==
-                                      Brightness.dark);
-                        }
-                      }();
-                      return DynamicColorBuilder(
-                        builder:
-                            (
-                              ColorScheme? lightDynamic,
-                              ColorScheme? darkDynamic,
-                            ) {
-                              final ColorScheme fallbackColorScheme =
-                                  ColorScheme.fromSeed(
-                                    brightness: isDarkModeEnabled
-                                        ? Brightness.dark
-                                        : Brightness.light,
+              return Builder(
+                builder: (BuildContext context) {
+                  final AdaptiveThemeMode mode = AdaptiveTheme.of(context).mode;
+                  ThemeUtils.updateStatusBarSetting(
+                    SchedulerBinding
+                        .instance
+                        .platformDispatcher
+                        .platformBrightness,
+                    mode,
+                  );
+                  final ThemeMode themeMode = state.isHackerNewsThemeEnabled
+                      ? ThemeMode.system
+                      : switch (mode) {
+                          AdaptiveThemeMode.light => ThemeMode.light,
+                          AdaptiveThemeMode.dark => ThemeMode.dark,
+                          AdaptiveThemeMode.system => ThemeMode.system,
+                        };
+                  return DynamicColorBuilder(
+                    builder:
+                        (ColorScheme? lightDynamic, ColorScheme? darkDynamic) {
+                          ThemeData buildTheme(
+                            Brightness brightness,
+                            ColorScheme? dynamicScheme,
+                          ) {
+                            final bool dark = brightness == Brightness.dark;
+                            if (state.isHackerNewsThemeEnabled) {
+                              return dark
+                                  ? HackerNewsDarkTheme.theme
+                                  : HackerNewsTheme.theme;
+                            }
+                            final ColorScheme scheme =
+                                state.isDynamicColorEnabled &&
+                                    dynamicScheme != null
+                                ? dynamicScheme
+                                : ColorScheme.fromSeed(
+                                    brightness: brightness,
                                     seedColor: state.appColor,
                                     dynamicSchemeVariant:
                                         DynamicSchemeVariant.fidelity,
                                   );
-                              final ColorScheme colorScheme =
-                                  state.isDynamicColorEnabled
-                                  ? ((isDarkModeEnabled
-                                            ? darkDynamic
-                                            : lightDynamic) ??
-                                        fallbackColorScheme)
-                                  : fallbackColorScheme;
-                              return FeatureDiscovery(
-                                child: MediaQuery(
-                                  data: state.textScaleFactor == 1
-                                      ? MediaQuery.of(context)
-                                      : MediaQuery.of(context).copyWith(
-                                          textScaler: TextScaler.linear(
-                                            state.textScaleFactor,
+                            return AppTheme.theme(
+                              scheme,
+                              state.font,
+                              isDarkModeEnabled: dark,
+                              isTrueDarkModeEnabled:
+                                  state.isTrueDarkModeEnabled,
+                            );
+                          }
+
+                          final ThemeData light = buildTheme(
+                            Brightness.light,
+                            lightDynamic,
+                          );
+                          final ThemeData dark = buildTheme(
+                            Brightness.dark,
+                            darkDynamic,
+                          );
+                          if (Platform.isIOS &&
+                              state.status == Status.success) {
+                            unawaited(
+                              StoryWidgetService.updateTheme(
+                                light: light,
+                                dark: dark,
+                                mode: themeMode,
+                              ),
+                            );
+                          }
+                          return FeatureDiscovery(
+                            child: MediaQuery(
+                              data: state.textScaleFactor == 1
+                                  ? MediaQuery.of(context)
+                                  : MediaQuery.of(context).copyWith(
+                                      textScaler: TextScaler.linear(
+                                        state.textScaleFactor,
+                                      ),
+                                    ),
+                              child: MaterialApp.router(
+                                title: 'Hacki',
+                                locale: L10n.localeForLanguageCode(
+                                  state.languageCode,
+                                ),
+                                supportedLocales: L10n.supportedLocales,
+                                localeListResolutionCallback:
+                                    L10n.localeListResolutionCallback,
+                                localizationsDelegates:
+                                    L10n.localizationsDelegates,
+                                debugShowCheckedModeBanner: false,
+                                themeMode: themeMode,
+                                theme: light,
+                                darkTheme: dark,
+                                routerConfig: router,
+                                builder:
+                                    (BuildContext context, Widget? child) =>
+                                        LocaleListener(
+                                          child: BuildBranchWatermark(
+                                            child: state.isDevModeEnabled
+                                                ? _buildDevOverlay(
+                                                    context,
+                                                    child!,
+                                                  )
+                                                : child!,
                                           ),
                                         ),
-                                  child: MaterialApp.router(
-                                    title: 'Hacki',
-                                    locale: L10n.localeForLanguageCode(
-                                      state.languageCode,
-                                    ),
-                                    supportedLocales: L10n.supportedLocales,
-                                    localeListResolutionCallback:
-                                        L10n.localeListResolutionCallback,
-                                    localizationsDelegates:
-                                        L10n.localizationsDelegates,
-                                    debugShowCheckedModeBanner: false,
-                                    darkTheme: state.isHackerNewsThemeEnabled
-                                        ? HackerNewsDarkTheme.theme
-                                        : null,
-                                    theme: state.isHackerNewsThemeEnabled
-                                        ? HackerNewsTheme.theme
-                                        : AppTheme.theme(
-                                            colorScheme,
-                                            state.font,
-                                            isDarkModeEnabled:
-                                                isDarkModeEnabled,
-                                            isTrueDarkModeEnabled:
-                                                state.isTrueDarkModeEnabled,
-                                          ),
-                                    routerConfig: router,
-                                    builder:
-                                        (BuildContext context, Widget? child) =>
-                                            LocaleListener(
-                                              child: BuildBranchWatermark(
-                                                child: state.isDevModeEnabled
-                                                    ? _buildDevOverlay(
-                                                        context,
-                                                        child!,
-                                                      )
-                                                    : child!,
-                                              ),
-                                            ),
-                                  ),
-                                ),
-                              );
-                            },
-                      );
-                    },
+                              ),
+                            ),
+                          );
+                        },
+                  );
+                },
               );
             },
           );

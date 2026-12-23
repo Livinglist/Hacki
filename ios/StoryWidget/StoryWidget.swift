@@ -1,69 +1,141 @@
-import WidgetKit
-import SwiftUI
 import AppIntents
+import SwiftUI
+import WidgetKit
 
-struct StoryWidgetView : View {
-    @Environment(\.widgetFamily) var family
-    @Environment(\.showsWidgetContainerBackground) var showsWidgetContainerBackground
-    var story: Story
-    var source: StorySource
+struct StoryWidgetView: View {
+    @Environment(\.widgetFamily) private var family
+    @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.showsWidgetContainerBackground) private var showsBackground
+    let entry: StoryEntry
+
+    private var palette: StoryWidgetTheme.Palette? {
+        colorScheme == .dark ? entry.theme?.dark : entry.theme?.light
+    }
+
+    private var metadataColor: Color {
+        palette.map { Color(argb: $0.metadata) } ?? .secondary
+    }
+
+    private func font(_ size: CGFloat, bold: Bool = false) -> Font {
+        StoryWidgetTheme.textFont(for: palette?.font, size: size, bold: bold)
+    }
 
     var body: some View {
-        switch family {
-        case .accessoryRectangular:
-            VStack(alignment: .leading, spacing: 0) {
-                Text(story.shortMetadata)
-                    .font(.caption)
-                Text(story.title.orEmpty)
-                    .font(.caption).fontWeight(.bold)
-                    .multilineTextAlignment(.leading)
-                    .frame(maxWidth: .infinity, alignment: .topLeading)
-                Spacer(minLength: 0)
-            }
-            .containerBackground(for: .widget) {
-                Color(UIColor.secondarySystemBackground)
-            }
-            .widgetURL(URL(string: "hacki:///item?id=\(story.id)"))
-        default:
-            HStack {
-                VStack {
-                    Text(story.title.orEmpty)
-                        .font(family == .systemSmall ? .system(size: 14) : .body)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .multilineTextAlignment(.leading)
-                    if let text = story.text, text.isNotEmpty {
-                        HStack {
-                            Text(text.replacingOccurrences(of: "\n", with: " "))
-                                .font(.footnote)
-                                .lineLimit(3)
-                                .foregroundColor(.gray)
-                            Spacer()
-                        }
+        Group {
+            if let story = entry.stories.first {
+                VStack(spacing: 3) {
+                    switch family {
+                    case .accessoryRectangular:
+                        accessory(story)
+                    case .systemSmall:
+                        small(story)
+                    default:
+                        storyList
                     }
-                    Spacer()
-                    HStack {
-                        if let url = story.readableUrl {
-                            Text(url)
-                                .font(family == .systemSmall ? .system(size: 8) : .footnote)
-                                .foregroundColor(.orange)
-                        }
-                        Spacer()
-                    }
-                    Divider().frame(maxWidth: .infinity)
-                    HStack(alignment: .center) {
-                        Text("\(source.rawValue.uppercased()) | \(story.metadata)")
-                            .font(family == .systemSmall ? showsWidgetContainerBackground ? .system(size: 10) : .system(size: 8) : .caption)
-                            .padding(.top, showsWidgetContainerBackground ? 2 : .zero)
-                        Spacer()
-                    }
+                    footer
                 }
+                .widgetURL(family.storyCount == 1 ? story.deepLink : nil)
+            } else {
+                Text(Story.errorPlaceholder.title.orEmpty)
+                    .font(font(13))
             }
-            .padding(.all, showsWidgetContainerBackground ? .zero : nil)
-            .containerBackground(for: .widget) {
-                Color(UIColor.secondarySystemBackground)
-            }
-            .widgetURL(URL(string: "hacki:///item?id=\(story.id)"))
         }
+        .foregroundStyle(palette.map { Color(argb: $0.title) } ?? .primary)
+        .containerBackground(for: .widget) {
+            palette.map { Color(argb: $0.background) } ?? Color(uiColor: .secondarySystemBackground)
+        }
+    }
+
+    private var storyList: some View {
+        VStack(spacing: 0) {
+            ForEach(entry.stories) { story in
+                if story.id != entry.stories.first?.id { Divider() }
+                Link(destination: story.deepLink) {
+                    VStack(alignment: .leading, spacing: 1) {
+                        Text(story.title.orEmpty)
+                            .font(font(family == .systemMedium ? 15 : 16, bold: true))
+                            .lineLimit(family == .systemMedium ? 1 : 2)
+                            .minimumScaleFactor(0.85)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                        Text(story.metadata)
+                            .font(font(10))
+                            .foregroundStyle(metadataColor)
+                            .lineLimit(1)
+                            .layoutPriority(1)
+                    }
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+            }
+        }
+    }
+
+    private var footer: some View {
+        HStack(spacing: 3) {
+            Text(entry.source.rawValue.uppercased())
+            Spacer(minLength: 0)
+            if let fetchedAt = entry.fetchedAt {
+                Image(systemName: "arrow.clockwise")
+                Text(fetchedAt, format: .dateTime.month(.abbreviated).day().hour().minute())
+                    .accessibilityLabel("Last fetched \(fetchedAt.formatted())")
+            }
+        }
+        .font(font(family.storyCount == 1 ? 9 : 10))
+        .foregroundStyle(metadataColor)
+        .lineLimit(1)
+        .minimumScaleFactor(0.75)
+        .layoutPriority(2)
+    }
+
+    private func accessory(_ story: Story) -> some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Text(story.shortMetadata)
+                .lineLimit(1)
+                .font(font(12))
+                .foregroundStyle(metadataColor)
+            Text(story.title.orEmpty)
+                .font(font(14, bold: true))
+                .minimumScaleFactor(0.9)
+                .frame(maxWidth: .infinity, alignment: .topLeading)
+            Spacer(minLength: 0)
+        }
+    }
+
+    private func small(_ story: Story) -> some View {
+        VStack(alignment: .leading, spacing: 3) {
+            Text(story.title.orEmpty)
+                .font(font(16))
+                .lineLimit(3)
+                .minimumScaleFactor(0.9)
+                .layoutPriority(1)
+            if let text = story.text, text.isNotEmpty {
+                Text(text.replacingOccurrences(of: "\n", with: " "))
+                    .font(font(12))
+                    .lineLimit(3)
+                    .foregroundStyle(metadataColor)
+            }
+            Spacer(minLength: 0)
+            if let url = story.readableUrl {
+                Text(url)
+                    .font(font(8))
+                    .lineLimit(1)
+                    .foregroundStyle(palette.map { Color(argb: $0.body) } ?? .secondary)
+            }
+            Divider()
+            Text(story.metadata)
+                .font(font(showsBackground ? 10 : 8))
+                .lineLimit(2)
+                .foregroundStyle(metadataColor)
+                .padding(.top, showsBackground ? 2 : 0)
+        }
+        .padding(showsBackground ? 0 : 8)
+    }
+}
+
+private extension Story {
+    var deepLink: URL {
+        URL(string: "hacki:///item?id=\(id)")!
     }
 }
 
@@ -74,11 +146,12 @@ struct StoryWidget: Widget {
         AppIntentConfiguration(
             kind: kind,
             intent: SelectStoryTypeIntent.self,
-            provider: StoryTimelineProvider()) { entry in
-                StoryWidgetView(story: entry.story, source: entry.source)
+            provider: StoryTimelineProvider()
+        ) { entry in
+            StoryWidgetView(entry: entry)
         }
-        .supportedFamilies([.systemSmall, .systemMedium, .accessoryRectangular])
-        .configurationDisplayName("Story on Hacker News")
-        .description("Watch out. It's hot.")
+        .supportedFamilies(WidgetFamily.storyFamilies)
+        .configurationDisplayName("Stories on Hacker News")
+        .description("See the latest stories from your selected category.")
     }
 }
