@@ -45,6 +45,7 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   late PreferenceState preferences;
+  late MockHackerNewsRepository repository;
   late CommentsCubit cubit;
 
   final Comment alive = _comment(1, text: 'A live comment about Rust');
@@ -78,6 +79,7 @@ void main() {
 
   setUp(() {
     locator.registerSingleton<Logger>(MockLogger());
+    repository = MockHackerNewsRepository();
     showDead(enabled: true);
     final _Preferences preferenceCubit = _Preferences();
     when(() => preferenceCubit.state).thenAnswer((_) => preferences);
@@ -106,7 +108,7 @@ void main() {
       defaultCommentsOrder: CommentsOrder.natural,
       commentCache: CommentCache(),
       offlineRepository: _Offline(),
-      hackerNewsRepository: MockHackerNewsRepository(),
+      hackerNewsRepository: repository,
       hackerNewsWebRepository: _Web(),
       collapseStateCacheRepository: _Collapse(),
       appLifecycleService: lifecycle,
@@ -122,6 +124,73 @@ void main() {
   tearDown(() async {
     await cubit.close();
     await locator.reset();
+  });
+
+  group('dead comment in a separate thread', () {
+    late Comment fetched;
+
+    setUp(() {
+      fetched = Comment.fromJson(const <String, dynamic>{
+        'id': 2,
+        'parent': 42,
+        'by': 'op',
+        'text': '[dead]',
+        'dead': true,
+        'kids': <int>[4],
+      });
+      when(
+        () => repository.fetchItem(id: deadByOp.id),
+      ).thenAnswer((_) async => fetched);
+      when(
+        () => repository.fetchCommentsStream(
+          ids: any(named: 'ids'),
+          getFromCache: any(named: 'getFromCache'),
+        ),
+      ).thenAnswer((_) => const Stream<Comment>.empty());
+      cubit.emit(
+        cubit.state.copyWith(
+          item: deadByOp,
+          isOfflineReading: false,
+          fetchMode: FetchMode.lazy,
+        ),
+      );
+    });
+
+    test(
+      'keeps the body and updates thread links on open and refresh',
+      () async {
+        await cubit.init(shouldUseCommentCacheInMemory: true);
+        final BuildableComment root = cubit.state.item as BuildableComment;
+        expect(root.text, deadByOp.text);
+        expect(root.elements.single.text, deadByOp.text);
+        expect(root.dead, isTrue);
+        expect(root.parent, 42);
+        expect(root.kids, <int>[4]);
+
+        if (cubit.state.status != CommentsStatus.allLoaded) {
+          await cubit.stream.firstWhere(
+            (CommentsState state) => state.status == CommentsStatus.allLoaded,
+          );
+        }
+        fetched = fetched.copyWith(kid: 5);
+        await cubit.refresh(onError: null);
+        expect(cubit.state.item.text, deadByOp.text);
+        expect(cubit.state.item.kids, <int>[4, 5]);
+      },
+    );
+
+    test('keeps the placeholder when dead comments are hidden', () async {
+      showDead(enabled: false);
+      await cubit.init();
+      expect(cubit.state.item.text, '[dead]');
+    });
+
+    test('uses the new body if the comment is live again', () async {
+      fetched = _comment(deadByOp.id, text: 'Updated body');
+      await cubit.init();
+      expect(cubit.state.item.dead, isFalse);
+      expect(cubit.state.item.text, fetched.text);
+    });
   });
 
   test('the dead filter alone lists every dead comment', () async {
