@@ -106,6 +106,7 @@ dev_dependencies:
     sdk: flutter
   mocktail: ^1.0.5
   very_good_analysis: ^11.1.0
+  webview_flutter_platform_interface: ^2.15.1
 
 flutter:
   uses-material-design: true

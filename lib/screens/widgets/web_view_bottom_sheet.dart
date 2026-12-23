@@ -28,51 +28,48 @@ class _WebViewBottomSheetState extends State<WebViewBottomSheet>
     with SingleTickerProviderStateMixin {
   final DraggableScrollableController _sheetController =
       DraggableScrollableController();
-  final TextEditingController _urlController = TextEditingController();
   late final WebViewController _controller;
+  WebViewWidget? _webView;
+  String? _currentUrl;
   late final AnimationController _animController;
   late final Animation<double> _rotationAnim;
+  late final Animation<double> _webViewOpacity;
   static const double _minChildSize = 0.1;
+  static const double _middleChildSize = 0.5;
   static const double _maxChildSize = 0.94;
+  bool _isExpanded = false;
   bool _isLoading = false;
   bool _canGoBack = false;
   bool _canGoForward = false;
-  double _loadingProgress = 0;
 
   @override
   void initState() {
     super.initState();
-    _urlController.text = widget.initialUrl;
     _controller = WebViewController()
       ..setJavaScriptMode(JavaScriptMode.unrestricted)
       ..setNavigationDelegate(
         NavigationDelegate(
           onPageStarted: (String url) {
-            if (!mounted) return;
+            if (!mounted || !widget.isVisible) return;
             setState(() {
               _isLoading = true;
-              _loadingProgress = 0;
-              _urlController.text = url;
+              _currentUrl = url;
             });
           },
-          onProgress: (int progress) {
-            if (!mounted) return;
-            setState(() => _loadingProgress = progress / 100.0);
-          },
           onPageFinished: (String url) async {
+            if (!mounted || !widget.isVisible) return;
             final bool canBack = await _controller.canGoBack();
             final bool canFwd = await _controller.canGoForward();
-            if (!mounted) return;
+            if (!mounted || !widget.isVisible) return;
             setState(() {
               _isLoading = false;
-              _loadingProgress = 1.0;
               _canGoBack = canBack;
               _canGoForward = canFwd;
-              _urlController.text = url;
+              _currentUrl = url;
             });
           },
           onWebResourceError: (WebResourceError error) {
-            if (!mounted) return;
+            if (!mounted || !_isLoading) return;
             setState(() => _isLoading = false);
           },
         ),
@@ -84,48 +81,61 @@ class _WebViewBottomSheetState extends State<WebViewBottomSheet>
       vsync: this,
     );
     _rotationAnim = Tween<double>(begin: 0, end: 0.5).animate(_animController);
-    _sheetController.addListener(() {
-      final double newSize = _sheetController.size;
+    // Keep the page fully opaque at both open snap points.
+    _webViewOpacity = CurveTween(
+      curve: const Interval(
+        0,
+        (_middleChildSize - _minChildSize) / (_maxChildSize - _minChildSize),
+      ),
+    ).animate(_animController);
+    _sheetController.addListener(_onSheetSizeChanged);
+  }
 
-      final double scrollPosition =
-          ((newSize - _minChildSize) / (_maxChildSize - _minChildSize)).clamp(
-            0.0,
-            1.0,
-          );
+  void _onSheetSizeChanged() {
+    final double size = _sheetController.size;
+    _animController.value =
+        (size - _minChildSize) / (_maxChildSize - _minChildSize);
 
-      _animController.animateTo(scrollPosition, duration: Duration.zero);
+    final bool expanded = size > _minChildSize;
+    if (expanded == _isExpanded) return;
+
+    // Preload through the controller, but only attach a platform view once
+    // the reader expands the sheet. Keep its element across later collapses
+    // because Android's fullscreen callbacks retain the original context.
+    setState(() {
+      _isExpanded = expanded;
+      _webView ??= WebViewWidget(controller: _controller);
     });
   }
 
   @override
   void didUpdateWidget(WebViewBottomSheet oldWidget) {
     super.didUpdateWidget(oldWidget);
+    if (oldWidget.isVisible == widget.isVisible) return;
 
-    /// When the sheet is revealed again after being hidden, reload the
-    /// original page (it was navigated to about:blank when closed to stop
-    /// any media playback).
-    if (!oldWidget.isVisible && widget.isVisible) {
+    if (widget.isVisible) {
       _controller.loadRequest(Uri.parse(widget.initialUrl));
+    } else {
+      _currentUrl = null;
+      _isLoading = false;
+      _canGoBack = false;
+      _canGoForward = false;
+      _stopPlayback();
     }
+  }
+
+  void _stopPlayback() {
+    // WKWebView can keep playing media after the view is hidden or removed.
+    _controller.loadRequest(Uri.parse('about:blank'));
   }
 
   @override
   void dispose() {
-    /// Navigate the web view away from the loaded page so any audio/video it
-    /// is playing stops when the sheet is torn down (e.g. leaving the item
-    /// screen). WKWebView keeps playing media otherwise.
-    _controller.loadRequest(Uri.parse('about:blank'));
+    _stopPlayback();
     _animController.dispose();
-    _urlController.dispose();
     _sheetController.dispose();
     super.dispose();
   }
-
-  void _loadUrl(String url) {
-    _controller.loadRequest(Uri.parse(widget.initialUrl));
-  }
-
-  void _refresh() => _controller.reload();
 
   @override
   Widget build(BuildContext context) {
@@ -136,7 +146,7 @@ class _WebViewBottomSheetState extends State<WebViewBottomSheet>
       minChildSize: _minChildSize,
       maxChildSize: _maxChildSize,
       snap: true,
-      snapSizes: const <double>[_minChildSize, 0.5, _maxChildSize],
+      snapSizes: const <double>[_minChildSize, _middleChildSize, _maxChildSize],
       builder: (BuildContext context, ScrollController scrollController) {
         return Material(
           color: Palette.transparent,
@@ -189,20 +199,16 @@ class _WebViewBottomSheetState extends State<WebViewBottomSheet>
                           ),
                         ),
                         _UrlBar(
-                          controller: _urlController,
+                          url: _currentUrl ?? widget.initialUrl,
                           isLoading: _isLoading,
-                          loadingProgress: _loadingProgress,
-                          canGoBack: _canGoBack,
-                          canGoForward: _canGoForward,
-                          onBack: () => _controller.goBack(),
-                          onForward: () => _controller.goForward(),
-                          onRefresh: _refresh,
+                          onBack: _canGoBack ? _controller.goBack : null,
+                          onForward: _canGoForward
+                              ? _controller.goForward
+                              : null,
+                          onRefresh: _controller.reload,
                           onClose: () {
                             if (_sheetController.isAttached) {
                               if (_sheetController.size == _minChildSize) {
-                                _controller.loadRequest(
-                                  Uri.parse('about:blank'),
-                                );
                                 widget.onCloseTapped();
                               } else {
                                 _sheetController.animateTo(
@@ -213,26 +219,28 @@ class _WebViewBottomSheetState extends State<WebViewBottomSheet>
                               }
                             }
                           },
-                          onSubmit: _loadUrl,
                         ),
                         SizedBoxes.pt8,
                       ],
                     ),
                   ),
                 ),
-                Expanded(
-                  key: ValueKey<double>(
-                    _sheetController.isAttached
-                        ? _sheetController.size
-                        : _minChildSize,
-                  ),
-                  child: ClipRRect(
-                    borderRadius: const BorderRadius.vertical(
-                      bottom: Radius.circular(Dimens.pt20),
+                if (_webView != null)
+                  Expanded(
+                    child: Visibility(
+                      visible: widget.isVisible && _isExpanded,
+                      maintainState: true,
+                      child: ClipRRect(
+                        borderRadius: const BorderRadius.vertical(
+                          bottom: Radius.circular(Dimens.pt20),
+                        ),
+                        child: FadeTransition(
+                          opacity: _webViewOpacity,
+                          child: _webView,
+                        ),
+                      ),
                     ),
-                    child: WebViewWidget(controller: _controller),
                   ),
-                ),
               ],
             ),
           ),
@@ -242,36 +250,23 @@ class _WebViewBottomSheetState extends State<WebViewBottomSheet>
   }
 }
 
-class _UrlBar extends StatefulWidget {
+class _UrlBar extends StatelessWidget {
   const _UrlBar({
-    required this.controller,
+    required this.url,
     required this.isLoading,
-    required this.loadingProgress,
-    required this.canGoBack,
-    required this.canGoForward,
     required this.onBack,
     required this.onForward,
     required this.onRefresh,
     required this.onClose,
-    required this.onSubmit,
   });
 
-  final TextEditingController controller;
+  final String url;
   final bool isLoading;
-  final double loadingProgress;
-  final bool canGoBack;
-  final bool canGoForward;
-  final VoidCallback onBack;
-  final VoidCallback onForward;
+  final VoidCallback? onBack;
+  final VoidCallback? onForward;
   final VoidCallback onRefresh;
   final VoidCallback onClose;
-  final ValueChanged<String> onSubmit;
 
-  @override
-  State<_UrlBar> createState() => _UrlBarState();
-}
-
-class _UrlBarState extends State<_UrlBar> {
   @override
   Widget build(BuildContext context) {
     final ColorScheme colorScheme = Theme.of(context).colorScheme;
@@ -288,7 +283,7 @@ class _UrlBarState extends State<_UrlBar> {
               size: TextDimens.pt18,
               color: colorScheme.onPrimaryContainer,
             ),
-            onPressed: widget.canGoBack ? widget.onBack : null,
+            onPressed: onBack,
             visualDensity: VisualDensity.compact,
           ),
           IconButton(
@@ -297,7 +292,7 @@ class _UrlBarState extends State<_UrlBar> {
               size: TextDimens.pt18,
               color: colorScheme.onPrimaryContainer,
             ),
-            onPressed: widget.canGoForward ? widget.onForward : null,
+            onPressed: onForward,
             visualDensity: VisualDensity.compact,
           ),
           SizedBoxes.pt4,
@@ -314,7 +309,7 @@ class _UrlBarState extends State<_UrlBar> {
                 children: <Widget>[
                   Expanded(
                     child: Text(
-                      _displayUrl(widget.controller.text),
+                      _displayUrl(url),
                       style: TextStyle(
                         fontSize: TextDimens.pt12,
                         color: colorScheme.onSurface,
@@ -329,11 +324,11 @@ class _UrlBarState extends State<_UrlBar> {
           SizedBoxes.pt4,
           IconButton(
             icon: Icon(
-              widget.isLoading ? Icons.close_rounded : Icons.refresh_rounded,
+              isLoading ? Icons.close_rounded : Icons.refresh_rounded,
               size: TextDimens.pt20,
               color: colorScheme.onPrimaryContainer,
             ),
-            onPressed: widget.onRefresh,
+            onPressed: onRefresh,
             visualDensity: VisualDensity.compact,
           ),
           IconButton(
@@ -342,7 +337,7 @@ class _UrlBarState extends State<_UrlBar> {
               size: TextDimens.pt20,
               color: colorScheme.onPrimaryContainer,
             ),
-            onPressed: widget.onClose,
+            onPressed: onClose,
             visualDensity: VisualDensity.compact,
           ),
         ],
