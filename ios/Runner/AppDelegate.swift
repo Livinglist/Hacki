@@ -8,12 +8,14 @@ import Photos
 
 @main
 @objc class AppDelegate: FlutterAppDelegate, FlutterImplicitEngineDelegate {
+    let threadActivity = ThreadActivityController()
     private var translationBridge: NativeTranslationBridge?
 
     override func application(
         _ application: UIApplication,
         didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
     ) -> Bool {
+        threadActivity.register()
         let center = UNUserNotificationCenter.current()
         center.delegate = self
         
@@ -34,6 +36,7 @@ import Photos
 
     func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
         GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
+        threadActivity.connect(engineBridge.applicationRegistrar.messenger())
         translationBridge = NativeTranslationBridge(
             binaryMessenger: engineBridge.applicationRegistrar.messenger()
         )

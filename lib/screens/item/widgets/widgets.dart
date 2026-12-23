@@ -12,6 +12,7 @@ export 'pin_icon_button.dart';
 export 'poll_view.dart';
 export 'reply_box.dart';
 export 'settings_button.dart';
+export 'thread_activity_binding.dart';
 export 'thread_footer.dart';
 export 'time_machine_dialog.dart';
 export 'translation_icon_button.dart';

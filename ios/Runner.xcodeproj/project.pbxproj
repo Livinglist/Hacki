@@ -11,6 +11,12 @@
 		3B3967161E833CAA004F5970 /* AppFrameworkInfo.plist in Resources */ = {isa = PBXBuildFile; fileRef = 3B3967151E833CAA004F5970 /* AppFrameworkInfo.plist */; };
 		74858FAF1ED2DC5600515810 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74858FAE1ED2DC5600515810 /* AppDelegate.swift */; };
 		A31CDE001234567890ABC002 /* NativeTranslationBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = A31CDE001234567890ABC001 /* NativeTranslationBridge.swift */; };
+		B235C11D2FE782F500C10D1A /* ThreadActivityController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B235C1182FE782F500C10D1A /* ThreadActivityController.swift */; };
+		B235C11E2FE782F500C10D1A /* ThreadActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = B235C1192FE782F500C10D1A /* ThreadActivityAttributes.swift */; };
+		B235C11F2FE782F500C10D1A /* RefreshThreadIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = B235C11A2FE782F500C10D1A /* RefreshThreadIntent.swift */; };
+		B235C1202FE782F500C10D1A /* ThreadActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = B235C1192FE782F500C10D1A /* ThreadActivityAttributes.swift */; };
+		B235C1212FE782F500C10D1A /* RefreshThreadIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = B235C11A2FE782F500C10D1A /* RefreshThreadIntent.swift */; };
+		B235C1222FE782F500C10D1A /* ThreadActivityWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = B235C11B2FE782F500C10D1A /* ThreadActivityWidget.swift */; };
 		78A318202AECB46A00862997 /* FlutterGeneratedPluginSwiftPackage in Frameworks */ = {isa = PBXBuildFile; productRef = 78A3181F2AECB46A00862997 /* FlutterGeneratedPluginSwiftPackage */; };
 		7A6CD5D595D5F4E8710804C0 /* Pods_Runner.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 8BF0A917F40A838BF30D8F4C /* Pods_Runner.framework */; };
 		8F3A1B2C1D4E5F60708090A2 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F3A1B2C1D4E5F60708090A1 /* SceneDelegate.swift */; };
@@ -112,6 +118,10 @@
 		74858FAD1ED2DC5600515810 /* Runner-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "Runner-Bridging-Header.h"; sourceTree = "<group>"; };
 		74858FAE1ED2DC5600515810 /* AppDelegate.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		A31CDE001234567890ABC001 /* NativeTranslationBridge.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = NativeTranslationBridge.swift; sourceTree = "<group>"; };
+		B235C1182FE782F500C10D1A /* ThreadActivityController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThreadActivityController.swift; sourceTree = "<group>"; };
+		B235C1192FE782F500C10D1A /* ThreadActivityAttributes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThreadActivityAttributes.swift; sourceTree = "<group>"; };
+		B235C11A2FE782F500C10D1A /* RefreshThreadIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RefreshThreadIntent.swift; sourceTree = "<group>"; };
+		B235C11B2FE782F500C10D1A /* ThreadActivityWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThreadActivityWidget.swift; sourceTree = "<group>"; };
 		78E0A7A72DC9AD7400C4905E /* FlutterGeneratedPluginSwiftPackage */ = {isa = PBXFileReference; lastKnownFileType = wrapper; name = FlutterGeneratedPluginSwiftPackage; path = Flutter/ephemeral/Packages/FlutterGeneratedPluginSwiftPackage; sourceTree = "<group>"; };
 		7AFA3C8E1D35360C0083082E /* Release.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = Release.xcconfig; path = Flutter/Release.xcconfig; sourceTree = "<group>"; };
 		8BF0A917F40A838BF30D8F4C /* Pods_Runner.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_Runner.framework; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -235,6 +245,7 @@
 				E51D52AE283B464E00FC8DD8 /* Share Extension */,
 				E530B1A9283B54DA004E8EB6 /* Action Extension */,
 				E5CE97192D3E541A00430A81 /* StoryWidget */,
+				B235C11C2FE782F500C10D1A /* ThreadActivity */,
 				97C146EF1CF9000F007C117D /* Products */,
 				D79CD63C88FF49EF451AFDDF /* Pods */,
 				B3F4F49CF582C662A01499C0 /* Frameworks */,
@@ -266,6 +277,7 @@
 				74858FAE1ED2DC5600515810 /* AppDelegate.swift */,
 				A31CDE001234567890ABC001 /* NativeTranslationBridge.swift */,
 				8F3A1B2C1D4E5F60708090A1 /* SceneDelegate.swift */,
+				B235C1182FE782F500C10D1A /* ThreadActivityController.swift */,
 				74858FAD1ED2DC5600515810 /* Runner-Bridging-Header.h */,
 			);
 			path = Runner;
@@ -358,6 +370,16 @@
 				E5CE97182D3E541A00430A81 /* Timeline+Placeholder.swift */,
 			);
 			path = StoryWidget;
+			sourceTree = "<group>";
+		};
+		B235C11C2FE782F500C10D1A /* ThreadActivity */ = {
+			isa = PBXGroup;
+			children = (
+				B235C1192FE782F500C10D1A /* ThreadActivityAttributes.swift */,
+				B235C11A2FE782F500C10D1A /* RefreshThreadIntent.swift */,
+				B235C11B2FE782F500C10D1A /* ThreadActivityWidget.swift */,
+			);
+			path = ThreadActivity;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -610,6 +632,9 @@
 				74858FAF1ED2DC5600515810 /* AppDelegate.swift in Sources */,
 				A31CDE001234567890ABC002 /* NativeTranslationBridge.swift in Sources */,
 				8F3A1B2C1D4E5F60708090A2 /* SceneDelegate.swift in Sources */,
+				B235C11D2FE782F500C10D1A /* ThreadActivityController.swift in Sources */,
+				B235C11E2FE782F500C10D1A /* ThreadActivityAttributes.swift in Sources */,
+				B235C11F2FE782F500C10D1A /* RefreshThreadIntent.swift in Sources */,
 				1498D2341E8E89220040F4C2 /* GeneratedPluginRegistrant.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -652,6 +677,9 @@
 				E5CE97292D3E541A00430A81 /* StoryTimelineProvider.swift in Sources */,
 				E5CE972A2D3E541A00430A81 /* StoryWidget.swift in Sources */,
 				E5CE972B2D3E541A00430A81 /* StoryWidgetBundle.swift in Sources */,
+				B235C1202FE782F500C10D1A /* ThreadActivityAttributes.swift in Sources */,
+				B235C1212FE782F500C10D1A /* RefreshThreadIntent.swift in Sources */,
+				B235C1222FE782F500C10D1A /* ThreadActivityWidget.swift in Sources */,
 				E5CE972C2D3E541A00430A81 /* Timeline+Placeholder.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

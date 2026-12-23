@@ -229,6 +229,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Link copied.': 'Link kopiert.',
     'Link to HN': 'Link zu HN',
     'Link to article': 'Link zum Artikel',
+    'Live Activities for Threads': 'Live-Aktivitäten für Threads',
     'Load Page {page}': 'Seite {page} laden',
     'Log In': 'Anmelden',
     'Log Out': 'Abmelden',
@@ -578,6 +579,13 @@ translationCatalogs = <String, Map<String, String>>{
         'auf einem Kommentar nach links wischen, um alle '
         'übergeordneten Kommentare einschließlich des '
         'ursprünglichen Artikels (oder Kommentars) zu sehen.',
+    'When you leave Hacki with a story open, show the latest '
+            'comment and the number of new comments on the Lock '
+            'Screen. Updates may be delayed.':
+        'Wenn du Hacki mit einem geöffneten Beitrag verlässt, '
+        'werden der neueste Kommentar und die Anzahl neuer '
+        'Kommentare auf dem Sperrbildschirm angezeigt. '
+        'Aktualisierungen können sich verzögern.',
     'Wikipedia': 'Wikipedia',
     'Wiktionary': 'Wiktionary',
     'Would you like to leave a review?':
@@ -1051,6 +1059,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Link copied.': 'Link copied.',
     'Link to HN': 'Link to HN',
     'Link to article': 'Link to article',
+    'Live Activities for Threads': 'Live Activities for Threads',
     'Load Page {page}': 'Load Page {page}',
     'Log In': 'Log In',
     'Log Out': 'Log Out',
@@ -1370,6 +1379,12 @@ translationCatalogs = <String, Map<String, String>>{
         'When you find yourself too deep in a thread, you can '
         'swipe left on a comment to see all its ancestors '
         'including the root story (or comment).',
+    'When you leave Hacki with a story open, show the latest '
+            'comment and the number of new comments on the Lock '
+            'Screen. Updates may be delayed.':
+        'When you leave Hacki with a story open, show the latest '
+        'comment and the number of new comments on the Lock '
+        'Screen. Updates may be delayed.',
     'Wikipedia': 'Wikipedia',
     'Wiktionary': 'Wiktionary',
     'Would you like to leave a review?': 'Would you like to leave a review?',
@@ -1825,6 +1840,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Link copied.': 'Enlace copiado.',
     'Link to HN': 'Enlace a HN',
     'Link to article': 'Enlace al artículo',
+    'Live Activities for Threads': 'Actividades en directo para hilos',
     'Load Page {page}': 'Cargar página {page}',
     'Log In': 'Iniciar sesión',
     'Log Out': 'Cerrar sesión',
@@ -2161,6 +2177,13 @@ translationCatalogs = <String, Map<String, String>>{
         'Si estás muy adentro de un hilo, puedes deslizar un '
         'comentario hacia la izquierda para ver sus comentarios '
         'superiores, incluida la historia o el comentario raíz.',
+    'When you leave Hacki with a story open, show the latest '
+            'comment and the number of new comments on the Lock '
+            'Screen. Updates may be delayed.':
+        'Al salir de Hacki con una publicación abierta, se '
+        'muestran el último comentario y el número de comentarios '
+        'nuevos en la pantalla de bloqueo. Las actualizaciones '
+        'pueden tardar en aparecer.',
     'Wikipedia': 'Wikipedia',
     'Wiktionary': 'Wikcionario',
     'Would you like to leave a review?': '¿Quieres dejar una reseña?',
@@ -2634,6 +2657,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Link copied.': 'Lien copié.',
     'Link to HN': 'Lien vers HN',
     'Link to article': 'Lien vers l’article',
+    'Live Activities for Threads': 'Activités en direct pour les fils',
     'Load Page {page}': 'Charger la page {page}',
     'Log In': 'Se connecter',
     'Log Out': 'Se déconnecter',
@@ -2979,6 +3003,13 @@ translationCatalogs = <String, Map<String, String>>{
         'Si vous êtes très loin dans un fil, balayez un '
         'commentaire vers la gauche pour voir tous ses parents, y '
         'compris la publication ou le commentaire racine.',
+    'When you leave Hacki with a story open, show the latest '
+            'comment and the number of new comments on the Lock '
+            'Screen. Updates may be delayed.':
+        'Si vous quittez Hacki avec une publication ouverte, le '
+        'dernier commentaire et le nombre de nouveaux commentaires '
+        's’affichent sur l’écran verrouillé. Les mises à jour '
+        'peuvent prendre du temps.',
     'Wikipedia': 'Wikipédia',
     'Wiktionary': 'Wiktionnaire',
     'Would you like to leave a review?': 'Souhaitez-vous laisser un avis ?',
@@ -3454,6 +3485,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Link copied.': 'लिंक कॉपी हो गया।',
     'Link to HN': 'HN का लिंक',
     'Link to article': 'लेख का लिंक',
+    'Live Activities for Threads': 'चर्चाओं के लिए लाइव ऐक्टिविटी',
     'Load Page {page}': 'पेज {page} लोड करें',
     'Log In': 'लॉग इन करें',
     'Log Out': 'लॉग आउट करें',
@@ -3783,6 +3815,12 @@ translationCatalogs = <String, Map<String, String>>{
         'किसी चर्चा में बहुत अंदर चले जाने पर टिप्पणी पर बाएँ '
         'स्वाइप करके उसकी सभी पिछली टिप्पणियाँ और मूल लेख (या '
         'टिप्पणी) देख सकते हैं।',
+    'When you leave Hacki with a story open, show the latest '
+            'comment and the number of new comments on the Lock '
+            'Screen. Updates may be delayed.':
+        'कोई पोस्ट खुली होने पर Hacki से बाहर जाएँ, तो लॉक स्क्रीन '
+        'पर सबसे हाल की टिप्पणी और नई टिप्पणियों की संख्या दिखाएँ। '
+        'अपडेट में देरी हो सकती है।',
     'Wikipedia': 'विकिपीडिया',
     'Wiktionary': 'विक्षनरी',
     'Would you like to leave a review?': 'क्या आप समीक्षा लिखना चाहेंगे?',
@@ -4221,6 +4259,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Link copied.': 'リンクをコピーしました。',
     'Link to HN': 'HN へのリンク',
     'Link to article': '記事へのリンク',
+    'Live Activities for Threads': 'スレッドのライブアクティビティ',
     'Load Page {page}': '{page} ページ目を読み込む',
     'Log In': 'ログイン',
     'Log Out': 'ログアウト',
@@ -4508,6 +4547,10 @@ translationCatalogs = <String, Map<String, String>>{
             'swipe left on a comment to see all its ancestors '
             'including the root story (or comment).':
         'スレッドの深い階層にいるときは、コメントを左にスワイプすると、元の記事（またはコメント）までのすべての親コメントを表示できます。',
+    'When you leave Hacki with a story open, show the latest '
+            'comment and the number of new comments on the Lock '
+            'Screen. Updates may be delayed.':
+        '投稿を開いたままHackiを離れると、ロック画面に最新のコメントと新着コメント数を表示します。更新に時間がかかることがあります。',
     'Wikipedia': 'ウィキペディア',
     'Wiktionary': 'ウィクショナリー',
     'Would you like to leave a review?': 'レビューを書いていただけますか？',
@@ -4912,6 +4955,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Link copied.': '링크를 복사했습니다.',
     'Link to HN': 'HN 링크',
     'Link to article': '원문 링크',
+    'Live Activities for Threads': '스레드 실시간 현황',
     'Load Page {page}': '{page}페이지 불러오기',
     'Log In': '로그인',
     'Log Out': '로그아웃',
@@ -5208,6 +5252,11 @@ translationCatalogs = <String, Map<String, String>>{
             'including the root story (or comment).':
         '스레드에서 너무 깊이 들어갔을 때 댓글을 왼쪽으로 스와이프하면 최상위 게시글 또는 댓글을 포함한 모든 '
         '상위 항목을 볼 수 있습니다.',
+    'When you leave Hacki with a story open, show the latest '
+            'comment and the number of new comments on the Lock '
+            'Screen. Updates may be delayed.':
+        '게시물을 열어 둔 채 Hacki를 벗어나면 잠금 화면에 최신 댓글과 새 댓글 수가 표시됩니다. '
+        '업데이트가 지연될 수 있습니다.',
     'Wikipedia': '위키백과',
     'Wiktionary': '위키낱말사전',
     'Would you like to leave a review?': '리뷰를 남겨 주시겠어요?',
@@ -5636,6 +5685,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Link copied.': 'Link copiado.',
     'Link to HN': 'Link do HN',
     'Link to article': 'Link do artigo',
+    'Live Activities for Threads': 'Atividades ao Vivo para discussões',
     'Load Page {page}': 'Carregar página {page}',
     'Log In': 'Entrar',
     'Log Out': 'Sair',
@@ -5978,6 +6028,12 @@ translationCatalogs = <String, Map<String, String>>{
         'a esquerda em um comentário para ver todos os comentários '
         'anteriores, incluindo a publicação ou o comentário '
         'inicial.',
+    'When you leave Hacki with a story open, show the latest '
+            'comment and the number of new comments on the Lock '
+            'Screen. Updates may be delayed.':
+        'Ao sair do Hacki com uma publicação aberta, veja o '
+        'comentário mais recente e o número de novos comentários '
+        'na Tela Bloqueada. As atualizações podem demorar.',
     'Wikipedia': 'Wikipédia',
     'Wiktionary': 'Wikcionário',
     'Would you like to leave a review?': 'Gostaria de deixar uma avaliação?',
@@ -6420,6 +6476,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Link copied.': '链接已复制。',
     'Link to HN': 'HN 链接',
     'Link to article': '文章链接',
+    'Live Activities for Threads': '讨论串实时活动',
     'Load Page {page}': '加载第 {page} 页',
     'Log In': '登录',
     'Log Out': '退出登录',
@@ -6695,6 +6752,10 @@ translationCatalogs = <String, Map<String, String>>{
             'swipe left on a comment to see all its ancestors '
             'including the root story (or comment).':
         '在讨论串中阅读到较深层级时，可在评论上向左滑动，查看其所有上级评论及根文章（或根评论）。',
+    'When you leave Hacki with a story open, show the latest '
+            'comment and the number of new comments on the Lock '
+            'Screen. Updates may be delayed.':
+        '在帖子页面离开 Hacki 时，在锁定屏幕上显示最新评论和新增评论数。更新可能会有延迟。',
     'Wikipedia': '维基百科',
     'Wiktionary': '维基词典',
     'Would you like to leave a review?': '愿意留下评价吗？',
@@ -7083,6 +7144,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Link copied.': '連結已複製。',
     'Link to HN': 'HN 連結',
     'Link to article': '文章連結',
+    'Live Activities for Threads': '討論串即時動態',
     'Load Page {page}': '載入第 {page} 頁',
     'Log In': '登入',
     'Log Out': '登出',
@@ -7358,6 +7420,10 @@ translationCatalogs = <String, Map<String, String>>{
             'swipe left on a comment to see all its ancestors '
             'including the root story (or comment).':
         '在討論串中閱讀到較深層級時，可在留言上向左滑動，檢視其所有上層留言及最上層文章（或頂層留言）。',
+    'When you leave Hacki with a story open, show the latest '
+            'comment and the number of new comments on the Lock '
+            'Screen. Updates may be delayed.':
+        '在文章頁面離開 Hacki 時，在鎖定畫面上顯示最新留言和新增留言數。更新可能會有延遲。',
     'Wikipedia': '維基百科',
     'Wiktionary': '維基詞典',
     'Would you like to leave a review?': '願意留下評價嗎？',

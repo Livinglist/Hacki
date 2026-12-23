@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "revision": "b47fbc43dbfccd702b6894ce9ab2f5dd2b55db59",
+  "revision": "d109bf5834b5e7bf6419955c160eae0820e2f488",
   "files": {
     "lib/config/constants.dart": [
       "Added to Pins.",
@@ -178,6 +178,7 @@
       "Item Menu Actions",
       "Language",
       "Leading slide action",
+      "Live Activities for Threads",
       "Look And Feel",
       "Manual Pagination",
       "Mark as Read on",
@@ -209,6 +210,7 @@
       "True Dark Mode",
       "Use Custom Tabs",
       "Web View Bottom Sheet",
+      "When you leave Hacki with a story open, show the latest comment and the number of new comments on the Lock Screen. Updates may be delayed.",
       "disable {preference}",
       "display story's URL in a draggable bottom sheet. (experimental)",
       "enable split view on large screen. Relaunch the app to see effect.",

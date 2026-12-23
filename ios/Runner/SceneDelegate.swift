@@ -22,6 +22,16 @@ enum PendingDeepLink {
 }
 
 class SceneDelegate: FlutterSceneDelegate {
+    override func scene(_ scene: UIScene, openURLContexts contexts: Set<UIOpenURLContext>) {
+        // Reopening the route would discard the reader's scroll position.
+        if contexts.count == 1, let url = contexts.first?.url,
+           let app = UIApplication.shared.delegate as? AppDelegate,
+           app.threadActivity.isReturning(to: url) {
+            return
+        }
+        super.scene(scene, openURLContexts: contexts)
+    }
+
     override func scene(
         _ scene: UIScene,
         willConnectTo session: UISceneSession,

@@ -754,6 +754,7 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
   Future<void> refresh({
     required AppExceptionHandler? onError,
     bool fetchFromWeb = true,
+    bool preservePosition = false,
   }) async {
     if (state.isOfflineReading) {
       emit(state.copyWith(status: CommentsStatus.allLoaded));
@@ -768,7 +769,16 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
     emit(state.copyWith(status: CommentsStatus.inProgress));
 
     final Item item = state.item;
-    final Item updatedItem = await _fetchRootItem(item) ?? item;
+    final Item updatedItem =
+        await _fetchRootItem(item).onError((
+          Object error,
+          StackTrace stackTrace,
+        ) {
+          if (!preservePosition) Error.throwWithStackTrace(error, stackTrace);
+          logWarning('Could not refresh the resumed thread.', error: error);
+          return item;
+        }) ??
+        item;
     if (isClosed || state.item.id != item.id) return;
 
     if (updatedItem is Comment || updatedItem.text != item.text) {
@@ -777,7 +787,7 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
 
     /// If descendants has not changed, abort fetching.
     if (item is Story && item.descendants == updatedItem.descendants) {
-      if (hasNewComment) {
+      if (!preservePosition && hasNewComment) {
         final List<Comment> updatedComments = <Comment>[];
         for (final Comment cmt in state.comments) {
           updatedComments.add(cmt.copyWith(isNew: false));
@@ -800,6 +810,8 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
     }
     _streamSubscriptions.clear();
 
+    final NavigationAnchor? anchor = preservePosition ? _currentAnchor : null;
+    final int generation = _scrollGeneration;
     _lastRootJumpId = null;
     emit(state.copyWith(comments: <Comment>[], currentPage: 0));
 
@@ -882,6 +894,23 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
             }
 
             _onDone(isCompletionSnackBarEnabled: true);
+            if (anchor != null) {
+              SchedulerBinding.instance.addPostFrameCallback((_) {
+                if (isClosed ||
+                    _isUserScrolling ||
+                    generation != _scrollGeneration ||
+                    !itemScrollController.isAttached) {
+                  return;
+                }
+                final int? index = _indexOfNavigationAnchor(anchor);
+                if (index != null) {
+                  itemScrollController.jumpTo(
+                    index: index,
+                    alignment: anchor.alignment,
+                  );
+                }
+              });
+            }
           })
           ..onError((_) => emit(state.copyWith(status: CommentsStatus.error)));
   }

@@ -84,6 +84,7 @@ abstract final class Preference<T> extends Equatable with SettingsDisplayable {
         const DividerPlaceholder(label: 'Thread'),
         const CompactCollapsedTile(),
         const HighlightNewComments(),
+        const ThreadActivityPreference(),
         const ShowDeadPreference(),
         const PersistCollapseStateAcrossSessions(),
         const PreserveCollapseStateAfterScreenExit(),
@@ -890,6 +891,31 @@ final class HighlightNewComments extends BooleanPreference {
 
   @override
   String get subtitle => 'highlight new comments since your last visit.'.i18n;
+}
+
+final class ThreadActivityPreference extends BooleanPreference {
+  const ThreadActivityPreference({bool? val}) : super(val: val ?? false);
+
+  @override
+  ThreadActivityPreference copyWith({required bool? val}) {
+    return ThreadActivityPreference(val: val);
+  }
+
+  @override
+  String get key => 'threadActivity';
+
+  @override
+  String get title => 'Live Activities for Threads'.i18n;
+
+  @override
+  String get subtitle =>
+      'When you leave Hacki with a story open, show the latest comment '
+              'and the number of new comments on the Lock Screen. '
+              'Updates may be delayed.'
+          .i18n;
+
+  @override
+  bool get isDisplayable => Platform.isIOS;
 }
 
 /// Whether or not to show dead comments, like showdead on Hacker News.

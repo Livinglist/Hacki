@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:collection/collection.dart';
 import 'package:flutter/rendering.dart';
@@ -225,6 +226,12 @@ class MainView extends StatelessWidget {
             },
           ),
         ),
+        if (Platform.isIOS &&
+            context.select<PreferenceCubit, bool>(
+              (PreferenceCubit cubit) => cubit.state.isThreadActivityEnabled,
+            ) &&
+            (ModalRoute.isCurrentOf(context) ?? false))
+          const ThreadActivityBinding(),
         if (preferenceState.isDevModeEnabled)
           Positioned(
             height: Dimens.pt4,

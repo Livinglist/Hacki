@@ -234,6 +234,18 @@ void main() {
     });
   });
 
+  test('thread Live Activities require opt-in and reset to off', () async {
+    final PreferenceCubit original = await loadCubit();
+    expect(original.state.isThreadActivityEnabled, isFalse);
+
+    original.update(const ThreadActivityPreference(val: true));
+    final PreferenceCubit restored = await loadCubit();
+    expect(restored.state.isThreadActivityEnabled, isTrue);
+
+    restored.restoreDefaultSettings();
+    expect((await loadCubit()).state.isThreadActivityEnabled, isFalse);
+  });
+
   test('persists order and visibility across preference reloads', () async {
     final PreferenceCubit original = await loadCubit();
     final List<ItemMenuAction> order = ItemMenuAction.values.reversed.toList();

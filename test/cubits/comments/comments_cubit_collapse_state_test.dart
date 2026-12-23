@@ -267,6 +267,30 @@ void main() {
     expect(comment(reopened, 4).isCollapsedByUser, isFalse);
   });
 
+  test('a failed refresh on resume keeps the thread readable', () async {
+    final Story story = Story.fromJson(const <String, dynamic>{
+      'id': _storyId,
+      'descendants': 4,
+    });
+    final CommentsCubit cubit = buildCubit(item: story, offline: false);
+    final Comment reply = _comment(1, parent: _storyId).copyWith(isNew: true);
+    cubit.emit(
+      cubit.state.copyWith(
+        comments: <Comment>[reply],
+        status: CommentsStatus.allLoaded,
+      ),
+    );
+    when(
+      () => hackerNewsRepository.fetchItem(id: _storyId),
+    ).thenThrow(Exception('Offline'));
+
+    await cubit.refresh(onError: null, preservePosition: true);
+
+    expect(cubit.state.status, CommentsStatus.allLoaded);
+    expect(cubit.state.comments.single, reply);
+    expect(cubit.hasNewComment, isTrue);
+  });
+
   test('preserves comment thread collapse state on refresh', () async {
     when(
       () => hackerNewsRepository.fetchItem(id: _threadId),

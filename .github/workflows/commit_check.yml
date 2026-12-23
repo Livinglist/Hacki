@@ -38,8 +38,10 @@ jobs:
               - 'test/**'
               - 'integration_test/**'
               - 'pubspec.yaml'
-            ios_translation:
+            ios_native:
               - 'ios/Runner/NativeTranslationBridge.swift'
+              - 'ios/Runner/ThreadActivityController.swift'
+              - 'ios/ThreadActivity/**'
               - '.github/workflows/commit_check.yml'
 
       - name: Flutter doctor
@@ -50,9 +52,9 @@ jobs:
         if: github.event_name == 'workflow_dispatch' || steps.changes.outputs.flutter == 'true' || steps.changes.outputs.unitTests == 'true'
         run: submodules/flutter/bin/flutter pub get
 
-      # Check Apple's Translation API against real simulator SDK/Flutter headers without signing.
-      - name: Typecheck native iOS translation
-        if: github.event_name == 'workflow_dispatch' || steps.changes.outputs.ios_translation == 'true'
+      # Check native bridges and Live Activities against real simulator SDK/Flutter headers without signing.
+      - name: Typecheck native iOS bridges and Live Activities
+        if: github.event_name == 'workflow_dispatch' || steps.changes.outputs.ios_native == 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -80,7 +82,9 @@ jobs:
             -sdk "$(xcrun --sdk iphonesimulator --show-sdk-path)" \
             -target arm64-apple-ios18.6-simulator \
             -F "$flutter_simulator_framework" \
-            ios/Runner/NativeTranslationBridge.swift
+            ios/Runner/NativeTranslationBridge.swift \
+            ios/Runner/ThreadActivityController.swift \
+            ios/ThreadActivity/*.swift
 
       - name: Flutter format
         if: github.event_name == 'workflow_dispatch' || steps.changes.outputs.flutter == 'true' || steps.changes.outputs.unitTests == 'true'
