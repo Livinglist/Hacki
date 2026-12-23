@@ -28,13 +28,14 @@ class _WebViewBottomSheetState extends State<WebViewBottomSheet>
     with SingleTickerProviderStateMixin {
   final DraggableScrollableController _sheetController =
       DraggableScrollableController();
-  WebViewController? _controller;
+  late final WebViewController _controller;
   WebViewWidget? _webView;
   String? _currentUrl;
   late final AnimationController _animController;
   late final Animation<double> _rotationAnim;
   static const double _minChildSize = 0.1;
   static const double _maxChildSize = 0.94;
+  bool _isExpanded = false;
   bool _isLoading = false;
   bool _canGoBack = false;
   bool _canGoForward = false;
@@ -42,6 +43,37 @@ class _WebViewBottomSheetState extends State<WebViewBottomSheet>
   @override
   void initState() {
     super.initState();
+    _controller = WebViewController()
+      ..setJavaScriptMode(JavaScriptMode.unrestricted)
+      ..setNavigationDelegate(
+        NavigationDelegate(
+          onPageStarted: (String url) {
+            if (!mounted || !widget.isVisible) return;
+            setState(() {
+              _isLoading = true;
+              _currentUrl = url;
+            });
+          },
+          onPageFinished: (String url) async {
+            if (!mounted || !widget.isVisible) return;
+            final bool canBack = await _controller.canGoBack();
+            final bool canFwd = await _controller.canGoForward();
+            if (!mounted || !widget.isVisible) return;
+            setState(() {
+              _isLoading = false;
+              _canGoBack = canBack;
+              _canGoForward = canFwd;
+              _currentUrl = url;
+            });
+          },
+          onWebResourceError: (WebResourceError error) {
+            if (!mounted || !_isLoading) return;
+            setState(() => _isLoading = false);
+          },
+        ),
+      )
+      ..loadRequest(Uri.parse(widget.initialUrl));
+
     _animController = AnimationController(
       duration: AppDurations.ms300,
       vsync: this,
@@ -55,75 +87,42 @@ class _WebViewBottomSheetState extends State<WebViewBottomSheet>
     _animController.value =
         (size - _minChildSize) / (_maxChildSize - _minChildSize);
 
-    final bool expanded = size > _minChildSize && widget.isVisible;
-    if (expanded == (_webView != null)) return;
+    final bool expanded = size > _minChildSize;
+    if (expanded == _isExpanded) return;
 
-    // Keep the page and its history on collapse, but remove the native view
-    // from the scene while the user scrolls through comments.
+    // Preload through the controller, but only attach a platform view once
+    // the reader expands the sheet. Keep its element across later collapses
+    // because Android's fullscreen callbacks retain the original context.
     setState(() {
-      _webView = expanded
-          ? WebViewWidget(controller: _controller ??= _createController())
-          : null;
+      _isExpanded = expanded;
+      _webView ??= WebViewWidget(controller: _controller);
     });
-  }
-
-  WebViewController _createController() {
-    final WebViewController controller = WebViewController();
-    return controller
-      ..setJavaScriptMode(JavaScriptMode.unrestricted)
-      ..setNavigationDelegate(
-        NavigationDelegate(
-          onPageStarted: (String url) {
-            if (controller != _controller) return;
-            setState(() {
-              _isLoading = true;
-              _currentUrl = url;
-            });
-          },
-          onPageFinished: (String url) async {
-            if (controller != _controller) return;
-            final bool canBack = await controller.canGoBack();
-            final bool canFwd = await controller.canGoForward();
-            if (controller != _controller) return;
-            setState(() {
-              _isLoading = false;
-              _canGoBack = canBack;
-              _canGoForward = canFwd;
-              _currentUrl = url;
-            });
-          },
-          onWebResourceError: (WebResourceError error) {
-            if (controller != _controller) return;
-            setState(() => _isLoading = false);
-          },
-        ),
-      )
-      ..loadRequest(Uri.parse(widget.initialUrl));
   }
 
   @override
   void didUpdateWidget(WebViewBottomSheet oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.isVisible && !widget.isVisible) {
-      _closeWebView();
+    if (oldWidget.isVisible == widget.isVisible) return;
+
+    if (widget.isVisible) {
+      _controller.loadRequest(Uri.parse(widget.initialUrl));
+    } else {
+      _currentUrl = null;
+      _isLoading = false;
+      _canGoBack = false;
+      _canGoForward = false;
+      _stopPlayback();
     }
   }
 
-  void _closeWebView() {
-    final WebViewController? controller = _controller;
-    _controller = null;
-    _webView = null;
-    _currentUrl = null;
-    _isLoading = false;
-    _canGoBack = false;
-    _canGoForward = false;
-    // WKWebView can keep playing media after the view is removed.
-    controller?.loadRequest(Uri.parse('about:blank'));
+  void _stopPlayback() {
+    // WKWebView can keep playing media after the view is hidden or removed.
+    _controller.loadRequest(Uri.parse('about:blank'));
   }
 
   @override
   void dispose() {
-    _closeWebView();
+    _stopPlayback();
     _animController.dispose();
     _sheetController.dispose();
     super.dispose();
@@ -193,11 +192,11 @@ class _WebViewBottomSheetState extends State<WebViewBottomSheet>
                         _UrlBar(
                           url: _currentUrl ?? widget.initialUrl,
                           isLoading: _isLoading,
-                          onBack: _canGoBack ? _controller?.goBack : null,
+                          onBack: _canGoBack ? _controller.goBack : null,
                           onForward: _canGoForward
-                              ? _controller?.goForward
+                              ? _controller.goForward
                               : null,
-                          onRefresh: _controller?.reload,
+                          onRefresh: _controller.reload,
                           onClose: () {
                             if (_sheetController.isAttached) {
                               if (_sheetController.size == _minChildSize) {
@@ -219,11 +218,15 @@ class _WebViewBottomSheetState extends State<WebViewBottomSheet>
                 ),
                 if (_webView != null)
                   Expanded(
-                    child: ClipRRect(
-                      borderRadius: const BorderRadius.vertical(
-                        bottom: Radius.circular(Dimens.pt20),
+                    child: Visibility(
+                      visible: widget.isVisible && _isExpanded,
+                      maintainState: true,
+                      child: ClipRRect(
+                        borderRadius: const BorderRadius.vertical(
+                          bottom: Radius.circular(Dimens.pt20),
+                        ),
+                        child: _webView,
                       ),
-                      child: _webView,
                     ),
                   ),
               ],
@@ -249,7 +252,7 @@ class _UrlBar extends StatelessWidget {
   final bool isLoading;
   final VoidCallback? onBack;
   final VoidCallback? onForward;
-  final VoidCallback? onRefresh;
+  final VoidCallback onRefresh;
   final VoidCallback onClose;
 
   @override

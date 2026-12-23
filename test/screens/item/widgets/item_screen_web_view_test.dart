@@ -31,6 +31,19 @@ class _Controller extends PlatformWebViewController {
   _Controller(super.params) : super.implementation();
 
   final List<String> requests = <String>[];
+  int reloads = 0;
+  late _Delegate delegate;
+
+  @override
+  Future<void> reload() async {
+    reloads++;
+  }
+
+  @override
+  Future<bool> canGoBack() async => true;
+
+  @override
+  Future<bool> canGoForward() async => false;
 
   @override
   Future<void> loadRequest(LoadRequestParams params) async {
@@ -43,17 +56,26 @@ class _Controller extends PlatformWebViewController {
   @override
   Future<void> setPlatformNavigationDelegate(
     PlatformNavigationDelegate handler,
-  ) async {}
+  ) async {
+    delegate = handler as _Delegate;
+  }
 }
 
 class _Delegate extends PlatformNavigationDelegate {
   _Delegate(super.params) : super.implementation();
 
-  @override
-  Future<void> setOnPageStarted(PageEventCallback onPageStarted) async {}
+  late PageEventCallback pageStarted;
+  late PageEventCallback pageFinished;
 
   @override
-  Future<void> setOnPageFinished(PageEventCallback onPageFinished) async {}
+  Future<void> setOnPageStarted(PageEventCallback onPageStarted) async {
+    pageStarted = onPageStarted;
+  }
+
+  @override
+  Future<void> setOnPageFinished(PageEventCallback onPageFinished) async {
+    pageFinished = onPageFinished;
+  }
 
   @override
   Future<void> setOnWebResourceError(
@@ -102,43 +124,53 @@ void main() {
     );
   }
 
-  testWidgets(
-    'scrolling comments and hiding the handle never start a web view',
-    (WidgetTester tester) async {
-      await pumpScreen(tester);
-      expect(find.text('example.com'), findsOneWidget);
-      await tester.drag(find.byType(ListView), const Offset(0, -400));
-      await tester.pumpAndSettle();
-      expect(find.text('Comment 0'), findsNothing);
-      await tester.tap(close);
-      await tester.pumpAndSettle();
-      expect(sheet.isVisible, isFalse);
-      sheet.show();
-      await tester.pumpAndSettle();
-      expect(handle.hitTestable(), findsOneWidget);
-      expect(platform.controllers, isEmpty);
-      expect(find.byType(WebViewWidget), findsNothing);
-    },
-  );
-
-  testWidgets('dragging open loads once and collapse preserves the page', (
+  testWidgets('preloads the article without attaching a view while scrolling', (
     WidgetTester tester,
   ) async {
     await pumpScreen(tester);
-    await tester.drag(handle, const Offset(0, -360));
-    await tester.pumpAndSettle();
-    expect(find.byType(WebViewWidget), findsOneWidget);
     final _Controller controller = platform.controllers.single;
     expect(controller.requests, <String>[url]);
+    expect(find.text('example.com'), findsOneWidget);
+    expect(find.byType(WebViewWidget, skipOffstage: false), findsNothing);
+
+    await tester.drag(find.byType(ListView), const Offset(0, -400));
+    await tester.pumpAndSettle();
+    expect(find.text('Comment 0'), findsNothing);
+    expect(find.byType(WebViewWidget, skipOffstage: false), findsNothing);
+    expect(controller.requests, <String>[url]);
+
+    await tester.tap(find.byIcon(Icons.refresh_rounded));
+    await tester.pump();
+    expect(controller.reloads, 1);
+    expect(find.byType(WebViewWidget, skipOffstage: false), findsNothing);
+  });
+
+  testWidgets('collapse keeps the same page and platform view offstage', (
+    WidgetTester tester,
+  ) async {
+    await pumpScreen(tester);
+    final _Controller controller = platform.controllers.single;
+    await tester.drag(handle, const Offset(0, -360));
+    await tester.pumpAndSettle();
+    final Element view = tester.element(find.byType(WebViewWidget));
+
+    const String nextUrl = 'https://next.example.com/';
+    controller.delegate.pageStarted(nextUrl);
+    await tester.pump();
+    controller.delegate.pageFinished(nextUrl);
+    await tester.pumpAndSettle();
+    expect(find.text('next.example.com'), findsOneWidget);
 
     await tester.tap(close);
     await tester.pumpAndSettle();
     expect(find.byType(WebViewWidget), findsNothing);
+    expect(view.mounted, isTrue);
     expect(sheet.isVisible, isTrue);
+    expect(find.text('next.example.com'), findsOneWidget);
 
     await tester.tap(handle);
     await tester.pumpAndSettle();
-    expect(find.byType(WebViewWidget), findsOneWidget);
+    expect(tester.element(find.byType(WebViewWidget)), same(view));
     expect(platform.controllers.single, same(controller));
     expect(controller.requests, <String>[url]);
 
@@ -146,25 +178,26 @@ void main() {
     expect(controller.requests, <String>[url, 'about:blank']);
   });
 
-  testWidgets('closing stops media and revealing waits for expansion again', (
+  testWidgets('closing stops media and revealing preloads the story again', (
     WidgetTester tester,
   ) async {
     await pumpScreen(tester);
-    await tester.tap(handle);
-    await tester.pumpAndSettle();
-    await tester.tap(handle);
-    await tester.pumpAndSettle();
+    final _Controller controller = platform.controllers.single;
     await tester.tap(close);
     await tester.pumpAndSettle();
-    expect(platform.controllers.single.requests, <String>[url, 'about:blank']);
+    expect(sheet.isVisible, isFalse);
+    expect(controller.requests, <String>[url, 'about:blank']);
 
     sheet.show();
     await tester.pumpAndSettle();
-    expect(platform.controllers, hasLength(1));
-    expect(find.byType(WebViewWidget), findsNothing);
+    expect(handle.hitTestable(), findsOneWidget);
+    expect(platform.controllers.single, same(controller));
+    expect(controller.requests, <String>[url, 'about:blank', url]);
+    expect(find.byType(WebViewWidget, skipOffstage: false), findsNothing);
+
     await tester.tap(handle);
     await tester.pumpAndSettle();
-    expect(platform.controllers, hasLength(2));
-    expect(platform.controllers.last.requests, <String>[url]);
+    expect(find.byType(WebViewWidget), findsOneWidget);
+    expect(controller.requests, <String>[url, 'about:blank', url]);
   });
 }

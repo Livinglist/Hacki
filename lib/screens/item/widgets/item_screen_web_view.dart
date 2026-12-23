@@ -26,7 +26,7 @@ class ItemScreenWebViewController extends ChangeNotifier {
   }
 }
 
-/// A draggable sheet that loads the story's URL on first expansion.
+/// A draggable sheet that preloads the story while the reader browses comments.
 ///
 /// Collapsing preserves the page. Closing slides the sheet out of view
 /// and stops media playback by unloading the page.
