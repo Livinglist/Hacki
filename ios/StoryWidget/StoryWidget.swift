@@ -53,7 +53,7 @@ struct StoryWidgetView: View {
                 Link(destination: story.deepLink) {
                     VStack(alignment: .leading, spacing: 1) {
                         Text(story.title.orEmpty)
-                            .font(font(13, bold: true))
+                            .font(font(family == .systemMedium ? 15 : 16, bold: true))
                             .lineLimit(family == .systemMedium ? 1 : 2)
                             .minimumScaleFactor(0.85)
                             .frame(maxWidth: .infinity, alignment: .leading)
@@ -95,7 +95,8 @@ struct StoryWidgetView: View {
                 .font(font(12))
                 .foregroundStyle(metadataColor)
             Text(story.title.orEmpty)
-                .font(font(12, bold: true))
+                .font(font(14, bold: true))
+                .minimumScaleFactor(0.9)
                 .frame(maxWidth: .infinity, alignment: .topLeading)
             Spacer(minLength: 0)
         }
@@ -104,8 +105,9 @@ struct StoryWidgetView: View {
     private func small(_ story: Story) -> some View {
         VStack(alignment: .leading, spacing: 3) {
             Text(story.title.orEmpty)
-                .font(font(14))
+                .font(font(16))
                 .lineLimit(3)
+                .minimumScaleFactor(0.9)
                 .layoutPriority(1)
             if let text = story.text, text.isNotEmpty {
                 Text(text.replacingOccurrences(of: "\n", with: " "))
