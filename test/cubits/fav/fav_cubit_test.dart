@@ -17,12 +17,19 @@ class _MockWebRepository extends Mock implements HackerNewsWebRepository {}
 
 class _Items extends MockHackerNewsRepository {
   final List<int> requested = <int>[];
+  Stream<Item>? nextResponse;
 
   @override
   Stream<Item> fetchItemsStream({
     required List<int> ids,
     Future<Item?> Function(int)? getFromCache,
   }) async* {
+    final Stream<Item>? response = nextResponse;
+    if (response != null) {
+      nextResponse = null;
+      yield* response;
+      return;
+    }
     for (final int id in ids) {
       final Item? cached = await getFromCache?.call(id);
       if (cached == null) requested.add(id);
@@ -43,6 +50,7 @@ void main() {
   late _MockAuthBloc auth;
   late StreamController<AuthState> states;
   late MockPreferenceRepository prefs;
+  late MockSembastRepository cache;
   late _Items items;
   late Completer<Iterable<int>> website;
   late FavCubit cubit;
@@ -75,7 +83,7 @@ void main() {
       ),
     ).thenAnswer((_) async {});
 
-    final MockSembastRepository cache = MockSembastRepository();
+    cache = MockSembastRepository();
     when(
       () => cache.getCachedItem(id: any(named: 'id')),
     ).thenAnswer((_) async => null);
@@ -120,6 +128,23 @@ void main() {
     },
   );
 
+  test('a profile arriving during a cache read triggers one fetch', () async {
+    final Completer<Item?> reading = Completer<Item?>();
+    when(() => cache.getCachedItem(id: 1)).thenAnswer((_) => reading.future);
+    cubit.refresh();
+    await pumpEventQueue();
+    expect(cubit.state.status, Status.inProgress);
+
+    await changeAuth(pending.copyWith(isProfilePending: false));
+    expect(items.requested, isEmpty);
+    reading.complete(cached);
+    await pumpEventQueue();
+
+    expect(items.requested, <int>[2]);
+    expect(cubit.state.status, Status.success);
+    expect(cubit.state.favItems.map((Item item) => item.id), <int>[1, 2]);
+  });
+
   test('reconnect fills gaps across pages in saved order', () async {
     final List<int> ids = List<int>.generate(101, (int index) => 101 - index);
     when(() => prefs.favList(of: 'alice')).thenAnswer((_) async => ids);
@@ -135,6 +160,63 @@ void main() {
     expect(cubit.state.favItems.map((Item item) => item.id), ids);
   });
 
+  test('a failed item stream keeps previously loaded favorites', () async {
+    final StreamController<Item> response = StreamController<Item>();
+    items.nextResponse = response.stream;
+    await changeAuth(pending.copyWith(isProfilePending: false));
+    response.addError(Exception('offline'));
+    await response.close();
+    await pumpEventQueue();
+
+    expect(cubit.state.status, Status.failure);
+    expect(cubit.state.favIds, <int>[1, 2]);
+    expect(cubit.state.favItems, <Item>[cached]);
+  });
+
+  test('retrying a failed page fetches only its missing items', () async {
+    final List<int> ids = List<int>.generate(102, (int index) => index + 1);
+    when(() => prefs.favList(of: 'alice')).thenAnswer((_) async => ids);
+    cubit.refresh();
+    await pumpEventQueue();
+    await changeAuth(pending.copyWith(isProfilePending: false));
+    items.requested.clear();
+
+    final StreamController<Item> response = StreamController<Item>();
+    items.nextResponse = response.stream;
+    cubit.loadMore();
+    response
+      ..add(Story.fromJson(const <String, dynamic>{'id': 101}))
+      ..addError(Exception('offline'));
+    await response.close();
+    await pumpEventQueue();
+    expect(cubit.state.status, Status.failure);
+
+    cubit.loadMore();
+    await pumpEventQueue();
+    expect(items.requested, <int>[102]);
+    expect(cubit.state.status, Status.success);
+    expect(cubit.state.favItems.map((Item item) => item.id), ids);
+  });
+
+  test('a late item cannot replace a newer refresh result', () async {
+    final Completer<Item> delayed = Completer<Item>();
+    items.nextResponse = delayed.future.asStream();
+    await changeAuth(pending.copyWith(isProfilePending: false));
+    expect(cubit.state.status, Status.inProgress);
+
+    cubit.refresh();
+    await pumpEventQueue();
+    final FavState refreshed = cubit.state;
+    expect(refreshed.status, Status.success);
+    expect(refreshed.favItems.last.id, 2);
+
+    delayed.complete(
+      Story.fromJson(const <String, dynamic>{'id': 2, 'title': 'old'}),
+    );
+    await pumpEventQueue();
+    expect(cubit.state, refreshed);
+  });
+
   test(
     'sync includes favorites saved while the website request was pending',
     () async {
@@ -143,6 +225,7 @@ void main() {
         onError: (AppException e) => fail(e.toString()),
         onSuccess: () => synced = true,
       );
+      cubit.refresh();
       await pumpEventQueue();
       when(
         () => prefs.favList(of: 'alice'),
@@ -228,4 +311,27 @@ void main() {
     );
     expect(cubit.state.mergeStatus, isNot(Status.success));
   });
+
+  test(
+    'signing back into the same account invalidates an earlier sync',
+    () async {
+      when(() => prefs.favList(of: '')).thenAnswer((_) async => <int>[]);
+      final Future<void> sync = cubit.merge(
+        onError: (AppException e) => fail(e.toString()),
+        onSuccess: () => fail('Reported success for a previous session'),
+      );
+      await changeAuth(const AuthState.init());
+      await changeAuth(pending);
+      website.complete(<int>[4]);
+      await sync;
+
+      verifyNever(
+        () => prefs.overwriteFav(
+          username: 'alice',
+          ids: any(named: 'ids'),
+        ),
+      );
+      expect(cubit.state.mergeStatus, Status.idle);
+    },
+  );
 }

@@ -11,6 +11,10 @@ import 'package:hacki/repositories/repositories.dart';
 
 part 'fav_state.dart';
 
+/// Local and synced favorites for the current account.
+///
+/// Saved IDs and cached items are available while the public profile loads.
+/// [merge] is a separate, user-initiated sync with the Hacker News website.
 class FavCubit extends Cubit<FavState> with Loggable {
   FavCubit({
     required AuthBloc authBloc,
@@ -42,91 +46,91 @@ class FavCubit extends Cubit<FavState> with Loggable {
   final SembastRepository _sembastRepository;
   late final StreamSubscription<AuthState> _authSubscription;
   static const int _pageSize = 100;
-  String? _account;
 
-  // A refresh supersedes an item load, but only an account change or clearing
-  // favorites should invalidate an in-flight sync.
-  int _session = 0;
-  int _load = 0;
-  bool _waitingForProfile = false;
+  AuthState? _lastAuth;
+
+  /// The version of the favorites list a website sync may update.
+  ///
+  /// Clearing favorites or changing accounts invalidates an earlier sync,
+  /// even if the same user signs back in.
+  int _favoritesVersion = 0;
+
+  /// The latest request to load items from the cache or network.
+  ///
+  /// Refreshing replaces older reads without interrupting a website sync.
+  int _itemRequestId = 0;
 
   void _onAuthChanged(AuthState auth) {
-    if (_account != auth.username) {
-      _account = auth.username;
-      _session++;
+    final AuthState? previous = _lastAuth;
+    _lastAuth = auth;
+    if (previous == null || previous.username != auth.username) {
+      _favoritesVersion++;
       emit(FavState.init());
-      unawaited(_loadPage(useCache: true));
-    } else if (_waitingForProfile &&
+      unawaited(_loadItems(page: 0, useCache: true));
+    } else if (previous.isProfilePending &&
         !auth.isProfilePending &&
         !state.status.isLoading) {
-      unawaited(_fetchMissingItems(_load));
+      // A load already in progress checks readiness after reading the cache.
+      unawaited(_loadItems());
     }
   }
 
-  Future<void> _loadPage({int page = 0, bool useCache = false}) async {
-    final int load = ++_load;
+  /// Loads [page], or fills gaps in all pages opened offline when omitted.
+  ///
+  /// Page zero reloads the saved IDs. Startup prefers cached items, while an
+  /// explicit refresh goes to the network once the profile is available.
+  Future<void> _loadItems({int? page, bool useCache = false}) async {
+    final int requestId = ++_itemRequestId;
+    bool isCurrent() => !isClosed && requestId == _itemRequestId;
+    final bool profileWasPending = _authBloc.state.isProfilePending;
+    // The profile can arrive during a cache read on a later page. Reconnects
+    // and retries need to fill gaps in every page opened so far.
+    final int firstPage = profileWasPending || state.status == Status.failure
+        ? 0
+        : page ?? 0;
     emit(state.copyWith(status: Status.inProgress, currentPage: page));
     try {
       if (page == 0) {
-        _waitingForProfile = false;
         final List<int> ids = await _preferenceRepository.favList(of: username);
-        if (isClosed || load != _load) return;
+        if (!isCurrent()) return;
         emit(state.copyWith(favIds: ids.toSet().toList(), favItems: <Item>[]));
       }
 
-      // Keep saved IDs and cached items available while offline.
-      if (useCache || _authBloc.state.isProfilePending) {
+      if (page != null && (useCache || profileWasPending)) {
         final List<Item> cached = <Item>[];
         for (final int id
             in state.favIds.skip(page * _pageSize).take(_pageSize)) {
           final Item? item = await _sembastRepository.getCachedItem(id: id);
-          if (isClosed || load != _load) return;
+          if (!isCurrent()) return;
           if (item != null) cached.add(item);
         }
         _showItems(cached);
       }
-    } on Exception catch (error, stackTrace) {
-      if (isClosed || load != _load) return;
-      logError(error, stackTrace: stackTrace);
-      emit(state.copyWith(status: Status.failure));
-      return;
-    }
 
-    if (_authBloc.state.isProfilePending) {
-      _waitingForProfile = true;
-      emit(state.copyWith(status: Status.success));
-      return;
-    }
-    await _fetchMissingItems(load);
-  }
-
-  Future<void> _fetchMissingItems(int load) async {
-    // On reconnect, fill gaps in every page opened offline.
-    final int start = _waitingForProfile ? 0 : state.currentPage * _pageSize;
-    _waitingForProfile = false;
-    final Set<int> loaded = state.favItems.map((Item item) => item.id).toSet();
-    final List<int> missing = state.favIds
-        .take((state.currentPage + 1) * _pageSize)
-        .skip(start)
-        .where((int id) => !loaded.contains(id))
-        .toList();
-    try {
-      if (missing.isNotEmpty) {
-        emit(state.copyWith(status: Status.inProgress));
-        await for (final Item item in _hackerNewsRepository.fetchItemsStream(
-          ids: missing,
-        )) {
-          if (isClosed || load != _load) return;
+      if (!_authBloc.state.isProfilePending) {
+        await for (final Item item in _fetchMissingItems(firstPage)) {
+          if (!isCurrent()) return;
           unawaited(_sembastRepository.cacheItem(item));
           _showItems(<Item>[item]);
         }
       }
+      if (isCurrent()) emit(state.copyWith(status: Status.success));
     } on Exception catch (error, stackTrace) {
+      if (!isCurrent()) return;
       logError(error, stackTrace: stackTrace);
+      emit(state.copyWith(status: Status.failure));
     }
-    if (!isClosed && load == _load) {
-      emit(state.copyWith(status: Status.success));
-    }
+  }
+
+  Stream<Item> _fetchMissingItems(int firstPage) {
+    final Set<int> loaded = state.favItems.map((Item item) => item.id).toSet();
+    final List<int> missing = state.favIds
+        .take((state.currentPage + 1) * _pageSize)
+        .skip(firstPage * _pageSize)
+        .where((int id) => !loaded.contains(id))
+        .toList();
+    if (missing.isEmpty) return const Stream<Item>.empty();
+    return _hackerNewsRepository.fetchItemsStream(ids: missing);
   }
 
   // Cached items and later network results share the saved order.
@@ -145,6 +149,7 @@ class FavCubit extends Cubit<FavState> with Loggable {
     );
   }
 
+  /// Saves [id] locally before fetching the item and updating Hacker News.
   Future<void> addFav(int id) async {
     if (state.favIds.contains(id)) return;
 
@@ -167,6 +172,7 @@ class FavCubit extends Cubit<FavState> with Loggable {
     }
   }
 
+  /// Removes [id] from both guest and current account favorites.
   void removeFav(int id) {
     _preferenceRepository
       ..removeFav(username: username, id: id)
@@ -185,33 +191,42 @@ class FavCubit extends Cubit<FavState> with Loggable {
     }
   }
 
+  /// Retries a failed page before advancing to the next one.
   void loadMore() {
     if (state.status.isLoading) return;
-    unawaited(_loadPage(page: state.currentPage + 1));
+    final int page = state.status == Status.failure
+        ? state.currentPage
+        : state.currentPage + 1;
+    unawaited(_loadItems(page: page));
   }
 
-  void refresh() => unawaited(_loadPage());
+  /// Reloads the first page without interrupting an ongoing [merge].
+  void refresh() => unawaited(_loadItems(page: 0));
 
+  /// Clears guest and account favorites, invalidating pending loads and syncs.
   void removeAll() {
-    _session++;
-    _load++;
-    _waitingForProfile = false;
+    _favoritesVersion++;
+    _itemRequestId++;
     _preferenceRepository
       ..clearAllFavs(username: '')
       ..clearAllFavs(username: _authBloc.state.username);
     emit(FavState.init());
   }
 
+  /// Merges website favorites with the latest IDs saved on this device.
+  ///
+  /// Calls [onSuccess] after saving and before refreshing the list. A failed
+  /// read or write calls [onError]. Discarded syncs call neither callback.
   Future<void> merge({
     required AppExceptionHandler onError,
     required VoidCallback onSuccess,
   }) async {
     if (!_authBloc.state.isLoggedIn || state.mergeStatus.isLoading) return;
     final String account = username;
-    final int session = _session;
+    final int version = _favoritesVersion;
     bool isCurrent() =>
         !isClosed &&
-        _session == session &&
+        _favoritesVersion == version &&
         _authBloc.state.isLoggedIn &&
         username == account;
 
@@ -221,7 +236,8 @@ class FavCubit extends Cubit<FavState> with Loggable {
           .fetchFavorites(of: account);
       if (!isCurrent()) return;
 
-      // The in-memory list can still be loading or have changed during sync.
+      // Read after the website responds so we keep favorites saved during
+      // the request, even if the in-memory list is still empty.
       final List<int> saved = await _preferenceRepository.favList(of: account);
       if (!isCurrent()) return;
       await _preferenceRepository.overwriteFav(
@@ -246,7 +262,7 @@ class FavCubit extends Cubit<FavState> with Loggable {
 
   @override
   Future<void> close() async {
-    _load++;
+    _itemRequestId++;
     await _authSubscription.cancel();
     await super.close();
   }
