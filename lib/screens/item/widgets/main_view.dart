@@ -5,7 +5,6 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_fadein/flutter_fadein.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hacki/blocs/blocs.dart';
 import 'package:hacki/config/constants.dart';
@@ -19,7 +18,7 @@ import 'package:hacki/screens/widgets/widgets.dart';
 import 'package:hacki/services/services.dart';
 import 'package:hacki/styles/styles.dart';
 import 'package:hacki/utils/utils.dart';
-import 'package:material_ui/material_ui.dart' hide DateUtils;
+import 'package:material_ui/material_ui.dart';
 import 'package:scrollable_positioned_list/scrollable_positioned_list.dart';
 
 class MainView extends StatelessWidget {
@@ -135,74 +134,12 @@ class MainView extends StatelessWidget {
                                 : indentLineWidth,
                           ),
                           child: state.status == CommentsStatus.allLoaded
-                              ? Column(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: <Widget>[
-                                    SizedBoxes.pt100,
-                                    if (preferenceState.isEyeCandyEnabled)
-                                      GestureDetector(
-                                        onTap: () => unawaited(
-                                          HapticFeedbackUtils.loadAndPlay(),
-                                        ),
-                                        child: Center(
-                                          child: Padding(
-                                            padding: const EdgeInsets.all(
-                                              Dimens.pt24,
-                                            ),
-                                            child: FaIcon(
-                                              FontAwesomeIcons.heartPulse,
-                                              applyTextScaling: false,
-                                              color: Theme.of(
-                                                context,
-                                              ).hintColor,
-                                              size: Dimens.pt36,
-                                            ),
-                                          ),
-                                        ),
-                                      )
-                                    else if (DateUtils.isMidnight)
-                                      Text(
-                                        'Time for bed'.i18n,
-                                        style: TextStyle(
-                                          color: Theme.of(context).hintColor,
-                                          fontSize: TextDimens.pt10,
-                                        ),
-                                        textScaler: TextScaler.noScaling,
-                                        textAlign: TextAlign.center,
-                                      )
-                                    else if (DateUtils.isTodayAnniversary)
-                                      Text(
-                                        'Hacki turns {years} today!'.i18nWith(
-                                          <String, Object>{
-                                            'years':
-                                                DateUtils.yearsSinceFirstCommit,
-                                          },
-                                        ),
-                                        style: TextStyle(
-                                          color: Theme.of(context).hintColor,
-                                          fontSize: TextDimens.pt10,
-                                        ),
-                                        textScaler: TextScaler.noScaling,
-                                        textAlign: TextAlign.center,
-                                      )
-                                    else
-                                      Text(
-                                        Constants.happyFace,
-                                        style: TextStyle(
-                                          color: Theme.of(context).hintColor,
-                                        ),
-                                      ),
-                                    SizedBoxes.pt36,
-                                    Text(
-                                      context.read<CommentsCubit>().currentTips,
-                                      style: TextStyle(
-                                        fontSize: TextDimens.pt10,
-                                        color: Theme.of(context).hintColor,
-                                      ),
-                                      textScaler: TextScaler.noScaling,
-                                      textAlign: TextAlign.center,
-                                    ),
-                                  ],
+                              ? ThreadFooter(
+                                  tip: context
+                                      .read<CommentsCubit>()
+                                      .currentTips,
+                                  isEyeCandyEnabled:
+                                      preferenceState.isEyeCandyEnabled,
                                 )
                               : const SizedBox.shrink(),
                         );

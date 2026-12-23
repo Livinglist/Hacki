@@ -38,6 +38,13 @@ translationCatalogs = <String, Map<String, String>>{
     'Block this user?': 'Diesen Nutzer sperren?',
     'Cache cleared!': 'Cache geleert!',
     'Cancel': 'Abbrechen',
+    'Cat curled up asleep on a black backpack':
+        'Katze schläft zusammengerollt auf einem schwarzen Rucksack',
+    'Cat lying belly up on a black backpack':
+        'Katze liegt auf dem Rücken auf einem schwarzen Rucksack',
+    'Cat resting on a brown bag': 'Katze ruht auf einer braunen Tasche',
+    'Cat sitting on a yellow bag in a cubby':
+        'Katze sitzt auf einer gelben Tasche in einem Regalfach',
     'Clear': 'Leeren',
     'Clear Cache': 'Cache leeren',
     'Clear Favorites': 'Favoriten löschen',
@@ -141,6 +148,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Favorite': 'Favorit',
     'Favorites imported successfully.': 'Favoriten erfolgreich importiert.',
     'Feature Request': 'Funktion vorschlagen',
+    'February 11, 2022': '11. Februar 2022',
     'Fetching data...': 'Daten werden geladen …',
     'Filter Domains': 'Domains filtern',
     'Filter Keywords': 'Schlüsselwörter filtern',
@@ -202,6 +210,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Image Alignment': 'Bildausrichtung',
     'Image saved.': 'Bild gespeichert.',
     'Import Favorites': 'Favoriten importieren',
+    'In memory of Taro': 'In Erinnerung an Taro',
     'Inbox: {count}': 'Posteingang: {count}',
     'Indexed Story Tile': 'Nummerierte Artikelkachel',
     'Interesting': 'Interessant',
@@ -279,6 +288,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Notification on New Reply': 'Benachrichtigung bei neuer Antwort',
     'Number of comments': 'Anzahl der Kommentare',
     'OP': 'OP',
+    'October 2020 – November 2026': 'Oktober 2020 – November 2026',
     'Off': 'Aus',
     'Offline Mode': 'Offlinemodus',
     'Offline mode activated.': 'Offlinemodus aktiviert.',
@@ -290,6 +300,7 @@ translationCatalogs = <String, Map<String, String>>{
         'Hacker News-Links über das Teilen-Menü des Systems in '
         'Hacki öffnen',
     'Password': 'Passwort',
+    'Pause video': 'Video pausieren',
     'Persist Collapse State': 'Einklappzustand dauerhaft speichern',
     'Pick up where you left off': 'Dort weiterlesen, wo du aufgehört hast',
     'Pin': 'Anheften',
@@ -297,6 +308,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Pin to home screen': 'Auf dem Startbildschirm anheften',
     'Pinned Items on Hacker News': 'Angeheftete Beiträge auf Hacker News',
     'Pins': 'Angeheftet',
+    'Play video of Taro beside a laptop':
+        'Video von Taro neben einem Laptop abspielen',
     'Please describe how to reproduce the bug or what you did '
             'before the bug occurred:':
         'Bitte beschreibe, wie sich der Fehler reproduzieren lässt '
@@ -463,6 +476,28 @@ translationCatalogs = <String, Map<String, String>>{
     'Tap to adjust thread appearance in Settings.':
         'Tippe hier, um die Threaddarstellung in den Einstellungen '
         'anzupassen.',
+    'Taro and a dog curled up asleep, back to back':
+        'Taro und ein Hund schlafen zusammengerollt Rücken an '
+        'Rücken',
+    'Taro and a dog napping together on a pet bed':
+        'Taro und ein Hund machen gemeinsam ein Nickerchen im '
+        'Körbchen',
+    'Taro asleep on a fluffy gray blanket':
+        'Taro schläft auf einer flauschigen grauen Decke',
+    'Taro curled up on an orange plaid blanket':
+        'Taro liegt zusammengerollt auf einer orange karierten '
+        'Decke',
+    'Taro kept me company while I worked on Hacki.':
+        'Taro leistete mir Gesellschaft, während ich an Hacki '
+        'arbeitete.',
+    'Taro looking at the camera with a white dog behind her':
+        'Taro schaut in die Kamera, hinter ihr ist ein weißer Hund',
+    'Taro on a green sofa with a brown dog behind her':
+        'Taro auf einem grünen Sofa, hinter ihr ein brauner Hund',
+    'Taro sharing a cushion with a cream-colored dog':
+        'Taro teilt sich ein Kissen mit einem cremefarbenen Hund',
+    'Taro sleeping on her back beside a gray blanket':
+        'Taro schläft auf dem Rücken neben einer grauen Decke',
     'Text': 'Text',
     'Text Scaling': 'Textskalierung',
     'Text preview on collapsed comment can be turned off in '
@@ -830,6 +865,13 @@ translationCatalogs = <String, Map<String, String>>{
     'Block this user?': 'Block this user?',
     'Cache cleared!': 'Cache cleared!',
     'Cancel': 'Cancel',
+    'Cat curled up asleep on a black backpack':
+        'Cat curled up asleep on a black backpack',
+    'Cat lying belly up on a black backpack':
+        'Cat lying belly up on a black backpack',
+    'Cat resting on a brown bag': 'Cat resting on a brown bag',
+    'Cat sitting on a yellow bag in a cubby':
+        'Cat sitting on a yellow bag in a cubby',
     'Clear': 'Clear',
     'Clear Cache': 'Clear Cache',
     'Clear Favorites': 'Clear Favorites',
@@ -929,6 +971,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Favorite': 'Favorite',
     'Favorites imported successfully.': 'Favorites imported successfully.',
     'Feature Request': 'Feature Request',
+    'February 11, 2022': 'February 11, 2022',
     'Fetching data...': 'Fetching data...',
     'Filter Domains': 'Filter Domains',
     'Filter Keywords': 'Filter Keywords',
@@ -989,6 +1032,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Image Alignment': 'Image Alignment',
     'Image saved.': 'Image saved.',
     'Import Favorites': 'Import Favorites',
+    'In memory of Taro': 'In memory of Taro',
     'Inbox: {count}': 'Inbox: {count}',
     'Indexed Story Tile': 'Indexed Story Tile',
     'Interesting': 'Interesting',
@@ -1059,6 +1103,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Notification on New Reply': 'Notification on New Reply',
     'Number of comments': 'Number of comments',
     'OP': 'OP',
+    'October 2020 – November 2026': 'October 2020 – November 2026',
     'Off': 'Off',
     'Offline Mode': 'Offline Mode',
     'Offline mode activated.': 'Offline mode activated.',
@@ -1070,6 +1115,7 @@ translationCatalogs = <String, Map<String, String>>{
         'Open any Hacker News links in Hacki via the system share '
         'menu',
     'Password': 'Password',
+    'Pause video': 'Pause video',
     'Persist Collapse State': 'Persist Collapse State',
     'Pick up where you left off': 'Pick up where you left off',
     'Pin': 'Pin',
@@ -1077,6 +1123,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Pin to home screen': 'Pin to home screen',
     'Pinned Items on Hacker News': 'Pinned Items on Hacker News',
     'Pins': 'Pins',
+    'Play video of Taro beside a laptop': 'Play video of Taro beside a laptop',
     'Please describe how to reproduce the bug or what you did '
             'before the bug occurred:':
         'Please describe how to reproduce the bug or what you did '
@@ -1228,6 +1275,24 @@ translationCatalogs = <String, Map<String, String>>{
         'thread.\n\nDrag to move the button around.',
     'Tap to adjust thread appearance in Settings.':
         'Tap to adjust thread appearance in Settings.',
+    'Taro and a dog curled up asleep, back to back':
+        'Taro and a dog curled up asleep, back to back',
+    'Taro and a dog napping together on a pet bed':
+        'Taro and a dog napping together on a pet bed',
+    'Taro asleep on a fluffy gray blanket':
+        'Taro asleep on a fluffy gray blanket',
+    'Taro curled up on an orange plaid blanket':
+        'Taro curled up on an orange plaid blanket',
+    'Taro kept me company while I worked on Hacki.':
+        'Taro kept me company while I worked on Hacki.',
+    'Taro looking at the camera with a white dog behind her':
+        'Taro looking at the camera with a white dog behind her',
+    'Taro on a green sofa with a brown dog behind her':
+        'Taro on a green sofa with a brown dog behind her',
+    'Taro sharing a cushion with a cream-colored dog':
+        'Taro sharing a cushion with a cream-colored dog',
+    'Taro sleeping on her back beside a gray blanket':
+        'Taro sleeping on her back beside a gray blanket',
     'Text': 'Text',
     'Text Scaling': 'Text Scaling',
     'Text preview on collapsed comment can be turned off in '
@@ -1573,6 +1638,13 @@ translationCatalogs = <String, Map<String, String>>{
     'Block this user?': '¿Bloquear a este usuario?',
     'Cache cleared!': '¡Caché borrada!',
     'Cancel': 'Cancelar',
+    'Cat curled up asleep on a black backpack':
+        'Gato dormido y acurrucado sobre una mochila negra',
+    'Cat lying belly up on a black backpack':
+        'Gato tumbado boca arriba sobre una mochila negra',
+    'Cat resting on a brown bag': 'Gato descansando sobre una bolsa marrón',
+    'Cat sitting on a yellow bag in a cubby':
+        'Gato sentado sobre una bolsa amarilla en un estante',
     'Clear': 'Borrar',
     'Clear Cache': 'Borrar caché',
     'Clear Favorites': 'Borrar favoritos',
@@ -1673,6 +1745,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Favorite': 'Favorito',
     'Favorites imported successfully.': 'Favoritos importados correctamente.',
     'Feature Request': 'Solicitar función',
+    'February 11, 2022': '11 de febrero de 2022',
     'Fetching data...': 'Cargando datos...',
     'Filter Domains': 'Filtrar dominios',
     'Filter Keywords': 'Filtrar palabras clave',
@@ -1733,6 +1806,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Image Alignment': 'Alineación de la imagen',
     'Image saved.': 'Imagen guardada.',
     'Import Favorites': 'Importar favoritos',
+    'In memory of Taro': 'En memoria de Taro',
     'Inbox: {count}': 'Bandeja de entrada: {count}',
     'Indexed Story Tile': 'Numerar historias',
     'Interesting': 'Interesante',
@@ -1807,6 +1881,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Notification on New Reply': 'Notificar nuevas respuestas',
     'Number of comments': 'Número de comentarios',
     'OP': 'Autor',
+    'October 2020 – November 2026': 'Octubre de 2020 – noviembre de 2026',
     'Off': 'Desactivado',
     'Offline Mode': 'Modo sin conexión',
     'Offline mode activated.': 'Modo sin conexión activado.',
@@ -1818,6 +1893,7 @@ translationCatalogs = <String, Map<String, String>>{
         'Abre cualquier enlace de Hacker News en Hacki desde el '
         'menú de compartir del sistema',
     'Password': 'Contraseña',
+    'Pause video': 'Pausar video',
     'Persist Collapse State': 'Guardar estado de contracción',
     'Pick up where you left off': 'Continúa donde lo dejaste',
     'Pin': 'Fijar',
@@ -1825,6 +1901,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Pin to home screen': 'Fijar en la pantalla de inicio',
     'Pinned Items on Hacker News': 'Elementos fijados en Hacker News',
     'Pins': 'Fijados',
+    'Play video of Taro beside a laptop':
+        'Reproducir el video de Taro junto a una computadora '
+        'portátil',
     'Please describe how to reproduce the bug or what you did '
             'before the bug occurred:':
         'Describe cómo reproducir el error o qué hiciste antes de '
@@ -1983,6 +2062,26 @@ translationCatalogs = <String, Map<String, String>>{
         'para mover el botón.',
     'Tap to adjust thread appearance in Settings.':
         'Toca para ajustar la apariencia del hilo en Ajustes.',
+    'Taro and a dog curled up asleep, back to back':
+        'Taro y un perro duermen hechos un ovillo, espalda contra '
+        'espalda',
+    'Taro and a dog napping together on a pet bed':
+        'Taro y un perro duermen la siesta juntos en una cama para '
+        'mascotas',
+    'Taro asleep on a fluffy gray blanket':
+        'Taro duerme sobre una manta gris y mullida',
+    'Taro curled up on an orange plaid blanket':
+        'Taro acurrucada sobre una manta naranja de cuadros',
+    'Taro kept me company while I worked on Hacki.':
+        'Taro me hacía compañía mientras trabajaba en Hacki.',
+    'Taro looking at the camera with a white dog behind her':
+        'Taro mira a la cámara con un perro blanco detrás de ella',
+    'Taro on a green sofa with a brown dog behind her':
+        'Taro en un sofá verde con un perro marrón detrás de ella',
+    'Taro sharing a cushion with a cream-colored dog':
+        'Taro comparte un cojín con un perro de color crema',
+    'Taro sleeping on her back beside a gray blanket':
+        'Taro duerme boca arriba junto a una manta gris',
     'Text': 'Texto',
     'Text Scaling': 'Escala de texto',
     'Text preview on collapsed comment can be turned off in '
@@ -2344,6 +2443,13 @@ translationCatalogs = <String, Map<String, String>>{
     'Block this user?': 'Bloquer cet utilisateur ?',
     'Cache cleared!': 'Cache vidé !',
     'Cancel': 'Annuler',
+    'Cat curled up asleep on a black backpack':
+        'Chat endormi en boule sur un sac à dos noir',
+    'Cat lying belly up on a black backpack':
+        'Chat couché sur le dos sur un sac à dos noir',
+    'Cat resting on a brown bag': 'Chat qui se repose sur un sac marron',
+    'Cat sitting on a yellow bag in a cubby':
+        'Chat assis sur un sac jaune dans un casier',
     'Clear': 'Effacer',
     'Clear Cache': 'Vider le cache',
     'Clear Favorites': 'Effacer les favoris',
@@ -2446,6 +2552,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Favorite': 'Favori',
     'Favorites imported successfully.': 'Favoris importés avec succès.',
     'Feature Request': 'Demander une fonctionnalité',
+    'February 11, 2022': '11 février 2022',
     'Fetching data...': 'Chargement des données…',
     'Filter Domains': 'Filtrer les domaines',
     'Filter Keywords': 'Filtrer les mots-clés',
@@ -2508,6 +2615,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Image Alignment': 'Alignement de l’image',
     'Image saved.': 'Image enregistrée.',
     'Import Favorites': 'Importer des favoris',
+    'In memory of Taro': 'En mémoire de Taro',
     'Inbox: {count}': 'Boîte de réception : {count}',
     'Indexed Story Tile': 'Numéroter les publications',
     'Interesting': 'Intéressant',
@@ -2586,6 +2694,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Notification on New Reply': 'Notifier les nouvelles réponses',
     'Number of comments': 'Nombre de commentaires',
     'OP': 'Auteur',
+    'October 2020 – November 2026': 'Octobre 2020 – novembre 2026',
     'Off': 'Désactivé',
     'Offline Mode': 'Mode hors ligne',
     'Offline mode activated.': 'Mode hors ligne activé.',
@@ -2597,6 +2706,7 @@ translationCatalogs = <String, Map<String, String>>{
         'Ouvrez les liens Hacker News dans Hacki depuis le menu de '
         'partage du système',
     'Password': 'Mot de passe',
+    'Pause video': 'Mettre la vidéo en pause',
     'Persist Collapse State': 'Mémoriser les commentaires repliés',
     'Pick up where you left off': 'Reprenez là où vous en étiez',
     'Pin': 'Épingler',
@@ -2604,6 +2714,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Pin to home screen': 'Épingler sur l’écran d’accueil',
     'Pinned Items on Hacker News': 'Éléments épinglés sur Hacker News',
     'Pins': 'Épinglés',
+    'Play video of Taro beside a laptop':
+        'Lire la vidéo de Taro à côté d’un ordinateur portable',
     'Please describe how to reproduce the bug or what you did '
             'before the bug occurred:':
         'Décrivez comment reproduire le problème ou ce que vous '
@@ -2769,6 +2881,25 @@ translationCatalogs = <String, Map<String, String>>{
     'Tap to adjust thread appearance in Settings.':
         'Touchez pour ajuster l’apparence du fil dans les '
         'paramètres.',
+    'Taro and a dog curled up asleep, back to back':
+        'Taro et un chien dorment en boule, dos à dos',
+    'Taro and a dog napping together on a pet bed':
+        'Taro et un chien font la sieste ensemble dans un panier',
+    'Taro asleep on a fluffy gray blanket':
+        'Taro dort sur une couverture grise moelleuse',
+    'Taro curled up on an orange plaid blanket':
+        'Taro en boule sur une couverture orange à carreaux',
+    'Taro kept me company while I worked on Hacki.':
+        'Taro me tenait compagnie pendant que je travaillais sur '
+        'Hacki.',
+    'Taro looking at the camera with a white dog behind her':
+        'Taro regarde l’objectif, un chien blanc derrière elle',
+    'Taro on a green sofa with a brown dog behind her':
+        'Taro sur un canapé vert avec un chien brun derrière elle',
+    'Taro sharing a cushion with a cream-colored dog':
+        'Taro partage un coussin avec un chien couleur crème',
+    'Taro sleeping on her back beside a gray blanket':
+        'Taro dort sur le dos à côté d’une couverture grise',
     'Text': 'Texte',
     'Text Scaling': 'Échelle du texte',
     'Text preview on collapsed comment can be turned off in '
@@ -3140,6 +3271,13 @@ translationCatalogs = <String, Map<String, String>>{
     'Block this user?': 'इस उपयोगकर्ता को ब्लॉक करें?',
     'Cache cleared!': 'कैश साफ़ हो गया!',
     'Cancel': 'रद्द करें',
+    'Cat curled up asleep on a black backpack':
+        'काले बैग पर गोल होकर सोती बिल्ली',
+    'Cat lying belly up on a black backpack':
+        'काले बैग पर पीठ के बल लेटी बिल्ली',
+    'Cat resting on a brown bag': 'भूरे बैग पर आराम करती बिल्ली',
+    'Cat sitting on a yellow bag in a cubby':
+        'शेल्फ़ के एक खाने में पीले बैग पर बैठी बिल्ली',
     'Clear': 'साफ़ करें',
     'Clear Cache': 'कैश साफ़ करें',
     'Clear Favorites': 'पसंदीदा हटाएँ',
@@ -3237,6 +3375,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Favorite': 'पसंदीदा',
     'Favorites imported successfully.': 'पसंदीदा आयात हो गए।',
     'Feature Request': 'फ़ीचर का अनुरोध करें',
+    'February 11, 2022': '11 फ़रवरी 2022',
     'Fetching data...': 'डेटा लोड हो रहा है…',
     'Filter Domains': 'डोमेन फ़िल्टर करें',
     'Filter Keywords': 'कीवर्ड फ़िल्टर करें',
@@ -3296,6 +3435,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Image Alignment': 'तस्वीर का संरेखण',
     'Image saved.': 'तस्वीर सहेजी गई।',
     'Import Favorites': 'पसंदीदा आयात करें',
+    'In memory of Taro': 'Taro की याद में',
     'Inbox: {count}': 'इनबॉक्स: {count}',
     'Indexed Story Tile': 'क्रमांक वाली लेख टाइल',
     'Interesting': 'दिलचस्प',
@@ -3369,6 +3509,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Notification on New Reply': 'नए जवाब की सूचना',
     'Number of comments': 'टिप्पणियों की संख्या',
     'OP': 'मूल लेखक',
+    'October 2020 – November 2026': 'अक्टूबर 2020 – नवंबर 2026',
     'Off': 'बंद',
     'Offline Mode': 'ऑफ़लाइन मोड',
     'Offline mode activated.': 'ऑफ़लाइन मोड चालू है।',
@@ -3380,6 +3521,7 @@ translationCatalogs = <String, Map<String, String>>{
         'सिस्टम के साझा करें मेन्यू से Hacker News के लिंक Hacki '
         'में खोलें',
     'Password': 'पासवर्ड',
+    'Pause video': 'वीडियो रोकें',
     'Persist Collapse State': 'समेटी गई स्थिति सहेजें',
     'Pick up where you left off': 'जहाँ छोड़ा था, वहीं से पढ़ें',
     'Pin': 'पिन करें',
@@ -3387,6 +3529,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Pin to home screen': 'होम स्क्रीन पर पिन करें',
     'Pinned Items on Hacker News': 'Hacker News पर पिन की गई पोस्ट',
     'Pins': 'पिन',
+    'Play video of Taro beside a laptop':
+        'लैपटॉप के पास बैठी Taro का वीडियो चलाएँ',
     'Please describe how to reproduce the bug or what you did '
             'before the bug occurred:':
         'कृपया बताएँ कि समस्या दोबारा कैसे आती है या समस्या आने से '
@@ -3539,6 +3683,27 @@ translationCatalogs = <String, Map<String, String>>{
         'बदलने के लिए खींचें।',
     'Tap to adjust thread appearance in Settings.':
         'सेटिंग्स में चर्चा का रूप बदलने के लिए टैप करें।',
+    'Taro and a dog curled up asleep, back to back':
+        'Taro और एक कुत्ता एक-दूसरे से पीठ सटाकर गोल होकर सो रहे '
+        'हैं',
+    'Taro and a dog napping together on a pet bed':
+        'Taro और एक कुत्ता पालतू जानवरों के बिस्तर पर साथ में झपकी '
+        'ले रहे हैं',
+    'Taro asleep on a fluffy gray blanket':
+        'Taro एक मुलायम, फूले हुए स्लेटी कंबल पर सो रही है',
+    'Taro curled up on an orange plaid blanket':
+        'Taro नारंगी रंग के चौखानेदार कंबल पर गोल होकर लेटी है',
+    'Taro kept me company while I worked on Hacki.':
+        'Hacki पर काम के दौरान Taro मेरे साथ थी।',
+    'Taro looking at the camera with a white dog behind her':
+        'Taro कैमरे की ओर देख रही है और उसके पीछे एक सफ़ेद कुत्ता '
+        'है',
+    'Taro on a green sofa with a brown dog behind her':
+        'Taro हरे सोफ़े पर है और उसके पीछे एक भूरा कुत्ता है',
+    'Taro sharing a cushion with a cream-colored dog':
+        'Taro और क्रीम रंग का एक कुत्ता एक ही गद्दी पर हैं',
+    'Taro sleeping on her back beside a gray blanket':
+        'Taro एक स्लेटी कंबल के पास पीठ के बल सो रही है',
     'Text': 'टेक्स्ट',
     'Text Scaling': 'टेक्स्ट का आकार',
     'Text preview on collapsed comment can be turned off in '
@@ -3890,6 +4055,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Block this user?': 'このユーザーをブロックしますか？',
     'Cache cleared!': 'キャッシュを削除しました！',
     'Cancel': 'キャンセル',
+    'Cat curled up asleep on a black backpack': '黒いリュックの上で丸くなって眠る猫',
+    'Cat lying belly up on a black backpack': '黒いリュックの上で仰向けに寝転ぶ猫',
+    'Cat resting on a brown bag': '茶色いバッグの上でくつろぐ猫',
+    'Cat sitting on a yellow bag in a cubby': '棚の中の黄色いバッグの上に座る猫',
     'Clear': 'クリア',
     'Clear Cache': 'キャッシュを削除',
     'Clear Favorites': 'お気に入りをすべて削除',
@@ -3980,6 +4149,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Favorite': 'お気に入り',
     'Favorites imported successfully.': 'お気に入りをインポートしました。',
     'Feature Request': '機能のリクエスト',
+    'February 11, 2022': '2022年2月11日',
     'Fetching data...': 'データを取得中…',
     'Filter Domains': 'ドメインフィルター',
     'Filter Keywords': 'キーワードフィルター',
@@ -4032,6 +4202,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Image Alignment': '画像の配置',
     'Image saved.': '画像を保存しました。',
     'Import Favorites': 'お気に入りをインポート',
+    'In memory of Taro': 'Taroを偲んで',
     'Inbox: {count}': '受信トレイ：{count}',
     'Indexed Story Tile': '記事タイルの番号',
     'Interesting': 'なるほど',
@@ -4100,6 +4271,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Notification on New Reply': '新しい返信の通知',
     'Number of comments': 'コメント数',
     'OP': '投稿者',
+    'October 2020 – November 2026': '2020年10月～2026年11月',
     'Off': 'オフ',
     'Offline Mode': 'オフラインモード',
     'Offline mode activated.': 'オフラインモードを有効にしました。',
@@ -4110,6 +4282,7 @@ translationCatalogs = <String, Map<String, String>>{
             'menu':
         'システムの共有メニューから Hacker News のリンクを Hacki で開けます',
     'Password': 'パスワード',
+    'Pause video': '動画を一時停止',
     'Persist Collapse State': '折りたたみ状態を永続保存',
     'Pick up where you left off': '前回の続きから読む',
     'Pin': 'ピン留め',
@@ -4117,6 +4290,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Pin to home screen': 'ホーム画面にピン留め',
     'Pinned Items on Hacker News': 'Hacker News のピン留め項目',
     'Pins': 'ピン留め',
+    'Play video of Taro beside a laptop': 'ノートパソコンのそばにいるTaroの動画を再生',
     'Please describe how to reproduce the bug or what you did '
             'before the bug occurred:':
         '不具合の再現手順、または不具合が発生する前に行った操作をご記入ください：',
@@ -4252,6 +4426,19 @@ translationCatalogs = <String, Map<String, String>>{
         'タップすると前のルート階層のコメントに移動します。\n\n長押しするとスレッドの先頭に移動します。\n\n'
         'ドラッグしてボタンの位置を変更できます。',
     'Tap to adjust thread appearance in Settings.': 'タップして設定でスレッドの表示を調整できます。',
+    'Taro and a dog curled up asleep, back to back': '背中合わせに丸くなって眠るTaroと犬',
+    'Taro and a dog napping together on a pet bed': 'ペット用ベッドで一緒にお昼寝するTaroと犬',
+    'Taro asleep on a fluffy gray blanket': 'ふわふわのグレーの毛布の上で眠るTaro',
+    'Taro curled up on an orange plaid blanket': 'オレンジ色のチェック柄の毛布の上で丸くなるTaro',
+    'Taro kept me company while I worked on Hacki.':
+        'Hackiを開発していたとき、Taroがそばにいてくれました。',
+    'Taro looking at the camera with a white dog behind her':
+        'カメラを見つめるTaroと、その後ろにいる白い犬',
+    'Taro on a green sofa with a brown dog behind her':
+        '緑のソファにいるTaroと、その後ろにいる茶色の犬',
+    'Taro sharing a cushion with a cream-colored dog':
+        'クリーム色の犬とひとつのクッションを分け合うTaro',
+    'Taro sleeping on her back beside a gray blanket': 'グレーの毛布のそばで仰向けに眠るTaro',
     'Text': '本文',
     'Text Scaling': '文字の拡大率',
     'Text preview on collapsed comment can be turned off in '
@@ -4558,6 +4745,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Block this user?': '이 사용자를 차단할까요?',
     'Cache cleared!': '캐시를 지웠습니다!',
     'Cancel': '취소',
+    'Cat curled up asleep on a black backpack': '검은 배낭 위에 몸을 둥글게 말고 잠든 고양이',
+    'Cat lying belly up on a black backpack': '검은 배낭 위에 배를 드러내고 누운 고양이',
+    'Cat resting on a brown bag': '갈색 가방 위에서 쉬는 고양이',
+    'Cat sitting on a yellow bag in a cubby': '수납장 안의 노란 가방 위에 앉아 있는 고양이',
     'Clear': '지우기',
     'Clear Cache': '캐시 지우기',
     'Clear Favorites': '즐겨찾기 비우기',
@@ -4648,6 +4839,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Favorite': '즐겨찾기',
     'Favorites imported successfully.': '즐겨찾기를 가져왔습니다.',
     'Feature Request': '기능 요청',
+    'February 11, 2022': '2022년 2월 11일',
     'Fetching data...': '데이터를 불러오는 중...',
     'Filter Domains': '도메인 필터',
     'Filter Keywords': '키워드 필터',
@@ -4701,6 +4893,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Image Alignment': '이미지 정렬',
     'Image saved.': '이미지를 저장했습니다.',
     'Import Favorites': '즐겨찾기 가져오기',
+    'In memory of Taro': 'Taro를 추억하며',
     'Inbox: {count}': '받은 편지함: {count}',
     'Indexed Story Tile': '게시글 번호 표시',
     'Interesting': '흥미롭네요',
@@ -4769,6 +4962,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Notification on New Reply': '새 답글 알림',
     'Number of comments': '댓글 수',
     'OP': '작성자',
+    'October 2020 – November 2026': '2020년 10월 – 2026년 11월',
     'Off': '끄기',
     'Offline Mode': '오프라인 모드',
     'Offline mode activated.': '오프라인 모드를 켰습니다.',
@@ -4779,6 +4973,7 @@ translationCatalogs = <String, Map<String, String>>{
             'menu':
         '시스템 공유 메뉴를 통해 Hacker News 링크를 Hacki에서 여세요',
     'Password': '비밀번호',
+    'Pause video': '동영상 일시 정지',
     'Persist Collapse State': '접기 상태 저장',
     'Pick up where you left off': '읽던 곳에서 계속하기',
     'Pin': '고정',
@@ -4786,6 +4981,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Pin to home screen': '홈 화면에 고정',
     'Pinned Items on Hacker News': 'Hacker News의 고정 항목',
     'Pins': '고정 목록',
+    'Play video of Taro beside a laptop': '노트북 옆에 있는 Taro의 동영상 재생',
     'Please describe how to reproduce the bug or what you did '
             'before the bug occurred:':
         '문제를 재현하는 방법이나 문제가 발생하기 전에 수행한 작업을 설명해 주세요:',
@@ -4924,6 +5120,23 @@ translationCatalogs = <String, Map<String, String>>{
         '이 버튼을 탭하면 이전 최상위 댓글로 이동합니다.\n\n길게 누르면 스레드의 처음으로 이동합니다.\n\n'
         '드래그하여 버튼 위치를 바꿀 수 있습니다.',
     'Tap to adjust thread appearance in Settings.': '탭하여 설정에서 스레드 모양을 조정하세요.',
+    'Taro and a dog curled up asleep, back to back':
+        '서로 등을 맞대고 몸을 웅크린 채 자는 Taro와 강아지',
+    'Taro and a dog napping together on a pet bed':
+        '반려동물 침대에서 함께 낮잠 자는 Taro와 강아지',
+    'Taro asleep on a fluffy gray blanket': '폭신한 회색 담요 위에서 자는 Taro',
+    'Taro curled up on an orange plaid blanket':
+        '주황색 체크무늬 담요 위에 몸을 동그랗게 말고 있는 Taro',
+    'Taro kept me company while I worked on Hacki.':
+        'Hacki를 개발하는 동안 Taro가 제 곁을 지켜 줬어요.',
+    'Taro looking at the camera with a white dog behind her':
+        '카메라를 바라보는 Taro와 그 뒤에 있는 흰 강아지',
+    'Taro on a green sofa with a brown dog behind her':
+        '초록색 소파 위의 Taro와 그 뒤에 있는 갈색 강아지',
+    'Taro sharing a cushion with a cream-colored dog':
+        '크림색 강아지와 같은 쿠션 위에 있는 Taro',
+    'Taro sleeping on her back beside a gray blanket':
+        '회색 담요 옆에서 배를 위로 하고 자는 Taro',
     'Text': '내용',
     'Text Scaling': '텍스트 배율',
     'Text preview on collapsed comment can be turned off in '
@@ -5233,6 +5446,13 @@ translationCatalogs = <String, Map<String, String>>{
     'Block this user?': 'Bloquear este usuário?',
     'Cache cleared!': 'Cache limpo!',
     'Cancel': 'Cancelar',
+    'Cat curled up asleep on a black backpack':
+        'Gato dormindo enrolado em uma mochila preta',
+    'Cat lying belly up on a black backpack':
+        'Gato deitado de barriga para cima em uma mochila preta',
+    'Cat resting on a brown bag': 'Gato descansando em uma bolsa marrom',
+    'Cat sitting on a yellow bag in a cubby':
+        'Gato sentado em uma bolsa amarela em um nicho da estante',
     'Clear': 'Limpar',
     'Clear Cache': 'Limpar cache',
     'Clear Favorites': 'Limpar favoritos',
@@ -5335,6 +5555,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Favorite': 'Favorito',
     'Favorites imported successfully.': 'Favoritos importados com sucesso.',
     'Feature Request': 'Sugerir recurso',
+    'February 11, 2022': '11 de fevereiro de 2022',
     'Fetching data...': 'Carregando dados...',
     'Filter Domains': 'Filtrar domínios',
     'Filter Keywords': 'Filtrar palavras-chave',
@@ -5396,6 +5617,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Image Alignment': 'Alinhamento da imagem',
     'Image saved.': 'Imagem salva.',
     'Import Favorites': 'Importar favoritos',
+    'In memory of Taro': 'Em memória de Taro',
     'Inbox: {count}': 'Caixa de entrada: {count}',
     'Indexed Story Tile': 'Numerar cartões de publicações',
     'Interesting': 'Interessante',
@@ -5472,6 +5694,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Notification on New Reply': 'Notificar novas respostas',
     'Number of comments': 'Número de comentários',
     'OP': 'Autor',
+    'October 2020 – November 2026': 'Outubro de 2020 – novembro de 2026',
     'Off': 'Desativado',
     'Offline Mode': 'Modo offline',
     'Offline mode activated.': 'Modo offline ativado.',
@@ -5483,6 +5706,7 @@ translationCatalogs = <String, Map<String, String>>{
         'Abra links do Hacker News no Hacki pelo menu de '
         'compartilhamento do sistema',
     'Password': 'Senha',
+    'Pause video': 'Pausar vídeo',
     'Persist Collapse State': 'Salvar estado de recolhimento',
     'Pick up where you left off': 'Continue de onde parou',
     'Pin': 'Fixar',
@@ -5490,6 +5714,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Pin to home screen': 'Fixar na tela inicial',
     'Pinned Items on Hacker News': 'Itens fixados do Hacker News',
     'Pins': 'Itens fixados',
+    'Play video of Taro beside a laptop':
+        'Reproduzir o vídeo de Taro ao lado de um notebook',
     'Please describe how to reproduce the bug or what you did '
             'before the bug occurred:':
         'Descreva como reproduzir o erro ou o que você fez antes '
@@ -5650,6 +5876,28 @@ translationCatalogs = <String, Map<String, String>>{
     'Tap to adjust thread appearance in Settings.':
         'Toque para ajustar a aparência das discussões nas '
         'configurações.',
+    'Taro and a dog curled up asleep, back to back':
+        'Taro e um cachorro dormindo enroscados, de costas um para '
+        'o outro',
+    'Taro and a dog napping together on a pet bed':
+        'Taro e um cachorro tirando uma soneca juntos em uma '
+        'caminha',
+    'Taro asleep on a fluffy gray blanket':
+        'Taro dormindo em uma manta cinza felpuda',
+    'Taro curled up on an orange plaid blanket':
+        'Taro enroscada em uma manta xadrez laranja',
+    'Taro kept me company while I worked on Hacki.':
+        'A Taro me fazia companhia enquanto eu trabalhava no Hacki.',
+    'Taro looking at the camera with a white dog behind her':
+        'Taro olhando para a câmera com um cachorro branco atrás '
+        'dela',
+    'Taro on a green sofa with a brown dog behind her':
+        'Taro em um sofá verde com um cachorro marrom atrás dela',
+    'Taro sharing a cushion with a cream-colored dog':
+        'Taro dividindo uma almofada com um cachorro de cor creme',
+    'Taro sleeping on her back beside a gray blanket':
+        'Taro dormindo de barriga para cima ao lado de uma manta '
+        'cinza',
     'Text': 'Texto',
     'Text Scaling': 'Escala do texto',
     'Text preview on collapsed comment can be turned off in '
@@ -6012,6 +6260,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Block this user?': '屏蔽此用户？',
     'Cache cleared!': '缓存已清除！',
     'Cancel': '取消',
+    'Cat curled up asleep on a black backpack': '蜷缩在黑色双肩包上熟睡的猫',
+    'Cat lying belly up on a black backpack': '仰躺在黑色双肩包上的猫',
+    'Cat resting on a brown bag': '趴在棕色包包上休息的猫',
+    'Cat sitting on a yellow bag in a cubby': '坐在柜格里黄色包包上的猫',
     'Clear': '清除',
     'Clear Cache': '清除缓存',
     'Clear Favorites': '清空收藏',
@@ -6097,6 +6349,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Favorite': '收藏',
     'Favorites imported successfully.': '收藏已成功导入。',
     'Feature Request': '功能建议',
+    'February 11, 2022': '2022年2月11日',
     'Fetching data...': '正在获取数据……',
     'Filter Domains': '过滤域名',
     'Filter Keywords': '过滤关键词',
@@ -6148,6 +6401,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Image Alignment': '图片对齐方式',
     'Image saved.': '图片已保存。',
     'Import Favorites': '导入收藏',
+    'In memory of Taro': '怀念 Taro',
     'Inbox: {count}': '收件箱：{count}',
     'Indexed Story Tile': '文章卡片序号',
     'Interesting': '有意思',
@@ -6212,6 +6466,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Notification on New Reply': '新回复通知',
     'Number of comments': '评论数量',
     'OP': '原作者',
+    'October 2020 – November 2026': '2020年10月 – 2026年11月',
     'Off': '关闭',
     'Offline Mode': '离线模式',
     'Offline mode activated.': '离线模式已开启。',
@@ -6222,6 +6477,7 @@ translationCatalogs = <String, Map<String, String>>{
             'menu':
         '通过系统分享菜单，可在 Hacki 中打开任何 Hacker News 链接',
     'Password': '密码',
+    'Pause video': '暂停视频',
     'Persist Collapse State': '持久保存折叠状态',
     'Pick up where you left off': '继续上次阅读',
     'Pin': '置顶',
@@ -6229,6 +6485,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Pin to home screen': '置顶到首页',
     'Pinned Items on Hacker News': 'Hacker News 上的置顶条目',
     'Pins': '置顶',
+    'Play video of Taro beside a laptop': '播放 Taro 在笔记本电脑旁的视频',
     'Please describe how to reproduce the bug or what you did '
             'before the bug occurred:':
         '请说明如何重现此问题，或问题发生前你进行了哪些操作：',
@@ -6360,6 +6617,17 @@ translationCatalogs = <String, Map<String, String>>{
             'thread.\n\nDrag to move the button around.':
         '点击此按钮可前往上一条根评论。\n\n长按可跳至讨论串开头。\n\n拖动可调整按钮位置。',
     'Tap to adjust thread appearance in Settings.': '点击可在设置中调整讨论串外观。',
+    'Taro and a dog curled up asleep, back to back': 'Taro 和一只狗背靠背，各自蜷成一团睡着了',
+    'Taro and a dog napping together on a pet bed': 'Taro 和一只狗在宠物床上一起打盹',
+    'Taro asleep on a fluffy gray blanket': 'Taro 睡在毛茸茸的灰色毯子上',
+    'Taro curled up on an orange plaid blanket': 'Taro 蜷在橙色格子毯上',
+    'Taro kept me company while I worked on Hacki.':
+        '我开发 Hacki 的时候，Taro 就在旁边陪着我。',
+    'Taro looking at the camera with a white dog behind her':
+        'Taro 看着镜头，身后有一只白色的狗',
+    'Taro on a green sofa with a brown dog behind her': 'Taro 在绿色沙发上，身后有一只棕色的狗',
+    'Taro sharing a cushion with a cream-colored dog': 'Taro 和一只奶油色的狗共用一个坐垫',
+    'Taro sleeping on her back beside a gray blanket': 'Taro 仰躺在灰色毯子旁睡觉',
     'Text': '正文',
     'Text Scaling': '文字缩放',
     'Text preview on collapsed comment can be turned off in '
@@ -6655,6 +6923,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Block this user?': '封鎖此使用者？',
     'Cache cleared!': '快取已清除！',
     'Cancel': '取消',
+    'Cat curled up asleep on a black backpack': '蜷縮在黑色後背包上熟睡的貓',
+    'Cat lying belly up on a black backpack': '仰躺在黑色後背包上的貓',
+    'Cat resting on a brown bag': '趴在棕色包包上休息的貓',
+    'Cat sitting on a yellow bag in a cubby': '坐在櫃子裡黃色包包上的貓',
     'Clear': '清除',
     'Clear Cache': '清除快取',
     'Clear Favorites': '清空收藏',
@@ -6740,6 +7012,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Favorite': '收藏',
     'Favorites imported successfully.': '收藏已成功匯入。',
     'Feature Request': '功能建議',
+    'February 11, 2022': '2022年2月11日',
     'Fetching data...': '正在取得資料……',
     'Filter Domains': '過濾網域',
     'Filter Keywords': '過濾關鍵字',
@@ -6791,6 +7064,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Image Alignment': '圖片對齊方式',
     'Image saved.': '圖片已儲存。',
     'Import Favorites': '匯入收藏',
+    'In memory of Taro': '懷念 Taro',
     'Inbox: {count}': '收件匣：{count}',
     'Indexed Story Tile': '文章卡片序號',
     'Interesting': '有意思',
@@ -6855,6 +7129,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Notification on New Reply': '新回覆通知',
     'Number of comments': '留言數量',
     'OP': '原作者',
+    'October 2020 – November 2026': '2020年10月 – 2026年11月',
     'Off': '關閉',
     'Offline Mode': '離線模式',
     'Offline mode activated.': '離線模式已開啟。',
@@ -6865,6 +7140,7 @@ translationCatalogs = <String, Map<String, String>>{
             'menu':
         '透過系統分享選單，可在 Hacki 中開啟任何 Hacker News 連結',
     'Password': '密碼',
+    'Pause video': '暫停影片',
     'Persist Collapse State': '儲存收合狀態',
     'Pick up where you left off': '繼續上次閱讀',
     'Pin': '釘選',
@@ -6872,6 +7148,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Pin to home screen': '釘選至首頁',
     'Pinned Items on Hacker News': 'Hacker News 上的釘選項目',
     'Pins': '釘選',
+    'Play video of Taro beside a laptop': '播放 Taro 在筆記型電腦旁的影片',
     'Please describe how to reproduce the bug or what you did '
             'before the bug occurred:':
         '請說明如何重現此問題，或問題發生前你進行了哪些操作：',
@@ -7003,6 +7280,17 @@ translationCatalogs = <String, Map<String, String>>{
             'thread.\n\nDrag to move the button around.':
         '點選這個按鈕可前往上一則頂層留言。\n\n長按可跳至討論串開頭。\n\n拖曳可調整按鈕的位置。',
     'Tap to adjust thread appearance in Settings.': '點選可在設定中調整討論串外觀。',
+    'Taro and a dog curled up asleep, back to back': 'Taro 和一隻狗背靠背，各自蜷成一團睡著了',
+    'Taro and a dog napping together on a pet bed': 'Taro 和一隻狗在寵物床上一起打盹',
+    'Taro asleep on a fluffy gray blanket': 'Taro 睡在毛茸茸的灰色毯子上',
+    'Taro curled up on an orange plaid blanket': 'Taro 蜷在橘色格子毯上',
+    'Taro kept me company while I worked on Hacki.':
+        '我開發 Hacki 的時候，Taro 就在旁邊陪著我。',
+    'Taro looking at the camera with a white dog behind her':
+        'Taro 看著鏡頭，身後有一隻白色的狗',
+    'Taro on a green sofa with a brown dog behind her': 'Taro 在綠色沙發上，身後有一隻棕色的狗',
+    'Taro sharing a cushion with a cream-colored dog': 'Taro 和一隻奶油色的狗共用一個坐墊',
+    'Taro sleeping on her back beside a gray blanket': 'Taro 仰躺在灰色毯子旁睡覺',
     'Text': '正文',
     'Text Scaling': '文字縮放',
     'Text preview on collapsed comment can be turned off in '
