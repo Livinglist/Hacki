@@ -72,6 +72,7 @@ class _SettingsViewState extends State<SettingsView>
       builder: (BuildContext context, PreferenceState preferenceState) {
         final AuthState authState = context.watch<AuthBloc>().state;
         final bool isLoggedIn = authState.isLoggedIn;
+        final User user = authState.user;
         // DropdownMenu caches its selected text. Refresh that state when the
         // resolved locale changes, while retaining each saved selection.
         final Locale locale = Localizations.localeOf(context);
@@ -100,7 +101,11 @@ class _SettingsViewState extends State<SettingsView>
                   ),
                   title: Text(isLoggedIn ? 'Log Out'.i18n : 'Log In'.i18n),
                   subtitle: isLoggedIn
-                      ? Text(context.read<AuthBloc>().state.username)
+                      ? Text(
+                          user.created > 0
+                              ? '${user.id}, ${user.description}'
+                              : user.id,
+                        )
                       : null,
                   onTap: () {
                     if (isLoggedIn) {
