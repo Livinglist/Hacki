@@ -35,6 +35,16 @@ void main() {
     karma: karma,
   );
 
+  AuthBloc buildBloc({
+    Stream<void> profileRetries = const Stream<void>.empty(),
+  }) => AuthBloc(
+    profileRetries: profileRetries,
+    authRepository: mockAuthRepository,
+    preferenceRepository: mockPreferenceRepository,
+    hackerNewsRepository: mockHackerNewsRepository,
+    sembastRepository: mockSembastRepository,
+  );
+
   group('AuthBloc', () {
     setUp(() {
       when(
@@ -43,15 +53,9 @@ void main() {
     });
 
     test('initial state is AuthState.init', () {
-      expect(
-        AuthBloc(
-          authRepository: mockAuthRepository,
-          preferenceRepository: mockPreferenceRepository,
-          hackerNewsRepository: mockHackerNewsRepository,
-          sembastRepository: mockSembastRepository,
-        ).state,
-        equals(const AuthState.init()),
-      );
+      final AuthBloc bloc = buildBloc();
+      addTearDown(bloc.close);
+      expect(bloc.state, equals(const AuthState.init()));
     });
   });
 
@@ -75,14 +79,7 @@ void main() {
 
     blocTest<AuthBloc, AuthState>(
       'initialize',
-      build: () {
-        return AuthBloc(
-          authRepository: mockAuthRepository,
-          preferenceRepository: mockPreferenceRepository,
-          hackerNewsRepository: mockHackerNewsRepository,
-          sembastRepository: mockSembastRepository,
-        );
-      },
+      build: buildBloc,
       expect: () => <AuthState>[
         const AuthState.init().copyWith(status: Status.success),
       ],
@@ -100,12 +97,7 @@ void main() {
           () =>
               mockAuthRepository.login(username: username, password: password),
         ).thenAnswer((_) => Future<bool>.value(true));
-        return AuthBloc(
-          authRepository: mockAuthRepository,
-          preferenceRepository: mockPreferenceRepository,
-          hackerNewsRepository: mockHackerNewsRepository,
-          sembastRepository: mockSembastRepository,
-        );
+        return buildBloc();
       },
       act: (AuthBloc bloc) => bloc
         ..add(AuthToggleAgreeToEULA())
@@ -173,14 +165,8 @@ void main() {
       retries = StreamController<void>();
     });
 
-    AuthBloc buildBloc() {
-      final AuthBloc bloc = AuthBloc(
-        profileRetries: retries.stream,
-        authRepository: mockAuthRepository,
-        preferenceRepository: mockPreferenceRepository,
-        hackerNewsRepository: mockHackerNewsRepository,
-        sembastRepository: mockSembastRepository,
-      );
+    AuthBloc buildSavedAccountBloc() {
+      final AuthBloc bloc = buildBloc(profileRetries: retries.stream);
       addTearDown(() async {
         await bloc.close();
         expect(retries.hasListener, isFalse);
@@ -195,7 +181,7 @@ void main() {
         when(
           () => mockHackerNewsRepository.fetchUser(id: id),
         ).thenThrow(const SocketException('offline'));
-        final AuthBloc bloc = buildBloc();
+        final AuthBloc bloc = buildSavedAccountBloc();
         final Future<AuthState> ready = bloc.profileReadyStream.first;
 
         expect(await bloc.stream.first, pendingProfile);
@@ -226,7 +212,7 @@ void main() {
       when(
         () => mockHackerNewsRepository.fetchUser(id: id),
       ).thenAnswer((_) => stalled.future);
-      final AuthBloc bloc = buildBloc();
+      final AuthBloc bloc = buildSavedAccountBloc();
 
       expect(await bloc.stream.first, pendingProfile);
       await pumpEventQueue();
@@ -247,7 +233,7 @@ void main() {
       when(
         () => mockHackerNewsRepository.fetchUser(id: id),
       ).thenAnswer((_) async => null);
-      final AuthBloc bloc = buildBloc();
+      final AuthBloc bloc = buildSavedAccountBloc();
       expect(
         await bloc.profileReadyStream.first,
         pendingProfile.copyWith(isProfilePending: false),
@@ -269,7 +255,7 @@ void main() {
       ).thenAnswer((_) async {});
       when(mockSembastRepository.deleteCachedComments).thenAnswer((_) async {});
 
-      final AuthBloc bloc = buildBloc();
+      final AuthBloc bloc = buildSavedAccountBloc();
       expect(await bloc.stream.first, pendingProfile);
       await pumpEventQueue();
       bloc.add(AuthLogout());
@@ -322,12 +308,7 @@ void main() {
         when(
           mockSembastRepository.deleteCachedComments,
         ).thenAnswer((Invocation _) => waitForOperation(2));
-        return AuthBloc(
-          authRepository: mockAuthRepository,
-          preferenceRepository: mockPreferenceRepository,
-          hackerNewsRepository: mockHackerNewsRepository,
-          sembastRepository: mockSembastRepository,
-        );
+        return buildBloc();
       },
       act: (AuthBloc bloc) async {
         await bloc.profileReadyStream.first;
@@ -384,12 +365,7 @@ void main() {
           when(
             mockSembastRepository.deleteCachedComments,
           ).thenAnswer((Invocation _) => completeOperation(2));
-          return AuthBloc(
-            authRepository: mockAuthRepository,
-            preferenceRepository: mockPreferenceRepository,
-            hackerNewsRepository: mockHackerNewsRepository,
-            sembastRepository: mockSembastRepository,
-          );
+          return buildBloc();
         },
         act: (AuthBloc bloc) async {
           await bloc.profileReadyStream.first;
@@ -409,13 +385,6 @@ void main() {
       'text': 'A dead comment',
       'dead': true,
     });
-
-    AuthBloc buildBloc() => AuthBloc(
-      authRepository: mockAuthRepository,
-      preferenceRepository: mockPreferenceRepository,
-      hackerNewsRepository: mockHackerNewsRepository,
-      sembastRepository: mockSembastRepository,
-    );
 
     Future<bool> vouch(AuthBloc bloc) {
       final Completer<bool> result = Completer<bool>();

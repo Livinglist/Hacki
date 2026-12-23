@@ -1,12 +1,16 @@
 import 'dart:async';
+import 'dart:ui' show AppLifecycleState;
 
 import 'package:bloc/bloc.dart';
 import 'package:bloc_concurrency/bloc_concurrency.dart';
+import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:equatable/equatable.dart';
 import 'package:hacki/config/locator.dart';
 import 'package:hacki/extensions/extensions.dart';
 import 'package:hacki/models/models.dart';
 import 'package:hacki/repositories/repositories.dart';
+import 'package:hacki/services/app_lifecycle_service.dart';
+import 'package:rxdart/rxdart.dart' show Rx;
 
 part 'auth_event.dart';
 part 'auth_state.dart';
@@ -33,7 +37,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> with Loggable {
     on<AuthToggleAgreeToEULA>(onToggleAgreeToEULA);
     on<AuthFlag>(onFlag);
     on<AuthVouch>(onVouch);
-    _retrySubscription = profileRetries?.listen((_) {
+    _retrySubscription = (profileRetries ?? _profileRetries()).listen((_) {
       if (state.isProfilePending) add(_AuthLoadProfile());
     });
     add(AuthInitialize());
@@ -43,11 +47,27 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> with Loggable {
   final PreferenceRepository _preferenceRepository;
   final HackerNewsRepository _hackerNewsRepository;
   final SembastRepository _sembastRepository;
-  late final StreamSubscription<void>? _retrySubscription;
+  late final StreamSubscription<void> _retrySubscription;
+
+  static Stream<void> _profileRetries() => Rx.merge<void>(<Stream<void>>[
+    // Both platforms send the current status on subscription.
+    // AuthInitialize already starts the first profile request.
+    Connectivity().onConnectivityChanged
+        .skip(1)
+        .where(
+          (List<ConnectivityResult> results) => results.any(
+            (ConnectivityResult result) => result != ConnectivityResult.none,
+          ),
+        ),
+    // Android can miss connectivity changes while backgrounded.
+    locator.get<AppLifecycleService>().stream.where(
+      (AppLifecycleState state) => state == AppLifecycleState.resumed,
+    ),
+  ]);
 
   @override
   Future<void> close() async {
-    await _retrySubscription?.cancel();
+    await _retrySubscription.cancel();
     await super.close();
   }
 
