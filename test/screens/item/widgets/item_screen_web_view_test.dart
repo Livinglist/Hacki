@@ -145,6 +145,35 @@ void main() {
     expect(find.byType(WebViewWidget, skipOffstage: false), findsNothing);
   });
 
+  testWidgets('the article fades in and out as the sheet moves', (
+    WidgetTester tester,
+  ) async {
+    await pumpScreen(tester);
+    await tester.tap(handle);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 50));
+
+    final Finder fade = find.descendant(
+      of: find.byType(ItemScreenWebView),
+      matching: find.byType(FadeTransition),
+    );
+    final Animation<double> opacity = tester
+        .widget<FadeTransition>(fade)
+        .opacity;
+    expect(opacity.value, inExclusiveRange(0, 1));
+    await tester.pumpAndSettle();
+    expect(opacity.value, 1);
+
+    await tester.tap(close);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 150));
+    expect(opacity.value, inExclusiveRange(0, 1));
+    await tester.pumpAndSettle();
+    expect(opacity.value, 0);
+    expect(find.byType(WebViewWidget), findsNothing);
+    expect(platform.controllers.single.requests, <String>[url]);
+  });
+
   testWidgets('collapse keeps the same page and platform view offstage', (
     WidgetTester tester,
   ) async {

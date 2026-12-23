@@ -33,7 +33,9 @@ class _WebViewBottomSheetState extends State<WebViewBottomSheet>
   String? _currentUrl;
   late final AnimationController _animController;
   late final Animation<double> _rotationAnim;
+  late final Animation<double> _webViewOpacity;
   static const double _minChildSize = 0.1;
+  static const double _middleChildSize = 0.5;
   static const double _maxChildSize = 0.94;
   bool _isExpanded = false;
   bool _isLoading = false;
@@ -79,6 +81,13 @@ class _WebViewBottomSheetState extends State<WebViewBottomSheet>
       vsync: this,
     );
     _rotationAnim = Tween<double>(begin: 0, end: 0.5).animate(_animController);
+    // Keep the page fully opaque at both open snap points.
+    _webViewOpacity = CurveTween(
+      curve: const Interval(
+        0,
+        (_middleChildSize - _minChildSize) / (_maxChildSize - _minChildSize),
+      ),
+    ).animate(_animController);
     _sheetController.addListener(_onSheetSizeChanged);
   }
 
@@ -137,7 +146,7 @@ class _WebViewBottomSheetState extends State<WebViewBottomSheet>
       minChildSize: _minChildSize,
       maxChildSize: _maxChildSize,
       snap: true,
-      snapSizes: const <double>[_minChildSize, 0.5, _maxChildSize],
+      snapSizes: const <double>[_minChildSize, _middleChildSize, _maxChildSize],
       builder: (BuildContext context, ScrollController scrollController) {
         return Material(
           color: Palette.transparent,
@@ -225,7 +234,10 @@ class _WebViewBottomSheetState extends State<WebViewBottomSheet>
                         borderRadius: const BorderRadius.vertical(
                           bottom: Radius.circular(Dimens.pt20),
                         ),
-                        child: _webView,
+                        child: FadeTransition(
+                          opacity: _webViewOpacity,
+                          child: _webView,
+                        ),
                       ),
                     ),
                   ),
