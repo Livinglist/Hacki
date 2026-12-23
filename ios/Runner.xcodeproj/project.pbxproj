@@ -55,9 +55,21 @@
 		E5CE97292D3E541A00430A81 /* StoryTimelineProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5CE97152D3E541A00430A81 /* StoryTimelineProvider.swift */; };
 		E5CE972A2D3E541A00430A81 /* StoryWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5CE97162D3E541A00430A81 /* StoryWidget.swift */; };
 		E5CE972B2D3E541A00430A81 /* StoryWidgetBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5CE97172D3E541A00430A81 /* StoryWidgetBundle.swift */; };
-		E5CE972C2D3E541A00430A81 /* Timeline+Placeholder.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5CE97182D3E541A00430A81 /* Timeline+Placeholder.swift */; };
+		E5CE972C2D3E541A00430A81 /* StoryWidgetTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5CE97182D3E541A00430A81 /* StoryWidgetTheme.swift */; };
 		E5CE972D2D3E541A00430A81 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = E5CE970F2D3E541A00430A81 /* Assets.xcassets */; };
 		FDCE852F1BDD63CD13069912 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = BBBCA047C28D1425DCB2C732 /* InfoPlist.strings */; };
+		F8983DF79247426791DBD998 /* RobotoSlab-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 2674F67BB95D4139897567D3 /* RobotoSlab-Regular.ttf */; };
+		353C889845BC47EE8B882792 /* RobotoSlab-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = D99DCF81A10741458846877D /* RobotoSlab-Bold.ttf */; };
+		EDE3B7764198496D965D0C23 /* Ubuntu-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 3BE3FD6B8F494234A64F08EE /* Ubuntu-Regular.ttf */; };
+		040630E0234047F6A090C341 /* Ubuntu-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 177D9623D7524C8F9ABC2E10 /* Ubuntu-Bold.ttf */; };
+		56FF43331D484FB481EC7A97 /* UbuntuMono-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 4FF8F5C70F8B44E7B919AC02 /* UbuntuMono-Regular.ttf */; };
+		BFDD4AFCD6E248388F17589F /* UbuntuMono-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 0D8852C1C9414C3FA53D1C0E /* UbuntuMono-Bold.ttf */; };
+		78A3F6DB01144F2AB9EB6799 /* NotoSerif-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = DE868485DD9B4E47B4166936 /* NotoSerif-Regular.ttf */; };
+		096F0A2793DC418A9BEECC79 /* NotoSerif-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 9ADAEA89BE07417D9CCA7D09 /* NotoSerif-Bold.ttf */; };
+		F4D0A12032E54439AB653B37 /* Exo2-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A157F0E10BAB49979CEF8AA1 /* Exo2-Regular.ttf */; };
+		BBF492964D944084B77351E9 /* Exo2-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 5F79B580ABD74C5594B0E534 /* Exo2-Bold.ttf */; };
+		7B3E8CE6727C477AA51FBF2C /* AtkinsonHyperlegible-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = B598DA550A3D4095AAEA303F /* AtkinsonHyperlegible-Regular.ttf */; };
+		531FBE26B66246F68D1D1B6B /* AtkinsonHyperlegible-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 383E918F9E8C40A89F182DC4 /* AtkinsonHyperlegible-Bold.ttf */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -172,7 +184,7 @@
 		E5CE97152D3E541A00430A81 /* StoryTimelineProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoryTimelineProvider.swift; sourceTree = "<group>"; };
 		E5CE97162D3E541A00430A81 /* StoryWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoryWidget.swift; sourceTree = "<group>"; };
 		E5CE97172D3E541A00430A81 /* StoryWidgetBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoryWidgetBundle.swift; sourceTree = "<group>"; };
-		E5CE97182D3E541A00430A81 /* Timeline+Placeholder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Timeline+Placeholder.swift"; sourceTree = "<group>"; };
+		E5CE97182D3E541A00430A81 /* StoryWidgetTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoryWidgetTheme.swift; sourceTree = "<group>"; };
 		2944CBF5A83BCA01CDDAC430 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		9DA2C47F07CF64977A2E8133 /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		01C24BCC0EA11E131DE5F93C /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = fr.lproj/InfoPlist.strings; sourceTree = "<group>"; };
@@ -183,6 +195,19 @@
 		FF8FAFBC4815B284FE5841DF /* ja */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ja; path = ja.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		EACE97BE7B86D7097B3E2464 /* ko */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ko; path = ko.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		12EFA5FBB3477DD66D913A70 /* hi */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = hi; path = hi.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		3ACA903079574602BA31D56E /* StoryWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = StoryWidget.entitlements; sourceTree = "<group>"; };
+		2674F67BB95D4139897567D3 /* RobotoSlab-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "RobotoSlab-Regular.ttf"; path = "roboto_slab/RobotoSlab-Regular.ttf"; sourceTree = "<group>"; };
+		D99DCF81A10741458846877D /* RobotoSlab-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "RobotoSlab-Bold.ttf"; path = "roboto_slab/RobotoSlab-Bold.ttf"; sourceTree = "<group>"; };
+		3BE3FD6B8F494234A64F08EE /* Ubuntu-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Ubuntu-Regular.ttf"; path = "ubuntu/Ubuntu-Regular.ttf"; sourceTree = "<group>"; };
+		177D9623D7524C8F9ABC2E10 /* Ubuntu-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Ubuntu-Bold.ttf"; path = "ubuntu/Ubuntu-Bold.ttf"; sourceTree = "<group>"; };
+		4FF8F5C70F8B44E7B919AC02 /* UbuntuMono-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "UbuntuMono-Regular.ttf"; path = "ubuntu_mono/UbuntuMono-Regular.ttf"; sourceTree = "<group>"; };
+		0D8852C1C9414C3FA53D1C0E /* UbuntuMono-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "UbuntuMono-Bold.ttf"; path = "ubuntu_mono/UbuntuMono-Bold.ttf"; sourceTree = "<group>"; };
+		DE868485DD9B4E47B4166936 /* NotoSerif-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "NotoSerif-Regular.ttf"; path = "noto_serif/NotoSerif-Regular.ttf"; sourceTree = "<group>"; };
+		9ADAEA89BE07417D9CCA7D09 /* NotoSerif-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "NotoSerif-Bold.ttf"; path = "noto_serif/NotoSerif-Bold.ttf"; sourceTree = "<group>"; };
+		A157F0E10BAB49979CEF8AA1 /* Exo2-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Exo2-Regular.ttf"; path = "exo_2/Exo2-Regular.ttf"; sourceTree = "<group>"; };
+		5F79B580ABD74C5594B0E534 /* Exo2-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Exo2-Bold.ttf"; path = "exo_2/Exo2-Bold.ttf"; sourceTree = "<group>"; };
+		B598DA550A3D4095AAEA303F /* AtkinsonHyperlegible-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "AtkinsonHyperlegible-Regular.ttf"; path = "atkinson_hyperlegible/AtkinsonHyperlegible-Regular.ttf"; sourceTree = "<group>"; };
+		383E918F9E8C40A89F182DC4 /* AtkinsonHyperlegible-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "AtkinsonHyperlegible-Bold.ttf"; path = "atkinson_hyperlegible/AtkinsonHyperlegible-Bold.ttf"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -357,9 +382,11 @@
 			isa = PBXGroup;
 			children = (
 				E5CE97062D3E541A00430A81 /* Extensions */,
+				0033E602524541A5822A46D2 /* Fonts */,
 				E5CE970E2D3E541A00430A81 /* Models */,
 				E5CE970F2D3E541A00430A81 /* Assets.xcassets */,
 				E5CE97102D3E541A00430A81 /* Info.plist */,
+				3ACA903079574602BA31D56E /* StoryWidget.entitlements */,
 				E5CE97112D3E541A00430A81 /* SelectStoryTypeIntent.swift */,
 				E5CE97122D3E541A00430A81 /* StoryEntry.swift */,
 				E5CE97132D3E541A00430A81 /* StoryRepository.swift */,
@@ -367,7 +394,7 @@
 				E5CE97152D3E541A00430A81 /* StoryTimelineProvider.swift */,
 				E5CE97162D3E541A00430A81 /* StoryWidget.swift */,
 				E5CE97172D3E541A00430A81 /* StoryWidgetBundle.swift */,
-				E5CE97182D3E541A00430A81 /* Timeline+Placeholder.swift */,
+				E5CE97182D3E541A00430A81 /* StoryWidgetTheme.swift */,
 			);
 			path = StoryWidget;
 			sourceTree = "<group>";
@@ -381,6 +408,26 @@
 			);
 			path = ThreadActivity;
 			sourceTree = "<group>";
+		};
+		0033E602524541A5822A46D2 /* Fonts */ = {
+			isa = PBXGroup;
+			children = (
+				2674F67BB95D4139897567D3 /* RobotoSlab-Regular.ttf */,
+				D99DCF81A10741458846877D /* RobotoSlab-Bold.ttf */,
+				3BE3FD6B8F494234A64F08EE /* Ubuntu-Regular.ttf */,
+				177D9623D7524C8F9ABC2E10 /* Ubuntu-Bold.ttf */,
+				4FF8F5C70F8B44E7B919AC02 /* UbuntuMono-Regular.ttf */,
+				0D8852C1C9414C3FA53D1C0E /* UbuntuMono-Bold.ttf */,
+				DE868485DD9B4E47B4166936 /* NotoSerif-Regular.ttf */,
+				9ADAEA89BE07417D9CCA7D09 /* NotoSerif-Bold.ttf */,
+				A157F0E10BAB49979CEF8AA1 /* Exo2-Regular.ttf */,
+				5F79B580ABD74C5594B0E534 /* Exo2-Bold.ttf */,
+				B598DA550A3D4095AAEA303F /* AtkinsonHyperlegible-Regular.ttf */,
+				383E918F9E8C40A89F182DC4 /* AtkinsonHyperlegible-Bold.ttf */,
+			);
+			name = Fonts;
+			path = ../assets/fonts;
+			sourceTree = SOURCE_ROOT;
 		};
 /* End PBXGroup section */
 
@@ -562,6 +609,18 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				F8983DF79247426791DBD998 /* RobotoSlab-Regular.ttf in Resources */,
+				353C889845BC47EE8B882792 /* RobotoSlab-Bold.ttf in Resources */,
+				EDE3B7764198496D965D0C23 /* Ubuntu-Regular.ttf in Resources */,
+				040630E0234047F6A090C341 /* Ubuntu-Bold.ttf in Resources */,
+				56FF43331D484FB481EC7A97 /* UbuntuMono-Regular.ttf in Resources */,
+				BFDD4AFCD6E248388F17589F /* UbuntuMono-Bold.ttf in Resources */,
+				78A3F6DB01144F2AB9EB6799 /* NotoSerif-Regular.ttf in Resources */,
+				096F0A2793DC418A9BEECC79 /* NotoSerif-Bold.ttf in Resources */,
+				F4D0A12032E54439AB653B37 /* Exo2-Regular.ttf in Resources */,
+				BBF492964D944084B77351E9 /* Exo2-Bold.ttf in Resources */,
+				7B3E8CE6727C477AA51FBF2C /* AtkinsonHyperlegible-Regular.ttf in Resources */,
+				531FBE26B66246F68D1D1B6B /* AtkinsonHyperlegible-Bold.ttf in Resources */,
 				E5CE972D2D3E541A00430A81 /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -680,7 +739,7 @@
 				B235C1202FE782F500C10D1A /* ThreadActivityAttributes.swift in Sources */,
 				B235C1212FE782F500C10D1A /* RefreshThreadIntent.swift in Sources */,
 				B235C1222FE782F500C10D1A /* ThreadActivityWidget.swift in Sources */,
-				E5CE972C2D3E541A00430A81 /* Timeline+Placeholder.swift in Sources */,
+				E5CE972C2D3E541A00430A81 /* StoryWidgetTheme.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1276,6 +1335,7 @@
 				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
 				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
 				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CODE_SIGN_ENTITLEMENTS = StoryWidget/StoryWidget.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
@@ -1321,6 +1381,7 @@
 				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
 				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
 				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CODE_SIGN_ENTITLEMENTS = StoryWidget/StoryWidget.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution";
 				CODE_SIGN_STYLE = Manual;
@@ -1366,6 +1427,7 @@
 				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
 				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
 				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CODE_SIGN_ENTITLEMENTS = StoryWidget/StoryWidget.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
