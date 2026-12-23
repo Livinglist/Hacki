@@ -547,6 +547,21 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
     }
   }
 
+  Future<Item?> _fetchRootItem(Item item) async {
+    final Item? fetched = await _hackerNewsRepository.fetchItem(id: item.id);
+    // The API supplies the parent and reply IDs but can replace the body
+    // shown on the web with `[dead]` when opening a separate thread.
+    if (fetched is Comment &&
+        fetched.dead &&
+        !fetched.deleted &&
+        !fetched.isDeadWithText &&
+        item.isDeadWithText &&
+        _preferenceCubit.state.isShowDeadEnabled) {
+      return _buildCommentWithText(fetched, item.text);
+    }
+    return toBuildable(fetched);
+  }
+
   Future<void> init({
     bool shouldOnlyShowTargetComment = false,
     bool shouldUseCommentCacheInMemory = false,
@@ -602,11 +617,7 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
 
     final Item updatedItem = state.isOfflineReading
         ? item
-        : await _hackerNewsRepository
-                  .fetchItem(id: item.id)
-                  .then(toBuildable)
-                  .onError((_, __) => item) ??
-              item;
+        : await _fetchRootItem(item).onError((_, __) => item) ?? item;
     if (isClosed || state.item.id != item.id) return;
 
     if (updatedItem is Comment || updatedItem.text != item.text) {
@@ -757,9 +768,7 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
     emit(state.copyWith(status: CommentsStatus.inProgress));
 
     final Item item = state.item;
-    final Item updatedItem =
-        await _hackerNewsRepository.fetchItem(id: item.id).then(toBuildable) ??
-        item;
+    final Item updatedItem = await _fetchRootItem(item) ?? item;
     if (isClosed || state.item.id != item.id) return;
 
     if (updatedItem is Comment || updatedItem.text != item.text) {
@@ -1223,17 +1232,11 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
     );
   }
 
-  /// Shows the new text of a comment the user has just edited.
-  Future<void> updateCommentText({
-    required int id,
-    required String text,
-  }) async {
-    final Comment? comment = state.item is Comment && state.item.id == id
-        ? state.item as Comment
-        : state.comments.firstWhereOrNull((Comment c) => c.id == id);
-    if (comment == null) return;
-
-    final BuildableComment? updatedComment = await toBuildableComment(
+  Future<BuildableComment?> _buildCommentWithText(
+    Comment comment,
+    String text,
+  ) {
+    return toBuildableComment(
       Comment(
         id: comment.id,
         time: comment.time,
@@ -1248,6 +1251,22 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
         level: comment.level,
         isFromCache: comment.isFromCache,
       ),
+    );
+  }
+
+  /// Shows the new text of a comment the user has just edited.
+  Future<void> updateCommentText({
+    required int id,
+    required String text,
+  }) async {
+    final Comment? comment = state.item is Comment && state.item.id == id
+        ? state.item as Comment
+        : state.comments.firstWhereOrNull((Comment c) => c.id == id);
+    if (comment == null) return;
+
+    final BuildableComment? updatedComment = await _buildCommentWithText(
+      comment,
+      text,
     );
     if (updatedComment == null || isClosed) return;
 
