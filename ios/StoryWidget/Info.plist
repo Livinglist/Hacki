@@ -11,5 +11,20 @@
 		<key>NSExtensionPointIdentifier</key>
 		<string>com.apple.widgetkit-extension</string>
 	</dict>
+	<key>UIAppFonts</key>
+	<array>
+		<string>RobotoSlab-Regular.ttf</string>
+		<string>RobotoSlab-Bold.ttf</string>
+		<string>Ubuntu-Regular.ttf</string>
+		<string>Ubuntu-Bold.ttf</string>
+		<string>UbuntuMono-Regular.ttf</string>
+		<string>UbuntuMono-Bold.ttf</string>
+		<string>NotoSerif-Regular.ttf</string>
+		<string>NotoSerif-Bold.ttf</string>
+		<string>Exo2-Regular.ttf</string>
+		<string>Exo2-Bold.ttf</string>
+		<string>AtkinsonHyperlegible-Regular.ttf</string>
+		<string>AtkinsonHyperlegible-Bold.ttf</string>
+	</array>
 </dict>
 </plist>
