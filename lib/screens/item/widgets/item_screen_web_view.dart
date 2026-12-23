@@ -26,9 +26,10 @@ class ItemScreenWebViewController extends ChangeNotifier {
   }
 }
 
-/// The draggable web view bottom sheet shown on the item screen for a story's
-/// linked url. It slides just out of view when hidden instead of being removed
-/// from the tree, so its state is preserved.
+/// A draggable sheet that loads the story's URL on first expansion.
+///
+/// Collapsing preserves the page. Closing slides the sheet out of view
+/// and stops media playback by unloading the page.
 class ItemScreenWebView extends StatelessWidget {
   const ItemScreenWebView({
     required this.url,
