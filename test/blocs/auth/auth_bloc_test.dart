@@ -148,14 +148,142 @@ void main() {
     );
   });
 
-  group('AuthLogout', () {
-    const AuthState loggedInState = AuthState(
-      user: tUser,
-      isLoggedIn: true,
-      status: Status.success,
-      agreedToEULA: false,
+  const AuthState pendingProfile = AuthState(
+    user: User.emptyWithId(id),
+    isLoggedIn: true,
+    isProfilePending: true,
+    status: Status.success,
+    agreedToEULA: false,
+  );
+  const AuthState loggedInState = AuthState(
+    user: tUser,
+    isLoggedIn: true,
+    status: Status.success,
+    agreedToEULA: false,
+  );
+
+  group('Saved account', () {
+    late StreamController<void> retries;
+
+    setUp(() {
+      reset(mockAuthRepository);
+      reset(mockHackerNewsRepository);
+      when(() => mockAuthRepository.loggedIn).thenAnswer((_) async => true);
+      when(() => mockAuthRepository.username).thenAnswer((_) async => id);
+      retries = StreamController<void>();
+    });
+
+    AuthBloc buildBloc() {
+      final AuthBloc bloc = AuthBloc(
+        profileRetries: retries.stream,
+        authRepository: mockAuthRepository,
+        preferenceRepository: mockPreferenceRepository,
+        hackerNewsRepository: mockHackerNewsRepository,
+        sembastRepository: mockSembastRepository,
+      );
+      addTearDown(() async {
+        await bloc.close();
+        expect(retries.hasListener, isFalse);
+        await retries.close();
+      });
+      return bloc;
+    }
+
+    test(
+      'stays signed in offline and loads the profile on reconnect',
+      () async {
+        when(
+          () => mockHackerNewsRepository.fetchUser(id: id),
+        ).thenThrow(const SocketException('offline'));
+        final AuthBloc bloc = buildBloc();
+        final Future<AuthState> ready = bloc.profileReadyStream.first;
+
+        expect(await bloc.stream.first, pendingProfile);
+        await pumpEventQueue();
+        expect(bloc.state, pendingProfile);
+        verify(() => mockHackerNewsRepository.fetchUser(id: id)).called(1);
+
+        when(
+          () => mockHackerNewsRepository.fetchUser(id: id),
+        ).thenAnswer((_) async => tUser);
+        retries.add(null);
+        expect(await ready, loggedInState);
+
+        retries.add(null);
+        await pumpEventQueue();
+        verify(() => mockHackerNewsRepository.fetchUser(id: id)).called(1);
+        verifyNever(
+          () => mockAuthRepository.login(
+            username: any(named: 'username'),
+            password: any(named: 'password'),
+          ),
+        );
+      },
     );
 
+    test('reconnect replaces a stalled profile request', () async {
+      final Completer<User?> stalled = Completer<User?>();
+      when(
+        () => mockHackerNewsRepository.fetchUser(id: id),
+      ).thenAnswer((_) => stalled.future);
+      final AuthBloc bloc = buildBloc();
+
+      expect(await bloc.stream.first, pendingProfile);
+      await pumpEventQueue();
+      verify(() => mockHackerNewsRepository.fetchUser(id: id)).called(1);
+
+      when(
+        () => mockHackerNewsRepository.fetchUser(id: id),
+      ).thenAnswer((_) async => tUser);
+      retries.add(null);
+      expect(await bloc.profileReadyStream.first, loggedInState);
+
+      stalled.complete(null);
+      await pumpEventQueue();
+      expect(bloc.state, loggedInState);
+    });
+
+    test('a user without public activity needs no retry', () async {
+      when(
+        () => mockHackerNewsRepository.fetchUser(id: id),
+      ).thenAnswer((_) async => null);
+      final AuthBloc bloc = buildBloc();
+      expect(
+        await bloc.profileReadyStream.first,
+        pendingProfile.copyWith(isProfilePending: false),
+      );
+
+      retries.add(null);
+      await pumpEventQueue();
+      verify(() => mockHackerNewsRepository.fetchUser(id: id)).called(1);
+    });
+
+    test('ignores a late profile and reconnect after logout', () async {
+      final Completer<User?> profile = Completer<User?>();
+      when(
+        () => mockHackerNewsRepository.fetchUser(id: id),
+      ).thenAnswer((_) => profile.future);
+      when(mockAuthRepository.logout).thenAnswer((_) async {});
+      when(
+        () => mockPreferenceRepository.updateUnreadCommentsIds(any()),
+      ).thenAnswer((_) async {});
+      when(mockSembastRepository.deleteCachedComments).thenAnswer((_) async {});
+
+      final AuthBloc bloc = buildBloc();
+      expect(await bloc.stream.first, pendingProfile);
+      await pumpEventQueue();
+      bloc.add(AuthLogout());
+      expect(await bloc.stream.first, const AuthState.init());
+
+      profile.complete(tUser);
+      retries.add(null);
+      await pumpEventQueue();
+      expect(bloc.state, const AuthState.init());
+      verify(() => mockHackerNewsRepository.fetchUser(id: id)).called(1);
+    });
+  });
+
+  group('AuthLogout', () {
     setUp(() {
       reset(mockAuthRepository);
       reset(mockPreferenceRepository);
@@ -202,7 +330,7 @@ void main() {
         );
       },
       act: (AuthBloc bloc) async {
-        await bloc.stream.firstWhere((AuthState state) => state.isLoggedIn);
+        await bloc.profileReadyStream.first;
         bloc.add(AuthLogout());
         try {
           for (int index = 0; index < operationStarted.length; index++) {
@@ -217,7 +345,11 @@ void main() {
           }
         }
       },
-      expect: () => <AuthState>[loggedInState, const AuthState.init()],
+      expect: () => <AuthState>[
+        pendingProfile,
+        loggedInState,
+        const AuthState.init(),
+      ],
       verify: (AuthBloc _) {
         verifyInOrder(<Future<void> Function()>[
           mockAuthRepository.logout,
@@ -260,10 +392,10 @@ void main() {
           );
         },
         act: (AuthBloc bloc) async {
-          await bloc.stream.firstWhere((AuthState state) => state.isLoggedIn);
+          await bloc.profileReadyStream.first;
           bloc.add(AuthLogout());
         },
-        expect: () => <AuthState>[loggedInState],
+        expect: () => <AuthState>[pendingProfile, loggedInState],
         errors: () => <Object>[error],
         verify: (AuthBloc bloc) => expect(bloc.state, loggedInState),
       );

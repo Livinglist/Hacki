@@ -44,7 +44,7 @@ class FavCubit extends Cubit<FavState> with Loggable {
   static const int _pageSize = 100;
 
   Future<void> init() async {
-    _usernameSubscription = _authBloc.stream
+    _usernameSubscription = _authBloc.profileReadyStream
         .map((AuthState event) => event.username)
         .distinct()
         .listen((String username) {

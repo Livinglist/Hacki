@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:adaptive_theme/adaptive_theme.dart';
+import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:dynamic_color/dynamic_color.dart';
 import 'package:equatable/equatable.dart';
@@ -21,6 +22,7 @@ import 'package:hacki/l10n/l10n.dart';
 import 'package:hacki/models/preference.dart';
 import 'package:hacki/repositories/preference_repository.dart';
 import 'package:hacki/screens/widgets/widgets.dart';
+import 'package:hacki/services/app_lifecycle_service.dart';
 import 'package:hacki/services/fetcher.dart';
 import 'package:hacki/styles/styles.dart';
 import 'package:hacki/utils/utils.dart';
@@ -30,7 +32,7 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'package:logger/logger.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:path_provider/path_provider.dart';
-import 'package:rxdart/rxdart.dart' show BehaviorSubject;
+import 'package:rxdart/rxdart.dart' show BehaviorSubject, Rx;
 import 'package:visibility_detector/visibility_detector.dart';
 import 'package:workmanager/workmanager.dart';
 
@@ -186,7 +188,24 @@ class HackiApp extends StatelessWidget {
         ),
         BlocProvider<AuthBloc>(
           lazy: false,
-          create: (BuildContext context) => AuthBloc(),
+          create: (BuildContext context) => AuthBloc(
+            profileRetries: Rx.merge<void>(<Stream<void>>[
+              // Both platforms send the current status on subscription.
+              // AuthInitialize already starts the first profile request.
+              Connectivity().onConnectivityChanged
+                  .skip(1)
+                  .where(
+                    (List<ConnectivityResult> results) => results.any(
+                      (ConnectivityResult result) =>
+                          result != ConnectivityResult.none,
+                    ),
+                  ),
+              // Android can miss connectivity changes while backgrounded.
+              locator.get<AppLifecycleService>().stream.where(
+                (AppLifecycleState state) => state == AppLifecycleState.resumed,
+              ),
+            ]),
+          ),
         ),
         BlocProvider<HistoryCubit>(
           lazy: false,
