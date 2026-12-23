@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:ui' show AppLifecycleState;
 
+import 'package:async/async.dart' show StreamGroup;
 import 'package:bloc/bloc.dart';
 import 'package:bloc_concurrency/bloc_concurrency.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
@@ -10,7 +11,6 @@ import 'package:hacki/extensions/extensions.dart';
 import 'package:hacki/models/models.dart';
 import 'package:hacki/repositories/repositories.dart';
 import 'package:hacki/services/app_lifecycle_service.dart';
-import 'package:rxdart/rxdart.dart' show Rx;
 
 part 'auth_event.dart';
 part 'auth_state.dart';
@@ -49,7 +49,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> with Loggable {
   final SembastRepository _sembastRepository;
   late final StreamSubscription<void> _retrySubscription;
 
-  static Stream<void> _profileRetries() => Rx.merge<void>(<Stream<void>>[
+  static Stream<void> _profileRetries() => StreamGroup.merge(<Stream<void>>[
     // Both platforms send the current status on subscription.
     // AuthInitialize already starts the first profile request.
     Connectivity().onConnectivityChanged
