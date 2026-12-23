@@ -1,6 +1,6 @@
 name: hacki
 description: A Hacker News client.
-version: 4.0.0+400
+version: 6.0.0+600
 publish_to: none
 
 environment:
