@@ -122,6 +122,11 @@ class FavCubit extends Cubit<FavState> with Loggable {
     }
   }
 
+  /// A stream of missing favorites from [firstPage] through the current page.
+  ///
+  /// Fetches items in saved order, skipping items in [FavState.favItems].
+  /// Passing zero fills gaps across all pages opened offline. If every item
+  /// is loaded, the stream is empty and no network request is made.
   Stream<Item> _fetchMissingItems(int firstPage) {
     final Set<int> loaded = state.favItems.map((Item item) => item.id).toSet();
     final List<int> missing = state.favIds
