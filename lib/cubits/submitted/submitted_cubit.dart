@@ -23,7 +23,7 @@ class SubmittedCubit extends Cubit<SubmittedState> {
   static const int _pageSize = 20;
 
   void init() {
-    _authBloc.stream.listen((AuthState authState) {
+    _authBloc.profileReadyStream.listen((AuthState authState) {
       if (authState.isLoggedIn) {
         final String username = authState.username;
 

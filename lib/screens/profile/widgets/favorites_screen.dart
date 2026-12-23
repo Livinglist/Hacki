@@ -32,6 +32,9 @@ class FavoritesScreen extends StatelessWidget {
           refreshController
             ..refreshCompleted()
             ..loadComplete();
+        } else if (favState.status == Status.failure) {
+          if (refreshController.isRefresh) refreshController.refreshFailed();
+          if (refreshController.isLoading) refreshController.loadFailed();
         }
       },
       buildWhen: (FavState previous, FavState current) =>
