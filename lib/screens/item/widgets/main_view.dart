@@ -591,7 +591,9 @@ class _ParentItemSection extends StatelessWidget {
                   BlocBuilder<PreferenceCubit, PreferenceState>(
                     buildWhen:
                         (PreferenceState previous, PreferenceState current) =>
-                            previous.fontSize != current.fontSize,
+                            previous.fontSize != current.fontSize ||
+                            previous.isShowDeadEnabled !=
+                                current.isShowDeadEnabled,
                     builder: (BuildContext context, PreferenceState prefState) {
                       final double fontSize = prefState.fontSize.fontSize;
                       return Column(
@@ -672,7 +674,11 @@ class _ParentItemSection extends StatelessWidget {
                             )
                           else
                             const SizedBox(height: Dimens.pt6),
-                          if (item.text.isNotEmpty)
+                          if (item is Comment &&
+                              item.isDeadWithText &&
+                              !prefState.isShowDeadEnabled)
+                            const CenteredText.dead()
+                          else if (item.text.isNotEmpty)
                             FadeIn(
                               child: SizedBox(
                                 width: double.infinity,
