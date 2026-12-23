@@ -17,7 +17,7 @@ struct StoryWidgetView: View {
     }
 
     private func font(_ size: CGFloat, bold: Bool = false) -> Font {
-        palette?.textFont(size: size, bold: bold) ?? .system(size: size, weight: bold ? .bold : .regular)
+        StoryWidgetTheme.textFont(for: palette?.font, size: size, bold: bold)
     }
 
     var body: some View {

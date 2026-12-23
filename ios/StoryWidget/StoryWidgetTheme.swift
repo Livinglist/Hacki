@@ -5,27 +5,28 @@ struct StoryWidgetTheme: Decodable {
     let dark: Palette
 
     struct Palette: Decodable {
-        let font: String
+        let font: String?
         let background: UInt32
         let title: UInt32
         let body: UInt32
         let metadata: UInt32
+    }
 
-        func textFont(size: CGFloat, bold: Bool = false) -> Font {
-            let family: String
-            switch font {
-            case "robotoSlab": family = "RobotoSlab"
-            case "ubuntu": family = "Ubuntu"
-            case "ubuntuMono": family = "UbuntuMono"
-            case "notoSerif": family = "NotoSerif"
-            case "exo2": family = "Exo2"
-            case "atkinsonHyperlegible": family = "AtkinsonHyperlegible"
-            case "courier": family = "Courier"
-            default: return .system(size: size, weight: bold ? .bold : .regular)
-            }
-            let regular = family == "NotoSerif" || family == "Courier" ? family : family + "-Regular"
-            return .custom(bold ? family + "-Bold" : regular, fixedSize: size)
+    static func textFont(for font: String?, size: CGFloat, bold: Bool = false) -> Font {
+        let family: String
+        switch font {
+        case "roboto": return .system(size: size, weight: bold ? .bold : .regular)
+        case "ubuntu": family = "Ubuntu"
+        case "ubuntuMono": family = "UbuntuMono"
+        case "notoSerif": family = "NotoSerif"
+        case "exo2": family = "Exo2"
+        case "atkinsonHyperlegible": family = "AtkinsonHyperlegible"
+        case "courier": family = "Courier"
+        // WidgetKit can render before Hacki shares its first theme. Match FontPreference.
+        default: family = "RobotoSlab"
         }
+        let regular = family == "NotoSerif" || family == "Courier" ? family : family + "-Regular"
+        return .custom(bold ? family + "-Bold" : regular, fixedSize: size)
     }
 
     static func load() -> StoryWidgetTheme? {
