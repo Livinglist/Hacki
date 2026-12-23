@@ -11,10 +11,22 @@ import 'package:hacki/repositories/repositories.dart';
 
 part 'fav_state.dart';
 
-/// Local and synced favorites for the current account.
+/// Favorite stories and comments for guests and signed-in users.
 ///
-/// Saved IDs and cached items are available while the public profile loads.
-/// [merge] is a separate, user-initiated sync with the Hacker News website.
+/// When no one is signed in, Hacki saves guest favorites under an empty
+/// username. Signing in displays the guest and account lists together without
+/// duplicates. Signing out shows only guest favorites and keeps the account's
+/// saved list for the next login.
+///
+/// When [AuthBloc] restores a session offline, the cubit loads saved IDs and
+/// cached items while the public profile is pending. Once the lookup succeeds,
+/// it fetches missing items across all pages opened offline.
+///
+/// Signing in does not upload guest favorites to Hacker News. While signed in,
+/// [addFav] and [removeFav] can update individual favorites on the website.
+/// A manual [merge] imports website favorites into the account's saved list
+/// and keeps favorites added during the download. Signing out or switching
+/// accounts invalidates pending item loads and syncs.
 class FavCubit extends Cubit<FavState> with Loggable {
   FavCubit({
     required AuthBloc authBloc,
