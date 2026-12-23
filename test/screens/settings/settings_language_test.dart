@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -171,6 +173,42 @@ void main() {
     expect(preferences.state.dataSource, HackerNewsDataSource.web);
     expect(preferences.state.storyMarkingMode, StoryMarkingMode.tap);
   }
+
+  testWidgets(
+    'account details appear when the profile loads and follow the app language',
+    (WidgetTester tester) async {
+      final StreamController<AuthState> states = StreamController<AuthState>();
+      addTearDown(states.close);
+      const AuthState pending = AuthState(
+        user: User.emptyWithId('alice'),
+        isLoggedIn: true,
+        isProfilePending: true,
+        status: Status.success,
+        agreedToEULA: false,
+      );
+      whenListen(auth, states.stream, initialState: pending);
+      await pumpSettings(tester);
+      expect(find.text('alice'), findsOneWidget);
+
+      final User user = User(
+        id: 'alice',
+        karma: 42,
+        created: DateTime(2020, 1, 2).millisecondsSinceEpoch ~/ 1000,
+        about: '',
+        delay: 0,
+      );
+      states.add(pending.copyWith(user: user, isProfilePending: false));
+      await tester.pumpAndSettle();
+      expect(
+        find.text('alice, 42 karma, created on Jan 2, 2020'),
+        findsOneWidget,
+      );
+
+      await selectLanguage(tester, 'Español');
+      expect(find.text('alice, ${user.description}'), findsOneWidget);
+      expect(find.textContaining('42 de karma'), findsOneWidget);
+    },
+  );
 
   testWidgets('Language is directly below Theme', (WidgetTester tester) async {
     await pumpSettings(tester);

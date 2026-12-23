@@ -10,6 +10,7 @@ dependencies:
   adaptive_theme: ^3.8.0
   advanced_haptics: ^1.2.0
   animations: ^3.0.0
+  async: ^2.13.1
   badges: ^4.0.1
   bloc: ^9.2.3
   bloc_concurrency: ^0.3.2

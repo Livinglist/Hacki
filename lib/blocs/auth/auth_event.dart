@@ -7,6 +7,11 @@ class AuthInitialize extends AuthEvent {
   List<Object?> get props => <Object?>[];
 }
 
+class _AuthLoadProfile extends AuthEvent {
+  @override
+  List<Object?> get props => <Object?>[];
+}
+
 class AuthLogin extends AuthEvent {
   AuthLogin({required this.username, required this.password});
 
