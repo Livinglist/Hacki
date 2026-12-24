@@ -368,8 +368,7 @@ class StoriesBloc extends Bloc<StoriesEvent, StoriesState> with Loggable {
     emit(state.copyWith(downloadStatus: StoriesDownloadStatus.downloading));
 
     try {
-      // Collect IDs before clearing the previous download. A reader can
-      // select five tabs that contain no stories at all.
+      // Keep the previous download if fetching IDs fails or returns no stories.
       final Map<StoryType, List<int>> idsByType = <StoryType, List<int>>{};
       for (final StoryType type in _preferenceCubit.state.tabs) {
         if (!type.isStoryList) continue;

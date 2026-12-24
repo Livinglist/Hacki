@@ -21,8 +21,6 @@ enum StoryType {
   noobStories('noobstories'),
   noobComments('noobcomments', isStoryList: false),
   classic('classic'),
-  leaders('leaders', isStoryList: false),
-  topColors('topcolors', isStoryList: false),
   whoIsHiring('submitted?id=whoishiring'),
   launches('launches');
 
@@ -74,8 +72,6 @@ enum StoryType {
     noobStories => 'NOOB STORIES'.i18n,
     noobComments => 'NOOB COMMENTS'.i18n,
     classic => 'CLASSIC'.i18n,
-    leaders => 'LEADERS'.i18n,
-    topColors => 'COLORS'.i18n,
     whoIsHiring => 'HIRING'.i18n,
     launches => 'LAUNCHES'.i18n,
   };

@@ -6,7 +6,6 @@ import 'package:hacki/models/models.dart';
 import 'package:hacki/screens/screens.dart' show ItemScreenArgs;
 import 'package:hacki/screens/widgets/widgets.dart';
 import 'package:hacki/styles/styles.dart';
-import 'package:hacki/utils/utils.dart';
 import 'package:material_ui/material_ui.dart';
 
 class HnListView extends StatefulWidget {
@@ -43,7 +42,7 @@ class _HnListViewState extends State<HnListView>
       child: BlocBuilder<HnListCubit, HnListState>(
         builder: (BuildContext context, HnListState state) {
           final HnListCubit cubit = context.read<HnListCubit>();
-          final int count = state.comments.length + state.entries.length;
+          final int count = state.comments.length;
           return RefreshIndicator(
             onRefresh: cubit.load,
             child: NotificationListener<ScrollEndNotification>(
@@ -67,7 +66,7 @@ class _HnListViewState extends State<HnListView>
                 itemBuilder: (BuildContext context, int index) {
                   if (index == 0) return widget.header;
                   if (index <= count) {
-                    return _buildItem(context, state, index - 1);
+                    return _buildComment(state.comments[index - 1]);
                   }
                   return Padding(
                     padding: const EdgeInsets.all(Dimens.pt16),
@@ -99,36 +98,13 @@ class _HnListViewState extends State<HnListView>
         ),
       );
     }
-    if (state.comments.isEmpty && state.entries.isEmpty) {
+    if (state.comments.isEmpty) {
       return Text('Nothing found...'.i18n);
     }
     return const SizedBox.shrink();
   }
 
-  Widget _buildItem(BuildContext context, HnListState state, int index) {
-    if (widget.type == StoryType.leaders) {
-      final String user = state.entries[index];
-      return ListTile(
-        leading: Text('${index + 1}.'),
-        title: Text(user),
-        onTap: () => LinkUtils.launch(
-          Uri.https('news.ycombinator.com', '/user', <String, String>{
-            'id': user,
-          }).toString(),
-          context,
-        ),
-      );
-    }
-    if (widget.type == StoryType.topColors) {
-      final String hex = state.entries[index];
-      return ListTile(
-        leading: CircleAvatar(
-          backgroundColor: Color(int.parse('ff${hex.substring(1)}', radix: 16)),
-        ),
-        title: SelectableText(hex),
-      );
-    }
-    final Comment comment = state.comments[index];
+  Widget _buildComment(Comment comment) {
     return CommentTile(
       comment: comment,
       isActionable: false,

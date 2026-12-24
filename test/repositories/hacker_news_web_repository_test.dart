@@ -134,23 +134,6 @@ void main() {
       expect(requests.last.query, 'next=21');
     });
 
-    test('reads ranked users and only valid color swatches', () async {
-      responseHtml = _page(
-        '<tr class="athing"><td>1.</td><td><a href="user?id=alice">alice</a></td></tr>',
-      );
-      expect(await repository.fetchLeaders(), <String>['alice']);
-      responseHtml = '''
-<table><tr><td bgcolor="#111111"></td></tr>
-<tr id="bigbox"><td><table><tr>
-  <td bgcolor="#ff6600"></td><td bgcolor="red"></td>
-</tr></table></td></tr></table>''';
-      expect(await repository.fetchTopColors(), <String>['#ff6600']);
-      expect(requests.map((Uri uri) => uri.path), <String>[
-        '/leaders',
-        '/topcolors',
-      ]);
-    });
-
     for (final bool hasLegacyClass in <bool>[false, true]) {
       test(
         'parses ${hasLegacyClass ? 'legacy' : 'classless'} author links',

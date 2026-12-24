@@ -184,28 +184,6 @@ class HackerNewsWebRepository with Loggable {
         .toList();
   }
 
-  /// Fetches usernames in the order shown on the karma leaderboard.
-  Future<List<String>> fetchLeaders() async {
-    final Document document = await _fetchDocument(_listUrl(StoryType.leaders));
-    return document
-        .querySelectorAll('.athing a[href^="user?id="]')
-        .map((Element link) => link.text.trim())
-        .toList();
-  }
-
-  /// Fetches the color samples as `#RRGGBB` strings in display order.
-  Future<List<String>> fetchTopColors() async {
-    final Document document = await _fetchDocument(
-      _listUrl(StoryType.topColors),
-    );
-    final RegExp hex = RegExp(r'^#[a-fA-F0-9]{6}$');
-    return document
-        .querySelectorAll('#bigbox td[bgcolor]')
-        .map((Element cell) => cell.attributes['bgcolor']!)
-        .where(hex.hasMatch)
-        .toList();
-  }
-
   /// Fetches one page of comments from across multiple discussion threads.
   ///
   /// Each row appears at level zero. The parent link identifies its place

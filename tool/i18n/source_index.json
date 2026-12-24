@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "revision": "09d48871756cfdc62f8f0899453ab4586b3eac0d",
+  "revision": "4cd10eeee7c409e2bcae5f352733e04d1c2eb9db",
   "files": {
     "lib/config/constants.dart": [
       "Added to Pins.",
@@ -274,12 +274,10 @@
       "BEST",
       "BEST COMMENTS",
       "CLASSIC",
-      "COLORS",
       "FRONT",
       "HIGHLIGHTS",
       "HIRING",
       "LAUNCHES",
-      "LEADERS",
       "NEW",
       "NEW ASK",
       "NEW SHOW",

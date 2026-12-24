@@ -7,7 +7,7 @@ import 'package:hacki/repositories/repositories.dart';
 
 part 'hn_list_state.dart';
 
-/// Loads a single home tab containing comments, ranked users or colors.
+/// Loads a home tab of comments from multiple Hacker News threads.
 ///
 /// These lists come directly from the website and have no offline cache.
 class HnListCubit extends Cubit<HnListState> with Loggable {
@@ -27,34 +27,26 @@ class HnListCubit extends Cubit<HnListState> with Loggable {
     if (state.status.isLoading) return;
     emit(state.withStatus(Status.inProgress, page: page));
     try {
-      final HnListState result;
-      if (type == StoryType.leaders || type == StoryType.topColors) {
-        result = HnListState(
-          entries: type == StoryType.leaders
-              ? await _repository.fetchLeaders()
-              : await _repository.fetchTopColors(),
-          status: Status.success,
-        );
-      } else {
-        final List<Comment> comments = await _repository.fetchListComments(
-          type,
-          page: page,
-        );
-        // Rankings can change between requests. A repeated comment updates
-        // its original row without moving it to the end of the list.
-        final Map<int, Comment> byId = <int, Comment>{
-          if (page > 1)
-            for (final Comment comment in state.comments) comment.id: comment,
-          for (final Comment comment in comments) comment.id: comment,
-        };
-        result = HnListState(
+      final List<Comment> comments = await _repository.fetchListComments(
+        type,
+        page: page,
+      );
+      // Rankings can change between requests. A repeated comment updates
+      // its original row without moving it to the end of the list.
+      final Map<int, Comment> byId = <int, Comment>{
+        if (page > 1)
+          for (final Comment comment in state.comments) comment.id: comment,
+        for (final Comment comment in comments) comment.id: comment,
+      };
+      if (isClosed) return;
+      emit(
+        HnListState(
           comments: byId.values.toList(),
           page: page,
           hasMore: _repository.hasNextPage(type),
           status: Status.success,
-        );
-      }
-      if (!isClosed) emit(result);
+        ),
+      );
     } on Exception catch (error, stackTrace) {
       logError('Error loading $type', error: error, stackTrace: stackTrace);
       if (!isClosed) emit(state.withStatus(Status.failure, page: page));

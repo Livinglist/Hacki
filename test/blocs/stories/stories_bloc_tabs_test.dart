@@ -42,8 +42,8 @@ void main() {
         StoryType.pool,
         StoryType.top,
         StoryType.highlights,
-        StoryType.leaders,
-        StoryType.topColors,
+        StoryType.bestComments,
+        StoryType.noobComments,
       ]),
     );
     changes = StreamController<PreferenceState>.broadcast();
@@ -212,14 +212,16 @@ void main() {
       preferences = preferences.copyWithPreference(
         TabOrderPreference.fromTabs(
           preferences.tabs.map(
-            (StoryType type) =>
-                type == StoryType.top ? StoryType.bestComments : type,
+            (StoryType type) => type == StoryType.top ? StoryType.active : type,
           ),
         ),
       );
       when(
         () => web.fetchStoryIds(StoryType.pool),
       ).thenAnswer((_) async => <int>[123]);
+      when(
+        () => web.fetchStoryIds(StoryType.active),
+      ).thenAnswer((_) async => <int>[456]);
       when(() => offline.deleteAllStoryIds()).thenAnswer((_) async => 0);
       when(() => offline.deleteAllStories()).thenAnswer((_) async => 0);
       when(() => offline.deleteAllComments()).thenAnswer((_) async => 0);
@@ -227,13 +229,20 @@ void main() {
       when(
         () => offline.cacheStoryIds(type: StoryType.pool, ids: <int>[123]),
       ).thenAnswer((_) async {});
+      when(
+        () => offline.cacheStoryIds(type: StoryType.active, ids: <int>[456]),
+      ).thenAnswer((_) async {});
       when(() => api.fetchStory(id: 123)).thenAnswer((_) async => null);
+      when(() => api.fetchStory(id: 456)).thenAnswer((_) async => null);
       bloc.add(StoriesDownload(includingWebPage: false));
       await bloc.stream.firstWhere(
         (StoriesState s) => s.downloadStatus == StoriesDownloadStatus.finished,
       );
       verify(
         () => offline.cacheStoryIds(type: StoryType.pool, ids: <int>[123]),
+      ).called(1);
+      verify(
+        () => offline.cacheStoryIds(type: StoryType.active, ids: <int>[456]),
       ).called(1);
       verifyNever(() => api.fetchStoryIds(type: any(named: 'type')));
     },

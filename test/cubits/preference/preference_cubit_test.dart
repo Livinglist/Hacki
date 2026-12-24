@@ -136,6 +136,23 @@ void main() {
       expect((await loadCubit()).state.tabs, StoryType.defaultTabs);
     });
 
+    test(
+      'keeps saved tabs in order and replaces removed lists with defaults',
+      () async {
+        SharedPreferences.setMockInitialValues(<String, Object>{
+          'tabNames': 'leaders,pool,topColors,top,highlights',
+        });
+        final PreferenceCubit preferences = await loadCubit();
+        expect(preferences.state.tabs, <StoryType>[
+          StoryType.pool,
+          StoryType.top,
+          StoryType.highlights,
+          StoryType.best,
+          StoryType.latest,
+        ]);
+      },
+    );
+
     test('keeps five unique, known tabs from saved names', () async {
       SharedPreferences.setMockInitialValues(<String, Object>{
         const TabOrderPreference().key: 'unknown,pool,pool,ask',

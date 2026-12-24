@@ -69,27 +69,6 @@ void main() {
         size: const Size(390, 844),
       );
 
-  testWidgets('shows ranked users with the home header', (
-    WidgetTester tester,
-  ) async {
-    when(web.fetchLeaders).thenAnswer((_) async => <String>['alice', 'bob']);
-    await pumpList(tester, StoryType.leaders);
-    expect(find.text('Pins'), findsOneWidget);
-    expect(find.text('alice'), findsOneWidget);
-    expect(find.text('2.'), findsOneWidget);
-    expect(find.text('Load Page 2'), findsNothing);
-  });
-
-  testWidgets('shows the color swatch alongside its hex value', (
-    WidgetTester tester,
-  ) async {
-    when(web.fetchTopColors).thenAnswer((_) async => <String>['#ff6600']);
-    await pumpList(tester, StoryType.topColors);
-    final CircleAvatar swatch = tester.widget(find.byType(CircleAvatar));
-    expect(swatch.backgroundColor, const Color(0xffff6600));
-    expect(find.text('#ff6600'), findsOneWidget);
-  });
-
   testWidgets(
     'opens comments and retries failed pages without losing the thread list',
     (WidgetTester tester) async {
@@ -112,6 +91,7 @@ void main() {
         () => web.fetchListComments(type, page: 2),
       ).thenThrow(Exception('unavailable'));
       await pumpList(tester, type);
+      expect(find.text('Pins'), findsOneWidget);
       await tester.tap(find.byType(CommentTile));
       verify(
         () => splitView.updateItemScreenArgs(ItemScreenArgs(item: first)),
@@ -138,8 +118,8 @@ void main() {
     when(
       () => stories.state,
     ).thenReturn(const StoriesState.init().copyWith(isOfflineReading: true));
-    await pumpList(tester, StoryType.leaders);
+    await pumpList(tester, StoryType.bestComments);
     expect(find.byType(OfflineBanner), findsOneWidget);
-    verifyNever(web.fetchLeaders);
+    verifyNever(() => web.fetchListComments(StoryType.bestComments, page: 1));
   });
 }
