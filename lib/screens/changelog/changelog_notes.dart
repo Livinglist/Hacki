@@ -3,7 +3,6 @@ import 'dart:io';
 import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 import 'package:hacki/l10n/l10n.dart';
 import 'package:hacki/models/changelog_entry.dart';
-import 'package:hacki/styles/styles.dart';
 import 'package:hacki/utils/link_utils.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -20,35 +19,31 @@ class ChangelogNotes extends StatelessWidget {
     r'in (https://github\.com/Livinglist/Hacki/pull/(\d+))',
   );
 
-  String get _markdown => entry.notes
-      .replaceAllMapped(
-        _comparison,
-        (Match match) => '[Full Changelog](${match[1]})',
-      )
-      .replaceAllMapped(
-        _pullRequest,
-        (Match match) => 'in [#${match[2]}](${match[1]})',
-      );
+  String get _markdown {
+    if (entry.publishedAt == null) {
+      return <String>[
+        for (final (:String prefix, :String text) in entry.noteLines(
+          includeIos: Platform.isIOS,
+        ))
+          '$prefix${L10n.current.translate(text)}',
+      ].join('\n');
+    }
+    return entry.notes
+        .replaceAllMapped(
+          _comparison,
+          (Match match) => '[Full Changelog](${match[1]})',
+        )
+        .replaceAllMapped(
+          _pullRequest,
+          (Match match) => 'in [#${match[2]}](${match[1]})',
+        );
+  }
 
   @override
   Widget build(BuildContext context) {
     if (entry.notes.isEmpty) {
       return Text('No release notes were published.'.i18n);
     }
-    if (entry.publishedAt == null) {
-      return Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: Dimens.pt12,
-        children: <Widget>[
-          for (final String note in entry.highlights(
-            includeIos: Platform.isIOS,
-          ))
-            Text(L10n.current.translate(note)),
-        ],
-      );
-    }
-
     final ThemeData theme = Theme.of(context);
     return MarkdownBody(
       data: _markdown,

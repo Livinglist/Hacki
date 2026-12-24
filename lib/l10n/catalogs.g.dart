@@ -26,6 +26,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Add it to your favorites.': 'Zu deinen Favoriten hinzufügen.',
     'Add keyword': 'Schlüsselwort hinzufügen',
     'Add to favorites': 'Zu Favoriten hinzufügen',
+    'Added': 'Neu',
     'Added to Pins.': 'Angeheftet.',
     'Added to favorites.': 'Zu Favoriten hinzugefügt.',
     'All': 'Alle',
@@ -51,7 +52,19 @@ translationCatalogs = <String, Map<String, String>>{
     'Cat resting on a brown bag': 'Katze ruht auf einer braunen Tasche',
     'Cat sitting on a yellow bag in a cubby':
         'Katze sitzt auf einer gelben Tasche in einem Regalfach',
+    'Changed': 'Änderungen',
     'Changelog': 'Änderungsprotokoll',
+    'Choose from 10 app languages. On Android and iOS 18 or '
+            'later, translate English comments on your device '
+            'automatically or on demand.':
+        'Wähle aus 10 App-Sprachen. Unter Android und ab iOS 18 '
+        'kannst du englische Kommentare direkt auf deinem Gerät '
+        'übersetzen lassen, automatisch oder auf Wunsch.',
+    'Choose up to five home tabs from 17 Hacker News lists, '
+            'including Highlights, Best Comments and Hiring.':
+        'Wähle aus 17 Listen von Hacker News bis zu fünf Tabs für '
+        'die Startseite aus, darunter Highlights, Top-Kommentare '
+        'und Jobs.',
     'Clear': 'Leeren',
     'Clear Cache': 'Cache leeren',
     'Clear Favorites': 'Favoriten löschen',
@@ -63,11 +76,23 @@ translationCatalogs = <String, Map<String, String>>{
     'Combine Navigation Buttons': 'Navigationstasten kombinieren',
     'Comment': 'Kommentar',
     'Comment flagged!': 'Kommentar gemeldet!',
+    'Comment jumps, search results and highlights stay on '
+            'target as you scroll. Sorting comments preserves '
+            'collapsed threads.':
+        'Beim Scrollen bleiben Sprünge, Suchtreffer und '
+        'Hervorhebungen dem richtigen Kommentar zugeordnet. '
+        'Eingeklappte Threads bleiben beim Sortieren der '
+        'Kommentare eingeklappt.',
     'Comment submitted! {face}': 'Kommentar veröffentlicht! {face}',
     'Comment unflagged!': 'Meldung des Kommentars zurückgenommen!',
     'Comment updated! {face}': 'Kommentar aktualisiert! {face}',
     'Comment vouched!': 'Für Kommentar gebürgt!',
     'Comments from new accounts': 'Kommentare von neuen Konten',
+    'Configure an HTTP proxy. An optional fallback server can '
+            'retry public requests when Hacker News limits traffic.':
+        'Richte einen HTTP-Proxy ein. Wenn Hacker News den Zugriff '
+        'einschränkt, kann ein optionaler Ersatzserver öffentliche '
+        'Anfragen erneut senden.',
     'Confirm': 'Bestätigen',
     'Connections now go through {address}, except for web '
             "views, which can't use a proxy on this device.":
@@ -87,6 +112,11 @@ translationCatalogs = <String, Map<String, String>>{
     'Current front page submissions': 'Aktuelle Beiträge auf der Startseite',
     'Current tabs': 'Aktuelle Tabs',
     'Customize item actions': 'Beitragsaktionen anpassen',
+    'Customize swipe actions and swap the left and right '
+            'sides. Preview, hide or reorder menu actions.':
+        'Passe die Wischaktionen an und vertausche die linke und '
+        'rechte Seite. Sieh dir die Menüaktionen in der Vorschau '
+        'an, blende sie aus oder ändere ihre Reihenfolge.',
     'Dark': 'Dunkel',
     'Data source': 'Datenquelle',
     'Date Format': 'Datumsformat',
@@ -150,6 +180,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Exit': 'Beenden',
     'Exit offline mode?': 'Offlinemodus beenden?',
     'Expand Tile for Longer Text': 'Kachel für längeren Text erweitern',
+    'Explore a photo and video tribute to Taro.':
+        'Entdecke Fotos und Videos zur Erinnerung an Taro.',
     'Export Favorites': 'Favoriten exportieren',
     'Eye Candy': 'Animationen',
     'FRONT': 'TAGESBESTE',
@@ -172,6 +204,17 @@ translationCatalogs = <String, Map<String, String>>{
     'Fetching data...': 'Daten werden geladen …',
     'Filter Domains': 'Domains filtern',
     'Filter Keywords': 'Schlüsselwörter filtern',
+    'Filter stories by domain, including subdomains.':
+        'Filtere Artikel nach Domain, einschließlich aller '
+        'Subdomains.',
+    'Fixed': 'Fehlerbehebungen',
+    'Fixed freezes and scrolling issues after posting a reply, '
+            'duplicate navigation history entries and home tab '
+            'reordering.':
+        'Nach dem Absenden einer Antwort friert die App nicht mehr '
+        'ein und scrollt wieder korrekt. Doppelte Einträge im '
+        'Navigationsverlauf und Fehler beim Umsortieren der Tabs '
+        'auf der Startseite wurden behoben.',
     'Flag': 'Melden',
     'Flag this comment posted by {author}?':
         'Diesen Kommentar von {author} melden?',
@@ -224,9 +267,6 @@ translationCatalogs = <String, Map<String, String>>{
         'Vordergrund läuft.',
     'Hacki turns {years} today!': 'Hacki wird heute {years}!',
     'Haptic Feedback': 'Haptisches Feedback',
-    'Hidden stories stay hidden when you refresh the feed.':
-        'Ausgeblendete Beiträge bleiben auch nach dem '
-        'Aktualisieren des Feeds ausgeblendet.',
     'Hide Preview on Collapse': 'Vorschau beim Einklappen ausblenden',
     'Hide Read Stories': 'Gelesene Artikel ausblenden',
     'Hide translation': 'Übersetzung ausblenden',
@@ -235,9 +275,11 @@ translationCatalogs = <String, Map<String, String>>{
     'Highest-voted recent links': 'Aktuelle Links mit den meisten Stimmen',
     'Highlight New Comments': 'Neue Kommentare hervorheben',
     'History': 'Verlauf',
-    'Home Screen widgets can now show several stories.':
-        'Widgets auf dem Home-Bildschirm können jetzt mehrere '
-        'Beiträge anzeigen.',
+    'Home Screen widgets match Hacki’s theme and show up to '
+            'three stories in a medium widget or six in a large one.':
+        'Widgets auf dem Home-Bildschirm übernehmen das Design von '
+        'Hacki. Mittelgroße Widgets zeigen bis zu drei Artikel an, '
+        'große bis zu sechs.',
     'Host': 'Host',
     'How many stories do you want to download?':
         'Wie viele Artikel möchtest du herunterladen?',
@@ -255,6 +297,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Interesting': 'Interessant',
     'It will take longer time.': 'Dies dauert länger.',
     'Item Actions': 'Beitragsaktionen',
+    'Item Actions opens in a bottom sheet on tablets.':
+        'Auf Tablets öffnen sich die Beitragsaktionen in einem '
+        'Bereich am unteren Bildschirmrand.',
     'Item Menu Actions': 'Aktionen im Beitragsmenü',
     'LAUNCHES': 'STARTS',
     'LGTM': 'Sieht gut aus',
@@ -352,6 +397,11 @@ translationCatalogs = <String, Map<String, String>>{
             'menu':
         'Hacker News-Links über das Teilen-Menü des Systems in '
         'Hacki öffnen',
+    'Opening Hacki offline no longer signs you out. Hidden '
+            'stories stay hidden after a refresh.':
+        'Du bleibst angemeldet, wenn du Hacki offline öffnest. '
+        'Ausgeblendete Artikel bleiben auch nach dem Aktualisieren '
+        'ausgeblendet.',
     'POOL': 'POOL',
     'Particularly good comments from over the years':
         'Besonders gute Kommentare aus vielen Jahren',
@@ -361,6 +411,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Pick up where you left off': 'Dort weiterlesen, wo du aufgehört hast',
     'Pin': 'Anheften',
     'Pin a Thread': 'Thread anheften',
+    'Pin comment threads and revisit your last 50 stories in '
+            'History.':
+        'Hefte Kommentar-Threads an und rufe im Verlauf die '
+        'letzten 50 Artikel auf, die du besucht hast.',
     'Pin to home screen': 'Auf dem Startbildschirm anheften',
     'Pinned Items on Hacker News': 'Angeheftete Beiträge auf Hacker News',
     'Pins': 'Angeheftet',
@@ -392,6 +446,10 @@ translationCatalogs = <String, Map<String, String>>{
         'Anfragelimit erreicht ({statusCode}), Daten werden '
         'stattdessen über die API geladen …',
     'Rate limited ({statusCode})...': 'Anfragelimit erreicht ({statusCode}) …',
+    'Read release notes after an update or open Changelog in '
+            'Settings.':
+        'Lies nach einem Update die Versionshinweise oder öffne '
+        'das Änderungsprotokoll in den Einstellungen.',
     'Read story marking is disabled.':
         'Das Markieren gelesener Artikel ist deaktiviert.',
     'Regular': 'Normal',
@@ -401,6 +459,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Removed from Pins.': 'Nicht mehr angeheftet.',
     'Removed from favorites.': 'Aus Favoriten entfernt.',
     'Reorder {action}': '{action} neu anordnen',
+    'Replies and edits appear immediately after you submit '
+            'them.':
+        'Antworten und Änderungen erscheinen sofort nach dem '
+        'Absenden.',
     'Reply': 'Antworten',
     'Replying to {author}': 'Antwort an {author}',
     'Report issue': 'Problem melden',
@@ -412,6 +474,13 @@ translationCatalogs = <String, Map<String, String>>{
     'Restore Default Settings': 'Standardeinstellungen wiederherstellen',
     'Restore default settings?': 'Standardeinstellungen wiederherstellen?',
     'Restore default tabs?': 'Standardtabs wiederherstellen?',
+    'Restored missing story authors in web mode, pin and unpin '
+            'confirmations, and immediate download progress on the '
+            'home screen.':
+        'Im Webmodus werden die Autoren der Artikel wieder '
+        'angezeigt. Das Anheften und Loslösen wird wieder '
+        'bestätigt und der Downloadfortschritt erscheint sofort '
+        'auf der Startseite.',
     'Retry': 'Erneut versuchen',
     'Rich Story Tile': 'Erweiterte Artikelkachel',
     'Right': 'Rechts',
@@ -605,12 +674,23 @@ translationCatalogs = <String, Map<String, String>>{
         'einen schwarzen Hintergrund zu verwenden',
     'Unblock': 'Entsperren',
     'Unblock this user?': 'Diesen Nutzer entsperren?',
+    'Undo flags on stories and comments.':
+        'Nimm Meldungen zu Artikeln und Kommentaren zurück.',
     'Unfavorite': 'Aus Favoriten entfernen',
     'Unflag': 'Meldung zurücknehmen',
     'Unpin': 'Loslösen',
+    'Updated Flutter to 3.50.4.':
+        'Flutter wurde auf Version 3.50.4 aktualisiert.',
     'Upvote': 'Positiv bewerten',
     'Upvoted': 'Positiv bewertet',
     'Url': 'URL',
+    'Use Back and Forward to retrace your steps in a thread, '
+            'including Time Machine jumps. Position these buttons '
+            'separately from the skip buttons.':
+        'Mit „Zurück“ und „Vorwärts“ findest du im Thread zu '
+        'früheren Positionen zurück, auch nach Sprüngen mit der '
+        'Zeitmaschine. Du kannst beide Tasten unabhängig von den '
+        'Sprungtasten verschieben.',
     'Use Custom Tabs': 'Custom Tabs verwenden',
     'Use Proxy': 'Proxy verwenden',
     'Use lazy fetching to fetch only the root level comments':
@@ -622,6 +702,12 @@ translationCatalogs = <String, Map<String, String>>{
     'View Parent': 'Übergeordneten Beitrag anzeigen',
     'View Root': 'Ursprünglichen Beitrag anzeigen',
     'View all comments': 'Alle Kommentare anzeigen',
+    'View dead comments when enabled in Hacki and your Hacker '
+            'News profile. Eligible accounts can vouch for them.':
+        'Aktiviere die Anzeige gesperrter Kommentare in Hacki und '
+        'in deinem Profil auf Hacker News. Wenn du die '
+        'Voraussetzungen erfüllst, kannst du für diese Kommentare '
+        'bürgen.',
     'View in browser': 'Im Browser anzeigen',
     'View in separate thread': 'In separatem Thread anzeigen',
     'View profile': 'Profil anzeigen',
@@ -676,8 +762,6 @@ translationCatalogs = <String, Map<String, String>>{
         'Du brauchst mehr als {karma} Karma, um zu bürgen.',
     'You need to log in first.': 'Du musst dich zuerst anmelden.',
     'You need to log in to vouch.': 'Du musst dich anmelden, um zu bürgen.',
-    'You stay signed in when you open Hacki offline.':
-        'Du bleibst angemeldet, wenn du Hacki offline öffnest.',
     'Your existing settings will be wiped out.':
         'Deine bisherigen Einstellungen werden gelöscht.',
     'Your favorite stories will show up here.\nThey will be '
@@ -734,6 +818,7 @@ translationCatalogs = <String, Map<String, String>>{
     'highlight new comments since your last visit.':
         'Seit deinem letzten Besuch hinzugekommene Kommentare '
         'hervorheben.',
+    'iOS': 'iOS',
     'if disabled, tap on the top of comment tile to collapse.':
         'Wenn deaktiviert, zum Einklappen auf den oberen Teil der '
         'Kommentarkachel tippen.',
@@ -924,6 +1009,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Add it to your favorites.': 'Add it to your favorites.',
     'Add keyword': 'Add keyword',
     'Add to favorites': 'Add to favorites',
+    'Added': 'Added',
     'Added to Pins.': 'Added to Pins.',
     'Added to favorites.': 'Added to favorites.',
     'All': 'All',
@@ -949,7 +1035,18 @@ translationCatalogs = <String, Map<String, String>>{
     'Cat resting on a brown bag': 'Cat resting on a brown bag',
     'Cat sitting on a yellow bag in a cubby':
         'Cat sitting on a yellow bag in a cubby',
+    'Changed': 'Changed',
     'Changelog': 'Changelog',
+    'Choose from 10 app languages. On Android and iOS 18 or '
+            'later, translate English comments on your device '
+            'automatically or on demand.':
+        'Choose from 10 app languages. On Android and iOS 18 or '
+        'later, translate English comments on your device '
+        'automatically or on demand.',
+    'Choose up to five home tabs from 17 Hacker News lists, '
+            'including Highlights, Best Comments and Hiring.':
+        'Choose up to five home tabs from 17 Hacker News lists, '
+        'including Highlights, Best Comments and Hiring.',
     'Clear': 'Clear',
     'Clear Cache': 'Clear Cache',
     'Clear Favorites': 'Clear Favorites',
@@ -960,11 +1057,21 @@ translationCatalogs = <String, Map<String, String>>{
     'Combine Navigation Buttons': 'Combine Navigation Buttons',
     'Comment': 'Comment',
     'Comment flagged!': 'Comment flagged!',
+    'Comment jumps, search results and highlights stay on '
+            'target as you scroll. Sorting comments preserves '
+            'collapsed threads.':
+        'Comment jumps, search results and highlights stay on '
+        'target as you scroll. Sorting comments preserves '
+        'collapsed threads.',
     'Comment submitted! {face}': 'Comment submitted! {face}',
     'Comment unflagged!': 'Comment unflagged!',
     'Comment updated! {face}': 'Comment updated! {face}',
     'Comment vouched!': 'Comment vouched!',
     'Comments from new accounts': 'Comments from new accounts',
+    'Configure an HTTP proxy. An optional fallback server can '
+            'retry public requests when Hacker News limits traffic.':
+        'Configure an HTTP proxy. An optional fallback server can '
+        'retry public requests when Hacker News limits traffic.',
     'Confirm': 'Confirm',
     'Connections now go through {address}, except for web '
             "views, which can't use a proxy on this device.":
@@ -982,6 +1089,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Current front page submissions': 'Current front page submissions',
     'Current tabs': 'Current tabs',
     'Customize item actions': 'Customize item actions',
+    'Customize swipe actions and swap the left and right '
+            'sides. Preview, hide or reorder menu actions.':
+        'Customize swipe actions and swap the left and right '
+        'sides. Preview, hide or reorder menu actions.',
     'Dark': 'Dark',
     'Data source': 'Data source',
     'Date Format': 'Date Format',
@@ -1042,6 +1153,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Exit': 'Exit',
     'Exit offline mode?': 'Exit offline mode?',
     'Expand Tile for Longer Text': 'Expand Tile for Longer Text',
+    'Explore a photo and video tribute to Taro.':
+        'Explore a photo and video tribute to Taro.',
     'Export Favorites': 'Export Favorites',
     'Eye Candy': 'Eye Candy',
     'FRONT': 'FRONT',
@@ -1064,6 +1177,15 @@ translationCatalogs = <String, Map<String, String>>{
     'Fetching data...': 'Fetching data...',
     'Filter Domains': 'Filter Domains',
     'Filter Keywords': 'Filter Keywords',
+    'Filter stories by domain, including subdomains.':
+        'Filter stories by domain, including subdomains.',
+    'Fixed': 'Fixed',
+    'Fixed freezes and scrolling issues after posting a reply, '
+            'duplicate navigation history entries and home tab '
+            'reordering.':
+        'Fixed freezes and scrolling issues after posting a reply, '
+        'duplicate navigation history entries and home tab '
+        'reordering.',
     'Flag': 'Flag',
     'Flag this comment posted by {author}?':
         'Flag this comment posted by {author}?',
@@ -1115,8 +1237,6 @@ translationCatalogs = <String, Map<String, String>>{
         'running in the foreground.',
     'Hacki turns {years} today!': 'Hacki turns {years} today!',
     'Haptic Feedback': 'Haptic Feedback',
-    'Hidden stories stay hidden when you refresh the feed.':
-        'Hidden stories stay hidden when you refresh the feed.',
     'Hide Preview on Collapse': 'Hide Preview on Collapse',
     'Hide Read Stories': 'Hide Read Stories',
     'Hide translation': 'Hide translation',
@@ -1124,8 +1244,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Highest-voted recent links': 'Highest-voted recent links',
     'Highlight New Comments': 'Highlight New Comments',
     'History': 'History',
-    'Home Screen widgets can now show several stories.':
-        'Home Screen widgets can now show several stories.',
+    'Home Screen widgets match Hacki’s theme and show up to '
+            'three stories in a medium widget or six in a large one.':
+        'Home Screen widgets match Hacki’s theme and show up to '
+        'three stories in a medium widget or six in a large one.',
     'Host': 'Host',
     'How many stories do you want to download?':
         'How many stories do you want to download?',
@@ -1142,6 +1264,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Interesting': 'Interesting',
     'It will take longer time.': 'It will take longer time.',
     'Item Actions': 'Item Actions',
+    'Item Actions opens in a bottom sheet on tablets.':
+        'Item Actions opens in a bottom sheet on tablets.',
     'Item Menu Actions': 'Item Menu Actions',
     'LAUNCHES': 'LAUNCHES',
     'LGTM': 'LGTM',
@@ -1230,6 +1354,10 @@ translationCatalogs = <String, Map<String, String>>{
             'menu':
         'Open any Hacker News links in Hacki via the system share '
         'menu',
+    'Opening Hacki offline no longer signs you out. Hidden '
+            'stories stay hidden after a refresh.':
+        'Opening Hacki offline no longer signs you out. Hidden '
+        'stories stay hidden after a refresh.',
     'POOL': 'POOL',
     'Particularly good comments from over the years':
         'Particularly good comments from over the years',
@@ -1239,6 +1367,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Pick up where you left off': 'Pick up where you left off',
     'Pin': 'Pin',
     'Pin a Thread': 'Pin a Thread',
+    'Pin comment threads and revisit your last 50 stories in '
+            'History.':
+        'Pin comment threads and revisit your last 50 stories in '
+        'History.',
     'Pin to home screen': 'Pin to home screen',
     'Pinned Items on Hacker News': 'Pinned Items on Hacker News',
     'Pins': 'Pins',
@@ -1267,6 +1399,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Rate limited ({statusCode}), fetching from API instead...':
         'Rate limited ({statusCode}), fetching from API instead...',
     'Rate limited ({statusCode})...': 'Rate limited ({statusCode})...',
+    'Read release notes after an update or open Changelog in '
+            'Settings.':
+        'Read release notes after an update or open Changelog in '
+        'Settings.',
     'Read story marking is disabled.': 'Read story marking is disabled.',
     'Regular': 'Regular',
     'Remove': 'Remove',
@@ -1275,6 +1411,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Removed from Pins.': 'Removed from Pins.',
     'Removed from favorites.': 'Removed from favorites.',
     'Reorder {action}': 'Reorder {action}',
+    'Replies and edits appear immediately after you submit '
+            'them.':
+        'Replies and edits appear immediately after you submit '
+        'them.',
     'Reply': 'Reply',
     'Replying to {author}': 'Replying to {author}',
     'Report issue': 'Report issue',
@@ -1286,6 +1426,12 @@ translationCatalogs = <String, Map<String, String>>{
     'Restore Default Settings': 'Restore Default Settings',
     'Restore default settings?': 'Restore default settings?',
     'Restore default tabs?': 'Restore default tabs?',
+    'Restored missing story authors in web mode, pin and unpin '
+            'confirmations, and immediate download progress on the '
+            'home screen.':
+        'Restored missing story authors in web mode, pin and unpin '
+        'confirmations, and immediate download progress on the '
+        'home screen.',
     'Retry': 'Retry',
     'Rich Story Tile': 'Rich Story Tile',
     'Right': 'Right',
@@ -1462,12 +1608,21 @@ translationCatalogs = <String, Map<String, String>>{
         'Turn on True Dark Mode in settings to use black background',
     'Unblock': 'Unblock',
     'Unblock this user?': 'Unblock this user?',
+    'Undo flags on stories and comments.':
+        'Undo flags on stories and comments.',
     'Unfavorite': 'Unfavorite',
     'Unflag': 'Unflag',
     'Unpin': 'Unpin',
+    'Updated Flutter to 3.50.4.': 'Updated Flutter to 3.50.4.',
     'Upvote': 'Upvote',
     'Upvoted': 'Upvoted',
     'Url': 'Url',
+    'Use Back and Forward to retrace your steps in a thread, '
+            'including Time Machine jumps. Position these buttons '
+            'separately from the skip buttons.':
+        'Use Back and Forward to retrace your steps in a thread, '
+        'including Time Machine jumps. Position these buttons '
+        'separately from the skip buttons.',
     'Use Custom Tabs': 'Use Custom Tabs',
     'Use Proxy': 'Use Proxy',
     'Use lazy fetching to fetch only the root level comments':
@@ -1478,6 +1633,10 @@ translationCatalogs = <String, Map<String, String>>{
     'View Parent': 'View Parent',
     'View Root': 'View Root',
     'View all comments': 'View all comments',
+    'View dead comments when enabled in Hacki and your Hacker '
+            'News profile. Eligible accounts can vouch for them.':
+        'View dead comments when enabled in Hacki and your Hacker '
+        'News profile. Eligible accounts can vouch for them.',
     'View in browser': 'View in browser',
     'View in separate thread': 'View in separate thread',
     'View profile': 'View profile',
@@ -1530,8 +1689,6 @@ translationCatalogs = <String, Map<String, String>>{
         'You need more than {karma} karma to vouch.',
     'You need to log in first.': 'You need to log in first.',
     'You need to log in to vouch.': 'You need to log in to vouch.',
-    'You stay signed in when you open Hacki offline.':
-        'You stay signed in when you open Hacki offline.',
     'Your existing settings will be wiped out.':
         'Your existing settings will be wiped out.',
     'Your favorite stories will show up here.\nThey will be '
@@ -1584,6 +1741,7 @@ translationCatalogs = <String, Map<String, String>>{
     'hidden': 'hidden',
     'highlight new comments since your last visit.':
         'highlight new comments since your last visit.',
+    'iOS': 'iOS',
     'if disabled, tap on the top of comment tile to collapse.':
         'if disabled, tap on the top of comment tile to collapse.',
     'just now': 'just now',
@@ -1760,6 +1918,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Add it to your favorites.': 'Añádela a tus favoritos.',
     'Add keyword': 'Añadir palabra clave',
     'Add to favorites': 'Añadir a favoritos',
+    'Added': 'Novedades',
     'Added to Pins.': 'Añadido a Fijados.',
     'Added to favorites.': 'Añadido a favoritos.',
     'All': 'Todas',
@@ -1786,7 +1945,20 @@ translationCatalogs = <String, Map<String, String>>{
     'Cat resting on a brown bag': 'Gato descansando sobre una bolsa marrón',
     'Cat sitting on a yellow bag in a cubby':
         'Gato sentado sobre una bolsa amarilla en un estante',
+    'Changed': 'Cambios',
     'Changelog': 'Historial de cambios',
+    'Choose from 10 app languages. On Android and iOS 18 or '
+            'later, translate English comments on your device '
+            'automatically or on demand.':
+        'Elige entre 10 idiomas para la aplicación. En Android y a '
+        'partir de iOS 18, puedes traducir en tu dispositivo los '
+        'comentarios escritos en inglés, automáticamente o cuando '
+        'quieras.',
+    'Choose up to five home tabs from 17 Hacker News lists, '
+            'including Highlights, Best Comments and Hiring.':
+        'Elige hasta cinco pestañas de inicio entre 17 listas de '
+        'Hacker News, como Destacados, Mejores comentarios y '
+        'Empleo.',
     'Clear': 'Borrar',
     'Clear Cache': 'Borrar caché',
     'Clear Favorites': 'Borrar favoritos',
@@ -1798,11 +1970,23 @@ translationCatalogs = <String, Map<String, String>>{
     'Combine Navigation Buttons': 'Combinar botones de navegación',
     'Comment': 'Comentario',
     'Comment flagged!': '¡Comentario denunciado!',
+    'Comment jumps, search results and highlights stay on '
+            'target as you scroll. Sorting comments preserves '
+            'collapsed threads.':
+        'Al desplazarte, los saltos, los resultados de búsqueda y '
+        'el resaltado siguen apuntando a los comentarios '
+        'correctos. Los hilos contraídos permanecen así al ordenar '
+        'los comentarios.',
     'Comment submitted! {face}': '¡Comentario enviado! {face}',
     'Comment unflagged!': '¡Se retiró la denuncia del comentario!',
     'Comment updated! {face}': '¡Comentario actualizado! {face}',
     'Comment vouched!': '¡Comentario avalado!',
     'Comments from new accounts': 'Comentarios de cuentas nuevas',
+    'Configure an HTTP proxy. An optional fallback server can '
+            'retry public requests when Hacker News limits traffic.':
+        'Configura un proxy HTTP. Un servidor de respaldo opcional '
+        'puede reenviar las solicitudes públicas cuando Hacker '
+        'News limita el tráfico.',
     'Confirm': 'Confirmar',
     'Connections now go through {address}, except for web '
             "views, which can't use a proxy on this device.":
@@ -1822,6 +2006,11 @@ translationCatalogs = <String, Map<String, String>>{
     'Current front page submissions': 'Publicaciones actuales de portada',
     'Current tabs': 'Pestañas actuales',
     'Customize item actions': 'Personalizar acciones de elementos',
+    'Customize swipe actions and swap the left and right '
+            'sides. Preview, hide or reorder menu actions.':
+        'Personaliza las acciones al deslizar e intercambia las de '
+        'la izquierda y la derecha. Previsualiza, oculta o '
+        'reordena las acciones del menú.',
     'Dark': 'Oscuro',
     'Data source': 'Fuente de datos',
     'Date Format': 'Formato de fecha',
@@ -1883,6 +2072,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Exit': 'Salir',
     'Exit offline mode?': '¿Salir del modo sin conexión?',
     'Expand Tile for Longer Text': 'Ampliar historias para textos largos',
+    'Explore a photo and video tribute to Taro.':
+        'Descubre un homenaje a Taro en fotos y vídeo.',
     'Export Favorites': 'Exportar favoritos',
     'Eye Candy': 'Efectos visuales',
     'FRONT': 'PORTADA',
@@ -1904,6 +2095,16 @@ translationCatalogs = <String, Map<String, String>>{
     'Fetching data...': 'Cargando datos...',
     'Filter Domains': 'Filtrar dominios',
     'Filter Keywords': 'Filtrar palabras clave',
+    'Filter stories by domain, including subdomains.':
+        'Filtra historias por dominio, incluidos los subdominios.',
+    'Fixed': 'Correcciones',
+    'Fixed freezes and scrolling issues after posting a reply, '
+            'duplicate navigation history entries and home tab '
+            'reordering.':
+        'Se han corregido los bloqueos y los problemas de '
+        'desplazamiento tras enviar una respuesta, las entradas '
+        'duplicadas en el historial de navegación y los errores al '
+        'reordenar las pestañas de inicio.',
     'Flag': 'Denunciar',
     'Flag this comment posted by {author}?':
         '¿Denunciar este comentario de {author}?',
@@ -1956,9 +2157,6 @@ translationCatalogs = <String, Map<String, String>>{
         'aplicación está en primer plano.',
     'Hacki turns {years} today!': '¡Hacki cumple {years} años hoy!',
     'Haptic Feedback': 'Respuesta háptica',
-    'Hidden stories stay hidden when you refresh the feed.':
-        'Las noticias ocultas siguen ocultas al actualizar la '
-        'lista.',
     'Hide Preview on Collapse': 'Ocultar vista previa al contraer',
     'Hide Read Stories': 'Ocultar historias leídas',
     'Hide translation': 'Ocultar traducción',
@@ -1966,9 +2164,11 @@ translationCatalogs = <String, Map<String, String>>{
     'Highest-voted recent links': 'Enlaces recientes con más votos',
     'Highlight New Comments': 'Resaltar comentarios nuevos',
     'History': 'Historial',
-    'Home Screen widgets can now show several stories.':
-        'Los widgets de la pantalla de inicio ahora pueden mostrar '
-        'varias noticias.',
+    'Home Screen widgets match Hacki’s theme and show up to '
+            'three stories in a medium widget or six in a large one.':
+        'Los widgets de la pantalla de inicio adoptan el tema de '
+        'Hacki. Los de tamaño mediano muestran hasta tres '
+        'historias y los grandes, hasta seis.',
     'Host': 'Servidor',
     'How many stories do you want to download?':
         '¿Cuántas historias quieres descargar?',
@@ -1985,6 +2185,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Interesting': 'Interesante',
     'It will take longer time.': 'Esto llevará más tiempo.',
     'Item Actions': 'Acciones de elementos',
+    'Item Actions opens in a bottom sheet on tablets.':
+        'En las tabletas, el menú «Acciones de elementos» se abre '
+        'en un panel en la parte inferior de la pantalla.',
     'Item Menu Actions': 'Acciones del menú de elementos',
     'LAUNCHES': 'LANZAMIENTOS',
     'LGTM': 'Entendido',
@@ -2079,6 +2282,11 @@ translationCatalogs = <String, Map<String, String>>{
             'menu':
         'Abre cualquier enlace de Hacker News en Hacki desde el '
         'menú de compartir del sistema',
+    'Opening Hacki offline no longer signs you out. Hidden '
+            'stories stay hidden after a refresh.':
+        'Tu sesión sigue abierta aunque abras Hacki sin conexión. '
+        'Las historias ocultas siguen ocultas al actualizar la '
+        'lista.',
     'POOL': 'REPESCA',
     'Particularly good comments from over the years':
         'Comentarios destacados a lo largo de los años',
@@ -2088,6 +2296,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Pick up where you left off': 'Continúa donde lo dejaste',
     'Pin': 'Fijar',
     'Pin a Thread': 'Fijar un hilo',
+    'Pin comment threads and revisit your last 50 stories in '
+            'History.':
+        'Fija hilos de comentarios y vuelve a consultar en el '
+        'historial las últimas 50 historias que hayas visitado.',
     'Pin to home screen': 'Fijar en la pantalla de inicio',
     'Pinned Items on Hacker News': 'Elementos fijados en Hacker News',
     'Pins': 'Fijados',
@@ -2120,6 +2332,10 @@ translationCatalogs = <String, Map<String, String>>{
         'desde la API...',
     'Rate limited ({statusCode})...':
         'Límite de solicitudes alcanzado ({statusCode})...',
+    'Read release notes after an update or open Changelog in '
+            'Settings.':
+        'Lee las notas de la versión tras una actualización o abre '
+        'el Historial de cambios en Ajustes.',
     'Read story marking is disabled.':
         'El marcado de historias leídas está desactivado.',
     'Regular': 'Normal',
@@ -2129,6 +2345,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Removed from Pins.': 'Eliminado de Fijados.',
     'Removed from favorites.': 'Eliminado de favoritos.',
     'Reorder {action}': 'Reordenar {action}',
+    'Replies and edits appear immediately after you submit '
+            'them.':
+        'Las respuestas y las modificaciones aparecen en cuanto '
+        'las envías.',
     'Reply': 'Responder',
     'Replying to {author}': 'Respondiendo a {author}',
     'Report issue': 'Informar de un problema',
@@ -2140,6 +2360,13 @@ translationCatalogs = <String, Map<String, String>>{
     'Restore Default Settings': 'Restablecer ajustes predeterminados',
     'Restore default settings?': '¿Restablecer los ajustes predeterminados?',
     'Restore default tabs?': '¿Restablecer las pestañas predeterminadas?',
+    'Restored missing story authors in web mode, pin and unpin '
+            'confirmations, and immediate download progress on the '
+            'home screen.':
+        'En el modo web vuelven a aparecer los autores de las '
+        'historias. Vuelves a recibir una confirmación al fijar o '
+        'desfijar elementos y el progreso de las descargas se '
+        'muestra de inmediato en la pantalla de inicio.',
     'Retry': 'Reintentar',
     'Rich Story Tile': 'Vista enriquecida de historias',
     'Right': 'Derecha',
@@ -2324,12 +2551,23 @@ translationCatalogs = <String, Map<String, String>>{
         'negro',
     'Unblock': 'Desbloquear',
     'Unblock this user?': '¿Desbloquear a este usuario?',
+    'Undo flags on stories and comments.':
+        'Retira tus denuncias de historias y comentarios.',
     'Unfavorite': 'Quitar de favoritos',
     'Unflag': 'Retirar denuncia',
     'Unpin': 'Desfijar',
+    'Updated Flutter to 3.50.4.':
+        'Se ha actualizado Flutter a la versión 3.50.4.',
     'Upvote': 'Votar a favor',
     'Upvoted': 'Voto a favor enviado',
     'Url': 'URL',
+    'Use Back and Forward to retrace your steps in a thread, '
+            'including Time Machine jumps. Position these buttons '
+            'separately from the skip buttons.':
+        'Usa Atrás y Adelante para volver a los puntos del hilo '
+        'que ya visitaste, incluidos los saltos con la Máquina del '
+        'tiempo. Puedes mover estos botones independientemente de '
+        'los de salto.',
     'Use Custom Tabs': 'Usar pestañas personalizadas',
     'Use Proxy': 'Usar proxy',
     'Use lazy fetching to fetch only the root level comments':
@@ -2341,6 +2579,11 @@ translationCatalogs = <String, Map<String, String>>{
     'View Parent': 'Ver comentario superior',
     'View Root': 'Ver raíz',
     'View all comments': 'Ver todos los comentarios',
+    'View dead comments when enabled in Hacki and your Hacker '
+            'News profile. Eligible accounts can vouch for them.':
+        'Activa la opción de mostrar comentarios inactivos en '
+        'Hacki y en tu perfil de Hacker News. Si tu cuenta cumple '
+        'los requisitos, también puedes avalarlos.',
     'View in browser': 'Ver en el navegador',
     'View in separate thread': 'Ver en un hilo aparte',
     'View profile': 'Ver perfil',
@@ -2392,8 +2635,6 @@ translationCatalogs = <String, Map<String, String>>{
         'Necesitas más de {karma} de karma para avalar.',
     'You need to log in first.': 'Primero debes iniciar sesión.',
     'You need to log in to vouch.': 'Debes iniciar sesión para avalar.',
-    'You stay signed in when you open Hacki offline.':
-        'Tu sesión sigue abierta aunque abras Hacki sin conexión.',
     'Your existing settings will be wiped out.':
         'Se borrarán tus ajustes actuales.',
     'Your favorite stories will show up here.\nThey will be '
@@ -2448,6 +2689,7 @@ translationCatalogs = <String, Map<String, String>>{
     'hidden': 'oculto',
     'highlight new comments since your last visit.':
         'Resalta los comentarios nuevos desde tu última visita.',
+    'iOS': 'iOS',
     'if disabled, tap on the top of comment tile to collapse.':
         'Si se desactiva, toca la parte superior de un comentario '
         'para contraerlo.',
@@ -2637,6 +2879,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Add it to your favorites.': 'Ajoutez-la à vos favoris.',
     'Add keyword': 'Ajouter un mot-clé',
     'Add to favorites': 'Ajouter aux favoris',
+    'Added': 'Nouveautés',
     'Added to Pins.': 'Ajouté aux éléments épinglés.',
     'Added to favorites.': 'Ajouté aux favoris.',
     'All': 'Toutes',
@@ -2663,7 +2906,20 @@ translationCatalogs = <String, Map<String, String>>{
     'Cat resting on a brown bag': 'Chat qui se repose sur un sac marron',
     'Cat sitting on a yellow bag in a cubby':
         'Chat assis sur un sac jaune dans un casier',
+    'Changed': 'Modifications',
     'Changelog': 'Historique des versions',
+    'Choose from 10 app languages. On Android and iOS 18 or '
+            'later, translate English comments on your device '
+            'automatically or on demand.':
+        'Choisissez l’une des 10 langues de l’application. Sur '
+        'Android et à partir d’iOS 18, traduisez les commentaires '
+        'rédigés en anglais directement sur votre appareil, '
+        'automatiquement ou à la demande.',
+    'Choose up to five home tabs from 17 Hacker News lists, '
+            'including Highlights, Best Comments and Hiring.':
+        'Choisissez jusqu’à cinq onglets d’accueil parmi 17 listes '
+        'de Hacker News, dont Sélection, Top commentaires et '
+        'Emplois.',
     'Clear': 'Effacer',
     'Clear Cache': 'Vider le cache',
     'Clear Favorites': 'Effacer les favoris',
@@ -2675,11 +2931,23 @@ translationCatalogs = <String, Map<String, String>>{
     'Combine Navigation Buttons': 'Regrouper les boutons de navigation',
     'Comment': 'Commentaire',
     'Comment flagged!': 'Commentaire signalé !',
+    'Comment jumps, search results and highlights stay on '
+            'target as you scroll. Sorting comments preserves '
+            'collapsed threads.':
+        'Les sauts, les résultats de recherche et le surlignage '
+        'restent associés aux bons commentaires pendant le '
+        'défilement. Les fils repliés le restent quand vous triez '
+        'les commentaires.',
     'Comment submitted! {face}': 'Commentaire envoyé ! {face}',
     'Comment unflagged!': 'Signalement du commentaire annulé !',
     'Comment updated! {face}': 'Commentaire mis à jour ! {face}',
     'Comment vouched!': 'Commentaire cautionné !',
     'Comments from new accounts': 'Commentaires de nouveaux comptes',
+    'Configure an HTTP proxy. An optional fallback server can '
+            'retry public requests when Hacker News limits traffic.':
+        'Configurez un proxy HTTP. Un serveur de secours '
+        'facultatif peut réessayer les requêtes publiques lorsque '
+        'Hacker News limite le trafic.',
     'Confirm': 'Confirmer',
     'Connections now go through {address}, except for web '
             "views, which can't use a proxy on this device.":
@@ -2699,6 +2967,11 @@ translationCatalogs = <String, Map<String, String>>{
     'Current front page submissions': 'Publications actuellement à la une',
     'Current tabs': 'Onglets actuels',
     'Customize item actions': 'Personnaliser les actions des éléments',
+    'Customize swipe actions and swap the left and right '
+            'sides. Preview, hide or reorder menu actions.':
+        'Personnalisez les actions de balayage et inversez les '
+        'côtés gauche et droit. Affichez un aperçu des actions du '
+        'menu, masquez-les ou réorganisez-les.',
     'Dark': 'Sombre',
     'Data source': 'Source des données',
     'Date Format': 'Format de date',
@@ -2762,6 +3035,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Exit offline mode?': 'Quitter le mode hors ligne ?',
     'Expand Tile for Longer Text':
         'Agrandir les publications pour les textes longs',
+    'Explore a photo and video tribute to Taro.':
+        'Découvrez un hommage à Taro en photos et en vidéo.',
     'Export Favorites': 'Exporter les favoris',
     'Eye Candy': 'Effets visuels',
     'FRONT': 'UNE',
@@ -2783,6 +3058,17 @@ translationCatalogs = <String, Map<String, String>>{
     'Fetching data...': 'Chargement des données…',
     'Filter Domains': 'Filtrer les domaines',
     'Filter Keywords': 'Filtrer les mots-clés',
+    'Filter stories by domain, including subdomains.':
+        'Filtrez les publications par domaine, sous-domaines '
+        'compris.',
+    'Fixed': 'Corrections',
+    'Fixed freezes and scrolling issues after posting a reply, '
+            'duplicate navigation history entries and home tab '
+            'reordering.':
+        'Les blocages et les problèmes de défilement après l’envoi '
+        'd’une réponse ont été corrigés, tout comme les doublons '
+        'dans l’historique de navigation et les erreurs de '
+        'réorganisation des onglets d’accueil.',
     'Flag': 'Signaler',
     'Flag this comment posted by {author}?':
         'Signaler ce commentaire publié par {author} ?',
@@ -2835,9 +3121,6 @@ translationCatalogs = <String, Map<String, String>>{
         '5 minutes lorsque l’application est au premier plan.',
     'Hacki turns {years} today!': 'Hacki fête ses {years} ans aujourd’hui !',
     'Haptic Feedback': 'Retour haptique',
-    'Hidden stories stay hidden when you refresh the feed.':
-        'Les articles masqués le restent quand vous actualisez le '
-        'fil.',
     'Hide Preview on Collapse': 'Masquer l’aperçu après repli',
     'Hide Read Stories': 'Masquer les publications lues',
     'Hide translation': 'Masquer la traduction',
@@ -2846,9 +3129,11 @@ translationCatalogs = <String, Map<String, String>>{
     'Highest-voted recent links': 'Liens récents ayant reçu le plus de votes',
     'Highlight New Comments': 'Surligner les nouveaux commentaires',
     'History': 'Historique',
-    'Home Screen widgets can now show several stories.':
-        'Les widgets de l’écran d’accueil peuvent désormais '
-        'afficher plusieurs articles.',
+    'Home Screen widgets match Hacki’s theme and show up to '
+            'three stories in a medium widget or six in a large one.':
+        'Les widgets de l’écran d’accueil reprennent le thème de '
+        'Hacki. Ils affichent jusqu’à trois publications au format '
+        'moyen et six au grand format.',
     'Host': 'Hôte',
     'How many stories do you want to download?':
         'Combien de publications voulez-vous télécharger ?',
@@ -2867,6 +3152,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Interesting': 'Intéressant',
     'It will take longer time.': 'Cela prendra plus de temps.',
     'Item Actions': 'Actions des éléments',
+    'Item Actions opens in a bottom sheet on tablets.':
+        'Sur tablette, le menu « Actions des éléments » s’ouvre '
+        'dans un volet en bas de l’écran.',
     'Item Menu Actions': 'Actions du menu des éléments',
     'LAUNCHES': 'LANCEMENTS',
     'LGTM': 'Compris',
@@ -2965,6 +3253,11 @@ translationCatalogs = <String, Map<String, String>>{
             'menu':
         'Ouvrez les liens Hacker News dans Hacki depuis le menu de '
         'partage du système',
+    'Opening Hacki offline no longer signs you out. Hidden '
+            'stories stay hidden after a refresh.':
+        'Votre session reste ouverte quand vous lancez Hacki hors '
+        'ligne. Les publications masquées le restent après '
+        'actualisation.',
     'POOL': 'REPÊCHAGE',
     'Particularly good comments from over the years':
         'Commentaires remarquables au fil des ans',
@@ -2974,6 +3267,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Pick up where you left off': 'Reprenez là où vous en étiez',
     'Pin': 'Épingler',
     'Pin a Thread': 'Épingler un fil',
+    'Pin comment threads and revisit your last 50 stories in '
+            'History.':
+        'Épinglez des fils de commentaires et retrouvez les 50 '
+        'dernières publications consultées dans l’historique.',
     'Pin to home screen': 'Épingler sur l’écran d’accueil',
     'Pinned Items on Hacker News': 'Éléments épinglés sur Hacker News',
     'Pins': 'Épinglés',
@@ -3006,6 +3303,10 @@ translationCatalogs = <String, Map<String, String>>{
         'depuis l’API…',
     'Rate limited ({statusCode})...':
         'Limite de requêtes atteinte ({statusCode})…',
+    'Read release notes after an update or open Changelog in '
+            'Settings.':
+        'Lisez les notes de version après une mise à jour ou '
+        'ouvrez l’historique des versions dans les paramètres.',
     'Read story marking is disabled.':
         'Le marquage des publications lues est désactivé.',
     'Regular': 'Normal',
@@ -3015,6 +3316,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Removed from Pins.': 'Retiré des éléments épinglés.',
     'Removed from favorites.': 'Retiré des favoris.',
     'Reorder {action}': 'Réordonner {action}',
+    'Replies and edits appear immediately after you submit '
+            'them.':
+        'Vos réponses et modifications apparaissent dès l’envoi.',
     'Reply': 'Répondre',
     'Replying to {author}': 'Réponse à {author}',
     'Report issue': 'Signaler un problème',
@@ -3027,6 +3331,14 @@ translationCatalogs = <String, Map<String, String>>{
     'Restore Default Settings': 'Rétablir les paramètres par défaut',
     'Restore default settings?': 'Rétablir les paramètres par défaut ?',
     'Restore default tabs?': 'Rétablir les onglets par défaut ?',
+    'Restored missing story authors in web mode, pin and unpin '
+            'confirmations, and immediate download progress on the '
+            'home screen.':
+        'Les auteurs des publications s’affichent à nouveau en '
+        'mode Web. Les confirmations d’épinglage et de '
+        'désépinglage sont de retour et la progression des '
+        'téléchargements s’affiche immédiatement sur l’écran '
+        'd’accueil.',
     'Retry': 'Réessayer',
     'Rich Story Tile': 'Affichage enrichi des publications',
     'Right': 'Droite',
@@ -3215,12 +3527,23 @@ translationCatalogs = <String, Map<String, String>>{
         'utiliser un fond noir',
     'Unblock': 'Débloquer',
     'Unblock this user?': 'Débloquer cet utilisateur ?',
+    'Undo flags on stories and comments.':
+        'Annulez vos signalements de publications et de '
+        'commentaires.',
     'Unfavorite': 'Retirer des favoris',
     'Unflag': 'Annuler le signalement',
     'Unpin': 'Désépingler',
+    'Updated Flutter to 3.50.4.': 'Flutter passe à la version 3.50.4.',
     'Upvote': 'Voter pour',
     'Upvoted': 'Vote pour envoyé',
     'Url': 'URL',
+    'Use Back and Forward to retrace your steps in a thread, '
+            'including Time Machine jumps. Position these buttons '
+            'separately from the skip buttons.':
+        'Utilisez les boutons Précédent et Suivant pour revenir '
+        'sur vos pas dans un fil, y compris après un saut avec la '
+        'Machine à remonter le temps. Déplacez-les indépendamment '
+        'des boutons de saut.',
     'Use Custom Tabs': 'Utiliser les onglets personnalisés',
     'Use Proxy': 'Utiliser un proxy',
     'Use lazy fetching to fetch only the root level comments':
@@ -3232,6 +3555,11 @@ translationCatalogs = <String, Map<String, String>>{
     'View Parent': 'Voir le parent',
     'View Root': 'Voir la racine',
     'View all comments': 'Voir tous les commentaires',
+    'View dead comments when enabled in Hacki and your Hacker '
+            'News profile. Eligible accounts can vouch for them.':
+        'Activez l’affichage des commentaires désactivés dans '
+        'Hacki et dans votre profil Hacker News. Si votre compte '
+        'le permet, vous pouvez aussi les cautionner.',
     'View in browser': 'Voir dans le navigateur',
     'View in separate thread': 'Voir dans un fil distinct',
     'View profile': 'Voir le profil',
@@ -3285,9 +3613,6 @@ translationCatalogs = <String, Map<String, String>>{
     'You need to log in first.': 'Vous devez d’abord vous connecter.',
     'You need to log in to vouch.':
         'Vous devez vous connecter pour cautionner.',
-    'You stay signed in when you open Hacki offline.':
-        'Votre session reste ouverte quand vous lancez Hacki hors '
-        'ligne.',
     'Your existing settings will be wiped out.':
         'Vos paramètres actuels seront effacés.',
     'Your favorite stories will show up here.\nThey will be '
@@ -3345,6 +3670,7 @@ translationCatalogs = <String, Map<String, String>>{
     'highlight new comments since your last visit.':
         'Surligner les nouveaux commentaires depuis votre dernière '
         'visite.',
+    'iOS': 'iOS',
     'if disabled, tap on the top of comment tile to collapse.':
         'Si désactivé, touchez le haut d’un commentaire pour le '
         'replier.',
@@ -3539,6 +3865,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Add it to your favorites.': 'इसे अपने पसंदीदा में जोड़ें।',
     'Add keyword': 'कीवर्ड जोड़ें',
     'Add to favorites': 'पसंदीदा में जोड़ें',
+    'Added': 'नई सुविधाएँ',
     'Added to Pins.': 'पिन में जोड़ा गया।',
     'Added to favorites.': 'पसंदीदा में जोड़ा गया।',
     'All': 'सभी',
@@ -3564,7 +3891,19 @@ translationCatalogs = <String, Map<String, String>>{
     'Cat resting on a brown bag': 'भूरे बैग पर आराम करती बिल्ली',
     'Cat sitting on a yellow bag in a cubby':
         'शेल्फ़ के एक खाने में पीले बैग पर बैठी बिल्ली',
+    'Changed': 'बदलाव',
     'Changelog': 'बदलावों की सूची',
+    'Choose from 10 app languages. On Android and iOS 18 or '
+            'later, translate English comments on your device '
+            'automatically or on demand.':
+        'ऐप के लिए 10 भाषाओं में से एक चुनें। Android और iOS 18 या '
+        'उसके बाद के संस्करणों पर अपने डिवाइस पर ही अंग्रेज़ी '
+        'टिप्पणियों का अनुवाद अपने आप या जब चाहें कराएँ।',
+    'Choose up to five home tabs from 17 Hacker News lists, '
+            'including Highlights, Best Comments and Hiring.':
+        'होम स्क्रीन के लिए Hacker News की 17 सूचियों में से '
+        'अधिकतम पाँच टैब चुनें। इनमें खास टिप्पणियाँ, शीर्ष '
+        'टिप्पणियाँ और नौकरियाँ शामिल हैं।',
     'Clear': 'साफ़ करें',
     'Clear Cache': 'कैश साफ़ करें',
     'Clear Favorites': 'पसंदीदा हटाएँ',
@@ -3575,11 +3914,23 @@ translationCatalogs = <String, Map<String, String>>{
     'Combine Navigation Buttons': 'नेविगेशन बटन एक साथ रखें',
     'Comment': 'टिप्पणी',
     'Comment flagged!': 'टिप्पणी की रिपोर्ट हो गई!',
+    'Comment jumps, search results and highlights stay on '
+            'target as you scroll. Sorting comments preserves '
+            'collapsed threads.':
+        'स्क्रॉल करते समय भी टिप्पणियों के बीच जाने पर सही जगह '
+        'खुलती है और खोज के नतीजे व हाइलाइट सही टिप्पणी पर बने '
+        'रहते हैं। टिप्पणियों का क्रम बदलने पर समेटी गई चर्चाएँ '
+        'समेटी रहती हैं।',
     'Comment submitted! {face}': 'टिप्पणी भेजी गई! {face}',
     'Comment unflagged!': 'टिप्पणी की रिपोर्ट वापस ले ली गई!',
     'Comment updated! {face}': 'टिप्पणी अपडेट हुई! {face}',
     'Comment vouched!': 'टिप्पणी का समर्थन हो गया!',
     'Comments from new accounts': 'नए खातों की टिप्पणियाँ',
+    'Configure an HTTP proxy. An optional fallback server can '
+            'retry public requests when Hacker News limits traffic.':
+        'HTTP प्रॉक्सी सेट करें। Hacker News की ट्रैफ़िक सीमा लागू '
+        'होने पर एक वैकल्पिक सर्वर सार्वजनिक अनुरोध दोबारा भेज '
+        'सकता है।',
     'Confirm': 'पुष्टि करें',
     'Connections now go through {address}, except for web '
             "views, which can't use a proxy on this device.":
@@ -3598,6 +3949,12 @@ translationCatalogs = <String, Map<String, String>>{
     'Current front page submissions': 'फ़िलहाल मुख्य पृष्ठ पर दिखने वाली पोस्ट',
     'Current tabs': 'मौजूदा टैब',
     'Customize item actions': 'पोस्ट की कार्रवाइयाँ बदलें',
+    'Customize swipe actions and swap the left and right '
+            'sides. Preview, hide or reorder menu actions.':
+        'स्वाइप की कार्रवाइयाँ अपनी पसंद के हिसाब से बदलें और बाएँ '
+        'व दाएँ स्वाइप की कार्रवाइयों की अदला-बदली करें। मेन्यू की '
+        'कार्रवाइयों का पूर्वावलोकन देखें, उन्हें छिपाएँ या उनका '
+        'क्रम बदलें।',
     'Dark': 'गहरी',
     'Data source': 'डेटा स्रोत',
     'Date Format': 'तारीख का प्रारूप',
@@ -3657,6 +4014,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Exit': 'बाहर निकलें',
     'Exit offline mode?': 'ऑफ़लाइन मोड से बाहर निकलें?',
     'Expand Tile for Longer Text': 'लंबे टेक्स्ट के लिए टाइल बढ़ाएँ',
+    'Explore a photo and video tribute to Taro.':
+        'तस्वीरों और वीडियो के ज़रिए Taro को दी गई श्रद्धांजलि '
+        'देखें।',
     'Export Favorites': 'पसंदीदा निर्यात करें',
     'Eye Candy': 'एनिमेशन',
     'FRONT': 'मुखपृष्ठ',
@@ -3678,6 +4038,16 @@ translationCatalogs = <String, Map<String, String>>{
     'Fetching data...': 'डेटा लोड हो रहा है…',
     'Filter Domains': 'डोमेन फ़िल्टर करें',
     'Filter Keywords': 'कीवर्ड फ़िल्टर करें',
+    'Filter stories by domain, including subdomains.':
+        'डोमेन और उसके सबडोमेन के आधार पर लेख फ़िल्टर करें।',
+    'Fixed': 'सुधार',
+    'Fixed freezes and scrolling issues after posting a reply, '
+            'duplicate navigation history entries and home tab '
+            'reordering.':
+        'जवाब पोस्ट करने के बाद ऐप के अटकने और स्क्रॉल करने की '
+        'दिक्कतें ठीक की गईं। नेविगेशन इतिहास में एक ही जगह दो बार '
+        'दिखने और होम टैब का क्रम बदलने से जुड़ी समस्याएँ भी ठीक '
+        'की गईं।',
     'Flag': 'रिपोर्ट करें',
     'Flag this comment posted by {author}?':
         '{author} की इस टिप्पणी की रिपोर्ट करें?',
@@ -3728,8 +4098,6 @@ translationCatalogs = <String, Map<String, String>>{
         'टिप्पणियों के नए जवाब ढूँढ़ता है।',
     'Hacki turns {years} today!': 'आज Hacki {years} साल का हो गया!',
     'Haptic Feedback': 'स्पर्श प्रतिक्रिया',
-    'Hidden stories stay hidden when you refresh the feed.':
-        'फ़ीड रीफ़्रेश करने पर भी छिपाई गई खबरें छिपी रहती हैं।',
     'Hide Preview on Collapse': 'समेटने पर पूर्वावलोकन छिपाएँ',
     'Hide Read Stories': 'पढ़े गए लेख छिपाएँ',
     'Hide translation': 'अनुवाद छिपाएँ',
@@ -3738,8 +4106,11 @@ translationCatalogs = <String, Map<String, String>>{
     'Highest-voted recent links': 'हाल के सबसे ज़्यादा वोट पाने वाले लिंक',
     'Highlight New Comments': 'नई टिप्पणियाँ हाइलाइट करें',
     'History': 'इतिहास',
-    'Home Screen widgets can now show several stories.':
-        'अब होम स्क्रीन के विजेट कई खबरें दिखा सकते हैं।',
+    'Home Screen widgets match Hacki’s theme and show up to '
+            'three stories in a medium widget or six in a large one.':
+        'होम स्क्रीन के विजेट अब Hacki की थीम से मेल खाते हैं। '
+        'मध्यम आकार के विजेट में अधिकतम तीन और बड़े विजेट में '
+        'अधिकतम छह लेख दिखते हैं।',
     'Host': 'होस्ट',
     'How many stories do you want to download?':
         'आप कितने लेख डाउनलोड करना चाहते हैं?',
@@ -3756,6 +4127,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Interesting': 'दिलचस्प',
     'It will take longer time.': 'इसमें अधिक समय लगेगा।',
     'Item Actions': 'पोस्ट की कार्रवाइयाँ',
+    'Item Actions opens in a bottom sheet on tablets.':
+        'टैबलेट पर ‘पोस्ट की कार्रवाइयाँ’ चुनने पर अब स्क्रीन के '
+        'नीचे एक पैनल खुलता है।',
     'Item Menu Actions': 'पोस्ट मेन्यू की कार्रवाइयाँ',
     'LAUNCHES': 'लॉन्च',
     'LGTM': 'अच्छा लगा',
@@ -3848,6 +4222,10 @@ translationCatalogs = <String, Map<String, String>>{
             'menu':
         'सिस्टम के साझा करें मेन्यू से Hacker News के लिंक Hacki '
         'में खोलें',
+    'Opening Hacki offline no longer signs you out. Hidden '
+            'stories stay hidden after a refresh.':
+        'ऑफ़लाइन Hacki खोलने पर अब आप लॉग आउट नहीं होते। रीफ़्रेश '
+        'करने के बाद भी छिपाए गए लेख छिपे रहते हैं।',
     'POOL': 'दूसरा मौका',
     'Particularly good comments from over the years':
         'बीते वर्षों की बेहतरीन टिप्पणियाँ',
@@ -3857,6 +4235,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Pick up where you left off': 'जहाँ छोड़ा था, वहीं से पढ़ें',
     'Pin': 'पिन करें',
     'Pin a Thread': 'चर्चा पिन करें',
+    'Pin comment threads and revisit your last 50 stories in '
+            'History.':
+        'टिप्पणियों की चर्चाएँ पिन करें और इतिहास में अपने देखे गए '
+        'आखिरी 50 लेख फिर से खोलें।',
     'Pin to home screen': 'होम स्क्रीन पर पिन करें',
     'Pinned Items on Hacker News': 'Hacker News पर पिन की गई पोस्ट',
     'Pins': 'पिन',
@@ -3887,6 +4269,10 @@ translationCatalogs = <String, Map<String, String>>{
         'अनुरोध सीमा पूरी हुई ({statusCode}), अब API से लोड किया '
         'जा रहा है…',
     'Rate limited ({statusCode})...': 'अनुरोध सीमा पूरी हुई ({statusCode})…',
+    'Read release notes after an update or open Changelog in '
+            'Settings.':
+        'अपडेट के बाद रिलीज़ नोट पढ़ें या सेटिंग्स में बदलावों की '
+        'सूची खोलें।',
     'Read story marking is disabled.': 'पढ़े गए लेखों को चिह्नित करना बंद है।',
     'Regular': 'सामान्य',
     'Remove': 'हटाएँ',
@@ -3895,6 +4281,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Removed from Pins.': 'पिन से हटाया गया।',
     'Removed from favorites.': 'पसंदीदा से हटाया गया।',
     'Reorder {action}': '{action} का क्रम बदलें',
+    'Replies and edits appear immediately after you submit '
+            'them.':
+        'जवाब और संपादन सबमिट करते ही दिखने लगते हैं।',
     'Reply': 'जवाब दें',
     'Replying to {author}': '{author} को जवाब',
     'Report issue': 'समस्या की रिपोर्ट करें',
@@ -3906,6 +4295,12 @@ translationCatalogs = <String, Map<String, String>>{
     'Restore Default Settings': 'डिफ़ॉल्ट सेटिंग्स बहाल करें',
     'Restore default settings?': 'डिफ़ॉल्ट सेटिंग्स बहाल करें?',
     'Restore default tabs?': 'डिफ़ॉल्ट टैब बहाल करें?',
+    'Restored missing story authors in web mode, pin and unpin '
+            'confirmations, and immediate download progress on the '
+            'home screen.':
+        'वेब मोड में लेखकों के नाम और पिन करने या पिन हटाने पर '
+        'पुष्टि संदेश फिर दिखने लगे हैं। डाउनलोड शुरू होते ही उसकी '
+        'प्रगति होम स्क्रीन पर दिखती है।',
     'Retry': 'फिर से कोशिश करें',
     'Rich Story Tile': 'विस्तृत लेख टाइल',
     'Right': 'दाएँ',
@@ -4086,12 +4481,23 @@ translationCatalogs = <String, Map<String, String>>{
         'तरह गहरा मोड चालू करें',
     'Unblock': 'अनब्लॉक करें',
     'Unblock this user?': 'इस उपयोगकर्ता को अनब्लॉक करें?',
+    'Undo flags on stories and comments.':
+        'लेखों और टिप्पणियों पर की गई रिपोर्ट वापस लें।',
     'Unfavorite': 'पसंदीदा से हटाएँ',
     'Unflag': 'रिपोर्ट वापस लें',
     'Unpin': 'पिन हटाएँ',
+    'Updated Flutter to 3.50.4.':
+        'Flutter को संस्करण 3.50.4 पर अपडेट किया गया है।',
     'Upvote': 'पक्ष में वोट दें',
     'Upvoted': 'पक्ष में वोट दिया',
     'Url': 'URL',
+    'Use Back and Forward to retrace your steps in a thread, '
+            'including Time Machine jumps. Position these buttons '
+            'separately from the skip buttons.':
+        'चर्चा में पहले देखी गई जगहों पर लौटने के लिए पीछे और आगे '
+        'के बटन इस्तेमाल करें। इनमें टाइम मशीन से देखी गई जगहें भी '
+        'शामिल हैं। इन बटनों को टिप्पणियों के बीच जाने वाले बटनों '
+        'से अलग रख सकते हैं।',
     'Use Custom Tabs': 'कस्टम टैब इस्तेमाल करें',
     'Use Proxy': 'प्रॉक्सी का उपयोग करें',
     'Use lazy fetching to fetch only the root level comments':
@@ -4103,6 +4509,11 @@ translationCatalogs = <String, Map<String, String>>{
     'View Parent': 'पिछली पोस्ट देखें',
     'View Root': 'मूल पोस्ट देखें',
     'View all comments': 'सभी टिप्पणियाँ देखें',
+    'View dead comments when enabled in Hacki and your Hacker '
+            'News profile. Eligible accounts can vouch for them.':
+        'Hacki और अपनी Hacker News प्रोफ़ाइल में विकल्प चालू करके '
+        'निष्क्रिय टिप्पणियाँ देखें। पात्र उपयोगकर्ता इन '
+        'टिप्पणियों का समर्थन कर सकते हैं।',
     'View in browser': 'ब्राउज़र में देखें',
     'View in separate thread': 'अलग चर्चा में देखें',
     'View profile': 'प्रोफ़ाइल देखें',
@@ -4156,8 +4567,6 @@ translationCatalogs = <String, Map<String, String>>{
         'चाहिए।',
     'You need to log in first.': 'पहले लॉग इन करें।',
     'You need to log in to vouch.': 'समर्थन करने के लिए आपको लॉग इन करना होगा।',
-    'You stay signed in when you open Hacki offline.':
-        'Hacki को ऑफ़लाइन खोलने पर भी आप साइन इन रहते हैं।',
     'Your existing settings will be wiped out.':
         'आपकी मौजूदा सेटिंग्स मिट जाएँगी।',
     'Your favorite stories will show up here.\nThey will be '
@@ -4209,6 +4618,7 @@ translationCatalogs = <String, Map<String, String>>{
     'hidden': 'छिपा हुआ',
     'highlight new comments since your last visit.':
         'पिछली बार आने के बाद की नई टिप्पणियाँ हाइलाइट करें।',
+    'iOS': 'iOS',
     'if disabled, tap on the top of comment tile to collapse.':
         'बंद होने पर टिप्पणी समेटने के लिए उसकी टाइल के ऊपर टैप '
         'करें।',
@@ -4389,6 +4799,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Add it to your favorites.': 'お気に入りに追加します。',
     'Add keyword': 'キーワードを追加',
     'Add to favorites': 'お気に入りに追加',
+    'Added': '新機能',
     'Added to Pins.': 'ピン留めに追加しました。',
     'Added to favorites.': 'お気に入りに追加しました。',
     'All': 'すべて',
@@ -4411,7 +4822,17 @@ translationCatalogs = <String, Map<String, String>>{
     'Cat lying belly up on a black backpack': '黒いリュックの上で仰向けに寝転ぶ猫',
     'Cat resting on a brown bag': '茶色いバッグの上でくつろぐ猫',
     'Cat sitting on a yellow bag in a cubby': '棚の中の黄色いバッグの上に座る猫',
+    'Changed': '変更点',
     'Changelog': '変更履歴',
+    'Choose from 10 app languages. On Android and iOS 18 or '
+            'later, translate English comments on your device '
+            'automatically or on demand.':
+        'アプリの表示言語を 10 言語から選べます。Android と iOS 18 '
+        '以降では、英語のコメントを端末上で自動または手動で翻訳できます。',
+    'Choose up to five home tabs from 17 Hacker News lists, '
+            'including Highlights, Best Comments and Hiring.':
+        '「注目コメント」「人気コメント」「求人」など、Hacker News の 17 種類のリストから最大 5 '
+        'つをホームのタブに設定できます。',
     'Clear': 'クリア',
     'Clear Cache': 'キャッシュを削除',
     'Clear Favorites': 'お気に入りをすべて削除',
@@ -4422,11 +4843,19 @@ translationCatalogs = <String, Map<String, String>>{
     'Combine Navigation Buttons': 'ナビゲーションボタンをまとめる',
     'Comment': 'コメント',
     'Comment flagged!': 'コメントを通報しました！',
+    'Comment jumps, search results and highlights stay on '
+            'target as you scroll. Sorting comments preserves '
+            'collapsed threads.':
+        'スクロールしてもコメントの移動先や検索結果、ハイライトの位置がずれなくなりました。コメントを並べ替えてもスレッドの折りたたみ状態が維持されます。',
     'Comment submitted! {face}': 'コメントを投稿しました！{face}',
     'Comment unflagged!': 'コメントの通報を取り消しました！',
     'Comment updated! {face}': 'コメントを更新しました！{face}',
     'Comment vouched!': 'コメントを保証しました！',
     'Comments from new accounts': '新規アカウントからのコメント',
+    'Configure an HTTP proxy. An optional fallback server can '
+            'retry public requests when Hacker News limits traffic.':
+        'HTTP プロキシを設定できます。Hacker News '
+        'でアクセスが制限された場合は、オプションの代替サーバーを使って公開情報の取得を再試行できます。',
     'Confirm': '確認',
     'Connections now go through {address}, except for web '
             "views, which can't use a proxy on this device.":
@@ -4442,6 +4871,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Current front page submissions': '現在トップページに掲載されている投稿',
     'Current tabs': '現在のタブ',
     'Customize item actions': '項目の操作をカスタマイズ',
+    'Customize swipe actions and swap the left and right '
+            'sides. Preview, hide or reorder menu actions.':
+        'スワイプ操作をカスタマイズして、左右の機能を入れ替えられます。メニューの操作項目をプレビューしたり、非表示にしたり、並べ替えたりすることもできます。',
     'Dark': 'ダーク',
     'Data source': 'データソース',
     'Date Format': '日付の形式',
@@ -4496,6 +4928,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Exit': '解除',
     'Exit offline mode?': 'オフラインモードを解除しますか？',
     'Expand Tile for Longer Text': '長文用にタイルを拡大',
+    'Explore a photo and video tribute to Taro.': 'Taro を偲ぶ写真と動画を追加しました。',
     'Export Favorites': 'お気に入りをエクスポート',
     'Eye Candy': '視覚効果',
     'FRONT': '過去のトップ',
@@ -4516,6 +4949,13 @@ translationCatalogs = <String, Map<String, String>>{
     'Fetching data...': 'データを取得中…',
     'Filter Domains': 'ドメインフィルター',
     'Filter Keywords': 'キーワードフィルター',
+    'Filter stories by domain, including subdomains.':
+        'サブドメインも含め、ドメインごとに記事をフィルタリングできます。',
+    'Fixed': '修正点',
+    'Fixed freezes and scrolling issues after posting a reply, '
+            'duplicate navigation history entries and home tab '
+            'reordering.':
+        '返信後に画面が固まる問題やスクロールの不具合、移動履歴の重複、ホームのタブの並べ替えに関する不具合を修正しました。',
     'Flag': '通報',
     'Flag this comment posted by {author}?': '{author} のこのコメントを通報しますか？',
     'Flag this comment?': 'このコメントを通報しますか？',
@@ -4558,8 +4998,6 @@ translationCatalogs = <String, Map<String, String>>{
         'アプリが前面で動作している間、Hacki は直近 15 件のコメントや記事への新しい返信を 5 分ごとに確認します。',
     'Hacki turns {years} today!': 'Hacki は今日で {years} 周年です！',
     'Haptic Feedback': '触覚フィードバック',
-    'Hidden stories stay hidden when you refresh the feed.':
-        'フィードを更新しても、非表示にした記事は再表示されません。',
     'Hide Preview on Collapse': '折りたたみ時にプレビューを非表示',
     'Hide Read Stories': '既読の記事を非表示',
     'Hide translation': '翻訳を非表示',
@@ -4567,8 +5005,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Highest-voted recent links': '最近のリンクのうち得票数が最も多いもの',
     'Highlight New Comments': '新しいコメントを強調表示',
     'History': '履歴',
-    'Home Screen widgets can now show several stories.':
-        'ホーム画面のウィジェットで複数の記事を表示できるようになりました。',
+    'Home Screen widgets match Hacki’s theme and show up to '
+            'three stories in a medium widget or six in a large one.':
+        'ホーム画面のウィジェットに Hacki のテーマが反映されます。中サイズでは最大 3 件、大サイズでは最大 6 '
+        '件の記事を表示できます。',
     'Host': 'ホスト',
     'How many stories do you want to download?': '何件の記事をダウンロードしますか？',
     'How would you rate Hacki so far?': 'これまで使ってみて、Hacki をどう評価しますか？',
@@ -4584,6 +5024,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Interesting': 'なるほど',
     'It will take longer time.': 'さらに時間がかかります。',
     'Item Actions': '項目の操作',
+    'Item Actions opens in a bottom sheet on tablets.':
+        'タブレットでは「項目の操作」が画面下部から開きます。',
     'Item Menu Actions': '項目メニューの操作',
     'LAUNCHES': 'ローンチ',
     'LGTM': 'いいですね',
@@ -4669,6 +5111,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Open any Hacker News links in Hacki via the system share '
             'menu':
         'システムの共有メニューから Hacker News のリンクを Hacki で開けます',
+    'Opening Hacki offline no longer signs you out. Hidden '
+            'stories stay hidden after a refresh.':
+        'オフラインで Hacki '
+        'を開いてもログイン状態が維持されます。非表示にした記事が更新後に再び表示される問題も修正しました。',
     'POOL': '再注目',
     'Particularly good comments from over the years': 'これまでに寄せられた特に優れたコメント',
     'Password': 'パスワード',
@@ -4677,6 +5123,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Pick up where you left off': '前回の続きから読む',
     'Pin': 'ピン留め',
     'Pin a Thread': 'スレッドをピン留め',
+    'Pin comment threads and revisit your last 50 stories in '
+            'History.':
+        'コメントのスレッドをピン留めできます。「履歴」から最近読んだ記事 50 件を読み返せます。',
     'Pin to home screen': 'ホーム画面にピン留め',
     'Pinned Items on Hacker News': 'Hacker News のピン留め項目',
     'Pins': 'ピン留め',
@@ -4704,6 +5153,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Rate limited ({statusCode}), fetching from API instead...':
         'リクエスト頻度が制限されました（{statusCode}）。代わりに API から取得中…',
     'Rate limited ({statusCode})...': 'リクエスト頻度が制限されました（{statusCode}）…',
+    'Read release notes after an update or open Changelog in '
+            'Settings.':
+        'アップデート後にリリースノートを読めます。「設定」から「変更履歴」を開くこともできます。',
     'Read story marking is disabled.': '既読記事のマーキングは無効です。',
     'Regular': '標準',
     'Remove': '削除',
@@ -4712,6 +5164,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Removed from Pins.': 'ピン留めを解除しました。',
     'Removed from favorites.': 'お気に入りから削除しました。',
     'Reorder {action}': '{action}を並べ替え',
+    'Replies and edits appear immediately after you submit '
+            'them.':
+        '返信や編集の内容が送信後すぐに表示されます。',
     'Reply': '返信',
     'Replying to {author}': '{author} に返信中',
     'Report issue': '不具合を報告',
@@ -4723,6 +5178,11 @@ translationCatalogs = <String, Map<String, String>>{
     'Restore Default Settings': '既定の設定に戻す',
     'Restore default settings?': '既定の設定に戻しますか？',
     'Restore default tabs?': 'タブを初期設定に戻しますか？',
+    'Restored missing story authors in web mode, pin and unpin '
+            'confirmations, and immediate download progress on the '
+            'home screen.':
+        'Web '
+        'モードで記事の投稿者が表示されるようになりました。ピン留めや解除の確認メッセージも再び表示され、ホーム画面ではダウンロードの進捗がすぐにわかります。',
     'Retry': '再試行',
     'Rich Story Tile': 'リッチな記事タイル',
     'Right': '右',
@@ -4873,12 +5333,18 @@ translationCatalogs = <String, Map<String, String>>{
         '設定で完全なダークモードを有効にすると背景を黒にできます',
     'Unblock': 'ブロックを解除',
     'Unblock this user?': 'このユーザーのブロックを解除しますか？',
+    'Undo flags on stories and comments.': '記事やコメントの通報を取り消せます。',
     'Unfavorite': 'お気に入りから削除',
     'Unflag': '通報を取り消す',
     'Unpin': 'ピン留めを解除',
+    'Updated Flutter to 3.50.4.': 'Flutter を 3.50.4 に更新しました。',
     'Upvote': '高評価',
     'Upvoted': '高評価済み',
     'Url': 'URL',
+    'Use Back and Forward to retrace your steps in a thread, '
+            'including Time Machine jumps. Position these buttons '
+            'separately from the skip buttons.':
+        '「戻る」「進む」で、タイムマシンでの移動も含め、スレッド内の閲覧位置をたどれます。これらのボタンは移動ボタンとは別に配置できます。',
     'Use Custom Tabs': 'カスタムタブを使用',
     'Use Proxy': 'プロキシを使用',
     'Use lazy fetching to fetch only the root level comments':
@@ -4889,6 +5355,10 @@ translationCatalogs = <String, Map<String, String>>{
     'View Parent': '親を表示',
     'View Root': 'ルートを表示',
     'View all comments': 'コメントをすべて表示',
+    'View dead comments when enabled in Hacki and your Hacker '
+            'News profile. Eligible accounts can vouch for them.':
+        'Hacki と Hacker News '
+        'のプロフィールの両方で設定を有効にすると、無効なコメントを表示できます。条件を満たすアカウントでは、そのコメントを保証することもできます。',
     'View in browser': 'ブラウザで表示',
     'View in separate thread': '別のスレッドで表示',
     'View profile': 'プロフィールを表示',
@@ -4934,8 +5404,6 @@ translationCatalogs = <String, Map<String, String>>{
         '保証するには {karma} を超えるカルマが必要です。',
     'You need to log in first.': '先にログインしてください。',
     'You need to log in to vouch.': '保証するにはログインが必要です。',
-    'You stay signed in when you open Hacki offline.':
-        'オフラインで Hacki を開いてもログイン状態が維持されます。',
     'Your existing settings will be wiped out.': '現在の設定は消去されます。',
     'Your favorite stories will show up here.\nThey will be '
             'synced to your Hacker News account if you are logged in.':
@@ -4982,6 +5450,7 @@ translationCatalogs = <String, Map<String, String>>{
     'hidden': '非表示',
     'highlight new comments since your last visit.':
         '前回の閲覧以降に投稿された新しいコメントを強調表示します。',
+    'iOS': 'iOS',
     'if disabled, tap on the top of comment tile to collapse.':
         '無効にすると、コメントタイルの上部をタップした場合にのみ折りたたみます。',
     'just now': 'たった今',
@@ -5137,6 +5606,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Add it to your favorites.': '즐겨찾기에 추가합니다.',
     'Add keyword': '키워드 추가',
     'Add to favorites': '즐겨찾기에 추가',
+    'Added': '새 기능',
     'Added to Pins.': '고정 목록에 추가했습니다.',
     'Added to favorites.': '즐겨찾기에 추가했습니다.',
     'All': '모두',
@@ -5159,7 +5629,17 @@ translationCatalogs = <String, Map<String, String>>{
     'Cat lying belly up on a black backpack': '검은 배낭 위에 배를 드러내고 누운 고양이',
     'Cat resting on a brown bag': '갈색 가방 위에서 쉬는 고양이',
     'Cat sitting on a yellow bag in a cubby': '수납장 안의 노란 가방 위에 앉아 있는 고양이',
+    'Changed': '변경 사항',
     'Changelog': '변경 기록',
+    'Choose from 10 app languages. On Android and iOS 18 or '
+            'later, translate English comments on your device '
+            'automatically or on demand.':
+        '앱 언어를 10개 언어 중에서 선택하세요. Android와 iOS 18 이상에서는 기기에서 직접 영어 '
+        '댓글을 자동으로 번역하거나 원할 때만 번역할 수 있습니다.',
+    'Choose up to five home tabs from 17 Hacker News lists, '
+            'including Highlights, Best Comments and Hiring.':
+        '주목할 댓글, 인기 댓글, 채용 등 Hacker News 목록 17개 중 최대 다섯 개를 골라 홈 '
+        '탭으로 설정하세요.',
     'Clear': '지우기',
     'Clear Cache': '캐시 지우기',
     'Clear Favorites': '즐겨찾기 비우기',
@@ -5170,11 +5650,20 @@ translationCatalogs = <String, Map<String, String>>{
     'Combine Navigation Buttons': '탐색 버튼 합치기',
     'Comment': '댓글',
     'Comment flagged!': '댓글을 신고했습니다!',
+    'Comment jumps, search results and highlights stay on '
+            'target as you scroll. Sorting comments preserves '
+            'collapsed threads.':
+        '스크롤해도 댓글 이동과 검색 결과가 올바른 댓글을 가리키며 강조 표시가 어긋나지 않습니다. 댓글 정렬 '
+        '순서를 바꿔도 접은 스레드는 그대로 유지됩니다.',
     'Comment submitted! {face}': '댓글을 등록했습니다! {face}',
     'Comment unflagged!': '댓글 신고를 취소했습니다!',
     'Comment updated! {face}': '댓글을 수정했습니다! {face}',
     'Comment vouched!': '댓글을 보증했습니다!',
     'Comments from new accounts': '신규 회원이 남긴 댓글',
+    'Configure an HTTP proxy. An optional fallback server can '
+            'retry public requests when Hacker News limits traffic.':
+        'HTTP 프록시를 설정하세요. 선택 사항인 보조 서버를 사용하면 Hacker News에서 트래픽을 '
+        '제한할 때 공개 요청을 다시 시도할 수 있습니다.',
     'Confirm': '확인',
     'Connections now go through {address}, except for web '
             "views, which can't use a proxy on this device.":
@@ -5191,6 +5680,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Current front page submissions': '현재 첫 페이지에 올라온 글',
     'Current tabs': '현재 탭',
     'Customize item actions': '항목 동작 맞춤 설정',
+    'Customize swipe actions and swap the left and right '
+            'sides. Preview, hide or reorder menu actions.':
+        '스와이프 동작을 맞춤 설정하고 왼쪽과 오른쪽 동작을 서로 바꾸세요. 메뉴 동작을 미리 보거나 숨기고 '
+        '순서를 변경할 수 있습니다.',
     'Dark': '다크',
     'Data source': '데이터 소스',
     'Date Format': '날짜 형식',
@@ -5245,6 +5738,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Exit': '종료',
     'Exit offline mode?': '오프라인 모드를 종료할까요?',
     'Expand Tile for Longer Text': '긴 텍스트를 위해 타일 확장',
+    'Explore a photo and video tribute to Taro.': '사진과 동영상으로 Taro를 추억해 보세요.',
     'Export Favorites': '즐겨찾기 내보내기',
     'Eye Candy': '화려한 효과',
     'FRONT': '지난 인기글',
@@ -5265,6 +5759,14 @@ translationCatalogs = <String, Map<String, String>>{
     'Fetching data...': '데이터를 불러오는 중...',
     'Filter Domains': '도메인 필터',
     'Filter Keywords': '키워드 필터',
+    'Filter stories by domain, including subdomains.':
+        '하위 도메인을 포함해 도메인별로 게시글을 필터링하세요.',
+    'Fixed': '수정 사항',
+    'Fixed freezes and scrolling issues after posting a reply, '
+            'duplicate navigation history entries and home tab '
+            'reordering.':
+        '답글을 게시한 후 앱이 멈추거나 스크롤이 제대로 되지 않는 문제, 탐색 기록이 중복되는 문제, 홈 탭의 '
+        '순서를 변경할 때 발생하는 문제를 수정했습니다.',
     'Flag': '신고',
     'Flag this comment posted by {author}?': '{author} 님이 작성한 이 댓글을 신고할까요?',
     'Flag this comment?': '이 댓글을 신고할까요?',
@@ -5308,8 +5810,6 @@ translationCatalogs = <String, Map<String, String>>{
         '앱이 화면에 표시되는 동안 5분마다 최근 게시글 또는 댓글 15개에 새 답글이 있는지 확인합니다.',
     'Hacki turns {years} today!': '오늘 Hacki가 {years}살이 되었습니다!',
     'Haptic Feedback': '햅틱 피드백',
-    'Hidden stories stay hidden when you refresh the feed.':
-        '피드를 새로 고쳐도 숨긴 글은 다시 나타나지 않습니다.',
     'Hide Preview on Collapse': '접힌 댓글 미리 보기 숨기기',
     'Hide Read Stories': '읽은 게시글 숨기기',
     'Hide translation': '번역 숨기기',
@@ -5317,8 +5817,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Highest-voted recent links': '최근 가장 많은 추천을 받은 링크',
     'Highlight New Comments': '새 댓글 강조',
     'History': '기록',
-    'Home Screen widgets can now show several stories.':
-        '이제 홈 화면 위젯에서 여러 글을 볼 수 있습니다.',
+    'Home Screen widgets match Hacki’s theme and show up to '
+            'three stories in a medium widget or six in a large one.':
+        '홈 화면 위젯에 Hacki 테마가 적용됩니다. 중간 크기 위젯에는 게시글이 최대 세 개, 큰 위젯에는 '
+        '최대 여섯 개 표시됩니다.',
     'Host': '호스트',
     'How many stories do you want to download?': '게시글을 몇 개 다운로드할까요?',
     'How would you rate Hacki so far?': '지금까지 Hacki를 사용해 보니 어떠셨나요?',
@@ -5334,6 +5836,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Interesting': '흥미롭네요',
     'It will take longer time.': '시간이 더 걸립니다.',
     'Item Actions': '항목 동작',
+    'Item Actions opens in a bottom sheet on tablets.':
+        '태블릿에서 항목 동작을 열면 화면 아래에 패널이 나타납니다.',
     'Item Menu Actions': '항목 메뉴 동작',
     'LAUNCHES': '출시',
     'LGTM': '알겠습니다',
@@ -5419,6 +5923,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Open any Hacker News links in Hacki via the system share '
             'menu':
         '시스템 공유 메뉴를 통해 Hacker News 링크를 Hacki에서 여세요',
+    'Opening Hacki offline no longer signs you out. Hidden '
+            'stories stay hidden after a refresh.':
+        '오프라인에서 Hacki를 열어도 로그인이 유지됩니다. 숨긴 게시글은 새로고침 후에도 계속 숨겨집니다.',
     'POOL': '재조명',
     'Particularly good comments from over the years': '지난 여러 해 동안의 명댓글 모음',
     'Password': '비밀번호',
@@ -5427,6 +5934,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Pick up where you left off': '읽던 곳에서 계속하기',
     'Pin': '고정',
     'Pin a Thread': '스레드 고정',
+    'Pin comment threads and revisit your last 50 stories in '
+            'History.':
+        '댓글 스레드를 고정하고 기록에서 최근에 본 게시글 50개를 다시 열어 보세요.',
     'Pin to home screen': '홈 화면에 고정',
     'Pinned Items on Hacker News': 'Hacker News의 고정 항목',
     'Pins': '고정 목록',
@@ -5454,6 +5964,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Rate limited ({statusCode}), fetching from API instead...':
         '요청이 제한되었습니다 ({statusCode}). 대신 API에서 불러오는 중...',
     'Rate limited ({statusCode})...': '요청이 제한되었습니다 ({statusCode})...',
+    'Read release notes after an update or open Changelog in '
+            'Settings.':
+        '업데이트 후 출시 노트를 읽거나 설정에서 변경 기록을 열어 보세요.',
     'Read story marking is disabled.': '읽은 게시글 표시가 꺼져 있습니다.',
     'Regular': '보통',
     'Remove': '삭제',
@@ -5462,6 +5975,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Removed from Pins.': '고정 목록에서 삭제했습니다.',
     'Removed from favorites.': '즐겨찾기에서 삭제했습니다.',
     'Reorder {action}': '{action} 순서 변경',
+    'Replies and edits appear immediately after you submit '
+            'them.':
+        '답글과 수정 내용이 제출 즉시 표시됩니다.',
     'Reply': '답글',
     'Replying to {author}': '{author} 님에게 답글 작성 중',
     'Report issue': '문제 신고',
@@ -5473,6 +5989,11 @@ translationCatalogs = <String, Map<String, String>>{
     'Restore Default Settings': '기본 설정 복원',
     'Restore default settings?': '기본 설정을 복원할까요?',
     'Restore default tabs?': '기본 탭으로 복원할까요?',
+    'Restored missing story authors in web mode, pin and unpin '
+            'confirmations, and immediate download progress on the '
+            'home screen.':
+        '웹 모드에서 누락된 게시글 작성자와 고정 및 고정 해제 확인 메시지가 다시 표시됩니다. 홈 화면에 '
+        '다운로드 진행 상황도 즉시 표시됩니다.',
     'Retry': '다시 시도',
     'Rich Story Tile': '확장 게시글 타일',
     'Right': '오른쪽',
@@ -5631,12 +6152,19 @@ translationCatalogs = <String, Map<String, String>>{
         '설정에서 완전한 다크 모드를 켜면 검은색 배경을 사용할 수 있습니다',
     'Unblock': '차단 해제',
     'Unblock this user?': '이 사용자의 차단을 해제할까요?',
+    'Undo flags on stories and comments.': '게시글과 댓글에 대한 신고를 취소할 수 있습니다.',
     'Unfavorite': '즐겨찾기 해제',
     'Unflag': '신고 취소',
     'Unpin': '고정 해제',
+    'Updated Flutter to 3.50.4.': 'Flutter를 3.50.4 버전으로 업데이트했습니다.',
     'Upvote': '추천',
     'Upvoted': '추천함',
     'Url': 'URL',
+    'Use Back and Forward to retrace your steps in a thread, '
+            'including Time Machine jumps. Position these buttons '
+            'separately from the skip buttons.':
+        '뒤로 및 앞으로 버튼으로 타임머신을 통해 이동한 곳을 포함해 스레드에서 방문한 위치를 다시 찾아가세요. '
+        '이 버튼들은 댓글 이동 버튼과 별도로 배치할 수 있습니다.',
     'Use Custom Tabs': '맞춤 탭 사용',
     'Use Proxy': '프록시 사용',
     'Use lazy fetching to fetch only the root level comments':
@@ -5647,6 +6175,10 @@ translationCatalogs = <String, Map<String, String>>{
     'View Parent': '상위 댓글 보기',
     'View Root': '최상위 보기',
     'View all comments': '모든 댓글 보기',
+    'View dead comments when enabled in Hacki and your Hacker '
+            'News profile. Eligible accounts can vouch for them.':
+        'Hacki와 Hacker News 프로필에서 비활성 댓글 표시를 켜면 비활성 댓글을 볼 수 있습니다. '
+        '요건을 충족한 사용자는 해당 댓글을 보증할 수 있습니다.',
     'View in browser': '브라우저에서 보기',
     'View in separate thread': '별도 스레드에서 보기',
     'View profile': '프로필 보기',
@@ -5693,8 +6225,6 @@ translationCatalogs = <String, Map<String, String>>{
         '보증하려면 카르마가 {karma}보다 많아야 합니다.',
     'You need to log in first.': '먼저 로그인해 주세요.',
     'You need to log in to vouch.': '보증하려면 로그인해야 합니다.',
-    'You stay signed in when you open Hacki offline.':
-        '오프라인에서 Hacki를 열어도 로그인 상태가 유지됩니다.',
     'Your existing settings will be wiped out.': '현재 설정이 모두 초기화됩니다.',
     'Your favorite stories will show up here.\nThey will be '
             'synced to your Hacker News account if you are logged in.':
@@ -5741,6 +6271,7 @@ translationCatalogs = <String, Map<String, String>>{
     'hidden': '숨김',
     'highlight new comments since your last visit.':
         '마지막 방문 이후 작성된 새 댓글을 강조합니다.',
+    'iOS': 'iOS',
     'if disabled, tap on the top of comment tile to collapse.':
         '끄면 댓글 타일 상단을 탭해야 댓글이 접힙니다.',
     'just now': '방금',
@@ -5897,6 +6428,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Add it to your favorites.': 'Adicione aos seus favoritos.',
     'Add keyword': 'Adicionar palavra-chave',
     'Add to favorites': 'Adicionar aos favoritos',
+    'Added': 'Novidades',
     'Added to Pins.': 'Adicionado aos itens fixados.',
     'Added to favorites.': 'Adicionado aos favoritos.',
     'All': 'Todas',
@@ -5923,7 +6455,19 @@ translationCatalogs = <String, Map<String, String>>{
     'Cat resting on a brown bag': 'Gato descansando em uma bolsa marrom',
     'Cat sitting on a yellow bag in a cubby':
         'Gato sentado em uma bolsa amarela em um nicho da estante',
+    'Changed': 'Alterações',
     'Changelog': 'Histórico de alterações',
+    'Choose from 10 app languages. On Android and iOS 18 or '
+            'later, translate English comments on your device '
+            'automatically or on demand.':
+        'Escolha entre 10 idiomas para o app. No Android e no iOS '
+        '18 ou posterior, traduza comentários em inglês no próprio '
+        'dispositivo, automaticamente ou quando quiser.',
+    'Choose up to five home tabs from 17 Hacker News lists, '
+            'including Highlights, Best Comments and Hiring.':
+        'Escolha até cinco abas para a tela inicial entre 17 '
+        'listas do Hacker News, incluindo Destaques, Melhores '
+        'comentários e Vagas.',
     'Clear': 'Limpar',
     'Clear Cache': 'Limpar cache',
     'Clear Favorites': 'Limpar favoritos',
@@ -5935,11 +6479,23 @@ translationCatalogs = <String, Map<String, String>>{
     'Combine Navigation Buttons': 'Combinar botões de navegação',
     'Comment': 'Comentário',
     'Comment flagged!': 'Comentário denunciado!',
+    'Comment jumps, search results and highlights stay on '
+            'target as you scroll. Sorting comments preserves '
+            'collapsed threads.':
+        'Ao rolar a tela, os saltos entre comentários, os '
+        'resultados de busca e os destaques continuam apontando '
+        'para os comentários certos. As discussões recolhidas '
+        'permanecem assim ao reordenar os comentários.',
     'Comment submitted! {face}': 'Comentário enviado! {face}',
     'Comment unflagged!': 'Denúncia do comentário retirada!',
     'Comment updated! {face}': 'Comentário atualizado! {face}',
     'Comment vouched!': 'Comentário endossado!',
     'Comments from new accounts': 'Comentários de contas novas',
+    'Configure an HTTP proxy. An optional fallback server can '
+            'retry public requests when Hacker News limits traffic.':
+        'Configure um proxy HTTP. Um servidor alternativo opcional '
+        'pode repetir solicitações públicas quando o Hacker News '
+        'limita o tráfego.',
     'Confirm': 'Confirmar',
     'Connections now go through {address}, except for web '
             "views, which can't use a proxy on this device.":
@@ -5959,6 +6515,11 @@ translationCatalogs = <String, Map<String, String>>{
     'Current front page submissions': 'Publicações atuais da página inicial',
     'Current tabs': 'Abas atuais',
     'Customize item actions': 'Personalizar ações dos itens',
+    'Customize swipe actions and swap the left and right '
+            'sides. Preview, hide or reorder menu actions.':
+        'Personalize as ações ao deslizar e troque os lados '
+        'esquerdo e direito. Visualize, oculte ou reordene as '
+        'ações do menu.',
     'Dark': 'Escuro',
     'Data source': 'Fonte de dados',
     'Date Format': 'Formato de data',
@@ -6021,6 +6582,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Exit': 'Sair',
     'Exit offline mode?': 'Sair do modo offline?',
     'Expand Tile for Longer Text': 'Expandir cartão para textos longos',
+    'Explore a photo and video tribute to Taro.':
+        'Veja a homenagem a Taro em fotos e vídeos.',
     'Export Favorites': 'Exportar favoritos',
     'Eye Candy': 'Efeitos visuais',
     'FRONT': 'CAPA',
@@ -6043,6 +6606,15 @@ translationCatalogs = <String, Map<String, String>>{
     'Fetching data...': 'Carregando dados...',
     'Filter Domains': 'Filtrar domínios',
     'Filter Keywords': 'Filtrar palavras-chave',
+    'Filter stories by domain, including subdomains.':
+        'Filtre publicações por domínio, incluindo subdomínios.',
+    'Fixed': 'Correções',
+    'Fixed freezes and scrolling issues after posting a reply, '
+            'duplicate navigation history entries and home tab '
+            'reordering.':
+        'Foram corrigidos travamentos e problemas de rolagem após '
+        'o envio de respostas, entradas duplicadas no histórico de '
+        'navegação e falhas ao reordenar as abas da tela inicial.',
     'Flag': 'Denunciar',
     'Flag this comment posted by {author}?':
         'Denunciar este comentário de {author}?',
@@ -6095,8 +6667,6 @@ translationCatalogs = <String, Map<String, String>>{
         'aplicativo está em primeiro plano.',
     'Hacki turns {years} today!': 'O Hacki faz {years} anos hoje!',
     'Haptic Feedback': 'Resposta tátil',
-    'Hidden stories stay hidden when you refresh the feed.':
-        'As notícias ocultas continuam ocultas ao atualizar o feed.',
     'Hide Preview on Collapse': 'Ocultar prévia ao recolher',
     'Hide Read Stories': 'Ocultar publicações lidas',
     'Hide translation': 'Ocultar tradução',
@@ -6104,9 +6674,11 @@ translationCatalogs = <String, Map<String, String>>{
     'Highest-voted recent links': 'Links recentes mais votados',
     'Highlight New Comments': 'Destacar novos comentários',
     'History': 'Histórico',
-    'Home Screen widgets can now show several stories.':
-        'Os widgets da tela de início agora podem mostrar várias '
-        'notícias.',
+    'Home Screen widgets match Hacki’s theme and show up to '
+            'three stories in a medium widget or six in a large one.':
+        'Os widgets da Tela de Início seguem o tema do Hacki e '
+        'mostram até três publicações no tamanho médio ou seis no '
+        'grande.',
     'Host': 'Servidor',
     'How many stories do you want to download?':
         'Quantas publicações você deseja baixar?',
@@ -6124,6 +6696,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Interesting': 'Interessante',
     'It will take longer time.': 'Isso levará mais tempo.',
     'Item Actions': 'Ações dos itens',
+    'Item Actions opens in a bottom sheet on tablets.':
+        'Nos tablets, Ações dos itens abre em um painel na parte '
+        'inferior da tela.',
     'Item Menu Actions': 'Ações do menu dos itens',
     'LAUNCHES': 'LANÇAMENTOS',
     'LGTM': 'Tudo certo',
@@ -6219,6 +6794,11 @@ translationCatalogs = <String, Map<String, String>>{
             'menu':
         'Abra links do Hacker News no Hacki pelo menu de '
         'compartilhamento do sistema',
+    'Opening Hacki offline no longer signs you out. Hidden '
+            'stories stay hidden after a refresh.':
+        'Abrir o Hacki sem conexão não encerra mais sua sessão. As '
+        'publicações ocultas continuam ocultas após atualizar a '
+        'lista.',
     'POOL': 'REPESCAGEM',
     'Particularly good comments from over the years':
         'Comentários que se destacaram ao longo dos anos',
@@ -6228,6 +6808,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Pick up where you left off': 'Continue de onde parou',
     'Pin': 'Fixar',
     'Pin a Thread': 'Fixar uma discussão',
+    'Pin comment threads and revisit your last 50 stories in '
+            'History.':
+        'Fixe discussões e reveja as últimas 50 publicações que '
+        'você visitou no Histórico.',
     'Pin to home screen': 'Fixar na tela inicial',
     'Pinned Items on Hacker News': 'Itens fixados do Hacker News',
     'Pins': 'Itens fixados',
@@ -6259,6 +6843,10 @@ translationCatalogs = <String, Map<String, String>>{
         'API...',
     'Rate limited ({statusCode})...':
         'Limite de acesso atingido ({statusCode})...',
+    'Read release notes after an update or open Changelog in '
+            'Settings.':
+        'Leia as notas de versão após uma atualização ou abra o '
+        'Histórico de alterações nas Configurações.',
     'Read story marking is disabled.':
         'A marcação de publicações lidas está desativada.',
     'Regular': 'Normal',
@@ -6268,6 +6856,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Removed from Pins.': 'Removido dos itens fixados.',
     'Removed from favorites.': 'Removido dos favoritos.',
     'Reorder {action}': 'Reordenar {action}',
+    'Replies and edits appear immediately after you submit '
+            'them.':
+        'As respostas e edições aparecem assim que você as envia.',
     'Reply': 'Responder',
     'Replying to {author}': 'Respondendo a {author}',
     'Report issue': 'Relatar problema',
@@ -6279,6 +6870,13 @@ translationCatalogs = <String, Map<String, String>>{
     'Restore Default Settings': 'Restaurar configurações padrão',
     'Restore default settings?': 'Restaurar configurações padrão?',
     'Restore default tabs?': 'Restaurar as abas padrão?',
+    'Restored missing story authors in web mode, pin and unpin '
+            'confirmations, and immediate download progress on the '
+            'home screen.':
+        'Os nomes dos autores voltaram a aparecer no modo web, '
+        'assim como as confirmações ao fixar e desafixar itens. A '
+        'tela inicial voltou a mostrar o progresso dos downloads '
+        'assim que começam.',
     'Retry': 'Tentar novamente',
     'Rich Story Tile': 'Cartão detalhado de publicação',
     'Right': 'Direita',
@@ -6467,12 +7065,23 @@ translationCatalogs = <String, Map<String, String>>{
         'um fundo preto',
     'Unblock': 'Desbloquear',
     'Unblock this user?': 'Desbloquear este usuário?',
+    'Undo flags on stories and comments.':
+        'Retire denúncias de publicações e comentários.',
     'Unfavorite': 'Remover dos favoritos',
     'Unflag': 'Retirar denúncia',
     'Unpin': 'Desafixar',
+    'Updated Flutter to 3.50.4.':
+        'O Flutter foi atualizado para a versão 3.50.4.',
     'Upvote': 'Votar a favor',
     'Upvoted': 'Voto a favor enviado',
     'Url': 'URL',
+    'Use Back and Forward to retrace your steps in a thread, '
+            'including Time Machine jumps. Position these buttons '
+            'separately from the skip buttons.':
+        'Use Voltar e Avançar para refazer seu caminho em uma '
+        'discussão, inclusive os saltos da Máquina do tempo. '
+        'Posicione esses botões separadamente dos botões de '
+        'navegação entre comentários.',
     'Use Custom Tabs': 'Usar abas personalizadas',
     'Use Proxy': 'Usar proxy',
     'Use lazy fetching to fetch only the root level comments':
@@ -6484,6 +7093,11 @@ translationCatalogs = <String, Map<String, String>>{
     'View Parent': 'Ver comentário pai',
     'View Root': 'Ver início',
     'View all comments': 'Ver todos os comentários',
+    'View dead comments when enabled in Hacki and your Hacker '
+            'News profile. Eligible accounts can vouch for them.':
+        'Veja comentários removidos ao ativar essa opção no Hacki '
+        'e no seu perfil do Hacker News. Quem atende aos '
+        'requisitos pode endossar esses comentários.',
     'View in browser': 'Ver no navegador',
     'View in separate thread': 'Ver em discussão separada',
     'View profile': 'Ver perfil',
@@ -6537,9 +7151,6 @@ translationCatalogs = <String, Map<String, String>>{
         'Você precisa de mais de {karma} de karma para endossar.',
     'You need to log in first.': 'Você precisa entrar na sua conta primeiro.',
     'You need to log in to vouch.': 'Você precisa entrar para endossar.',
-    'You stay signed in when you open Hacki offline.':
-        'Sua sessão permanece ativa quando você abre o Hacki sem '
-        'conexão.',
     'Your existing settings will be wiped out.':
         'Suas configurações atuais serão apagadas.',
     'Your favorite stories will show up here.\nThey will be '
@@ -6596,6 +7207,7 @@ translationCatalogs = <String, Map<String, String>>{
     'hidden': 'oculto',
     'highlight new comments since your last visit.':
         'destacar comentários novos desde sua última visita.',
+    'iOS': 'iOS',
     'if disabled, tap on the top of comment tile to collapse.':
         'se desativado, toque na parte superior do cartão do '
         'comentário para recolher.',
@@ -6782,6 +7394,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Add it to your favorites.': '将其添加到收藏。',
     'Add keyword': '添加关键词',
     'Add to favorites': '添加到收藏',
+    'Added': '新增',
     'Added to Pins.': '已添加到置顶。',
     'Added to favorites.': '已添加到收藏。',
     'All': '全部',
@@ -6803,7 +7416,16 @@ translationCatalogs = <String, Map<String, String>>{
     'Cat lying belly up on a black backpack': '仰躺在黑色双肩包上的猫',
     'Cat resting on a brown bag': '趴在棕色包包上休息的猫',
     'Cat sitting on a yellow bag in a cubby': '坐在柜格里黄色包包上的猫',
+    'Changed': '变更',
     'Changelog': '更新日志',
+    'Choose from 10 app languages. On Android and iOS 18 or '
+            'later, translate English comments on your device '
+            'automatically or on demand.':
+        '应用界面支持 10 种语言。在 Android 和 iOS 18 及更高版本上，可在设备上自动或按需翻译英文评论。',
+    'Choose up to five home tabs from 17 Hacker News lists, '
+            'including Highlights, Best Comments and Hiring.':
+        '可从 17 个 Hacker News 列表中选择最多 5 '
+        '个作为首页标签页，包括“精彩评论”“热门评论”和“招聘”。',
     'Clear': '清除',
     'Clear Cache': '清除缓存',
     'Clear Favorites': '清空收藏',
@@ -6813,11 +7435,18 @@ translationCatalogs = <String, Map<String, String>>{
     'Combine Navigation Buttons': '合并导航按钮',
     'Comment': '评论',
     'Comment flagged!': '评论已举报！',
+    'Comment jumps, search results and highlights stay on '
+            'target as you scroll. Sorting comments preserves '
+            'collapsed threads.':
+        '滚动时，评论跳转、搜索结果和高亮显示都能准确定位。更改评论排序后，已折叠的讨论串仍保持折叠。',
     'Comment submitted! {face}': '评论已提交！{face}',
     'Comment unflagged!': '已撤销对评论的举报！',
     'Comment updated! {face}': '评论已更新！{face}',
     'Comment vouched!': '已为评论担保！',
     'Comments from new accounts': '新用户的评论',
+    'Configure an HTTP proxy. An optional fallback server can '
+            'retry public requests when Hacker News limits traffic.':
+        '可配置 HTTP 代理。当 Hacker News 限流时，可通过可选的备用服务器重试对公开内容的请求。',
     'Confirm': '确认',
     'Connections now go through {address}, except for web '
             "views, which can't use a proxy on this device.":
@@ -6832,6 +7461,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Current front page submissions': '当前首页上的投稿',
     'Current tabs': '当前标签页',
     'Customize item actions': '自定义条目操作',
+    'Customize swipe actions and swap the left and right '
+            'sides. Preview, hide or reorder menu actions.':
+        '可自定义滑动操作，互换左滑和右滑的功能。还可预览、隐藏菜单操作或调整其顺序。',
     'Dark': '深色',
     'Data source': '数据来源',
     'Date Format': '日期格式',
@@ -6884,6 +7516,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Exit': '退出',
     'Exit offline mode?': '退出离线模式？',
     'Expand Tile for Longer Text': '扩展卡片以显示更多文字',
+    'Explore a photo and video tribute to Taro.': '通过照片和视频，一起怀念 Taro。',
     'Export Favorites': '导出收藏',
     'Eye Candy': '视觉特效',
     'FRONT': '往日头条',
@@ -6903,6 +7536,12 @@ translationCatalogs = <String, Map<String, String>>{
     'Fetching data...': '正在获取数据……',
     'Filter Domains': '过滤域名',
     'Filter Keywords': '过滤关键词',
+    'Filter stories by domain, including subdomains.': '可按域名过滤文章，子域名也在过滤范围内。',
+    'Fixed': '修复',
+    'Fixed freezes and scrolling issues after posting a reply, '
+            'duplicate navigation history entries and home tab '
+            'reordering.':
+        '修复了发布回复后卡死或滚动异常、导航历史记录重复以及首页标签页排序异常的问题。',
     'Flag': '举报',
     'Flag this comment posted by {author}?': '举报 {author} 发布的此评论？',
     'Flag this comment?': '举报此评论？',
@@ -6945,8 +7584,6 @@ translationCatalogs = <String, Map<String, String>>{
         'Hacki 在前台运行时，每 5 分钟检查一次最近 15 条评论或文章是否收到新回复。',
     'Hacki turns {years} today!': 'Hacki 今天 {years} 岁了！',
     'Haptic Feedback': '触觉反馈',
-    'Hidden stories stay hidden when you refresh the feed.':
-        '刷新信息流后，已隐藏的文章不会再次出现。',
     'Hide Preview on Collapse': '折叠时隐藏预览',
     'Hide Read Stories': '隐藏已读文章',
     'Hide translation': '隐藏翻译',
@@ -6954,7 +7591,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Highest-voted recent links': '近期得票最多的链接',
     'Highlight New Comments': '突出显示新评论',
     'History': '历史记录',
-    'Home Screen widgets can now show several stories.': '主屏幕小组件现在可以显示多篇文章。',
+    'Home Screen widgets match Hacki’s theme and show up to '
+            'three stories in a medium widget or six in a large one.':
+        '主屏幕小组件会跟随 Hacki 的主题。中号小组件最多显示 3 篇文章，大号小组件最多显示 6 篇。',
     'Host': '主机',
     'How many stories do you want to download?': '你想下载多少篇文章？',
     'How would you rate Hacki so far?': '目前你会给 Hacki 打几分？',
@@ -6969,6 +7608,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Interesting': '有意思',
     'It will take longer time.': '这将花费更长时间。',
     'Item Actions': '条目操作',
+    'Item Actions opens in a bottom sheet on tablets.':
+        '在平板电脑上，“条目操作”会从屏幕底部弹出。',
     'Item Menu Actions': '条目菜单操作',
     'LAUNCHES': '发布',
     'LGTM': '看起来不错',
@@ -7049,6 +7690,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Open any Hacker News links in Hacki via the system share '
             'menu':
         '通过系统分享菜单，可在 Hacki 中打开任何 Hacker News 链接',
+    'Opening Hacki offline no longer signs you out. Hidden '
+            'stories stay hidden after a refresh.':
+        '离线打开 Hacki 时会保持登录状态。刷新后，已隐藏的文章仍会保持隐藏。',
     'POOL': '二次推荐',
     'Particularly good comments from over the years': '历年来的精彩评论',
     'Password': '密码',
@@ -7057,6 +7701,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Pick up where you left off': '继续上次阅读',
     'Pin': '置顶',
     'Pin a Thread': '置顶讨论串',
+    'Pin comment threads and revisit your last 50 stories in '
+            'History.':
+        '可置顶评论讨论串，并在“历史记录”中重读最近浏览的 50 篇文章。',
     'Pin to home screen': '置顶到首页',
     'Pinned Items on Hacker News': 'Hacker News 上的置顶条目',
     'Pins': '置顶',
@@ -7084,6 +7731,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Rate limited ({statusCode}), fetching from API instead...':
         '请求频率受限（{statusCode}），改用 API 获取……',
     'Rate limited ({statusCode})...': '请求频率受限（{statusCode}）……',
+    'Read release notes after an update or open Changelog in '
+            'Settings.':
+        '更新后可阅读版本说明，也可在“设置”中打开“更新日志”。',
     'Read story marking is disabled.': '已关闭已读文章标记。',
     'Regular': '标准',
     'Remove': '移除',
@@ -7092,6 +7742,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Removed from Pins.': '已从置顶中移除。',
     'Removed from favorites.': '已取消收藏。',
     'Reorder {action}': '调整{action}的顺序',
+    'Replies and edits appear immediately after you submit '
+            'them.':
+        '提交回复或编辑后，内容立即显示。',
     'Reply': '回复',
     'Replying to {author}': '正在回复 {author}',
     'Report issue': '报告问题',
@@ -7103,6 +7756,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Restore Default Settings': '恢复默认设置',
     'Restore default settings?': '恢复默认设置？',
     'Restore default tabs?': '恢复默认标签页？',
+    'Restored missing story authors in web mode, pin and unpin '
+            'confirmations, and immediate download progress on the '
+            'home screen.':
+        '网页模式下会正常显示文章作者。置顶或取消置顶时会再次显示确认提示，首页也会立即显示下载进度。',
     'Retry': '重试',
     'Rich Story Tile': '丰富文章卡片',
     'Right': '右侧',
@@ -7246,12 +7903,18 @@ translationCatalogs = <String, Map<String, String>>{
         '在设置中开启纯黑深色模式可使用黑色背景',
     'Unblock': '取消屏蔽',
     'Unblock this user?': '取消屏蔽此用户？',
+    'Undo flags on stories and comments.': '可撤销对文章和评论的举报。',
     'Unfavorite': '取消收藏',
     'Unflag': '撤销举报',
     'Unpin': '取消置顶',
+    'Updated Flutter to 3.50.4.': 'Flutter 已更新至 3.50.4。',
     'Upvote': '赞同',
     'Upvoted': '已赞同',
     'Url': '网址',
+    'Use Back and Forward to retrace your steps in a thread, '
+            'including Time Machine jumps. Position these buttons '
+            'separately from the skip buttons.':
+        '使用“后退”和“前进”可在讨论串中回到之前浏览过的位置，包括通过“时光机”跳转的位置。这两个按钮可与跳转按钮分开放置。',
     'Use Custom Tabs': '使用自定义标签页',
     'Use Proxy': '使用代理',
     'Use lazy fetching to fetch only the root level comments': '使用按需加载可只获取根评论',
@@ -7261,6 +7924,10 @@ translationCatalogs = <String, Map<String, String>>{
     'View Parent': '查看上级',
     'View Root': '查看根节点',
     'View all comments': '查看所有评论',
+    'View dead comments when enabled in Hacki and your Hacker '
+            'News profile. Eligible accounts can vouch for them.':
+        '在 Hacki 和 Hacker News '
+        '个人资料中均开启相关设置后，即可查看已失效的评论。符合条件的账号还可为这些评论担保。',
     'View in browser': '在浏览器中查看',
     'View in separate thread': '在单独的讨论串中查看',
     'View profile': '查看个人资料',
@@ -7304,7 +7971,6 @@ translationCatalogs = <String, Map<String, String>>{
     'You need more than {karma} karma to vouch.': '你需要超过 {karma} 点业力才能担保。',
     'You need to log in first.': '请先登录。',
     'You need to log in to vouch.': '需要登录才能担保。',
-    'You stay signed in when you open Hacki offline.': '离线打开 Hacki 时也能保持登录状态。',
     'Your existing settings will be wiped out.': '现有设置将被清除。',
     'Your favorite stories will show up here.\nThey will be '
             'synced to your Hacker News account if you are logged in.':
@@ -7347,6 +8013,7 @@ translationCatalogs = <String, Map<String, String>>{
     'grey out stories you have read.': '将你已阅读的文章显示为灰色。',
     'hidden': '已隐藏',
     'highlight new comments since your last visit.': '突出显示自上次访问以来的新评论。',
+    'iOS': 'iOS',
     'if disabled, tap on the top of comment tile to collapse.':
         '关闭后，点击评论卡片顶部才能折叠。',
     'just now': '刚刚',
@@ -7499,6 +8166,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Add it to your favorites.': '將它加入收藏。',
     'Add keyword': '新增關鍵字',
     'Add to favorites': '加入收藏',
+    'Added': '新增',
     'Added to Pins.': '已加入釘選項目。',
     'Added to favorites.': '已加入收藏。',
     'All': '全部',
@@ -7520,7 +8188,16 @@ translationCatalogs = <String, Map<String, String>>{
     'Cat lying belly up on a black backpack': '仰躺在黑色後背包上的貓',
     'Cat resting on a brown bag': '趴在棕色包包上休息的貓',
     'Cat sitting on a yellow bag in a cubby': '坐在櫃子裡黃色包包上的貓',
+    'Changed': '變更',
     'Changelog': '更新紀錄',
+    'Choose from 10 app languages. On Android and iOS 18 or '
+            'later, translate English comments on your device '
+            'automatically or on demand.':
+        'App 介面支援 10 種語言。在 Android 和 iOS 18 以上版本，可在裝置上自動或視需要翻譯英文留言。',
+    'Choose up to five home tabs from 17 Hacker News lists, '
+            'including Highlights, Best Comments and Hiring.':
+        '可從 17 個 Hacker News 清單中選擇最多 5 '
+        '個作為首頁分頁，包括「精彩留言」、「熱門留言」和「徵才」。',
     'Clear': '清除',
     'Clear Cache': '清除快取',
     'Clear Favorites': '清空收藏',
@@ -7530,11 +8207,18 @@ translationCatalogs = <String, Map<String, String>>{
     'Combine Navigation Buttons': '合併導覽按鈕',
     'Comment': '留言',
     'Comment flagged!': '留言已檢舉！',
+    'Comment jumps, search results and highlights stay on '
+            'target as you scroll. Sorting comments preserves '
+            'collapsed threads.':
+        '捲動時，留言跳轉、搜尋結果和醒目標示都能準確定位。變更留言排序後，已收合的討論串仍會保持收合。',
     'Comment submitted! {face}': '留言已送出！{face}',
     'Comment unflagged!': '已撤銷對留言的檢舉！',
     'Comment updated! {face}': '留言已更新！{face}',
     'Comment vouched!': '已為留言擔保！',
     'Comments from new accounts': '新使用者的留言',
+    'Configure an HTTP proxy. An optional fallback server can '
+            'retry public requests when Hacker News limits traffic.':
+        '可設定 HTTP 代理伺服器。當 Hacker News 限制流量時，可選擇透過備援伺服器重試對公開內容的請求。',
     'Confirm': '確認',
     'Connections now go through {address}, except for web '
             "views, which can't use a proxy on this device.":
@@ -7549,6 +8233,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Current front page submissions': '目前首頁上的投稿',
     'Current tabs': '目前的分頁',
     'Customize item actions': '自訂項目操作',
+    'Customize swipe actions and swap the left and right '
+            'sides. Preview, hide or reorder menu actions.':
+        '可自訂滑動操作，對調左右滑動的功能。也能預覽、隱藏選單操作或調整其順序。',
     'Dark': '深色',
     'Data source': '資料來源',
     'Date Format': '日期格式',
@@ -7601,6 +8288,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Exit': '離開',
     'Exit offline mode?': '要結束離線模式嗎？',
     'Expand Tile for Longer Text': '加高卡片以顯示更多文字',
+    'Explore a photo and video tribute to Taro.': '透過照片與影片，一起懷念 Taro。',
     'Export Favorites': '匯出收藏',
     'Eye Candy': '視覺特效',
     'FRONT': '往日頭條',
@@ -7620,6 +8308,12 @@ translationCatalogs = <String, Map<String, String>>{
     'Fetching data...': '正在取得資料……',
     'Filter Domains': '過濾網域',
     'Filter Keywords': '過濾關鍵字',
+    'Filter stories by domain, including subdomains.': '可依網域過濾文章，子網域也包含在內。',
+    'Fixed': '修正',
+    'Fixed freezes and scrolling issues after posting a reply, '
+            'duplicate navigation history entries and home tab '
+            'reordering.':
+        '修正發布回覆後畫面凍結或捲動異常、導覽紀錄重複，以及首頁分頁排序異常的問題。',
     'Flag': '檢舉',
     'Flag this comment posted by {author}?': '要檢舉 {author} 發表的這則留言嗎？',
     'Flag this comment?': '要檢舉這則留言嗎？',
@@ -7662,8 +8356,6 @@ translationCatalogs = <String, Map<String, String>>{
         'Hacki 在前景執行時，每 5 分鐘會檢查你最近發表的 15 則留言或文章是否有新回覆。',
     'Hacki turns {years} today!': 'Hacki 今天 {years} 歲了！',
     'Haptic Feedback': '觸覺回饋',
-    'Hidden stories stay hidden when you refresh the feed.':
-        '重新整理動態消息後，已隱藏的文章不會再次出現。',
     'Hide Preview on Collapse': '收合時隱藏預覽',
     'Hide Read Stories': '隱藏已讀文章',
     'Hide translation': '隱藏翻譯',
@@ -7671,7 +8363,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Highest-voted recent links': '近期得票最多的連結',
     'Highlight New Comments': '醒目標示新留言',
     'History': '歷史紀錄',
-    'Home Screen widgets can now show several stories.': '主畫面小工具現在可以顯示多篇文章。',
+    'Home Screen widgets match Hacki’s theme and show up to '
+            'three stories in a medium widget or six in a large one.':
+        '主畫面小工具會套用 Hacki 的佈景主題。中型小工具最多顯示 3 篇文章，大型小工具最多顯示 6 篇。',
     'Host': '主機',
     'How many stories do you want to download?': '你想下載多少篇文章？',
     'How would you rate Hacki so far?': '目前你會給 Hacki 打幾分？',
@@ -7686,6 +8380,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Interesting': '有意思',
     'It will take longer time.': '這將花費更長時間。',
     'Item Actions': '項目操作',
+    'Item Actions opens in a bottom sheet on tablets.':
+        '在平板電腦上，「項目操作」會從畫面底部彈出。',
     'Item Menu Actions': '項目選單操作',
     'LAUNCHES': '發表',
     'LGTM': '看起來不錯',
@@ -7766,6 +8462,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Open any Hacker News links in Hacki via the system share '
             'menu':
         '透過系統分享選單，可在 Hacki 中開啟任何 Hacker News 連結',
+    'Opening Hacki offline no longer signs you out. Hidden '
+            'stories stay hidden after a refresh.':
+        '離線開啟 Hacki 時會保持登入狀態。重新整理後，已隱藏的文章仍會保持隱藏。',
     'POOL': '再次推薦',
     'Particularly good comments from over the years': '歷年來的精彩留言',
     'Password': '密碼',
@@ -7774,6 +8473,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Pick up where you left off': '繼續上次閱讀',
     'Pin': '釘選',
     'Pin a Thread': '釘選討論串',
+    'Pin comment threads and revisit your last 50 stories in '
+            'History.':
+        '可釘選留言討論串，並在「歷史紀錄」中重讀最近瀏覽的 50 篇文章。',
     'Pin to home screen': '釘選至首頁',
     'Pinned Items on Hacker News': 'Hacker News 上的釘選項目',
     'Pins': '釘選',
@@ -7801,6 +8503,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Rate limited ({statusCode}), fetching from API instead...':
         '請求頻率受限（{statusCode}），改用 API 取得……',
     'Rate limited ({statusCode})...': '請求頻率受限（{statusCode}）……',
+    'Read release notes after an update or open Changelog in '
+            'Settings.':
+        '更新後可閱讀版本說明，也可在「設定」中開啟「更新紀錄」。',
     'Read story marking is disabled.': '已關閉已讀文章標記。',
     'Regular': '標準',
     'Remove': '移除',
@@ -7809,6 +8514,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Removed from Pins.': '已從釘選項目中移除。',
     'Removed from favorites.': '已取消收藏。',
     'Reorder {action}': '調整{action}的順序',
+    'Replies and edits appear immediately after you submit '
+            'them.':
+        '送出回覆或編輯後，內容會立即顯示。',
     'Reply': '回覆',
     'Replying to {author}': '正在回覆 {author}',
     'Report issue': '報告問題',
@@ -7820,6 +8528,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Restore Default Settings': '還原預設設定',
     'Restore default settings?': '還原預設設定？',
     'Restore default tabs?': '還原預設分頁？',
+    'Restored missing story authors in web mode, pin and unpin '
+            'confirmations, and immediate download progress on the '
+            'home screen.':
+        '網頁模式下會正常顯示文章作者。釘選或取消釘選時會再次顯示確認提示，首頁也會立即顯示下載進度。',
     'Retry': '重試',
     'Rich Story Tile': '圖文文章卡片',
     'Right': '右側',
@@ -7963,12 +8675,18 @@ translationCatalogs = <String, Map<String, String>>{
         '在設定中開啟純黑深色模式可使用黑色背景',
     'Unblock': '解除封鎖',
     'Unblock this user?': '要解除封鎖這位使用者嗎？',
+    'Undo flags on stories and comments.': '可撤銷對文章和留言的檢舉。',
     'Unfavorite': '取消收藏',
     'Unflag': '撤銷檢舉',
     'Unpin': '取消釘選',
+    'Updated Flutter to 3.50.4.': 'Flutter 已更新至 3.50.4。',
     'Upvote': '贊成',
     'Upvoted': '已贊成',
     'Url': '網址',
+    'Use Back and Forward to retrace your steps in a thread, '
+            'including Time Machine jumps. Position these buttons '
+            'separately from the skip buttons.':
+        '使用「後退」和「前進」可在討論串中回到先前瀏覽過的位置，包括透過「時光機」跳轉的位置。這兩個按鈕可與跳轉按鈕分開放置。',
     'Use Custom Tabs': '使用自訂分頁',
     'Use Proxy': '使用代理伺服器',
     'Use lazy fetching to fetch only the root level comments': '使用按需載入可只取得頂層留言',
@@ -7978,6 +8696,10 @@ translationCatalogs = <String, Map<String, String>>{
     'View Parent': '檢視上層',
     'View Root': '檢視最上層',
     'View all comments': '檢視所有留言',
+    'View dead comments when enabled in Hacki and your Hacker '
+            'News profile. Eligible accounts can vouch for them.':
+        '在 Hacki 和 Hacker News '
+        '個人檔案中都開啟相關設定後，即可查看已失效的留言。符合資格的帳號也能為這些留言擔保。',
     'View in browser': '在瀏覽器中檢視',
     'View in separate thread': '在獨立討論串中檢視',
     'View profile': '檢視個人資料',
@@ -8022,7 +8744,6 @@ translationCatalogs = <String, Map<String, String>>{
     'You need more than {karma} karma to vouch.': '你需要超過 {karma} 點 karma 才能擔保。',
     'You need to log in first.': '請先登入。',
     'You need to log in to vouch.': '需要登入才能擔保。',
-    'You stay signed in when you open Hacki offline.': '離線開啟 Hacki 時也能保持登入狀態。',
     'Your existing settings will be wiped out.': '現有設定將被清除。',
     'Your favorite stories will show up here.\nThey will be '
             'synced to your Hacker News account if you are logged in.':
@@ -8065,6 +8786,7 @@ translationCatalogs = <String, Map<String, String>>{
     'grey out stories you have read.': '將你已閱讀的文章顯示為灰色。',
     'hidden': '已隱藏',
     'highlight new comments since your last visit.': '醒目標示自上次瀏覽後新增的留言。',
+    'iOS': 'iOS',
     'if disabled, tap on the top of comment tile to collapse.':
         '關閉後，點選留言卡片頂部才能收合。',
     'just now': '剛剛',

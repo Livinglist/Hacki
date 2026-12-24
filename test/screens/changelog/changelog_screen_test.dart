@@ -39,6 +39,26 @@ void main() {
     expect(entries.length, greaterThanOrEqualTo(144));
   });
 
+  test('translation preserves Markdown and keeps widget notes on iOS', () {
+    final ChangelogEntry entry = ChangelogEntry.fromJson(<String, dynamic>{
+      'tag': 'v7.1.0',
+      'publishedAt': null,
+      'notes': '## Added\n\n- Saved stories',
+      'iosNotes': '## iOS\n\n- Widgets',
+    });
+    String render({required bool includeIos}) => <String>[
+      for (final (:String prefix, :String text) in entry.noteLines(
+        includeIos: includeIos,
+      ))
+        '$prefix${text.toUpperCase()}',
+    ].join('\n');
+    expect(render(includeIos: false), '## ADDED\n\n- SAVED STORIES');
+    expect(
+      render(includeIos: true),
+      '## ADDED\n\n- SAVED STORIES\n\n## IOS\n\n- WIDGETS',
+    );
+  });
+
   testWidgets('shows dates, Markdown and empty notes in publication order', (
     WidgetTester tester,
   ) async {

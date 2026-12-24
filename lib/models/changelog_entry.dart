@@ -12,6 +12,7 @@ class ChangelogEntry {
       iosNotes = (json['iosNotes'] as String?)?.trim();
 
   static const String assetPath = 'assets/changelog.json';
+  static final RegExp _marker = RegExp('^(?:#{1,6}|[-*]) ');
 
   final String tag;
   final DateTime? publishedAt;
@@ -20,10 +21,17 @@ class ChangelogEntry {
 
   String get version => tag.startsWith('v') ? tag.substring(1) : tag;
 
-  /// Unreleased highlights are translated one paragraph at a time.
-  Iterable<String> highlights({required bool includeIos}) sync* {
-    if (includeIos && iosNotes != null) yield iosNotes!;
-    yield* notes.split('\n\n').where((String text) => text.isNotEmpty);
+  /// Keeps Markdown headings and bullet markers out of translation keys.
+  Iterable<({String prefix, String text})> noteLines({
+    required bool includeIos,
+  }) sync* {
+    final String markdown = includeIos && iosNotes != null
+        ? '$notes\n\n$iosNotes'
+        : notes;
+    for (final String line in const LineSplitter().convert(markdown)) {
+      final String prefix = _marker.stringMatch(line) ?? '';
+      yield (prefix: prefix, text: line.substring(prefix.length));
+    }
   }
 
   static List<ChangelogEntry> parse(String source) {

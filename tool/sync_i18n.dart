@@ -23,7 +23,11 @@ Future<void> main(List<String> arguments) async {
     final String history = File(ChangelogEntry.assetPath).readAsStringSync();
     for (final ChangelogEntry entry in ChangelogEntry.parse(history)) {
       if (entry.publishedAt == null) {
-        sources.addAll(entry.highlights(includeIos: true));
+        for (final (:String text, prefix: _) in entry.noteLines(
+          includeIos: true,
+        )) {
+          if (text.isNotEmpty) sources.add(text);
+        }
       }
     }
     stdout.writeln(

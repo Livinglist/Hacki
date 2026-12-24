@@ -25,9 +25,9 @@ class _ChangelogBundle extends CachingAssetBundle {
   @override
   Future<ByteData> load(String key) async {
     expect(key, 'assets/changelog.json');
-    const String data = '''
+    const String data = r'''
       [
-        {"tag":"v7.1.0","publishedAt":null,"notes":"An upcoming change."},
+        {"tag":"v7.1.0","publishedAt":null,"notes":"## Added\n\n- An upcoming change."},
         {"tag":"v7.0.0","publishedAt":"2026-09-01T00:00:00Z","notes":"Previous change."}
       ]
     ''';
@@ -110,7 +110,8 @@ void main() {
   ) async {
     await launch(tester, version: '7.1.0', bundle: _ChangelogBundle());
     const String note = 'An upcoming change.';
-    expect(find.text(note), findsOneWidget);
+    expect(find.text('Added', findRichText: true), findsOneWidget);
+    expect(find.text(note, findRichText: true), findsOneWidget);
     await tester.tap(find.text('Changelog'));
     await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('Newest first'));
@@ -120,7 +121,7 @@ void main() {
       lessThan(tester.getTopLeft(find.text('v7.0.0')).dy),
     );
     expect(find.text('Unreleased'), findsNothing);
-    expect(find.text(note), findsOneWidget);
+    expect(find.text(note, findRichText: true), findsOneWidget);
   });
 
   testWidgets('a published version uses its own Markdown', (
