@@ -48,10 +48,12 @@ void main() {
   });
 
   test('translation preserves Markdown for the selected platforms', () {
+    const String url =
+        'https://github.com/Livinglist/Hacki/compare/v7.0.0...v7.1.0';
     final ChangelogEntry entry = ChangelogEntry.fromJson(<String, dynamic>{
       'tag': 'v7.1.0',
       'publishedAt': null,
-      'notes': '## Added\n\n- Saved stories',
+      'notes': '## Added\n\n- Saved stories\n\n**Full Changelog**: $url',
       'androidNotes': '## Android\n\n- Resize widgets',
       'iosNotes': '## iOS\n\n- Medium widgets',
     });
@@ -65,10 +67,14 @@ void main() {
     const String shared = '## ADDED\n\n- SAVED STORIES';
     const String android = '## ANDROID\n\n- RESIZE WIDGETS';
     const String ios = '## IOS\n\n- MEDIUM WIDGETS';
-    expect(render(), shared);
-    expect(render(android: true), '$shared\n\n$android');
-    expect(render(ios: true), '$shared\n\n$ios');
-    expect(render(android: true, ios: true), '$shared\n\n$android\n\n$ios');
+    const String footer = '[FULL CHANGELOG]($url)';
+    expect(render(), '$shared\n\n$footer');
+    expect(render(android: true), '$shared\n\n$android\n\n$footer');
+    expect(render(ios: true), '$shared\n\n$ios\n\n$footer');
+    expect(
+      render(android: true, ios: true),
+      '$shared\n\n$android\n\n$ios\n\n$footer',
+    );
   });
 
   testWidgets('published notes translate text and keep GitHub links intact', (
@@ -113,9 +119,7 @@ void main() {
     expect(find.text('Full Changelog', findRichText: true), findsOneWidget);
   });
 
-  testWidgets('starts newest first and can reverse the release order', (
-    WidgetTester tester,
-  ) async {
+  Future<void> openChangelog(WidgetTester tester) async {
     await tester.pumpWidget(
       MaterialApp(
         home: DefaultAssetBundle(
@@ -125,6 +129,33 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
+  }
+
+  testWidgets('the changelog list ignores safe area insets', (
+    WidgetTester tester,
+  ) async {
+    tester.view.padding = const FakeViewPadding(
+      left: 12,
+      top: 44,
+      right: 12,
+      bottom: 34,
+    );
+    addTearDown(tester.view.resetPadding);
+    await openChangelog(tester);
+
+    expect(
+      tester.getRect(find.byType(ListView)),
+      Rect.fromPoints(
+        tester.getBottomLeft(find.byType(AppBar)),
+        tester.getBottomRight(find.byType(Scaffold)),
+      ),
+    );
+  });
+
+  testWidgets('starts newest first and can reverse the release order', (
+    WidgetTester tester,
+  ) async {
+    await openChangelog(tester);
     double top(String tag) => tester.getTopLeft(find.text(tag)).dy;
     expect(top('v2.0'), lessThan(top('v1.1')));
     expect(top('v1.1'), lessThan(top('v1.0')));
@@ -152,16 +183,7 @@ void main() {
     final List<Uri> requests = <Uri>[];
     await http.runWithClient(
       () async {
-        Future<void> openChangelog() => tester.pumpWidget(
-          MaterialApp(
-            home: DefaultAssetBundle(
-              bundle: _ChangelogBundle(),
-              child: const ChangelogScreen(),
-            ),
-          ),
-        );
-        await openChangelog();
-        await tester.pumpAndSettle();
+        await openChangelog(tester);
         expect(find.text('Added', findRichText: true), findsOneWidget);
         expect(find.text('Sep 1, 2026'), findsNWidgets(2));
         expect(find.text('Oct 1, 2026'), findsNothing);
@@ -183,8 +205,7 @@ void main() {
         expect(find.text('Oct 3, 2026'), findsOneWidget);
 
         await tester.pumpWidget(const SizedBox.shrink());
-        await openChangelog();
-        await tester.pumpAndSettle();
+        await openChangelog(tester);
         expect(find.text('Oct 3, 2026'), findsOneWidget);
         expect(
           requests.single.path,
