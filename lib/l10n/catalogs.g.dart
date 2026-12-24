@@ -180,8 +180,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Exit': 'Beenden',
     'Exit offline mode?': 'Offlinemodus beenden?',
     'Expand Tile for Longer Text': 'Kachel für längeren Text erweitern',
-    'Explore a photo and video tribute to Taro.':
-        'Entdecke Fotos und Videos zur Erinnerung an Taro.',
     'Export Favorites': 'Favoriten exportieren',
     'Eye Candy': 'Animationen',
     'FRONT': 'TAGESBESTE',
@@ -1153,8 +1151,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Exit': 'Exit',
     'Exit offline mode?': 'Exit offline mode?',
     'Expand Tile for Longer Text': 'Expand Tile for Longer Text',
-    'Explore a photo and video tribute to Taro.':
-        'Explore a photo and video tribute to Taro.',
     'Export Favorites': 'Export Favorites',
     'Eye Candy': 'Eye Candy',
     'FRONT': 'FRONT',
@@ -2072,8 +2068,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Exit': 'Salir',
     'Exit offline mode?': '¿Salir del modo sin conexión?',
     'Expand Tile for Longer Text': 'Ampliar historias para textos largos',
-    'Explore a photo and video tribute to Taro.':
-        'Descubre un homenaje a Taro en fotos y vídeo.',
     'Export Favorites': 'Exportar favoritos',
     'Eye Candy': 'Efectos visuales',
     'FRONT': 'PORTADA',
@@ -3035,8 +3029,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Exit offline mode?': 'Quitter le mode hors ligne ?',
     'Expand Tile for Longer Text':
         'Agrandir les publications pour les textes longs',
-    'Explore a photo and video tribute to Taro.':
-        'Découvrez un hommage à Taro en photos et en vidéo.',
     'Export Favorites': 'Exporter les favoris',
     'Eye Candy': 'Effets visuels',
     'FRONT': 'UNE',
@@ -4014,9 +4006,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Exit': 'बाहर निकलें',
     'Exit offline mode?': 'ऑफ़लाइन मोड से बाहर निकलें?',
     'Expand Tile for Longer Text': 'लंबे टेक्स्ट के लिए टाइल बढ़ाएँ',
-    'Explore a photo and video tribute to Taro.':
-        'तस्वीरों और वीडियो के ज़रिए Taro को दी गई श्रद्धांजलि '
-        'देखें।',
     'Export Favorites': 'पसंदीदा निर्यात करें',
     'Eye Candy': 'एनिमेशन',
     'FRONT': 'मुखपृष्ठ',
@@ -4928,7 +4917,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Exit': '解除',
     'Exit offline mode?': 'オフラインモードを解除しますか？',
     'Expand Tile for Longer Text': '長文用にタイルを拡大',
-    'Explore a photo and video tribute to Taro.': 'Taro を偲ぶ写真と動画を追加しました。',
     'Export Favorites': 'お気に入りをエクスポート',
     'Eye Candy': '視覚効果',
     'FRONT': '過去のトップ',
@@ -5738,7 +5726,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Exit': '종료',
     'Exit offline mode?': '오프라인 모드를 종료할까요?',
     'Expand Tile for Longer Text': '긴 텍스트를 위해 타일 확장',
-    'Explore a photo and video tribute to Taro.': '사진과 동영상으로 Taro를 추억해 보세요.',
     'Export Favorites': '즐겨찾기 내보내기',
     'Eye Candy': '화려한 효과',
     'FRONT': '지난 인기글',
@@ -6582,8 +6569,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Exit': 'Sair',
     'Exit offline mode?': 'Sair do modo offline?',
     'Expand Tile for Longer Text': 'Expandir cartão para textos longos',
-    'Explore a photo and video tribute to Taro.':
-        'Veja a homenagem a Taro em fotos e vídeos.',
     'Export Favorites': 'Exportar favoritos',
     'Eye Candy': 'Efeitos visuais',
     'FRONT': 'CAPA',
@@ -7516,7 +7501,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Exit': '退出',
     'Exit offline mode?': '退出离线模式？',
     'Expand Tile for Longer Text': '扩展卡片以显示更多文字',
-    'Explore a photo and video tribute to Taro.': '通过照片和视频，一起怀念 Taro。',
     'Export Favorites': '导出收藏',
     'Eye Candy': '视觉特效',
     'FRONT': '往日头条',
@@ -8288,7 +8272,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Exit': '離開',
     'Exit offline mode?': '要結束離線模式嗎？',
     'Expand Tile for Longer Text': '加高卡片以顯示更多文字',
-    'Explore a photo and video tribute to Taro.': '透過照片與影片，一起懷念 Taro。',
     'Export Favorites': '匯出收藏',
     'Eye Candy': '視覺特效',
     'FRONT': '往日頭條',
