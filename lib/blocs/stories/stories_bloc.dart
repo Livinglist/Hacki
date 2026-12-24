@@ -134,6 +134,8 @@ class StoriesBloc extends Bloc<StoriesEvent, StoriesState> with Loggable {
             return;
           }
 
+          // Moving a tab keeps its loaded pages and pending requests. Only
+          // changes in membership require cancelling or starting a feed.
           final Set<StoryType> previous = pair.first.tabs.toSet();
           final Set<StoryType> current = pair.last.tabs.toSet();
           for (final StoryType type in previous.difference(current)) {
@@ -159,6 +161,10 @@ class StoriesBloc extends Bloc<StoriesEvent, StoriesState> with Loggable {
     await _loadPage(type, 1, emit);
   }
 
+  /// Starts loading one page from the offline cache, website or API.
+  ///
+  /// The subscription queues each [StoryLoaded] before [StoryLoadingCompleted]
+  /// so the page finishes after the last story's read status is resolved.
   Future<void> _loadPage(
     StoryType type,
     int page,
@@ -299,6 +305,8 @@ class StoriesBloc extends Bloc<StoriesEvent, StoriesState> with Loggable {
         case StoryPageResult.failure:
         case StoryPageResult.retryWithApi:
           final bool retry = event.result == StoryPageResult.retryWithApi;
+          // Load More increments the page before fetching. Roll it back so
+          // either an automatic API retry or a user retry gets the same page.
           final int previousPage = (state.currentPageByType[type] ?? 1) - 1;
           emit(
             state
@@ -360,6 +368,8 @@ class StoriesBloc extends Bloc<StoriesEvent, StoriesState> with Loggable {
     emit(state.copyWith(downloadStatus: StoriesDownloadStatus.downloading));
 
     try {
+      // Collect IDs before clearing the previous download. A reader can
+      // select five tabs that contain no stories at all.
       final Map<StoryType, List<int>> idsByType = <StoryType, List<int>>{};
       for (final StoryType type in _preferenceCubit.state.tabs) {
         if (!type.isStoryList) continue;

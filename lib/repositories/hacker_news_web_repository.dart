@@ -19,7 +19,10 @@ import 'package:html/dom.dart' hide Comment;
 import 'package:html/parser.dart';
 import 'package:html_unescape/html_unescape.dart';
 
-/// For fetching anything that cannot be fetched through Hacker News API.
+/// Hacker News lists, threads and favorites parsed from the website.
+///
+/// Each list tracks its own More link. Fetch pages in sequence, starting
+/// at page one, and use [hasNextPage] to decide whether to request another.
 class HackerNewsWebRepository with Loggable {
   HackerNewsWebRepository({
     RemoteConfigCubit? remoteConfigCubit,
@@ -123,6 +126,7 @@ class HackerNewsWebRepository with Loggable {
     HttpStatus.tooManyRequests,
   ];
 
+  /// Whether the last page fetched for [type] supplied a continuation link.
   bool hasNextPage(StoryType type) => _nextPage.containsKey(type);
 
   Uri _listUrl(StoryType type) =>
@@ -144,8 +148,10 @@ class HackerNewsWebRepository with Loggable {
     }
   }
 
-  // Each list has its own cursor. HN can include a date, a user, a page
-  // number or a next item ID in its More link.
+  /// Starts a list at page one or follows its last More link.
+  ///
+  /// Returns null without a request if [page] skips ahead, repeats a later
+  /// page or goes beyond the end of the list.
   Future<Document?> _fetchListPage(StoryType type, int page) async {
     final Uri base = _listUrl(type);
     final (int, Uri)? next = _nextPage[type];
@@ -156,6 +162,8 @@ class HackerNewsWebRepository with Loggable {
         document.querySelector(_moreLinkSelector);
     final Uri? link = Uri.tryParse(more?.attributes['href'] ?? '');
     if (link != null && link.hasQuery) {
+      // Keep the list endpoint fixed. HN supplies the full query, including
+      // the date for Front or the user and next item ID for Who Is Hiring.
       _nextPage[type] = (page + 1, base.replace(query: link.query));
     } else {
       _nextPage.remove(type);
@@ -163,7 +171,10 @@ class HackerNewsWebRepository with Loggable {
     return document;
   }
 
-  /// Gets the first page for offline reading without changing the live cursor.
+  /// Fetches first-page story IDs for an offline download.
+  ///
+  /// Bypasses the tab's More link so a download can run while the reader
+  /// browses later pages of the same list.
   Future<List<int>> fetchStoryIds(StoryType type) async {
     final Document document = await _fetchDocument(_listUrl(type));
     return document
@@ -173,6 +184,7 @@ class HackerNewsWebRepository with Loggable {
         .toList();
   }
 
+  /// Fetches usernames in the order shown on the karma leaderboard.
   Future<List<String>> fetchLeaders() async {
     final Document document = await _fetchDocument(_listUrl(StoryType.leaders));
     return document
@@ -181,6 +193,7 @@ class HackerNewsWebRepository with Loggable {
         .toList();
   }
 
+  /// Fetches the color samples as `#RRGGBB` strings in display order.
   Future<List<String>> fetchTopColors() async {
     final Document document = await _fetchDocument(
       _listUrl(StoryType.topColors),
@@ -193,6 +206,10 @@ class HackerNewsWebRepository with Loggable {
         .toList();
   }
 
+  /// Fetches one page of comments from across multiple discussion threads.
+  ///
+  /// Each row appears at level zero. The parent link identifies its place
+  /// in the original thread when present. Missing parent IDs use `-1`.
   Future<List<Comment>> fetchListComments(
     StoryType type, {
     required int page,
@@ -239,6 +256,11 @@ class HackerNewsWebRepository with Loggable {
     )?.copyWith(isUtc: true).millisecondsSinceEpoch;
   }
 
+  /// Yields the distinct stories on one [page] in website order.
+  ///
+  /// Web-only lists yield the summaries available in the HTML. For lists
+  /// with an API endpoint, a text post or incomplete row can trigger a
+  /// separate request for the full story.
   Stream<Story> fetchStoriesStream(
     StoryType storyType, {
     required int page,

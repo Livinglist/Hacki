@@ -11,7 +11,11 @@ class HnListState extends Equatable {
 
   final Status status;
   final List<Comment> comments;
+
+  /// Ranked usernames or hex color samples. Comment tabs use [comments].
   final List<String> entries;
+
+  /// The most recently requested page, including a pending or failed request.
   final int page;
   final bool hasMore;
 

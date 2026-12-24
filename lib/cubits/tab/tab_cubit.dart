@@ -9,6 +9,10 @@ import 'package:hacki/models/models.dart';
 
 part 'tab_state.dart';
 
+/// Keeps the home bar and its settings editor in sync with [PreferenceCubit].
+///
+/// Both drag gestures write the preference. The subscription also picks up
+/// changes made outside the editor, such as restoring the default settings.
 class TabCubit extends Cubit<TabState> with Loggable {
   TabCubit({required PreferenceCubit preferenceCubit})
     : _preferenceCubit = preferenceCubit,
@@ -25,6 +29,10 @@ class TabCubit extends Cubit<TabState> with Loggable {
   final PreferenceCubit _preferenceCubit;
   late final StreamSubscription<List<StoryType>> _tabsSubscription;
 
+  /// Moves an active tab to [endIndex] within the top row.
+  ///
+  /// Flutter's `onReorderItem` already accounts for removing the tab at
+  /// [startIndex], so [endIndex] is the final insertion index.
   void update(int startIndex, int endIndex) {
     logDebug('updating ${state.tabs} by moving $startIndex to $endIndex');
     final List<StoryType> updatedTabs = List<StoryType>.from(state.tabs);
@@ -34,6 +42,10 @@ class TabCubit extends Cubit<TabState> with Loggable {
     _preferenceCubit.update(TabOrderPreference.fromTabs(updatedTabs));
   }
 
+  /// Replaces the active tab at [index] while preserving the other positions.
+  ///
+  /// The displaced tab returns to [TabState.availableTabs]. Dropping an
+  /// already active tab here has no effect.
   void replace(int index, StoryType tab) {
     if (state.tabs.contains(tab)) return;
     final List<StoryType> updatedTabs = List<StoryType>.of(state.tabs)

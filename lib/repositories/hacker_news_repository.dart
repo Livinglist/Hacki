@@ -114,6 +114,9 @@ class HackerNewsRepository with Loggable {
   }
 
   /// Fetches story IDs for a list supported by the Hacker News API.
+  ///
+  /// Throws [UnsupportedError] before making a request if [type] has no
+  /// API endpoint. Check [StoryType.isWebOnly] when choosing a repository.
   Future<List<int>> fetchStoryIds({required StoryType type}) async {
     final String? path = type.apiPathParam;
     if (path == null) {

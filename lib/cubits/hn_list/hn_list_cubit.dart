@@ -7,6 +7,9 @@ import 'package:hacki/repositories/repositories.dart';
 
 part 'hn_list_state.dart';
 
+/// Loads a single home tab containing comments, ranked users or colors.
+///
+/// These lists come directly from the website and have no offline cache.
 class HnListCubit extends Cubit<HnListState> with Loggable {
   HnListCubit({required this.type, HackerNewsWebRepository? repository})
     : assert(!type.isStoryList, 'Use StoriesBloc for story lists.'),
@@ -16,6 +19,10 @@ class HnListCubit extends Cubit<HnListState> with Loggable {
   final StoryType type;
   final HackerNewsWebRepository _repository;
 
+  /// Refreshes the list or appends the next comment page.
+  ///
+  /// Ignores requests while a load is in progress. On failure the previous
+  /// rows remain visible and [HnListState.page] identifies the page to retry.
   Future<void> load({int page = 1}) async {
     if (state.status.isLoading) return;
     emit(state.withStatus(Status.inProgress, page: page));
@@ -33,6 +40,8 @@ class HnListCubit extends Cubit<HnListState> with Loggable {
           type,
           page: page,
         );
+        // Rankings can change between requests. A repeated comment updates
+        // its original row without moving it to the end of the list.
         final Map<int, Comment> byId = <int, Comment>{
           if (page > 1)
             for (final Comment comment in state.comments) comment.id: comment,

@@ -6,6 +6,10 @@ import 'package:hacki/styles/styles.dart';
 import 'package:hacki/utils/utils.dart';
 import 'package:material_ui/material_ui.dart';
 
+/// A preview of the active home tabs above a scrollable row of alternatives.
+///
+/// Drags within the preview reorder the tabs. Drags from the lower row
+/// replace whichever tab is highlighted when the user releases it.
 class TabBarSettings extends StatelessWidget {
   const TabBarSettings({super.key});
 
@@ -65,6 +69,8 @@ class _ActiveTabs extends StatelessWidget {
                 ReorderableDelayedDragStartListener(
                   key: ValueKey<StoryType>(tab),
                   index: index,
+                  // Each slot accepts a drop across its full width, including
+                  // the space around a short label such as ASK.
                   child: DragTarget<StoryType>(
                     onAcceptWithDetails:
                         (DragTargetDetails<StoryType> details) =>
@@ -98,6 +104,7 @@ class _AvailableTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final Widget handle = _TabHandle(tab: tab);
+    // A horizontal swipe must still scroll through the available lists.
     return LongPressDraggable<StoryType>(
       data: tab,
       hitTestBehavior: HitTestBehavior.opaque,

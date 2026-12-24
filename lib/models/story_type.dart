@@ -1,5 +1,10 @@
 import 'package:hacki/l10n/l10n.dart';
 
+/// A Hacker News list that can occupy a home tab.
+///
+/// [isStoryList] determines which view displays the list. [isWebOnly]
+/// determines how to fetch it. For example, [pool] uses the regular story
+/// view even though only the website publishes its list of stories.
 enum StoryType {
   top('', apiPathParam: 'topstories'),
   best('best', apiPathParam: 'beststories'),
@@ -27,7 +32,10 @@ enum StoryType {
     this.isStoryList = true,
   });
 
-  // The order also defines the indices used in legacy tab preferences.
+  /// The five initial tabs, in the order used by legacy numeric preferences.
+  ///
+  /// Each saved digit indexes this list. Adding a new choice to the enum
+  /// leaves the meaning of existing digits and the number of slots intact.
   static const List<StoryType> defaultTabs = <StoryType>[
     top,
     best,
@@ -36,10 +44,18 @@ enum StoryType {
     show,
   ];
 
+  /// The path and optional query relative to the Hacker News home page.
   final String webPathParam;
+
+  /// The API endpoint for the list of story IDs, if one exists.
   final String? apiPathParam;
+
+  /// Whether the list contains stories eligible for offline downloads.
   final bool isStoryList;
 
+  /// Whether the list must load from the website even in API mode.
+  ///
+  /// Individual items can still be fetched by ID through the API.
   bool get isWebOnly => apiPathParam == null;
 
   String get label => switch (this) {

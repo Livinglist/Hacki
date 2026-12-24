@@ -48,6 +48,11 @@ class StoriesState extends Equatable {
   final Map<StoryType, List<int>> storyIdsByType;
   final Map<StoryType, Status> statusByType;
   final Map<StoryType, int> currentPageByType;
+
+  /// Lists that reached their last page, until refreshed.
+  ///
+  /// Web lists end when the More link disappears. Offline and API lists
+  /// end when the last batch of IDs has been processed.
   final Set<StoryType> exhaustedTypes;
   final Set<int> readStoriesIds;
   final StoriesDownloadStatus downloadStatus;

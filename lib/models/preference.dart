@@ -1114,6 +1114,10 @@ final class FontSizePreference extends IntPreference {
   String get title => 'Default font size'.i18n;
 }
 
+/// The home tab order stored as comma-separated [StoryType] names.
+///
+/// Names keep selections stable across locale changes and enum insertions.
+/// Renaming an enum value requires migrating its saved name.
 final class TabOrderPreference extends StringPreference {
   const TabOrderPreference({String? val}) : super(val: val ?? '');
 
@@ -1123,8 +1127,11 @@ final class TabOrderPreference extends StringPreference {
     );
   }
 
+  /// Decodes an older tab order using the indices in [StoryType.defaultTabs].
+  ///
+  /// A leading zero disappeared when the order was stored as an integer.
+  /// For example, `4321` represents `04321`, with Top still in the first slot.
   factory TabOrderPreference.fromLegacy(int order) {
-    // The old integer omitted the leading zero when Top was first.
     const List<StoryType> defaults = StoryType.defaultTabs;
     final String digits = order.toString().padLeft(defaults.length, '0');
     final List<StoryType> tabs = <StoryType>[];
@@ -1142,8 +1149,11 @@ final class TabOrderPreference extends StringPreference {
   static final Map<String, StoryType> _tabsByName = StoryType.values
       .asNameMap();
 
+  /// The first five distinct, recognized tabs in saved order.
+  ///
+  /// Missing slots are filled in default order so the tab controller always
+  /// has a page for each slot, even when a newer app saved an unknown name.
   List<StoryType> get tabs {
-    // Fill missing slots if a saved list is unavailable in this version.
     return <StoryType>{
       for (final String name in val.split(',')) ?_tabsByName[name],
       ...StoryType.defaultTabs,
