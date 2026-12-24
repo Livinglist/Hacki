@@ -1,4 +1,4 @@
-name: Update changelog
+name: Update changelog and bump app version
 
 on:
   release:
@@ -28,15 +28,15 @@ jobs:
           submodules: true
           persist-credentials: false
 
-      - name: Refresh published releases and prepare the next app version
+      - name: Record the published release and prepare the next app version
         id: refresh
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
+          count=$(jq length assets/changelog.json)
           tool/update_changelog.sh
-          jq -e --arg tag "$RELEASE_TAG" \
-            'any(.[]; .tag == $tag and .publishedAt != null)' assets/changelog.json >/dev/null
+          if (( $(jq length assets/changelog.json) > count )); then
+            echo 'added=true' >> "$GITHUB_OUTPUT"
+          fi
 
           # Bump the patch and build once, even if a release event is replayed.
           current=$(sed -n 's/^version: //p' pubspec.yaml)
@@ -62,7 +62,7 @@ jobs:
         run: submodules/flutter/bin/flutter pub get
 
       - name: Translate new release notes
-        if: steps.refresh.outputs.changed == 'true'
+        if: steps.refresh.outputs.added == 'true'
         env:
           TRANSLATION_API_KEY: ${{ secrets.TRANSLATION_API_KEY }}
           TRANSLATION_MODEL: ${{ vars.TRANSLATION_MODEL || 'gpt-4.1-mini' }}
@@ -79,6 +79,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.LIVINGLIST_CHANGELOG_TOKEN }}
           NEXT_VERSION: ${{ steps.refresh.outputs.next_version }}
+          ADDED: ${{ steps.refresh.outputs.added }}
         run: |
           set -euo pipefail
           if [[ -z "$GH_TOKEN" || "$(gh api user --jq .login)" != Livinglist ]]; then
@@ -97,10 +98,14 @@ jobs:
           git config user.name Livinglist
           email='7277662+Livinglist@users.noreply.github.com'
           git config user.email "$email"
-          git add -- assets/changelog.json pubspec.yaml lib/l10n/translations lib/l10n/catalogs.g.dart tool/i18n/source_index.json
-          git diff --cached --check
+          git add -- assets/changelog.json pubspec.yaml
           title="chore: update the changelog for $RELEASE_TAG"
-          body="Refresh Hacki's bundled changelog with the published notes and date for $RELEASE_TAG."
+          body="Record the publication date for $RELEASE_TAG and keep the existing release notes."
+          if [[ "$ADDED" == true ]]; then
+            git add -- lib/l10n/translations lib/l10n/catalogs.g.dart tool/i18n/source_index.json
+            body="Add $RELEASE_TAG to the changelog with its GitHub release notes and publication date."
+          fi
+          git diff --cached --check
           if [[ -n "$NEXT_VERSION" ]]; then
             title+=" and bump Hacki to $NEXT_VERSION"
             body+=" Set the next app version and build number in pubspec.yaml to $NEXT_VERSION."
