@@ -169,15 +169,32 @@ mixin ItemActionMixin<T extends StatefulWidget> on State<T> {
   }
 
   void onFlagTapped(Item item) {
+    if (!context.read<AuthBloc>().state.isLoggedIn) {
+      showSnackBar(
+        content: 'You need to log in first.'.i18n,
+        persist: false,
+        action: onLoginTapped,
+        label: 'Log in'.i18n,
+      );
+      return;
+    }
+
+    final bool isStory = item is Story;
     showDialog<bool>(
       context: context,
       builder: (BuildContext context) {
         return AlertDialog(
-          title: Text('Flag this comment?'.i18n),
+          title: Text(
+            isStory ? 'Flag this story?'.i18n : 'Flag this comment?'.i18n,
+          ),
           content: Text(
-            'Flag this comment posted by {author}?'.i18nWith(<String, Object>{
-              'author': item.by,
-            }),
+            isStory
+                ? 'Flag this story posted by {author}?'.i18nWith(
+                    <String, Object>{'author': item.by},
+                  )
+                : 'Flag this comment posted by {author}?'.i18nWith(
+                    <String, Object>{'author': item.by},
+                  ),
             style: const TextStyle(color: Palette.grey),
           ),
           actions: <Widget>[
@@ -194,9 +211,27 @@ mixin ItemActionMixin<T extends StatefulWidget> on State<T> {
       },
     ).then((bool? yesTapped) {
       if (mounted && (yesTapped ?? false)) {
-        context.read<AuthBloc>().add(AuthFlag(item: item));
-        showSnackBar(content: 'Comment flagged!'.i18n);
-        HapticFeedbackUtils.success();
+        context.read<AuthBloc>().add(
+          AuthFlag(
+            item: item,
+            onResult: ({required bool success}) {
+              if (!mounted) return;
+              if (success) {
+                showSnackBar(
+                  content: isStory
+                      ? 'Story flagged!'.i18n
+                      : 'Comment flagged!'.i18n,
+                );
+                HapticFeedbackUtils.success();
+              } else {
+                showErrorSnackBar(
+                  'Could not confirm the flag on Hacker News.'.i18n,
+                );
+                HapticFeedbackUtils.error();
+              }
+            },
+          ),
+        );
       }
     });
   }

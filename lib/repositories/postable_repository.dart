@@ -12,9 +12,10 @@ class PostableRepository {
   // Login and posting send the user's HN password and session cookie, so they
   // always go straight to Hacker News and never through the fallback backend.
   PostableRepository({Dio? dio, this.authority = 'news.ycombinator.com'})
-    : _dio = dio ?? Dio();
+    : dio = dio ?? Dio();
 
-  final Dio _dio;
+  @protected
+  final Dio dio;
 
   @protected
   final String authority;
@@ -53,7 +54,7 @@ class PostableRepository {
     bool Function(int?)? validateStatus,
   }) async {
     try {
-      return await _dio.postUri<T>(
+      return await dio.postUri<T>(
         uri,
         data: data.toJson(),
         options: Options(

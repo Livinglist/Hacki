@@ -134,10 +134,17 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> with Loggable {
   }
 
   Future<void> onFlag(AuthFlag event, Emitter<AuthState> emit) async {
-    if (state.isLoggedIn) {
-      final bool flagged = event.item.dead;
-      await _authRepository.flag(id: event.item.id, flag: !flagged);
+    bool success = false;
+
+    if (state.isLoggedIn && !event.item.dead && !event.item.deleted) {
+      try {
+        success = await _authRepository.flag(id: event.item.id);
+      } on Object catch (e) {
+        logError('failed to flag ${event.item.id}: ${e.runtimeType}');
+      }
     }
+
+    event.onResult?.call(success: success);
   }
 
   Future<void> onVouch(AuthVouch event, Emitter<AuthState> emit) async {
