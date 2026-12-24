@@ -19,7 +19,6 @@ import 'package:hacki/screens/home/widgets/widgets.dart';
 import 'package:hacki/screens/screens.dart';
 import 'package:hacki/screens/widgets/widgets.dart';
 import 'package:hacki/services/services.dart';
-import 'package:hacki/styles/styles.dart';
 import 'package:material_ui/material_ui.dart' hide Badge;
 import 'package:receive_sharing_intent/receive_sharing_intent.dart';
 import 'package:responsive_builder/responsive_builder.dart';
@@ -34,16 +33,15 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen>
-    with SingleTickerProviderStateMixin, RouteAware, ItemActionMixin, Loggable {
-  late final TabController tabController;
+    with RouteAware, ItemActionMixin, Loggable {
+  // Keep the selected page when switching between mobile and split layouts.
+  final GlobalKey<State<HomeTabs>> _tabsKey = GlobalKey<State<HomeTabs>>();
   late final StreamSubscription<List<SharedMediaFile>>
   intentDataStreamSubscription;
   late final StreamSubscription<String?> notificationStreamSubscription;
   late final StreamSubscription<String?> siriSuggestionStreamSubscription;
   late final StreamSubscription<StoriesDownloadStatus>
   downloadStreamSubscription;
-
-  static final int tabLength = StoryType.defaultTabs.length + 1;
 
   @override
   void initState() {
@@ -94,8 +92,6 @@ class _HomeScreenState extends State<HomeScreen>
         );
       });
 
-    tabController = TabController(length: tabLength, vsync: this);
-
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final ReviewRequestCubit reviewRequestCubit = context
           .read<ReviewRequestCubit>();
@@ -115,7 +111,6 @@ class _HomeScreenState extends State<HomeScreen>
 
   @override
   void dispose() {
-    tabController.dispose();
     intentDataStreamSubscription.cancel();
     notificationStreamSubscription.cancel();
     siriSuggestionStreamSubscription.cancel();
@@ -157,54 +152,31 @@ class _HomeScreenState extends State<HomeScreen>
                 )
               : const SizedBox.shrink(),
         );
-        return DefaultTabController(
-          length: tabLength,
-          child: Scaffold(
-            resizeToAvoidBottomInset: false,
-            appBar: PreferredSize(
-              preferredSize: const Size(Dimens.zero, Dimens.pt40),
-              child: OptionalWrapper(
-                enabled: preferenceState.isHackerNewsThemeEnabled,
-                wrapper: (Widget c) =>
-                    ColoredBox(color: HackerNewsTheme.hnOrange, child: c),
-                child: Column(
-                  children: <Widget>[
-                    SizedBox(
-                      height: MediaQuery.of(context).padding.top - Dimens.pt8,
-                    ),
-                    CustomTabBar(tabController: tabController),
-                  ],
+        final List<StoryType> tabs = context.select(
+          (TabCubit cubit) => cubit.state.tabs,
+        );
+        return HomeTabs(
+          key: _tabsKey,
+          tabs: tabs,
+          isHackerNewsThemeEnabled: preferenceState.isHackerNewsThemeEnabled,
+          isSwipeGestureEnabled: preferenceState.isSwipeGestureEnabled,
+          profile: const ProfileScreen(),
+          pages: <Widget>[
+            for (final StoryType type in tabs)
+              if (!type.isStoryList)
+                HnListView(
+                  key: ValueKey<StoryType>(type),
+                  type: type,
+                  header: header,
+                )
+              else
+                StoriesListView(
+                  key: ValueKey<StoryType>(type),
+                  storyType: type,
+                  header: header,
+                  onStoryTapped: context.onStoryTapped,
                 ),
-              ),
-            ),
-            body: BlocBuilder<TabCubit, TabState>(
-              builder: (BuildContext context, TabState state) {
-                return TabBarView(
-                  physics: preferenceState.isSwipeGestureEnabled
-                      ? const PageScrollPhysics()
-                      : const NeverScrollableScrollPhysics(),
-                  controller: tabController,
-                  children: <Widget>[
-                    for (final StoryType type in state.tabs)
-                      if (!type.isStoryList)
-                        HnListView(
-                          key: ValueKey<StoryType>(type),
-                          type: type,
-                          header: header,
-                        )
-                      else
-                        StoriesListView(
-                          key: ValueKey<StoryType>(type),
-                          storyType: type,
-                          header: header,
-                          onStoryTapped: context.onStoryTapped,
-                        ),
-                    const ProfileScreen(),
-                  ],
-                );
-              },
-            ),
-          ),
+          ],
         );
       },
     );

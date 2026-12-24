@@ -120,21 +120,31 @@ void main() {
         StoryType.latest,
         StoryType.best,
       ]);
-      final TabCubit tabs = TabCubit(preferenceCubit: preferences);
-      addTearDown(tabs.close);
-      expect(tabs.state.tabs, preferences.state.tabs);
 
-      tabs.replace(1, StoryType.bestComments);
+      preferences.update(
+        TabOrderPreference.fromTabs(const <StoryType>[StoryType.bestComments]),
+      );
       expect((await loadCubit()).state.tabs, <StoryType>[
-        StoryType.top,
         StoryType.bestComments,
-        StoryType.ask,
-        StoryType.latest,
-        StoryType.best,
       ]);
       preferences.restoreDefaultSettings();
       expect((await loadCubit()).state.tabs, StoryType.defaultTabs);
     });
+
+    test(
+      'preserves the selected tab count and order across launches',
+      () async {
+        final PreferenceCubit preferences = await loadCubit();
+        expect(preferences.state.tabs, StoryType.defaultTabs);
+        for (int count = 1; count <= StoryType.defaultTabs.length; count++) {
+          final Iterable<StoryType> tabs = StoryType.values.reversed.take(
+            count,
+          );
+          preferences.update(TabOrderPreference.fromTabs(tabs));
+          expect((await loadCubit()).state.tabs, tabs);
+        }
+      },
+    );
 
     test(
       'keeps saved tabs in order and replaces removed lists with defaults',

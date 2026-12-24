@@ -8,45 +8,38 @@ import 'package:hacki/styles/styles.dart';
 import 'package:hacki/utils/haptic_feedback_utils.dart';
 import 'package:material_ui/material_ui.dart' hide Badge;
 
-class CustomTabBar extends StatefulWidget {
-  const CustomTabBar({required this.tabController, super.key});
+/// The active list labels and Profile shortcut for the current home pages.
+class CustomTabBar extends StatelessWidget {
+  const CustomTabBar({
+    required this.tabController,
+    required this.tabs,
+    super.key,
+  });
 
   final TabController tabController;
-
-  @override
-  State<CustomTabBar> createState() => _CustomTabBarState();
-}
-
-class _CustomTabBarState extends State<CustomTabBar> {
-  int currentIndex = 0;
-
-  static final int _profileTabIndex = StoryType.defaultTabs.length;
-
-  @override
-  void initState() {
-    super.initState();
-
-    widget.tabController.addListener(_tabControllerListener);
-  }
-
-  void _tabControllerListener() {
-    if (mounted) {
-      setState(() {
-        currentIndex = widget.tabController.index;
-      });
-    }
-  }
+  final List<StoryType> tabs;
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<TabCubit, TabState>(
-      builder: (BuildContext context, TabState state) {
-        final bool isHackerNewsThemeEnabled = context
+    return ListenableBuilder(
+      listenable: tabController,
+      builder: (BuildContext context, Widget? child) {
+        final int currentIndex = tabController.index;
+        final bool profileSelected = currentIndex == tabs.length;
+        final PreferenceState preferences = context
             .read<PreferenceCubit>()
-            .state
-            .isHackerNewsThemeEnabled;
+            .state;
+        final bool hnTheme = preferences.isHackerNewsThemeEnabled;
+        final Color selectedColor = hnTheme
+            ? Palette.white
+            : Theme.of(context).colorScheme.primary;
+        final Color unselectedColor = hnTheme ? Palette.black : Palette.grey;
+        final double selectedSize = hnTheme ? TextDimens.pt18 : TextDimens.pt14;
+        final double unselectedSize = hnTheme
+            ? TextDimens.pt12
+            : TextDimens.pt10;
         return TabBar(
-          controller: widget.tabController,
+          controller: tabController,
           dividerHeight: 0,
           isScrollable: true,
           indicatorColor: Theme.of(context).colorScheme.primary,
@@ -61,49 +54,27 @@ class _CustomTabBarState extends State<CustomTabBar> {
           },
           tabAlignment: TabAlignment.center,
           tabs: <Widget>[
-            for (int i = 0; i < state.tabs.length; i++)
+            for (int i = 0; i < tabs.length; i++)
               Tab(
-                key: ValueKey<StoryType>(state.tabs.elementAt(i)),
+                key: ValueKey<StoryType>(tabs[i]),
                 child: AnimatedDefaultTextStyle(
                   style: TextStyle(
-                    fontFamily: context.read<PreferenceCubit>().state.font.name,
-                    fontSize: () {
-                      if (isHackerNewsThemeEnabled) {
-                        return currentIndex == i
-                            ? TextDimens.pt18
-                            : TextDimens.pt12;
-                      } else {
-                        return currentIndex == i
-                            ? TextDimens.pt14
-                            : TextDimens.pt10;
-                      }
-                    }(),
-                    color: () {
-                      if (isHackerNewsThemeEnabled) {
-                        return currentIndex == i
-                            ? Palette.white
-                            : Palette.black;
-                      } else {
-                        return currentIndex == i
-                            ? Theme.of(context).colorScheme.primary
-                            : Palette.grey;
-                      }
-                    }(),
+                    fontFamily: preferences.font.name,
+                    fontSize: currentIndex == i ? selectedSize : unselectedSize,
+                    color: currentIndex == i ? selectedColor : unselectedColor,
                   ),
                   duration: AppDurations.ms200,
                   child: Text(
-                    isHackerNewsThemeEnabled
-                        ? state.tabs.elementAt(i).label.toLowerCase()
-                        : state.tabs.elementAt(i).label,
+                    hnTheme ? tabs[i].label.toLowerCase() : tabs[i].label,
                     key: ValueKey<String>(
-                      '${state.tabs.elementAt(i).label}-${currentIndex == i}',
+                      '${tabs[i].label}-${currentIndex == i}',
                     ),
                   ),
                 ),
               ),
             Tab(
               child: CustomDescribedFeatureOverlay(
-                onComplete: showOnboarding,
+                onComplete: () => _showOnboarding(context),
                 tapTarget: Icon(
                   Icons.person,
                   size: TextDimens.pt16,
@@ -128,28 +99,12 @@ class _CustomTabBarState extends State<CustomTabBar> {
                       ),
                       child: Icon(
                         Icons.person,
-                        size: () {
-                          if (isHackerNewsThemeEnabled) {
-                            return currentIndex == _profileTabIndex
-                                ? TextDimens.pt20
-                                : TextDimens.pt14;
-                          } else {
-                            return currentIndex == _profileTabIndex
-                                ? TextDimens.pt18
-                                : TextDimens.pt14;
-                          }
-                        }(),
-                        color: () {
-                          if (isHackerNewsThemeEnabled) {
-                            return currentIndex == _profileTabIndex
-                                ? Palette.white
-                                : Palette.black;
-                          } else {
-                            return currentIndex == _profileTabIndex
-                                ? Theme.of(context).colorScheme.primary
-                                : Palette.grey;
-                          }
-                        }(),
+                        size: profileSelected
+                            ? (hnTheme ? TextDimens.pt20 : TextDimens.pt18)
+                            : TextDimens.pt14,
+                        color: profileSelected
+                            ? selectedColor
+                            : unselectedColor,
                       ),
                     );
                   },
@@ -162,7 +117,7 @@ class _CustomTabBarState extends State<CustomTabBar> {
     );
   }
 
-  void showOnboarding() {
+  void _showOnboarding(BuildContext context) {
     Navigator.push<dynamic>(
       context,
       MaterialPageRoute<dynamic>(
@@ -170,11 +125,5 @@ class _CustomTabBarState extends State<CustomTabBar> {
         fullscreenDialog: true,
       ),
     );
-  }
-
-  @override
-  void dispose() {
-    widget.tabController.removeListener(_tabControllerListener);
-    super.dispose();
   }
 }

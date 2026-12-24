@@ -1149,15 +1149,20 @@ final class TabOrderPreference extends StringPreference {
   static final Map<String, StoryType> _tabsByName = StoryType.values
       .asNameMap();
 
-  /// The first five distinct, recognized tabs in saved order.
+  /// The one to five home tabs in the user's chosen order.
   ///
-  /// Missing slots are filled in default order so the tab controller always
-  /// has a page for each slot, even when a newer app saved an unknown name.
+  /// A shorter list is intentional. Only an empty or malformed preference
+  /// needs default tabs to replace missing, duplicate or retired names.
   List<StoryType> get tabs {
-    return <StoryType>{
-      for (final String name in val.split(',')) ?_tabsByName[name],
-      ...StoryType.defaultTabs,
-    }.take(StoryType.defaultTabs.length).toList(growable: false);
+    if (val.isEmpty) return StoryType.defaultTabs;
+    final List<String> names = val.split(',');
+    final Set<StoryType> selected = <StoryType>{
+      for (final String name in names) ?_tabsByName[name],
+    };
+    if (selected.length != names.length) {
+      selected.addAll(StoryType.defaultTabs);
+    }
+    return selected.take(StoryType.defaultTabs.length).toList(growable: false);
   }
 
   @override

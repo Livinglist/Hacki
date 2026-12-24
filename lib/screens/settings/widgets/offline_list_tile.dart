@@ -2,6 +2,7 @@ import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hacki/blocs/blocs.dart';
+import 'package:hacki/cubits/cubits.dart';
 import 'package:hacki/l10n/l10n.dart';
 import 'package:hacki/models/models.dart';
 import 'package:hacki/screens/widgets/widgets.dart';
@@ -16,6 +17,10 @@ class OfflineListTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final bool hasStories = context.select(
+      (PreferenceCubit preferences) =>
+          preferences.state.tabs.any((StoryType tab) => tab.isStoryList),
+    );
     return BlocConsumer<StoriesBloc, StoriesState>(
       listenWhen: (StoriesState previous, StoriesState current) =>
           previous.downloadStatus != current.downloadStatus,
@@ -33,6 +38,9 @@ class OfflineListTile extends StatelessWidget {
       builder: (BuildContext context, StoriesState state) {
         final bool downloading =
             state.downloadStatus == StoriesDownloadStatus.downloading;
+        // A comment-only layout has nothing to download. Keep the cancel
+        // action available if the user changes tabs during a download.
+        if (!downloading && !hasStories) return const SizedBox.shrink();
         final bool downloaded =
             state.downloadStatus == StoriesDownloadStatus.finished;
 

@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "revision": "4cd10eeee7c409e2bcae5f352733e04d1c2eb9db",
+  "revision": "f6e1e47a9876849940ce7bd4f6b9ee7bb09c703b",
   "files": {
     "lib/config/constants.dart": [
       "Added to Pins.",
@@ -271,21 +271,38 @@
     "lib/models/story_type.dart": [
       "ACTIVE",
       "ASK",
+      "All submissions, newest first",
       "BEST",
       "BEST COMMENTS",
       "CLASSIC",
+      "Comments from new accounts",
+      "Daily archive of front page stories",
       "FRONT",
       "HIGHLIGHTS",
       "HIRING",
       "LAUNCHES",
+      "Monthly threads for employers and job seekers",
+      "Most upvoted comments in the last 48 hours",
       "NEW",
       "NEW ASK",
       "NEW SHOW",
       "NOOB COMMENTS",
       "NOOB STORIES",
       "POOL",
+      "Product launches from Y Combinator startups",
+      "Projects shared by their creators",
+      "Questions for the Hacker News community",
+      "Recent stories with the most votes",
       "SHOW",
-      "TOP"
+      "Standout comments from over the years",
+      "Stories from new accounts",
+      "Stories given a second chance at the front page",
+      "Stories on the Hacker News front page",
+      "TOP",
+      "The front page as voted by longtime users",
+      "The latest Ask HN posts",
+      "The latest Show HN posts",
+      "The most active discussions right now"
     ],
     "lib/models/user.dart": [
       "{karma} karma, created on {date}"
@@ -629,6 +646,14 @@
       "You don't have any favorite item.",
       "Your existing settings will be wiped out."
     ],
+    "lib/screens/settings/tab_settings_screen.dart": [
+      "Available tabs",
+      "Current tabs",
+      "Drag tabs across the divider to keep 1 to 5 tabs.",
+      "Reorder {action}",
+      "Reset tabs",
+      "Tab Settings"
+    ],
     "lib/screens/settings/widgets/about_hacki_list_tile.dart": [
       "About"
     ],
@@ -687,8 +712,7 @@
       "Trailing slide action"
     ],
     "lib/screens/settings/widgets/tab_bar_settings.dart": [
-      "Default tab bar",
-      "Hold and drag a tab below to replace one above."
+      "Default tab bar"
     ],
     "lib/screens/settings/widgets/text_scale_factor_settings.dart": [
       "Text scale factor: {label}",

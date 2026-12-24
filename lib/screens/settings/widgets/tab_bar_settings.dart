@@ -2,158 +2,67 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hacki/cubits/cubits.dart';
 import 'package:hacki/l10n/l10n.dart';
 import 'package:hacki/models/models.dart';
+import 'package:hacki/screens/settings/tab_settings_screen.dart';
 import 'package:hacki/styles/styles.dart';
 import 'package:hacki/utils/utils.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// A preview of the active home tabs above the available lists.
-///
-/// The available tabs wrap to fit the screen. Dragging one onto the preview
-/// replaces the highlighted tab. Drags within the preview reorder the tabs.
+/// Shows the current home tabs in order and opens [TabSettingsScreen].
 class TabBarSettings extends StatelessWidget {
   const TabBarSettings({super.key});
 
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: Dimens.pt16),
-      child: BlocBuilder<TabCubit, TabState>(
-        builder: (BuildContext context, TabState state) {
-          return Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: <Widget>[
-              Text('Default tab bar'.i18n),
-              _ActiveTabs(tabs: state.tabs),
-              Text(
-                'Hold and drag a tab below to replace one above.'.i18n,
-                style: Theme.of(context).textTheme.bodySmall,
-              ),
-              Wrap(
-                children: <Widget>[
-                  for (final StoryType tab in state.availableTabs)
-                    _AvailableTab(key: ValueKey<StoryType>(tab), tab: tab),
-                ],
-              ),
-            ],
-          );
-        },
+  void _openSettings(BuildContext context) {
+    HapticFeedbackUtils.selection();
+    final TabCubit tabs = context.read<TabCubit>();
+    Navigator.of(context).push<void>(
+      MaterialPageRoute<void>(
+        builder: (_) => BlocProvider<TabCubit>.value(
+          value: tabs,
+          child: const TabSettingsScreen(),
+        ),
       ),
     );
   }
-}
-
-class _ActiveTabs extends StatelessWidget {
-  const _ActiveTabs({required this.tabs});
-
-  final List<StoryType> tabs;
 
   @override
   Widget build(BuildContext context) {
-    final TabCubit cubit = context.read<TabCubit>();
-    return SizedBox(
-      height: Dimens.pt64,
-      child: LayoutBuilder(
-        builder: (BuildContext context, BoxConstraints constraints) {
-          return ReorderableListView(
-            scrollDirection: Axis.horizontal,
-            physics: const NeverScrollableScrollPhysics(),
-            itemExtent: constraints.maxWidth / tabs.length,
-            buildDefaultDragHandles: false,
-            onReorderItem: cubit.update,
-            onReorderStart: (_) => HapticFeedbackUtils.light(),
+    final ThemeData theme = Theme.of(context);
+    final ColorScheme colors = theme.colorScheme;
+    final List<StoryType> tabs = context.select(
+      (TabCubit cubit) => cubit.state.tabs,
+    );
+    return ListTile(
+      title: Text('Default tab bar'.i18n),
+      onTap: () => _openSettings(context),
+      trailing: const Icon(Icons.chevron_right),
+      subtitle: Padding(
+        padding: const EdgeInsets.only(top: Dimens.pt6),
+        // Long translated names can be read in full without shrinking the text.
+        child: SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: Row(
+            spacing: Dimens.pt4,
             children: <Widget>[
-              for (final (int index, StoryType tab) in tabs.indexed)
-                ReorderableDelayedDragStartListener(
+              for (final StoryType tab in tabs)
+                Container(
                   key: ValueKey<StoryType>(tab),
-                  index: index,
-                  // Each slot accepts a drop across its full width, including
-                  // the space around a short label such as ASK.
-                  child: DragTarget<StoryType>(
-                    onAcceptWithDetails:
-                        (DragTargetDetails<StoryType> details) =>
-                            cubit.replace(index, details.data),
-                    builder:
-                        (
-                          BuildContext context,
-                          List<StoryType?> candidates,
-                          List<dynamic> rejected,
-                        ) => ColoredBox(
-                          color: candidates.isEmpty
-                              ? Palette.transparent
-                              : Theme.of(context).colorScheme.primaryContainer,
-                          child: _TabHandle(tab: tab, isActive: true),
-                        ),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: Dimens.pt8,
+                    vertical: Dimens.pt4,
+                  ),
+                  decoration: ShapeDecoration(
+                    color: colors.secondaryContainer,
+                    shape: const StadiumBorder(),
+                  ),
+                  child: Text(
+                    tab.label,
+                    style: theme.textTheme.labelSmall?.copyWith(
+                      color: colors.onSecondaryContainer,
+                    ),
                   ),
                 ),
             ],
-          );
-        },
-      ),
-    );
-  }
-}
-
-class _AvailableTab extends StatelessWidget {
-  const _AvailableTab({required this.tab, super.key});
-
-  final StoryType tab;
-
-  @override
-  Widget build(BuildContext context) {
-    final Widget handle = _TabHandle(tab: tab);
-    // A long press leaves ordinary swipes free to scroll the settings page.
-    return LongPressDraggable<StoryType>(
-      data: tab,
-      hitTestBehavior: HitTestBehavior.opaque,
-      hapticFeedbackOnStart: false,
-      onDragStarted: HapticFeedbackUtils.light,
-      feedback: FractionalTranslation(
-        translation: const Offset(0, -1),
-        child: Material(
-          elevation: Dimens.pt4,
-          color: Theme.of(context).colorScheme.primaryContainer,
-          child: handle,
-        ),
-      ),
-      childWhenDragging: Opacity(opacity: 0.3, child: handle),
-      child: handle,
-    );
-  }
-}
-
-class _TabHandle extends StatelessWidget {
-  const _TabHandle({required this.tab, this.isActive = false});
-
-  final StoryType tab;
-  final bool isActive;
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: EdgeInsets.symmetric(
-        horizontal: isActive ? Dimens.pt2 : Dimens.pt12,
-      ),
-      child: SizedBox(
-        height: Dimens.pt64,
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: <Widget>[
-            SizedBox(
-              height: Dimens.pt36,
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
-                child: Text(
-                  isActive ? tab.label.replaceFirst(' ', '\n') : tab.label,
-                  textAlign: TextAlign.center,
-                ),
-              ),
-            ),
-            const Icon(
-              Icons.drag_handle_outlined,
-              color: Palette.grey,
-              size: TextDimens.pt14,
-            ),
-          ],
+          ),
         ),
       ),
     );

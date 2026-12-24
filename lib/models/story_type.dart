@@ -75,4 +75,25 @@ enum StoryType {
     whoIsHiring => 'HIRING'.i18n,
     launches => 'LAUNCHES'.i18n,
   };
+
+  /// The subtitle that explains the feed behind each short tab label.
+  String get description => switch (this) {
+    top => 'Stories on the Hacker News front page'.i18n,
+    best => 'Recent stories with the most votes'.i18n,
+    latest => 'All submissions, newest first'.i18n,
+    ask => 'Questions for the Hacker News community'.i18n,
+    show => 'Projects shared by their creators'.i18n,
+    pool => 'Stories given a second chance at the front page'.i18n,
+    front => 'Daily archive of front page stories'.i18n,
+    highlights => 'Standout comments from over the years'.i18n,
+    showNew => 'The latest Show HN posts'.i18n,
+    askNew => 'The latest Ask HN posts'.i18n,
+    bestComments => 'Most upvoted comments in the last 48 hours'.i18n,
+    active => 'The most active discussions right now'.i18n,
+    noobStories => 'Stories from new accounts'.i18n,
+    noobComments => 'Comments from new accounts'.i18n,
+    classic => 'The front page as voted by longtime users'.i18n,
+    whoIsHiring => 'Monthly threads for employers and job seekers'.i18n,
+    launches => 'Product launches from Y Combinator startups'.i18n,
+  };
 }

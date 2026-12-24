@@ -212,6 +212,22 @@ void main() {
     },
   );
 
+  testWidgets('story downloads require at least one active story list', (
+    WidgetTester tester,
+  ) async {
+    preferences.update(
+      TabOrderPreference.fromTabs(const <StoryType>[StoryType.highlights]),
+    );
+    await pumpSettings(tester);
+    expect(find.text('Download Stories'), findsNothing);
+
+    preferences.update(
+      TabOrderPreference.fromTabs(const <StoryType>[StoryType.pool]),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Download Stories'), findsOneWidget);
+  });
+
   testWidgets('Language is directly below Theme', (WidgetTester tester) async {
     await pumpSettings(tester);
     await tester.ensureVisible(find.byType(LanguageSettings));
