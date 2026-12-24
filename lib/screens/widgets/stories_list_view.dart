@@ -40,6 +40,7 @@ class _StoriesListViewState extends State<StoriesListView>
 
   @override
   Widget build(BuildContext context) {
+    final HideCubit hideCubit = context.watch<HideCubit>();
     final StoryType storyType = widget.storyType;
     final Widget header = widget.header;
     final ValueChanged<Story> onStoryTapped = widget.onStoryTapped;
@@ -47,6 +48,8 @@ class _StoriesListViewState extends State<StoriesListView>
     return BlocBuilder<PreferenceCubit, PreferenceState>(
       buildWhen: (PreferenceState previous, PreferenceState current) =>
           (
+            previous.isHideInsteadOfMarkingGrayEnabled,
+            previous.isMarkReadStoriesEnabled,
             previous.isRichStoryTileEnabled,
             previous.isMetadataEnabled,
             previous.isManualPaginationEnabled,
@@ -54,6 +57,8 @@ class _StoriesListViewState extends State<StoriesListView>
             previous.isPreviewImageLeftAligned,
           ) !=
           (
+            current.isHideInsteadOfMarkingGrayEnabled,
+            current.isMarkReadStoriesEnabled,
             current.isRichStoryTileEnabled,
             current.isMetadataEnabled,
             current.isManualPaginationEnabled,
@@ -197,10 +202,7 @@ class _StoriesListViewState extends State<StoriesListView>
                   : const SizedBox.shrink(),
               onMoreTapped: onMoreTapped,
               itemBuilder: (Widget child, Story story) {
-                if (story.hidden) {
-                  return const SizedBox.shrink();
-                } else if (preferenceState.isHideInsteadOfMarkingGrayEnabled &&
-                    context.read<HideCubit>().isHidden(story.id)) {
+                if (story.hidden || hideCubit.isHidden(story.id)) {
                   return const SizedBox.shrink();
                 }
                 return Slidable(
@@ -281,7 +283,8 @@ class _StoriesListViewState extends State<StoriesListView>
                       CustomSlidableAction(
                         onPressed: (_) => mark(story),
                         backgroundColor:
-                            preferenceState.isMarkReadStoriesEnabled
+                            preferenceState.isHideInsteadOfMarkingGrayEnabled ||
+                                preferenceState.isMarkReadStoriesEnabled
                             ? Theme.of(context).colorScheme.primaryContainer
                             : Palette.grey,
                         foregroundColor: Theme.of(

@@ -2,12 +2,15 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:dio/dio.dart';
+import 'package:hacki/config/constants.dart';
 import 'package:hacki/config/locator.dart';
 import 'package:hacki/extensions/extensions.dart';
 import 'package:hacki/models/models.dart';
 import 'package:hacki/repositories/post_repository.dart';
 import 'package:hacki/repositories/postable_repository.dart';
 import 'package:hacki/repositories/preference_repository.dart';
+import 'package:html/dom.dart' show Document, Element;
+import 'package:html/parser.dart';
 
 /// [AuthRepository] if for logging user in/out and performing actions
 /// that require a logged in user such as [flag], [vouch], [favorite],
@@ -195,18 +198,67 @@ class AuthRepository extends PostableRepository with Loggable {
     _sessionRequestedAt = null;
   }
 
-  Future<bool> flag({required int id, required bool flag}) async {
-    final Uri uri = Uri.https(authority, 'flag');
-    final String? username = await _preferenceRepository.username;
-    final String? password = await _preferenceRepository.password;
-    final PostDataMixin data = FlagPostData(
-      acct: username!,
-      pw: password!,
-      id: id,
-      un: flag ? null : 't',
-    );
+  /// Returns true once Hacker News offers to undo this user's flag on [id].
+  Future<bool> flag({required int id}) async {
+    final String? cookie = await sessionCookie();
+    if (cookie == null) return false;
 
-    return performDefaultPost(uri, data);
+    final Options options = Options(
+      headers: <String, String>{HttpHeaders.cookieHeader: cookie},
+      connectTimeout: AppDurations.tenSeconds,
+      receiveTimeout: AppDurations.tenSeconds,
+      followRedirects: false,
+      validateStatus: (int? status) =>
+          status == HttpStatus.ok || status == HttpStatus.found,
+    );
+    final Uri item = Uri.https(authority, 'item', <String, String>{
+      'id': id.toString(),
+    });
+
+    Future<({String auth, bool flagged})?> readFlag() async {
+      final Response<String> response = await dio.getUri<String>(
+        item,
+        options: options,
+      );
+      final Document page = parse(response.data ?? '');
+      if (page.querySelector('.pagetop a[href^="login"]') != null) {
+        await invalidateSession(cookie);
+        return null;
+      }
+
+      // The page can also contain flag links for replies.
+      for (final Element link in page.querySelectorAll(
+        'a[href^="flag?"], a[href^="/flag?"]',
+      )) {
+        final Uri? uri = Uri.tryParse(link.attributes['href']!);
+        if (uri == null || uri.queryParameters['id'] != id.toString()) {
+          continue;
+        }
+        final String? auth = uri.queryParameters['auth'];
+        if (auth == null || auth.isEmpty) continue;
+        return (auth: auth, flagged: uri.queryParameters.containsKey('un'));
+      }
+      return null;
+    }
+
+    try {
+      final ({String auth, bool flagged})? current = await readFlag();
+      if (current == null) return false;
+      if (current.flagged) return true;
+
+      // A redirect alone doesn't prove that Hacker News recorded the flag.
+      final Uri action = Uri.https(authority, 'flag', <String, String>{
+        'id': id.toString(),
+        'auth': current.auth,
+        'goto': 'item?id=$id',
+      });
+      await dio.getUri<void>(action, options: options);
+      return (await readFlag())?.flagged ?? false;
+    } on DioException catch (e) {
+      // The request URL contains the user's authorization token.
+      logError('failed to flag $id: ${e.runtimeType}');
+      return false;
+    }
   }
 
   /// Vouches for a dead item so that it may be restored. Hacker News only

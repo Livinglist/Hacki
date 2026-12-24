@@ -73,6 +73,8 @@ translationCatalogs = <String, Map<String, String>>{
         'Verbindungen laufen jetzt über {address}.',
     'Copy Link to HN on Sharing': 'Beim Teilen Link zu HN kopieren',
     'Copy all': 'Alles kopieren',
+    'Could not confirm the flag on Hacker News.':
+        'Die Meldung auf Hacker News konnte nicht bestätigt werden.',
     'Could not read file.': 'Datei konnte nicht gelesen werden.',
     'Customize item actions': 'Beitragsaktionen anpassen',
     'Dark': 'Dunkel',
@@ -161,6 +163,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Flag this comment posted by {author}?':
         'Diesen Kommentar von {author} melden?',
     'Flag this comment?': 'Diesen Kommentar melden?',
+    'Flag this story posted by {author}?':
+        'Diesen Artikel von {author} melden?',
+    'Flag this story?': 'Diesen Artikel melden?',
     'Font': 'Schriftart',
     'Forward to next position': 'Zur nächsten Position vorwärts',
     'Found a bug in Hacki': 'Fehler in Hacki gefunden',
@@ -432,6 +437,7 @@ translationCatalogs = <String, Map<String, String>>{
         'Artikel oder Kommentare mit diesen Schlüsselwörtern '
         'werden ausgeblendet.',
     'Story': 'Artikel',
+    'Story flagged!': 'Artikel gemeldet!',
     'Submit': 'Veröffentlichen',
     'Submit?': 'Veröffentlichen?',
     'Submitted': 'Veröffentlicht',
@@ -915,6 +921,8 @@ translationCatalogs = <String, Map<String, String>>{
         'Connections now go through {address}.',
     'Copy Link to HN on Sharing': 'Copy Link to HN on Sharing',
     'Copy all': 'Copy all',
+    'Could not confirm the flag on Hacker News.':
+        'Could not confirm the flag on Hacker News.',
     'Could not read file.': 'Could not read file.',
     'Customize item actions': 'Customize item actions',
     'Dark': 'Dark',
@@ -1001,6 +1009,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Flag this comment posted by {author}?':
         'Flag this comment posted by {author}?',
     'Flag this comment?': 'Flag this comment?',
+    'Flag this story posted by {author}?':
+        'Flag this story posted by {author}?',
+    'Flag this story?': 'Flag this story?',
     'Font': 'Font',
     'Forward to next position': 'Forward to next position',
     'Found a bug in Hacki': 'Found a bug in Hacki',
@@ -1258,6 +1269,7 @@ translationCatalogs = <String, Map<String, String>>{
         'Stories or comments containing these keywords will be '
         'hidden.',
     'Story': 'Story',
+    'Story flagged!': 'Story flagged!',
     'Submit': 'Submit',
     'Submit?': 'Submit?',
     'Submitted': 'Submitted',
@@ -1706,6 +1718,8 @@ translationCatalogs = <String, Map<String, String>>{
         'Las conexiones ahora pasan por {address}.',
     'Copy Link to HN on Sharing': 'Copiar enlace a HN al compartir',
     'Copy all': 'Copiar todo',
+    'Could not confirm the flag on Hacker News.':
+        'No se pudo confirmar la denuncia en Hacker News.',
     'Could not read file.': 'No se pudo leer el archivo.',
     'Customize item actions': 'Personalizar acciones de elementos',
     'Dark': 'Oscuro',
@@ -1791,6 +1805,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Flag this comment posted by {author}?':
         '¿Denunciar este comentario de {author}?',
     'Flag this comment?': '¿Denunciar este comentario?',
+    'Flag this story posted by {author}?':
+        '¿Denunciar esta historia de {author}?',
+    'Flag this story?': '¿Denunciar esta historia?',
     'Font': 'Fuente',
     'Forward to next position': 'Ir a la posición siguiente',
     'Found a bug in Hacki': 'Encontré un error en Hacki',
@@ -2058,6 +2075,7 @@ translationCatalogs = <String, Map<String, String>>{
         'Se ocultarán las historias o comentarios que contengan '
         'estas palabras clave.',
     'Story': 'Historia',
+    'Story flagged!': '¡Historia denunciada!',
     'Submit': 'Enviar',
     'Submit?': '¿Enviar?',
     'Submitted': 'Publicaciones',
@@ -2528,6 +2546,8 @@ translationCatalogs = <String, Map<String, String>>{
         'Les connexions passent désormais par {address}.',
     'Copy Link to HN on Sharing': 'Copier le lien vers HN lors du partage',
     'Copy all': 'Tout copier',
+    'Could not confirm the flag on Hacker News.':
+        'Impossible de confirmer le signalement sur Hacker News.',
     'Could not read file.': 'Impossible de lire le fichier.',
     'Customize item actions': 'Personnaliser les actions des éléments',
     'Dark': 'Sombre',
@@ -2615,6 +2635,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Flag this comment posted by {author}?':
         'Signaler ce commentaire publié par {author} ?',
     'Flag this comment?': 'Signaler ce commentaire ?',
+    'Flag this story posted by {author}?':
+        'Signaler cette publication de {author} ?',
+    'Flag this story?': 'Signaler cette publication ?',
     'Font': 'Police',
     'Forward to next position': 'Avancer à la position suivante',
     'Found a bug in Hacki': 'Problème rencontré dans Hacki',
@@ -2892,6 +2915,7 @@ translationCatalogs = <String, Map<String, String>>{
         'Les publications ou commentaires contenant ces mots-clés '
         'seront masqués.',
     'Story': 'Publication',
+    'Story flagged!': 'Publication signalée !',
     'Submit': 'Envoyer',
     'Submit?': 'Envoyer ?',
     'Submitted': 'Contributions',
@@ -3371,6 +3395,8 @@ translationCatalogs = <String, Map<String, String>>{
         'अब कनेक्शन {address} के ज़रिए होंगे।',
     'Copy Link to HN on Sharing': 'साझा करते समय HN लिंक कॉपी करें',
     'Copy all': 'सब कॉपी करें',
+    'Could not confirm the flag on Hacker News.':
+        'Hacker News पर रिपोर्ट की पुष्टि नहीं हो सकी।',
     'Could not read file.': 'फ़ाइल पढ़ी नहीं जा सकी।',
     'Customize item actions': 'पोस्ट की कार्रवाइयाँ बदलें',
     'Dark': 'गहरी',
@@ -3455,6 +3481,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Flag this comment posted by {author}?':
         '{author} की इस टिप्पणी की रिपोर्ट करें?',
     'Flag this comment?': 'इस टिप्पणी की रिपोर्ट करें?',
+    'Flag this story posted by {author}?':
+        '{author} के इस लेख की रिपोर्ट करें?',
+    'Flag this story?': 'इस लेख की रिपोर्ट करें?',
     'Font': 'फ़ॉन्ट',
     'Forward to next position': 'अगली जगह पर जाएँ',
     'Found a bug in Hacki': 'Hacki में एक समस्या मिली',
@@ -3715,6 +3744,7 @@ translationCatalogs = <String, Map<String, String>>{
             'hidden.':
         'इन कीवर्ड वाले लेख या टिप्पणियाँ छिपा दी जाएँगी।',
     'Story': 'लेख',
+    'Story flagged!': 'लेख की रिपोर्ट कर दी गई!',
     'Submit': 'भेजें',
     'Submit?': 'भेजें?',
     'Submitted': 'भेजी गई पोस्ट',
@@ -4168,6 +4198,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Connections now go through {address}.': '接続に {address} を使用するようになりました。',
     'Copy Link to HN on Sharing': '共有時に HN のリンクをコピー',
     'Copy all': 'すべてコピー',
+    'Could not confirm the flag on Hacker News.': 'Hacker News で通報を確認できませんでした。',
     'Could not read file.': 'ファイルを読み込めませんでした。',
     'Customize item actions': '項目の操作をカスタマイズ',
     'Dark': 'ダーク',
@@ -4245,6 +4276,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Flag': '通報',
     'Flag this comment posted by {author}?': '{author} のこのコメントを通報しますか？',
     'Flag this comment?': 'このコメントを通報しますか？',
+    'Flag this story posted by {author}?': '{author} のこの記事を通報しますか？',
+    'Flag this story?': 'この記事を通報しますか？',
     'Font': 'フォント',
     'Forward to next position': '次の位置に進む',
     'Found a bug in Hacki': 'Hacki の不具合を発見',
@@ -4486,6 +4519,7 @@ translationCatalogs = <String, Map<String, String>>{
             'hidden.':
         'ここにあるキーワードを含む記事やコメントを非表示にします。',
     'Story': '記事',
+    'Story flagged!': '記事を通報しました！',
     'Submit': '投稿',
     'Submit?': '投稿しますか？',
     'Submitted': '投稿済み',
@@ -4874,6 +4908,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Connections now go through {address}.': '이제 {address}을(를) 통해 연결합니다.',
     'Copy Link to HN on Sharing': '공유 시 HN 링크 복사',
     'Copy all': '모두 복사',
+    'Could not confirm the flag on Hacker News.':
+        'Hacker News에서 신고 여부를 확인할 수 없습니다.',
     'Could not read file.': '파일을 읽을 수 없습니다.',
     'Customize item actions': '항목 동작 맞춤 설정',
     'Dark': '다크',
@@ -4951,6 +4987,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Flag': '신고',
     'Flag this comment posted by {author}?': '{author} 님이 작성한 이 댓글을 신고할까요?',
     'Flag this comment?': '이 댓글을 신고할까요?',
+    'Flag this story posted by {author}?': '{author} 님이 작성한 이 게시글을 신고할까요?',
+    'Flag this story?': '이 게시글을 신고할까요?',
     'Font': '글꼴',
     'Forward to next position': '다음 위치로 이동',
     'Found a bug in Hacki': 'Hacki에서 버그를 발견했습니다',
@@ -5193,6 +5231,7 @@ translationCatalogs = <String, Map<String, String>>{
             'hidden.':
         '이 키워드가 포함된 게시글이나 댓글은 숨겨집니다.',
     'Story': '게시글',
+    'Story flagged!': '게시글을 신고했습니다!',
     'Submit': '등록',
     'Submit?': '등록할까요?',
     'Submitted': '작성한 글',
@@ -5597,6 +5636,8 @@ translationCatalogs = <String, Map<String, String>>{
         'As conexões agora passam por {address}.',
     'Copy Link to HN on Sharing': 'Copiar link do HN ao compartilhar',
     'Copy all': 'Copiar tudo',
+    'Could not confirm the flag on Hacker News.':
+        'Não foi possível confirmar a denúncia no Hacker News.',
     'Could not read file.': 'Não foi possível ler o arquivo.',
     'Customize item actions': 'Personalizar ações dos itens',
     'Dark': 'Escuro',
@@ -5684,6 +5725,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Flag this comment posted by {author}?':
         'Denunciar este comentário de {author}?',
     'Flag this comment?': 'Denunciar este comentário?',
+    'Flag this story posted by {author}?':
+        'Denunciar esta publicação de {author}?',
+    'Flag this story?': 'Denunciar esta publicação?',
     'Font': 'Fonte',
     'Forward to next position': 'Avançar à próxima posição',
     'Found a bug in Hacki': 'Encontrei um erro no Hacki',
@@ -5954,6 +5998,7 @@ translationCatalogs = <String, Map<String, String>>{
         'Publicações ou comentários que contenham estas '
         'palavras-chave serão ocultados.',
     'Story': 'Publicação',
+    'Story flagged!': 'Publicação denunciada!',
     'Submit': 'Publicar',
     'Submit?': 'Publicar?',
     'Submitted': 'Enviados',
@@ -6420,6 +6465,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Connections now go through {address}.': '连接现在通过 {address} 进行。',
     'Copy Link to HN on Sharing': '分享时复制 HN 链接',
     'Copy all': '全部复制',
+    'Could not confirm the flag on Hacker News.': '无法确认 Hacker News 是否已收到举报。',
     'Could not read file.': '无法读取文件。',
     'Customize item actions': '自定义条目操作',
     'Dark': '深色',
@@ -6494,6 +6540,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Flag': '举报',
     'Flag this comment posted by {author}?': '举报 {author} 发布的此评论？',
     'Flag this comment?': '举报此评论？',
+    'Flag this story posted by {author}?': '举报 {author} 发布的这篇文章？',
+    'Flag this story?': '举报此文章？',
     'Font': '字体',
     'Forward to next position': '前往下一个位置',
     'Found a bug in Hacki': '发现 Hacki 的一个问题',
@@ -6728,6 +6776,7 @@ translationCatalogs = <String, Map<String, String>>{
             'hidden.':
         '包含这些关键词的文章或评论将被隐藏。',
     'Story': '文章',
+    'Story flagged!': '文章已举报！',
     'Submit': '提交',
     'Submit?': '提交？',
     'Submitted': '已发布',
@@ -7098,6 +7147,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Connections now go through {address}.': '連線現在會經由 {address}。',
     'Copy Link to HN on Sharing': '分享時複製 HN 連結',
     'Copy all': '全部複製',
+    'Could not confirm the flag on Hacker News.': '無法確認 Hacker News 是否已收到檢舉。',
     'Could not read file.': '無法讀取檔案。',
     'Customize item actions': '自訂項目操作',
     'Dark': '深色',
@@ -7172,6 +7222,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Flag': '檢舉',
     'Flag this comment posted by {author}?': '要檢舉 {author} 發表的這則留言嗎？',
     'Flag this comment?': '要檢舉這則留言嗎？',
+    'Flag this story posted by {author}?': '要檢舉 {author} 發表的這篇文章嗎？',
+    'Flag this story?': '要檢舉這篇文章嗎？',
     'Font': '字型',
     'Forward to next position': '前往下一個位置',
     'Found a bug in Hacki': '發現 Hacki 的一個問題',
@@ -7406,6 +7458,7 @@ translationCatalogs = <String, Map<String, String>>{
             'hidden.':
         '包含這些關鍵字的文章或留言將被隱藏。',
     'Story': '文章',
+    'Story flagged!': '文章已檢舉！',
     'Submit': '送出',
     'Submit?': '送出？',
     'Submitted': '已發表',

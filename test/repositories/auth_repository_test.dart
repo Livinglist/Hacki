@@ -12,15 +12,17 @@ import 'package:mocktail/mocktail.dart';
 import '../mocks/mocks.dart';
 
 class _Request {
-  _Request(this.uri, this.body);
+  _Request(this.options, this.body);
 
-  final Uri uri;
+  final RequestOptions options;
   final Map<String, String> body;
+
+  Uri get uri => options.uri;
 }
 
-/// Answers every request the way Hacker News answers a form post.
 class _HackerNewsAdapter implements HttpClientAdapter {
   final List<_Request> requests = <_Request>[];
+  final List<String> itemPages = <String>[];
   int statusCode = HttpStatus.found;
   List<String> cookies = <String>[
     'user=alice&0123abcd; Expires=Wed, 15 Dec 2027 00:00:00 GMT; HttpOnly',
@@ -35,8 +37,11 @@ class _HackerNewsAdapter implements HttpClientAdapter {
     final BytesBuilder bytes = BytesBuilder();
     await requestStream?.forEach(bytes.add);
     requests.add(
-      _Request(options.uri, Uri.splitQueryString(utf8.decode(bytes.toBytes()))),
+      _Request(options, Uri.splitQueryString(utf8.decode(bytes.toBytes()))),
     );
+    if (options.uri.path == '/item') {
+      return ResponseBody.fromString(itemPages.removeAt(0), HttpStatus.ok);
+    }
     return ResponseBody.fromString(
       '',
       statusCode,
@@ -275,6 +280,85 @@ void main() {
         isTrue,
       );
       expect(saved, isNull);
+    });
+  });
+
+  group('flag', () {
+    const String flag =
+        '<a href="flag?id=42&amp;auth=token&amp;goto=item%3Fid%3D42">flag</a>';
+    const String unflag =
+        '<a href="flag?id=42&amp;un=t&amp;auth=token">unflag</a>';
+    const String other =
+        '<a href="flag?id=420&amp;auth=other&amp;un=t">unflag</a>';
+
+    setUp(() {
+      saved = (username: 'alice', cookie: 'user=alice&session');
+    });
+
+    test('uses the token for this item and checks the result', () async {
+      const String host = 'https://news.ycombinator.com';
+      adapter.itemPages.addAll(<String>['$other$flag', unflag]);
+
+      expect(await repository.flag(id: 42), isTrue);
+      expect(
+        adapter.requests.map((_Request request) => request.uri.toString()),
+        <String>[
+          '$host/item?id=42',
+          '$host/flag?id=42&auth=token&goto=item%3Fid%3D42',
+          '$host/item?id=42',
+        ],
+      );
+      for (final _Request request in adapter.requests) {
+        expect(request.options.method, 'GET');
+        expect(request.options.followRedirects, isFalse);
+        expect(
+          request.options.headers[HttpHeaders.cookieHeader],
+          saved!.cookie,
+        );
+        expect(request.body, isEmpty);
+      }
+    });
+
+    test('does not undo a flag on a repeated request', () async {
+      adapter.itemPages.add(unflag);
+
+      expect(await repository.flag(id: 42), isTrue);
+      expect(adapter.requests.single.uri.path, '/item');
+    });
+
+    test('a redirect without an unflag link is not confirmation', () async {
+      adapter.itemPages.addAll(<String>[flag, '$other$flag']);
+
+      expect(await repository.flag(id: 42), isFalse);
+      expect(adapter.requests, hasLength(3));
+    });
+
+    test('requires a token for this item on Hacker News', () async {
+      adapter.itemPages.add(
+        '$other<a href="flag?id=42">flag</a> '
+        '<a href="https://example.com/flag?id=42&amp;auth=x">flag</a>',
+      );
+
+      expect(await repository.flag(id: 42), isFalse);
+      expect(adapter.requests.single.uri.path, '/item');
+    });
+
+    test('invalidates a session that Hacker News rejected', () async {
+      adapter.itemPages.add(
+        '<span class="pagetop"><a href="login?goto=news">login</a></span>',
+      );
+
+      expect(await repository.flag(id: 42), isFalse);
+      expect(saved, isNull);
+      expect(adapter.requests.single.uri.path, '/item');
+    });
+
+    test('reports a refused flag request', () async {
+      adapter.itemPages.add(flag);
+      adapter.statusCode = HttpStatus.forbidden;
+
+      expect(await repository.flag(id: 42), isFalse);
+      expect(adapter.requests, hasLength(2));
     });
   });
 
