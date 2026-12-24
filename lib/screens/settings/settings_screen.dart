@@ -271,6 +271,7 @@ class _SettingsViewState extends State<SettingsView>
               ),
               const SizedBox(height: Dimens.pt12),
               const TabBarSettings(),
+              const SizedBox(height: Dimens.pt8),
               const TextScaleFactorSettings(),
               const Divider(),
               AnimatedSize(

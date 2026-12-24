@@ -68,6 +68,15 @@ class PreferenceCubit extends Cubit<PreferenceState> with Loggable {
         in Preference.allPreferences.whereType<StringPreference>()) {
       if (p is LanguagePreference) continue;
       final String? value = await initPreference<String>(p);
+      if (p is TabOrderPreference && value == null) {
+        final int? order = await _preferenceRepository.getInt(
+          TabOrderPreference.legacyKey,
+        );
+        if (order != null) {
+          update(TabOrderPreference.fromLegacy(order));
+          continue;
+        }
+      }
       emit(state.copyWithPreference(p.copyWith(val: value)));
     }
 
