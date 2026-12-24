@@ -81,13 +81,11 @@ enum StoryType {
   /// Uses the [Hacker News Lists](https://news.ycombinator.com/lists) wording
   /// where available. Top, New, Ask and Show have no entries there.
   String get description => switch (this) {
-    top => 'Stories on the Hacker News front page'.i18n,
+    top => 'Current front page submissions'.i18n,
     best => 'Highest-voted recent links'.i18n,
-    latest => 'All submissions, newest first'.i18n,
-    ask =>
-      'Ask HN questions that have earned enough points to appear here'.i18n,
-    show =>
-      'Show HN projects that have earned enough points to appear here'.i18n,
+    latest => 'The newest submissions'.i18n,
+    ask => 'Ask HN (text) posts with at least a few points'.i18n,
+    show => 'Show HN posts with at least a few points'.i18n,
     pool => 'Links selected for a second chance at the front page'.i18n,
     front => 'Front page submissions for a given day (e.g. 2016-06-20)'.i18n,
     highlights => 'Particularly good comments from over the years'.i18n,

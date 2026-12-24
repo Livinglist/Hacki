@@ -30,12 +30,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Added to favorites.': 'Zu Favoriten hinzugefügt.',
     'All': 'Alle',
     'All favorites have been removed.': 'Alle Favoriten wurden entfernt.',
-    'All submissions, newest first': 'Alle Beiträge, neueste zuerst',
     'Ancestors:': 'Übergeordnete Kommentare:',
-    'Ask HN questions that have earned enough points to appear '
-            'here':
-        'Fragen aus Ask HN, die genug Punkte für diese Liste '
-        'erhalten haben',
+    'Ask HN (text) posts with at least a few points':
+        'Textbeiträge aus Ask HN mit mindestens ein paar Punkten',
     'At level {level}.': 'Auf Ebene {level}.',
     'Available tabs': 'Verfügbare Tabs',
     'BEST': 'BESTE',
@@ -86,6 +83,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Could not confirm the flag on Hacker News.':
         'Die Meldung auf Hacker News konnte nicht bestätigt werden.',
     'Could not read file.': 'Datei konnte nicht gelesen werden.',
+    'Current front page submissions': 'Aktuelle Beiträge auf der Startseite',
     'Current tabs': 'Aktuelle Tabs',
     'Customize item actions': 'Beitragsaktionen anpassen',
     'Dark': 'Dunkel',
@@ -439,10 +437,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Shortcut': 'Kurzbefehl',
     'Show Dead Comments': 'Gesperrte Kommentare anzeigen',
     'Show Favicon': 'Favicon anzeigen',
-    'Show HN projects that have earned enough points to appear '
-            'here':
-        'Projekte aus Show HN, die genug Punkte für diese Liste '
-        'erhalten haben',
+    'Show HN posts with at least a few points':
+        'Beiträge aus Show HN mit mindestens ein paar Punkten',
     'Show Metadata': 'Metadaten anzeigen',
     'Show Parent Story': 'Übergeordneten Artikel anzeigen',
     'Show Preview Image': 'Vorschaubild anzeigen',
@@ -464,8 +460,6 @@ translationCatalogs = <String, Map<String, String>>{
             'hidden.':
         'Beiträge von diesen Domains und ihren Subdomains werden '
         'ausgeblendet.',
-    'Stories on the Hacker News front page':
-        'Beiträge auf der Startseite von Hacker News',
     'Stories or comments containing these keywords will be '
             'hidden.':
         'Artikel oder Kommentare mit diesen Schlüsselwörtern '
@@ -567,6 +561,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Text scale factor: {label}': 'Textskalierung: {label}',
     'The newest Ask HN (text) posts': 'Die neuesten Textbeiträge aus Ask HN',
     'The newest Show HN posts': 'Die neuesten Beiträge aus Show HN',
+    'The newest submissions': 'Die neuesten Beiträge',
     'Theme': 'Design',
     'This will not affect favorites saved in your Hacker News '
             'account.':
@@ -920,12 +915,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Added to favorites.': 'Added to favorites.',
     'All': 'All',
     'All favorites have been removed.': 'All favorites have been removed.',
-    'All submissions, newest first': 'All submissions, newest first',
     'Ancestors:': 'Ancestors:',
-    'Ask HN questions that have earned enough points to appear '
-            'here':
-        'Ask HN questions that have earned enough points to appear '
-        'here',
+    'Ask HN (text) posts with at least a few points':
+        'Ask HN (text) posts with at least a few points',
     'At level {level}.': 'At level {level}.',
     'Available tabs': 'Available tabs',
     'BEST': 'BEST',
@@ -973,6 +965,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Could not confirm the flag on Hacker News.':
         'Could not confirm the flag on Hacker News.',
     'Could not read file.': 'Could not read file.',
+    'Current front page submissions': 'Current front page submissions',
     'Current tabs': 'Current tabs',
     'Customize item actions': 'Customize item actions',
     'Dark': 'Dark',
@@ -1308,10 +1301,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Shortcut': 'Shortcut',
     'Show Dead Comments': 'Show Dead Comments',
     'Show Favicon': 'Show Favicon',
-    'Show HN projects that have earned enough points to appear '
-            'here':
-        'Show HN projects that have earned enough points to appear '
-        'here',
+    'Show HN posts with at least a few points':
+        'Show HN posts with at least a few points',
     'Show Metadata': 'Show Metadata',
     'Show Parent Story': 'Show Parent Story',
     'Show Preview Image': 'Show Preview Image',
@@ -1333,8 +1324,6 @@ translationCatalogs = <String, Map<String, String>>{
             'hidden.':
         'Stories from these domains and their subdomains will be '
         'hidden.',
-    'Stories on the Hacker News front page':
-        'Stories on the Hacker News front page',
     'Stories or comments containing these keywords will be '
             'hidden.':
         'Stories or comments containing these keywords will be '
@@ -1421,6 +1410,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Text scale factor: {label}': 'Text scale factor: {label}',
     'The newest Ask HN (text) posts': 'The newest Ask HN (text) posts',
     'The newest Show HN posts': 'The newest Show HN posts',
+    'The newest submissions': 'The newest submissions',
     'Theme': 'Theme',
     'This will not affect favorites saved in your Hacker News '
             'account.':
@@ -1752,13 +1742,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Added to favorites.': 'Añadido a favoritos.',
     'All': 'Todas',
     'All favorites have been removed.': 'Se han eliminado todos los favoritos.',
-    'All submissions, newest first':
-        'Todos los envíos, del más reciente al más antiguo',
     'Ancestors:': 'Comentarios superiores:',
-    'Ask HN questions that have earned enough points to appear '
-            'here':
-        'Preguntas de Ask HN que han conseguido suficientes puntos '
-        'para aparecer aquí',
+    'Ask HN (text) posts with at least a few points':
+        'Publicaciones de texto de Ask HN con al menos unos pocos '
+        'puntos',
     'At level {level}.': 'En el nivel {level}.',
     'Available tabs': 'Pestañas disponibles',
     'BEST': 'MEJORES',
@@ -1809,6 +1796,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Could not confirm the flag on Hacker News.':
         'No se pudo confirmar la denuncia en Hacker News.',
     'Could not read file.': 'No se pudo leer el archivo.',
+    'Current front page submissions': 'Publicaciones actuales de portada',
     'Current tabs': 'Pestañas actuales',
     'Customize item actions': 'Personalizar acciones de elementos',
     'Dark': 'Oscuro',
@@ -2155,10 +2143,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Shortcut': 'Atajo',
     'Show Dead Comments': 'Mostrar comentarios inactivos',
     'Show Favicon': 'Mostrar icono del sitio',
-    'Show HN projects that have earned enough points to appear '
-            'here':
-        'Proyectos de Show HN que han conseguido suficientes '
-        'puntos para aparecer aquí',
+    'Show HN posts with at least a few points':
+        'Publicaciones de Show HN con al menos unos pocos puntos',
     'Show Metadata': 'Mostrar metadatos',
     'Show Parent Story': 'Mostrar historia superior',
     'Show Preview Image': 'Mostrar imagen de vista previa',
@@ -2180,8 +2166,6 @@ translationCatalogs = <String, Map<String, String>>{
             'hidden.':
         'Se ocultarán las historias de estos dominios y sus '
         'subdominios.',
-    'Stories on the Hacker News front page':
-        'Publicaciones de la portada de Hacker News',
     'Stories or comments containing these keywords will be '
             'hidden.':
         'Se ocultarán las historias o comentarios que contengan '
@@ -2275,6 +2259,7 @@ translationCatalogs = <String, Map<String, String>>{
     'The newest Ask HN (text) posts':
         'Las publicaciones de texto más recientes de Ask HN',
     'The newest Show HN posts': 'Las publicaciones más recientes de Show HN',
+    'The newest submissions': 'Las publicaciones más recientes',
     'Theme': 'Tema',
     'This will not affect favorites saved in your Hacker News '
             'account.':
@@ -2622,13 +2607,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Added to favorites.': 'Ajouté aux favoris.',
     'All': 'Toutes',
     'All favorites have been removed.': 'Tous les favoris ont été supprimés.',
-    'All submissions, newest first':
-        'Toutes les publications, les plus récentes en premier',
     'Ancestors:': 'Commentaires parents :',
-    'Ask HN questions that have earned enough points to appear '
-            'here':
-        'Questions publiées sur Ask HN qui ont obtenu assez de '
-        'points pour apparaître ici',
+    'Ask HN (text) posts with at least a few points':
+        'Publications textuelles d’Ask HN avec au moins quelques '
+        'points',
     'At level {level}.': 'Au niveau {level}.',
     'Available tabs': 'Onglets disponibles',
     'BEST': 'MEILLEURES',
@@ -2679,6 +2661,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Could not confirm the flag on Hacker News.':
         'Impossible de confirmer le signalement sur Hacker News.',
     'Could not read file.': 'Impossible de lire le fichier.',
+    'Current front page submissions': 'Publications actuellement à la une',
     'Current tabs': 'Onglets actuels',
     'Customize item actions': 'Personnaliser les actions des éléments',
     'Dark': 'Sombre',
@@ -3035,10 +3018,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Shortcut': 'Raccourci',
     'Show Dead Comments': 'Afficher les commentaires désactivés',
     'Show Favicon': 'Afficher l’icône du site',
-    'Show HN projects that have earned enough points to appear '
-            'here':
-        'Projets présentés sur Show HN qui ont obtenu assez de '
-        'points pour apparaître ici',
+    'Show HN posts with at least a few points':
+        'Publications de Show HN avec au moins quelques points',
     'Show Metadata': 'Afficher les métadonnées',
     'Show Parent Story': 'Afficher la publication parente',
     'Show Preview Image': 'Afficher l’image d’aperçu',
@@ -3063,7 +3044,6 @@ translationCatalogs = <String, Map<String, String>>{
             'hidden.':
         'Les articles de ces domaines et de leurs sous-domaines '
         'seront masqués.',
-    'Stories on the Hacker News front page': 'Articles à la une de Hacker News',
     'Stories or comments containing these keywords will be '
             'hidden.':
         'Les publications ou commentaires contenant ces mots-clés '
@@ -3158,6 +3138,7 @@ translationCatalogs = <String, Map<String, String>>{
     'The newest Ask HN (text) posts':
         'Les publications textuelles les plus récentes d’Ask HN',
     'The newest Show HN posts': 'Les publications les plus récentes de Show HN',
+    'The newest submissions': 'Les publications les plus récentes',
     'Theme': 'Thème',
     'This will not affect favorites saved in your Hacker News '
             'account.':
@@ -3515,12 +3496,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Added to favorites.': 'पसंदीदा में जोड़ा गया।',
     'All': 'सभी',
     'All favorites have been removed.': 'सभी पसंदीदा हटा दिए गए।',
-    'All submissions, newest first': 'सभी पोस्ट, सबसे नई पहले',
     'Ancestors:': 'पिछली टिप्पणियाँ:',
-    'Ask HN questions that have earned enough points to appear '
-            'here':
-        'Ask HN के वे सवाल जिन्हें यहाँ दिखने के लिए पर्याप्त अंक '
-        'मिले हैं',
+    'Ask HN (text) posts with at least a few points':
+        'कम से कम कुछ अंक पाने वाली Ask HN की टेक्स्ट पोस्ट',
     'At level {level}.': 'स्तर {level} पर।',
     'Available tabs': 'उपलब्ध टैब',
     'BEST': 'सर्वश्रेष्ठ',
@@ -3569,6 +3547,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Could not confirm the flag on Hacker News.':
         'Hacker News पर रिपोर्ट की पुष्टि नहीं हो सकी।',
     'Could not read file.': 'फ़ाइल पढ़ी नहीं जा सकी।',
+    'Current front page submissions': 'फ़िलहाल मुख्य पृष्ठ पर दिखने वाली पोस्ट',
     'Current tabs': 'मौजूदा टैब',
     'Customize item actions': 'पोस्ट की कार्रवाइयाँ बदलें',
     'Dark': 'गहरी',
@@ -3907,10 +3886,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Shortcut': 'शॉर्टकट',
     'Show Dead Comments': 'निष्क्रिय टिप्पणियाँ दिखाएँ',
     'Show Favicon': 'फ़ेविकॉन दिखाएँ',
-    'Show HN projects that have earned enough points to appear '
-            'here':
-        'Show HN के वे प्रोजेक्ट जिन्हें यहाँ दिखने के लिए '
-        'पर्याप्त अंक मिले हैं',
+    'Show HN posts with at least a few points':
+        'कम से कम कुछ अंक पाने वाली Show HN की पोस्ट',
     'Show Metadata': 'अतिरिक्त जानकारी दिखाएँ',
     'Show Parent Story': 'मूल लेख दिखाएँ',
     'Show Preview Image': 'पूर्वावलोकन तस्वीर दिखाएँ',
@@ -3931,8 +3908,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Stories from these domains and their subdomains will be '
             'hidden.':
         'इन डोमेन और इनके सबडोमेन की कहानियाँ छिपा दी जाएँगी।',
-    'Stories on the Hacker News front page':
-        'Hacker News के मुख्य पृष्ठ पर दिखने वाली पोस्ट',
     'Stories or comments containing these keywords will be '
             'hidden.':
         'इन कीवर्ड वाले लेख या टिप्पणियाँ छिपा दी जाएँगी।',
@@ -4023,6 +3998,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Text scale factor: {label}': 'टेक्स्ट का आकार: {label}',
     'The newest Ask HN (text) posts': 'Ask HN की सबसे नई टेक्स्ट पोस्ट',
     'The newest Show HN posts': 'Show HN की सबसे नई पोस्ट',
+    'The newest submissions': 'सबसे नई पोस्ट',
     'Theme': 'थीम',
     'This will not affect favorites saved in your Hacker News '
             'account.':
@@ -4360,11 +4336,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Added to favorites.': 'お気に入りに追加しました。',
     'All': 'すべて',
     'All favorites have been removed.': 'お気に入りをすべて削除しました。',
-    'All submissions, newest first': 'すべての投稿を新しい順に表示',
     'Ancestors:': '親コメント：',
-    'Ask HN questions that have earned enough points to appear '
-            'here':
-        'ここに掲載されるのに十分なポイントを獲得した Ask HN の質問',
+    'Ask HN (text) posts with at least a few points':
+        '数ポイント以上を獲得した Ask HN の投稿（テキスト）',
     'At level {level}.': '階層 {level}。',
     'Available tabs': '追加できるタブ',
     'BEST': 'ベスト',
@@ -4407,6 +4381,7 @@ translationCatalogs = <String, Map<String, String>>{
         'Hacker News で通報の取り消しを確認できませんでした。',
     'Could not confirm the flag on Hacker News.': 'Hacker News で通報を確認できませんでした。',
     'Could not read file.': 'ファイルを読み込めませんでした。',
+    'Current front page submissions': '現在トップページに掲載されている投稿',
     'Current tabs': '現在のタブ',
     'Customize item actions': '項目の操作をカスタマイズ',
     'Dark': 'ダーク',
@@ -4716,9 +4691,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Shortcut': 'ショートカット',
     'Show Dead Comments': '無効なコメントを表示',
     'Show Favicon': 'サイトアイコンを表示',
-    'Show HN projects that have earned enough points to appear '
-            'here':
-        'ここに掲載されるのに十分なポイントを獲得した Show HN のプロジェクト',
+    'Show HN posts with at least a few points': '数ポイント以上を獲得した Show HN の投稿',
     'Show Metadata': 'メタデータを表示',
     'Show Parent Story': '親の記事を表示',
     'Show Preview Image': 'プレビュー画像を表示',
@@ -4739,7 +4712,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Stories from these domains and their subdomains will be '
             'hidden.':
         'これらのドメインとサブドメインの記事は非表示になります。',
-    'Stories on the Hacker News front page': 'Hacker News のトップページに掲載中の記事',
     'Stories or comments containing these keywords will be '
             'hidden.':
         'ここにあるキーワードを含む記事やコメントを非表示にします。',
@@ -4809,6 +4781,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Text scale factor: {label}': '文字の拡大率：{label}',
     'The newest Ask HN (text) posts': 'Ask HN の新着投稿（テキスト）',
     'The newest Show HN posts': 'Show HN の新着投稿',
+    'The newest submissions': '最新の投稿',
     'Theme': 'テーマ',
     'This will not affect favorites saved in your Hacker News '
             'account.':
@@ -5102,11 +5075,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Added to favorites.': '즐겨찾기에 추가했습니다.',
     'All': '모두',
     'All favorites have been removed.': '즐겨찾기를 모두 삭제했습니다.',
-    'All submissions, newest first': '모든 게시글을 최신순으로 표시',
     'Ancestors:': '상위 항목:',
-    'Ask HN questions that have earned enough points to appear '
-            'here':
-        '여기에 표시될 만큼 포인트를 얻은 Ask HN 질문입니다',
+    'Ask HN (text) posts with at least a few points':
+        '최소 몇 포인트를 얻은 Ask HN 게시글(텍스트)',
     'At level {level}.': '{level}단계 댓글입니다.',
     'Available tabs': '사용 가능한 탭',
     'BEST': '최고',
@@ -5150,6 +5121,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Could not confirm the flag on Hacker News.':
         'Hacker News에서 신고 여부를 확인할 수 없습니다.',
     'Could not read file.': '파일을 읽을 수 없습니다.',
+    'Current front page submissions': '현재 첫 페이지에 올라온 글',
     'Current tabs': '현재 탭',
     'Customize item actions': '항목 동작 맞춤 설정',
     'Dark': '다크',
@@ -5460,9 +5432,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Shortcut': '바로가기',
     'Show Dead Comments': '비활성 댓글 표시',
     'Show Favicon': '파비콘 표시',
-    'Show HN projects that have earned enough points to appear '
-            'here':
-        '여기에 표시될 만큼 포인트를 얻은 Show HN 프로젝트입니다',
+    'Show HN posts with at least a few points': '최소 몇 포인트를 얻은 Show HN 게시글',
     'Show Metadata': '메타데이터 표시',
     'Show Parent Story': '상위 게시글 표시',
     'Show Preview Image': '미리 보기 이미지 표시',
@@ -5483,7 +5453,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Stories from these domains and their subdomains will be '
             'hidden.':
         '이 도메인과 하위 도메인의 게시글이 숨겨집니다.',
-    'Stories on the Hacker News front page': 'Hacker News 첫 페이지에 올라온 글',
     'Stories or comments containing these keywords will be '
             'hidden.':
         '이 키워드가 포함된 게시글이나 댓글은 숨겨집니다.',
@@ -5560,6 +5529,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Text scale factor: {label}': '텍스트 배율: {label}',
     'The newest Ask HN (text) posts': '최신 Ask HN 게시글(텍스트)',
     'The newest Show HN posts': '최신 Show HN 게시글',
+    'The newest submissions': '최신 게시글',
     'Theme': '테마',
     'This will not affect favorites saved in your Hacker News '
             'account.':
@@ -5856,13 +5826,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Added to favorites.': 'Adicionado aos favoritos.',
     'All': 'Todas',
     'All favorites have been removed.': 'Todos os favoritos foram removidos.',
-    'All submissions, newest first':
-        'Todas as publicações, das mais recentes às mais antigas',
     'Ancestors:': 'Comentários anteriores:',
-    'Ask HN questions that have earned enough points to appear '
-            'here':
-        'Perguntas do Ask HN que receberam pontos suficientes para '
-        'aparecer aqui',
+    'Ask HN (text) posts with at least a few points':
+        'Publicações de texto do Ask HN com pelo menos alguns '
+        'pontos',
     'At level {level}.': 'No nível {level}.',
     'Available tabs': 'Abas disponíveis',
     'BEST': 'MELHORES',
@@ -5913,6 +5880,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Could not confirm the flag on Hacker News.':
         'Não foi possível confirmar a denúncia no Hacker News.',
     'Could not read file.': 'Não foi possível ler o arquivo.',
+    'Current front page submissions': 'Publicações atuais da página inicial',
     'Current tabs': 'Abas atuais',
     'Customize item actions': 'Personalizar ações dos itens',
     'Dark': 'Escuro',
@@ -6264,10 +6232,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Shortcut': 'Atalho',
     'Show Dead Comments': 'Mostrar comentários removidos',
     'Show Favicon': 'Mostrar ícone do site',
-    'Show HN projects that have earned enough points to appear '
-            'here':
-        'Projetos do Show HN que receberam pontos suficientes para '
-        'aparecer aqui',
+    'Show HN posts with at least a few points':
+        'Publicações do Show HN com pelo menos alguns pontos',
     'Show Metadata': 'Mostrar metadados',
     'Show Parent Story': 'Mostrar publicação original',
     'Show Preview Image': 'Mostrar imagem de prévia',
@@ -6289,8 +6255,6 @@ translationCatalogs = <String, Map<String, String>>{
             'hidden.':
         'As histórias destes domínios e seus subdomínios serão '
         'ocultadas.',
-    'Stories on the Hacker News front page':
-        'Posts na página inicial do Hacker News',
     'Stories or comments containing these keywords will be '
             'hidden.':
         'Publicações ou comentários que contenham estas '
@@ -6387,6 +6351,7 @@ translationCatalogs = <String, Map<String, String>>{
     'The newest Ask HN (text) posts':
         'As publicações de texto mais recentes do Ask HN',
     'The newest Show HN posts': 'As publicações mais recentes do Show HN',
+    'The newest submissions': 'As publicações mais recentes',
     'Theme': 'Tema',
     'This will not affect favorites saved in your Hacker News '
             'account.':
@@ -6735,11 +6700,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Added to favorites.': '已添加到收藏。',
     'All': '全部',
     'All favorites have been removed.': '已删除所有收藏。',
-    'All submissions, newest first': '按时间从新到旧排列的所有投稿',
     'Ancestors:': '上级评论：',
-    'Ask HN questions that have earned enough points to appear '
-            'here':
-        '已获得足够积分、可在此显示的 Ask HN 问题',
+    'Ask HN (text) posts with at least a few points': '至少获得几分的 Ask HN 文字投稿',
     'At level {level}.': '第 {level} 层。',
     'Available tabs': '可用标签页',
     'BEST': '精选',
@@ -6780,6 +6742,7 @@ translationCatalogs = <String, Map<String, String>>{
         '无法确认 Hacker News 上的举报是否已撤销。',
     'Could not confirm the flag on Hacker News.': '无法确认 Hacker News 是否已收到举报。',
     'Could not read file.': '无法读取文件。',
+    'Current front page submissions': '当前首页上的投稿',
     'Current tabs': '当前标签页',
     'Customize item actions': '自定义条目操作',
     'Dark': '深色',
@@ -7080,9 +7043,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Shortcut': '快捷操作',
     'Show Dead Comments': '显示已失效的评论',
     'Show Favicon': '显示网站图标',
-    'Show HN projects that have earned enough points to appear '
-            'here':
-        '已获得足够积分、可在此显示的 Show HN 项目',
+    'Show HN posts with at least a few points': '至少获得几分的 Show HN 投稿',
     'Show Metadata': '显示附加信息',
     'Show Parent Story': '显示上级文章',
     'Show Preview Image': '显示预览图片',
@@ -7102,7 +7063,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Stories from these domains and their subdomains will be '
             'hidden.':
         '来自这些域名及其子域名的文章将被隐藏。',
-    'Stories on the Hacker News front page': 'Hacker News 首页上的文章',
     'Stories or comments containing these keywords will be '
             'hidden.':
         '包含这些关键词的文章或评论将被隐藏。',
@@ -7167,6 +7127,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Text scale factor: {label}': '文字缩放比例：{label}',
     'The newest Ask HN (text) posts': '最新的 Ask HN 文字投稿',
     'The newest Show HN posts': '最新的 Show HN 投稿',
+    'The newest submissions': '最新投稿',
     'Theme': '主题',
     'This will not affect favorites saved in your Hacker News '
             'account.':
@@ -7449,11 +7410,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Added to favorites.': '已加入收藏。',
     'All': '全部',
     'All favorites have been removed.': '已刪除所有收藏。',
-    'All submissions, newest first': '所有投稿，由新到舊排列',
     'Ancestors:': '上層留言：',
-    'Ask HN questions that have earned enough points to appear '
-            'here':
-        '已獲得足夠積分、可在此顯示的 Ask HN 問題',
+    'Ask HN (text) posts with at least a few points': '至少獲得幾分的 Ask HN 文字投稿',
     'At level {level}.': '第 {level} 層。',
     'Available tabs': '可用的分頁',
     'BEST': '精選',
@@ -7494,6 +7452,7 @@ translationCatalogs = <String, Map<String, String>>{
         '無法確認 Hacker News 上的檢舉是否已撤銷。',
     'Could not confirm the flag on Hacker News.': '無法確認 Hacker News 是否已收到檢舉。',
     'Could not read file.': '無法讀取檔案。',
+    'Current front page submissions': '目前首頁上的投稿',
     'Current tabs': '目前的分頁',
     'Customize item actions': '自訂項目操作',
     'Dark': '深色',
@@ -7794,9 +7753,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Shortcut': '快捷操作',
     'Show Dead Comments': '顯示已失效的留言',
     'Show Favicon': '顯示網站圖示',
-    'Show HN projects that have earned enough points to appear '
-            'here':
-        '已獲得足夠積分、可在此顯示的 Show HN 專案',
+    'Show HN posts with at least a few points': '至少獲得幾分的 Show HN 投稿',
     'Show Metadata': '顯示文章資訊',
     'Show Parent Story': '顯示所屬文章',
     'Show Preview Image': '顯示預覽圖片',
@@ -7816,7 +7773,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Stories from these domains and their subdomains will be '
             'hidden.':
         '來自這些網域及其子網域的文章將被隱藏。',
-    'Stories on the Hacker News front page': 'Hacker News 首頁上的文章',
     'Stories or comments containing these keywords will be '
             'hidden.':
         '包含這些關鍵字的文章或留言將被隱藏。',
@@ -7881,6 +7837,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Text scale factor: {label}': '文字縮放比例：{label}',
     'The newest Ask HN (text) posts': '最新的 Ask HN 文字投稿',
     'The newest Show HN posts': '最新的 Show HN 投稿',
+    'The newest submissions': '最新投稿',
     'Theme': '主題',
     'This will not affect favorites saved in your Hacker News '
             'account.':

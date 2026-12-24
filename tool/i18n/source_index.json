@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "revision": "914d3ed5b3f5f4bf62c1e5721db267aec1f85d7e",
+  "revision": "ef4286d40bd15219dfc2fde13a826314e5df2b58",
   "files": {
     "lib/config/constants.dart": [
       "Added to Pins.",
@@ -274,12 +274,12 @@
     "lib/models/story_type.dart": [
       "ACTIVE",
       "ASK",
-      "All submissions, newest first",
-      "Ask HN questions that have earned enough points to appear here",
+      "Ask HN (text) posts with at least a few points",
       "BEST",
       "BEST COMMENTS",
       "CLASSIC",
       "Comments from new accounts",
+      "Current front page submissions",
       "FRONT",
       "Front page submissions for a given day (e.g. 2016-06-20)",
       "Frontpage as voted by ancient accounts",
@@ -300,12 +300,12 @@
       "POOL",
       "Particularly good comments from over the years",
       "SHOW",
-      "Show HN projects that have earned enough points to appear here",
-      "Stories on the Hacker News front page",
+      "Show HN posts with at least a few points",
       "Submissions from new accounts",
       "TOP",
       "The newest Ask HN (text) posts",
-      "The newest Show HN posts"
+      "The newest Show HN posts",
+      "The newest submissions"
     ],
     "lib/models/user.dart": [
       "{karma} karma, created on {date}"

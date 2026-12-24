@@ -79,9 +79,11 @@ void main() {
     );
   });
 
-  test('newest feeds keep the Ask HN and Show HN names', () {
+  test('feed descriptions keep the Ask HN and Show HN names', () {
     for (final String language in L10n.languageNames.keys) {
       L10n.languageCode = language;
+      expect(StoryType.ask.description, contains('Ask HN'), reason: language);
+      expect(StoryType.show.description, contains('Show HN'), reason: language);
       expect(
         StoryType.askNew.description,
         contains('Ask HN'),
