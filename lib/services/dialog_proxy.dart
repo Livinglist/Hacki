@@ -5,8 +5,10 @@ import 'package:hacki/blocs/stories/stories_bloc.dart';
 import 'package:hacki/config/router.dart';
 import 'package:hacki/cubits/cubits.dart';
 import 'package:hacki/l10n/l10n.dart';
+import 'package:hacki/models/changelog_entry.dart';
 import 'package:hacki/models/discoverable_feature.dart';
 import 'package:hacki/models/item/item.dart';
+import 'package:hacki/repositories/changelog_repository.dart';
 import 'package:hacki/repositories/preference_repository.dart';
 import 'package:hacki/screens/home/widgets/widgets.dart';
 import 'package:hacki/screens/item/widgets/widgets.dart';
@@ -25,10 +27,16 @@ abstract final class DialogProxy {
   }) async {
     final String? version = await preferences.recordAppLaunch();
     if (!context.mounted) return;
-    if (version != null) {
+    final ChangelogEntry? entry = version == null
+        ? null
+        : await ChangelogRepository(
+            DefaultAssetBundle.of(context),
+          ).forVersion(version);
+    if (!context.mounted) return;
+    if (entry != null) {
       final bool? openChangelog = await showDialog<bool>(
         context: context,
-        builder: (_) => ReleaseNotesDialog(version: version),
+        builder: (_) => ReleaseNotesDialog(entry: entry),
       );
       if ((openChangelog ?? false) && context.mounted) {
         await ChangelogScreen.open(context);

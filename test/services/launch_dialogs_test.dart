@@ -1,7 +1,9 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:bloc_test/bloc_test.dart';
 import 'package:feature_discovery/feature_discovery.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -19,24 +21,43 @@ import 'package:shared_preferences/shared_preferences.dart';
 class _ReviewRequestCubit extends MockCubit<ReviewRequestState>
     implements ReviewRequestCubit {}
 
+class _ChangelogBundle extends CachingAssetBundle {
+  @override
+  Future<ByteData> load(String key) async {
+    expect(key, 'assets/changelog.json');
+    const String data = '''
+      [
+        {"tag":"v7.1.0","publishedAt":null,"notes":"An upcoming change."},
+        {"tag":"v7.0.0","publishedAt":"2026-09-01T00:00:00Z","notes":"Previous change."}
+      ]
+    ''';
+    return ByteData.sublistView(utf8.encode(data));
+  }
+}
+
 void main() {
   late _ReviewRequestCubit reviews;
 
   setUp(() {
     SharedPreferences.setMockInitialValues(<String, Object>{'tour': true});
-    PackageInfo.setMockInitialValues(
-      appName: 'Hacki',
-      packageName: 'com.jiaqifeng.hacki',
-      version: '6.0.0',
-      buildNumber: '600',
-      buildSignature: '',
-    );
     reviews = _ReviewRequestCubit();
     when(() => reviews.state).thenReturn(ReviewRequestState.init());
     when(() => reviews.feelingLucky).thenReturn(false);
   });
 
-  Future<void> launch(WidgetTester tester, {String path = '/'}) async {
+  Future<void> launch(
+    WidgetTester tester, {
+    String path = '/',
+    String version = '6.0.0',
+    AssetBundle? bundle,
+  }) async {
+    PackageInfo.setMockInitialValues(
+      appName: 'Hacki',
+      packageName: 'com.jiaqifeng.hacki',
+      version: version,
+      buildNumber: '600',
+      buildSignature: '',
+    );
     final GlobalKey<NavigatorState> key = GlobalKey<NavigatorState>();
     final GoRouter router = GoRouter(
       navigatorKey: key,
@@ -61,8 +82,11 @@ void main() {
     await tester.pumpWidget(
       BlocProvider<ReviewRequestCubit>.value(
         value: reviews,
-        child: FeatureDiscovery(
-          child: MaterialApp.router(routerConfig: router),
+        child: DefaultAssetBundle(
+          bundle: bundle ?? rootBundle,
+          child: FeatureDiscovery(
+            child: MaterialApp.router(routerConfig: router),
+          ),
         ),
       ),
     );
@@ -79,6 +103,43 @@ void main() {
     await tester.tap(find.text('No'));
     await tester.pumpAndSettle();
     expect(find.byType(AlertDialog), findsNothing);
+  });
+
+  testWidgets('the popup and history share the unreleased notes', (
+    WidgetTester tester,
+  ) async {
+    await launch(tester, version: '7.1.0', bundle: _ChangelogBundle());
+    const String note = 'An upcoming change.';
+    expect(find.text(note), findsOneWidget);
+    await tester.tap(find.text('Changelog'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Newest first'));
+    await tester.pumpAndSettle();
+    expect(
+      tester.getTopLeft(find.text('v7.1.0')).dy,
+      lessThan(tester.getTopLeft(find.text('v7.0.0')).dy),
+    );
+    expect(find.text('Unreleased'), findsNothing);
+    expect(find.text(note), findsOneWidget);
+  });
+
+  testWidgets('a published version uses its own Markdown', (
+    WidgetTester tester,
+  ) async {
+    await launch(tester, version: '3.8.2');
+    expect(find.text('What’s new in Hacki 3.8.2'), findsOneWidget);
+    expect(
+      find.text('Bump Flutter version to 3.47.7', findRichText: true),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('a missing version never shows notes for another release', (
+    WidgetTester tester,
+  ) async {
+    await launch(tester, version: '9.9.9-test');
+    expect(find.byType(ReleaseNotesDialog), findsNothing);
+    expect(find.text('/'), findsOneWidget);
   });
 
   testWidgets('the review request waits for release notes to close', (

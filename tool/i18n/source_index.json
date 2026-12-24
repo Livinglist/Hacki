@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "revision": "9b8ba0da8e31a8f1b4a1887a8ab8e8ce039ada86",
+  "revision": "5eb23f5863d3f4d6edf5ec25174de5394c688b78",
   "files": {
     "lib/config/constants.dart": [
       "Added to Pins.",
@@ -308,10 +308,12 @@
       "Play video of Taro beside a laptop",
       "Retry"
     ],
+    "lib/screens/changelog/changelog_notes.dart": [
+      "No release notes were published."
+    ],
     "lib/screens/changelog/changelog_screen.dart": [
       "Changelog",
       "Newest first",
-      "No release notes were published.",
       "Oldest first"
     ],
     "lib/screens/home/home_screen.dart": [
@@ -774,11 +776,8 @@
     ],
     "lib/screens/widgets/release_notes_dialog.dart": [
       "Changelog",
-      "Hidden stories stay hidden when you refresh the feed.",
-      "Home Screen widgets can now show several stories.",
       "Okay",
-      "What’s new in Hacki {version}",
-      "You stay signed in when you open Hacki offline."
+      "What’s new in Hacki {version}"
     ],
     "lib/screens/widgets/stories_list_view.dart": [
       "Load Page {page}",

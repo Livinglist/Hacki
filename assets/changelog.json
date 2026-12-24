@@ -718,5 +718,11 @@
     "tag": "v3.8.2",
     "publishedAt": "2026-10-11T00:19:28Z",
     "notes": "## Changed\n\n- Bump Flutter version to 3.47.7\n\n**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v3.8.1...v3.8.2"
+  },
+  {
+    "tag": "v6.0.0",
+    "publishedAt": null,
+    "notes": "Hidden stories stay hidden when you refresh the feed.\n\nYou stay signed in when you open Hacki offline.",
+    "iosNotes": "Home Screen widgets can now show several stories."
   }
 ]

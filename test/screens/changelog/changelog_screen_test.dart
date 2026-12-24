@@ -1,9 +1,12 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hacki/models/changelog_entry.dart';
 import 'package:hacki/screens/changelog/changelog_screen.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
 import 'package:material_ui/material_ui.dart';
 
 class _ChangelogBundle extends CachingAssetBundle {
@@ -61,5 +64,48 @@ void main() {
     expect(top('v2.0'), lessThan(top('v1.1')));
     expect(top('v1.1'), lessThan(top('v1.0')));
     expect(find.byTooltip('Oldest first'), findsOneWidget);
+  });
+
+  testWidgets('loads only the newest date without delaying the notes', (
+    WidgetTester tester,
+  ) async {
+    final Completer<http.Response> response = Completer<http.Response>();
+    final List<Uri> requests = <Uri>[];
+    await http.runWithClient(
+      () async {
+        await tester.pumpWidget(
+          MaterialApp(
+            home: DefaultAssetBundle(
+              bundle: _ChangelogBundle(),
+              child: const ChangelogScreen(),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(find.text('Added', findRichText: true), findsOneWidget);
+        expect(find.text('Sep 1, 2026'), findsNWidgets(2));
+        expect(find.text('Oct 1, 2026'), findsNothing);
+        expect(find.text('Unreleased'), findsNothing);
+        await tester.tap(find.byTooltip('Newest first'));
+        await tester.pumpAndSettle();
+        response.complete(
+          http.Response(
+            '{"tag_name":"v2.0","draft":false,'
+            '"published_at":"2026-10-03T12:00:00Z"}',
+            200,
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(find.text('Oct 3, 2026'), findsOneWidget);
+        expect(
+          requests.single.path,
+          '/repos/Livinglist/Hacki/releases/tags/v2.0',
+        );
+      },
+      () => MockClient((http.Request request) {
+        requests.add(request.url);
+        return response.future;
+      }),
+    );
   });
 }
