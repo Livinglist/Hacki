@@ -75,7 +75,6 @@
   "All favorites have been removed.": "Alle Favoriten wurden entfernt.",
   "Allowed favorites and pins to be synced across devices. (iOS only)": "Favoriten und angeheftete Beiträge lassen sich geräteübergreifend synchronisieren. (Nur iOS)",
   "Allowed users to sort comments in story screen.": "Kommentare können in der Artikelansicht sortiert werden.",
-  "An optional fallback server can retry public requests when Hacker News limits traffic.": "Wenn Hacker News den Zugriff einschränkt, kann ein optionaler Ersatzserver öffentliche Anfragen erneut senden.",
   "Ancestors:": "Übergeordnete Kommentare:",
   "Android": "Android",
   "Ask HN (text) posts with at least a few points": "Textbeiträge aus Ask HN mit mindestens ein paar Punkten",

@@ -75,7 +75,6 @@
   "All favorites have been removed.": "お気に入りをすべて削除しました。",
   "Allowed favorites and pins to be synced across devices. (iOS only)": "お気に入りとピン留めを端末間で同期できるようになりました（iOS のみ）。",
   "Allowed users to sort comments in story screen.": "記事画面でコメントを並べ替えられるようになりました。",
-  "An optional fallback server can retry public requests when Hacker News limits traffic.": "Hacker News でアクセスが制限された場合は、オプションの代替サーバーを使って公開情報の取得を再試行できます。",
   "Ancestors:": "親コメント：",
   "Android": "Android",
   "Ask HN (text) posts with at least a few points": "数ポイント以上を獲得した Ask HN の投稿（テキスト）",

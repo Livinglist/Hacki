@@ -75,7 +75,6 @@
   "All favorites have been removed.": "즐겨찾기를 모두 삭제했습니다.",
   "Allowed favorites and pins to be synced across devices. (iOS only)": "기기 간에 즐겨찾기와 고정 목록을 동기화할 수 있습니다. (iOS 전용)",
   "Allowed users to sort comments in story screen.": "게시글 화면에서 댓글을 정렬할 수 있습니다.",
-  "An optional fallback server can retry public requests when Hacker News limits traffic.": "선택 사항인 보조 서버를 사용하면 Hacker News에서 트래픽을 제한할 때 공개 요청을 다시 시도할 수 있습니다.",
   "Ancestors:": "상위 항목:",
   "Android": "Android",
   "Ask HN (text) posts with at least a few points": "최소 몇 포인트를 얻은 Ask HN 게시글(텍스트)",

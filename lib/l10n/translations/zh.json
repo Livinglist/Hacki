@@ -75,7 +75,6 @@
   "All favorites have been removed.": "已删除所有收藏。",
   "Allowed favorites and pins to be synced across devices. (iOS only)": "收藏和置顶可在设备间同步（仅限 iOS）。",
   "Allowed users to sort comments in story screen.": "可在文章页面对评论排序。",
-  "An optional fallback server can retry public requests when Hacker News limits traffic.": "当 Hacker News 限流时，可通过可选的备用服务器重试对公开内容的请求。",
   "Ancestors:": "上级评论：",
   "Android": "Android",
   "Ask HN (text) posts with at least a few points": "至少获得几分的 Ask HN 文字投稿",

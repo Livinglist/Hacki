@@ -75,7 +75,6 @@
   "All favorites have been removed.": "सभी पसंदीदा हटा दिए गए।",
   "Allowed favorites and pins to be synced across devices. (iOS only)": "अब अलग-अलग डिवाइस पर पसंदीदा और पिन सिंक किए जा सकते हैं। (केवल iOS पर)",
   "Allowed users to sort comments in story screen.": "अब लेख की स्क्रीन पर टिप्पणियों का क्रम बदल सकते हैं।",
-  "An optional fallback server can retry public requests when Hacker News limits traffic.": "Hacker News की ट्रैफ़िक सीमा लागू होने पर एक वैकल्पिक सर्वर सार्वजनिक अनुरोध दोबारा भेज सकता है।",
   "Ancestors:": "पिछली टिप्पणियाँ:",
   "Android": "Android",
   "Ask HN (text) posts with at least a few points": "कम से कम कुछ अंक पाने वाली Ask HN की टेक्स्ट पोस्ट",
