@@ -297,6 +297,7 @@
   "Reply": "답글",
   "Replying to {author}": "{author} 님에게 답글 작성 중",
   "Report issue": "문제 신고",
+  "Reset Changelog Dialog": "변경 기록 대화상자 초기화",
   "Reset Feature Discovery": "기능 안내 초기화",
   "Reset Feedback Request": "피드백 요청 초기화",
   "Reset Tips": "도움말 초기화",

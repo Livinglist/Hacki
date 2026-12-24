@@ -20,6 +20,7 @@ import 'package:hacki/utils/haptic_feedback_utils.dart';
 import 'package:logger/logger.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../mocks/mocks.dart';
@@ -381,6 +382,49 @@ void main() {
       closeTo(tester.getTopLeft(keywords).dy, 0.01),
     );
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('only developers can reset the changelog dialog for one launch', (
+    WidgetTester tester,
+  ) async {
+    PackageInfo.setMockInitialValues(
+      appName: 'Hacki',
+      packageName: 'com.jiaqifeng.hacki',
+      version: '6.0.0',
+      buildNumber: '600',
+      buildSignature: '',
+    );
+    final PreferenceRepository repository = PreferenceRepository();
+    locator.registerSingleton<PreferenceRepository>(repository);
+    repository.markTourAsCompleted();
+    expect(await repository.recordAppLaunch(), '6.0.0');
+    expect(await repository.recordAppLaunch(), isNull);
+
+    await pumpSettings(tester);
+    final Finder reset = find.widgetWithText(
+      ListTile,
+      'Reset Changelog Dialog',
+    );
+    expect(reset, findsNothing);
+
+    preferences.update(const DevMode(val: true));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(reset);
+    await tester.pumpAndSettle();
+    final Finder discovery = find.widgetWithText(
+      ListTile,
+      'Reset Feature Discovery',
+    );
+    expect(
+      tester.getBottomLeft(reset).dy,
+      closeTo(tester.getTopLeft(discovery).dy, 0.01),
+    );
+
+    await tester.tap(reset);
+    await tester.pumpAndSettle();
+    expect(await repository.hasSeenTour, isTrue);
+    expect(await repository.recordAppLaunch(), '6.0.0');
+    expect(await repository.recordAppLaunch(), isNull);
   });
 
   testWidgets('Changelog opens from the tile directly above About', (

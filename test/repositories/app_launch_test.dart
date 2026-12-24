@@ -40,6 +40,20 @@ void main() {
     },
   );
 
+  test('reset only reopens the current version once', () async {
+    expect(await launch('6.0.0'), isNull);
+    final PreferenceRepository preferences = PreferenceRepository();
+    await preferences.resetChangelogDialog();
+    expect(await launch('6.0.0'), '6.0.0');
+    expect(await launch('6.0.0'), isNull);
+    expect(await preferences.hasSeenTour, isNull);
+
+    expect(await launch('6.0.1'), '6.0.1');
+    await preferences.resetChangelogDialog();
+    expect(await launch('6.0.1'), '6.0.1');
+    expect(await launch('6.0.0'), isNull);
+  });
+
   for (final bool tour in <bool>[true, false]) {
     test('recognizes legacy installs with tour set to $tour', () async {
       SharedPreferences.setMockInitialValues(<String, Object>{'tour': tour});

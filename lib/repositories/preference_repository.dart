@@ -94,14 +94,14 @@ class PreferenceRepository with Loggable {
       if (version.isEmpty) return null;
 
       final SharedPreferences prefs = await _prefs;
-      final List<String> opened =
-          prefs.getStringList(_openedVersionsKey) ?? <String>[];
-      if (opened.contains(version)) return null;
+      final List<String>? opened = prefs.getStringList(_openedVersionsKey);
+      if (opened?.contains(version) ?? false) return null;
 
+      // Resetting the dialog may leave an empty list on a returning install.
       // Older installs recorded the tour prompt, even if the user declined it.
-      final bool returning = opened.isNotEmpty || prefs.containsKey(_tourKey);
+      final bool returning = opened != null || prefs.containsKey(_tourKey);
       await prefs.setStringList(_openedVersionsKey, <String>[
-        ...opened,
+        ...?opened,
         version,
       ]);
       return returning ? version : null;
@@ -112,6 +112,23 @@ class PreferenceRepository with Loggable {
         stackTrace: stackTrace,
       );
       return null;
+    }
+  }
+
+  Future<void> resetChangelogDialog() async {
+    try {
+      final String version = (await PackageInfo.fromPlatform()).version;
+      final SharedPreferences prefs = await _prefs;
+      final List<String>? opened = prefs.getStringList(_openedVersionsKey);
+      if (opened != null && opened.remove(version)) {
+        await prefs.setStringList(_openedVersionsKey, opened);
+      }
+    } on Object catch (error, stackTrace) {
+      logError(
+        'Failed to reset the changelog dialog',
+        error: error,
+        stackTrace: stackTrace,
+      );
     }
   }
 

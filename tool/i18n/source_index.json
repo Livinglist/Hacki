@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "revision": "bb9c1686ce126d54800af92a758fd095e654ed39",
+  "revision": "0abb9adfa1973a76bcbe1523b99fa040b4e07eb4",
   "files": {
     "lib/config/constants.dart": [
       "Added to Pins.",
@@ -638,6 +638,7 @@
       "Rate Hacki : )",
       "Remove all favorites?",
       "Report issue",
+      "Reset Changelog Dialog",
       "Reset Feature Discovery",
       "Reset Feedback Request",
       "Reset Tips",
