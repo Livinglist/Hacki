@@ -1,0 +1,20 @@
+<resources>
+    <string name="story_widget_name">Stories on Hacker News</string>
+    <string name="story_widget_description">See the latest stories from your selected category.</string>
+    <string name="story_widget_source">Story source</string>
+    <string name="story_widget_change_source">Change story source, currently %1$s</string>
+    <string name="story_widget_loading">Loading stories…</string>
+    <string name="story_widget_error">Couldn’t load stories. Tap to retry.</string>
+    <string name="story_widget_refresh">Refresh stories</string>
+    <string name="story_widget_last_update">Last fetched %1$s. Tap to refresh.</string>
+
+    <style name="StoryWidgetText">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:textSize">10dp</item>
+        <item name="android:textColor">#555555</item>
+    </style>
+</resources>
