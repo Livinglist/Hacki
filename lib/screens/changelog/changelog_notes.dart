@@ -53,10 +53,7 @@ class ChangelogNotes extends StatelessWidget {
       styleSheet: MarkdownStyleSheet(
         p: theme.textTheme.bodyMedium,
         listBullet: theme.textTheme.bodyMedium,
-        h2: theme.textTheme.titleMedium?.copyWith(
-          fontWeight: FontWeight.bold,
-          color: theme.colorScheme.primary,
-        ),
+        h2: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
         code: theme.textTheme.bodyMedium?.copyWith(
           fontFamily: 'monospace',
           backgroundColor: theme.colorScheme.surfaceContainerHighest,

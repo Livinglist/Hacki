@@ -156,11 +156,17 @@ void main() {
           as TextSpan;
     }
 
+    final ThemeData theme = Theme.of(
+      tester.element(find.byType(ReleaseNotesDialog)),
+    );
     expect(find.text('What’s new in Hacki v7.1.0'), findsOneWidget);
     expect(span('Added').style?.fontWeight, FontWeight.bold);
+    expect(span('Added').style?.color, theme.textTheme.titleMedium?.color);
     expect(span('Stories').style?.fontWeight, FontWeight.bold);
+    expect(span('Stories').style?.color, theme.textTheme.bodyMedium?.color);
     expect(span('Comments').style?.fontStyle, FontStyle.italic);
     expect(span('code').style?.fontFamily, 'monospace');
+    expect(span('Details').style?.color, theme.colorScheme.primary);
     expect(span('Details').style?.decoration, TextDecoration.underline);
     expect(span('Details').recognizer, isNotNull);
   });
