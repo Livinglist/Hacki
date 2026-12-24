@@ -89,9 +89,12 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> with Loggable {
     // Restore the saved account before requesting its public profile.
     // The request can stall or fail when the app starts offline.
     if (!state.isLoggedIn || state.username != username) {
+      final Set<int> flags = await _loadFlags(username);
+      if (isClosed || emit.isDone) return;
       emit(
         state.copyWith(
           user: User.emptyWithId(username),
+          flaggedItemIds: flags,
           isLoggedIn: true,
           isProfilePending: true,
           status: Status.success,
@@ -133,14 +136,44 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> with Loggable {
     emit(state.copyWith(agreedToEULA: !state.agreedToEULA));
   }
 
+  Future<Set<int>> _loadFlags(String username) async {
+    try {
+      return await _preferenceRepository.flaggedItemIds(username);
+    } on Exception catch (error) {
+      logError('failed to load flags: ${error.runtimeType}');
+      return const <int>{};
+    }
+  }
+
   Future<void> onFlag(AuthFlag event, Emitter<AuthState> emit) async {
     bool success = false;
 
-    if (state.isLoggedIn && !event.item.dead && !event.item.deleted) {
+    final bool removingSavedFlag =
+        event.unflag && state.flaggedItemIds.contains(event.item.id);
+    if (state.isLoggedIn &&
+        !event.item.deleted &&
+        (!event.item.dead || removingSavedFlag)) {
+      final String username = state.username;
+      final int id = event.item.id;
       try {
-        success = await _authRepository.flag(id: event.item.id);
+        success = await _authRepository.flag(id: id, unflag: event.unflag);
       } on Object catch (e) {
-        logError('failed to flag ${event.item.id}: ${e.runtimeType}');
+        logError('failed to update flag on $id: ${e.runtimeType}');
+      }
+
+      if (success && state.username == username && !emit.isDone) {
+        final Set<int> flags = <int>{...state.flaggedItemIds};
+        if (event.unflag) {
+          flags.remove(id);
+        } else {
+          flags.add(id);
+        }
+        emit(state.copyWith(flaggedItemIds: flags));
+        try {
+          await _preferenceRepository.updateFlaggedItemIds(username, flags);
+        } on Exception catch (error) {
+          logError('failed to save flags: ${error.runtimeType}');
+        }
       }
     }
 
@@ -174,9 +207,11 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> with Loggable {
         id: event.username,
       );
       logInfo('user logged in as ${user?.id}.');
+      final Set<int> flags = await _loadFlags(event.username);
       emit(
         state.copyWith(
           user: user ?? User.emptyWithId(event.username),
+          flaggedItemIds: flags,
           isLoggedIn: true,
           isProfilePending: false,
           status: Status.success,
@@ -194,6 +229,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> with Loggable {
     emit(
       state.copyWith(
         user: const User.empty(),
+        flaggedItemIds: const <int>{},
         isLoggedIn: false,
         isProfilePending: false,
         agreedToEULA: false,
@@ -207,7 +243,14 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> with Loggable {
 }
 
 extension AuthProfileStream on AuthBloc {
-  /// Defer account-specific network requests until the profile is available.
-  Stream<AuthState> get profileReadyStream =>
-      stream.where((AuthState state) => !state.isProfilePending);
+  /// Profile and sign-in changes that can trigger account-specific requests.
+  ///
+  /// Updating a flag should not reload the user's submissions.
+  Stream<AuthState> get profileReadyStream => stream
+      .where((AuthState state) => !state.isProfilePending)
+      .distinct(
+        (AuthState previous, AuthState current) =>
+            previous.user == current.user &&
+            previous.isLoggedIn == current.isLoggedIn,
+      );
 }

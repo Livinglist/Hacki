@@ -16,7 +16,9 @@ class Story extends Item {
     required super.kids,
     required super.parts,
     required super.hidden,
-  }) : super(dead: false, deleted: false, parent: 0);
+    super.dead = false,
+    super.deleted = false,
+  }) : super(parent: 0);
 
   Story.empty() : super.empty();
 
@@ -54,6 +56,8 @@ class Story extends Item {
       text: text,
       kids: kids,
       parts: parts,
+      dead: dead,
+      deleted: deleted,
       hidden: hidden ?? this.hidden,
     );
   }
