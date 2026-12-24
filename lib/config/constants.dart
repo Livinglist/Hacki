@@ -115,7 +115,6 @@ abstract class Constants {
 
   static const String catGalleryTip =
       'Long press to see the cutest cat in the world';
-  static final String catGalleryHint = catGalleryTip.toLowerCase();
   static const String galleryVideo = '$_videoPath/tile_13.mp4';
   static const String galleryVideoPreview = '$_imagePath/tile_13.bin';
   static const List<String> galleryTiles = <String>[
@@ -146,7 +145,7 @@ abstract class Constants {
     'Enjoy it while it lasts',
     'There is no fear in love',
     'Life is too short, carpe diem',
-    catGalleryHint,
+    catGalleryTip,
   ].randomlyPicked!;
 
   static String get errorMessage => 'Something went wrong...{face}'.i18nWith(
