@@ -1,9 +1,8 @@
-name: Build Android APK
+name: Publish (Android)
 
-# Produces signed per-ABI APKs and an AAB as workflow artifacts. On an open,
-# same-repository PR, authorized collaborators can request this workflow with
-# /build-android or /build; see build_pr.yml for commands and access rules.
-# Push and manual builds continue to work independently of PR comment builds.
+# Save signed per-ABI APKs and the AAB, then publish the bundle to Google Play
+# internal testing. The same applies to /build-android and /build on authorized
+# same-repository PRs (see build_pr.yml).
 on:
   # Allow manual builds of this workflow.
   workflow_dispatch: { }
@@ -27,10 +26,15 @@ on:
       - pubspec.yaml
       - submodules/**
       - android/**
-      - .github/workflows/build_android_apk.yml
+      - .github/workflows/publish_android.yml
 
 permissions:
   contents: read
+
+# Keep version codes and Play uploads in order across all three triggers.
+concurrency:
+  group: google-play-internal
+  queue: max
 
 jobs:
   build:
@@ -100,7 +104,12 @@ jobs:
 
       - name: Build signed release app bundle
         run: |
+          # Run numbers overlap between workflows and repeat on reruns. Count
+          # seconds since 2025-01-01 UTC for the AAB only, leaving APK codes alone.
+          version_code=$(( $(date +%s) - $(date -u -d 2025-01-01 +%s) ))
+          echo "Google Play version code: $version_code"
           submodules/flutter/bin/flutter build appbundle --release \
+            --build-number="$version_code" \
             --dart-define="HACKI_BUILD_BRANCH=$HACKI_BUILD_BRANCH" \
             --dart-define="HACKI_BACKEND_URL=$HACKI_BACKEND_URL" \
             --dart-define="HACKI_BACKEND_API_KEY=$HACKI_BACKEND_API_KEY"
@@ -113,4 +122,29 @@ jobs:
         with:
           name: signed-release-aab
           path: build/app/outputs/bundle/release/app-release.aab
+          if-no-files-found: error
           retention-days: 30
+
+  publish:
+    needs: build
+    if: github.repository == 'Livinglist/Hacki'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions: {}
+    # Only this fresh runner gets the Play credential. Never check out PR code here.
+    environment: google-play
+    steps:
+      - name: Download signed AAB
+        uses: actions/download-artifact@v8
+        with:
+          name: signed-release-aab
+          path: bundle
+
+      - name: Publish to Google Play internal testing
+        uses: r0adkll/upload-google-play@e738b9dd8f2476ea806d921b64aacd24f34515a5 # v1.1.5
+        with:
+          serviceAccountJsonPlainText: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT_JSON }}
+          packageName: com.jiaqifeng.hacki
+          releaseFiles: bundle/app-release.aab
+          tracks: internal
+          status: completed
