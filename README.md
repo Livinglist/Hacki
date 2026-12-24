@@ -19,7 +19,6 @@ A [Hacker News](https://news.ycombinator.com/) client built with Flutter.
 [<img src="assets/images/app_store_badge.png" height="50">](https://apps.apple.com/us/app/hacki/id1602043763?platform=iphone) [<img src="assets/images/google_play_badge.png" height="50">](https://play.google.com/store/apps/details?id=com.jiaqifeng.hacki&hl=en_US&gl=US) [<img src="assets/images/f_droid_badge.png" height="50">](https://f-droid.org/en/packages/com.jiaqifeng.hacki/)
 
 # Features
-- [x] [Customizable home tabs](#home-page-and-story-tile-customization) for Hacker News lists
 - [x] Hacker News account [login](#login-reply-notification-favorites-sync-and-more)
 - [x] [Favorites sync](#login-reply-notification-favorites-sync-and-more)
 - [x] [Hacker News Search](#hacker-news-search)
@@ -45,20 +44,6 @@ A [Hacker News](https://news.ycombinator.com/) client built with Flutter.
 - [x] And more...
 
 ## Home page and story tile customization
-
-Open **Settings → Default tab bar**. The top row shows your five home tabs in
-order. Long-press a tab and drag it along the row to move it. Your profile
-shortcut stays at the end of the bar.
-
-To try the [Second Chance Pool](https://news.ycombinator.com/pool), scroll
-sideways through the lower row, long-press **POOL**, and drop it on **BEST**.
-**BEST** moves to the lower row, where you can drag it back anytime.
-
-Top, Best, New, Ask and Show follow your API or Web setting. The other
-[Hacker News lists](https://news.ycombinator.com/lists) load from the website.
-You can download stories for offline reading. Comment lists, Leaders and
-Colors require a connection.
-
 <p align="center">
     <img width="200" src="assets/new_screenshots/hacki_01.png">
     <img width="200" src="assets/new_screenshots/hacki_04.png">
