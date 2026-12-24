@@ -199,11 +199,17 @@ translationCatalogs = <String, Map<String, String>>{
         'Vordergrund läuft.',
     'Hacki turns {years} today!': 'Hacki wird heute {years}!',
     'Haptic Feedback': 'Haptisches Feedback',
+    'Hidden stories stay hidden when you refresh the feed.':
+        'Ausgeblendete Beiträge bleiben auch nach dem '
+        'Aktualisieren des Feeds ausgeblendet.',
     'Hide Preview on Collapse': 'Vorschau beim Einklappen ausblenden',
     'Hide Read Stories': 'Gelesene Artikel ausblenden',
     'Hide translation': 'Übersetzung ausblenden',
     'Highlight New Comments': 'Neue Kommentare hervorheben',
     'History': 'Verlauf',
+    'Home Screen widgets can now show several stories.':
+        'Widgets auf dem Home-Bildschirm können jetzt mehrere '
+        'Beiträge anzeigen.',
     'Host': 'Host',
     'How many stories do you want to download?':
         'Wie viele Artikel möchtest du herunterladen?',
@@ -577,6 +583,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Web page not available.': 'Webseite nicht verfügbar.',
     'Welcome to Hacki!': 'Willkommen bei Hacki!',
     "What's beyond the universe?": 'Was liegt jenseits des Universums?',
+    'What’s new in Hacki {version}': 'Neu in Hacki {version}',
     'When you find yourself too deep in a thread, you can '
             'swipe left on a comment to see all its ancestors '
             'including the root story (or comment).':
@@ -613,6 +620,8 @@ translationCatalogs = <String, Map<String, String>>{
         'Du brauchst mehr als {karma} Karma, um zu bürgen.',
     'You need to log in first.': 'Du musst dich zuerst anmelden.',
     'You need to log in to vouch.': 'Du musst dich anmelden, um zu bürgen.',
+    'You stay signed in when you open Hacki offline.':
+        'Du bleibst angemeldet, wenn du Hacki offline öffnest.',
     'Your existing settings will be wiped out.':
         'Deine bisherigen Einstellungen werden gelöscht.',
     'Your favorite stories will show up here.\nThey will be '
@@ -1028,11 +1037,15 @@ translationCatalogs = <String, Map<String, String>>{
         'running in the foreground.',
     'Hacki turns {years} today!': 'Hacki turns {years} today!',
     'Haptic Feedback': 'Haptic Feedback',
+    'Hidden stories stay hidden when you refresh the feed.':
+        'Hidden stories stay hidden when you refresh the feed.',
     'Hide Preview on Collapse': 'Hide Preview on Collapse',
     'Hide Read Stories': 'Hide Read Stories',
     'Hide translation': 'Hide translation',
     'Highlight New Comments': 'Highlight New Comments',
     'History': 'History',
+    'Home Screen widgets can now show several stories.':
+        'Home Screen widgets can now show several stories.',
     'Host': 'Host',
     'How many stories do you want to download?':
         'How many stories do you want to download?',
@@ -1376,6 +1389,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Web page not available.': 'Web page not available.',
     'Welcome to Hacki!': 'Welcome to Hacki!',
     "What's beyond the universe?": "What's beyond the universe?",
+    'What’s new in Hacki {version}': 'What’s new in Hacki {version}',
     'When you find yourself too deep in a thread, you can '
             'swipe left on a comment to see all its ancestors '
             'including the root story (or comment).':
@@ -1410,6 +1424,8 @@ translationCatalogs = <String, Map<String, String>>{
         'You need more than {karma} karma to vouch.',
     'You need to log in first.': 'You need to log in first.',
     'You need to log in to vouch.': 'You need to log in to vouch.',
+    'You stay signed in when you open Hacki offline.':
+        'You stay signed in when you open Hacki offline.',
     'Your existing settings will be wiped out.':
         'Your existing settings will be wiped out.',
     'Your favorite stories will show up here.\nThey will be '
@@ -1808,11 +1824,17 @@ translationCatalogs = <String, Map<String, String>>{
         'aplicación está en primer plano.',
     'Hacki turns {years} today!': '¡Hacki cumple {years} años hoy!',
     'Haptic Feedback': 'Respuesta háptica',
+    'Hidden stories stay hidden when you refresh the feed.':
+        'Las noticias ocultas siguen ocultas al actualizar la '
+        'lista.',
     'Hide Preview on Collapse': 'Ocultar vista previa al contraer',
     'Hide Read Stories': 'Ocultar historias leídas',
     'Hide translation': 'Ocultar traducción',
     'Highlight New Comments': 'Resaltar comentarios nuevos',
     'History': 'Historial',
+    'Home Screen widgets can now show several stories.':
+        'Los widgets de la pantalla de inicio ahora pueden mostrar '
+        'varias noticias.',
     'Host': 'Servidor',
     'How many stories do you want to download?':
         '¿Cuántas historias quieres descargar?',
@@ -2173,6 +2195,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Web page not available.': 'Página web no disponible.',
     'Welcome to Hacki!': '¡Bienvenido a Hacki!',
     "What's beyond the universe?": '¿Qué hay más allá del universo?',
+    'What’s new in Hacki {version}': 'Novedades de Hacki {version}',
     'When you find yourself too deep in a thread, you can '
             'swipe left on a comment to see all its ancestors '
             'including the root story (or comment).':
@@ -2206,6 +2229,8 @@ translationCatalogs = <String, Map<String, String>>{
         'Necesitas más de {karma} de karma para avalar.',
     'You need to log in first.': 'Primero debes iniciar sesión.',
     'You need to log in to vouch.': 'Debes iniciar sesión para avalar.',
+    'You stay signed in when you open Hacki offline.':
+        'Tu sesión sigue abierta aunque abras Hacki sin conexión.',
     'Your existing settings will be wiped out.':
         'Se borrarán tus ajustes actuales.',
     'Your favorite stories will show up here.\nThey will be '
@@ -2621,11 +2646,17 @@ translationCatalogs = <String, Map<String, String>>{
         '5 minutes lorsque l’application est au premier plan.',
     'Hacki turns {years} today!': 'Hacki fête ses {years} ans aujourd’hui !',
     'Haptic Feedback': 'Retour haptique',
+    'Hidden stories stay hidden when you refresh the feed.':
+        'Les articles masqués le restent quand vous actualisez le '
+        'fil.',
     'Hide Preview on Collapse': 'Masquer l’aperçu après repli',
     'Hide Read Stories': 'Masquer les publications lues',
     'Hide translation': 'Masquer la traduction',
     'Highlight New Comments': 'Surligner les nouveaux commentaires',
     'History': 'Historique',
+    'Home Screen widgets can now show several stories.':
+        'Les widgets de l’écran d’accueil peuvent désormais '
+        'afficher plusieurs articles.',
     'Host': 'Hôte',
     'How many stories do you want to download?':
         'Combien de publications voulez-vous télécharger ?',
@@ -2997,6 +3028,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Web page not available.': 'Page web indisponible.',
     'Welcome to Hacki!': 'Bienvenue dans Hacki !',
     "What's beyond the universe?": 'Qu’y a-t-il au-delà de l’univers ?',
+    'What’s new in Hacki {version}': 'Nouveautés de Hacki {version}',
     'When you find yourself too deep in a thread, you can '
             'swipe left on a comment to see all its ancestors '
             'including the root story (or comment).':
@@ -3032,6 +3064,9 @@ translationCatalogs = <String, Map<String, String>>{
     'You need to log in first.': 'Vous devez d’abord vous connecter.',
     'You need to log in to vouch.':
         'Vous devez vous connecter pour cautionner.',
+    'You stay signed in when you open Hacki offline.':
+        'Votre session reste ouverte quand vous lancez Hacki hors '
+        'ligne.',
     'Your existing settings will be wiped out.':
         'Vos paramètres actuels seront effacés.',
     'Your favorite stories will show up here.\nThey will be '
@@ -3449,11 +3484,15 @@ translationCatalogs = <String, Map<String, String>>{
         'टिप्पणियों के नए जवाब ढूँढ़ता है।',
     'Hacki turns {years} today!': 'आज Hacki {years} साल का हो गया!',
     'Haptic Feedback': 'स्पर्श प्रतिक्रिया',
+    'Hidden stories stay hidden when you refresh the feed.':
+        'फ़ीड रीफ़्रेश करने पर भी छिपाई गई खबरें छिपी रहती हैं।',
     'Hide Preview on Collapse': 'समेटने पर पूर्वावलोकन छिपाएँ',
     'Hide Read Stories': 'पढ़े गए लेख छिपाएँ',
     'Hide translation': 'अनुवाद छिपाएँ',
     'Highlight New Comments': 'नई टिप्पणियाँ हाइलाइट करें',
     'History': 'इतिहास',
+    'Home Screen widgets can now show several stories.':
+        'अब होम स्क्रीन के विजेट कई खबरें दिखा सकते हैं।',
     'Host': 'होस्ट',
     'How many stories do you want to download?':
         'आप कितने लेख डाउनलोड करना चाहते हैं?',
@@ -3807,6 +3846,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Web page not available.': 'वेब पेज उपलब्ध नहीं है।',
     'Welcome to Hacki!': 'Hacki में आपका स्वागत है!',
     "What's beyond the universe?": 'ब्रह्मांड के पार क्या है?',
+    'What’s new in Hacki {version}': 'Hacki {version} में नया क्या है',
     'When you find yourself too deep in a thread, you can '
             'swipe left on a comment to see all its ancestors '
             'including the root story (or comment).':
@@ -3842,6 +3882,8 @@ translationCatalogs = <String, Map<String, String>>{
         'चाहिए।',
     'You need to log in first.': 'पहले लॉग इन करें।',
     'You need to log in to vouch.': 'समर्थन करने के लिए आपको लॉग इन करना होगा।',
+    'You stay signed in when you open Hacki offline.':
+        'Hacki को ऑफ़लाइन खोलने पर भी आप साइन इन रहते हैं।',
     'Your existing settings will be wiped out.':
         'आपकी मौजूदा सेटिंग्स मिट जाएँगी।',
     'Your favorite stories will show up here.\nThey will be '
@@ -4221,11 +4263,15 @@ translationCatalogs = <String, Map<String, String>>{
         'アプリが前面で動作している間、Hacki は直近 15 件のコメントや記事への新しい返信を 5 分ごとに確認します。',
     'Hacki turns {years} today!': 'Hacki は今日で {years} 周年です！',
     'Haptic Feedback': '触覚フィードバック',
+    'Hidden stories stay hidden when you refresh the feed.':
+        'フィードを更新しても、非表示にした記事は再表示されません。',
     'Hide Preview on Collapse': '折りたたみ時にプレビューを非表示',
     'Hide Read Stories': '既読の記事を非表示',
     'Hide translation': '翻訳を非表示',
     'Highlight New Comments': '新しいコメントを強調表示',
     'History': '履歴',
+    'Home Screen widgets can now show several stories.':
+        'ホーム画面のウィジェットで複数の記事を表示できるようになりました。',
     'Host': 'ホスト',
     'How many stories do you want to download?': '何件の記事をダウンロードしますか？',
     'How would you rate Hacki so far?': 'これまで使ってみて、Hacki をどう評価しますか？',
@@ -4538,6 +4584,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Web page not available.': 'Web ページを表示できません。',
     'Welcome to Hacki!': 'Hacki へようこそ！',
     "What's beyond the universe?": '宇宙の向こうには何がある？',
+    'What’s new in Hacki {version}': 'Hacki {version} の新機能',
     'When you find yourself too deep in a thread, you can '
             'swipe left on a comment to see all its ancestors '
             'including the root story (or comment).':
@@ -4566,6 +4613,8 @@ translationCatalogs = <String, Map<String, String>>{
         '保証するには {karma} を超えるカルマが必要です。',
     'You need to log in first.': '先にログインしてください。',
     'You need to log in to vouch.': '保証するにはログインが必要です。',
+    'You stay signed in when you open Hacki offline.':
+        'オフラインで Hacki を開いてもログイン状態が維持されます。',
     'Your existing settings will be wiped out.': '現在の設定は消去されます。',
     'Your favorite stories will show up here.\nThey will be '
             'synced to your Hacker News account if you are logged in.':
@@ -4917,11 +4966,15 @@ translationCatalogs = <String, Map<String, String>>{
         '앱이 화면에 표시되는 동안 5분마다 최근 게시글 또는 댓글 15개에 새 답글이 있는지 확인합니다.',
     'Hacki turns {years} today!': '오늘 Hacki가 {years}살이 되었습니다!',
     'Haptic Feedback': '햅틱 피드백',
+    'Hidden stories stay hidden when you refresh the feed.':
+        '피드를 새로 고쳐도 숨긴 글은 다시 나타나지 않습니다.',
     'Hide Preview on Collapse': '접힌 댓글 미리 보기 숨기기',
     'Hide Read Stories': '읽은 게시글 숨기기',
     'Hide translation': '번역 숨기기',
     'Highlight New Comments': '새 댓글 강조',
     'History': '기록',
+    'Home Screen widgets can now show several stories.':
+        '이제 홈 화면 위젯에서 여러 글을 볼 수 있습니다.',
     'Host': '호스트',
     'How many stories do you want to download?': '게시글을 몇 개 다운로드할까요?',
     'How would you rate Hacki so far?': '지금까지 Hacki를 사용해 보니 어떠셨나요?',
@@ -5242,6 +5295,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Web page not available.': '웹 페이지를 사용할 수 없습니다.',
     'Welcome to Hacki!': 'Hacki에 오신 것을 환영합니다!',
     "What's beyond the universe?": '우주 너머에는 무엇이 있을까요?',
+    'What’s new in Hacki {version}': 'Hacki {version}의 새로운 기능',
     'When you find yourself too deep in a thread, you can '
             'swipe left on a comment to see all its ancestors '
             'including the root story (or comment).':
@@ -5271,6 +5325,8 @@ translationCatalogs = <String, Map<String, String>>{
         '보증하려면 카르마가 {karma}보다 많아야 합니다.',
     'You need to log in first.': '먼저 로그인해 주세요.',
     'You need to log in to vouch.': '보증하려면 로그인해야 합니다.',
+    'You stay signed in when you open Hacki offline.':
+        '오프라인에서 Hacki를 열어도 로그인 상태가 유지됩니다.',
     'Your existing settings will be wiped out.': '현재 설정이 모두 초기화됩니다.',
     'Your favorite stories will show up here.\nThey will be '
             'synced to your Hacker News account if you are logged in.':
@@ -5645,11 +5701,16 @@ translationCatalogs = <String, Map<String, String>>{
         'aplicativo está em primeiro plano.',
     'Hacki turns {years} today!': 'O Hacki faz {years} anos hoje!',
     'Haptic Feedback': 'Resposta tátil',
+    'Hidden stories stay hidden when you refresh the feed.':
+        'As notícias ocultas continuam ocultas ao atualizar o feed.',
     'Hide Preview on Collapse': 'Ocultar prévia ao recolher',
     'Hide Read Stories': 'Ocultar publicações lidas',
     'Hide translation': 'Ocultar tradução',
     'Highlight New Comments': 'Destacar novos comentários',
     'History': 'Histórico',
+    'Home Screen widgets can now show several stories.':
+        'Os widgets da tela de início agora podem mostrar várias '
+        'notícias.',
     'Host': 'Servidor',
     'How many stories do you want to download?':
         'Quantas publicações você deseja baixar?',
@@ -6016,6 +6077,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Web page not available.': 'Página da web indisponível.',
     'Welcome to Hacki!': 'Boas-vindas ao Hacki!',
     "What's beyond the universe?": 'O que existe além do universo?',
+    'What’s new in Hacki {version}': 'Novidades do Hacki {version}',
     'When you find yourself too deep in a thread, you can '
             'swipe left on a comment to see all its ancestors '
             'including the root story (or comment).':
@@ -6051,6 +6113,9 @@ translationCatalogs = <String, Map<String, String>>{
         'Você precisa de mais de {karma} de karma para endossar.',
     'You need to log in first.': 'Você precisa entrar na sua conta primeiro.',
     'You need to log in to vouch.': 'Você precisa entrar para endossar.',
+    'You stay signed in when you open Hacki offline.':
+        'Sua sessão permanece ativa quando você abre o Hacki sem '
+        'conexão.',
     'Your existing settings will be wiped out.':
         'Suas configurações atuais serão apagadas.',
     'Your favorite stories will show up here.\nThey will be '
@@ -6436,11 +6501,14 @@ translationCatalogs = <String, Map<String, String>>{
         'Hacki 在前台运行时，每 5 分钟检查一次最近 15 条评论或文章是否收到新回复。',
     'Hacki turns {years} today!': 'Hacki 今天 {years} 岁了！',
     'Haptic Feedback': '触觉反馈',
+    'Hidden stories stay hidden when you refresh the feed.':
+        '刷新信息流后，已隐藏的文章不会再次出现。',
     'Hide Preview on Collapse': '折叠时隐藏预览',
     'Hide Read Stories': '隐藏已读文章',
     'Hide translation': '隐藏翻译',
     'Highlight New Comments': '突出显示新评论',
     'History': '历史记录',
+    'Home Screen widgets can now show several stories.': '主屏幕小组件现在可以显示多篇文章。',
     'Host': '主机',
     'How many stories do you want to download?': '你想下载多少篇文章？',
     'How would you rate Hacki so far?': '目前你会给 Hacki 打几分？',
@@ -6740,6 +6808,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Web page not available.': '网页不可用。',
     'Welcome to Hacki!': '欢迎使用 Hacki！',
     "What's beyond the universe?": '宇宙之外是什么？',
+    'What’s new in Hacki {version}': 'Hacki {version} 更新内容',
     'When you find yourself too deep in a thread, you can '
             'swipe left on a comment to see all its ancestors '
             'including the root story (or comment).':
@@ -6766,6 +6835,7 @@ translationCatalogs = <String, Map<String, String>>{
     'You need more than {karma} karma to vouch.': '你需要超过 {karma} 点业力才能担保。',
     'You need to log in first.': '请先登录。',
     'You need to log in to vouch.': '需要登录才能担保。',
+    'You stay signed in when you open Hacki offline.': '离线打开 Hacki 时也能保持登录状态。',
     'Your existing settings will be wiped out.': '现有设置将被清除。',
     'Your favorite stories will show up here.\nThey will be '
             'synced to your Hacker News account if you are logged in.':
@@ -7103,11 +7173,14 @@ translationCatalogs = <String, Map<String, String>>{
         'Hacki 在前景執行時，每 5 分鐘會檢查你最近發表的 15 則留言或文章是否有新回覆。',
     'Hacki turns {years} today!': 'Hacki 今天 {years} 歲了！',
     'Haptic Feedback': '觸覺回饋',
+    'Hidden stories stay hidden when you refresh the feed.':
+        '重新整理動態消息後，已隱藏的文章不會再次出現。',
     'Hide Preview on Collapse': '收合時隱藏預覽',
     'Hide Read Stories': '隱藏已讀文章',
     'Hide translation': '隱藏翻譯',
     'Highlight New Comments': '醒目標示新留言',
     'History': '歷史紀錄',
+    'Home Screen widgets can now show several stories.': '主畫面小工具現在可以顯示多篇文章。',
     'Host': '主機',
     'How many stories do you want to download?': '你想下載多少篇文章？',
     'How would you rate Hacki so far?': '目前你會給 Hacki 打幾分？',
@@ -7407,6 +7480,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Web page not available.': '無法顯示網頁。',
     'Welcome to Hacki!': '歡迎使用 Hacki！',
     "What's beyond the universe?": '宇宙之外是什麼？',
+    'What’s new in Hacki {version}': 'Hacki {version} 更新內容',
     'When you find yourself too deep in a thread, you can '
             'swipe left on a comment to see all its ancestors '
             'including the root story (or comment).':
@@ -7434,6 +7508,7 @@ translationCatalogs = <String, Map<String, String>>{
     'You need more than {karma} karma to vouch.': '你需要超過 {karma} 點 karma 才能擔保。',
     'You need to log in first.': '請先登入。',
     'You need to log in to vouch.': '需要登入才能擔保。',
+    'You stay signed in when you open Hacki offline.': '離線開啟 Hacki 時也能保持登入狀態。',
     'Your existing settings will be wiped out.': '現有設定將被清除。',
     'Your favorite stories will show up here.\nThey will be '
             'synced to your Hacker News account if you are logged in.':

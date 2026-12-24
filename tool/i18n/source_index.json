@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "revision": "09d48871756cfdc62f8f0899453ab4586b3eac0d",
+  "revision": "80ee8422e773a1ac1f5429faec6a43861e477422",
   "files": {
     "lib/config/constants.dart": [
       "Added to Pins.",
@@ -306,10 +306,6 @@
       "Retry"
     ],
     "lib/screens/home/home_screen.dart": [
-      "No",
-      "Take a quick tour to see what Hacki can do?",
-      "Welcome to Hacki!",
-      "Yes",
       "{count, plural, one{{count} Pin} other{{count} Pins}}"
     ],
     "lib/screens/home/widgets/pinned_stories.dart": [
@@ -765,6 +761,13 @@
       "by {author} {time}",
       "deleted"
     ],
+    "lib/screens/widgets/release_notes_dialog.dart": [
+      "Hidden stories stay hidden when you refresh the feed.",
+      "Home Screen widgets can now show several stories.",
+      "Okay",
+      "What’s new in Hacki {version}",
+      "You stay signed in when you open Hacki offline."
+    ],
     "lib/screens/widgets/stories_list_view.dart": [
       "Load Page {page}",
       "More",
@@ -789,6 +792,8 @@
       "Download completed",
       "No",
       "Noooice!",
+      "Take a quick tour to see what Hacki can do?",
+      "Welcome to Hacki!",
       "Yes"
     ],
     "lib/services/fetcher.dart": [
