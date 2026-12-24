@@ -22,6 +22,7 @@ import 'package:hacki/models/preference.dart';
 import 'package:hacki/models/status.dart';
 import 'package:hacki/repositories/preference_repository.dart';
 import 'package:hacki/screens/widgets/widgets.dart';
+import 'package:hacki/services/dialog_proxy.dart';
 import 'package:hacki/services/fetcher.dart';
 import 'package:hacki/services/story_widget_service.dart';
 import 'package:hacki/styles/styles.dart';
@@ -147,6 +148,18 @@ Future<void> main({bool testing = false}) async {
       initialLanguageCode: initialLanguageCode,
     ),
   );
+
+  WidgetsBinding.instance.addPostFrameCallback((_) {
+    final BuildContext? context = navigatorKey.currentContext;
+    if (context == null) return;
+
+    unawaited(
+      DialogProxy.showLaunchDialogs(
+        context,
+        preferences: locator.get<PreferenceRepository>(),
+      ),
+    );
+  });
 }
 
 class HackiApp extends StatelessWidget {

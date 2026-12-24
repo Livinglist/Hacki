@@ -500,6 +500,15 @@ class _SettingsViewState extends State<SettingsView>
                   },
                 ),
                 ListTile(
+                  title: Text('Reset Changelog Dialog'.i18n),
+                  onTap: () async {
+                    HapticFeedbackUtils.light();
+                    await locator
+                        .get<PreferenceRepository>()
+                        .resetChangelogDialog();
+                  },
+                ),
+                ListTile(
                   title: Text('Reset Feature Discovery'.i18n),
                   onTap: () {
                     HapticFeedbackUtils.light();
@@ -542,6 +551,10 @@ class _SettingsViewState extends State<SettingsView>
                     context,
                   );
                 },
+              ),
+              ListTile(
+                title: Text('Changelog'.i18n),
+                onTap: () => context.push(Paths.changelog.landing),
               ),
               AboutHackiListTile(
                 subtitle: Constants.magicWord,

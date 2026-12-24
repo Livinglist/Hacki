@@ -3,12 +3,15 @@ import 'dart:async';
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 import 'package:hacki/blocs/blocs.dart';
 import 'package:hacki/config/locator.dart';
+import 'package:hacki/config/paths.dart';
 import 'package:hacki/cubits/cubits.dart';
 import 'package:hacki/l10n/l10n.dart';
 import 'package:hacki/models/models.dart';
 import 'package:hacki/repositories/preference_repository.dart';
+import 'package:hacki/screens/changelog/changelog_screen.dart';
 import 'package:hacki/screens/settings/settings_screen.dart';
 import 'package:hacki/screens/settings/widgets/language_settings.dart';
 import 'package:hacki/screens/settings/widgets/widgets.dart';
@@ -17,6 +20,7 @@ import 'package:hacki/utils/haptic_feedback_utils.dart';
 import 'package:logger/logger.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../mocks/mocks.dart';
@@ -89,12 +93,26 @@ void main() {
     await locator.reset();
   });
 
-  Future<void> pumpSettings(WidgetTester tester) async {
+  Future<GoRouter> pumpSettings(WidgetTester tester) async {
     tester.view
       ..physicalSize = const Size(800, 1200)
       ..devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
+    final GoRouter router = GoRouter(
+      initialLocation: Paths.item.settings,
+      routes: <RouteBase>[
+        GoRoute(
+          path: Paths.item.settings,
+          builder: (_, _) => const SettingsScreen(),
+        ),
+        GoRoute(
+          path: Paths.changelog.landing,
+          builder: (_, _) => const ChangelogScreen(),
+        ),
+      ],
+    );
+    addTearDown(router.dispose);
     await tester.pumpWidget(
       MultiBlocProvider(
         providers: <BlocProvider<dynamic>>[
@@ -107,7 +125,8 @@ void main() {
         child: BlocBuilder<PreferenceCubit, PreferenceState>(
           builder: (BuildContext context, PreferenceState state) {
             L10n.languageCode = state.languageCode;
-            return MaterialApp(
+            return MaterialApp.router(
+              routerConfig: router,
               locale: L10n.localeForLanguageCode(state.languageCode),
               supportedLocales: L10n.supportedLocales,
               localeListResolutionCallback: L10n.localeListResolutionCallback,
@@ -120,13 +139,13 @@ void main() {
               ),
               builder: (BuildContext context, Widget? child) =>
                   LocaleListener(child: child!),
-              home: const SettingsScreen(),
             );
           },
         ),
       ),
     );
     await tester.pumpAndSettle();
+    return router;
   }
 
   Future<void> selectLanguage(WidgetTester tester, String label) async {
@@ -362,6 +381,79 @@ void main() {
       tester.getBottomLeft(domains).dy,
       closeTo(tester.getTopLeft(keywords).dy, 0.01),
     );
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('only developers can reset the changelog dialog for one launch', (
+    WidgetTester tester,
+  ) async {
+    PackageInfo.setMockInitialValues(
+      appName: 'Hacki',
+      packageName: 'com.jiaqifeng.hacki',
+      version: '6.0.0',
+      buildNumber: '600',
+      buildSignature: '',
+    );
+    final PreferenceRepository repository = PreferenceRepository();
+    locator.registerSingleton<PreferenceRepository>(repository);
+    repository.markTourAsCompleted();
+    expect(await repository.recordAppLaunch(), '6.0.0');
+    expect(await repository.recordAppLaunch(), isNull);
+
+    await pumpSettings(tester);
+    final Finder reset = find.widgetWithText(
+      ListTile,
+      'Reset Changelog Dialog',
+    );
+    expect(reset, findsNothing);
+
+    preferences.update(const DevMode(val: true));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(reset);
+    await tester.pumpAndSettle();
+    final Finder discovery = find.widgetWithText(
+      ListTile,
+      'Reset Feature Discovery',
+    );
+    expect(
+      tester.getBottomLeft(reset).dy,
+      closeTo(tester.getTopLeft(discovery).dy, 0.01),
+    );
+
+    await tester.tap(reset);
+    await tester.pumpAndSettle();
+    expect(await repository.hasSeenTour, isTrue);
+    expect(await repository.recordAppLaunch(), '6.0.0');
+    expect(await repository.recordAppLaunch(), isNull);
+  });
+
+  testWidgets('Changelog opens from the tile directly above About', (
+    WidgetTester tester,
+  ) async {
+    final GoRouter router = await pumpSettings(tester);
+    final State<StatefulWidget> originalSettings = tester.state(
+      find.byType(SettingsView),
+    );
+    final Finder changelog = find.widgetWithText(ListTile, 'Changelog');
+    final Finder about = find.byType(AboutHackiListTile);
+    await tester.ensureVisible(changelog);
+    await tester.pumpAndSettle();
+    expect(
+      tester.getBottomLeft(changelog).dy,
+      closeTo(tester.getTopLeft(about).dy, 0.01),
+    );
+
+    await tester.tap(changelog);
+    await tester.pumpAndSettle();
+    expect(router.state.uri.path, '/changelog');
+    expect(find.byType(ChangelogScreen), findsOneWidget);
+    expect(find.widgetWithText(AppBar, 'Changelog'), findsOneWidget);
+
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    expect(router.state.uri.path, Paths.item.settings);
+    expect(tester.state(find.byType(SettingsView)), same(originalSettings));
+    expect(changelog.hitTestable(), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 

@@ -1,4 +1,5 @@
 export 'app_exception.dart';
+export 'changelog_entry.dart';
 export 'comments_order.dart';
 export 'date_display_format.dart';
 export 'discoverable_feature.dart';

@@ -9,6 +9,7 @@ abstract final class Paths {
   static const WebViewPaths webView = WebViewPaths._();
   static const SettingsPaths settings = SettingsPaths._();
   static const PinsPaths pins = PinsPaths._();
+  static const ChangelogPaths changelog = ChangelogPaths._();
 }
 
 class HomePaths with RootPaths {
@@ -39,6 +40,12 @@ class SettingsPaths with RootPaths {
   const SettingsPaths._();
 
   String get landing => rootPath(SettingsScreen.routeName);
+}
+
+class ChangelogPaths with RootPaths {
+  const ChangelogPaths._();
+
+  String get landing => rootPath(ChangelogScreen.routeName);
 }
 
 class SharePaths with RootPaths {

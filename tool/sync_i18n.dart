@@ -1,6 +1,8 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:hacki/models/changelog_entry.dart';
+
 import 'i18n/catalog_sync.dart';
 import 'i18n/openai_translator.dart';
 import 'i18n/source_index.dart';
@@ -16,14 +18,25 @@ Future<void> main(List<String> arguments) async {
       head: options.head,
       all: options.all,
     );
+    // The bundled release history lives outside the Dart source index.
+    final Set<String> sources = snapshot.sources;
+    final String history = File(ChangelogEntry.assetPath).readAsStringSync();
+    for (final ChangelogEntry entry in ChangelogEntry.parse(history)) {
+      for (final ChangelogLine line in entry.noteLines(
+        includeAndroid: true,
+        includeIos: true,
+      )) {
+        if (line.text.isNotEmpty) sources.add(line.text);
+      }
+    }
     stdout.writeln(
       'Parsed ${snapshot.parsedFiles} '
       '${snapshot.fullScan ? 'app' : 'changed app'} Dart files; '
-      '${snapshot.sources.length} original strings.',
+      '${sources.length} original strings.',
     );
     final Map<String, Map<String, String>> catalogs = _readCatalogs(root);
     final CatalogPlan plan = await planCatalogSync(
-      sources: snapshot.sources,
+      sources: sources,
       catalogs: catalogs,
       translate: options.check
           ? null

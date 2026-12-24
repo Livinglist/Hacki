@@ -1,0 +1,122 @@
+name: Update changelog
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: changelog-${{ github.event.release.id }}
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.repository == 'Livinglist/Hacki'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      BASE_BRANCH: ${{ github.event.repository.default_branch }}
+      RELEASE_TAG: ${{ github.event.release.tag_name }}
+      BRANCH: chore/changelog-${{ github.event.release.id }}
+    steps:
+      - name: Check out the default branch, including the pinned Flutter SDK
+        uses: actions/checkout@v7
+        with:
+          ref: refs/heads/${{ github.event.repository.default_branch }}
+          submodules: true
+          persist-credentials: false
+
+      - name: Refresh published releases and prepare the next app version
+        id: refresh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tool/update_changelog.sh
+          jq -e --arg tag "$RELEASE_TAG" \
+            'any(.[]; .tag == $tag and .publishedAt != null)' assets/changelog.json >/dev/null
+
+          # Bump the patch and build once, even if a release event is replayed.
+          current=$(sed -n 's/^version: //p' pubspec.yaml)
+          if [[ ! "$current" =~ ^([0-9]+\.[0-9]+)\.([0-9]+)\+([0-9]+)$ ]]; then
+            echo '::error::Expected a version like 6.0.0+600 in pubspec.yaml.'
+            exit 1
+          fi
+          released="${RELEASE_TAG#v}"
+          if [[ "$released" == "${current%+*}" || "$released" == "$current" ]]; then
+            patch=$((10#${BASH_REMATCH[2]} + 1))
+            build=$((10#${BASH_REMATCH[3]} + 1))
+            next="${BASH_REMATCH[1]}.$patch+$build"
+            sed -i "s/^version: .*/version: $next/" pubspec.yaml
+            echo "next_version=$next" >> "$GITHUB_OUTPUT"
+          fi
+
+          if ! git diff --quiet -- assets/changelog.json pubspec.yaml; then
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Install dependencies
+        if: steps.refresh.outputs.changed == 'true'
+        run: submodules/flutter/bin/flutter pub get
+
+      - name: Translate new release notes
+        if: steps.refresh.outputs.changed == 'true'
+        env:
+          TRANSLATION_API_KEY: ${{ secrets.TRANSLATION_API_KEY }}
+          TRANSLATION_MODEL: ${{ vars.TRANSLATION_MODEL || 'gpt-4.1-mini' }}
+        run: submodules/flutter/bin/dart run tool/sync_i18n.dart --all
+
+      - name: Test the bundled history
+        if: steps.refresh.outputs.changed == 'true'
+        run: submodules/flutter/bin/flutter test --no-pub test/screens/changelog test/repositories/changelog_repository_test.dart
+
+      # Use a Livinglist fine-grained token scoped to Hacki with read/write
+      # access to Contents and Pull requests. Never fall back to the Actions bot.
+      - name: Open the changelog pull request as Livinglist
+        if: steps.refresh.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.LIVINGLIST_CHANGELOG_TOKEN }}
+          NEXT_VERSION: ${{ steps.refresh.outputs.next_version }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$GH_TOKEN" || "$(gh api user --jq .login)" != Livinglist ]]; then
+            echo '::error::Set LIVINGLIST_CHANGELOG_TOKEN to a Livinglist token for Hacki.'
+            exit 1
+          fi
+          existing=$(gh pr list --base "$BASE_BRANCH" --head "$BRANCH" --state open \
+            --json url,isCrossRepository,author \
+            --jq '.[] | select(.isCrossRepository == false and .author.login == "Livinglist") | .url')
+          if [[ -n "$existing" ]]; then
+            echo "Already open at $existing"
+            exit 0
+          fi
+
+          gh auth setup-git
+          git config user.name Livinglist
+          email='7277662+Livinglist@users.noreply.github.com'
+          git config user.email "$email"
+          git add -- assets/changelog.json pubspec.yaml lib/l10n/translations lib/l10n/catalogs.g.dart tool/i18n/source_index.json
+          git diff --cached --check
+          title="chore: update the changelog for $RELEASE_TAG"
+          body="Refresh Hacki's bundled changelog with the published notes and date for $RELEASE_TAG."
+          if [[ -n "$NEXT_VERSION" ]]; then
+            title+=" and bump Hacki to $NEXT_VERSION"
+            body+=" Set the next app version and build number in pubspec.yaml to $NEXT_VERSION."
+          fi
+          # A retry after a failed PR creation can reuse the identical branch.
+          if [[ -n "$(git ls-remote --heads origin "refs/heads/$BRANCH")" ]]; then
+            git fetch --depth=2 origin "refs/heads/$BRANCH"
+            expected="Livinglist <$email>"
+            if [[ "$(git log -1 --format='%an <%ae>|%cn <%ce>|%P' FETCH_HEAD)" != "$expected|$expected|$(git rev-parse HEAD)" ]]; then
+              echo '::error::The existing branch has an unexpected author, committer or base.'
+              exit 1
+            fi
+            git diff --cached --exit-code FETCH_HEAD
+          else
+            git commit -m "$title"
+            git push origin "HEAD:refs/heads/$BRANCH"
+          fi
+          gh pr create --base "$BASE_BRANCH" --head "$BRANCH" --title "$title" \
+            --body "$body The changelog and release date tests passed."

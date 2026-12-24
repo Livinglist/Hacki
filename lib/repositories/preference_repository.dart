@@ -5,6 +5,7 @@ import 'dart:io';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:hacki/extensions/extensions.dart';
 import 'package:hacki/models/network_proxy.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:synced_shared_preferences/synced_shared_preferences.dart';
 
@@ -28,6 +29,7 @@ class PreferenceRepository with Loggable {
   static const String _unreadCommentsIdsKey = 'unreadCommentsIds';
   static const String _lastReadStoryIdKey = 'lastReadStoryId';
   static const String _downloadTimestampKey = 'downloadTimestamp';
+  static const String _openedVersionsKey = 'openedVersions';
   static const String _tourKey = 'tour';
   static const String _proxyEnabledKey = 'proxyEnabled';
   static const String _proxyHostKey = 'proxyHost';
@@ -84,6 +86,51 @@ class PreferenceRepository with Loggable {
 
   void setDouble(String key, double val) =>
       _prefs.then((SharedPreferences prefs) => prefs.setDouble(key, val));
+
+  /// Records this launch and returns the version whose notes are due, if any.
+  Future<String?> recordAppLaunch() async {
+    try {
+      final String version = (await PackageInfo.fromPlatform()).version;
+      if (version.isEmpty) return null;
+
+      final SharedPreferences prefs = await _prefs;
+      final List<String>? opened = prefs.getStringList(_openedVersionsKey);
+      if (opened?.contains(version) ?? false) return null;
+
+      // Resetting the dialog may leave an empty list on a returning install.
+      // Older installs recorded the tour prompt, even if the user declined it.
+      final bool returning = opened != null || prefs.containsKey(_tourKey);
+      await prefs.setStringList(_openedVersionsKey, <String>[
+        ...?opened,
+        version,
+      ]);
+      return returning ? version : null;
+    } on Object catch (error, stackTrace) {
+      logError(
+        'Failed to record app launch',
+        error: error,
+        stackTrace: stackTrace,
+      );
+      return null;
+    }
+  }
+
+  Future<void> resetChangelogDialog() async {
+    try {
+      final String version = (await PackageInfo.fromPlatform()).version;
+      final SharedPreferences prefs = await _prefs;
+      final List<String>? opened = prefs.getStringList(_openedVersionsKey);
+      if (opened != null && opened.remove(version)) {
+        await prefs.setStringList(_openedVersionsKey, opened);
+      }
+    } on Object catch (error, stackTrace) {
+      logError(
+        'Failed to reset the changelog dialog',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+  }
 
   Future<bool?> get hasSeenTour => getBool(_tourKey);
 
