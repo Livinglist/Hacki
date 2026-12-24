@@ -21,7 +21,7 @@ class AboutHackiListTile extends StatelessWidget {
       title: Text('About'.i18n),
       subtitle: Text(subtitle),
       onTap: onTap,
-      onLongPress: subtitle == Constants.catGalleryHint
+      onLongPress: subtitle == Constants.catGalleryTip
           ? () => CatGalleryScreen.open(context)
           : onToggleDevMode,
     );

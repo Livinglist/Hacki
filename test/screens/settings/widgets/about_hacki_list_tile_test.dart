@@ -40,9 +40,9 @@ void main() {
   testWidgets('only a long press on the cat hint opens the gallery', (
     WidgetTester tester,
   ) async {
-    await pumpAbout(tester, Constants.catGalleryHint);
+    await pumpAbout(tester, Constants.catGalleryTip);
     expect(
-      find.text('long press to see the cutest cat in the world'),
+      find.text('Long press to see the cutest cat in the world'),
       findsOneWidget,
     );
 
@@ -51,7 +51,7 @@ void main() {
     expect(taps, 1);
     expect(find.byType(CatGalleryScreen), findsNothing);
 
-    await tester.longPress(find.text(Constants.catGalleryHint));
+    await tester.longPress(find.text(Constants.catGalleryTip));
     await tester.pumpAndSettle();
     expect(toggles, 0);
     expect(taps, 1);
@@ -112,7 +112,7 @@ void main() {
 
     await tester.pageBack();
     await tester.pumpAndSettle();
-    expect(find.text(Constants.catGalleryHint), findsOneWidget);
+    expect(find.text(Constants.catGalleryTip), findsOneWidget);
     expect(toggles, 0);
   });
 }
