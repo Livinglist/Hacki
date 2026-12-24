@@ -8,6 +8,7 @@ import 'package:hacki/screens/changelog/changelog_screen.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class _ChangelogBundle extends CachingAssetBundle {
   @override
@@ -26,6 +27,10 @@ class _ChangelogBundle extends CachingAssetBundle {
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+
+  setUp(() {
+    SharedPreferences.setMockInitialValues(<String, Object>{});
+  });
 
   test('the bundled history includes published tags and their notes', () async {
     final List<ChangelogEntry> entries = ChangelogEntry.parse(
@@ -93,7 +98,7 @@ void main() {
     final List<Uri> requests = <Uri>[];
     await http.runWithClient(
       () async {
-        await tester.pumpWidget(
+        Future<void> openChangelog() => tester.pumpWidget(
           MaterialApp(
             home: DefaultAssetBundle(
               bundle: _ChangelogBundle(),
@@ -101,6 +106,7 @@ void main() {
             ),
           ),
         );
+        await openChangelog();
         await tester.pumpAndSettle();
         expect(find.text('Added', findRichText: true), findsOneWidget);
         expect(find.text('Sep 1, 2026'), findsNWidgets(2));
@@ -115,6 +121,11 @@ void main() {
             200,
           ),
         );
+        await tester.pumpAndSettle();
+        expect(find.text('Oct 3, 2026'), findsOneWidget);
+
+        await tester.pumpWidget(const SizedBox.shrink());
+        await openChangelog();
         await tester.pumpAndSettle();
         expect(find.text('Oct 3, 2026'), findsOneWidget);
         expect(

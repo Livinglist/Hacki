@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:hacki/extensions/loggable.dart';
 import 'package:hacki/models/changelog_entry.dart';
 import 'package:http/http.dart' as http;
+import 'package:shared_preferences/shared_preferences.dart';
 
 class ChangelogRepository with Loggable {
   ChangelogRepository(this._bundle);
@@ -15,8 +16,40 @@ class ChangelogRepository with Loggable {
     (String data) async => ChangelogEntry.parse(data),
   );
 
-  /// Returns the publication date for [tag] if GitHub has published it.
+  /// Reuses the saved publication date for [tag] across app launches.
   Future<DateTime?> fetchPublishedAt(String tag) async {
+    final String key = 'changelog.publishedAt.$tag';
+    SharedPreferences? prefs;
+    try {
+      prefs = await SharedPreferences.getInstance();
+      if (prefs.get(key) case final String value) {
+        final DateTime? cached = DateTime.tryParse(value);
+        if (cached != null) return cached.toUtc();
+      }
+    } on Exception catch (error, stackTrace) {
+      logWarning(
+        'Could not read the cached release date for $tag',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    // A missing release may be published later, so only cache successful dates.
+    final DateTime? publishedAt = await _fetchFromGitHub(tag);
+    if (publishedAt == null || prefs == null) return publishedAt;
+    try {
+      await prefs.setString(key, publishedAt.toIso8601String());
+    } on Exception catch (error, stackTrace) {
+      logWarning(
+        'Could not cache the release date for $tag',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    return publishedAt;
+  }
+
+  Future<DateTime?> _fetchFromGitHub(String tag) async {
     final Uri url = Uri.https(
       'api.github.com',
       '/repos/Livinglist/Hacki/releases/tags/',
