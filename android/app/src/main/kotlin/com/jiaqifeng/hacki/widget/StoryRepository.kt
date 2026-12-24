@@ -7,6 +7,7 @@ import android.util.Log
 import org.json.JSONArray
 import org.json.JSONException
 import org.json.JSONObject
+import org.jsoup.Jsoup
 import java.io.File
 import java.io.IOException
 import java.net.HttpURLConnection
@@ -15,8 +16,43 @@ import java.net.URL
 import java.util.concurrent.Callable
 import java.util.concurrent.Executors
 
-internal enum class StorySource(val label: String) {
-    TOP("Top"), BEST("Best"), NEW("New"), ASK("Ask"), SHOW("Show"), JOB("Jobs"),
+private const val API = "https://hacker-news.firebaseio.com/v0/"
+
+internal enum class StorySource(val label: String, val webPath: String? = null) {
+    TOP("Top"),
+    BEST("Best"),
+    NEW("New"),
+    ASK("Ask"),
+    SHOW("Show"),
+    POOL("Pool", "pool"),
+    FRONT("Front", "front"),
+    SHOW_NEW("New Show", "shownew"),
+    ASK_NEW("New Ask", "asknew"),
+    ACTIVE("Active", "active"),
+    NOOB_STORIES("Noob Stories", "noobstories"),
+    CLASSIC("Classic", "classic"),
+    WHO_IS_HIRING("Hiring", "submitted?id=whoishiring"),
+    LAUNCHES("Launches", "launches");
+
+    val url: String
+        get() = if (webPath == null) "$API${name.lowercase()}stories.json"
+        else "https://news.ycombinator.com/$webPath"
+
+    fun storyIds(data: String): List<Int> {
+        val ids = if (webPath == null) {
+            val array = JSONArray(data)
+            List(array.length()) { array.optInt(it) }
+        } else {
+            Jsoup.parse(data).select("#hnmain tr.athing[id]:not(.comtr)")
+                .mapNotNull { it.id().toIntOrNull() }
+        }
+        return ids.filter { it > 0 }.distinct()
+    }
+
+    companion object {
+        fun fromSavedName(name: String?): StorySource? =
+            if (name == "JOB") WHO_IS_HIRING else entries.firstOrNull { it.name == name }
+    }
 }
 
 internal val storyLimits = listOf(1, 3, 6, 10)
@@ -102,7 +138,7 @@ internal class StoryRepository(
     // Keep each size independently so a small refresh cannot erase a larger offline list.
     fun cached(source: StorySource, limit: Int): StorySnapshot? =
         storyLimits.mapNotNull { count ->
-            readJson {
+            readData {
                 val json = JSONObject(file(source, count).readText())
                 val items = json.getJSONArray("stories")
                 val stories = (0 until minOf(limit, items.length())).mapNotNull {
@@ -116,21 +152,19 @@ internal class StoryRepository(
         File(cacheDir, "stories-${source.name}-$count.json")
 
     private fun fetchStories(source: StorySource, limit: Int): List<Story> {
-        val ids = readJson { JSONArray(fetch("${source.name.lowercase()}stories.json")) }
-            ?: return emptyList()
+        val ids = readData { source.storyIds(fetch(source.url)) } ?: return emptyList()
         val stories = mutableListOf<Story>()
         val workers = Executors.newFixedThreadPool(minOf(limit, 5))
         try {
             // One extra batch can replace unavailable items without scanning the whole feed.
             for (offset in listOf(0, limit)) {
-                val end = minOf(ids.length(), offset + limit - stories.size)
+                val end = minOf(ids.size, offset + limit - stories.size)
                 if (offset >= end) break
                 val requests = (offset until end).map { index ->
-                    val id = ids.optInt(index)
+                    val id = ids[index]
                     Callable {
-                        if (id <= 0) return@Callable null
-                        readJson {
-                            Story.fromJson(JSONObject(fetch("item/$id.json")))?.takeIf { it.id == id }
+                        readData {
+                            Story.fromJson(JSONObject(fetch("${API}item/$id.json")))?.takeIf { it.id == id }
                         }
                     }
                 }
@@ -144,8 +178,8 @@ internal class StoryRepository(
     }
 }
 
-private fun request(path: String): String {
-    val connection = URL("https://hacker-news.firebaseio.com/v0/$path").openConnection() as HttpURLConnection
+private fun request(url: String): String {
+    val connection = URL(url).openConnection() as HttpURLConnection
     try {
         connection.connectTimeout = 5000
         connection.readTimeout = 5000
@@ -155,7 +189,7 @@ private fun request(path: String): String {
     }
 }
 
-private inline fun <T> readJson(block: () -> T): T? = try {
+private inline fun <T> readData(block: () -> T): T? = try {
     block()
 } catch (_: IOException) {
     null

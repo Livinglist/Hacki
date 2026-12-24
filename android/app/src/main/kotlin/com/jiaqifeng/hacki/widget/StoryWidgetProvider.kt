@@ -17,7 +17,7 @@ internal fun Context.widgetPreferences() = getSharedPreferences("story_widgets",
 
 internal fun Context.storySource(id: Int): StorySource {
     val saved = widgetPreferences().getString("source_$id", null)
-    return StorySource.entries.firstOrNull { it.name == saved } ?: StorySource.TOP
+    return StorySource.fromSavedName(saved) ?: StorySource.TOP
 }
 
 private fun Context.widgetIds() = AppWidgetManager.getInstance(this)
@@ -89,7 +89,7 @@ class StoryWidgetProvider : AppWidgetProvider() {
 
 class StoryWidgetWorker(context: Context, parameters: WorkerParameters) : Worker(context, parameters) {
     override fun doWork(): Result {
-        val source = StorySource.valueOf(inputData.getString("source") ?: return Result.failure())
+        val source = StorySource.fromSavedName(inputData.getString("source")) ?: return Result.failure()
         val context = applicationContext
         val manager = AppWidgetManager.getInstance(context)
         val repository = StoryRepository(context)

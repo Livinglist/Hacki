@@ -4,7 +4,7 @@ import WidgetKit
 struct StoryTimelineProvider: AppIntentTimelineProvider {
     func snapshot(for configuration: SelectStoryTypeIntent, in context: Context) async -> StoryEntry {
         let stories = await StoryRepository.shared.fetchStories(
-            from: configuration.source.rawValue,
+            from: configuration.source.storyType,
             limit: context.family.storyCount
         )
         let cache = StoryCache(source: configuration.source, limit: context.family.storyCount)
@@ -67,7 +67,7 @@ struct StoryCache {
     }
 
     private func file(for count: Int) -> URL {
-        URL.cachesDirectory.appending(path: "stories-\(source.rawValue)-\(count).json")
+        URL.cachesDirectory.appending(path: "stories-\(source.cacheKey)-\(count).json")
     }
 
     // A larger widget can supply a smaller one offline, and a small refresh

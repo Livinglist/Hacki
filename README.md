@@ -45,7 +45,9 @@ A [Hacker News](https://news.ycombinator.com/) client built with Flutter.
 
 ## Home Screen widgets
 
-Add **Stories on Hacker News** from the Android widget picker and choose Top, Best, New, Ask, Show, or Jobs. Resize the widget to show one, three, six, or ten stories. Tap a headline to open the discussion in Hacki, the source to switch feeds, or the timestamp to refresh. Each widget keeps its own feed selection.
+On Android and iOS, add **Stories on Hacker News** to your Home Screen. Each widget can show any of Hacki’s 14 story lists, including New Show, New Ask, Noob Stories, Hiring, and Launches. Tap a headline to open its discussion in Hacki.
+
+On Android, resize the widget to show one, three, six, or ten stories. Tap the source to switch lists or the timestamp to refresh.
 
 ## Home page and story tile customization
 <p align="center">

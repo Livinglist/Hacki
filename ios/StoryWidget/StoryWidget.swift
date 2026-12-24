@@ -73,7 +73,8 @@ struct StoryWidgetView: View {
 
     private var footer: some View {
         HStack(spacing: 3) {
-            Text(entry.source.rawValue.uppercased())
+            Text(StorySource.caseDisplayRepresentations[entry.source]?.title ?? "Top")
+                .textCase(.uppercase)
             Spacer(minLength: 0)
             if let fetchedAt = entry.fetchedAt {
                 Image(systemName: "arrow.clockwise")
