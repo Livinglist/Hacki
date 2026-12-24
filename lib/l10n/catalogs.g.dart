@@ -169,6 +169,11 @@ translationCatalogs = <String, Map<String, String>>{
         'geräteübergreifend synchronisieren. (Nur iOS)',
     'Allowed users to sort comments in story screen.':
         'Kommentare können in der Artikelansicht sortiert werden.',
+    'An optional fallback server can retry public requests '
+            'when Hacker News limits traffic.':
+        'Wenn Hacker News den Zugriff einschränkt, kann ein '
+        'optionaler Ersatzserver öffentliche Anfragen erneut '
+        'senden.',
     'Ancestors:': 'Übergeordnete Kommentare:',
     'Android': 'Android',
     'Ask HN (text) posts with at least a few points':
@@ -248,11 +253,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Comment updated! {face}': 'Kommentar aktualisiert! {face}',
     'Comment vouched!': 'Für Kommentar gebürgt!',
     'Comments from new accounts': 'Kommentare von neuen Konten',
-    'Configure an HTTP proxy. An optional fallback server can '
-            'retry public requests when Hacker News limits traffic.':
-        'Richte einen HTTP-Proxy ein. Wenn Hacker News den Zugriff '
-        'einschränkt, kann ein optionaler Ersatzserver öffentliche '
-        'Anfragen erneut senden.',
+    'Configure an HTTP proxy.': 'Richte einen HTTP-Proxy ein.',
     'Confirm': 'Bestätigen',
     'Connections now go through {address}, except for web '
             "views, which can't use a proxy on this device.":
@@ -1891,6 +1892,10 @@ translationCatalogs = <String, Map<String, String>>{
         '(iOS only)',
     'Allowed users to sort comments in story screen.':
         'Allowed users to sort comments in story screen.',
+    'An optional fallback server can retry public requests '
+            'when Hacker News limits traffic.':
+        'An optional fallback server can retry public requests '
+        'when Hacker News limits traffic.',
     'Ancestors:': 'Ancestors:',
     'Android': 'Android',
     'Ask HN (text) posts with at least a few points':
@@ -1963,10 +1968,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Comment updated! {face}': 'Comment updated! {face}',
     'Comment vouched!': 'Comment vouched!',
     'Comments from new accounts': 'Comments from new accounts',
-    'Configure an HTTP proxy. An optional fallback server can '
-            'retry public requests when Hacker News limits traffic.':
-        'Configure an HTTP proxy. An optional fallback server can '
-        'retry public requests when Hacker News limits traffic.',
+    'Configure an HTTP proxy.': 'Configure an HTTP proxy.',
     'Confirm': 'Confirm',
     'Connections now go through {address}, except for web '
             "views, which can't use a proxy on this device.":
@@ -3493,6 +3495,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Allowed users to sort comments in story screen.':
         'Ahora puedes ordenar los comentarios en la pantalla de la '
         'historia.',
+    'An optional fallback server can retry public requests '
+            'when Hacker News limits traffic.':
+        'Un servidor de respaldo opcional puede reenviar las '
+        'solicitudes públicas cuando Hacker News limita el tráfico.',
     'Ancestors:': 'Comentarios superiores:',
     'Android': 'Android',
     'Ask HN (text) posts with at least a few points':
@@ -3576,11 +3582,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Comment updated! {face}': '¡Comentario actualizado! {face}',
     'Comment vouched!': '¡Comentario avalado!',
     'Comments from new accounts': 'Comentarios de cuentas nuevas',
-    'Configure an HTTP proxy. An optional fallback server can '
-            'retry public requests when Hacker News limits traffic.':
-        'Configura un proxy HTTP. Un servidor de respaldo opcional '
-        'puede reenviar las solicitudes públicas cuando Hacker '
-        'News limita el tráfico.',
+    'Configure an HTTP proxy.': 'Configura un proxy HTTP.',
     'Confirm': 'Confirmar',
     'Connections now go through {address}, except for web '
             "views, which can't use a proxy on this device.":
@@ -5249,6 +5251,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Allowed users to sort comments in story screen.':
         'Vous pouvez trier les commentaires sur l’écran de la '
         'publication.',
+    'An optional fallback server can retry public requests '
+            'when Hacker News limits traffic.':
+        'Un serveur de secours facultatif peut réessayer les '
+        'requêtes publiques lorsque Hacker News limite le trafic.',
     'Ancestors:': 'Commentaires parents :',
     'Android': 'Android',
     'Ask HN (text) posts with at least a few points':
@@ -5332,11 +5338,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Comment updated! {face}': 'Commentaire mis à jour ! {face}',
     'Comment vouched!': 'Commentaire cautionné !',
     'Comments from new accounts': 'Commentaires de nouveaux comptes',
-    'Configure an HTTP proxy. An optional fallback server can '
-            'retry public requests when Hacker News limits traffic.':
-        'Configurez un proxy HTTP. Un serveur de secours '
-        'facultatif peut réessayer les requêtes publiques lorsque '
-        'Hacker News limite le trafic.',
+    'Configure an HTTP proxy.': 'Configurez un proxy HTTP.',
     'Confirm': 'Confirmer',
     'Connections now go through {address}, except for web '
             "views, which can't use a proxy on this device.":
@@ -7037,6 +7039,10 @@ translationCatalogs = <String, Map<String, String>>{
         '(केवल iOS पर)',
     'Allowed users to sort comments in story screen.':
         'अब लेख की स्क्रीन पर टिप्पणियों का क्रम बदल सकते हैं।',
+    'An optional fallback server can retry public requests '
+            'when Hacker News limits traffic.':
+        'Hacker News की ट्रैफ़िक सीमा लागू होने पर एक वैकल्पिक '
+        'सर्वर सार्वजनिक अनुरोध दोबारा भेज सकता है।',
     'Ancestors:': 'पिछली टिप्पणियाँ:',
     'Android': 'Android',
     'Ask HN (text) posts with at least a few points':
@@ -7113,11 +7119,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Comment updated! {face}': 'टिप्पणी अपडेट हुई! {face}',
     'Comment vouched!': 'टिप्पणी का समर्थन हो गया!',
     'Comments from new accounts': 'नए खातों की टिप्पणियाँ',
-    'Configure an HTTP proxy. An optional fallback server can '
-            'retry public requests when Hacker News limits traffic.':
-        'HTTP प्रॉक्सी सेट करें। Hacker News की ट्रैफ़िक सीमा लागू '
-        'होने पर एक वैकल्पिक सर्वर सार्वजनिक अनुरोध दोबारा भेज '
-        'सकता है।',
+    'Configure an HTTP proxy.': 'HTTP प्रॉक्सी सेट करें।',
     'Confirm': 'पुष्टि करें',
     'Connections now go through {address}, except for web '
             "views, which can't use a proxy on this device.":
@@ -8698,6 +8700,10 @@ translationCatalogs = <String, Map<String, String>>{
         'お気に入りとピン留めを端末間で同期できるようになりました（iOS のみ）。',
     'Allowed users to sort comments in story screen.':
         '記事画面でコメントを並べ替えられるようになりました。',
+    'An optional fallback server can retry public requests '
+            'when Hacker News limits traffic.':
+        'Hacker News '
+        'でアクセスが制限された場合は、オプションの代替サーバーを使って公開情報の取得を再試行できます。',
     'Ancestors:': '親コメント：',
     'Android': 'Android',
     'Ask HN (text) posts with at least a few points':
@@ -8763,10 +8769,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Comment updated! {face}': 'コメントを更新しました！{face}',
     'Comment vouched!': 'コメントを保証しました！',
     'Comments from new accounts': '新規アカウントからのコメント',
-    'Configure an HTTP proxy. An optional fallback server can '
-            'retry public requests when Hacker News limits traffic.':
-        'HTTP プロキシを設定できます。Hacker News '
-        'でアクセスが制限された場合は、オプションの代替サーバーを使って公開情報の取得を再試行できます。',
+    'Configure an HTTP proxy.': 'HTTP プロキシを設定できます。',
     'Confirm': '確認',
     'Connections now go through {address}, except for web '
             "views, which can't use a proxy on this device.":
@@ -10068,6 +10071,10 @@ translationCatalogs = <String, Map<String, String>>{
         '기기 간에 즐겨찾기와 고정 목록을 동기화할 수 있습니다. (iOS 전용)',
     'Allowed users to sort comments in story screen.':
         '게시글 화면에서 댓글을 정렬할 수 있습니다.',
+    'An optional fallback server can retry public requests '
+            'when Hacker News limits traffic.':
+        '선택 사항인 보조 서버를 사용하면 Hacker News에서 트래픽을 제한할 때 공개 요청을 다시 시도할 '
+        '수 있습니다.',
     'Ancestors:': '상위 항목:',
     'Android': 'Android',
     'Ask HN (text) posts with at least a few points':
@@ -10133,10 +10140,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Comment updated! {face}': '댓글을 수정했습니다! {face}',
     'Comment vouched!': '댓글을 보증했습니다!',
     'Comments from new accounts': '신규 회원이 남긴 댓글',
-    'Configure an HTTP proxy. An optional fallback server can '
-            'retry public requests when Hacker News limits traffic.':
-        'HTTP 프록시를 설정하세요. 선택 사항인 보조 서버를 사용하면 Hacker News에서 트래픽을 '
-        '제한할 때 공개 요청을 다시 시도할 수 있습니다.',
+    'Configure an HTTP proxy.': 'HTTP 프록시를 설정하세요.',
     'Confirm': '확인',
     'Connections now go through {address}, except for web '
             "views, which can't use a proxy on this device.":
@@ -11494,6 +11498,11 @@ translationCatalogs = <String, Map<String, String>>{
     'Allowed users to sort comments in story screen.':
         'Agora você pode ordenar os comentários na tela da '
         'publicação.',
+    'An optional fallback server can retry public requests '
+            'when Hacker News limits traffic.':
+        'Um servidor alternativo opcional pode repetir '
+        'solicitações públicas quando o Hacker News limita o '
+        'tráfego.',
     'Ancestors:': 'Comentários anteriores:',
     'Android': 'Android',
     'Ask HN (text) posts with at least a few points':
@@ -11576,11 +11585,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Comment updated! {face}': 'Comentário atualizado! {face}',
     'Comment vouched!': 'Comentário endossado!',
     'Comments from new accounts': 'Comentários de contas novas',
-    'Configure an HTTP proxy. An optional fallback server can '
-            'retry public requests when Hacker News limits traffic.':
-        'Configure um proxy HTTP. Um servidor alternativo opcional '
-        'pode repetir solicitações públicas quando o Hacker News '
-        'limita o tráfego.',
+    'Configure an HTTP proxy.': 'Configure um proxy HTTP.',
     'Confirm': 'Confirmar',
     'Connections now go through {address}, except for web '
             "views, which can't use a proxy on this device.":
@@ -13187,6 +13192,9 @@ translationCatalogs = <String, Map<String, String>>{
             '(iOS only)':
         '收藏和置顶可在设备间同步（仅限 iOS）。',
     'Allowed users to sort comments in story screen.': '可在文章页面对评论排序。',
+    'An optional fallback server can retry public requests '
+            'when Hacker News limits traffic.':
+        '当 Hacker News 限流时，可通过可选的备用服务器重试对公开内容的请求。',
     'Ancestors:': '上级评论：',
     'Android': 'Android',
     'Ask HN (text) posts with at least a few points': '至少获得几分的 Ask HN 文字投稿',
@@ -13249,9 +13257,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Comment updated! {face}': '评论已更新！{face}',
     'Comment vouched!': '已为评论担保！',
     'Comments from new accounts': '新用户的评论',
-    'Configure an HTTP proxy. An optional fallback server can '
-            'retry public requests when Hacker News limits traffic.':
-        '可配置 HTTP 代理。当 Hacker News 限流时，可通过可选的备用服务器重试对公开内容的请求。',
+    'Configure an HTTP proxy.': '可配置 HTTP 代理。',
     'Confirm': '确认',
     'Connections now go through {address}, except for web '
             "views, which can't use a proxy on this device.":
@@ -14483,6 +14489,9 @@ translationCatalogs = <String, Map<String, String>>{
             '(iOS only)':
         '收藏和釘選項目可跨裝置同步（僅限 iOS）。',
     'Allowed users to sort comments in story screen.': '可在文章頁面為留言排序。',
+    'An optional fallback server can retry public requests '
+            'when Hacker News limits traffic.':
+        '當 Hacker News 限制流量時，可選擇透過備援伺服器重試對公開內容的請求。',
     'Ancestors:': '上層留言：',
     'Android': 'Android',
     'Ask HN (text) posts with at least a few points': '至少獲得幾分的 Ask HN 文字投稿',
@@ -14544,9 +14553,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Comment updated! {face}': '留言已更新！{face}',
     'Comment vouched!': '已為留言擔保！',
     'Comments from new accounts': '新使用者的留言',
-    'Configure an HTTP proxy. An optional fallback server can '
-            'retry public requests when Hacker News limits traffic.':
-        '可設定 HTTP 代理伺服器。當 Hacker News 限制流量時，可選擇透過備援伺服器重試對公開內容的請求。',
+    'Configure an HTTP proxy.': '可設定 HTTP 代理伺服器。',
     'Confirm': '確認',
     'Connections now go through {address}, except for web '
             "views, which can't use a proxy on this device.":
