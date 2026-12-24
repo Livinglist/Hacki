@@ -85,6 +85,12 @@ void main() {
       unorderedEquals(StoryType.values),
     );
     expect(tabs.state.tabs, preferences.state.tabs);
+    expect(
+      tabs.state.availableTabs,
+      StoryType.values.where(
+        (StoryType type) => !tabs.state.tabs.contains(type),
+      ),
+    );
   }
 
   testWidgets(
@@ -158,6 +164,20 @@ void main() {
     expect(find.byType(TabSettingsScreen), findsOneWidget);
   });
 
+  testWidgets('dragging within available tabs leaves both sections unchanged', (
+    WidgetTester tester,
+  ) async {
+    await pumpSettings(tester);
+    await openEditor(tester);
+    final TabState before = tabs.state;
+    await dragTab(tester, StoryType.front, StoryType.pool);
+    expect(tabs.state, before);
+    expect(
+      tester.getCenter(tab(StoryType.pool)).dy,
+      lessThan(tester.getCenter(tab(StoryType.front)).dy),
+    );
+  });
+
   testWidgets('a drag from the end scrolls up across the divider', (
     WidgetTester tester,
   ) async {
@@ -177,7 +197,7 @@ void main() {
 
     expect(tabs.state.tabs.first, StoryType.launches);
     expect(tabs.state.tabs, hasLength(5));
-    expect(tabs.state.availableTabs.last, StoryType.top);
+    expect(tabs.state.availableTabs.first, StoryType.top);
   });
 
   testWidgets('a full bar swaps the target and still allows reordering', (
@@ -245,9 +265,42 @@ void main() {
       tester.getCenter(tab(StoryType.pool)).dx,
       lessThan(tester.getCenter(tab(StoryType.top)).dx),
     );
+  });
+
+  testWidgets('only confirming reset restores the original tabs', (
+    WidgetTester tester,
+  ) async {
+    const List<StoryType> custom = <StoryType>[StoryType.pool, StoryType.top];
+    preferences.update(TabOrderPreference.fromTabs(custom));
+    await pumpSettings(tester);
     await openEditor(tester);
-    await tester.tap(find.byTooltip('Reset tabs'));
+
+    Future<void> openReset() async {
+      await tester.tap(find.byTooltip('Reset tabs'));
+      await tester.pumpAndSettle();
+      expect(
+        find.widgetWithText(AlertDialog, 'Restore default tabs?'),
+        findsOneWidget,
+      );
+      expect(tabs.state.tabs, custom);
+      expect(preferences.state.tabs, custom);
+    }
+
+    await openReset();
+    await tester.tap(find.text('Cancel'));
     await tester.pumpAndSettle();
+    expect(find.byType(AlertDialog), findsNothing);
+
+    await openReset();
+    await tester.tapAt(const Offset(8, 8));
+    await tester.pumpAndSettle();
+    expect(find.byType(AlertDialog), findsNothing);
+
+    await openReset();
+    await tester.tap(find.widgetWithText(TextButton, 'Reset tabs'));
+    await tester.pumpAndSettle();
+    expect(find.byType(AlertDialog), findsNothing);
+    expect(tabs.state.tabs, StoryType.defaultTabs);
     expect(preferences.state.tabs, StoryType.defaultTabs);
     expect(tabs.state.availableTabs.first, StoryType.pool);
   });

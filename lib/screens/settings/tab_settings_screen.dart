@@ -13,6 +13,33 @@ import 'package:material_ui/material_ui.dart';
 class TabSettingsScreen extends StatelessWidget {
   const TabSettingsScreen({super.key});
 
+  Future<void> _confirmReset(BuildContext context) async {
+    HapticFeedbackUtils.selection();
+    final bool? confirmed = await showDialog<bool>(
+      context: context,
+      builder: (BuildContext context) => AlertDialog(
+        title: Text('Restore default tabs?'.i18n),
+        content: Text(
+          StoryType.defaultTabs.map((StoryType tab) => tab.label).join(' · '),
+        ),
+        actions: <Widget>[
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: Text('Cancel'.i18n),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(true),
+            child: Text('Reset tabs'.i18n),
+          ),
+        ],
+      ),
+    );
+    if (context.mounted && (confirmed ?? false)) {
+      context.read<TabCubit>().reset();
+      HapticFeedbackUtils.success();
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final TabCubit cubit = context.read<TabCubit>();
@@ -28,10 +55,7 @@ class TabSettingsScreen extends StatelessWidget {
           IconButton(
             tooltip: 'Reset tabs'.i18n,
             icon: const Icon(Icons.restore),
-            onPressed: () {
-              HapticFeedbackUtils.selection();
-              cubit.reset();
-            },
+            onPressed: () => _confirmReset(context),
           ),
         ],
       ),
@@ -99,9 +123,13 @@ class TabSettingsScreen extends StatelessWidget {
                     enabled: canMove,
                     child: Semantics(
                       enabled: canMove,
-                      label: 'Reorder {action}'.i18nWith(<String, Object>{
-                        'action': tab.label,
-                      }),
+                      label: index < state.tabs.length
+                          ? 'Reorder {action}'.i18nWith(<String, Object>{
+                              'action': tab.label,
+                            })
+                          : 'Move {tab} to current tabs'.i18nWith(
+                              <String, Object>{'tab': tab.label},
+                            ),
                       child: Container(
                         width: Dimens.pt48,
                         height: Dimens.pt48,

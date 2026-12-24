@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "revision": "aca716a062d827b7a33c22f39abba1f1d29dede9",
+  "revision": "dc626cb11ecfaafc327597550e9dce14a8ee79f8",
   "files": {
     "lib/config/constants.dart": [
       "Added to Pins.",
@@ -647,10 +647,13 @@
     ],
     "lib/screens/settings/tab_settings_screen.dart": [
       "Available tabs",
+      "Cancel",
       "Current tabs",
       "Drag tabs across the divider to keep 1 to 5 tabs.",
+      "Move {tab} to current tabs",
       "Reorder {action}",
       "Reset tabs",
+      "Restore default tabs?",
       "Tab Settings"
     ],
     "lib/screens/settings/widgets/about_hacki_list_tile.dart": [
