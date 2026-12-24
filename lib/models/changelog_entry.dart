@@ -38,10 +38,15 @@ class ChangelogEntry {
     bool includeIos = false,
     String Function(String author, String pullRequest)? formatCredit,
   }) sync* {
+    final List<String> sections = notes.split('\n\n');
+    final String? footer = _comparison.hasMatch(sections.last)
+        ? sections.removeLast()
+        : null;
     final String markdown = <String>[
-      notes,
+      ...sections,
       if (includeAndroid) ?androidNotes,
       if (includeIos) ?iosNotes,
+      ?footer,
     ].join('\n\n');
     for (final String raw in const LineSplitter().convert(markdown)) {
       final String line = raw.trimRight();

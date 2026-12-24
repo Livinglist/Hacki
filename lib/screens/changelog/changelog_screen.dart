@@ -62,12 +62,7 @@ class _ChangelogScreenState extends State<ChangelogScreen> {
           ),
         ],
       ),
-      body: SafeArea(
-        child: FutureBuilder<_History>(
-          future: _history,
-          builder: _buildHistory,
-        ),
-      ),
+      body: FutureBuilder<_History>(future: _history, builder: _buildHistory),
     );
   }
 
