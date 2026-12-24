@@ -358,7 +358,7 @@ class HackiApp extends StatelessWidget {
                             Brightness.dark,
                             darkDynamic,
                           );
-                          if (Platform.isIOS &&
+                          if ((Platform.isIOS || Platform.isAndroid) &&
                               state.status == Status.success) {
                             unawaited(
                               StoryWidgetService.updateTheme(
