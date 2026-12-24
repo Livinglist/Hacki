@@ -81,13 +81,15 @@ enum StoryType {
     top => 'Stories on the Hacker News front page'.i18n,
     best => 'Recent stories with the most votes'.i18n,
     latest => 'All submissions, newest first'.i18n,
-    ask => 'Questions for the Hacker News community'.i18n,
-    show => 'Projects shared by their creators'.i18n,
+    ask =>
+      'Ask HN questions that have earned enough points to appear here.'.i18n,
+    show =>
+      'Show HN projects that have earned enough points to appear here.'.i18n,
     pool => 'Stories given a second chance at the front page'.i18n,
     front => 'Daily archive of front page stories'.i18n,
     highlights => 'Standout comments from over the years'.i18n,
-    showNew => 'The latest Show HN posts'.i18n,
-    askNew => 'The latest Ask HN posts'.i18n,
+    showNew => _newSubmissions('Show HN', show),
+    askNew => _newSubmissions('Ask HN', ask),
     bestComments => 'Most upvoted comments in the last 48 hours'.i18n,
     active => 'The most active discussions right now'.i18n,
     noobStories => 'Stories from new accounts'.i18n,
@@ -96,4 +98,10 @@ enum StoryType {
     whoIsHiring => 'Monthly threads for employers and job seekers'.i18n,
     launches => 'Product launches from Y Combinator startups'.i18n,
   };
+
+  // Keep the Hacker News feed name and use the app's localized tab label.
+  static String _newSubmissions(String feed, StoryType tab) =>
+      'All {feed} submissions, newest first, including those that haven’t '
+              'earned enough points to appear in {tab}.'
+          .i18nWith(<String, Object>{'feed': feed, 'tab': tab.label});
 }

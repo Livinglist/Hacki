@@ -31,7 +31,16 @@ translationCatalogs = <String, Map<String, String>>{
     'All': 'Alle',
     'All favorites have been removed.': 'Alle Favoriten wurden entfernt.',
     'All submissions, newest first': 'Alle Beiträge, neueste zuerst',
+    'All {feed} submissions, newest first, including those '
+            'that haven’t earned enough points to appear in {tab}.':
+        'Alle Beiträge aus {feed}, die neuesten zuerst. Dazu '
+        'gehören auch Beiträge, die noch nicht genug Punkte für '
+        '„{tab}“ haben.',
     'Ancestors:': 'Übergeordnete Kommentare:',
+    'Ask HN questions that have earned enough points to appear '
+            'here.':
+        'Fragen aus Ask HN, die genug Punkte für diese Liste '
+        'erhalten haben.',
     'At level {level}.': 'Auf Ebene {level}.',
     'Available tabs': 'Verfügbare Tabs',
     'BEST': 'BESTE',
@@ -359,14 +368,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Privacy policy': 'Datenschutzerklärung',
     'Product launches from Y Combinator startups':
         'Produktstarts von Y-Combinator-Start-ups',
-    'Projects shared by their creators':
-        'Projekte, die ihre Entwickler vorstellen',
     'Proxy': 'Proxy',
     'Proxy is off.': 'Proxy ist ausgeschaltet.',
     'QR Code': 'QR-Code',
     'QR code': 'QR-Code',
-    'Questions for the Hacker News community':
-        'Fragen an die Hacker-News-Community',
     'Quit editing?': 'Bearbeitung beenden?',
     'Rate Hacki : )': 'Hacki bewerten : )',
     'Rate limited ({statusCode}), fetching from API instead...':
@@ -429,6 +434,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Shortcut': 'Kurzbefehl',
     'Show Dead Comments': 'Gesperrte Kommentare anzeigen',
     'Show Favicon': 'Favicon anzeigen',
+    'Show HN projects that have earned enough points to appear '
+            'here.':
+        'Projekte aus Show HN, die genug Punkte für diese Liste '
+        'erhalten haben.',
     'Show Metadata': 'Metadaten anzeigen',
     'Show Parent Story': 'Übergeordneten Artikel anzeigen',
     'Show Preview Image': 'Vorschaubild anzeigen',
@@ -556,8 +565,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Text scale factor: {label}': 'Textskalierung: {label}',
     'The front page as voted by longtime users':
         'Die Startseite nach den Stimmen langjähriger Mitglieder',
-    'The latest Ask HN posts': 'Die neuesten Beiträge zu Ask HN',
-    'The latest Show HN posts': 'Die neuesten Beiträge zu Show HN',
     'The most active discussions right now':
         'Die derzeit aktivsten Diskussionen',
     'Theme': 'Design',
@@ -913,7 +920,15 @@ translationCatalogs = <String, Map<String, String>>{
     'All': 'All',
     'All favorites have been removed.': 'All favorites have been removed.',
     'All submissions, newest first': 'All submissions, newest first',
+    'All {feed} submissions, newest first, including those '
+            'that haven’t earned enough points to appear in {tab}.':
+        'All {feed} submissions, newest first, including those '
+        'that haven’t earned enough points to appear in {tab}.',
     'Ancestors:': 'Ancestors:',
+    'Ask HN questions that have earned enough points to appear '
+            'here.':
+        'Ask HN questions that have earned enough points to appear '
+        'here.',
     'At level {level}.': 'At level {level}.',
     'Available tabs': 'Available tabs',
     'BEST': 'BEST',
@@ -1225,13 +1240,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Privacy policy': 'Privacy policy',
     'Product launches from Y Combinator startups':
         'Product launches from Y Combinator startups',
-    'Projects shared by their creators': 'Projects shared by their creators',
     'Proxy': 'Proxy',
     'Proxy is off.': 'Proxy is off.',
     'QR Code': 'QR Code',
     'QR code': 'QR code',
-    'Questions for the Hacker News community':
-        'Questions for the Hacker News community',
     'Quit editing?': 'Quit editing?',
     'Rate Hacki : )': 'Rate Hacki : )',
     'Rate limited ({statusCode}), fetching from API instead...':
@@ -1290,6 +1302,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Shortcut': 'Shortcut',
     'Show Dead Comments': 'Show Dead Comments',
     'Show Favicon': 'Show Favicon',
+    'Show HN projects that have earned enough points to appear '
+            'here.':
+        'Show HN projects that have earned enough points to appear '
+        'here.',
     'Show Metadata': 'Show Metadata',
     'Show Parent Story': 'Show Parent Story',
     'Show Preview Image': 'Show Preview Image',
@@ -1402,8 +1418,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Text scale factor: {label}': 'Text scale factor: {label}',
     'The front page as voted by longtime users':
         'The front page as voted by longtime users',
-    'The latest Ask HN posts': 'The latest Ask HN posts',
-    'The latest Show HN posts': 'The latest Show HN posts',
     'The most active discussions right now':
         'The most active discussions right now',
     'Theme': 'Theme',
@@ -1738,7 +1752,16 @@ translationCatalogs = <String, Map<String, String>>{
     'All favorites have been removed.': 'Se han eliminado todos los favoritos.',
     'All submissions, newest first':
         'Todos los envíos, del más reciente al más antiguo',
+    'All {feed} submissions, newest first, including those '
+            'that haven’t earned enough points to appear in {tab}.':
+        'Todas las publicaciones de {feed}, de la más reciente a '
+        'la más antigua, incluidas las que aún no tienen '
+        'suficientes puntos para aparecer en {tab}.',
     'Ancestors:': 'Comentarios superiores:',
+    'Ask HN questions that have earned enough points to appear '
+            'here.':
+        'Preguntas de Ask HN que han conseguido suficientes puntos '
+        'para aparecer aquí.',
     'At level {level}.': 'En el nivel {level}.',
     'Available tabs': 'Pestañas disponibles',
     'BEST': 'MEJORES',
@@ -2058,14 +2081,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Privacy policy': 'Política de privacidad',
     'Product launches from Y Combinator startups':
         'Lanzamientos de productos de startups de Y Combinator',
-    'Projects shared by their creators':
-        'Proyectos presentados por sus creadores',
     'Proxy': 'Proxy',
     'Proxy is off.': 'El proxy está desactivado.',
     'QR Code': 'Código QR',
     'QR code': 'Código QR',
-    'Questions for the Hacker News community':
-        'Preguntas para la comunidad de Hacker News',
     'Quit editing?': '¿Salir de la edición?',
     'Rate Hacki : )': 'Valorar Hacki : )',
     'Rate limited ({statusCode}), fetching from API instead...':
@@ -2128,6 +2147,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Shortcut': 'Atajo',
     'Show Dead Comments': 'Mostrar comentarios inactivos',
     'Show Favicon': 'Mostrar icono del sitio',
+    'Show HN projects that have earned enough points to appear '
+            'here.':
+        'Proyectos de Show HN que han conseguido suficientes '
+        'puntos para aparecer aquí.',
     'Show Metadata': 'Mostrar metadatos',
     'Show Parent Story': 'Mostrar historia superior',
     'Show Preview Image': 'Mostrar imagen de vista previa',
@@ -2246,8 +2269,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Text scale factor: {label}': 'Escala del texto: {label}',
     'The front page as voted by longtime users':
         'La portada según los votos de los usuarios veteranos',
-    'The latest Ask HN posts': 'Últimas publicaciones de Ask HN',
-    'The latest Show HN posts': 'Últimas publicaciones de Show HN',
     'The most active discussions right now': 'Debates más activos del momento',
     'Theme': 'Tema',
     'This will not affect favorites saved in your Hacker News '
@@ -2597,7 +2618,16 @@ translationCatalogs = <String, Map<String, String>>{
     'All favorites have been removed.': 'Tous les favoris ont été supprimés.',
     'All submissions, newest first':
         'Toutes les publications, les plus récentes en premier',
+    'All {feed} submissions, newest first, including those '
+            'that haven’t earned enough points to appear in {tab}.':
+        'Toutes les publications de {feed}, les plus récentes en '
+        'premier, y compris celles qui n’ont pas encore assez de '
+        'points pour figurer dans « {tab} ».',
     'Ancestors:': 'Commentaires parents :',
+    'Ask HN questions that have earned enough points to appear '
+            'here.':
+        'Questions publiées sur Ask HN qui ont obtenu assez de '
+        'points pour apparaître ici.',
     'At level {level}.': 'Au niveau {level}.',
     'Available tabs': 'Onglets disponibles',
     'BEST': 'MEILLEURES',
@@ -2925,14 +2955,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Privacy policy': 'Politique de confidentialité',
     'Product launches from Y Combinator startups':
         'Lancements de produits des start-up de Y Combinator',
-    'Projects shared by their creators':
-        'Projets présentés par leurs créateurs',
     'Proxy': 'Proxy',
     'Proxy is off.': 'Le proxy est désactivé.',
     'QR Code': 'Code QR',
     'QR code': 'Code QR',
-    'Questions for the Hacker News community':
-        'Questions posées à la communauté Hacker News',
     'Quit editing?': 'Quitter la modification ?',
     'Rate Hacki : )': 'Noter Hacki : )',
     'Rate limited ({statusCode}), fetching from API instead...':
@@ -2996,6 +3022,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Shortcut': 'Raccourci',
     'Show Dead Comments': 'Afficher les commentaires désactivés',
     'Show Favicon': 'Afficher l’icône du site',
+    'Show HN projects that have earned enough points to appear '
+            'here.':
+        'Projets présentés sur Show HN qui ont obtenu assez de '
+        'points pour apparaître ici.',
     'Show Metadata': 'Afficher les métadonnées',
     'Show Parent Story': 'Afficher la publication parente',
     'Show Preview Image': 'Afficher l’image d’aperçu',
@@ -3117,8 +3147,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Text scale factor: {label}': 'Échelle du texte : {label}',
     'The front page as voted by longtime users':
         'La une selon les votes des membres de longue date',
-    'The latest Ask HN posts': 'Dernières publications de Ask HN',
-    'The latest Show HN posts': 'Dernières publications de Show HN',
     'The most active discussions right now':
         'Discussions les plus actives du moment',
     'Theme': 'Thème',
@@ -3478,7 +3506,16 @@ translationCatalogs = <String, Map<String, String>>{
     'All': 'सभी',
     'All favorites have been removed.': 'सभी पसंदीदा हटा दिए गए।',
     'All submissions, newest first': 'सभी पोस्ट, सबसे नई पहले',
+    'All {feed} submissions, newest first, including those '
+            'that haven’t earned enough points to appear in {tab}.':
+        '{feed} की सभी पोस्ट, सबसे नई पहले। इनमें वे पोस्ट भी '
+        'शामिल हैं जिन्हें अभी तक “{tab}” में दिखने के लिए '
+        'पर्याप्त अंक नहीं मिले हैं।',
     'Ancestors:': 'पिछली टिप्पणियाँ:',
+    'Ask HN questions that have earned enough points to appear '
+            'here.':
+        'Ask HN के वे सवाल जिन्हें यहाँ दिखने के लिए पर्याप्त अंक '
+        'मिले हैं।',
     'At level {level}.': 'स्तर {level} पर।',
     'Available tabs': 'उपलब्ध टैब',
     'BEST': 'सर्वश्रेष्ठ',
@@ -3791,13 +3828,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Privacy policy': 'निजता नीति',
     'Product launches from Y Combinator startups':
         'Y Combinator के स्टार्टअप के नए उत्पाद',
-    'Projects shared by their creators': 'लोगों के अपने बनाए प्रोजेक्ट',
     'Proxy': 'प्रॉक्सी',
     'Proxy is off.': 'प्रॉक्सी बंद है।',
     'QR Code': 'QR कोड',
     'QR code': 'QR कोड',
-    'Questions for the Hacker News community':
-        'Hacker News समुदाय से पूछे गए सवाल',
     'Quit editing?': 'संपादन बंद करें?',
     'Rate Hacki : )': 'Hacki को रेटिंग दें : )',
     'Rate limited ({statusCode}), fetching from API instead...':
@@ -3858,6 +3892,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Shortcut': 'शॉर्टकट',
     'Show Dead Comments': 'निष्क्रिय टिप्पणियाँ दिखाएँ',
     'Show Favicon': 'फ़ेविकॉन दिखाएँ',
+    'Show HN projects that have earned enough points to appear '
+            'here.':
+        'Show HN के वे प्रोजेक्ट जिन्हें यहाँ दिखने के लिए '
+        'पर्याप्त अंक मिले हैं।',
     'Show Metadata': 'अतिरिक्त जानकारी दिखाएँ',
     'Show Parent Story': 'मूल लेख दिखाएँ',
     'Show Preview Image': 'पूर्वावलोकन तस्वीर दिखाएँ',
@@ -3973,8 +4011,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Text scale factor: {label}': 'टेक्स्ट का आकार: {label}',
     'The front page as voted by longtime users':
         'पुराने सदस्यों के वोट के आधार पर बना मुख्य पृष्ठ',
-    'The latest Ask HN posts': 'Ask HN की सबसे नई पोस्ट',
-    'The latest Show HN posts': 'Show HN की सबसे नई पोस्ट',
     'The most active discussions right now': 'इस समय की सबसे सक्रिय चर्चाएँ',
     'Theme': 'थीम',
     'This will not affect favorites saved in your Hacker News '
@@ -4313,7 +4349,14 @@ translationCatalogs = <String, Map<String, String>>{
     'All': 'すべて',
     'All favorites have been removed.': 'お気に入りをすべて削除しました。',
     'All submissions, newest first': 'すべての投稿を新しい順に表示',
+    'All {feed} submissions, newest first, including those '
+            'that haven’t earned enough points to appear in {tab}.':
+        '「{tab}」に掲載されるのに必要なポイントにまだ達していない投稿も含め、{feed} '
+        'のすべての投稿を新しい順に表示します。',
     'Ancestors:': '親コメント：',
+    'Ask HN questions that have earned enough points to appear '
+            'here.':
+        'ここに掲載されるのに十分なポイントを獲得した Ask HN の質問。',
     'At level {level}.': '階層 {level}。',
     'Available tabs': '追加できるタブ',
     'BEST': 'ベスト',
@@ -4596,12 +4639,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Privacy policy': 'プライバシーポリシー',
     'Product launches from Y Combinator startups':
         'Y Combinator のスタートアップによる新製品発表',
-    'Projects shared by their creators': '作者自身が紹介するプロジェクト',
     'Proxy': 'プロキシ',
     'Proxy is off.': 'プロキシは無効です。',
     'QR Code': 'QR コード',
     'QR code': 'QR コード',
-    'Questions for the Hacker News community': 'Hacker News コミュニティへの質問',
     'Quit editing?': '編集を終了しますか？',
     'Rate Hacki : )': 'Hacki を評価 : )',
     'Rate limited ({statusCode}), fetching from API instead...':
@@ -4657,6 +4698,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Shortcut': 'ショートカット',
     'Show Dead Comments': '無効なコメントを表示',
     'Show Favicon': 'サイトアイコンを表示',
+    'Show HN projects that have earned enough points to appear '
+            'here.':
+        'ここに掲載されるのに十分なポイントを獲得した Show HN のプロジェクト。',
     'Show Metadata': 'メタデータを表示',
     'Show Parent Story': '親の記事を表示',
     'Show Preview Image': 'プレビュー画像を表示',
@@ -4747,8 +4791,6 @@ translationCatalogs = <String, Map<String, String>>{
         '折りたたんだコメントの文字プレビューは設定で無効にできます',
     'Text scale factor: {label}': '文字の拡大率：{label}',
     'The front page as voted by longtime users': '古参ユーザーの投票によるトップページ',
-    'The latest Ask HN posts': 'Ask HN の最新の投稿',
-    'The latest Show HN posts': 'Show HN の最新の投稿',
     'The most active discussions right now': '今最も盛り上がっている議論',
     'Theme': 'テーマ',
     'This will not affect favorites saved in your Hacker News '
@@ -5043,7 +5085,14 @@ translationCatalogs = <String, Map<String, String>>{
     'All': '모두',
     'All favorites have been removed.': '즐겨찾기를 모두 삭제했습니다.',
     'All submissions, newest first': '모든 게시글을 최신순으로 표시',
+    'All {feed} submissions, newest first, including those '
+            'that haven’t earned enough points to appear in {tab}.':
+        '‘{tab}’에 표시되기에는 아직 포인트가 부족한 게시물까지 포함해 모든 {feed} 게시물을 '
+        '최신순으로 표시합니다.',
     'Ancestors:': '상위 항목:',
+    'Ask HN questions that have earned enough points to appear '
+            'here.':
+        '여기에 표시될 만큼 포인트를 얻은 Ask HN 질문입니다.',
     'At level {level}.': '{level}단계 댓글입니다.',
     'Available tabs': '사용 가능한 탭',
     'BEST': '최고',
@@ -5328,12 +5377,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Privacy policy': '개인정보 처리방침',
     'Product launches from Y Combinator startups':
         'Y Combinator 스타트업의 신제품 출시 소식',
-    'Projects shared by their creators': '제작자가 직접 소개하는 프로젝트',
     'Proxy': '프록시',
     'Proxy is off.': '프록시가 꺼져 있습니다.',
     'QR Code': 'QR 코드',
     'QR code': 'QR 코드',
-    'Questions for the Hacker News community': 'Hacker News 커뮤니티에 묻는 질문',
     'Quit editing?': '편집을 그만둘까요?',
     'Rate Hacki : )': 'Hacki 평가하기 : )',
     'Rate limited ({statusCode}), fetching from API instead...':
@@ -5389,6 +5436,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Shortcut': '바로가기',
     'Show Dead Comments': '비활성 댓글 표시',
     'Show Favicon': '파비콘 표시',
+    'Show HN projects that have earned enough points to appear '
+            'here.':
+        '여기에 표시될 만큼 포인트를 얻은 Show HN 프로젝트입니다.',
     'Show Metadata': '메타데이터 표시',
     'Show Parent Story': '상위 게시글 표시',
     'Show Preview Image': '미리 보기 이미지 표시',
@@ -5486,8 +5536,6 @@ translationCatalogs = <String, Map<String, String>>{
         '설정에서 접힌 댓글의 텍스트 미리 보기를 끌 수 있습니다',
     'Text scale factor: {label}': '텍스트 배율: {label}',
     'The front page as voted by longtime users': '오랜 회원들의 투표로 선정된 첫 페이지',
-    'The latest Ask HN posts': '최신 Ask HN 게시글',
-    'The latest Show HN posts': '최신 Show HN 게시글',
     'The most active discussions right now': '지금 가장 활발한 토론',
     'Theme': '테마',
     'This will not affect favorites saved in your Hacker News '
@@ -5786,7 +5834,16 @@ translationCatalogs = <String, Map<String, String>>{
     'All favorites have been removed.': 'Todos os favoritos foram removidos.',
     'All submissions, newest first':
         'Todas as publicações, das mais recentes às mais antigas',
+    'All {feed} submissions, newest first, including those '
+            'that haven’t earned enough points to appear in {tab}.':
+        'Todas as publicações do {feed}, das mais recentes às mais '
+        'antigas, inclusive as que ainda não têm pontos '
+        'suficientes para aparecer em {tab}.',
     'Ancestors:': 'Comentários anteriores:',
+    'Ask HN questions that have earned enough points to appear '
+            'here.':
+        'Perguntas do Ask HN que receberam pontos suficientes para '
+        'aparecer aqui.',
     'At level {level}.': 'No nível {level}.',
     'Available tabs': 'Abas disponíveis',
     'BEST': 'MELHORES',
@@ -6110,14 +6167,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Privacy policy': 'Política de privacidade',
     'Product launches from Y Combinator startups':
         'Lançamentos de produtos de startups da Y Combinator',
-    'Projects shared by their creators':
-        'Projetos apresentados por seus criadores',
     'Proxy': 'Proxy',
     'Proxy is off.': 'O proxy está desativado.',
     'QR Code': 'Código QR',
     'QR code': 'Código QR',
-    'Questions for the Hacker News community':
-        'Perguntas para a comunidade do Hacker News',
     'Quit editing?': 'Sair da edição?',
     'Rate Hacki : )': 'Avaliar o Hacki : )',
     'Rate limited ({statusCode}), fetching from API instead...':
@@ -6180,6 +6233,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Shortcut': 'Atalho',
     'Show Dead Comments': 'Mostrar comentários removidos',
     'Show Favicon': 'Mostrar ícone do site',
+    'Show HN projects that have earned enough points to appear '
+            'here.':
+        'Projetos do Show HN que receberam pontos suficientes para '
+        'aparecer aqui.',
     'Show Metadata': 'Mostrar metadados',
     'Show Parent Story': 'Mostrar publicação original',
     'Show Preview Image': 'Mostrar imagem de prévia',
@@ -6301,8 +6358,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Text scale factor: {label}': 'Escala do texto: {label}',
     'The front page as voted by longtime users':
         'Página inicial segundo os votos de usuários veteranos',
-    'The latest Ask HN posts': 'Posts mais recentes do Ask HN',
-    'The latest Show HN posts': 'Posts mais recentes do Show HN',
     'The most active discussions right now':
         'Discussões mais ativas do momento',
     'Theme': 'Tema',
@@ -6653,7 +6708,13 @@ translationCatalogs = <String, Map<String, String>>{
     'All': '全部',
     'All favorites have been removed.': '已删除所有收藏。',
     'All submissions, newest first': '按时间从新到旧排列的所有投稿',
+    'All {feed} submissions, newest first, including those '
+            'that haven’t earned enough points to appear in {tab}.':
+        '按从新到旧的顺序列出所有 {feed} 投稿，包括积分尚不足以出现在“{tab}”中的投稿。',
     'Ancestors:': '上级评论：',
+    'Ask HN questions that have earned enough points to appear '
+            'here.':
+        '已获得足够积分、可在此显示的 Ask HN 问题。',
     'At level {level}.': '第 {level} 层。',
     'Available tabs': '可用标签页',
     'BEST': '精选',
@@ -6925,12 +6986,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Preview': '预览',
     'Privacy policy': '隐私政策',
     'Product launches from Y Combinator startups': 'Y Combinator 初创公司的新品发布',
-    'Projects shared by their creators': '创作者亲自分享的项目',
     'Proxy': '代理',
     'Proxy is off.': '代理已关闭。',
     'QR Code': '二维码',
     'QR code': '二维码',
-    'Questions for the Hacker News community': '向 Hacker News 社区提出的问题',
     'Quit editing?': '退出编辑？',
     'Rate Hacki : )': '给 Hacki 评分 : )',
     'Rate limited ({statusCode}), fetching from API instead...':
@@ -6986,6 +7045,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Shortcut': '快捷操作',
     'Show Dead Comments': '显示已失效的评论',
     'Show Favicon': '显示网站图标',
+    'Show HN projects that have earned enough points to appear '
+            'here.':
+        '已获得足够积分、可在此显示的 Show HN 项目。',
     'Show Metadata': '显示附加信息',
     'Show Parent Story': '显示上级文章',
     'Show Preview Image': '显示预览图片',
@@ -7070,8 +7132,6 @@ translationCatalogs = <String, Map<String, String>>{
         '可以在设置中关闭已折叠评论的文字预览',
     'Text scale factor: {label}': '文字缩放比例：{label}',
     'The front page as voted by longtime users': '根据资深用户投票生成的首页',
-    'The latest Ask HN posts': '最新的 Ask HN 投稿',
-    'The latest Show HN posts': '最新的 Show HN 投稿',
     'The most active discussions right now': '当前最活跃的讨论',
     'Theme': '主题',
     'This will not affect favorites saved in your Hacker News '
@@ -7355,7 +7415,13 @@ translationCatalogs = <String, Map<String, String>>{
     'All': '全部',
     'All favorites have been removed.': '已刪除所有收藏。',
     'All submissions, newest first': '所有投稿，由新到舊排列',
+    'All {feed} submissions, newest first, including those '
+            'that haven’t earned enough points to appear in {tab}.':
+        '依時間由新到舊列出所有 {feed} 投稿，包括積分尚不足以顯示在「{tab}」中的投稿。',
     'Ancestors:': '上層留言：',
+    'Ask HN questions that have earned enough points to appear '
+            'here.':
+        '已獲得足夠積分、可在此顯示的 Ask HN 問題。',
     'At level {level}.': '第 {level} 層。',
     'Available tabs': '可用的分頁',
     'BEST': '精選',
@@ -7627,12 +7693,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Preview': '預覽',
     'Privacy policy': '隱私政策',
     'Product launches from Y Combinator startups': 'Y Combinator 新創公司的新品發表',
-    'Projects shared by their creators': '創作者親自分享的專案',
     'Proxy': '代理伺服器',
     'Proxy is off.': '代理伺服器已關閉。',
     'QR Code': 'QR 碼',
     'QR code': 'QR 碼',
-    'Questions for the Hacker News community': '向 Hacker News 社群提出的問題',
     'Quit editing?': '要結束編輯嗎？',
     'Rate Hacki : )': '給 Hacki 評分 : )',
     'Rate limited ({statusCode}), fetching from API instead...':
@@ -7688,6 +7752,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Shortcut': '快捷操作',
     'Show Dead Comments': '顯示已失效的留言',
     'Show Favicon': '顯示網站圖示',
+    'Show HN projects that have earned enough points to appear '
+            'here.':
+        '已獲得足夠積分、可在此顯示的 Show HN 專案。',
     'Show Metadata': '顯示文章資訊',
     'Show Parent Story': '顯示所屬文章',
     'Show Preview Image': '顯示預覽圖片',
@@ -7772,8 +7839,6 @@ translationCatalogs = <String, Map<String, String>>{
         '可以在設定中關閉已收合留言的文字預覽',
     'Text scale factor: {label}': '文字縮放比例：{label}',
     'The front page as voted by longtime users': '依資深使用者投票產生的首頁',
-    'The latest Ask HN posts': '最新的 Ask HN 投稿',
-    'The latest Show HN posts': '最新的 Show HN 投稿',
     'The most active discussions right now': '目前最熱絡的討論',
     'Theme': '主題',
     'This will not affect favorites saved in your Hacker News '

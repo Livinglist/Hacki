@@ -79,6 +79,22 @@ void main() {
     );
   });
 
+  test('newest feeds refer to the matching localized tab', () {
+    for (final String language in L10n.languageNames.keys) {
+      L10n.languageCode = language;
+      expect(
+        StoryType.askNew.description,
+        contains(StoryType.ask.label),
+        reason: language,
+      );
+      expect(
+        StoryType.showNew.description,
+        contains(StoryType.show.label),
+        reason: language,
+      );
+    }
+  });
+
   test('existing enum and preference objects use the current language', () {
     const ItemMenuAction action = ItemMenuAction.reply;
     const SkipButtonsPreference preference = SkipButtonsPreference();

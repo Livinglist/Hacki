@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "revision": "f6e1e47a9876849940ce7bd4f6b9ee7bb09c703b",
+  "revision": "37bf13230b8f697547d94dab05e0963cd49aca44",
   "files": {
     "lib/config/constants.dart": [
       "Added to Pins.",
@@ -272,6 +272,8 @@
       "ACTIVE",
       "ASK",
       "All submissions, newest first",
+      "All {feed} submissions, newest first, including those that haven’t earned enough points to appear in {tab}.",
+      "Ask HN questions that have earned enough points to appear here.",
       "BEST",
       "BEST COMMENTS",
       "CLASSIC",
@@ -290,18 +292,15 @@
       "NOOB STORIES",
       "POOL",
       "Product launches from Y Combinator startups",
-      "Projects shared by their creators",
-      "Questions for the Hacker News community",
       "Recent stories with the most votes",
       "SHOW",
+      "Show HN projects that have earned enough points to appear here.",
       "Standout comments from over the years",
       "Stories from new accounts",
       "Stories given a second chance at the front page",
       "Stories on the Hacker News front page",
       "TOP",
       "The front page as voted by longtime users",
-      "The latest Ask HN posts",
-      "The latest Show HN posts",
       "The most active discussions right now"
     ],
     "lib/models/user.dart": [
