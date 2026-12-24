@@ -9,6 +9,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hacki/config/paths.dart';
 import 'package:hacki/cubits/cubits.dart';
+import 'package:hacki/models/changelog_entry.dart';
 import 'package:hacki/repositories/preference_repository.dart';
 import 'package:hacki/screens/changelog/changelog_screen.dart';
 import 'package:hacki/screens/home/widgets/review_request_bottom_sheet.dart';
@@ -116,12 +117,12 @@ void main() {
   ) async {
     await launch(tester, version: '7.1.0', bundle: _ChangelogBundle());
     const String note = 'An upcoming change.';
+    expect(find.text('What’s new in Hacki v7.1.0'), findsOneWidget);
     expect(find.text('Added', findRichText: true), findsOneWidget);
     expect(find.text(note, findRichText: true), findsOneWidget);
     await tester.tap(find.text('Changelog'));
     await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('Newest first'));
-    await tester.pumpAndSettle();
+    expect(find.byTooltip('Oldest first'), findsOneWidget);
     expect(
       tester.getTopLeft(find.text('v7.1.0')).dy,
       lessThan(tester.getTopLeft(find.text('v7.0.0')).dy),
@@ -130,11 +131,45 @@ void main() {
     expect(find.text(note, findRichText: true), findsOneWidget);
   });
 
+  testWidgets('the dialog renders Markdown for a draft with a bare tag', (
+    WidgetTester tester,
+  ) async {
+    final ChangelogEntry entry = ChangelogEntry.fromJson(<String, dynamic>{
+      'tag': '7.1.0',
+      'publishedAt': null,
+      'notes':
+          '## Added\n\n'
+          '- **Stories**\n'
+          '- *Comments*\n'
+          '- `code`\n'
+          '- [Details](https://github.com/Livinglist/Hacki)',
+    });
+    await tester.pumpWidget(
+      MaterialApp(home: ReleaseNotesDialog(entry: entry)),
+    );
+
+    TextSpan span(String label) {
+      final RichText text = tester.widget<RichText>(
+        find.text(label, findRichText: true),
+      );
+      return text.text.getSpanForPosition(const TextPosition(offset: 0))!
+          as TextSpan;
+    }
+
+    expect(find.text('What’s new in Hacki v7.1.0'), findsOneWidget);
+    expect(span('Added').style?.fontWeight, FontWeight.bold);
+    expect(span('Stories').style?.fontWeight, FontWeight.bold);
+    expect(span('Comments').style?.fontStyle, FontStyle.italic);
+    expect(span('code').style?.fontFamily, 'monospace');
+    expect(span('Details').style?.decoration, TextDecoration.underline);
+    expect(span('Details').recognizer, isNotNull);
+  });
+
   testWidgets('a published version uses its own Markdown', (
     WidgetTester tester,
   ) async {
     await launch(tester, version: '3.8.2');
-    expect(find.text('What’s new in Hacki 3.8.2'), findsOneWidget);
+    expect(find.text('What’s new in Hacki v3.8.2'), findsOneWidget);
     expect(
       find.text('Bump Flutter version to 3.47.7', findRichText: true),
       findsOneWidget,
@@ -154,7 +189,7 @@ void main() {
   ) async {
     when(() => reviews.feelingLucky).thenReturn(true);
     await launch(tester);
-    expect(find.text('What’s new in Hacki 6.0.0'), findsOneWidget);
+    expect(find.text('What’s new in Hacki v6.0.0'), findsOneWidget);
     expect(find.byType(ReviewRequestBottomSheet), findsNothing);
     verifyNever(() => reviews.markAsShown());
     await tester.tap(find.text('Okay'));

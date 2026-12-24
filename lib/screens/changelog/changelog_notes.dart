@@ -19,16 +19,18 @@ class ChangelogNotes extends StatelessWidget {
     r'in (https://github\.com/Livinglist/Hacki/pull/(\d+))',
   );
 
+  String get _localizedNotes => <String>[
+    for (final (:String prefix, :String text) in entry.noteLines(
+      includeIos: Platform.isIOS,
+    ))
+      '$prefix${L10n.current.translate(text)}',
+  ].join('\n');
+
   String get _markdown {
-    if (entry.publishedAt == null) {
-      return <String>[
-        for (final (:String prefix, :String text) in entry.noteLines(
-          includeIos: Platform.isIOS,
-        ))
-          '$prefix${L10n.current.translate(text)}',
-      ].join('\n');
-    }
-    return entry.notes
+    final String notes = entry.publishedAt == null
+        ? _localizedNotes
+        : entry.notes;
+    return notes
         .replaceAllMapped(
           _comparison,
           (Match match) => '[Full Changelog](${match[1]})',
@@ -51,11 +53,18 @@ class ChangelogNotes extends StatelessWidget {
       styleSheet: MarkdownStyleSheet(
         p: theme.textTheme.bodyMedium,
         listBullet: theme.textTheme.bodyMedium,
+        h2: theme.textTheme.titleMedium?.copyWith(
+          fontWeight: FontWeight.bold,
+          color: theme.colorScheme.primary,
+        ),
         code: theme.textTheme.bodyMedium?.copyWith(
+          fontFamily: 'monospace',
           backgroundColor: theme.colorScheme.surfaceContainerHighest,
         ),
-        h2: theme.textTheme.titleSmall,
-        a: TextStyle(color: theme.colorScheme.primary),
+        a: TextStyle(
+          color: theme.colorScheme.primary,
+          decoration: TextDecoration.underline,
+        ),
       ),
       onTapLink: (_, String? href, _) {
         if (href != null) LinkUtils.launch(href, context);

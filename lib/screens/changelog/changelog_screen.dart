@@ -24,7 +24,7 @@ typedef _History = ({
 class _ChangelogScreenState extends State<ChangelogScreen> {
   AssetBundle? _bundle;
   late Future<_History> _history;
-  bool _newestFirst = false;
+  bool _newestFirst = true;
 
   @override
   void didChangeDependencies() {

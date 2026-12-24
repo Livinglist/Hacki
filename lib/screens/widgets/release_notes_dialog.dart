@@ -14,7 +14,7 @@ class ReleaseNotesDialog extends StatelessWidget {
       scrollable: true,
       title: Text(
         'What’s new in Hacki {version}'.i18nWith(<String, Object>{
-          'version': entry.version,
+          'version': 'v${entry.version}',
         }),
       ),
       content: ChangelogNotes(entry: entry),

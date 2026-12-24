@@ -64,7 +64,7 @@ void main() {
     );
   });
 
-  testWidgets('shows dates, Markdown and empty notes in publication order', (
+  testWidgets('starts newest first and can reverse the release order', (
     WidgetTester tester,
   ) async {
     await tester.pumpWidget(
@@ -77,12 +77,17 @@ void main() {
     );
     await tester.pumpAndSettle();
     double top(String tag) => tester.getTopLeft(find.text(tag)).dy;
-    expect(top('v1.0'), lessThan(top('v1.1')));
-    expect(top('v1.1'), lessThan(top('v2.0')));
+    expect(top('v2.0'), lessThan(top('v1.1')));
+    expect(top('v1.1'), lessThan(top('v1.0')));
     expect(find.text('Sep 1, 2026'), findsNWidgets(2));
     expect(find.text('First change', findRichText: true), findsOneWidget);
     expect(find.text('No release notes were published.'), findsOneWidget);
     expect(find.text('Added', findRichText: true), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Oldest first'));
+    await tester.pumpAndSettle();
+    expect(top('v1.0'), lessThan(top('v1.1')));
+    expect(top('v1.1'), lessThan(top('v2.0')));
 
     await tester.tap(find.byTooltip('Newest first'));
     await tester.pumpAndSettle();
@@ -91,7 +96,7 @@ void main() {
     expect(find.byTooltip('Oldest first'), findsOneWidget);
   });
 
-  testWidgets('loads only the newest date without delaying the notes', (
+  testWidgets('loads the newest date once across sorting and reopening', (
     WidgetTester tester,
   ) async {
     final Completer<http.Response> response = Completer<http.Response>();
@@ -112,8 +117,12 @@ void main() {
         expect(find.text('Sep 1, 2026'), findsNWidgets(2));
         expect(find.text('Oct 1, 2026'), findsNothing);
         expect(find.text('Unreleased'), findsNothing);
+        expect(requests, hasLength(1));
+        await tester.tap(find.byTooltip('Oldest first'));
+        await tester.pumpAndSettle();
         await tester.tap(find.byTooltip('Newest first'));
         await tester.pumpAndSettle();
+        expect(requests, hasLength(1));
         response.complete(
           http.Response(
             '{"tag_name":"v2.0","draft":false,'
