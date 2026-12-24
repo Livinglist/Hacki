@@ -19,7 +19,10 @@ import 'package:html/dom.dart' hide Comment;
 import 'package:html/parser.dart';
 import 'package:html_unescape/html_unescape.dart';
 
-/// For fetching anything that cannot be fetched through Hacker News API.
+/// Hacker News lists, threads and favorites parsed from the website.
+///
+/// Each list tracks its own More link. Fetch pages in sequence, starting
+/// at page one, and use [hasNextPage] to decide whether to request another.
 class HackerNewsWebRepository with Loggable {
   HackerNewsWebRepository({
     RemoteConfigCubit? remoteConfigCubit,
@@ -116,188 +119,219 @@ class HackerNewsWebRepository with Loggable {
 
   String get _moreLinkSelector => _remoteConfigCubit.state.moreLinkSelector;
 
-  static final Map<int, int> _next = <int, int>{};
+  final Map<StoryType, (int, Uri)> _nextPage = <StoryType, (int, Uri)>{};
   static const List<int> _rateLimitedStatusCode = <int>[
     HttpStatus.forbidden,
     HttpStatus.serviceUnavailable,
     HttpStatus.tooManyRequests,
   ];
 
+  /// Whether the last successfully processed page for [type] had a More link.
+  bool hasNextPage(StoryType type) => _nextPage.containsKey(type);
+
+  Uri _listUrl(StoryType type) =>
+      Uri.parse('$_storiesBaseUrl/${type.webPathParam}');
+
+  Future<Document> _fetchDocument(Uri url) async {
+    try {
+      final Response<String> response = await _dio.getUri<String>(
+        url,
+        options: Options(headers: _headers, persistentConnection: true),
+      );
+      return parse(response.data ?? '');
+    } on DioException catch (e) {
+      logError('error fetching $url: $e');
+      if (_rateLimitedStatusCode.contains(e.response?.statusCode)) {
+        throw RateLimitedWithFallbackException(e.response?.statusCode);
+      }
+      rethrow;
+    }
+  }
+
+  /// Starts a list at page one or follows its last More link.
+  ///
+  /// Page one always refreshes the list. Later pages must match the saved
+  /// link, which remains valid for retries until processing succeeds.
+  Future<Document?> _fetchListPage(StoryType type, int page) async {
+    if (page == 1) return _fetchDocument(_listUrl(type));
+    final (int, Uri)? next = _nextPage[type];
+    if (next == null || next.$1 != page) return null;
+    return _fetchDocument(next.$2);
+  }
+
+  /// Advances the list only after all rows have been processed.
+  ///
+  /// A full-text request can time out after the HTML arrives. Even on the
+  /// last page, keep its URL until the caller has finished reading the page.
+  void _completeListPage(StoryType type, int page, Document document) {
+    final Element? more =
+        document.querySelector('a.morelink') ??
+        document.querySelector(_moreLinkSelector);
+    final Uri? link = Uri.tryParse(more?.attributes['href'] ?? '');
+    if (link != null && link.hasQuery) {
+      // Keep the list endpoint fixed. HN supplies the full query, including
+      // the date for Front or the user and next item ID for Who Is Hiring.
+      _nextPage[type] = (page + 1, _listUrl(type).replace(query: link.query));
+    } else {
+      _nextPage.remove(type);
+    }
+  }
+
+  /// Fetches first-page story IDs for an offline download.
+  ///
+  /// Bypasses the tab's More link so a download can run while the reader
+  /// browses later pages of the same list.
+  Future<List<int>> fetchStoryIds(StoryType type) async {
+    final Document document = await _fetchDocument(_listUrl(type));
+    return document
+        .querySelectorAll(_storySelector)
+        .map((Element row) => int.tryParse(row.id))
+        .whereType<int>()
+        .toList();
+  }
+
+  /// Fetches one page of comments from across multiple discussion threads.
+  ///
+  /// Each row appears at level zero. The parent link identifies its place
+  /// in the original thread when present. Missing parent IDs use `-1`.
+  Future<List<Comment>> fetchListComments(
+    StoryType type, {
+    required int page,
+  }) async {
+    final Document? document = await _fetchListPage(type, page);
+    final List<Comment> comments = <Comment>[];
+    if (document == null) return comments;
+    for (final Element row in document.querySelectorAll('.athing')) {
+      final int? id = int.tryParse(row.id);
+      final Element? body = row.querySelector('.commtext');
+      if (id == null || body == null) continue;
+      final String? parentLink = row
+          .querySelector('.navs > a[href^="item?id="]')
+          ?.attributes['href'];
+      final String? parentId = Uri.tryParse(
+        parentLink ?? '',
+      )?.queryParameters['id'];
+      comments.add(
+        Comment(
+          id: id,
+          parent: int.tryParse(parentId ?? '') ?? -1,
+          time: _timestamp(row.querySelector('.age')) ?? 0,
+          by:
+              row.querySelector('.comhead a[href^="user?id="]')?.text.trim() ??
+              '',
+          text: await _parseCommentTextHtml(body.innerHtml),
+          score: 0,
+          kids: const <int>[],
+          dead: false,
+          deleted: false,
+          hidden: false,
+          level: 0,
+          isFromCache: false,
+        ),
+      );
+    }
+    _completeListPage(type, page, document);
+    return comments;
+  }
+
+  static int? _timestamp(Element? age) {
+    final String? date = age?.attributes['title']?.split(' ').first;
+    return DateTime.tryParse(
+      date ?? '',
+    )?.copyWith(isUtc: true).millisecondsSinceEpoch;
+  }
+
+  /// Yields the distinct stories on one [page] in website order.
+  ///
+  /// Web-only lists yield the summaries available in the HTML. For lists
+  /// with an API endpoint, a text post or incomplete row can trigger a
+  /// separate request for the full story.
   Stream<Story> fetchStoriesStream(
     StoryType storyType, {
     required int page,
   }) async* {
-    Future<Iterable<(Element, Element)>> fetchElements(int page) async {
-      try {
-        final String urlStr = switch (storyType) {
-          StoryType.top => '$_storiesBaseUrl?p=$page',
-          StoryType.best || StoryType.ask || StoryType.show =>
-            '$_storiesBaseUrl/${storyType.webPathParam}?p=$page',
-          StoryType.latest =>
-            '$_storiesBaseUrl/${storyType.webPathParam}?next=${_next[page]}',
-        };
-
-        final Uri url = Uri.parse(urlStr);
-        final Options option = Options(
-          headers: _headers,
-          persistentConnection: true,
-        );
-
-        /// Be more conservative while user is on wifi.
-        final Response<String> response = await _dio.getUri<String>(
-          url,
-          options: option,
-        );
-
-        final String data = response.data ?? '';
-        final Document document = parse(data);
-        final List<Element> elements = document.querySelectorAll(
-          _storySelector,
-        );
-        final List<Element> subtextElements = document.querySelectorAll(
-          _subtextSelector,
-        );
-
-        if (storyType == StoryType.latest) {
-          /// Get the next id for latest stories.
-          final Element? moreLinkElement = document.querySelector(
-            _moreLinkSelector,
-          );
-
-          /// Example: "newest?next=41240344&n=31"
-          final String? href = moreLinkElement?.attributes['href'];
-          final String? nextIdStr = href
-              ?.split('&n')
-              .firstOrNull
-              ?.split('=')
-              .lastOrNull;
-          final int? nextId = int.tryParse(nextIdStr ?? '');
-
-          if (nextId != null) {
-            _next[page + 1] = nextId;
-          }
-        }
-
-        return List<(Element, Element)>.generate(
-          min(elements.length, subtextElements.length),
-          (int index) =>
-              (elements.elementAt(index), subtextElements.elementAt(index)),
-        );
-      } on DioException catch (e) {
-        logError('error fetching stories on page $page: $e');
-
-        if (_rateLimitedStatusCode.contains(e.response?.statusCode)) {
-          throw RateLimitedWithFallbackException(e.response?.statusCode);
-        }
-
-        rethrow;
-      }
-    }
-
+    final Document? document = await _fetchListPage(storyType, page);
+    if (document == null) return;
+    final List<Element> titles = document.querySelectorAll(_storySelector);
+    final List<Element> subtexts = document.querySelectorAll(_subtextSelector);
     final Set<int> fetchedStoryIds = <int>{};
-    final Iterable<(Element, Element)> elements = await fetchElements(page);
+    for (int i = 0; i < min(titles.length, subtexts.length); i++) {
+      final Element titleElement = titles[i];
+      final Element subtextElement = subtexts[i];
 
-    while (elements.isNotEmpty) {
-      for (final (Element, Element) element in elements) {
-        final Element titleElement = element.$1;
-        final Element subtextElement = element.$2;
+      final int? id = int.tryParse(titleElement.id);
+      if (id == null || !fetchedStoryIds.add(id)) continue;
 
-        /// Get id.
-        final String? idStr = titleElement.attributes['id'];
-        final int? id = int.tryParse(idStr ?? '');
+      // Fall back to the profile link if a cached selector still uses hnuser.
+      final Element? userElement =
+          subtextElement.querySelector(_userSelector) ??
+          subtextElement.querySelector('a[href^="user?id="]');
+      final String? user = userElement?.text.trim();
 
-        /// Get user.
-        // Fall back to the profile link if a cached selector still uses hnuser.
-        final Element? userElement =
-            subtextElement.querySelector(_userSelector) ??
-            subtextElement.querySelector('a[href^="user?id="]');
-        final String? user = userElement?.text.trim();
+      final Element? postDateElement =
+          subtextElement.querySelector(_ageSelector) ??
+          subtextElement.querySelector('.age');
 
-        /// Get post date.
-        final Element? postDateElement =
-            subtextElement.querySelector(_ageSelector) ??
-            subtextElement.querySelector('.age');
+      final int? timestamp = _timestamp(postDateElement);
 
-        final String? dateStr = postDateElement?.attributes['title']
-            ?.split(' ')
-            .firstOrNull;
-        final int? timestamp = dateStr == null
-            ? null
-            : DateTime.parse(
-                dateStr,
-              ).copyWith(isUtc: true).millisecondsSinceEpoch;
+      final Element? cmtCountElement = subtextElement
+          .querySelectorAll(_cmtCountSelector)
+          .lastOrNull;
+      final String cmtCountStr =
+          cmtCountElement?.nodes.firstOrNull?.text
+              ?.split('\u{00A0}')
+              .firstOrNull ??
+          '';
+      final int cmtCount = int.tryParse(cmtCountStr) ?? 0;
 
-        /// Get descendants.
-        final Element? cmtCountElement = subtextElement
-            .querySelectorAll(_cmtCountSelector)
-            .lastOrNull;
-        final String cmtCountStr =
-            cmtCountElement?.nodes.firstOrNull?.text
-                ?.split('\u{00A0}')
-                .firstOrNull ??
-            '';
-        final int cmtCount = int.tryParse(cmtCountStr) ?? 0;
+      final Element? titlelineElement = titleElement.querySelector(
+        _titlelineSelector,
+      );
+      final String title = titlelineElement?.nodes.firstOrNull?.text ?? '';
+      final String url = titlelineElement?.attributes['href'] ?? '';
 
-        /// Get title;
-        final Element? titlelineElement = titleElement.querySelector(
-          _titlelineSelector,
-        );
-        final String title = titlelineElement?.nodes.firstOrNull?.text ?? '';
-        final String url = titlelineElement?.attributes['href'] ?? '';
+      final Element? ptElement = subtextElement.querySelector(_pointSelector);
 
-        /// Get points.
-        final Element? ptElement = subtextElement.querySelector(_pointSelector);
+      final String? pointsStr = ptElement?.nodes.firstOrNull?.text;
+      final int? points = int.tryParse(pointsStr?.split(' ').firstOrNull ?? '');
 
-        /// Example: "80 points"
-        final String? pointsStr = ptElement?.nodes.firstOrNull?.text;
-        final int? points = int.tryParse(
-          pointsStr?.split(' ').firstOrNull ?? '',
-        );
+      Story story = Story(
+        id: id,
+        time: timestamp ?? 0,
+        score: points ?? 0,
+        by: user ?? '',
+        text: '',
+        kids: const <int>[],
+        hidden: false,
+        descendants: cmtCount,
+        title: title,
+        type: 'story',
+        url: storyType == StoryType.ask || url.startsWith('item?id=')
+            ? '$_itemBaseUrl$id'
+            : url,
+        parts: const <int>[],
+      );
 
-        if (id == null) continue;
-
-        Story story = Story(
-          id: id,
-          time: timestamp ?? 0,
-          score: points ?? 0,
-          by: user ?? '',
-          text: '',
-          kids: const <int>[],
-          hidden: false,
-          descendants: cmtCount,
-          title: title,
-          type: 'story',
-          url: storyType == StoryType.ask ? '$_itemBaseUrl$id' : url,
-          parts: const <int>[],
-        );
-
-        /// If it is a story about launching or from ask section, then
-        /// we need to fetch it from API since the html doesn't contain
-        /// too much info.
-        if (timestamp == null ||
-            url.isEmpty ||
-            url.contains('item?id=') ||
-            title.contains('Launch HN:') ||
-            title.contains('Ask HN:')) {
-          final Story? fallbackStory = await _hackerNewsRepository
-              .fetchStory(id: id)
-              .timeout(AppDurations.fiveSeconds);
-          if (fallbackStory != null) {
-            story = fallbackStory;
-          }
+      // Web-only feeds load the full text when the thread opens.
+      if (!storyType.isWebOnly &&
+          (timestamp == null ||
+              url.isEmpty ||
+              url.contains('item?id=') ||
+              title.contains('Launch HN:') ||
+              title.contains('Ask HN:'))) {
+        final Story? fallbackStory = await _hackerNewsRepository
+            .fetchStory(id: id)
+            .timeout(AppDurations.fiveSeconds);
+        if (fallbackStory != null) {
+          story = fallbackStory;
         }
-
-        /// Duplicate story means we are done fetching all the stories.
-        if (fetchedStoryIds.contains(story.id)) return;
-
-        fetchedStoryIds.add(story.id);
-        yield story;
       }
 
-      /// Due to rate limiting, we have a short break here.
-      await Future<void>.delayed(AppDurations.twoSeconds);
-      return;
+      yield story;
     }
+    // Space out consecutive page requests to avoid rate limiting.
+    if (titles.isNotEmpty) await Future<void>.delayed(AppDurations.twoSeconds);
+    _completeListPage(storyType, page, document);
   }
 
   static const String _favoritesBaseUrl =

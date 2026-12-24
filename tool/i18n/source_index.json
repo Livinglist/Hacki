@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "revision": "80ee8422e773a1ac1f5429faec6a43861e477422",
+  "revision": "ef4286d40bd15219dfc2fde13a826314e5df2b58",
   "files": {
     "lib/config/constants.dart": [
       "Added to Pins.",
@@ -272,11 +272,40 @@
       "tapping"
     ],
     "lib/models/story_type.dart": [
+      "ACTIVE",
       "ASK",
+      "Ask HN (text) posts with at least a few points",
       "BEST",
+      "BEST COMMENTS",
+      "CLASSIC",
+      "Comments from new accounts",
+      "Current front page submissions",
+      "FRONT",
+      "Front page submissions for a given day (e.g. 2016-06-20)",
+      "Frontpage as voted by ancient accounts",
+      "HIGHLIGHTS",
+      "HIRING",
+      "Highest-voted recent comments",
+      "Highest-voted recent links",
+      "LAUNCHES",
+      "Launches of YC startups",
+      "Links selected for a second chance at the front page",
+      "Monthly \"Who Is Hiring\" threads",
+      "Most active current discussions",
       "NEW",
+      "NEW ASK",
+      "NEW SHOW",
+      "NOOB COMMENTS",
+      "NOOB STORIES",
+      "POOL",
+      "Particularly good comments from over the years",
       "SHOW",
-      "TOP"
+      "Show HN posts with at least a few points",
+      "Submissions from new accounts",
+      "TOP",
+      "The newest Ask HN (text) posts",
+      "The newest Show HN posts",
+      "The newest submissions"
     ],
     "lib/models/user.dart": [
       "{karma} karma, created on {date}"
@@ -314,6 +343,11 @@
       "Welcome to Hacki!",
       "Yes",
       "{count, plural, one{{count} Pin} other{{count} Pins}}"
+    ],
+    "lib/screens/home/widgets/hn_list_view.dart": [
+      "Load Page {page}",
+      "Nothing found...",
+      "Retry"
     ],
     "lib/screens/home/widgets/pinned_stories.dart": [
       "Unpin"
@@ -616,6 +650,17 @@
       "You don't have any favorite item.",
       "Your existing settings will be wiped out."
     ],
+    "lib/screens/settings/tab_settings_screen.dart": [
+      "Available tabs",
+      "Cancel",
+      "Current tabs",
+      "Drag tabs across the divider to keep 1 to 5 tabs.",
+      "Move {tab} to current tabs",
+      "Reorder {action}",
+      "Reset tabs",
+      "Restore default tabs?",
+      "Tab Settings"
+    ],
     "lib/screens/settings/widgets/about_hacki_list_tile.dart": [
       "About"
     ],
@@ -773,7 +818,8 @@
       "Load Page {page}",
       "More",
       "Pin",
-      "Read story marking is disabled."
+      "Read story marking is disabled.",
+      "Retry"
     ],
     "lib/screens/widgets/tips/item_screen_tips.dart": [
       "Dismiss",

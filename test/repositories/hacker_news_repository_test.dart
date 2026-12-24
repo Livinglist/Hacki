@@ -69,6 +69,13 @@ void main() {
     await locator.reset();
   });
 
+  test('rejects story lists without an API endpoint', () async {
+    await expectLater(
+      repository.fetchStoryIds(type: StoryType.pool),
+      throwsUnsupportedError,
+    );
+  });
+
   test(
     'fetchAllCommentsRecursivelyStream emits comments in DFS order',
     () async {

@@ -9,14 +9,21 @@ import 'package:hacki/models/models.dart';
 class StoryCacheInterceptor extends CacheInterceptor {
   StoryCacheInterceptor() : super(maxStale: AppDurations.threeMinutes);
 
+  static final Set<String> _uncachedPaths = <String>{
+    StoryType.latest.webPathParam,
+    StoryType.showNew.webPathParam,
+    StoryType.askNew.webPathParam,
+    StoryType.noobStories.webPathParam,
+    StoryType.noobComments.webPathParam,
+  };
+
   @override
   Future<void> onRequest(
     RequestOptions options,
     RequestInterceptorHandler handler,
   ) async {
-    final String key = options.uri.toString();
-    final bool isNewestUrl = key.contains(StoryType.latest.webPathParam);
-    if (isNewestUrl) {
+    final String path = options.uri.pathSegments.firstOrNull ?? '';
+    if (_uncachedPaths.contains(path)) {
       handler.next(options);
     } else {
       await super.onRequest(options, handler);

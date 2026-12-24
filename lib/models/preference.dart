@@ -43,7 +43,7 @@ abstract final class Preference<T> extends Equatable with SettingsDisplayable {
         CommentsOrderPreference(),
         FontPreference(),
         FontSizePreference(),
-        TabOrderPreference(),
+        const TabOrderPreference(),
         StoryMarkingModePreference(),
         AppColorPreference(),
         DateFormatPreference(),
@@ -1114,20 +1114,64 @@ final class FontSizePreference extends IntPreference {
   String get title => 'Default font size'.i18n;
 }
 
-final class TabOrderPreference extends IntPreference {
-  TabOrderPreference({int? val}) : super(val: val ?? _tabOrderDefaultValue);
+/// The home tab order stored as comma-separated [StoryType] names.
+///
+/// Names keep selections stable across locale changes and enum insertions.
+/// Renaming an enum value requires migrating its saved name.
+final class TabOrderPreference extends StringPreference {
+  const TabOrderPreference({String? val}) : super(val: val ?? '');
 
-  static final int _tabOrderDefaultValue = StoryType.convertToSettingsValue(
-    StoryType.values,
-  );
+  factory TabOrderPreference.fromTabs(Iterable<StoryType> tabs) {
+    return TabOrderPreference(
+      val: tabs.map((StoryType tab) => tab.name).join(','),
+    );
+  }
+
+  /// Decodes an older tab order using the indices in [StoryType.defaultTabs].
+  ///
+  /// A leading zero disappeared when the order was stored as an integer.
+  /// For example, `4321` represents `04321`, with Top still in the first slot.
+  factory TabOrderPreference.fromLegacy(int order) {
+    const List<StoryType> defaults = StoryType.defaultTabs;
+    final String digits = order.toString().padLeft(defaults.length, '0');
+    final List<StoryType> tabs = <StoryType>[];
+    for (final String digit in digits.split('')) {
+      final int? index = int.tryParse(digit);
+      if (index == null || index >= defaults.length) {
+        return const TabOrderPreference();
+      }
+      tabs.add(defaults[index]);
+    }
+    return TabOrderPreference.fromTabs(tabs);
+  }
+
+  static const String legacyKey = 'tabOrder';
+  static final Map<String, StoryType> _tabsByName = StoryType.values
+      .asNameMap();
+
+  /// The one to five home tabs in the user's chosen order.
+  ///
+  /// A shorter list is intentional. Only an empty or malformed preference
+  /// needs default tabs to replace missing, duplicate or retired names.
+  List<StoryType> get tabs {
+    if (val.isEmpty) return StoryType.defaultTabs;
+    final List<String> names = val.split(',');
+    final Set<StoryType> selected = <StoryType>{
+      for (final String name in names) ?_tabsByName[name],
+    };
+    if (selected.length != names.length) {
+      selected.addAll(StoryType.defaultTabs);
+    }
+    return selected.take(StoryType.defaultTabs.length).toList(growable: false);
+  }
 
   @override
-  TabOrderPreference copyWith({required int? val}) {
+  TabOrderPreference copyWith({required String? val}) {
     return TabOrderPreference(val: val);
   }
 
   @override
-  String get key => 'tabOrder';
+  String get key => 'tabNames';
 
   @override
   String get title => 'Tab order'.i18n;

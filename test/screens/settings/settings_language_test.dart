@@ -67,7 +67,9 @@ void main() {
     proxy = _MockNetworkProxyCubit();
     when(() => auth.state).thenReturn(const AuthState.init());
     when(() => stories.state).thenReturn(const StoriesState.init());
-    when(() => tabs.state).thenReturn(const TabState(tabs: StoryType.values));
+    when(
+      () => tabs.state,
+    ).thenReturn(const TabState(tabs: StoryType.defaultTabs));
     when(() => proxy.state).thenReturn(
       const NetworkProxyState(
         proxy: NetworkProxy.none(),
@@ -209,6 +211,22 @@ void main() {
       expect(find.textContaining('42 de karma'), findsOneWidget);
     },
   );
+
+  testWidgets('story downloads require at least one active story list', (
+    WidgetTester tester,
+  ) async {
+    preferences.update(
+      TabOrderPreference.fromTabs(const <StoryType>[StoryType.highlights]),
+    );
+    await pumpSettings(tester);
+    expect(find.text('Download Stories'), findsNothing);
+
+    preferences.update(
+      TabOrderPreference.fromTabs(const <StoryType>[StoryType.pool]),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Download Stories'), findsOneWidget);
+  });
 
   testWidgets('Language is directly below Theme', (WidgetTester tester) async {
     await pumpSettings(tester);
