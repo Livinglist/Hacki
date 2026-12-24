@@ -126,7 +126,7 @@ class HackerNewsWebRepository with Loggable {
     HttpStatus.tooManyRequests,
   ];
 
-  /// Whether the last page fetched for [type] supplied a continuation link.
+  /// Whether the last successfully processed page for [type] had a More link.
   bool hasNextPage(StoryType type) => _nextPage.containsKey(type);
 
   Uri _listUrl(StoryType type) =>
@@ -150,13 +150,20 @@ class HackerNewsWebRepository with Loggable {
 
   /// Starts a list at page one or follows its last More link.
   ///
-  /// Returns null without a request if [page] skips ahead, repeats a later
-  /// page or goes beyond the end of the list.
+  /// Page one always refreshes the list. Later pages must match the saved
+  /// link, which remains valid for retries until processing succeeds.
   Future<Document?> _fetchListPage(StoryType type, int page) async {
-    final Uri base = _listUrl(type);
+    if (page == 1) return _fetchDocument(_listUrl(type));
     final (int, Uri)? next = _nextPage[type];
-    if (page != 1 && next?.$1 != page) return null;
-    final Document document = await _fetchDocument(page == 1 ? base : next!.$2);
+    if (next == null || next.$1 != page) return null;
+    return _fetchDocument(next.$2);
+  }
+
+  /// Advances the list only after all rows have been processed.
+  ///
+  /// A full-text request can time out after the HTML arrives. Even on the
+  /// last page, keep its URL until the caller has finished reading the page.
+  void _completeListPage(StoryType type, int page, Document document) {
     final Element? more =
         document.querySelector('a.morelink') ??
         document.querySelector(_moreLinkSelector);
@@ -164,11 +171,10 @@ class HackerNewsWebRepository with Loggable {
     if (link != null && link.hasQuery) {
       // Keep the list endpoint fixed. HN supplies the full query, including
       // the date for Front or the user and next item ID for Who Is Hiring.
-      _nextPage[type] = (page + 1, base.replace(query: link.query));
+      _nextPage[type] = (page + 1, _listUrl(type).replace(query: link.query));
     } else {
       _nextPage.remove(type);
     }
-    return document;
   }
 
   /// Fetches first-page story IDs for an offline download.
@@ -224,6 +230,7 @@ class HackerNewsWebRepository with Loggable {
         ),
       );
     }
+    _completeListPage(type, page, document);
     return comments;
   }
 
@@ -324,6 +331,7 @@ class HackerNewsWebRepository with Loggable {
     }
     // Space out consecutive page requests to avoid rate limiting.
     if (titles.isNotEmpty) await Future<void>.delayed(AppDurations.twoSeconds);
+    _completeListPage(storyType, page, document);
   }
 
   static const String _favoritesBaseUrl =
