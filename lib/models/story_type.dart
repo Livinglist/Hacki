@@ -82,9 +82,9 @@ enum StoryType {
     best => 'Recent stories with the most votes'.i18n,
     latest => 'All submissions, newest first'.i18n,
     ask =>
-      'Ask HN questions that have earned enough points to appear here.'.i18n,
+      'Ask HN questions that have earned enough points to appear here'.i18n,
     show =>
-      'Show HN projects that have earned enough points to appear here.'.i18n,
+      'Show HN projects that have earned enough points to appear here'.i18n,
     pool => 'Stories given a second chance at the front page'.i18n,
     front => 'Daily archive of front page stories'.i18n,
     highlights => 'Standout comments from over the years'.i18n,
@@ -102,6 +102,6 @@ enum StoryType {
   // Keep the Hacker News feed name and use the app's localized tab label.
   static String _newSubmissions(String feed, StoryType tab) =>
       'All {feed} submissions, newest first, including those that haven’t '
-              'earned enough points to appear in {tab}.'
+              'earned enough points to appear in {tab}'
           .i18nWith(<String, Object>{'feed': feed, 'tab': tab.label});
 }
