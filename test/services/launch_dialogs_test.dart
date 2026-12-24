@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hacki/cubits/cubits.dart';
 import 'package:hacki/repositories/preference_repository.dart';
+import 'package:hacki/screens/changelog/changelog_screen.dart';
 import 'package:hacki/screens/home/widgets/review_request_bottom_sheet.dart';
 import 'package:hacki/screens/widgets/release_notes_dialog.dart';
 import 'package:hacki/services/dialog_proxy.dart';
@@ -93,6 +94,50 @@ void main() {
     expect(find.byType(ReleaseNotesDialog), findsNothing);
     expect(find.byType(ReviewRequestBottomSheet), findsOneWidget);
     verify(() => reviews.markAsShown()).called(1);
+  });
+
+  testWidgets('Changelog precedes Okay and delays the review until Back', (
+    WidgetTester tester,
+  ) async {
+    when(() => reviews.feelingLucky).thenReturn(true);
+    await launch(tester);
+    final Finder changelog = find.widgetWithText(TextButton, 'Changelog');
+    final Finder okay = find.widgetWithText(TextButton, 'Okay');
+    expect(
+      tester.getTopRight(changelog).dx,
+      lessThanOrEqualTo(tester.getTopLeft(okay).dx),
+    );
+
+    await tester.tap(changelog);
+    await tester.pumpAndSettle();
+    expect(find.byType(ReleaseNotesDialog), findsNothing);
+    expect(find.byType(ChangelogScreen), findsOneWidget);
+    expect(find.widgetWithText(AppBar, 'Changelog'), findsOneWidget);
+    expect(find.byType(ReviewRequestBottomSheet), findsNothing);
+    verifyNever(() => reviews.markAsShown());
+
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    expect(find.byType(ChangelogScreen), findsNothing);
+    expect(find.byType(ReviewRequestBottomSheet), findsOneWidget);
+    verify(() => reviews.markAsShown()).called(1);
+  });
+
+  testWidgets('Back from the changelog returns to the linked item', (
+    WidgetTester tester,
+  ) async {
+    when(() => reviews.feelingLucky).thenReturn(true);
+    await launch(tester, path: '/item');
+    await tester.tap(find.text('Changelog'));
+    await tester.pumpAndSettle();
+    expect(find.byType(ChangelogScreen), findsOneWidget);
+
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    expect(find.text('/item'), findsOneWidget);
+    expect(find.byType(AlertDialog), findsNothing);
+    expect(find.byType(ReviewRequestBottomSheet), findsNothing);
+    verifyNever(() => reviews.markAsShown());
   });
 
   testWidgets('dismissing notes returns to the linked item', (

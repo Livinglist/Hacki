@@ -26,10 +26,13 @@ abstract final class DialogProxy {
     final String? version = await preferences.recordAppLaunch();
     if (!context.mounted) return;
     if (version != null) {
-      await showDialog<void>(
+      final bool? openChangelog = await showDialog<bool>(
         context: context,
         builder: (_) => ReleaseNotesDialog(version: version),
       );
+      if ((openChangelog ?? false) && context.mounted) {
+        await ChangelogScreen.open(context);
+      }
     }
 
     final bool hasSeen = await preferences.hasSeenTour ?? false;

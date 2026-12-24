@@ -9,6 +9,7 @@ import 'package:hacki/cubits/cubits.dart';
 import 'package:hacki/l10n/l10n.dart';
 import 'package:hacki/models/models.dart';
 import 'package:hacki/repositories/preference_repository.dart';
+import 'package:hacki/screens/changelog/changelog_screen.dart';
 import 'package:hacki/screens/settings/settings_screen.dart';
 import 'package:hacki/screens/settings/widgets/language_settings.dart';
 import 'package:hacki/screens/settings/widgets/widgets.dart';
@@ -344,6 +345,30 @@ void main() {
       tester.getBottomLeft(domains).dy,
       closeTo(tester.getTopLeft(keywords).dy, 0.01),
     );
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Changelog opens from the tile directly above About', (
+    WidgetTester tester,
+  ) async {
+    await pumpSettings(tester);
+    final Finder changelog = find.widgetWithText(ListTile, 'Changelog');
+    final Finder about = find.byType(AboutHackiListTile);
+    await tester.ensureVisible(changelog);
+    await tester.pumpAndSettle();
+    expect(
+      tester.getBottomLeft(changelog).dy,
+      closeTo(tester.getTopLeft(about).dy, 0.01),
+    );
+
+    await tester.tap(changelog);
+    await tester.pumpAndSettle();
+    expect(find.byType(ChangelogScreen), findsOneWidget);
+    expect(find.widgetWithText(AppBar, 'Changelog'), findsOneWidget);
+
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    expect(changelog, findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 

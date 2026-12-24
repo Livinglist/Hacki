@@ -45,6 +45,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Cat resting on a brown bag': 'Katze ruht auf einer braunen Tasche',
     'Cat sitting on a yellow bag in a cubby':
         'Katze sitzt auf einer gelben Tasche in einem Regalfach',
+    'Changelog': 'Änderungsprotokoll',
     'Clear': 'Leeren',
     'Clear Cache': 'Cache leeren',
     'Clear Favorites': 'Favoriten löschen',
@@ -293,6 +294,9 @@ translationCatalogs = <String, Map<String, String>>{
     'No more root level comment below.':
         'Keine weiteren Kommentare auf oberster Ebene darunter.',
     'No pins here': 'Keine angehefteten Beiträge',
+    'No release notes were published.':
+        'Für diese Version wurden keine Versionshinweise '
+        'veröffentlicht.',
     'No voting on your own post! (;｀O´)o':
         'Du kannst deinen eigenen Beitrag nicht bewerten! (;｀O´)o',
     'Noooice!': 'Sehr schön!',
@@ -893,6 +897,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Cat resting on a brown bag': 'Cat resting on a brown bag',
     'Cat sitting on a yellow bag in a cubby':
         'Cat sitting on a yellow bag in a cubby',
+    'Changelog': 'Changelog',
     'Clear': 'Clear',
     'Clear Cache': 'Clear Cache',
     'Clear Favorites': 'Clear Favorites',
@@ -1127,6 +1132,7 @@ translationCatalogs = <String, Map<String, String>>{
     'No favorite story.': 'No favorite story.',
     'No more root level comment below.': 'No more root level comment below.',
     'No pins here': 'No pins here',
+    'No release notes were published.': 'No release notes were published.',
     'No voting on your own post! (;｀O´)o':
         'No voting on your own post! (;｀O´)o',
     'Noooice!': 'Noooice!',
@@ -1684,6 +1690,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Cat resting on a brown bag': 'Gato descansando sobre una bolsa marrón',
     'Cat sitting on a yellow bag in a cubby':
         'Gato sentado sobre una bolsa amarilla en un estante',
+    'Changelog': 'Historial de cambios',
     'Clear': 'Borrar',
     'Clear Cache': 'Borrar caché',
     'Clear Favorites': 'Borrar favoritos',
@@ -1926,6 +1933,8 @@ translationCatalogs = <String, Map<String, String>>{
     'No favorite story.': 'No hay historias favoritas.',
     'No more root level comment below.': 'No hay más comentarios raíz debajo.',
     'No pins here': 'No hay elementos fijados',
+    'No release notes were published.':
+        'No se publicaron notas para esta versión.',
     'No voting on your own post! (;｀O´)o':
         '¡No puedes votar tu propia publicación! (;｀O´)o',
     'Noooice!': '¡Genial!',
@@ -2510,6 +2519,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Cat resting on a brown bag': 'Chat qui se repose sur un sac marron',
     'Cat sitting on a yellow bag in a cubby':
         'Chat assis sur un sac jaune dans un casier',
+    'Changelog': 'Historique des versions',
     'Clear': 'Effacer',
     'Clear Cache': 'Vider le cache',
     'Clear Favorites': 'Effacer les favoris',
@@ -2759,6 +2769,8 @@ translationCatalogs = <String, Map<String, String>>{
     'No more root level comment below.':
         'Aucun autre commentaire racine en dessous.',
     'No pins here': 'Aucun élément épinglé',
+    'No release notes were published.':
+        'Aucune note de version n’a été publiée.',
     'No voting on your own post! (;｀O´)o':
         'Vous ne pouvez pas voter pour votre propre publication ! '
         '(;｀O´)o',
@@ -3360,6 +3372,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Cat resting on a brown bag': 'भूरे बैग पर आराम करती बिल्ली',
     'Cat sitting on a yellow bag in a cubby':
         'शेल्फ़ के एक खाने में पीले बैग पर बैठी बिल्ली',
+    'Changelog': 'बदलावों की सूची',
     'Clear': 'साफ़ करें',
     'Clear Cache': 'कैश साफ़ करें',
     'Clear Favorites': 'पसंदीदा हटाएँ',
@@ -3594,6 +3607,8 @@ translationCatalogs = <String, Map<String, String>>{
     'No more root level comment below.':
         'नीचे इस स्तर की और टिप्पणियाँ नहीं हैं।',
     'No pins here': 'यहाँ कोई पिन नहीं है',
+    'No release notes were published.':
+        'इस संस्करण के लिए कोई रिलीज़ नोट प्रकाशित नहीं किए गए।',
     'No voting on your own post! (;｀O´)o':
         'अपनी पोस्ट पर वोट नहीं दे सकते! (;｀O´)o',
     'Noooice!': 'बहुत बढ़िया!',
@@ -4160,6 +4175,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Cat lying belly up on a black backpack': '黒いリュックの上で仰向けに寝転ぶ猫',
     'Cat resting on a brown bag': '茶色いバッグの上でくつろぐ猫',
     'Cat sitting on a yellow bag in a cubby': '棚の中の黄色いバッグの上に座る猫',
+    'Changelog': '変更履歴',
     'Clear': 'クリア',
     'Clear Cache': 'キャッシュを削除',
     'Clear Favorites': 'お気に入りをすべて削除',
@@ -4374,6 +4390,7 @@ translationCatalogs = <String, Map<String, String>>{
     'No favorite story.': 'お気に入りの記事はありません。',
     'No more root level comment below.': 'これより下にルート階層のコメントはありません。',
     'No pins here': 'ピン留めはありません',
+    'No release notes were published.': 'リリースノートは公開されていません。',
     'No voting on your own post! (;｀O´)o': '自分の投稿には投票できません！(;｀O´)o',
     'Noooice!': 'やった！',
     'Not logged in, no voting! (;｀O´)o': 'ログインしないと投票できません！(;｀O´)o',
@@ -4866,6 +4883,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Cat lying belly up on a black backpack': '검은 배낭 위에 배를 드러내고 누운 고양이',
     'Cat resting on a brown bag': '갈색 가방 위에서 쉬는 고양이',
     'Cat sitting on a yellow bag in a cubby': '수납장 안의 노란 가방 위에 앉아 있는 고양이',
+    'Changelog': '변경 기록',
     'Clear': '지우기',
     'Clear Cache': '캐시 지우기',
     'Clear Favorites': '즐겨찾기 비우기',
@@ -5082,6 +5100,7 @@ translationCatalogs = <String, Map<String, String>>{
     'No favorite story.': '즐겨찾기한 게시글이 없습니다.',
     'No more root level comment below.': '아래에 더 이상 최상위 댓글이 없습니다.',
     'No pins here': '고정된 항목이 없습니다',
+    'No release notes were published.': '출시 노트가 게시되지 않았습니다.',
     'No voting on your own post! (;｀O´)o': '자신의 게시글에는 투표할 수 없습니다! (;｀O´)o',
     'Noooice!': '멋져요!',
     'Not logged in, no voting! (;｀O´)o': '투표하려면 로그인하세요! (;｀O´)o',
@@ -5587,6 +5606,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Cat resting on a brown bag': 'Gato descansando em uma bolsa marrom',
     'Cat sitting on a yellow bag in a cubby':
         'Gato sentado em uma bolsa amarela em um nicho da estante',
+    'Changelog': 'Histórico de alterações',
     'Clear': 'Limpar',
     'Clear Cache': 'Limpar cache',
     'Clear Favorites': 'Limpar favoritos',
@@ -5832,6 +5852,7 @@ translationCatalogs = <String, Map<String, String>>{
     'No more root level comment below.':
         'Não há mais comentários principais abaixo.',
     'No pins here': 'Nenhum item fixado aqui',
+    'No release notes were published.': 'Nenhuma nota de versão foi publicada.',
     'No voting on your own post! (;｀O´)o':
         'Você não pode votar na sua própria publicação! (;｀O´)o',
     'Noooice!': 'Muito bom!',
@@ -6419,6 +6440,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Cat lying belly up on a black backpack': '仰躺在黑色双肩包上的猫',
     'Cat resting on a brown bag': '趴在棕色包包上休息的猫',
     'Cat sitting on a yellow bag in a cubby': '坐在柜格里黄色包包上的猫',
+    'Changelog': '更新日志',
     'Clear': '清除',
     'Clear Cache': '清除缓存',
     'Clear Favorites': '清空收藏',
@@ -6622,6 +6644,7 @@ translationCatalogs = <String, Map<String, String>>{
     'No favorite story.': '暂无收藏文章。',
     'No more root level comment below.': '下方没有更多根评论。',
     'No pins here': '暂无置顶',
+    'No release notes were published.': '此版本未发布更新说明。',
     'No voting on your own post! (;｀O´)o': '不能为自己的帖子投票！(;｀O´)o',
     'Noooice!': '太棒了！',
     'Not logged in, no voting! (;｀O´)o': '未登录，无法投票！(;｀O´)o',
@@ -7096,6 +7119,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Cat lying belly up on a black backpack': '仰躺在黑色後背包上的貓',
     'Cat resting on a brown bag': '趴在棕色包包上休息的貓',
     'Cat sitting on a yellow bag in a cubby': '坐在櫃子裡黃色包包上的貓',
+    'Changelog': '更新紀錄',
     'Clear': '清除',
     'Clear Cache': '清除快取',
     'Clear Favorites': '清空收藏',
@@ -7299,6 +7323,7 @@ translationCatalogs = <String, Map<String, String>>{
     'No favorite story.': '尚無收藏的文章。',
     'No more root level comment below.': '下方沒有更多頂層留言。',
     'No pins here': '尚無釘選項目',
+    'No release notes were published.': '此版本未發布更新說明。',
     'No voting on your own post! (;｀O´)o': '不能為自己的貼文投票！(;｀O´)o',
     'Noooice!': '太棒了！',
     'Not logged in, no voting! (;｀O´)o': '未登入，無法投票！(;｀O´)o',

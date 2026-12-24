@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "revision": "80ee8422e773a1ac1f5429faec6a43861e477422",
+  "revision": "9b8ba0da8e31a8f1b4a1887a8ab8e8ce039ada86",
   "files": {
     "lib/config/constants.dart": [
       "Added to Pins.",
@@ -308,6 +308,12 @@
       "Play video of Taro beside a laptop",
       "Retry"
     ],
+    "lib/screens/changelog/changelog_screen.dart": [
+      "Changelog",
+      "Newest first",
+      "No release notes were published.",
+      "Oldest first"
+    ],
     "lib/screens/home/home_screen.dart": [
       "{count, plural, one{{count} Pin} other{{count} Pins}}"
     ],
@@ -553,6 +559,7 @@
       "All favorites have been removed.",
       "Cache cleared!",
       "Cancel",
+      "Changelog",
       "Clear Cache",
       "Clear Favorites",
       "Clear all cached images, stories and comments.",
@@ -766,6 +773,7 @@
       "deleted"
     ],
     "lib/screens/widgets/release_notes_dialog.dart": [
+      "Changelog",
       "Hidden stories stay hidden when you refresh the feed.",
       "Home Screen widgets can now show several stories.",
       "Okay",

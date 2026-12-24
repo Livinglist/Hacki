@@ -32,6 +32,10 @@ class ReleaseNotesDialog extends StatelessWidget {
       ),
       actions: <Widget>[
         TextButton(
+          onPressed: () => Navigator.of(context).pop(true),
+          child: Text('Changelog'.i18n),
+        ),
+        TextButton(
           onPressed: () => Navigator.of(context).pop(),
           child: Text('Okay'.i18n),
         ),

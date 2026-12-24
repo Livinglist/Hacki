@@ -23,6 +23,7 @@ import 'package:hacki/cubits/cubits.dart';
 import 'package:hacki/extensions/extensions.dart';
 import 'package:hacki/models/models.dart';
 import 'package:hacki/repositories/repositories.dart';
+import 'package:hacki/screens/changelog/changelog_screen.dart';
 import 'package:hacki/screens/home/home_screen.dart';
 import 'package:hacki/screens/settings/widgets/language_settings.dart';
 import 'package:hacki/screens/settings/widgets/widgets.dart';
@@ -541,6 +542,10 @@ class _SettingsViewState extends State<SettingsView>
                     context,
                   );
                 },
+              ),
+              ListTile(
+                title: Text('Changelog'.i18n),
+                onTap: () => ChangelogScreen.open(context),
               ),
               AboutHackiListTile(
                 subtitle: Constants.magicWord,

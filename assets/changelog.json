@@ -1,0 +1,722 @@
+[
+  {
+    "tag": "v0.1.4",
+    "publishedAt": "2022-02-15T07:29:31Z",
+    "notes": "- You can now be directed straight to reader mode when it is available.\n- Improved performance by using compute to parse HTML."
+  },
+  {
+    "tag": "v0.1.5",
+    "publishedAt": "2022-02-19T08:29:03Z",
+    "notes": "- You can now submit links to Hacker News using Hacki."
+  },
+  {
+    "tag": "v0.1.6",
+    "publishedAt": "2022-02-20T06:25:14Z",
+    "notes": "- Bugfixes."
+  },
+  {
+    "tag": "v0.1.7",
+    "publishedAt": "2022-02-24T06:32:39Z",
+    "notes": "- You can now tap on the top of comment tile to collapse the comment.\n- You can now swipe the comment tile to right to reply and vote."
+  },
+  {
+    "tag": "v0.1.8",
+    "publishedAt": "2022-02-28T19:11:31Z",
+    "notes": "- You can now edit your comments.\n- Read stories will now be greyed out.\n- Other minor UI changes."
+  },
+  {
+    "tag": "v0.1.9",
+    "publishedAt": "2022-03-03T04:36:26Z",
+    "notes": "- Tapping on comment in notification or history screen will now lead you directly to the comment.\n- Fixed the bug where reply box cannot be expanded in editing mode.\n- Fixed inconsistent font size."
+  },
+  {
+    "tag": "v0.2.0",
+    "publishedAt": "2022-03-09T03:06:40Z",
+    "notes": "- Added offline mode."
+  },
+  {
+    "tag": "v0.2.1",
+    "publishedAt": "2022-04-01T23:06:27Z",
+    "notes": "- Added support for tablet."
+  },
+  {
+    "tag": "v0.2.2",
+    "publishedAt": "2022-04-26T22:16:38Z",
+    "notes": "- Pick up where you left off.\n- Swipe left on comment tile to view its parents without scrolling all the way up.\n- Huge performance boost!"
+  },
+  {
+    "tag": "v0.2.3",
+    "publishedAt": "2022-04-28T06:31:27Z",
+    "notes": "- You can now view and participate in polls.\n- Pick up where you left off.\n- Swipe left on comment tile to view its parents without scrolling all the way up.\n- Huge performance boost!"
+  },
+  {
+    "tag": "v0.2.4",
+    "publishedAt": "2022-05-06T07:03:20Z",
+    "notes": "- Add local push notification for iOS.\n- Changed reply fetching interval from 1 min to 5 mins."
+  },
+  {
+    "tag": "v0.2.5",
+    "publishedAt": "2022-05-12T02:35:46Z",
+    "notes": "- Improved feature discovery flow.\n- Allowed favorites and pins to be synced across devices. (iOS only)\n- Performance boost. (Thanks to Flutter 3.0)"
+  },
+  {
+    "tag": "v0.2.6",
+    "publishedAt": "2022-05-16T00:43:10Z",
+    "notes": "- Bugfixes."
+  },
+  {
+    "tag": "v0.2.7",
+    "publishedAt": "2022-05-21T08:06:08Z",
+    "notes": "- Added onboarding flow.\n- Added clear data button.\n- Improved comment collapsing feature."
+  },
+  {
+    "tag": "v0.2.8",
+    "publishedAt": "2022-05-23T11:11:17Z",
+    "notes": "- Added ability to launch from system share sheet.\n- Fixed poll not being refreshed after pulling down to refresh."
+  },
+  {
+    "tag": "v0.2.8+1",
+    "publishedAt": "2022-05-23T19:08:24Z",
+    "notes": "- Fixed comments not being uncollapsed on refresh.\n- Fixed deleted and dead comments being uncollapsible."
+  },
+  {
+    "tag": "v0.2.9",
+    "publishedAt": "2022-05-25T09:30:47Z",
+    "notes": "- Improved link preview."
+  },
+  {
+    "tag": "v0.2.10",
+    "publishedAt": "2022-05-27T17:59:01Z",
+    "notes": "- Fixed the bug that refreshing story screen won't properly refresh the poll."
+  },
+  {
+    "tag": "v0.2.11",
+    "publishedAt": "2022-05-27T23:23:25Z",
+    "notes": "- Fixed the bug that pinned stories won't open comment section directly."
+  },
+  {
+    "tag": "v0.2.12",
+    "publishedAt": "2022-06-01T08:44:43Z",
+    "notes": "- Added metadata to story tile. (as suggested in #28)"
+  },
+  {
+    "tag": "v0.2.13",
+    "publishedAt": "2022-06-03T07:32:31Z",
+    "notes": "- Fixed bug that collapsed comment still visible when it's parent is collapsed. (#32)\n- Fixed bug that opening link doesn't work when the link ends with a parenthesis (#33)\n- Switched from `ListView` to `ListView.builder` for displaying comments in story screen."
+  },
+  {
+    "tag": "v0.2.14",
+    "publishedAt": "2022-06-04T09:15:52Z",
+    "notes": "- Added custom filters for searching."
+  },
+  {
+    "tag": "v0.2.15",
+    "publishedAt": "2022-06-05T08:03:30Z",
+    "notes": "- Added capitalization to text fields.\n- Added ability for split view to be expanded to full screen."
+  },
+  {
+    "tag": "v0.2.16",
+    "publishedAt": "2022-06-06T05:39:00Z",
+    "notes": "- Replaced `jobs` tab with `best` tab."
+  },
+  {
+    "tag": "v0.2.17",
+    "publishedAt": "2022-06-10T09:15:54Z",
+    "notes": "- Added metadata of user to bottom menu.\n- Overrode back button to shrink the story screen instead of returning on tablet.\n- Improved scrolling performance of story screen."
+  },
+  {
+    "tag": "v0.2.18",
+    "publishedAt": "2022-06-16T07:02:11Z",
+    "notes": "- Added ability to launch Hacki using Hacker News links (Android only).\n- Added ability to open HTTP links (Android only) (Thanks to @Efreak).\n- Added support for Siri suggestions (iOS only).\n- Added share button.\n- Bugfixes.\n\n"
+  },
+  {
+    "tag": "v0.2.19",
+    "publishedAt": "2022-06-19T06:42:50Z",
+    "notes": "- Offline mode now can include web pages."
+  },
+  {
+    "tag": "v0.2.20",
+    "publishedAt": "2022-06-21T09:45:27Z",
+    "notes": "- Allowed users to sort comments in story screen.\n- Fixed incorrect meta data about stories in comment tiles.\n- Fixed reply box's behavior."
+  },
+  {
+    "tag": "v0.2.21",
+    "publishedAt": "2022-06-22T03:24:27Z",
+    "notes": "- You can now open and view comment thread in separate screen."
+  },
+  {
+    "tag": "v0.2.22",
+    "publishedAt": "2022-06-23T06:51:03Z",
+    "notes": "- Possible bug fix for #58. (fingers crossed)\n- Reduced haptic feedback when collapsing comments."
+  },
+  {
+    "tag": "v0.2.23",
+    "publishedAt": "2022-06-24T02:42:48Z",
+    "notes": "- Fixed infinite loading during login flow. (#58)"
+  },
+  {
+    "tag": "v0.2.24",
+    "publishedAt": "2022-06-27T07:51:50Z",
+    "notes": "- Improved logging and error handling in some places.\n- Improved download speed for offline mode."
+  },
+  {
+    "tag": "v0.2.25",
+    "publishedAt": "2022-06-28T07:11:53Z",
+    "notes": "- Fixed time machine dialog.\n- Some refactoring."
+  },
+  {
+    "tag": "v0.2.26",
+    "publishedAt": "2022-06-29T02:33:33Z",
+    "notes": "- Replaced `ListView` with `ListView.builder`.\n- Fixed time machine cubit."
+  },
+  {
+    "tag": "v0.2.27",
+    "publishedAt": "2022-07-01T01:38:10Z",
+    "notes": "- Lazy loading.\n- Bugfixes."
+  },
+  {
+    "tag": "v0.2.28",
+    "publishedAt": "2022-07-02T08:18:42Z",
+    "notes": "- Fixed comments cubit.\n- Improved story tile on tablet."
+  },
+  {
+    "tag": "v0.2.29",
+    "publishedAt": "2022-07-07T03:38:54Z",
+    "notes": "- Small improvements."
+  },
+  {
+    "tag": "v0.2.30",
+    "publishedAt": "2022-08-09T03:43:11Z",
+    "notes": "- Draft will be cached and restored when the app is relaunched. (temporary solution/walk-around for #53 )"
+  },
+  {
+    "tag": "v0.2.31",
+    "publishedAt": "2022-09-17T07:49:57Z",
+    "notes": "- Bumped Flutter version to 3.3.2.\n- Fixed navigation bar background color on Android. (Suggested by @wnhrt , thanks!)"
+  },
+  {
+    "tag": "v0.2.32-rc",
+    "publishedAt": "2022-10-14T06:08:09Z",
+    "notes": ""
+  },
+  {
+    "tag": "v0.2.32",
+    "publishedAt": "2022-10-15T02:40:26Z",
+    "notes": ""
+  },
+  {
+    "tag": "v0.2.33",
+    "publishedAt": "2022-12-18T02:31:09Z",
+    "notes": "- Added font size setting to comments screen.\n- Added tap anywhere to collapse."
+  },
+  {
+    "tag": "v1.0.0",
+    "publishedAt": "2022-12-27T08:00:45Z",
+    "notes": "## What's Changed\n* add flutter as submodule by @Livinglist in https://github.com/Livinglist/Hacki/pull/80\n* fix RegExp. by @Livinglist in https://github.com/Livinglist/Hacki/pull/82\n* fix ci. by @Livinglist in https://github.com/Livinglist/Hacki/pull/83\n* update fontsize. by @Livinglist in https://github.com/Livinglist/Hacki/pull/84\n* bumped version. by @Livinglist in https://github.com/Livinglist/Hacki/pull/85\n* update comment tile. by @Livinglist in https://github.com/Livinglist/Hacki/pull/86\n* Fix comment tile. by @Livinglist in https://github.com/Livinglist/Hacki/pull/87\n* Add tests. by @Livinglist in https://github.com/Livinglist/Hacki/pull/88\n* Improve loading mechanism. by @Livinglist in https://github.com/Livinglist/Hacki/pull/89\n* Improve loading mechanism. by @Livinglist in https://github.com/Livinglist/Hacki/pull/90\n* fix regex for getting item id. by @Livinglist in https://github.com/Livinglist/Hacki/pull/91\n\n\n**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v0.2.33...v1.0.0"
+  },
+  {
+    "tag": "v1.0.1",
+    "publishedAt": "2022-12-27T21:57:29Z",
+    "notes": "## What's Changed\n* update publish_ios.yml by @Livinglist in https://github.com/Livinglist/Hacki/pull/92\n* add timeout. by @Livinglist in https://github.com/Livinglist/Hacki/pull/93\n* fix time machine. by @Livinglist in https://github.com/Livinglist/Hacki/pull/94\n* use version number from `pubspec.yaml` by @Livinglist in https://github.com/Livinglist/Hacki/pull/95\n* bump versions. by @Livinglist in https://github.com/Livinglist/Hacki/pull/97\n\n\n**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v1.0.0...v1.0.1"
+  },
+  {
+    "tag": "v1.0.2",
+    "publishedAt": "2023-01-20T05:07:27Z",
+    "notes": "- Ability to show url in story tile.\n- Reading experience improvements."
+  },
+  {
+    "tag": "v1.0.3",
+    "publishedAt": "2023-01-26T06:32:01Z",
+    "notes": "- Performance and small UI improvements."
+  },
+  {
+    "tag": "v1.0.4",
+    "publishedAt": "2023-01-30T06:40:23Z",
+    "notes": "New features suggested by @octoshrimpy\n- Customization of tab bar.\n- Option to enable swipe gesture for switching between tabs. \n- Access to action menu from home screen."
+  },
+  {
+    "tag": "v1.0.5",
+    "publishedAt": "2023-02-01T00:57:46Z",
+    "notes": "- Some small bugfixes."
+  },
+  {
+    "tag": "v1.0.6",
+    "publishedAt": "2023-02-01T23:50:56Z",
+    "notes": "- Bump Flutter version to 3.7.1."
+  },
+  {
+    "tag": "v1.0.7",
+    "publishedAt": "2023-02-05T07:14:00Z",
+    "notes": "## What's Changed\n* add sharing option. by @Livinglist in https://github.com/Livinglist/Hacki/pull/131\n\n\n**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v1.0.6...v1.0.7"
+  },
+  {
+    "tag": "v1.0.8",
+    "publishedAt": "2023-02-09T06:41:47Z",
+    "notes": "## What's Changed\n* bump flutter to 3.7.2 by @Livinglist in https://github.com/Livinglist/Hacki/pull/134\n\n\n**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v1.0.7...v1.0.8"
+  },
+  {
+    "tag": "v1.0.9",
+    "publishedAt": "2023-02-09T23:43:38Z",
+    "notes": "## What's Changed\n* add collapse/expand animation to comment tile. by @Livinglist in https://github.com/Livinglist/Hacki/pull/135\n* banner cleanup. by @Livinglist in https://github.com/Livinglist/Hacki/pull/136\n* fix err msg. by @Livinglist in https://github.com/Livinglist/Hacki/pull/137\n* bump flutter to 3.7.3 by @Livinglist in https://github.com/Livinglist/Hacki/pull/138\n* update GitHub action. by @Livinglist in https://github.com/Livinglist/Hacki/pull/139\n* update Fastfile. by @Livinglist in https://github.com/Livinglist/Hacki/pull/140\n* update commit_check.yml by @Livinglist in https://github.com/Livinglist/Hacki/pull/141\n\n\n**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v1.0.8...v1.0.9"
+  },
+  {
+    "tag": "v1.0.10",
+    "publishedAt": "2023-02-10T22:38:24Z",
+    "notes": "## What's Changed\n* fix expand animation. by @Livinglist in https://github.com/Livinglist/Hacki/pull/142\n\n\n**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v1.0.9...v1.0.10"
+  },
+  {
+    "tag": "v1.0.11",
+    "publishedAt": "2023-02-11T12:32:50Z",
+    "notes": "## What's Changed\n* cleanup. by @Livinglist in https://github.com/Livinglist/Hacki/pull/143\n* fix offline mode. by @Livinglist in https://github.com/Livinglist/Hacki/pull/145\n* update comment tile. by @Livinglist in https://github.com/Livinglist/Hacki/pull/146\n* fix time machine. by @Livinglist in https://github.com/Livinglist/Hacki/pull/148\n\n\n**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v1.0.10...v1.0.11"
+  },
+  {
+    "tag": "v1.0.12",
+    "publishedAt": "2023-02-13T04:45:12Z",
+    "notes": "## What's Changed\n* improve onboarding experience.\n\n\n**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v1.0.11...v1.0.12"
+  },
+  {
+    "tag": "v1.1.0",
+    "publishedAt": "2023-02-23T00:37:30Z",
+    "notes": "- access to Wikipedia and Wiktionary from text selection toolbar.\n- quotes and emphasis rendering.\n- font customization.\n\n**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v1.0.12...v1.1.0"
+  },
+  {
+    "tag": "v1.1.1",
+    "publishedAt": "2023-02-23T09:23:15Z",
+    "notes": "- bump flutter version.\n- fix broken lazy loading.\n\n**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v1.1.0...v1.1.1"
+  },
+  {
+    "tag": "v1.2.0",
+    "publishedAt": "2023-02-24T20:05:50Z",
+    "notes": "## What's Changed\n* fix push notification. by @Livinglist in https://github.com/Livinglist/Hacki/pull/161\n* improve search experience. by @Livinglist in https://github.com/Livinglist/Hacki/pull/164\n\n\n**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v1.1.1...v1.2.0"
+  },
+  {
+    "tag": "v1.2.1",
+    "publishedAt": "2023-02-26T22:53:49Z",
+    "notes": "## What's Changed\n* add favorite to action menu. by @Livinglist in https://github.com/Livinglist/Hacki/pull/167\n* bugfixes. by @Livinglist in https://github.com/Livinglist/Hacki/pull/169\n\n\n**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v1.2.0...v1.2.1"
+  },
+  {
+    "tag": "v1.2.2",
+    "publishedAt": "2023-02-26T23:30:20Z",
+    "notes": "## What's Changed\n* bugfixes. by @Livinglist in https://github.com/Livinglist/Hacki/pull/170\n\n\n**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v1.2.1...v1.2.2"
+  },
+  {
+    "tag": "v1.2.3",
+    "publishedAt": "2023-02-27T07:26:01Z",
+    "notes": "## What's Changed\n* fix link button. by @Livinglist in https://github.com/Livinglist/Hacki/pull/171\n\n\n**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v1.2.2...v1.2.3"
+  },
+  {
+    "tag": "v1.2.4",
+    "publishedAt": "2023-02-27T23:32:51Z",
+    "notes": "## What's Changed\n* add link to privacy policy. by @Livinglist in https://github.com/Livinglist/Hacki/pull/173\n\n**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v1.2.3...v1.2.4"
+  },
+  {
+    "tag": "v1.2.5",
+    "publishedAt": "2023-02-28T01:27:41Z",
+    "notes": "## What's Changed\n* update story tile. by @Livinglist in https://github.com/Livinglist/Hacki/pull/175\n\n\n**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v1.2.4...v1.2.5"
+  },
+  {
+    "tag": "v1.3.0",
+    "publishedAt": "2023-03-01T00:11:56Z",
+    "notes": "## What's Changed\n* allow exporting favorites to clipboard. by @Livinglist in https://github.com/Livinglist/Hacki/pull/177\n* remove extra bottom padding of modal sheet on Android. by @Livinglist in https://github.com/Livinglist/Hacki/pull/178\n\n\n**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v1.2.5...v1.3.0"
+  },
+  {
+    "tag": "v1.3.1",
+    "publishedAt": "2023-03-01T21:14:30Z",
+    "notes": "## What's Changed\n* bugfixes. by @Livinglist in https://github.com/Livinglist/Hacki/pull/181\n\n\n**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v1.3.0...v1.3.1"
+  },
+  {
+    "tag": "v1.3.2",
+    "publishedAt": "2023-03-02T08:41:32Z",
+    "notes": "## What's Changed\n* bump flutter version. by @Livinglist in https://github.com/Livinglist/Hacki/pull/182\n\n\n**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v1.3.1...v1.3.2"
+  },
+  {
+    "tag": "v1.3.3",
+    "publishedAt": "2023-03-03T06:11:33Z",
+    "notes": "- Improved story tile.\n- Improved semantics for a11y."
+  },
+  {
+    "tag": "v1.3.4",
+    "publishedAt": "2023-03-27T03:04:54Z",
+    "notes": "## What's Changed\n* fix comment tile and bottom navigation bar. by @Livinglist in https://github.com/Livinglist/Hacki/pull/187\n\n\n**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v1.3.3...v1.3.4"
+  },
+  {
+    "tag": "v1.4.0",
+    "publishedAt": "2023-04-01T15:51:44Z",
+    "notes": "## What's Changed\n* add keyword filter. by @Livinglist in https://github.com/Livinglist/Hacki/pull/189\n* update bottom sheet. by @Livinglist in https://github.com/Livinglist/Hacki/pull/190\n\n\n**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v1.3.4...v1.4.0"
+  },
+  {
+    "tag": "v1.4.1",
+    "publishedAt": "2023-04-01T17:30:51Z",
+    "notes": "## What's Changed\n* fix auth for user with no activity. by @Livinglist in https://github.com/Livinglist/Hacki/pull/191\n\n\n**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v1.4.0...v1.4.1"
+  },
+  {
+    "tag": "v1.4.2",
+    "publishedAt": "2023-04-06T20:20:12Z",
+    "notes": "## What's Changed\n* update tap target of story tile. by @Livinglist in https://github.com/Livinglist/Hacki/pull/194\n\n**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v1.4.1...v1.4.2"
+  },
+  {
+    "tag": "v1.4.3",
+    "publishedAt": "2023-04-10T02:47:50Z",
+    "notes": "## What's Changed\n* fix status bar for android. by @Livinglist in https://github.com/Livinglist/Hacki/pull/200\n\n\n**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v1.4.2...v1.4.3"
+  },
+  {
+    "tag": "v1.5.0",
+    "publishedAt": "2023-04-12T04:46:30Z",
+    "notes": "- navigation shorts."
+  },
+  {
+    "tag": "v1.5.1",
+    "publishedAt": "2023-04-17T06:41:02Z",
+    "notes": "## What's Changed\n* bump Flutter version and add `Noto Serif` font. by @Livinglist in https://github.com/Livinglist/Hacki/pull/210\n* fix onboarding flow. by @Livinglist in https://github.com/Livinglist/Hacki/pull/211\n* add `View root` button. by @Livinglist in https://github.com/Livinglist/Hacki/pull/212\n\n\n**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v1.5.0...v1.5.1"
+  },
+  {
+    "tag": "v1.6.0",
+    "publishedAt": "2023-05-20T04:07:06Z",
+    "notes": "- bump Flutter version to 3.10.1\n\n\n**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v1.5.1...v1.6.0"
+  },
+  {
+    "tag": "v1.7.0",
+    "publishedAt": "2023-05-27T06:01:41Z",
+    "notes": "- improve date range picker in search screen. (suggested by @LazyGeniusMan)\n- add date range quick actions in search screen. (suggested by @LazyGeniusMan)\n- add monochrome icons for Android 13. (suggested by @bblacher)\n\n\n**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v1.6.0...v1.7.0"
+  },
+  {
+    "tag": "v1.7.1",
+    "publishedAt": "2023-06-05T05:08:19Z",
+    "notes": "## What's Changed\n\n- fixed occasional over scrolling after collapsing a comment.\n- fixed inconsistent color on status bar.\n\n**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v1.7.0...v1.7.1"
+  },
+  {
+    "tag": "v1.7.2",
+    "publishedAt": "2023-06-06T02:08:09Z",
+    "notes": "## What's Changed\n\n- option to disable auto-scroll.\n- small UI changes to search screen.\n\n**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v1.7.1...v1.7.2"
+  },
+  {
+    "tag": "v1.7.3",
+    "publishedAt": "2023-06-06T04:50:21Z",
+    "notes": "## What's Changed\n\n- fix capitalization.\n\n**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v1.7.2...v1.7.3"
+  },
+  {
+    "tag": "v1.7.4",
+    "publishedAt": "2023-06-07T05:09:18Z",
+    "notes": "## What's Changed\n\n- make slide panel less sensitive to gestures while thread is being scrolled.\n\n**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v1.7.3...v1.7.4"
+  },
+  {
+    "tag": "v1.8.0",
+    "publishedAt": "2023-06-23T02:07:59Z",
+    "notes": "## What's Changed\n- add ability to import favorites using QR code.\n\n**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v1.7.4...v1.8.0"
+  },
+  {
+    "tag": "v1.8.1",
+    "publishedAt": "2023-07-11T05:55:07Z",
+    "notes": "## What's Changed\n- fix text scaling.\n- fix url parsing.\n\n\n**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v1.8.0...v1.8.1"
+  },
+  {
+    "tag": "v1.8.2",
+    "publishedAt": "2023-07-20T18:43:04Z",
+    "notes": "## What's Changed\n\n- improve shortcut buttons.\n\n**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v1.8.1...v1.8.2"
+  },
+  {
+    "tag": "v1.8.3",
+    "publishedAt": "2023-08-22T14:23:25Z",
+    "notes": "## What's Changed\n- bump flutter version.\n\n**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v1.8.2...v1.8.3"
+  },
+  {
+    "tag": "v1.8.4",
+    "publishedAt": "2023-09-08T18:46:00Z",
+    "notes": "## What's Changed\n\n- fix reply box in full screen. \n- fix crashing on iOS.\n\n**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v1.8.3...v1.8.4"
+  },
+  {
+    "tag": "v1.9.0",
+    "publishedAt": "2023-09-12T04:31:17Z",
+    "notes": "## What's Changed\n- add ability to mark stories as read once scrolling past.\n- add ability to remove favorites by swiping.\n\n**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v1.8.4...v1.9.0"
+  },
+  {
+    "tag": "v1.9.1",
+    "publishedAt": "2023-09-18T01:09:30Z",
+    "notes": "## What's Changed\n- bump flutter version.\n\n**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v1.9.0...v1.9.1"
+  },
+  {
+    "tag": "v1.9.2",
+    "publishedAt": "2023-09-19T07:33:03Z",
+    "notes": "## What's Changed\n\n- slightly optimize homepage performance. \n- fix the bug where draft is deleted without confirmation.\n\n**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v1.9.1...v1.9.2"
+  },
+  {
+    "tag": "v1.9.3",
+    "publishedAt": "2023-09-30T09:16:39Z",
+    "notes": "## What's Changed\n- add ability to render code snippets.\n\n\n**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v1.9.2...v1.9.3"
+  },
+  {
+    "tag": "v2.0.0",
+    "publishedAt": "2023-10-22T04:54:12Z",
+    "notes": "## What's Changed\n\n- add ability to customize app's accent color.\n- add ability to customize text scale factor.\n- add ability to launch URLs in Custom Tabs on Android.\n\n\n**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v1.9.3...v2.0.0"
+  },
+  {
+    "tag": "v2.0.1",
+    "publishedAt": "2023-10-23T04:15:31Z",
+    "notes": "## What's Changed\n\n- small UI fixes.\n\n**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v2.0.0...v2.0.1"
+  },
+  {
+    "tag": "v2.1.0",
+    "publishedAt": "2023-11-03T02:36:07Z",
+    "notes": "## What's Changed\n\n- add ability to use Material 3 (experimental).\n- add ability to search in thread.\n- minor UI fixes and improvements.\n\n**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v2.0.1...v2.1.0"
+  },
+  {
+    "tag": "v2.2.0",
+    "publishedAt": "2023-11-03T05:14:23Z",
+    "notes": "## What's Changed\n\n- add ability to use pagination in home page.\n\n\n**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v2.1.0...v2.2.0"
+  },
+  {
+    "tag": "v2.3.0",
+    "publishedAt": "2023-11-07T04:03:10Z",
+    "notes": "## What's Changed\n\n- improvements on HN and in-thread search UX.\n- revert removal of dark mode with gray background.\n- response indicator.\n\n\n**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v2.2.0...v2.3.0"
+  },
+  {
+    "tag": "v2.3.1",
+    "publishedAt": "2023-11-07T07:36:40Z",
+    "notes": "## What's Changed\n\n- fix manual pagination button. \n\n**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v2.3.0...v2.3.1"
+  },
+  {
+    "tag": "v2.4.0",
+    "publishedAt": "2023-11-15T08:48:06Z",
+    "notes": "## What's Changed\n\n- New comment indicator.\n- Ability to mark stories as read from home page.\n- Text rendering improvements.\n- Performance improvements.\n\n\n**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v2.3.1...v2.4.0"
+  },
+  {
+    "tag": "v2.4.1",
+    "publishedAt": "2023-11-15T19:33:51Z",
+    "notes": "## What's Changed\n\n- fix new comment indicator.\n\n**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v2.4.0...v2.4.1"
+  },
+  {
+    "tag": "v2.4.2",
+    "publishedAt": "2023-11-26T01:07:16Z",
+    "notes": "## What's Changed\n- fix story tile description fallback.\n\n**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v2.4.1...v2.4.2"
+  },
+  {
+    "tag": "v2.5.0",
+    "publishedAt": "2023-12-03T09:46:10Z",
+    "notes": "## What's Changed\n\n- Roboto Slab as default font.\n- Material 3 design.\n- New story tile layout.\n- Ability to sync favorites from your Hacker News account.\n- Support for predictive back gesture.\n\n**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v2.4.2...v2.5.0"
+  },
+  {
+    "tag": "v2.6.0",
+    "publishedAt": "2023-12-09T18:41:08Z",
+    "notes": "## What's Changed\n\n• Return of true dark mode.\n• Performance improvements.\n• UI improvements.\n\n**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v2.5.0...v2.6.0"
+  },
+  {
+    "tag": "v2.6.1",
+    "publishedAt": "2023-12-12T05:04:23Z",
+    "notes": "## What's Changed\n\n- fetch comments from HN web more gracefully while on wifi.\n\n**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v2.6.0...v2.6.1"
+  },
+  {
+    "tag": "v2.6.2",
+    "publishedAt": "2024-01-03T22:42:51Z",
+    "notes": "## What's Changed\n* fix comments repo. by @Livinglist in https://github.com/Livinglist/Hacki/pull/364\n\n\n**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v2.6.1...v2.6.2"
+  },
+  {
+    "tag": "v2.7.0",
+    "publishedAt": "2024-02-19T06:05:35Z",
+    "notes": "## What's Changed\n- date time display customization.\n\n\n**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v2.6.2...v2.7.0"
+  },
+  {
+    "tag": "v2.7.1",
+    "publishedAt": "2024-02-21T07:19:22Z",
+    "notes": "## What's Changed\n\n- tiny fix.\n\n\n**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v2.7.0...v2.7.1"
+  },
+  {
+    "tag": "v2.7.2",
+    "publishedAt": "2024-03-24T08:43:13Z",
+    "notes": "## What's Changed\n\n- new font.\n- bump Flutter version to 3.19.4\n\n**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v2.7.1...v2.7.2"
+  },
+  {
+    "tag": "v2.7.3",
+    "publishedAt": "2024-05-22T07:56:57Z",
+    "notes": "## What's Changed\n\n* fix comment text parsing.\n\n**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v2.7.2...v2.7.3"
+  },
+  {
+    "tag": "v2.8.0",
+    "publishedAt": "2024-06-05T04:03:12Z",
+    "notes": "## What's Changed\n\n- UX improvements.\n- Favicon in story tile.\n\n**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v2.7.3...v2.8.0"
+  },
+  {
+    "tag": "v2.8.1",
+    "publishedAt": "2024-06-09T04:05:05Z",
+    "notes": "## What's Changed\n\n- Bug fixes.\n- Bump Flutter to 3.22.2.\n\n**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v2.8.0...v2.8.1"
+  },
+  {
+    "tag": "v2.8.2",
+    "publishedAt": "2024-07-30T06:31:10Z",
+    "notes": "## What's Changed\n* Bump flutter version to 3.22.3. \n* Auto scroll improvements. \n* Fix splash screen.\n* Fix download progress bar. \n\n**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v2.8.1...v2.8.2"
+  },
+  {
+    "tag": "v2.9.0",
+    "publishedAt": "2024-08-22T00:12:53Z",
+    "notes": "## What's Changed\n\n- Added a selector on settings page to select the data source for stories.\n- Improved offline reading experience.\n- Fixed download progress indicator.\n- Fixed the issue where home page content keeps getting refreshed every time the orientation changes.\n\n**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v2.8.2...v2.9.0"
+  },
+  {
+    "tag": "v2.9.1",
+    "publishedAt": "2024-09-05T09:35:25Z",
+    "notes": "## What's Changed\n\n- Resizable submission panel in tablet mode.\n\n\n**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v2.9.0...v2.9.1"
+  },
+  {
+    "tag": "v2.9.2",
+    "publishedAt": "2024-09-20T07:03:41Z",
+    "notes": "## What's Changed\n\n- Bumped Flutter version to 3.24.3.\n- Fixed tablet mode.\n\n**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v2.9.1...v2.9.2"
+  },
+  {
+    "tag": "v2.9.3",
+    "publishedAt": "2024-09-21T07:26:28Z",
+    "notes": "## What's Changed\n\n- Fixed conflicting gestures.\n\n\n**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v2.9.2...v2.9.3"
+  },
+  {
+    "tag": "v2.9.4",
+    "publishedAt": "2024-09-26T05:34:35Z",
+    "notes": "## What's Changed\n\n- Fixed an issue in comment cache which caused missing comments in sub-thread screen.\n- Added separate screens for favorite stories and comments.\n\n**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v2.9.3...v2.9.4"
+  },
+  {
+    "tag": "v2.9.5",
+    "publishedAt": "2024-10-24T01:07:19Z",
+    "notes": "## What's Changed\n\n* Fixed comment parser. \n\n**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v2.9.4...v2.9.5"
+  },
+  {
+    "tag": "v2.9.7",
+    "publishedAt": "2024-11-20T22:41:12Z",
+    "notes": "## What's Changed\n\n* Fixed web parser. \n\n**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v2.9.4...v2.9.5"
+  },
+  {
+    "tag": "v2.11.0",
+    "publishedAt": "2025-06-30T01:54:18Z",
+    "notes": "## What's Changed\n• Improved offline experience: you can now choose how many stories you want to download.\n• Improved back gesture.\n• Divider between story tiles.\n\n**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v2.9.7...v2.11.0"
+  },
+  {
+    "tag": "v3.0.0",
+    "publishedAt": "2026-03-06T05:46:53Z",
+    "notes": "• Upgraded to Flutter 3.41.4\n• Improved offline experience.\n• Improved Split View on tablet.\n• Improved post sharing experience.\n• Fixed favorites sync.\n• Hacker News theme.\n\n**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v2.11.0...v3.0.0"
+  },
+  {
+    "tag": "v3.1.0",
+    "publishedAt": "2026-03-08T09:34:24Z",
+    "notes": "## What's Changed\n\n* Added an option in settings to display index on story tile.\n* Added an option in settings to hide story instead of marking it gray.\n* Fixed comment tile on share screen.\n\n\n**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v3.0.0...v3.1.0"
+  },
+  {
+    "tag": "v3.1.1",
+    "publishedAt": "2026-03-08T23:41:04Z",
+    "notes": "## What's Changed\n\n* Added an option to save image on share screen.\n* Added an option to disable text scaling on share screen.\n\n**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v3.1.0...v3.1.1"
+  },
+  {
+    "tag": "v3.1.2",
+    "publishedAt": "2026-03-10T05:34:06Z",
+    "notes": "## What's Changed\n* Fixed labels.\n\n**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v3.1.1...v3.1.2"
+  },
+  {
+    "tag": "v3.2.0",
+    "publishedAt": "2026-03-12T01:41:32Z",
+    "notes": "## What's Changed\n\n* Added last download date on settings screen.\n* Added import from files options for favorites import. (by @ZacBozer in https://github.com/Livinglist/Hacki/pull/560)\n* Improved comments fetching by automatically falling back to API when web scraping fails.\n* Improved in-thread search results with highlighted matching texts.\n\n**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v3.1.2...v3.2.0"
+  },
+  {
+    "tag": "v3.3.0",
+    "publishedAt": "2026-03-17T08:24:21Z",
+    "notes": "## What's New\n- Improved story tile preview with a better scraper\n- Added option to disable floating buttons on the thread screen\n- Added \"Search Hacker News\" shortcut to the context menu\n- Updated colors across onboarding and thread screens\n- Graceful handling of rate limit errors from HN\n\n## Fixes\n- Fixed error reporting in the HN web repository\n- Fixed comment text parsing\n\n## Under the Hood\n- Theming refactor\n- Bumped JVM and Java versions for Android\n- Added GitHub Action for building Android APKs\n- Improved parser checker action\n\n\n**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v3.2.0...v3.3.0"
+  },
+  {
+    "tag": "v3.4.0",
+    "publishedAt": "2026-03-23T07:09:28Z",
+    "notes": "## What's New\n\n- Added preview image alignment setting\n- Added option to filter for new comments in thread search\n- Improved download progress bar\n- Improved collapsed state of comment tile\n- Highlighted target comment after tapping it from search results\n- Persisted collapse state for comments\n\n## Fixes\n\n- Increased pixel ratio of shared screenshots\n- Disabled `barrierDismissible` for download completion dialog\n- Fixed in-thread search text reset button\n- Fixed jerky animation of skip buttons\n- Fixed tap on status bar to scroll to top\n- Fixed in-thread search result navigation\n- Fixed search screen overflow\n- Fixed comment list view auto-scroll behavior\n- Fixed auto-scroll on search target tap\n- Fixed collapsed comment tile when comment is flagged or deleted\n- Fixed comment order update while loading is in progress\n- Increased hit test area of URLs in comment text\n- Shrunk comment JSON before storing it in local DB\n\n**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v3.3.0...v3.4.0"
+  },
+  {
+    "tag": "v3.4.1",
+    "publishedAt": "2026-03-24T02:44:49Z",
+    "notes": "## Fixed\n\n- Fixed lost collapse state when user quits the app on thread screen\n- Fixed comment seeking animation for in-thread search\n\n**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v3.4.0...v3.4.1"
+  },
+  {
+    "tag": "v3.4.2",
+    "publishedAt": "2026-03-24T07:16:01Z",
+    "notes": "## Fixed\n\n- Fallback for web fetching failure\n- Fixed exit button color on offline banner\n- Removed duplicate highlight animation\n\n**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v3.4.1...v3.4.2"
+  },
+  {
+    "tag": "v3.4.3",
+    "publishedAt": "2026-03-25T00:03:59Z",
+    "notes": "## Fixed\n\n- Missing comments in sub-thread due to corrupt collapse state\n- Release comment lock on tap\n\n**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v3.4.2...v3.4.3"
+  },
+  {
+    "tag": "v3.4.4",
+    "publishedAt": "2026-03-25T07:00:04Z",
+    "notes": "## Fixed\n* Fixed new state being wrongly erased when changing comments order.\n* Fixed lost collapse state on sub-thread screen.\n* Disabled auto focus on in-thread search field if user entered from completion snack bar.\n* Removed `no new comments` snack bar. (I think it's rather noisy)\n\n\n**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v3.4.3...v3.4.4"
+  },
+  {
+    "tag": "v3.4.5",
+    "publishedAt": "2026-03-26T00:35:56Z",
+    "notes": "## Added\n\n- Option to disable preview text on collapsed comment tile\n- Option to disable highlighted new comments (new comments snack bar will still be displayed)\n- Ability to restore default settings (excluding accent color and light/dark mode settings)\n\n## Fixed\n\n- Disabled last visit reminder when there is no internet connection\n- Disabled collapse state caching for comment threads. (Need to think through this more, right now only story threads will have their comments collapse state cached)\n- Fixed comments being incorrectly marked as collapsed or hidden\n- Removed comments refresh guard which prevents user to see latest comments\n- Increased cache size of collapse state to 100_000 entries\n\n**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v3.4.4...v3.4.5"
+  },
+  {
+    "tag": "v3.4.7",
+    "publishedAt": "2026-03-27T16:36:19Z",
+    "notes": "## Fixed\n\n- Fixed new comments being erased after comments order change\n- Fixed inconsistent color on tips\n- Changed caching strategy for comments so that rate limit error happens less often\n\n\n**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v3.4.5...v3.4.7"
+  },
+  {
+    "tag": "v3.5.0",
+    "publishedAt": "2026-03-30T10:18:01Z",
+    "notes": "## Added\n\n- Updated thread appearance with multi-color indent lines\n- Improved Time Machine for ancestors lookup\n- Improved feature discovery\n\n## Fixed\n\n- Tab customization settings\n\n\n**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v3.4.7...v3.5.0"
+  },
+  {
+    "tag": "v3.5.1",
+    "publishedAt": "2026-03-31T00:50:11Z",
+    "notes": "## Fixed\n\n- Fixed missing indent line on thread screen when entered from submission or favorites screen\n- Fixed scrolling physics of thread screen on iOS\n- Fixed occasional stale or missing comments after refresh on thread screen\n- Increased max stale duration in cache interceptor for comments from one minute to two minutes to lower chances of being rate limited by HN (lemme know if you have better idea for a more graceful way of comments fetching)\n\n\n**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v3.5.0...v3.5.1"
+  },
+  {
+    "tag": "v3.6.0",
+    "publishedAt": "2026-04-02T05:59:13Z",
+    "notes": "## Added\n\n- Added points and number of comments filters to search screen\n- Added more usage tips\n- Added a button on the thread screen for quick access to settings screen\n- Improved thread list scrolling performance\n- Improved thread appearance\n\n## Fixed\n- Fixed duplicate search request due to incorrect equality check\n- Fixed story tile UI for hidden stories\n- Fixed login snack bar not being dismissed automatically\n- Fixed inconsistent background color of modal sheets\n- Fixed download progress indicator blocking active snack bars\n\n**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v3.5.1...v3.6.0"
+  },
+  {
+    "tag": "v3.6.1",
+    "publishedAt": "2026-04-05T05:16:12Z",
+    "notes": "## Fixed\n\n- Fixed the issue where certain scroll views ignored the status bar tap gesture for scrolling to top on iOS\n- Fixed stack view overflowing on thread screen\n- Fixed feature discovery on thread screen\n\n\n\n**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v3.6.0...v3.6.1"
+  },
+  {
+    "tag": "v3.6.2",
+    "publishedAt": "2026-04-06T01:29:13Z",
+    "notes": "## Fixed\n\n- Fixed janky indent line collapse animation\n- Increased right side padding of compact story tile\n- Lowered iOS minimal requirement from 26 to 18.6\n\n**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v3.6.1...v3.6.2"
+  },
+  {
+    "tag": "v3.6.3",
+    "publishedAt": "2026-04-07T04:52:08Z",
+    "notes": "## Added\n\n- Added `View in Browser` button to swipe right menu\n\n**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v3.6.2...v3.6.3"
+  },
+  {
+    "tag": "v3.6.4",
+    "publishedAt": "2026-04-25T07:35:50Z",
+    "notes": "## Fixed\n\n- Delayed collapse cache initialization for smoother startup\n\n**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v3.6.3...v3.6.4"
+  },
+  {
+    "tag": "v3.6.5",
+    "publishedAt": "2026-05-01T18:14:35Z",
+    "notes": "## Fixed\n\n- Read story IDs caching\n\n**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v3.6.4...v3.6.5"
+  },
+  {
+    "tag": "v3.6.7",
+    "publishedAt": "2026-07-30T07:40:19Z",
+    "notes": "## Fixed\n\n- Fixed irresponsive search field when query is empty\n- Fixed unexpected sound when opening certain stories\n\n**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v3.6.5...v3.6.7"
+  },
+  {
+    "tag": "v3.7.0",
+    "publishedAt": "2026-08-23T23:19:58Z",
+    "notes": "## Added\n\n- Added Material You dynamic colors on Android (contributed by @eames-palmer)\n- Added the ability to tap a story tile’s favicon to open its URL\n- Added the ability to tap a comment in Time Machine to jump directly to it in the thread\n\n## Fixed\n\n- Fixed new replies notifications\n- Fixed janky auto-scroll animation on the thread screen\n- Fixed quote button missing on the reply sheet\n- Fixed deep links, including iOS cold start and back navigation (contributed by @eames-palmer)\n- Fixed highlighted text being dropped in comments\n- Fixed parsing of embedded URLs in comments\n- Improved handling of HN rate limits and countdown banner dismissal\n\n**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v3.6.7...v3.7.0"
+  },
+  {
+    "tag": "v3.7.1",
+    "publishedAt": "2026-08-29T03:24:57Z",
+    "notes": "## Fixed\n\n- Fixed unresponsive ancestor comments sheet\n- Fixed QR code favorites export\n- Improved image preview on story tile\n\n**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v3.7.0...v3.7.1"
+  },
+  {
+    "tag": "v3.8.0",
+    "publishedAt": "2026-09-02T11:18:21Z",
+    "notes": "## Added\n* Ability to drag thread navigation buttons to place them anywhere on the screen\n* Ability to swipe to vote or open the Time Machine sheet\n* Ability to share pins\n* Option to skip collapsed comments when using thread navigation buttons\n* Separate screen for pins\n## Improved\n* Optimized URL preview parsing\n\n**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v3.7.1...v3.8.0"
+  },
+  {
+    "tag": "v3.8.1",
+    "publishedAt": "2026-09-03T08:35:05Z",
+    "notes": "## Fixed\n\n- Reset thread navigation button positions when disabled\n- Adjust dismissal thresholds for search and ancestor comment sheets\n\n**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v3.8.0...v3.8.1"
+  },
+  {
+    "tag": "v3.8.2",
+    "publishedAt": "2026-10-11T00:19:28Z",
+    "notes": "## Changed\n\n- Bump Flutter version to 3.47.7\n\n**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v3.8.1...v3.8.2"
+  }
+]
