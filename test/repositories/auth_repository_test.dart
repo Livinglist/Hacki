@@ -284,6 +284,7 @@ void main() {
   });
 
   group('flag', () {
+    const String host = 'https://news.ycombinator.com';
     const String flag =
         '<a href="flag?id=42&amp;auth=token&amp;goto=item%3Fid%3D42">flag</a>';
     const String unflag =
@@ -296,7 +297,6 @@ void main() {
     });
 
     test('uses the token for this item and checks the result', () async {
-      const String host = 'https://news.ycombinator.com';
       adapter.itemPages.addAll(<String>['$other$flag', unflag]);
 
       expect(await repository.flag(id: 42), isTrue);
@@ -324,6 +324,35 @@ void main() {
 
       expect(await repository.flag(id: 42), isTrue);
       expect(adapter.requests.single.uri.path, '/item');
+    });
+
+    test('unflags the item and checks for its flag link', () async {
+      adapter.itemPages.addAll(<String>['$other$unflag', '$other$flag']);
+
+      expect(await repository.flag(id: 42, unflag: true), isTrue);
+      expect(
+        adapter.requests.map((_Request request) => request.uri.toString()),
+        <String>[
+          '$host/item?id=42',
+          '$host/flag?id=42&auth=token&un=t&goto=item%3Fid%3D42',
+          '$host/item?id=42',
+        ],
+      );
+    });
+
+    test('does not reflag an item already unflagged on Hacker News', () async {
+      adapter.itemPages.add(flag);
+
+      expect(await repository.flag(id: 42, unflag: true), isTrue);
+      expect(adapter.requests.single.uri.path, '/item');
+    });
+
+    test('requires a flag link for this item to confirm removal', () async {
+      for (final String page in <String>[unflag, other]) {
+        adapter.itemPages.addAll(<String>[unflag, page]);
+
+        expect(await repository.flag(id: 42, unflag: true), isFalse);
+      }
     });
 
     test('a redirect without an unflag link is not confirmation', () async {

@@ -49,13 +49,21 @@ void main() {
 
   tearDown(locator.reset);
 
-  Future<void> openFlagDialog(
+  Future<void> tapFlag(
     WidgetTester tester,
     Item item, {
     bool loggedIn = true,
+    bool flagged = false,
   }) async {
     when(() => repository.loggedIn).thenAnswer((_) async => loggedIn);
     when(() => repository.username).thenAnswer((_) async => 'me');
+    final MockPreferenceRepository prefs = MockPreferenceRepository();
+    when(
+      () => prefs.flaggedItemIds('me'),
+    ).thenAnswer((_) async => <int>{if (flagged) item.id});
+    when(
+      () => prefs.updateFlaggedItemIds('me', any()),
+    ).thenAnswer((_) async {});
     final MockHackerNewsRepository hn = MockHackerNewsRepository();
     when(() => hn.fetchUser(id: 'me')).thenAnswer((_) async => null);
     final GoRouter router = GoRouter(
@@ -74,7 +82,7 @@ void main() {
         create: (_) => AuthBloc(
           profileRetries: const Stream<void>.empty(),
           authRepository: repository,
-          preferenceRepository: MockPreferenceRepository(),
+          preferenceRepository: prefs,
           hackerNewsRepository: hn,
           sembastRepository: MockSembastRepository(),
         ),
@@ -91,7 +99,7 @@ void main() {
   ) async {
     final Completer<bool> result = Completer<bool>();
     when(() => repository.flag(id: 42)).thenAnswer((_) => result.future);
-    await openFlagDialog(tester, story);
+    await tapFlag(tester, story);
     expect(find.text('Flag this story posted by alice?'), findsOneWidget);
     await tester.tap(find.text('Yes'));
     await tester.pumpAndSettle();
@@ -103,13 +111,39 @@ void main() {
     expect(find.text('Story flagged!'), findsOneWidget);
   });
 
+  testWidgets('removes a saved comment flag without asking to flag again', (
+    WidgetTester tester,
+  ) async {
+    when(
+      () => repository.flag(id: 21, unflag: true),
+    ).thenAnswer((_) async => true);
+    await tapFlag(tester, comment, flagged: true);
+    expect(find.byType(AlertDialog), findsNothing);
+    expect(find.text('Comment unflagged!'), findsOneWidget);
+    verify(() => repository.flag(id: 21, unflag: true)).called(1);
+  });
+
+  testWidgets('reports an unconfirmed flag removal', (
+    WidgetTester tester,
+  ) async {
+    when(
+      () => repository.flag(id: 42, unflag: true),
+    ).thenAnswer((_) async => false);
+    await tapFlag(tester, story, flagged: true);
+    expect(find.text('Story unflagged!'), findsNothing);
+    expect(
+      find.text('Could not confirm flag removal on Hacker News.'),
+      findsOneWidget,
+    );
+  });
+
   testWidgets('a failed comment request shows an error', (
     WidgetTester tester,
   ) async {
     when(
       () => repository.flag(id: 21),
     ).thenThrow(const SocketException('offline'));
-    await openFlagDialog(tester, comment);
+    await tapFlag(tester, comment);
     expect(find.text('Flag this comment posted by bob?'), findsOneWidget);
     await tester.tap(find.text('Yes'));
     await tester.pumpAndSettle();
@@ -123,7 +157,7 @@ void main() {
   testWidgets('offers to log in instead of submitting a flag', (
     WidgetTester tester,
   ) async {
-    await openFlagDialog(tester, story, loggedIn: false);
+    await tapFlag(tester, story, loggedIn: false);
     expect(find.byType(AlertDialog), findsNothing);
     expect(find.text('Log in'), findsOneWidget);
     verifyNever(() => repository.flag(id: 42));

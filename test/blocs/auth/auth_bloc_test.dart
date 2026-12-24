@@ -6,12 +6,16 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hacki/blocs/blocs.dart';
 import 'package:hacki/config/locator.dart';
 import 'package:hacki/models/models.dart';
+import 'package:hacki/repositories/preference_repository.dart';
 import 'package:logger/logger.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../mocks/mocks.dart';
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
   final MockAuthRepository mockAuthRepository = MockAuthRepository();
   final MockPreferenceRepository mockPreferenceRepository =
       MockPreferenceRepository();
@@ -37,13 +41,21 @@ void main() {
 
   AuthBloc buildBloc({
     Stream<void> profileRetries = const Stream<void>.empty(),
+    PreferenceRepository? preferenceRepository,
   }) => AuthBloc(
     profileRetries: profileRetries,
     authRepository: mockAuthRepository,
-    preferenceRepository: mockPreferenceRepository,
+    preferenceRepository: preferenceRepository ?? mockPreferenceRepository,
     hackerNewsRepository: mockHackerNewsRepository,
     sembastRepository: mockSembastRepository,
   );
+
+  setUp(() {
+    reset(mockPreferenceRepository);
+    when(
+      () => mockPreferenceRepository.flaggedItemIds(any()),
+    ).thenAnswer((_) async => <int>{});
+  });
 
   group('AuthBloc', () {
     setUp(() {
@@ -272,7 +284,6 @@ void main() {
   group('AuthLogout', () {
     setUp(() {
       reset(mockAuthRepository);
-      reset(mockPreferenceRepository);
       reset(mockHackerNewsRepository);
       reset(mockSembastRepository);
       when(
@@ -376,6 +387,149 @@ void main() {
         verify: (AuthBloc bloc) => expect(bloc.state, loggedInState),
       );
     }
+  });
+
+  group('AuthFlag', () {
+    final Story story = Story.fromJson(const <String, dynamic>{'id': 42});
+    final Comment comment = Comment.fromJson(const <String, dynamic>{'id': 21});
+
+    setUp(() {
+      SharedPreferences.setMockInitialValues(<String, Object>{});
+      reset(mockAuthRepository);
+      when(() => mockAuthRepository.loggedIn).thenAnswer((_) async => true);
+      when(() => mockAuthRepository.username).thenAnswer((_) async => id);
+      when(
+        () => mockHackerNewsRepository.fetchUser(id: any(named: 'id')),
+      ).thenAnswer((_) async => null);
+    });
+
+    Future<AuthBloc> restore() async {
+      final AuthBloc bloc = buildBloc(
+        preferenceRepository: PreferenceRepository(),
+      );
+      addTearDown(bloc.close);
+      await bloc.profileReadyStream.first;
+      return bloc;
+    }
+
+    Future<bool> flag(AuthBloc bloc, Item item, {bool unflag = false}) {
+      final Completer<bool> result = Completer<bool>();
+      bloc.add(
+        AuthFlag(
+          item: item,
+          unflag: unflag,
+          onResult: ({required bool success}) => result.complete(success),
+        ),
+      );
+      return result.future;
+    }
+
+    test('restores flags and removes only the unflagged item', () async {
+      when(
+        () => mockAuthRepository.flag(id: any(named: 'id')),
+      ).thenAnswer((_) async => true);
+      when(
+        () => mockAuthRepository.flag(id: story.id, unflag: true),
+      ).thenAnswer((_) async => true);
+      final AuthBloc bloc = await restore();
+      expect(await flag(bloc, story), isTrue);
+      expect(await flag(bloc, comment), isTrue);
+      expect(bloc.state.flaggedItemIds, <int>{story.id, comment.id});
+
+      final AuthBloc restored = await restore();
+      expect(restored.state.flaggedItemIds, <int>{story.id, comment.id});
+      expect(await flag(restored, story, unflag: true), isTrue);
+      expect(restored.state.flaggedItemIds, <int>{comment.id});
+      expect((await restore()).state.flaggedItemIds, <int>{comment.id});
+    });
+
+    test('a dead story can lose a saved flag but cannot be flagged', () async {
+      final Story deadStory = Story.fromJson(const <String, dynamic>{
+        'id': 42,
+        'title': 'A link story',
+        'dead': true,
+      });
+      final BuildableStory item = BuildableStory.fromTitleOnlyStory(
+        deadStory.copyWith(hidden: false),
+      );
+      await PreferenceRepository().updateFlaggedItemIds(id, <int>{item.id});
+      when(
+        () => mockAuthRepository.flag(id: item.id, unflag: true),
+      ).thenAnswer((_) async => true);
+      final AuthBloc bloc = await restore();
+
+      expect(await flag(bloc, item, unflag: true), isTrue);
+      expect(bloc.state.flaggedItemIds, isEmpty);
+      expect((await restore()).state.flaggedItemIds, isEmpty);
+      expect(await flag(bloc, item), isFalse);
+      verifyNever(() => mockAuthRepository.flag(id: item.id));
+    });
+
+    test('a deleted story cannot be unflagged', () async {
+      final Story deleted = Story.fromJson(const <String, dynamic>{
+        'id': 42,
+        'deleted': true,
+      });
+      final BuildableStory item = BuildableStory.fromTitleOnlyStory(
+        deleted.copyWith(hidden: false),
+      );
+      await PreferenceRepository().updateFlaggedItemIds(id, <int>{item.id});
+      final AuthBloc bloc = await restore();
+
+      expect(await flag(bloc, item, unflag: true), isFalse);
+      verifyNever(() => mockAuthRepository.flag(id: item.id, unflag: true));
+      expect(bloc.state.flaggedItemIds, contains(item.id));
+    });
+
+    test('flag changes do not trigger profile reloads', () async {
+      when(
+        () => mockAuthRepository.flag(id: story.id),
+      ).thenAnswer((_) async => true);
+      final AuthBloc bloc = buildBloc(
+        preferenceRepository: PreferenceRepository(),
+      );
+      final Future<List<AuthState>> profiles = bloc.profileReadyStream.toList();
+      await bloc.profileReadyStream.first;
+      expect(await flag(bloc, story), isTrue);
+      await bloc.close();
+      expect(await profiles, hasLength(1));
+    });
+
+    test('clears flags at logout and restores them per account', () async {
+      when(mockAuthRepository.logout).thenAnswer((_) async {});
+      when(mockSembastRepository.deleteCachedComments).thenAnswer((_) async {});
+      when(
+        () => mockAuthRepository.login(username: 'other', password: 'pw'),
+      ).thenAnswer((_) async => true);
+      final PreferenceRepository prefs = PreferenceRepository();
+      await prefs.updateFlaggedItemIds(id, <int>{story.id});
+      await prefs.updateFlaggedItemIds('other', <int>{comment.id});
+      final AuthBloc bloc = await restore();
+      expect(bloc.state.flaggedItemIds, <int>{story.id});
+
+      bloc.add(AuthLogout());
+      expect((await bloc.stream.first).flaggedItemIds, isEmpty);
+      bloc.add(AuthLogin(username: 'other', password: 'pw'));
+      await bloc.stream.firstWhere((AuthState state) => state.isLoggedIn);
+      expect(bloc.state.flaggedItemIds, <int>{comment.id});
+      expect(await prefs.flaggedItemIds(id), <int>{story.id});
+    });
+
+    test('keeps saved flags unchanged when either request fails', () async {
+      when(
+        () => mockAuthRepository.flag(id: story.id),
+      ).thenAnswer((_) async => false);
+      when(
+        () => mockAuthRepository.flag(id: comment.id, unflag: true),
+      ).thenThrow(const SocketException('offline'));
+      await PreferenceRepository().updateFlaggedItemIds(id, <int>{comment.id});
+      final AuthBloc bloc = await restore();
+
+      expect(await flag(bloc, story), isFalse);
+      expect(await flag(bloc, comment, unflag: true), isFalse);
+      expect(bloc.state.flaggedItemIds, <int>{comment.id});
+      expect((await restore()).state.flaggedItemIds, <int>{comment.id});
+    });
   });
 
   group('AuthVouch', () {

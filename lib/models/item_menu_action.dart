@@ -16,7 +16,7 @@ enum ItemMenuAction {
   share(icon: FeatherIcons.share),
   flag(icon: Icons.local_police),
 
-  /// Only offered for dead comments, in place of [flag].
+  /// Offered for dead items, including those with a flag to remove.
   vouch(icon: Icons.verified_user_outlined),
   block(icon: Icons.visibility_off),
   viewInSeparateThread(icon: Icons.list),

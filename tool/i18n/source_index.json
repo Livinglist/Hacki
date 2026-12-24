@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "revision": "09d48871756cfdc62f8f0899453ab4586b3eac0d",
+  "revision": "80ee8422e773a1ac1f5429faec6a43861e477422",
   "files": {
     "lib/config/constants.dart": [
       "Added to Pins.",
@@ -49,7 +49,9 @@
       "Block this user?",
       "Cancel",
       "Comment flagged!",
+      "Comment unflagged!",
       "Comment vouched!",
+      "Could not confirm flag removal on Hacker News.",
       "Could not confirm the flag on Hacker News.",
       "Do you want to block {author} and hide comments posted by this user?",
       "Do you want to unblock {author} and display comments posted by this user?",
@@ -63,6 +65,7 @@
       "Removed from favorites.",
       "Share as image",
       "Story flagged!",
+      "Story unflagged!",
       "Unblock this user?",
       "User blocked!",
       "User unblocked!",
@@ -394,6 +397,7 @@
       "Share",
       "Unblock",
       "Unfavorite",
+      "Unflag",
       "Upvote",
       "Upvoted",
       "View in browser",
