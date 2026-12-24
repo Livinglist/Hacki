@@ -141,10 +141,55 @@ void main() {
             count,
           );
           preferences.update(TabOrderPreference.fromTabs(tabs));
-          expect((await loadCubit()).state.tabs, tabs);
+          final PreferenceState restored = (await loadCubit()).state;
+          expect(restored.tabs, tabs);
+          expect(
+            restored.availableTabs,
+            StoryType.values.where((StoryType tab) => !tabs.contains(tab)),
+          );
         }
       },
     );
+
+    test(
+      'saves the available order independently and resets both lists',
+      () async {
+        final PreferenceCubit preferences = await loadCubit();
+        final List<StoryType> initial = preferences.state.availableTabs;
+        preferences.update(
+          TabOrderPreference.fromTabs(
+            preferences.state.tabs,
+            availableTabs: initial.reversed,
+          ),
+        );
+        final PreferenceCubit restored = await loadCubit();
+        expect(restored.state.tabs, StoryType.defaultTabs);
+        expect(restored.state.availableTabs, initial.reversed);
+
+        restored.restoreDefaultSettings();
+        final PreferenceState reset = (await loadCubit()).state;
+        expect(reset.tabs, StoryType.defaultTabs);
+        expect(reset.availableTabs, initial);
+      },
+    );
+
+    test('keeps each known tab once and appends missing feeds', () async {
+      SharedPreferences.setMockInitialValues(<String, Object>{
+        'tabNames': 'pool,ask|classic,ask,unknown,classic,show',
+      });
+      final PreferenceState restored = (await loadCubit()).state;
+      expect(restored.tabs, <StoryType>[StoryType.pool, StoryType.ask]);
+      expect(restored.availableTabs.take(4), <StoryType>[
+        StoryType.classic,
+        StoryType.show,
+        StoryType.top,
+        StoryType.best,
+      ]);
+      expect(<StoryType>[
+        ...restored.tabs,
+        ...restored.availableTabs,
+      ], unorderedEquals(StoryType.values));
+    });
 
     test(
       'keeps saved tabs in order and replaces removed lists with defaults',

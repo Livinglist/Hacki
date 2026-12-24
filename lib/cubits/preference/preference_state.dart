@@ -167,6 +167,9 @@ class PreferenceState extends Equatable {
   List<StoryType> get tabs =>
       preferences.singleWhereType<TabOrderPreference>().tabs;
 
+  List<StoryType> get availableTabs =>
+      preferences.singleWhereType<TabOrderPreference>().availableTabs;
+
   StoryMarkingMode get storyMarkingMode => StoryMarkingMode.values.elementAt(
     preferences.singleWhereType<StoryMarkingModePreference>().val,
   );
