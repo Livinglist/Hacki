@@ -10,7 +10,7 @@ public class StoryRepository {
     
     // MARK: - Story related.
     
-    public func fetchAllStories(from storyType: StoryType, onStoryFetched: @escaping (Story) -> Void) async -> Void {
+    func fetchAllStories(from storyType: StoryType, onStoryFetched: @escaping (Story) -> Void) async -> Void {
         let storyIds = await fetchStoryIds(from: storyType)
         for id in storyIds {
             let story = await self.fetchStory(id)
@@ -20,25 +20,17 @@ public class StoryRepository {
         }
     }
     
-    public func fetchStoryIds(from storyType: StoryType) async -> [Int] {
-        let response =  await AF.request("\(self.baseUrl)\(storyType.rawValue)stories.json").serializingString().response
-        guard response.data != nil else { return [Int]() }
-        let storyIds = try? JSONDecoder().decode([Int].self, from: response.data!)
-        return storyIds ?? [Int]()
-    }
-    
-    public func fetchStoryIds(from storyType: String) async -> [Int] {
+    func fetchStoryIds(from type: StoryType) async -> [Int] {
         let response = await AF.request(
-            "\(baseUrl)\(storyType)stories.json",
+            type.url,
             requestModifier: { $0.timeoutInterval = 5 }
-        ).serializingString().response
-        guard response.data != nil else { return [Int]() }
-        let storyIds = try? JSONDecoder().decode([Int].self, from: response.data!)
-        return storyIds ?? [Int]()
+        ).validate().serializingData().response
+        guard let data = response.value else { return [] }
+        return (try? type.storyIDs(from: data)) ?? []
     }
-    
-    func fetchStories(from source: String, limit: Int) async -> [Story] {
-        let ids = await fetchStoryIds(from: source)
+
+    func fetchStories(from type: StoryType, limit: Int) async -> [Story] {
+        let ids = await fetchStoryIds(from: type)
         var stories: [Story] = []
         // Allow one more batch for missing or deleted items without scanning the entire feed.
         for offset in [0, limit] {

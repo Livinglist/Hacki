@@ -29,7 +29,7 @@ A [Hacker News](https://news.ycombinator.com/) client built with Flutter.
 - [x] [In-app notification for new replies](#login-reply-notification-favorites-sync-and-more) to your comments or stories
 - [x] [Offline mode](#settings)
 - [x] Synced settings across devices (iOS only)
-- [x] Home Screen and Lock Screen widgets (iOS only)
+- [x] [Home Screen widgets](#home-screen-widgets) (Android and iOS) and Lock Screen widgets (iOS only)
 - [x] [Favorites import and export](#settings)
 - [x] Open Hacker News link in Hacki via system share dialog
 - [x] [Share story or comment as image](#share-story-or-comment-as-image)
@@ -42,6 +42,12 @@ A [Hacker News](https://news.ycombinator.com/) client built with Flutter.
 - [x] Optional [self-hosted Go fallback API](server/README.md) with persistent
   30-minute SQLite caching when Hacker News rate limits HTML requests
 - [x] And more...
+
+## Home Screen widgets
+
+On Android and iOS, add **Stories on Hacker News** to your Home Screen. Each widget can show any of Hacki’s 14 story lists, including New Show, New Ask, Noob Stories, Hiring, and Launches. Tap a headline to open its discussion in Hacki.
+
+On Android, resize the widget to show one, three, six, or ten stories. Tap the source to switch lists or the timestamp to refresh.
 
 ## Home page and story tile customization
 <p align="center">

@@ -9,7 +9,7 @@ import 'package:material_ui/material_ui.dart';
 abstract final class StoryWidgetService {
   static const MethodChannel _channel = MethodChannel('hacki/story_widget');
 
-  /// Shares both appearances so iOS can switch themes while Hacki is closed.
+  /// Shares both palettes so widgets can change theme while Hacki is closed.
   static Future<void> updateTheme({
     required ThemeData light,
     required ThemeData dark,
