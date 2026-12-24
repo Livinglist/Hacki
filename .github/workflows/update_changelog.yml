@@ -28,7 +28,7 @@ jobs:
           submodules: true
           persist-credentials: false
 
-      - name: Refresh published releases
+      - name: Refresh published releases and prepare the next app version
         id: refresh
         env:
           GH_TOKEN: ${{ github.token }}
@@ -37,7 +37,23 @@ jobs:
           tool/update_changelog.sh
           jq -e --arg tag "$RELEASE_TAG" \
             'any(.[]; .tag == $tag and .publishedAt != null)' assets/changelog.json >/dev/null
-          if ! git diff --quiet -- assets/changelog.json; then
+
+          # Bump the patch and build once, even if a release event is replayed.
+          current=$(sed -n 's/^version: //p' pubspec.yaml)
+          if [[ ! "$current" =~ ^([0-9]+\.[0-9]+)\.([0-9]+)\+([0-9]+)$ ]]; then
+            echo '::error::Expected a version like 6.0.0+600 in pubspec.yaml.'
+            exit 1
+          fi
+          released="${RELEASE_TAG#v}"
+          if [[ "$released" == "${current%+*}" || "$released" == "$current" ]]; then
+            patch=$((10#${BASH_REMATCH[2]} + 1))
+            build=$((10#${BASH_REMATCH[3]} + 1))
+            next="${BASH_REMATCH[1]}.$patch+$build"
+            sed -i "s/^version: .*/version: $next/" pubspec.yaml
+            echo "next_version=$next" >> "$GITHUB_OUTPUT"
+          fi
+
+          if ! git diff --quiet -- assets/changelog.json pubspec.yaml; then
             echo 'changed=true' >> "$GITHUB_OUTPUT"
           fi
 
@@ -56,6 +72,7 @@ jobs:
         if: steps.refresh.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ secrets.LIVINGLIST_CHANGELOG_TOKEN }}
+          NEXT_VERSION: ${{ steps.refresh.outputs.next_version }}
         run: |
           set -euo pipefail
           if [[ -z "$GH_TOKEN" || "$(gh api user --jq .login)" != Livinglist ]]; then
@@ -74,9 +91,14 @@ jobs:
           git config user.name Livinglist
           email='7277662+Livinglist@users.noreply.github.com'
           git config user.email "$email"
-          git add -- assets/changelog.json lib/l10n/translations lib/l10n/catalogs.g.dart tool/i18n/source_index.json
+          git add -- assets/changelog.json pubspec.yaml lib/l10n/translations lib/l10n/catalogs.g.dart tool/i18n/source_index.json
           git diff --cached --check
           title="chore: update the changelog for $RELEASE_TAG"
+          body="Refresh Hacki's bundled changelog with the published notes and date for $RELEASE_TAG."
+          if [[ -n "$NEXT_VERSION" ]]; then
+            title+=" and bump Hacki to $NEXT_VERSION"
+            body+=" Set the next app version and build number in pubspec.yaml to $NEXT_VERSION."
+          fi
           # A retry after a failed PR creation can reuse the identical branch.
           if [[ -n "$(git ls-remote --heads origin "refs/heads/$BRANCH")" ]]; then
             git fetch --depth=2 origin "refs/heads/$BRANCH"
@@ -91,4 +113,4 @@ jobs:
             git push origin "HEAD:refs/heads/$BRANCH"
           fi
           gh pr create --base "$BASE_BRANCH" --head "$BRANCH" --title "$title" \
-            --body "Refresh Hacki's bundled changelog with the published notes and date for $RELEASE_TAG. The changelog and release date tests passed."
+            --body "$body The changelog and release date tests passed."
