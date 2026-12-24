@@ -2,6 +2,7 @@ import 'package:feature_discovery/feature_discovery.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hacki/blocs/stories/stories_bloc.dart';
+import 'package:hacki/config/paths.dart';
 import 'package:hacki/config/router.dart';
 import 'package:hacki/cubits/cubits.dart';
 import 'package:hacki/l10n/l10n.dart';
@@ -39,7 +40,7 @@ abstract final class DialogProxy {
         builder: (_) => ReleaseNotesDialog(entry: entry),
       );
       if ((openChangelog ?? false) && context.mounted) {
-        await ChangelogScreen.open(context);
+        await context.push<void>(Paths.changelog.landing);
       }
     }
 

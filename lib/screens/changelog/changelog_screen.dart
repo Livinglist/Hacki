@@ -10,10 +10,7 @@ import 'package:material_ui/material_ui.dart';
 class ChangelogScreen extends StatefulWidget {
   const ChangelogScreen({super.key});
 
-  static Future<void> open(BuildContext context) =>
-      Navigator.of(context).push<void>(
-        MaterialPageRoute<void>(builder: (_) => const ChangelogScreen()),
-      );
+  static const String routeName = 'changelog';
 
   @override
   State<ChangelogScreen> createState() => _ChangelogScreenState();

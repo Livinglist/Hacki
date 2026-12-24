@@ -152,6 +152,11 @@ final GoRouter router = GoRouter(
           pageBuilder: (_, __) => const MaterialPage<void>(child: LogsScreen()),
         ),
         GoRoute(
+          path: ChangelogScreen.routeName,
+          pageBuilder: (_, _) =>
+              const MaterialPage<void>(child: ChangelogScreen()),
+        ),
+        GoRoute(
           path: WebViewScreen.routeName,
           pageBuilder: (_, GoRouterState state) {
             final String? link = state.extra as String?;

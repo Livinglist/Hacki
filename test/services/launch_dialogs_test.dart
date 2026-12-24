@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hacki/config/paths.dart';
 import 'package:hacki/cubits/cubits.dart';
 import 'package:hacki/repositories/preference_repository.dart';
 import 'package:hacki/screens/changelog/changelog_screen.dart';
@@ -45,7 +46,7 @@ void main() {
     when(() => reviews.feelingLucky).thenReturn(false);
   });
 
-  Future<void> launch(
+  Future<GoRouter> launch(
     WidgetTester tester, {
     String path = '/',
     String version = '6.0.0',
@@ -68,6 +69,10 @@ void main() {
             path: location,
             builder: (_, _) => Scaffold(body: Text(location)),
           ),
+        GoRoute(
+          path: Paths.changelog.landing,
+          builder: (_, _) => const ChangelogScreen(),
+        ),
       ],
     );
     addTearDown(router.dispose);
@@ -91,6 +96,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
+    return router;
   }
 
   testWidgets('a fresh install sees only the welcome prompt', (
@@ -189,13 +195,16 @@ void main() {
     WidgetTester tester,
   ) async {
     when(() => reviews.feelingLucky).thenReturn(true);
-    await launch(tester, path: '/item');
+    const String link = '/item?id=42';
+    final GoRouter router = await launch(tester, path: link);
     await tester.tap(find.text('Changelog'));
     await tester.pumpAndSettle();
+    expect(router.state.uri.path, '/changelog');
     expect(find.byType(ChangelogScreen), findsOneWidget);
 
     await tester.pageBack();
     await tester.pumpAndSettle();
+    expect(router.state.uri.toString(), link);
     expect(find.text('/item'), findsOneWidget);
     expect(find.byType(AlertDialog), findsNothing);
     expect(find.byType(ReviewRequestBottomSheet), findsNothing);
