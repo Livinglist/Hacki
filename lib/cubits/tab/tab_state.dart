@@ -7,8 +7,8 @@ class TabState extends Equatable {
 
   /// The remaining lists in declaration order.
   ///
-  /// Deriving this row from [tabs] keeps each list in exactly one row and
-  /// avoids storing a second order when a tab is displaced.
+  /// Deriving the choices from [tabs] makes a displaced tab available again
+  /// without storing a separate order for the alternatives.
   Iterable<StoryType> get availableTabs =>
       StoryType.values.where((StoryType tab) => !tabs.contains(tab));
 

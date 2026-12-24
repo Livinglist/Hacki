@@ -43,9 +43,11 @@ void main() {
         home: Scaffold(
           body: SizedBox(
             width: 320,
-            child: BlocProvider<TabCubit>.value(
-              value: tabs,
-              child: const TabBarSettings(),
+            child: SingleChildScrollView(
+              child: BlocProvider<TabCubit>.value(
+                value: tabs,
+                child: const TabBarSettings(),
+              ),
             ),
           ),
         ),
@@ -103,14 +105,23 @@ void main() {
     expect(tabs.state.availableTabs, contains(StoryType.best));
   });
 
-  testWidgets('scrolls the available row and replaces the final slot', (
+  testWidgets('wraps available tabs and accepts a drop from a later line', (
     WidgetTester tester,
   ) async {
     await pumpSettings(tester);
-    await tester.ensureVisible(tab(StoryType.bestComments));
-    await tester.pumpAndSettle();
-    expect(tabs.state.tabs, StoryType.defaultTabs);
+    final Rect editor = tester.getRect(find.byType(TabBarSettings));
+    for (final StoryType type in tabs.state.availableTabs) {
+      final Rect bounds = tester.getRect(tab(type));
+      expect(bounds.left, greaterThanOrEqualTo(editor.left));
+      expect(bounds.right, lessThanOrEqualTo(editor.right));
+    }
+    expect(
+      tester.getCenter(tab(StoryType.bestComments)).dy,
+      greaterThan(tester.getCenter(tab(StoryType.pool)).dy),
+    );
+    final Offset slot = tester.getCenter(tab(StoryType.show));
     await dragTab(tester, StoryType.bestComments, StoryType.show);
+    expect(tester.getCenter(tab(StoryType.bestComments)), slot);
     expect(tabs.state.tabs, hasLength(5));
     expect(tabs.state.tabs.last, StoryType.bestComments);
     expect(tabs.state.availableTabs, contains(StoryType.show));

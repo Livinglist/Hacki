@@ -6,10 +6,10 @@ import 'package:hacki/styles/styles.dart';
 import 'package:hacki/utils/utils.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// A preview of the active home tabs above a scrollable row of alternatives.
+/// A preview of the active home tabs above the available lists.
 ///
-/// Drags within the preview reorder the tabs. Drags from the lower row
-/// replace whichever tab is highlighted when the user releases it.
+/// The available tabs wrap to fit the screen. Dragging one onto the preview
+/// replaces the highlighted tab. Drags within the preview reorder the tabs.
 class TabBarSettings extends StatelessWidget {
   const TabBarSettings({super.key});
 
@@ -28,14 +28,11 @@ class TabBarSettings extends StatelessWidget {
                 'Hold and drag a tab below to replace one above.'.i18n,
                 style: Theme.of(context).textTheme.bodySmall,
               ),
-              SingleChildScrollView(
-                scrollDirection: Axis.horizontal,
-                child: Row(
-                  children: <Widget>[
-                    for (final StoryType tab in state.availableTabs)
-                      _AvailableTab(key: ValueKey<StoryType>(tab), tab: tab),
-                  ],
-                ),
+              Wrap(
+                children: <Widget>[
+                  for (final StoryType tab in state.availableTabs)
+                    _AvailableTab(key: ValueKey<StoryType>(tab), tab: tab),
+                ],
               ),
             ],
           );
@@ -104,7 +101,7 @@ class _AvailableTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final Widget handle = _TabHandle(tab: tab);
-    // A horizontal swipe must still scroll through the available lists.
+    // A long press leaves ordinary swipes free to scroll the settings page.
     return LongPressDraggable<StoryType>(
       data: tab,
       hitTestBehavior: HitTestBehavior.opaque,
