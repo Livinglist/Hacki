@@ -651,12 +651,6 @@ translationCatalogs = <String, Map<String, String>>{
         'Widgets auf dem Home-Bildschirm übernehmen das Design von '
         'Hacki. Mittelgroße Widgets zeigen bis zu drei Artikel an, '
         'große bis zu sechs.',
-    'Home Screen widgets on Android and iOS now support all 14 '
-            'story lists. Tap a headline to open its discussion in '
-            'Hacki.':
-        'Die Widgets auf dem Home-Bildschirm unterstützen unter '
-        'Android und iOS jetzt alle 14 Artikellisten. Tippe auf '
-        'eine Überschrift, um die Diskussion in Hacki zu öffnen.',
     'Host': 'Host',
     'How many stories do you want to download?':
         'Wie viele Artikel möchtest du herunterladen?',
@@ -827,6 +821,13 @@ translationCatalogs = <String, Map<String, String>>{
     'NOOB COMMENTS': 'NEULINGSKOMMENTARE',
     'NOOB STORIES': 'NEULINGSBEITRÄGE',
     'Natural': 'Natürlich',
+    'New Android Home Screen widgets and updated iOS widgets '
+            'support all 14 story lists. Tap a headline to open its '
+            'discussion in Hacki.':
+        'Die neuen Startbildschirm-Widgets für Android und die '
+        'aktualisierten iOS-Widgets unterstützen alle 14 '
+        'Artikellisten. Tippe auf eine Überschrift, um die '
+        'Diskussion in Hacki zu öffnen.',
     'New comment indicator.': 'Anzeige für neue Kommentare.',
     'New features suggested by @octoshrimpy':
         'Neue Funktionen auf Vorschlag von @octoshrimpy',
@@ -2337,12 +2338,6 @@ translationCatalogs = <String, Map<String, String>>{
             'three stories in a medium widget or six in a large one.':
         'Home Screen widgets match Hacki’s theme and show up to '
         'three stories in a medium widget or six in a large one.',
-    'Home Screen widgets on Android and iOS now support all 14 '
-            'story lists. Tap a headline to open its discussion in '
-            'Hacki.':
-        'Home Screen widgets on Android and iOS now support all 14 '
-        'story lists. Tap a headline to open its discussion in '
-        'Hacki.',
     'Host': 'Host',
     'How many stories do you want to download?':
         'How many stories do you want to download?',
@@ -2498,6 +2493,12 @@ translationCatalogs = <String, Map<String, String>>{
     'NOOB COMMENTS': 'NOOB COMMENTS',
     'NOOB STORIES': 'NOOB STORIES',
     'Natural': 'Natural',
+    'New Android Home Screen widgets and updated iOS widgets '
+            'support all 14 story lists. Tap a headline to open its '
+            'discussion in Hacki.':
+        'New Android Home Screen widgets and updated iOS widgets '
+        'support all 14 story lists. Tap a headline to open its '
+        'discussion in Hacki.',
     'New comment indicator.': 'New comment indicator.',
     'New features suggested by @octoshrimpy':
         'New features suggested by @octoshrimpy',
@@ -3996,12 +3997,6 @@ translationCatalogs = <String, Map<String, String>>{
         'Los widgets de la pantalla de inicio adoptan el tema de '
         'Hacki. Los de tamaño mediano muestran hasta tres '
         'historias y los grandes, hasta seis.',
-    'Home Screen widgets on Android and iOS now support all 14 '
-            'story lists. Tap a headline to open its discussion in '
-            'Hacki.':
-        'Los widgets de la pantalla de inicio de Android e iOS '
-        'ahora admiten las 14 listas de historias. Toca un titular '
-        'para abrir el hilo de comentarios en Hacki.',
     'Host': 'Servidor',
     'How many stories do you want to download?':
         '¿Cuántas historias quieres descargar?',
@@ -4179,6 +4174,13 @@ translationCatalogs = <String, Map<String, String>>{
     'NOOB COMMENTS': 'COMENTARIOS NOVATOS',
     'NOOB STORIES': 'POSTS NOVATOS',
     'Natural': 'Natural',
+    'New Android Home Screen widgets and updated iOS widgets '
+            'support all 14 story lists. Tap a headline to open its '
+            'discussion in Hacki.':
+        'Los nuevos widgets de la pantalla de inicio de Android y '
+        'los widgets actualizados de iOS admiten las 14 listas de '
+        'historias. Toca un titular para abrir el hilo de '
+        'comentarios en Hacki.',
     'New comment indicator.': 'Indicador de comentarios nuevos.',
     'New features suggested by @octoshrimpy':
         'Nuevas funciones sugeridas por @octoshrimpy',
@@ -5764,13 +5766,6 @@ translationCatalogs = <String, Map<String, String>>{
         'Les widgets de l’écran d’accueil reprennent le thème de '
         'Hacki. Ils affichent jusqu’à trois publications au format '
         'moyen et six au grand format.',
-    'Home Screen widgets on Android and iOS now support all 14 '
-            'story lists. Tap a headline to open its discussion in '
-            'Hacki.':
-        'Sur Android et iOS, les widgets de l’écran d’accueil '
-        'prennent désormais en charge les 14 listes de '
-        'publications. Touchez un titre pour ouvrir la discussion '
-        'dans Hacki.',
     'Host': 'Hôte',
     'How many stories do you want to download?':
         'Combien de publications voulez-vous télécharger ?',
@@ -5954,6 +5949,13 @@ translationCatalogs = <String, Map<String, String>>{
     'NOOB COMMENTS': 'COMMENTAIRES DÉBUTANTS',
     'NOOB STORIES': 'POSTS DÉBUTANTS',
     'Natural': 'Naturel',
+    'New Android Home Screen widgets and updated iOS widgets '
+            'support all 14 story lists. Tap a headline to open its '
+            'discussion in Hacki.':
+        'Les nouveaux widgets de l’écran d’accueil sur Android et '
+        'les widgets mis à jour sur iOS prennent en charge les 14 '
+        'listes de publications. Touchez un titre pour ouvrir la '
+        'discussion dans Hacki.',
     'New comment indicator.': 'Indicateur de nouveaux commentaires.',
     'New features suggested by @octoshrimpy':
         'Nouvelles fonctionnalités suggérées par @octoshrimpy',
@@ -7521,12 +7523,6 @@ translationCatalogs = <String, Map<String, String>>{
         'होम स्क्रीन के विजेट अब Hacki की थीम से मेल खाते हैं। '
         'मध्यम आकार के विजेट में अधिकतम तीन और बड़े विजेट में '
         'अधिकतम छह लेख दिखते हैं।',
-    'Home Screen widgets on Android and iOS now support all 14 '
-            'story lists. Tap a headline to open its discussion in '
-            'Hacki.':
-        'Android और iOS पर होम स्क्रीन के विजेट अब लेखों की सभी 14 '
-        'सूचियाँ दिखा सकते हैं। किसी लेख की चर्चा Hacki में खोलने '
-        'के लिए उसके शीर्षक पर टैप करें।',
     'Host': 'होस्ट',
     'How many stories do you want to download?':
         'आप कितने लेख डाउनलोड करना चाहते हैं?',
@@ -7695,6 +7691,12 @@ translationCatalogs = <String, Map<String, String>>{
     'NOOB COMMENTS': 'नवागंतुकों की टिप्पणियाँ',
     'NOOB STORIES': 'नवागंतुकों की पोस्ट',
     'Natural': 'स्वाभाविक',
+    'New Android Home Screen widgets and updated iOS widgets '
+            'support all 14 story lists. Tap a headline to open its '
+            'discussion in Hacki.':
+        'Android के नए होम स्क्रीन विजेट और iOS के अपडेट किए गए '
+        'विजेट लेखों की सभी 14 सूचियाँ दिखा सकते हैं। किसी लेख की '
+        'चर्चा Hacki में खोलने के लिए उसके शीर्षक पर टैप करें।',
     'New comment indicator.': 'नई टिप्पणियों के लिए संकेतक जोड़ा गया।',
     'New features suggested by @octoshrimpy':
         '@octoshrimpy के सुझाव पर जोड़ी गई नई सुविधाएँ',
@@ -9075,11 +9077,6 @@ translationCatalogs = <String, Map<String, String>>{
             'three stories in a medium widget or six in a large one.':
         'ホーム画面のウィジェットに Hacki のテーマが反映されます。中サイズでは最大 3 件、大サイズでは最大 6 '
         '件の記事を表示できます。',
-    'Home Screen widgets on Android and iOS now support all 14 '
-            'story lists. Tap a headline to open its discussion in '
-            'Hacki.':
-        'Android と iOS のホーム画面ウィジェットが全 14 '
-        '種類の記事リストに対応しました。見出しをタップすると、Hacki でその記事のスレッドが開きます。',
     'Host': 'ホスト',
     'How many stories do you want to download?': '何件の記事をダウンロードしますか？',
     'How would you rate Hacki so far?': 'これまで使ってみて、Hacki をどう評価しますか？',
@@ -9217,6 +9214,11 @@ translationCatalogs = <String, Map<String, String>>{
     'NOOB COMMENTS': '新人のコメント',
     'NOOB STORIES': '新人の投稿',
     'Natural': '標準',
+    'New Android Home Screen widgets and updated iOS widgets '
+            'support all 14 story lists. Tap a headline to open its '
+            'discussion in Hacki.':
+        'Android にホーム画面ウィジェットが新登場し、iOS のウィジェットも更新されました。どちらも全 14 '
+        '種類の記事リストに対応しています。見出しをタップすると、Hacki でその記事のスレッドが開きます。',
     'New comment indicator.': '新しいコメントの目印を追加しました。',
     'New features suggested by @octoshrimpy': '@octoshrimpy の提案による新機能',
     'New replies to your comments or stories will show up here.':
@@ -10456,11 +10458,6 @@ translationCatalogs = <String, Map<String, String>>{
             'three stories in a medium widget or six in a large one.':
         '홈 화면 위젯에 Hacki 테마가 적용됩니다. 중간 크기 위젯에는 게시글이 최대 세 개, 큰 위젯에는 '
         '최대 여섯 개 표시됩니다.',
-    'Home Screen widgets on Android and iOS now support all 14 '
-            'story lists. Tap a headline to open its discussion in '
-            'Hacki.':
-        '이제 Android와 iOS 홈 화면 위젯에서 게시글 목록 14개를 모두 지원합니다. 제목을 탭하면 '
-        'Hacki에서 해당 게시글의 토론이 열립니다.',
     'Host': '호스트',
     'How many stories do you want to download?': '게시글을 몇 개 다운로드할까요?',
     'How would you rate Hacki so far?': '지금까지 Hacki를 사용해 보니 어떠셨나요?',
@@ -10600,6 +10597,11 @@ translationCatalogs = <String, Map<String, String>>{
     'NOOB COMMENTS': '신규 회원 댓글',
     'NOOB STORIES': '신규 회원 글',
     'Natural': '기본 순서',
+    'New Android Home Screen widgets and updated iOS widgets '
+            'support all 14 story lists. Tap a headline to open its '
+            'discussion in Hacki.':
+        '새로 추가된 Android 홈 화면 위젯과 업데이트된 iOS 위젯은 게시글 목록 14개를 모두 '
+        '지원합니다. 제목을 탭하면 Hacki에서 해당 게시글의 토론이 열립니다.',
     'New comment indicator.': '새 댓글 표시를 추가했습니다.',
     'New features suggested by @octoshrimpy': '@octoshrimpy 님이 제안한 새 기능',
     'New replies to your comments or stories will show up here.':
@@ -11988,12 +11990,6 @@ translationCatalogs = <String, Map<String, String>>{
         'Os widgets da Tela de Início seguem o tema do Hacki e '
         'mostram até três publicações no tamanho médio ou seis no '
         'grande.',
-    'Home Screen widgets on Android and iOS now support all 14 '
-            'story lists. Tap a headline to open its discussion in '
-            'Hacki.':
-        'Os widgets da tela inicial do Android e do iOS agora são '
-        'compatíveis com todas as 14 listas de publicações. Toque '
-        'em um título para abrir a discussão no Hacki.',
     'Host': 'Servidor',
     'How many stories do you want to download?':
         'Quantas publicações você deseja baixar?',
@@ -12169,6 +12165,13 @@ translationCatalogs = <String, Map<String, String>>{
     'NOOB COMMENTS': 'COMENTÁRIOS INICIANTES',
     'NOOB STORIES': 'POSTS INICIANTES',
     'Natural': 'Natural',
+    'New Android Home Screen widgets and updated iOS widgets '
+            'support all 14 story lists. Tap a headline to open its '
+            'discussion in Hacki.':
+        'Os novos widgets da tela inicial do Android e os widgets '
+        'atualizados do iOS são compatíveis com todas as 14 listas '
+        'de publicações. Toque em um título para abrir a discussão '
+        'no Hacki.',
     'New comment indicator.': 'Indicador de novos comentários.',
     'New features suggested by @octoshrimpy':
         'Novos recursos sugeridos por @octoshrimpy',
@@ -13542,11 +13545,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Home Screen widgets match Hacki’s theme and show up to '
             'three stories in a medium widget or six in a large one.':
         '主屏幕小组件会跟随 Hacki 的主题。中号小组件最多显示 3 篇文章，大号小组件最多显示 6 篇。',
-    'Home Screen widgets on Android and iOS now support all 14 '
-            'story lists. Tap a headline to open its discussion in '
-            'Hacki.':
-        'Android 和 iOS 的主屏幕小组件现已支持全部 14 个文章列表。点击标题即可在 Hacki '
-        '中打开对应的讨论串。',
     'Host': '主机',
     'How many stories do you want to download?': '你想下载多少篇文章？',
     'How would you rate Hacki so far?': '目前你会给 Hacki 打几分？',
@@ -13675,6 +13673,11 @@ translationCatalogs = <String, Map<String, String>>{
     'NOOB COMMENTS': '新人评论',
     'NOOB STORIES': '新人投稿',
     'Natural': '默认顺序',
+    'New Android Home Screen widgets and updated iOS widgets '
+            'support all 14 story lists. Tap a headline to open its '
+            'discussion in Hacki.':
+        'Android 新增了主屏幕小组件，iOS 小组件也已更新，两者均支持全部 14 个文章列表。点击标题即可在 '
+        'Hacki 中打开对应的讨论串。',
     'New comment indicator.': '新增新评论提示。',
     'New features suggested by @octoshrimpy': '由 @octoshrimpy 建议的新功能',
     'New replies to your comments or stories will show up here.':
@@ -14837,11 +14840,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Home Screen widgets match Hacki’s theme and show up to '
             'three stories in a medium widget or six in a large one.':
         '主畫面小工具會套用 Hacki 的佈景主題。中型小工具最多顯示 3 篇文章，大型小工具最多顯示 6 篇。',
-    'Home Screen widgets on Android and iOS now support all 14 '
-            'story lists. Tap a headline to open its discussion in '
-            'Hacki.':
-        'Android 和 iOS 的主畫面小工具現已支援全部 14 個文章清單。點選標題即可在 Hacki '
-        '中開啟對應的討論串。',
     'Host': '主機',
     'How many stories do you want to download?': '你想下載多少篇文章？',
     'How would you rate Hacki so far?': '目前你會給 Hacki 打幾分？',
@@ -14970,6 +14968,11 @@ translationCatalogs = <String, Map<String, String>>{
     'NOOB COMMENTS': '新人留言',
     'NOOB STORIES': '新人投稿',
     'Natural': '原始順序',
+    'New Android Home Screen widgets and updated iOS widgets '
+            'support all 14 story lists. Tap a headline to open its '
+            'discussion in Hacki.':
+        'Android 新增了主畫面小工具，iOS 小工具也已更新，兩者皆支援全部 14 個文章清單。點選標題即可在 '
+        'Hacki 中開啟對應的討論串。',
     'New comment indicator.': '新增新留言提示。',
     'New features suggested by @octoshrimpy': '由 @octoshrimpy 提議的新功能',
     'New replies to your comments or stories will show up here.':
