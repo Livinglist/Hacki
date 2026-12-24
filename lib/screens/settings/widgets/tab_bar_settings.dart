@@ -37,32 +37,30 @@ class TabBarSettings extends StatelessWidget {
       trailing: const Icon(Icons.chevron_right),
       subtitle: Padding(
         padding: const EdgeInsets.only(top: Dimens.pt6),
-        // Long translated names can be read in full without shrinking the text.
-        child: SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          child: Row(
-            spacing: Dimens.pt4,
-            children: <Widget>[
-              for (final StoryType tab in tabs)
-                Container(
-                  key: ValueKey<StoryType>(tab),
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: Dimens.pt8,
-                    vertical: Dimens.pt4,
-                  ),
-                  decoration: ShapeDecoration(
-                    color: colors.secondaryContainer,
-                    shape: const StadiumBorder(),
-                  ),
-                  child: Text(
-                    tab.label,
-                    style: theme.textTheme.labelSmall?.copyWith(
-                      color: colors.onSecondaryContainer,
-                    ),
+        // Keep all selected tabs visible when translated labels need more room.
+        child: Wrap(
+          spacing: Dimens.pt4,
+          runSpacing: Dimens.pt4,
+          children: <Widget>[
+            for (final StoryType tab in tabs)
+              Container(
+                key: ValueKey<StoryType>(tab),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: Dimens.pt8,
+                  vertical: Dimens.pt4,
+                ),
+                decoration: ShapeDecoration(
+                  color: colors.secondaryContainer,
+                  shape: const StadiumBorder(),
+                ),
+                child: Text(
+                  tab.label,
+                  style: theme.textTheme.labelSmall?.copyWith(
+                    color: colors.onSecondaryContainer,
                   ),
                 ),
-            ],
-          ),
+              ),
+          ],
         ),
       ),
     );

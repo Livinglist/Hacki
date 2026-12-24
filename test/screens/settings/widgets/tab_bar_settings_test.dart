@@ -90,7 +90,7 @@ void main() {
   testWidgets(
     'the tile shows only active pills and opens a scrollable editor',
     (WidgetTester tester) async {
-      await pumpSettings(tester, size: const Size(320, 620));
+      await pumpSettings(tester);
       expect(find.byType(ListTile), findsOneWidget);
       expect(find.byType(ReorderableListView), findsNothing);
       expect(tab(StoryType.pool), findsNothing);
@@ -124,6 +124,39 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+
+  testWidgets('long tab names wrap under the left edge of the title', (
+    WidgetTester tester,
+  ) async {
+    const List<StoryType> active = <StoryType>[
+      StoryType.bestComments,
+      StoryType.noobComments,
+      StoryType.highlights,
+      StoryType.noobStories,
+      StoryType.launches,
+    ];
+    preferences.update(TabOrderPreference.fromTabs(active));
+    await pumpSettings(tester, size: const Size(320, 620));
+
+    final Rect title = tester.getRect(find.text('Default tab bar'));
+    final Rect tile = tester.getRect(find.byType(ListTile));
+    expect(find.byType(Scrollable), findsNothing);
+    double? previousTop;
+    for (final StoryType type in active) {
+      final Rect pill = tester.getRect(tab(type));
+      if (pill.top != previousTop) expect(pill.left, title.left);
+      expect(pill.right, lessThanOrEqualTo(title.right));
+      expect(pill.bottom, lessThanOrEqualTo(tile.bottom));
+      previousTop = pill.top;
+    }
+    expect(
+      tester.getTopLeft(tab(active.last)).dy,
+      greaterThan(tester.getTopLeft(tab(active.first)).dy),
+    );
+    await tester.tap(tab(active.last));
+    await tester.pumpAndSettle();
+    expect(find.byType(TabSettingsScreen), findsOneWidget);
+  });
 
   testWidgets('a drag from the end scrolls up across the divider', (
     WidgetTester tester,
