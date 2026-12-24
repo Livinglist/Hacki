@@ -16,15 +16,39 @@ translationCatalogs = <String, Map<String, String>>{
     'ACTIVE': 'AKTIV',
     'API': 'API',
     'ASK': 'FRAGEN',
+    'Ability to drag thread navigation buttons to place them '
+            'anywhere on the screen':
+        'Du kannst die Navigationstasten für Threads an eine '
+        'beliebige Stelle auf dem Bildschirm ziehen',
+    'Ability to mark stories as read from home page.':
+        'Artikel lassen sich auf der Startseite als gelesen '
+        'markieren.',
+    'Ability to restore default settings (excluding accent '
+            'color and light/dark mode settings)':
+        'Die Standardeinstellungen lassen sich wiederherstellen. '
+        'Akzentfarbe und Hell- oder Dunkelmodus bleiben erhalten',
+    'Ability to share pins': 'Angeheftete Beiträge lassen sich teilen',
+    'Ability to show url in story tile.':
+        'Die URL kann jetzt in der Artikelkachel angezeigt werden.',
+    'Ability to swipe to vote or open the Time Machine sheet':
+        'Wische zum Abstimmen oder zum Öffnen der Zeitmaschine',
+    'Ability to sync favorites from your Hacker News account.':
+        'Favoriten aus deinem Hacker-News-Konto lassen sich '
+        'synchronisieren.',
     'Abort downloading?': 'Download abbrechen?',
     'Abort editing?': 'Bearbeitung abbrechen?',
     'About': 'Über',
     'About {username}': 'Über {username}',
     'About {username}. {about}': 'Über {username}. {about}',
     'Accent Color': 'Akzentfarbe',
+    'Access to action menu from home screen.':
+        'Aktionsmenü auf der Startseite verfügbar.',
     'Add domain': 'Domain hinzufügen',
     'Add it to your favorites.': 'Zu deinen Favoriten hinzufügen.',
     'Add keyword': 'Schlüsselwort hinzufügen',
+    'Add local push notification for iOS.':
+        'Lokale Push-Mitteilungen für iOS hinzugefügt.',
+    'Add tests.': 'Tests hinzugefügt.',
     'Add the new Stories on Hacker News widget and resize it '
             'to show one, three, six or ten stories.':
         'Füge das neue Widget „Stories on Hacker News“ hinzu und '
@@ -32,15 +56,125 @@ translationCatalogs = <String, Map<String, String>>{
         'Artikel anzuzeigen.',
     'Add to favorites': 'Zu Favoriten hinzufügen',
     'Added': 'Neu',
+    'Added "Search Hacker News" shortcut to the context menu':
+        'Kurzbefehl „Hacker News durchsuchen“ zum Kontextmenü '
+        'hinzugefügt',
+    'Added GitHub Action for building Android APKs':
+        'GitHub Action zum Erstellen von Android-APKs hinzugefügt',
+    'Added Material You dynamic colors on Android (contributed '
+            'by @eames-palmer)':
+        'Dynamische Farben von Material You unter Android '
+        'hinzugefügt (Beitrag von @eames-palmer)',
+    'Added `View in Browser` button to swipe right menu':
+        'Taste `Im Browser anzeigen` zum Menü beim Wischen nach '
+        'rechts hinzugefügt',
+    'Added a button on the thread screen for quick access to '
+            'settings screen':
+        'Taste für den Schnellzugriff auf die Einstellungen in der '
+        'Threadansicht hinzugefügt',
+    'Added a selector on settings page to select the data '
+            'source for stories.':
+        'Die Datenquelle für Artikel lässt sich jetzt in den '
+        'Einstellungen auswählen.',
+    'Added ability for split view to be expanded to full '
+            'screen.':
+        'Die geteilte Ansicht lässt sich jetzt auf den ganzen '
+        'Bildschirm erweitern.',
+    'Added ability to launch Hacki using Hacker News links '
+            '(Android only).':
+        'Links zu Hacker News können jetzt Hacki öffnen. (Nur '
+        'Android)',
+    'Added ability to launch from system share sheet.':
+        'Hacki lässt sich jetzt über das Teilen-Menü des Systems '
+        'öffnen.',
+    'Added ability to open HTTP links (Android only) (Thanks '
+            'to @Efreak).':
+        'HTTP-Links lassen sich jetzt öffnen. (Nur Android, danke '
+        'an @Efreak)',
+    'Added an option in settings to display index on story '
+            'tile.':
+        'In den Einstellungen kannst du die Nummer des Artikels '
+        'auf der Kachel einblenden.',
+    'Added an option in settings to hide story instead of '
+            'marking it gray.':
+        'In den Einstellungen kannst du festlegen, dass Artikel '
+        'ausgeblendet statt ausgegraut werden.',
+    'Added an option to disable text scaling on share screen.':
+        'In der Teilen-Ansicht lässt sich die Textskalierung '
+        'deaktivieren.',
+    'Added an option to save image on share screen.':
+        'In der Teilen-Ansicht kannst du das Bild jetzt speichern.',
+    'Added capitalization to text fields.':
+        'Automatische Großschreibung in Textfeldern hinzugefügt.',
+    'Added clear data button.': 'Taste zum Löschen von Daten hinzugefügt.',
+    'Added custom filters for searching.': 'Eigene Suchfilter hinzugefügt.',
+    'Added font size setting to comments screen.':
+        'Die Schriftgröße für Kommentare lässt sich jetzt '
+        'einstellen.',
+    'Added import from files options for favorites import.':
+        'Favoriten lassen sich aus Dateien importieren.',
+    'Added last download date on settings screen.':
+        'Das Datum des letzten Downloads wird in den Einstellungen '
+        'angezeigt.',
+    'Added metadata of user to bottom menu.':
+        'Das untere Menü zeigt jetzt Nutzerdaten an.',
+    'Added metadata to story tile. (as suggested in #28)':
+        'Metadaten zu Artikelkacheln hinzugefügt. (Vorschlag aus '
+        '#28)',
+    'Added more usage tips': 'Weitere Tipps zur Bedienung hinzugefügt',
+    'Added offline mode.': 'Offlinemodus hinzugefügt.',
+    'Added onboarding flow.': 'Einführung für neue Nutzer hinzugefügt.',
+    'Added option to disable floating buttons on the thread '
+            'screen':
+        'Die schwebenden Tasten in der Threadansicht lassen sich '
+        'deaktivieren',
+    'Added option to filter for new comments in thread search':
+        'Die Suche im Thread kann auf neue Kommentare beschränkt '
+        'werden',
+    'Added points and number of comments filters to search '
+            'screen':
+        'Filter für Punktzahl und Kommentaranzahl zur Suche '
+        'hinzugefügt',
+    'Added preview image alignment setting':
+        'Die Ausrichtung von Vorschaubildern lässt sich einstellen',
+    'Added separate screens for favorite stories and comments.':
+        'Eigene Ansichten für favorisierte Artikel und Kommentare '
+        'hinzugefügt.',
+    'Added share button.': 'Taste zum Teilen hinzugefügt.',
+    'Added support for Siri suggestions (iOS only).':
+        'Siri-Vorschläge werden jetzt unterstützt. (Nur iOS)',
+    'Added support for tablet.': 'Unterstützung für Tablets hinzugefügt.',
+    'Added tap anywhere to collapse.':
+        'Zum Einklappen kannst du jetzt auf eine beliebige Stelle '
+        'tippen.',
+    'Added the ability to tap a comment in Time Machine to '
+            'jump directly to it in the thread':
+        'Tippe in der Zeitmaschine auf einen Kommentar, um direkt '
+        'zu ihm im Thread zu springen',
+    'Added the ability to tap a story tile’s favicon to open '
+            'its URL':
+        'Tippe auf das Favicon einer Artikelkachel, um den Link zu '
+        'öffnen',
     'Added to Pins.': 'Angeheftet.',
     'Added to favorites.': 'Zu Favoriten hinzugefügt.',
+    'Adjust dismissal thresholds for search and ancestor '
+            'comment sheets':
+        'Schwellenwerte für das Schließen der Suche und der '
+        'Ansicht übergeordneter Kommentare angepasst',
     'All': 'Alle',
     'All favorites have been removed.': 'Alle Favoriten wurden entfernt.',
+    'Allowed favorites and pins to be synced across devices. '
+            '(iOS only)':
+        'Favoriten und angeheftete Beiträge lassen sich '
+        'geräteübergreifend synchronisieren. (Nur iOS)',
+    'Allowed users to sort comments in story screen.':
+        'Kommentare können in der Artikelansicht sortiert werden.',
     'Ancestors:': 'Übergeordnete Kommentare:',
     'Android': 'Android',
     'Ask HN (text) posts with at least a few points':
         'Textbeiträge aus Ask HN mit mindestens ein paar Punkten',
     'At level {level}.': 'Auf Ebene {level}.',
+    'Auto scroll improvements.': 'Automatisches Scrollen verbessert.',
     'Available tabs': 'Verfügbare Tabs',
     'BEST': 'BESTE',
     'BEST COMMENTS': 'TOP-KOMMENTARE',
@@ -48,6 +182,19 @@ translationCatalogs = <String, Map<String, String>>{
     'Back to previous position': 'Zur vorherigen Position zurück',
     'Block': 'Sperren',
     'Block this user?': 'Diesen Nutzer sperren?',
+    'Bug fixes.': 'Fehler behoben.',
+    'Bugfixes.': 'Fehler behoben.',
+    'Bump Flutter to 3.22.2.': 'Flutter auf 3.22.2 aktualisiert.',
+    'Bump Flutter version to 3.47.7': 'Flutter auf Version 3.47.7 aktualisiert',
+    'Bump Flutter version to 3.7.1.': 'Flutter auf Version 3.7.1 aktualisiert.',
+    'Bump flutter version to 3.22.3.':
+        'Flutter auf Version 3.22.3 aktualisiert.',
+    'Bumped Flutter version to 3.24.3.':
+        'Flutter auf Version 3.24.3 aktualisiert.',
+    'Bumped Flutter version to 3.3.2.':
+        'Flutter auf Version 3.3.2 aktualisiert.',
+    'Bumped JVM and Java versions for Android':
+        'JVM und Java für Android aktualisiert',
     'CLASSIC': 'KLASSISCH',
     'Cache cleared!': 'Cache geleert!',
     'Cancel': 'Abbrechen',
@@ -59,6 +206,13 @@ translationCatalogs = <String, Map<String, String>>{
     'Cat sitting on a yellow bag in a cubby':
         'Katze sitzt auf einer gelben Tasche in einem Regalfach',
     'Changed': 'Änderungen',
+    'Changed caching strategy for comments so that rate limit '
+            'error happens less often':
+        'Die Zwischenspeicherung von Kommentaren wurde angepasst, '
+        'damit das Anfragelimit seltener erreicht wird',
+    'Changed reply fetching interval from 1 min to 5 mins.':
+        'Antworten werden jetzt alle 5 Minuten statt jede Minute '
+        'abgerufen.',
     'Changelog': 'Änderungsprotokoll',
     'Choose from 10 app languages. On Android and iOS 18 or '
             'later, translate English comments on your device '
@@ -117,6 +271,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Could not read file.': 'Datei konnte nicht gelesen werden.',
     'Current front page submissions': 'Aktuelle Beiträge auf der Startseite',
     'Current tabs': 'Aktuelle Tabs',
+    'Customization of tab bar.': 'Die Tableiste lässt sich anpassen.',
     'Customize item actions': 'Beitragsaktionen anpassen',
     'Customize swipe actions and swap the left and right '
             'sides. Preview, hide or reorder menu actions.':
@@ -135,15 +290,38 @@ translationCatalogs = <String, Map<String, String>>{
     'Default settings restored.': 'Standardeinstellungen wiederhergestellt.',
     'Default tab bar': 'Standard-Tableiste',
     'Default text scale factor': 'Standardtextskalierung',
+    'Delayed collapse cache initialization for smoother startup':
+        'Der Cache für eingeklappte Kommentare wird später '
+        'initialisiert, damit die App flüssiger startet',
     'Dev Mode': 'Entwicklermodus',
     'Dev mode disabled.': 'Entwicklermodus deaktiviert.',
     'Developer': 'Entwickler',
+    'Disabled `barrierDismissible` for download completion '
+            'dialog':
+        '`barrierDismissible` für den Dialog zum Downloadabschluss '
+        'deaktiviert',
+    'Disabled auto focus on in-thread search field if user '
+            'entered from completion snack bar.':
+        'Beim Öffnen über die Abschlussmeldung erhält das Suchfeld '
+        'im Thread nicht mehr automatisch den Fokus.',
+    'Disabled collapse state caching for comment threads. '
+            '(Need to think through this more, right now only story '
+            'threads will have their comments collapse state cached)':
+        'Der Einklappzustand wird vorerst nur bei Artikel-Threads '
+        'gespeichert. Für Kommentar-Threads wird die Lösung noch '
+        'überarbeitet.',
+    'Disabled last visit reminder when there is no internet '
+            'connection':
+        'Ohne Internetverbindung entfällt der Hinweis auf den '
+        'letzten Besuch',
     'Disabling `Mark Read Stories` in settings will clear your '
             'existing read history':
         'Das Deaktivieren von „Gelesene Artikel markieren“ in den '
         'Einstellungen löscht deinen bisherigen Leseverlauf',
     'Dismiss': 'Schließen',
     'Divider': 'Trennlinie',
+    'Divider between story tiles.':
+        'Trennlinie zwischen Artikelkacheln hinzugefügt.',
     'Do you want to block {author} and hide comments posted by '
             'this user?':
         'Möchtest du {author} sperren und Kommentare dieses '
@@ -169,6 +347,10 @@ translationCatalogs = <String, Map<String, String>>{
         'Artikel werden heruntergeladen ({downloaded}/{total})',
     'Downvote': 'Negativ bewerten',
     'Downvoted': 'Negativ bewertet',
+    'Draft will be cached and restored when the app is '
+            'relaunched. (temporary solution/walk-around for #53 )':
+        'Entwürfe werden zwischengespeichert und beim nächsten '
+        'App-Start wiederhergestellt. (Vorläufige Lösung für #53)',
     'Drag tabs across the divider to keep 1 to 5 tabs.':
         'Ziehe Tabs über die Trennlinie, um 1 bis 5 Tabs '
         'auszuwählen.',
@@ -200,7 +382,11 @@ translationCatalogs = <String, Map<String, String>>{
         'kannst du es hier später erneut versuchen, sobald kein '
         'CAPTCHA mehr nötig ist.',
     'Failed to save image.': 'Bild konnte nicht gespeichert werden.',
+    'Fallback for web fetching failure':
+        'Alternative für den Fall, dass der Abruf über die Website '
+        'fehlschlägt',
     'Fav a Story': 'Artikel favorisieren',
+    'Favicon in story tile.': 'Favicon in der Artikelkachel.',
     'Favorite': 'Favorit',
     'Favorites imported successfully.': 'Favoriten erfolgreich importiert.',
     'Feature Request': 'Funktion vorschlagen',
@@ -211,7 +397,76 @@ translationCatalogs = <String, Map<String, String>>{
     'Filter stories by domain, including subdomains.':
         'Filtere Artikel nach Domain, einschließlich aller '
         'Subdomains.',
+    'Fix comment tile.': 'Kommentarkachel korrigiert.',
+    'Fix download progress bar.':
+        'Fortschrittsbalken für Downloads korrigiert.',
+    'Fix splash screen.': 'Startbildschirm korrigiert.',
     'Fixed': 'Fehlerbehebungen',
+    'Fixed QR code favorites export':
+        'Export der Favoriten per QR-Code korrigiert',
+    'Fixed an issue in comment cache which caused missing '
+            'comments in sub-thread screen.':
+        'Ein Fehler im Cache führte dazu, dass in untergeordneten '
+        'Threads Kommentare fehlten. Das wurde behoben.',
+    'Fixed auto-scroll on search target tap':
+        'Automatisches Scrollen beim Antippen eines Suchtreffers '
+        'korrigiert',
+    "Fixed bug that collapsed comment still visible when it's "
+            'parent is collapsed. (#32)':
+        'Eingeklappte Kommentare bleiben jetzt verborgen, wenn der '
+        'übergeordnete Kommentar eingeklappt wird. (#32)',
+    "Fixed bug that opening link doesn't work when the link "
+            'ends with a parenthesis (#33)':
+        'Links mit einer schließenden Klammer am Ende lassen sich '
+        'wieder öffnen. (#33)',
+    'Fixed collapsed comment tile when comment is flagged or '
+            'deleted':
+        'Eingeklappte Kacheln für gemeldete oder gelöschte '
+        'Kommentare korrigiert',
+    'Fixed comment list view auto-scroll behavior':
+        'Automatisches Scrollen der Kommentarliste korrigiert',
+    'Fixed comment order update while loading is in progress':
+        'Ändern der Kommentarreihenfolge während des Ladens '
+        'korrigiert',
+    'Fixed comment parser.': 'Kommentarparser korrigiert.',
+    'Fixed comment seeking animation for in-thread search':
+        'Animation beim Sprung zum gesuchten Kommentar im Thread '
+        'korrigiert',
+    'Fixed comment text parsing': 'Verarbeitung von Kommentartexten korrigiert',
+    'Fixed comment tile on share screen.':
+        'Kommentarkachel in der Teilen-Ansicht korrigiert.',
+    'Fixed comments being incorrectly marked as collapsed or '
+            'hidden':
+        'Kommentare werden nicht mehr fälschlich als eingeklappt '
+        'oder ausgeblendet markiert',
+    'Fixed comments cubit.': 'Cubit für Kommentare korrigiert.',
+    'Fixed comments not being uncollapsed on refresh.':
+        'Kommentare werden beim Aktualisieren wieder ausgeklappt.',
+    'Fixed conflicting gestures.': 'Konflikte zwischen Gesten behoben.',
+    'Fixed deep links, including iOS cold start and back '
+            'navigation (contributed by @eames-palmer)':
+        'Deeplinks korrigiert, auch beim Kaltstart unter iOS und '
+        'bei der Zurück-Navigation (Beitrag von @eames-palmer)',
+    'Fixed deleted and dead comments being uncollapsible.':
+        'Gelöschte und gesperrte Kommentare lassen sich wieder '
+        'einklappen.',
+    'Fixed download progress indicator blocking active snack '
+            'bars':
+        'Die Fortschrittsanzeige für Downloads verdeckt keine '
+        'aktiven Hinweise mehr',
+    'Fixed download progress indicator.':
+        'Fortschrittsanzeige für Downloads korrigiert.',
+    'Fixed duplicate search request due to incorrect equality '
+            'check':
+        'Doppelte Suchanfragen durch einen fehlerhaften Vergleich '
+        'behoben',
+    'Fixed error reporting in the HN web repository':
+        'Fehlermeldungen im HN-Web-Repository korrigiert',
+    'Fixed exit button color on offline banner':
+        'Farbe der Beenden-Taste im Offlinebanner korrigiert',
+    'Fixed favorites sync.': 'Synchronisierung der Favoriten korrigiert.',
+    'Fixed feature discovery on thread screen':
+        'Einführung in die Funktionen der Threadansicht korrigiert',
     'Fixed freezes and scrolling issues after posting a reply, '
             'duplicate navigation history entries and home tab '
             'reordering.':
@@ -219,6 +474,110 @@ translationCatalogs = <String, Map<String, String>>{
         'ein und scrollt wieder korrekt. Doppelte Einträge im '
         'Navigationsverlauf und Fehler beim Umsortieren der Tabs '
         'auf der Startseite wurden behoben.',
+    'Fixed highlighted text being dropped in comments':
+        'Hervorhebungen in Kommentaren bleiben erhalten',
+    'Fixed in-thread search result navigation':
+        'Navigation zwischen Suchergebnissen im Thread korrigiert',
+    'Fixed in-thread search text reset button':
+        'Taste zum Leeren der Suche im Thread korrigiert',
+    'Fixed inconsistent background color of modal sheets':
+        'Uneinheitliche Hintergrundfarben modaler Fenster '
+        'korrigiert',
+    'Fixed inconsistent color on tips':
+        'Uneinheitliche Farben bei Tipps korrigiert',
+    'Fixed inconsistent font size.': 'Uneinheitliche Schriftgrößen korrigiert.',
+    'Fixed incorrect meta data about stories in comment tiles.':
+        'Falsche Artikeldaten in Kommentarkacheln korrigiert.',
+    'Fixed infinite loading during login flow. (#58)':
+        'Endloses Laden bei der Anmeldung behoben. (#58)',
+    'Fixed irresponsive search field when query is empty':
+        'Das Suchfeld reagiert auch bei leerer Suchanfrage wieder',
+    'Fixed janky auto-scroll animation on the thread screen':
+        'Ruckeln beim automatischen Scrollen in der Threadansicht '
+        'behoben',
+    'Fixed janky indent line collapse animation':
+        'Ruckeln der Einrückungslinien beim Einklappen behoben',
+    'Fixed jerky animation of skip buttons':
+        'Ruckelnde Animation der Sprungtasten korrigiert',
+    'Fixed labels.': 'Beschriftungen korrigiert.',
+    'Fixed login snack bar not being dismissed automatically':
+        'Der Anmeldehinweis verschwindet wieder automatisch',
+    'Fixed lost collapse state on sub-thread screen.':
+        'Eingeklappte Kommentare bleiben in der Ansicht für '
+        'untergeordnete Threads eingeklappt.',
+    'Fixed lost collapse state when user quits the app on '
+            'thread screen':
+        'Eingeklappte Kommentare bleiben erhalten, wenn die App in '
+        'der Threadansicht geschlossen wird',
+    'Fixed missing indent line on thread screen when entered '
+            'from submission or favorites screen':
+        'Fehlende Einrückungslinie beim Öffnen eines Threads über '
+        'eigene Beiträge oder Favoriten wiederhergestellt',
+    'Fixed navigation bar background color on Android. '
+            '(Suggested by @wnhrt , thanks!)':
+        'Hintergrundfarbe der Navigationsleiste unter Android '
+        'korrigiert. (Danke an @wnhrt für den Vorschlag!)',
+    'Fixed new comments being erased after comments order '
+            'change':
+        'Neue Kommentare bleiben beim Ändern der Reihenfolge '
+        'erhalten',
+    'Fixed new replies notifications':
+        'Benachrichtigungen über neue Antworten korrigiert',
+    'Fixed new state being wrongly erased when changing '
+            'comments order.':
+        'Beim Umsortieren der Kommentare geht die Markierung als '
+        'neu nicht mehr verloren.',
+    'Fixed occasional stale or missing comments after refresh '
+            'on thread screen':
+        'Nach dem Aktualisieren eines Threads sind Kommentare '
+        'jetzt vollständig und aktuell',
+    'Fixed parsing of embedded URLs in comments':
+        'Erkennung eingebetteter URLs in Kommentaren korrigiert',
+    'Fixed poll not being refreshed after pulling down to '
+            'refresh.':
+        'Umfragen werden beim Herunterziehen wieder aktualisiert.',
+    'Fixed quote button missing on the reply sheet':
+        'Fehlende Zitiertaste im Antwortfenster wiederhergestellt',
+    "Fixed reply box's behavior.": 'Verhalten des Antwortfelds korrigiert.',
+    'Fixed scrolling physics of thread screen on iOS':
+        'Scrollverhalten in der Threadansicht unter iOS korrigiert',
+    'Fixed search screen overflow': 'Überlauf in der Suchansicht behoben',
+    'Fixed stack view overflowing on thread screen':
+        'Überlauf der Stapelansicht in Threads behoben',
+    'Fixed story tile UI for hidden stories':
+        'Darstellung der Kacheln ausgeblendeter Artikel korrigiert',
+    'Fixed tablet mode.': 'Fehler im Tabletmodus behoben.',
+    'Fixed tap on status bar to scroll to top':
+        'Tippen auf die Statusleiste scrollt wieder nach oben',
+    "Fixed the bug that pinned stories won't open comment "
+            'section directly.':
+        'Angeheftete Artikel öffnen jetzt direkt die Kommentare.',
+    "Fixed the bug that refreshing story screen won't properly "
+            'refresh the poll.':
+        'Beim Aktualisieren der Artikelansicht wird auch die '
+        'Umfrage wieder richtig aktualisiert.',
+    'Fixed the bug where reply box cannot be expanded in '
+            'editing mode.':
+        'Das Antwortfeld lässt sich beim Bearbeiten wieder '
+        'vergrößern.',
+    'Fixed the issue where certain scroll views ignored the '
+            'status bar tap gesture for scrolling to top on iOS':
+        'Unter iOS scrollen die betroffenen Ansichten beim Tippen '
+        'auf die Statusleiste wieder nach oben',
+    'Fixed the issue where home page content keeps getting '
+            'refreshed every time the orientation changes.':
+        'Die Startseite wird beim Drehen des Geräts nicht mehr '
+        'jedes Mal neu geladen.',
+    'Fixed time machine cubit.': 'Cubit der Zeitmaschine korrigiert.',
+    'Fixed time machine dialog.': 'Dialog der Zeitmaschine korrigiert.',
+    'Fixed unexpected sound when opening certain stories':
+        'Unerwartete Tonwiedergabe beim Öffnen bestimmter Artikel '
+        'behoben',
+    'Fixed unresponsive ancestor comments sheet':
+        'Das Fenster für übergeordnete Kommentare reagiert wieder '
+        'auf Eingaben',
+    'Fixed web parser.': 'Webparser korrigiert.',
+    'Fixes': 'Fehlerbehebungen',
     'Flag': 'Melden',
     'Flag this comment posted by {author}?':
         'Diesen Kommentar von {author} melden?',
@@ -236,10 +595,13 @@ translationCatalogs = <String, Map<String, String>>{
         'B. 2016-06-20)',
     'Frontpage as voted by ancient accounts':
         'Die Startseite nach den Stimmen der ältesten Konten',
+    'Full Changelog': 'Vollständiges Änderungsprotokoll',
     'Go to Settings': 'Zu den Einstellungen',
     'Go to parent': 'Zum übergeordneten Beitrag',
     'Go to root': 'Zum ursprünglichen Beitrag',
     'Go to settings': 'Zu den Einstellungen',
+    'Graceful handling of rate limit errors from HN':
+        'Besserer Umgang mit Anfragelimits von Hacker News',
     'Gray Out Read Stories': 'Gelesene Artikel ausgrauen',
     'HIGHLIGHTS': 'HIGHLIGHTS',
     'HIRING': 'JOBS',
@@ -253,6 +615,7 @@ translationCatalogs = <String, Map<String, String>>{
         'Im Browser geöffnete Links verwenden dessen Verbindung.',
     'Hacker News Guidelines': 'Hacker News-Richtlinien',
     'Hacker News Theme': 'Hacker News-Design',
+    'Hacker News theme.': 'Design im Stil von Hacker News.',
     'Hacki is completely free and open source. Your feedback '
             'keeps me motivated to make it even better.':
         'Hacki ist völlig kostenlos und quelloffen. Dein Feedback '
@@ -278,6 +641,10 @@ translationCatalogs = <String, Map<String, String>>{
         'Aktuelle Kommentare mit den meisten Stimmen',
     'Highest-voted recent links': 'Aktuelle Links mit den meisten Stimmen',
     'Highlight New Comments': 'Neue Kommentare hervorheben',
+    'Highlighted target comment after tapping it from search '
+            'results':
+        'Beim Antippen eines Suchergebnisses wird der zugehörige '
+        'Kommentar hervorgehoben',
     'History': 'Verlauf',
     'Home Screen widgets match Hacki’s theme and show up to '
             'three stories in a medium widget or six in a large one.':
@@ -294,6 +661,7 @@ translationCatalogs = <String, Map<String, String>>{
     'How many stories do you want to download?':
         'Wie viele Artikel möchtest du herunterladen?',
     'How would you rate Hacki so far?': 'Wie würdest du Hacki bisher bewerten?',
+    'Huge performance boost!': 'Deutlich bessere Leistung!',
     'I agree to ': 'Ich akzeptiere die ',
     'Ids of favorites have been copied to clipboard.':
         'Die IDs der Favoriten wurden in die Zwischenablage '
@@ -301,8 +669,86 @@ translationCatalogs = <String, Map<String, String>>{
     'Image Alignment': 'Bildausrichtung',
     'Image saved.': 'Bild gespeichert.',
     'Import Favorites': 'Favoriten importieren',
+    'Improve loading mechanism.': 'Ladevorgang verbessert.',
+    'Improved': 'Verbesserungen',
+    'Improved Split View on tablet.':
+        'Geteilte Ansicht auf Tablets verbessert.',
+    'Improved Time Machine for ancestors lookup':
+        'Suche nach übergeordneten Kommentaren in der Zeitmaschine '
+        'verbessert',
+    'Improved back gesture.': 'Zurück-Geste verbessert.',
+    'Improved collapsed state of comment tile':
+        'Darstellung eingeklappter Kommentare verbessert',
+    'Improved comment collapsing feature.':
+        'Einklappen von Kommentaren verbessert.',
+    'Improved comments fetching by automatically falling back '
+            'to API when web scraping fails.':
+        'Wenn der Abruf von Kommentaren über die Website '
+        'fehlschlägt, wird automatisch die API verwendet.',
+    'Improved download progress bar':
+        'Fortschrittsbalken für Downloads verbessert',
+    'Improved download speed for offline mode.':
+        'Downloads für den Offlinemodus beschleunigt.',
+    'Improved feature discovery': 'Einführung in die Funktionen verbessert',
+    'Improved feature discovery flow.':
+        'Die Einführung in die Funktionen wurde verbessert.',
+    'Improved handling of HN rate limits and countdown banner '
+            'dismissal':
+        'Umgang mit Anfragelimits von Hacker News und Schließen '
+        'des Countdown-Banners verbessert',
+    'Improved image preview on story tile':
+        'Bildvorschau auf Artikelkacheln verbessert',
+    'Improved in-thread search results with highlighted '
+            'matching texts.':
+        'Treffer bei der Suche im Thread werden im Text '
+        'hervorgehoben.',
+    'Improved link preview.': 'Linkvorschau verbessert.',
+    'Improved logging and error handling in some places.':
+        'Protokollierung und Fehlerbehandlung an einigen Stellen '
+        'verbessert.',
+    'Improved offline experience.': 'Offlinemodus verbessert.',
+    'Improved offline experience: you can now choose how many '
+            'stories you want to download.':
+        'Du kannst jetzt auswählen, wie viele Artikel du zum '
+        'Offlinelesen herunterladen möchtest.',
+    'Improved offline reading experience.': 'Lesen im Offlinemodus verbessert.',
+    'Improved parser checker action': 'Workflow zur Parser-Prüfung verbessert',
+    'Improved performance by using compute to parse HTML.':
+        'HTML wird jetzt mit compute verarbeitet, um die Leistung '
+        'zu verbessern.',
+    'Improved post sharing experience.': 'Teilen von Beiträgen verbessert.',
+    'Improved scrolling performance of story screen.':
+        'Scrollen in der Artikelansicht beschleunigt.',
+    'Improved semantics for a11y.':
+        'Semantische Beschreibungen für die Barrierefreiheit '
+        'verbessert.',
+    'Improved story tile on tablet.': 'Artikelkacheln auf Tablets verbessert.',
+    'Improved story tile preview with a better scraper':
+        'Bessere Vorschau auf Artikelkacheln durch genauere '
+        'Auswertung der Webseite',
+    'Improved story tile.': 'Artikelkachel verbessert.',
+    'Improved thread appearance': 'Darstellung von Threads verbessert',
+    'Improved thread list scrolling performance':
+        'Flüssigeres Scrollen in der Threadliste',
     'In memory of Taro': 'In Erinnerung an Taro',
     'Inbox: {count}': 'Posteingang: {count}',
+    'Increased cache size of collapse state to 100_000 entries':
+        'Cache für den Einklappzustand auf 100.000 Einträge '
+        'vergrößert',
+    'Increased hit test area of URLs in comment text':
+        'Tippbereich für URLs in Kommentaren vergrößert',
+    'Increased max stale duration in cache interceptor for '
+            'comments from one minute to two minutes to lower chances '
+            'of being rate limited by HN (lemme know if you have '
+            'better idea for a more graceful way of comments fetching)':
+        'Kommentare dürfen jetzt zwei statt einer Minute lang aus '
+        'dem Cache stammen, um das Anfragelimit von Hacker News '
+        'seltener zu erreichen. Vorschläge für einen besseren '
+        'Abruf sind willkommen',
+    'Increased pixel ratio of shared screenshots':
+        'Auflösung geteilter Screenshots erhöht',
+    'Increased right side padding of compact story tile':
+        'Rechten Innenabstand kompakter Artikelkacheln vergrößert',
     'Indexed Story Tile': 'Nummerierte Artikelkachel',
     'Interesting': 'Interessant',
     'It will take longer time.': 'Dies dauert länger.',
@@ -318,6 +764,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Last downloaded at {dateTime}': 'Zuletzt heruntergeladen: {dateTime}',
     'Launches of YC startups': 'Starts von YC-Start-ups',
     'Lazy': 'Bei Bedarf',
+    'Lazy loading.': 'Inhalte werden bei Bedarf nachgeladen.',
     'Leading slide action': 'Vordere Wischaktion',
     'Left': 'Links',
     'Light': 'Hell',
@@ -359,9 +806,16 @@ translationCatalogs = <String, Map<String, String>>{
         'Artikeltitel gedrückt halten, um die Artikel-URL zu '
         'kopieren',
     'Look And Feel': 'Darstellung und Bedienung',
+    'Lowered iOS minimal requirement from 26 to 18.6':
+        'Mindestversion von iOS von 26 auf 18.6 gesenkt',
     'Manual Pagination': 'Manueller Seitenwechsel',
     'Mark all as read': 'Alle als gelesen markieren',
     'Mark as Read on': 'Als gelesen markieren beim',
+    'Material 3 design.': 'Design mit Material 3.',
+    'Missing comments in sub-thread due to corrupt collapse '
+            'state':
+        'Fehlende Kommentare in untergeordneten Threads durch '
+        'fehlerhaft gespeicherten Einklappzustand',
     'Monthly "Who Is Hiring" threads': 'Monatliche „Who Is Hiring“-Threads',
     'More': 'Mehr',
     'Most active current discussions': 'Die derzeit aktivsten Diskussionen',
@@ -373,9 +827,13 @@ translationCatalogs = <String, Map<String, String>>{
     'NOOB COMMENTS': 'NEULINGSKOMMENTARE',
     'NOOB STORIES': 'NEULINGSBEITRÄGE',
     'Natural': 'Natürlich',
+    'New comment indicator.': 'Anzeige für neue Kommentare.',
+    'New features suggested by @octoshrimpy':
+        'Neue Funktionen auf Vorschlag von @octoshrimpy',
     'New replies to your comments or stories will show up here.':
         'Neue Antworten auf deine Kommentare oder Artikel werden '
         'hier angezeigt.',
+    'New story tile layout.': 'Neues Layout für Artikelkacheln.',
     'Newest first': 'Neueste zuerst',
     'No': 'Nein',
     'No favorite comment.': 'Kein favorisierter Kommentar.',
@@ -401,6 +859,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Offline Mode': 'Offlinemodus',
     'Offline mode activated.': 'Offlinemodus aktiviert.',
     'Offline mode deactivated.': 'Offlinemodus deaktiviert.',
+    'Offline mode now can include web pages.':
+        'Jetzt lassen sich auch Webseiten offline lesen.',
     'Okay': 'Okay',
     'Oldest first': 'Älteste zuerst',
     'Open any Hacker News links in Hacki via the system share '
@@ -412,13 +872,42 @@ translationCatalogs = <String, Map<String, String>>{
         'Du bleibst angemeldet, wenn du Hacki offline öffnest. '
         'Ausgeblendete Artikel bleiben auch nach dem Aktualisieren '
         'ausgeblendet.',
+    'Optimized URL preview parsing':
+        'Verarbeitung von URLs für die Linkvorschau optimiert',
+    'Option to disable highlighted new comments (new comments '
+            'snack bar will still be displayed)':
+        'Die Hervorhebung neuer Kommentare lässt sich abschalten. '
+        'Der Hinweis auf neue Kommentare bleibt sichtbar',
+    'Option to disable preview text on collapsed comment tile':
+        'Die Textvorschau eingeklappter Kommentare lässt sich '
+        'deaktivieren',
+    'Option to enable swipe gesture for switching between tabs.':
+        'Option zum Tabwechsel per Wischgeste hinzugefügt.',
+    'Option to skip collapsed comments when using thread '
+            'navigation buttons':
+        'Beim Navigieren mit den Threadtasten können eingeklappte '
+        'Kommentare übersprungen werden',
+    'Other minor UI changes.': 'Weitere kleine Änderungen an der Oberfläche.',
+    'Overrode back button to shrink the story screen instead '
+            'of returning on tablet.':
+        'Auf Tablets verkleinert die Zurück-Taste jetzt die '
+        'Artikelansicht.',
     'POOL': 'POOL',
     'Particularly good comments from over the years':
         'Besonders gute Kommentare aus vielen Jahren',
     'Password': 'Passwort',
     'Pause video': 'Video pausieren',
+    'Performance and small UI improvements.':
+        'Leistung verbessert und kleine Änderungen an der '
+        'Oberfläche vorgenommen.',
+    'Performance boost. (Thanks to Flutter 3.0)':
+        'Bessere Leistung dank Flutter 3.0.',
+    'Performance improvements.': 'Leistung verbessert.',
     'Persist Collapse State': 'Einklappzustand dauerhaft speichern',
+    'Persisted collapse state for comments':
+        'Der eingeklappte Zustand von Kommentaren wird gespeichert',
     'Pick up where you left off': 'Dort weiterlesen, wo du aufgehört hast',
+    'Pick up where you left off.': 'Lies dort weiter, wo du aufgehört hast.',
     'Pin': 'Anheften',
     'Pin a Thread': 'Thread anheften',
     'Pin comment threads and revisit your last 50 stories in '
@@ -437,6 +926,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Please {dependencies} first.': 'Bitte zuerst {dependencies}.',
     'Points': 'Punkte',
     'Port': 'Port',
+    'Possible bug fix for #58. (fingers crossed)':
+        'Mögliche Lösung für #58. Drückt die Daumen!',
     'Possible parsing failure for item with id {itemId}...':
         'Möglicher Verarbeitungsfehler für Beitrag mit ID {itemId} '
         '…',
@@ -460,15 +951,39 @@ translationCatalogs = <String, Map<String, String>>{
             'Settings.':
         'Lies nach einem Update die Versionshinweise oder öffne '
         'das Änderungsprotokoll in den Einstellungen.',
+    'Read stories will now be greyed out.':
+        'Gelesene Artikel werden jetzt ausgegraut.',
+    'Read story IDs caching':
+        'IDs gelesener Artikel werden zwischengespeichert',
     'Read story marking is disabled.':
         'Das Markieren gelesener Artikel ist deaktiviert.',
+    'Reading experience improvements.': 'Lesekomfort verbessert.',
+    'Reduced haptic feedback when collapsing comments.':
+        'Haptisches Feedback beim Einklappen von Kommentaren '
+        'verringert.',
     'Regular': 'Normal',
+    'Release comment lock on tap':
+        'Beim Antippen wird die Kommentarsperre aufgehoben',
     'Remove': 'Entfernen',
     'Remove all favorites?': 'Alle Favoriten entfernen?',
     'Remove all pins?': 'Alle angehefteten Beiträge entfernen?',
+    "Removed `no new comments` snack bar. (I think it's rather "
+            'noisy)':
+        'Den häufig störenden Hinweis `Keine neuen Kommentare` '
+        'entfernt.',
+    'Removed comments refresh guard which prevents user to see '
+            'latest comments':
+        'Die Sperre beim Aktualisieren von Kommentaren wurde '
+        'entfernt, damit die neuesten Kommentare sichtbar sind',
+    'Removed duplicate highlight animation':
+        'Doppelte Hervorhebungsanimation entfernt',
     'Removed from Pins.': 'Nicht mehr angeheftet.',
     'Removed from favorites.': 'Aus Favoriten entfernt.',
     'Reorder {action}': '{action} neu anordnen',
+    'Replaced `ListView` with `ListView.builder`.':
+        '`ListView` durch `ListView.builder` ersetzt.',
+    'Replaced `jobs` tab with `best` tab.':
+        'Der Tab `Jobs` wurde durch den Tab `Beste` ersetzt.',
     'Replies and edits appear immediately after you submit '
             'them.':
         'Antworten und Änderungen erscheinen sofort nach dem '
@@ -482,6 +997,12 @@ translationCatalogs = <String, Map<String, String>>{
     'Reset Tips': 'Tipps zurücksetzen',
     'Reset item actions': 'Beitragsaktionen zurücksetzen',
     'Reset tabs': 'Tabs zurücksetzen',
+    'Reset thread navigation button positions when disabled':
+        'Beim Deaktivieren der Navigationstasten für Threads wird '
+        'ihre Position zurückgesetzt',
+    'Resizable submission panel in tablet mode.':
+        'Im Tabletmodus lässt sich die Größe des Eingabebereichs '
+        'für Beiträge ändern.',
     'Restore Default Settings': 'Standardeinstellungen wiederherstellen',
     'Restore default settings?': 'Standardeinstellungen wiederherstellen?',
     'Restore default tabs?': 'Standardtabs wiederherstellen?',
@@ -493,8 +1014,10 @@ translationCatalogs = <String, Map<String, String>>{
         'bestätigt und der Downloadfortschritt erscheint sofort '
         'auf der Startseite.',
     'Retry': 'Erneut versuchen',
+    'Return of true dark mode.': 'Der echte Dunkelmodus ist zurück.',
     'Rich Story Tile': 'Erweiterte Artikelkachel',
     'Right': 'Rechts',
+    'Roboto Slab as default font.': 'Roboto Slab ist die neue Standardschrift.',
     'SHOW': 'ZEIGEN',
     'Safari Reader': 'Safari-Lesemodus',
     'Save': 'Speichern',
@@ -519,6 +1042,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Search on HN': 'Auf HN suchen',
     'Secondary slide action': 'Zweite Wischaktion',
     'See all pins': 'Alle angehefteten Beiträge anzeigen',
+    'Separate screen for pins': 'Eigene Ansicht für angeheftete Beiträge',
     'Settings': 'Einstellungen',
     'Share': 'Teilen',
     'Share as image': 'Als Bild teilen',
@@ -539,9 +1063,15 @@ translationCatalogs = <String, Map<String, String>>{
     'Show translated comments when opening a thread.':
         'Übersetzte Kommentare beim Öffnen eines Threads anzeigen.',
     'Show translation': 'Übersetzung anzeigen',
+    'Shrunk comment JSON before storing it in local DB':
+        'JSON-Daten der Kommentare vor dem Speichern in der '
+        'lokalen Datenbank verkleinert',
     'Skip Buttons': 'Sprungtasten',
     'Skip over Collapsed Comments': 'Eingeklappte Kommentare überspringen',
     'Small': 'Klein',
+    'Small improvements.': 'Kleine Verbesserungen.',
+    'Some refactoring.': 'Teile des Codes überarbeitet.',
+    'Some small bugfixes.': 'Kleinere Fehler behoben.',
     'Something went wrong...': 'Etwas ist schiefgelaufen …',
     'Something went wrong...{face}': 'Etwas ist schiefgelaufen …{face}',
     'Source code': 'Quellcode',
@@ -561,10 +1091,17 @@ translationCatalogs = <String, Map<String, String>>{
     'Submit': 'Veröffentlichen',
     'Submit?': 'Veröffentlichen?',
     'Submitted': 'Veröffentlicht',
+    'Support for predictive back gesture.':
+        'Vorausschauende Zurück-Geste wird unterstützt.',
     'Swap leading and trailing panes':
         'Vordere und hintere Wischbereiche tauschen',
     'Swap slidable panes': 'Wischbereiche tauschen',
     'Swipe Gesture for Switching Tabs': 'Wischgeste zum Tabwechsel',
+    'Swipe left on comment tile to view its parents without '
+            'scrolling all the way up.':
+        'Wische auf einer Kommentarkachel nach links, um die '
+        'übergeordneten Kommentare zu sehen, ohne ganz nach oben '
+        'zu scrollen.',
     'Swipe left to view all ancestor comments.':
         'Nach links wischen, um alle übergeordneten Kommentare '
         'anzuzeigen.',
@@ -579,6 +1116,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Swipe right to reply, vote, and more.':
         'Nach rechts wischen, um zu antworten, abzustimmen und '
         'mehr.',
+    'Switched from `ListView` to `ListView.builder` for '
+            'displaying comments in story screen.':
+        'Die Artikelansicht verwendet für Kommentare jetzt '
+        '`ListView.builder` anstelle von `ListView`.',
     'Sync completed.': 'Synchronisierung abgeschlossen.',
     'Sync from Hacker News': 'Mit Hacker News synchronisieren',
     'System': 'System',
@@ -589,6 +1130,7 @@ translationCatalogs = <String, Map<String, String>>{
         'T_T Hoppla … Die URL konnte nicht verarbeitet werden. '
         'Bitte versuche es später erneut.',
     'Tab Settings': 'Tab-Einstellungen',
+    'Tab customization settings': 'Einstellungen zum Anpassen der Tabs',
     'Tab order': 'Tabreihenfolge',
     'Take a quick tour to see what Hacki can do?':
         'Eine kurze Tour machen, um die Funktionen von Hacki '
@@ -624,6 +1166,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Tap to adjust thread appearance in Settings.':
         'Tippe hier, um die Threaddarstellung in den Einstellungen '
         'anzupassen.',
+    'Tapping on comment in notification or history screen will '
+            'now lead you directly to the comment.':
+        'Wenn du in den Benachrichtigungen oder im Verlauf auf '
+        'einen Kommentar tippst, springst du direkt zu ihm.',
     'Taro and a dog curled up asleep, back to back':
         'Taro und ein Hund schlafen zusammengerollt Rücken an '
         'Rücken',
@@ -652,11 +1198,13 @@ translationCatalogs = <String, Map<String, String>>{
             'settings':
         'Die Textvorschau eingeklappter Kommentare lässt sich in '
         'den Einstellungen ausschalten',
+    'Text rendering improvements.': 'Textdarstellung verbessert.',
     'Text scale factor: {label}': 'Textskalierung: {label}',
     'The newest Ask HN (text) posts': 'Die neuesten Textbeiträge aus Ask HN',
     'The newest Show HN posts': 'Die neuesten Beiträge aus Show HN',
     'The newest submissions': 'Die neuesten Beiträge',
     'Theme': 'Design',
+    'Theming refactor': 'Code für die Designs überarbeitet',
     'This will not affect favorites saved in your Hacker News '
             'account.':
         'Dies hat keine Auswirkung auf die in deinem Hacker '
@@ -687,8 +1235,11 @@ translationCatalogs = <String, Map<String, String>>{
     'Turn on True Dark Mode in settings to use black background':
         'Echten Dunkelmodus in den Einstellungen aktivieren, um '
         'einen schwarzen Hintergrund zu verwenden',
+    'UI improvements.': 'Oberfläche verbessert.',
+    'UX improvements.': 'Bedienung verbessert.',
     'Unblock': 'Entsperren',
     'Unblock this user?': 'Diesen Nutzer entsperren?',
+    'Under the Hood': 'Technische Änderungen',
     'Undo flags on stories and comments.':
         'Nimm Meldungen zu Artikeln und Kommentaren zurück.',
     'Unfavorite': 'Aus Favoriten entfernen',
@@ -696,6 +1247,12 @@ translationCatalogs = <String, Map<String, String>>{
     'Unpin': 'Loslösen',
     'Updated Flutter to 3.50.4.':
         'Flutter wurde auf Version 3.50.4 aktualisiert.',
+    'Updated colors across onboarding and thread screens':
+        'Farben in der Einführung und der Threadansicht '
+        'aktualisiert',
+    'Updated thread appearance with multi-color indent lines':
+        'Mehrfarbige Einrückungslinien in Threads hinzugefügt',
+    'Upgraded to Flutter 3.41.4': 'Auf Flutter 3.41.4 aktualisiert',
     'Upvote': 'Positiv bewerten',
     'Upvoted': 'Positiv bewertet',
     'Url': 'URL',
@@ -739,6 +1296,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Web View Bottom Sheet': 'Webansicht am unteren Rand',
     'Web page not available.': 'Webseite nicht verfügbar.',
     'Welcome to Hacki!': 'Willkommen bei Hacki!',
+    "What's Changed": 'Was sich geändert hat',
+    "What's New": 'Neuigkeiten',
     "What's beyond the universe?": 'Was liegt jenseits des Universums?',
     'What’s new in Hacki {version}': 'Neu in Hacki {version}',
     'When you find yourself too deep in a thread, you can '
@@ -767,6 +1326,29 @@ translationCatalogs = <String, Map<String, String>>{
             'stories.':
         'Du bist derzeit im Offlinemodus. Beende ihn, um die '
         'neuesten Artikel zu laden.',
+    'You can now be directed straight to reader mode when it '
+            'is available.':
+        'Du kannst Artikel jetzt direkt im Lesemodus öffnen, wenn '
+        'er verfügbar ist.',
+    'You can now edit your comments.':
+        'Du kannst deine Kommentare jetzt bearbeiten.',
+    'You can now open and view comment thread in separate '
+            'screen.':
+        'Du kannst einen Kommentar-Thread jetzt in einer eigenen '
+        'Ansicht öffnen.',
+    'You can now submit links to Hacker News using Hacki.':
+        'Du kannst jetzt über Hacki Links bei Hacker News '
+        'einreichen.',
+    'You can now swipe the comment tile to right to reply and '
+            'vote.':
+        'Wische auf einem Kommentar nach rechts, um zu antworten '
+        'oder abzustimmen.',
+    'You can now tap on the top of comment tile to collapse '
+            'the comment.':
+        'Tippe oben auf eine Kommentarkachel, um den Kommentar '
+        'einzuklappen.',
+    'You can now view and participate in polls.':
+        'Du kannst jetzt Umfragen ansehen und daran teilnehmen.',
     'You can select text in the comment before tapping on '
             'Share button and the text will be highlighted in the '
             'resulting screenshot.':
@@ -794,15 +1376,78 @@ translationCatalogs = <String, Map<String, String>>{
     'Your past comments and stories will show up here.':
         'Deine bisherigen Kommentare und Artikel werden hier '
         'angezeigt.',
+    'access to Wikipedia and Wiktionary from text selection '
+            'toolbar.':
+        'Wikipedia und Wiktionary lassen sich über die '
+        'Werkzeugleiste der Textauswahl öffnen.',
+    'add `View root` button.':
+        'Taste `Ursprünglichen Beitrag anzeigen` hinzugefügt.',
+    "add ability to customize app's accent color.":
+        'Die Akzentfarbe der App lässt sich anpassen.',
+    'add ability to customize text scale factor.':
+        'Die Textgröße lässt sich anpassen.',
+    'add ability to import favorites using QR code.':
+        'Favoriten lassen sich per QR-Code importieren.',
+    'add ability to launch URLs in Custom Tabs on Android.':
+        'Unter Android können URLs in Custom Tabs geöffnet werden.',
+    'add ability to mark stories as read once scrolling past.':
+        'Artikel können beim Vorbeiscrollen als gelesen markiert '
+        'werden.',
+    'add ability to remove favorites by swiping.':
+        'Favoriten lassen sich durch Wischen entfernen.',
+    'add ability to render code snippets.':
+        'Codeausschnitte werden jetzt formatiert.',
+    'add ability to search in thread.':
+        'Du kannst jetzt innerhalb eines Threads suchen.',
+    'add ability to use Material 3 (experimental).':
+        'Material 3 lässt sich jetzt ausprobieren.',
+    'add ability to use pagination in home page.':
+        'Die Startseite lässt sich in Seiten aufteilen.',
+    'add collapse/expand animation to comment tile.':
+        'Ein- und Ausklappen von Kommentarkacheln animiert.',
+    'add date range quick actions in search screen. (suggested '
+            'by @LazyGeniusMan)':
+        'Schnellauswahl für Zeiträume in der Suche hinzugefügt. '
+        '(Vorschlag von @LazyGeniusMan)',
+    'add favorite to action menu.':
+        'Option zum Hinzufügen zu den Favoriten ins Aktionsmenü '
+        'aufgenommen.',
+    'add flutter as submodule': 'Flutter als Submodul hinzugefügt',
+    'add keyword filter.': 'Schlüsselwortfilter hinzugefügt.',
+    'add link to privacy policy.': 'Link zur Datenschutzerklärung hinzugefügt.',
+    'add monochrome icons for Android 13. (suggested by '
+            '@bblacher)':
+        'Einfarbige Symbole für Android 13 hinzugefügt. (Vorschlag '
+        'von @bblacher)',
+    'add sharing option.': 'Option zum Teilen hinzugefügt.',
+    'add timeout.': 'Zeitlimit hinzugefügt.',
+    'allow exporting favorites to clipboard.':
+        'Favoriten lassen sich in die Zwischenablage exportieren.',
     'ask_hn': 'FRAGEN',
+    'banner cleanup.': 'Banner aufgeräumt.',
     'blocked': 'blockiert',
+    'bugfixes.': 'Fehler behoben.',
+    'bump Flutter version and add `Noto Serif` font.':
+        'Flutter aktualisiert und Schriftart `Noto Serif` '
+        'hinzugefügt.',
+    'bump Flutter version to 3.10.1': 'Flutter auf Version 3.10.1 aktualisiert',
+    'bump Flutter version to 3.19.4': 'Flutter auf Version 3.19.4 aktualisiert',
+    'bump flutter to 3.7.2': 'Flutter auf 3.7.2 aktualisiert',
+    'bump flutter to 3.7.3': 'Flutter auf 3.7.3 aktualisiert',
+    'bump flutter version.': 'Flutter aktualisiert.',
+    'bump versions.': 'Versionsnummern erhöht.',
+    'bumped version.': 'Versionsnummer erhöht.',
     'by OP': 'vom OP',
     'by me': 'von mir',
+    'by {author} in {pullRequest}': 'von {author} in {pullRequest}',
     'by {author} {time}': 'von {author} {time}',
+    'cleanup.': 'Code aufgeräumt.',
     'clear': 'Leeren',
     'close': 'schließen',
     'comment': 'Kommentar',
     'date range': 'Datumsbereich',
+    'date time display customization.':
+        'Datums- und Zeitanzeige lassen sich anpassen.',
     'dead': 'gesperrt',
     'deleted': 'gelöscht',
     'disable {preference}': '{preference} deaktivieren',
@@ -829,6 +1474,48 @@ translationCatalogs = <String, Map<String, String>>{
     'exact match': 'genaue Übereinstimmung',
     'expand': 'erweitern',
     'experimental.': 'Experimentell.',
+    'fetch comments from HN web more gracefully while on wifi.':
+        'Kommentare werden im WLAN zuverlässiger von der '
+        'Hacker-News-Website abgerufen.',
+    'fix RegExp.': 'RegExp korrigiert.',
+    'fix auth for user with no activity.':
+        'Anmeldung für Konten ohne bisherige Aktivität korrigiert.',
+    'fix broken lazy loading.': 'Nachladen von Inhalten repariert.',
+    'fix capitalization.': 'Großschreibung korrigiert.',
+    'fix ci.': 'Fehler in der kontinuierlichen Integration behoben.',
+    'fix comment text parsing.': 'Verarbeitung von Kommentartexten korrigiert.',
+    'fix comment tile and bottom navigation bar.':
+        'Kommentarkachel und untere Navigationsleiste korrigiert.',
+    'fix comments repo.': 'Fehler im Kommentar-Repository behoben.',
+    'fix crashing on iOS.': 'Absturz unter iOS behoben.',
+    'fix err msg.': 'Fehlermeldung korrigiert.',
+    'fix expand animation.': 'Animation beim Ausklappen korrigiert.',
+    'fix link button.': 'Link-Taste korrigiert.',
+    'fix manual pagination button.':
+        'Taste zum manuellen Seitenwechsel korrigiert.',
+    'fix new comment indicator.': 'Anzeige für neue Kommentare korrigiert.',
+    'fix offline mode.': 'Offlinemodus korrigiert.',
+    'fix onboarding flow.': 'Fehler in der Einführung behoben.',
+    'fix push notification.': 'Push-Mitteilung korrigiert.',
+    'fix regex for getting item id.':
+        'Regulären Ausdruck zum Ermitteln der Beitrags-ID '
+        'korrigiert.',
+    'fix reply box in full screen.': 'Antwortfeld im Vollbildmodus korrigiert.',
+    'fix status bar for android.': 'Statusleiste unter Android korrigiert.',
+    'fix story tile description fallback.':
+        'Ersatztext für fehlende Artikelbeschreibungen korrigiert.',
+    'fix text scaling.': 'Textskalierung korrigiert.',
+    'fix the bug where draft is deleted without confirmation.':
+        'Entwürfe werden nicht mehr ohne Bestätigung gelöscht.',
+    'fix time machine.': 'Zeitmaschine korrigiert.',
+    'fix url parsing.': 'Verarbeitung von URLs korrigiert.',
+    'fixed inconsistent color on status bar.':
+        'Uneinheitliche Farbe der Statusleiste korrigiert.',
+    'fixed occasional over scrolling after collapsing a '
+            'comment.':
+        'Nach dem Einklappen eines Kommentars scrollt die Ansicht '
+        'nicht mehr gelegentlich zu weit.',
+    'font customization.': 'Die Schriftart lässt sich anpassen.',
     'from {date}': 'Ab {date}',
     'from {start} to {end}': 'Von {start} bis {end}',
     'front_page': 'TOP',
@@ -842,6 +1529,15 @@ translationCatalogs = <String, Map<String, String>>{
     'if disabled, tap on the top of comment tile to collapse.':
         'Wenn deaktiviert, zum Einklappen auf den oberen Teil der '
         'Kommentarkachel tippen.',
+    'improve date range picker in search screen. (suggested by '
+            '@LazyGeniusMan)':
+        'Zeitraumauswahl in der Suche verbessert. (Vorschlag von '
+        '@LazyGeniusMan)',
+    'improve onboarding experience.': 'Einführung für neue Nutzer verbessert.',
+    'improve search experience.': 'Suche verbessert.',
+    'improve shortcut buttons.': 'Schnellzugriffstasten verbessert.',
+    'improvements on HN and in-thread search UX.':
+        'Suche auf Hacker News und in Threads verbessert.',
     'just now': 'gerade eben',
     'keep the back and forward buttons together with the skip '
             'buttons. If disabled, they can be dragged around on their '
@@ -850,15 +1546,25 @@ translationCatalogs = <String, Map<String, String>>{
         'zusammenhalten. Wenn deaktiviert, lassen sie sich '
         'unabhängig verschieben.',
     'loading failed.': 'Laden fehlgeschlagen.',
+    'make slide panel less sensitive to gestures while thread '
+            'is being scrolled.':
+        'Das Seitenmenü reagiert beim Scrollen im Thread weniger '
+        'empfindlich auf Gesten.',
+    'minor UI fixes and improvements.':
+        'Kleinere Fehler behoben und die Oberfläche verbessert.',
     'more space for more text on rich story tile.':
         'Mehr Platz für Text auf erweiterten Artikelkacheln.',
+    'navigation shorts.': 'Kurzbefehle zur Navigation.',
     'new': 'neu',
+    'new font.': 'Neue Schriftart.',
     'newest first': 'neueste zuerst',
     'no comment yet': 'noch kein Kommentar',
     'no comment yet.': 'noch kein Kommentar.',
     'no preview text for collapsed comments.':
         'Keinen Vorschautext für eingeklappte Kommentare anzeigen.',
     'num_cmt': 'Anzahl der Kommentare',
+    'option to disable auto-scroll.':
+        'Automatisches Scrollen lässt sich deaktivieren.',
     'or': 'oder',
     'past day': 'Letzter Tag',
     'past month': 'Letzter Monat',
@@ -874,8 +1580,16 @@ translationCatalogs = <String, Map<String, String>>{
         'Einklappzustand von Kommentaren beim Verlassen eines '
         'Threads beibehalten.',
     'quote': 'zitieren',
+    'quotes and emphasis rendering.':
+        'Zitate und Hervorhebungen werden formatiert.',
     'real dark.': 'Richtig dunkel.',
+    'remove extra bottom padding of modal sheet on Android.':
+        'Überflüssigen unteren Abstand in modalen Fenstern unter '
+        'Android entfernt.',
     'reset': 'zurücksetzen',
+    'response indicator.': 'Anzeige für Antworten.',
+    'revert removal of dark mode with gray background.':
+        'Dunkelmodus mit grauem Hintergrund wiederhergestellt.',
     'scrolling past': 'Vorbeiscrollen',
     'scrolling past or tapping': 'Vorbeiscrollen oder Tippen',
     'send': 'senden',
@@ -908,6 +1622,11 @@ translationCatalogs = <String, Map<String, String>>{
     'show_hn': 'ZEIGEN',
     'skip over collapsed comments during navigation.':
         'Eingeklappte Kommentare bei der Navigation überspringen.',
+    'slightly optimize homepage performance.':
+        'Leistung der Startseite leicht verbessert.',
+    'small UI changes to search screen.':
+        'Kleine Änderungen an der Suchansicht.',
+    'small UI fixes.': 'Kleine Fehler in der Oberfläche behoben.',
     'so you can get stuff done.':
         'Damit du auch mal etwas anderes erledigen kannst.',
     'story': 'Artikel',
@@ -919,10 +1638,23 @@ translationCatalogs = <String, Map<String, String>>{
         'statt ihn auszugrauen.',
     'system default': 'Systemstandard',
     'tapping': 'Tippen',
+    'tiny fix.': 'Kleine Korrektur.',
+    'update Fastfile.': 'Fastfile aktualisiert.',
+    'update GitHub action.': 'GitHub Action aktualisiert.',
+    'update bottom sheet.': 'Menü am unteren Bildschirmrand aktualisiert.',
+    'update comment tile.': 'Kommentarkachel aktualisiert.',
+    'update commit_check.yml': 'commit_check.yml aktualisiert',
+    'update fontsize.': 'Schriftgröße aktualisiert.',
+    'update publish_ios.yml': 'publish_ios.yml aktualisiert',
+    'update story tile.': 'Artikelkachel aktualisiert.',
+    'update tap target of story tile.':
+        'Tippbereich der Artikelkachel angepasst.',
     'use Custom tabs for URLs. If disabled, default browser is '
             'used instead.':
         'Custom Tabs für URLs verwenden. Wenn deaktiviert, wird '
         'stattdessen der Standardbrowser verwendet.',
+    'use version number from `pubspec.yaml`':
+        'Versionsnummer aus `pubspec.yaml` übernommen',
     'wallpaper colors.': 'Farben des Hintergrundbildes.',
     '{count, plural, =1{1 new comment fetched.} other{{count} '
             'new comments fetched.}}':
@@ -1019,30 +1751,151 @@ translationCatalogs = <String, Map<String, String>>{
     'ACTIVE': 'ACTIVE',
     'API': 'API',
     'ASK': 'ASK',
+    'Ability to drag thread navigation buttons to place them '
+            'anywhere on the screen':
+        'Ability to drag thread navigation buttons to place them '
+        'anywhere on the screen',
+    'Ability to mark stories as read from home page.':
+        'Ability to mark stories as read from home page.',
+    'Ability to restore default settings (excluding accent '
+            'color and light/dark mode settings)':
+        'Ability to restore default settings (excluding accent '
+        'color and light/dark mode settings)',
+    'Ability to share pins': 'Ability to share pins',
+    'Ability to show url in story tile.': 'Ability to show url in story tile.',
+    'Ability to swipe to vote or open the Time Machine sheet':
+        'Ability to swipe to vote or open the Time Machine sheet',
+    'Ability to sync favorites from your Hacker News account.':
+        'Ability to sync favorites from your Hacker News account.',
     'Abort downloading?': 'Abort downloading?',
     'Abort editing?': 'Abort editing?',
     'About': 'About',
     'About {username}': 'About {username}',
     'About {username}. {about}': 'About {username}. {about}',
     'Accent Color': 'Accent Color',
+    'Access to action menu from home screen.':
+        'Access to action menu from home screen.',
     'Add domain': 'Add domain',
     'Add it to your favorites.': 'Add it to your favorites.',
     'Add keyword': 'Add keyword',
+    'Add local push notification for iOS.':
+        'Add local push notification for iOS.',
+    'Add tests.': 'Add tests.',
     'Add the new Stories on Hacker News widget and resize it '
             'to show one, three, six or ten stories.':
         'Add the new Stories on Hacker News widget and resize it '
         'to show one, three, six or ten stories.',
     'Add to favorites': 'Add to favorites',
     'Added': 'Added',
+    'Added "Search Hacker News" shortcut to the context menu':
+        'Added "Search Hacker News" shortcut to the context menu',
+    'Added GitHub Action for building Android APKs':
+        'Added GitHub Action for building Android APKs',
+    'Added Material You dynamic colors on Android (contributed '
+            'by @eames-palmer)':
+        'Added Material You dynamic colors on Android (contributed '
+        'by @eames-palmer)',
+    'Added `View in Browser` button to swipe right menu':
+        'Added `View in Browser` button to swipe right menu',
+    'Added a button on the thread screen for quick access to '
+            'settings screen':
+        'Added a button on the thread screen for quick access to '
+        'settings screen',
+    'Added a selector on settings page to select the data '
+            'source for stories.':
+        'Added a selector on settings page to select the data '
+        'source for stories.',
+    'Added ability for split view to be expanded to full '
+            'screen.':
+        'Added ability for split view to be expanded to full '
+        'screen.',
+    'Added ability to launch Hacki using Hacker News links '
+            '(Android only).':
+        'Added ability to launch Hacki using Hacker News links '
+        '(Android only).',
+    'Added ability to launch from system share sheet.':
+        'Added ability to launch from system share sheet.',
+    'Added ability to open HTTP links (Android only) (Thanks '
+            'to @Efreak).':
+        'Added ability to open HTTP links (Android only) (Thanks '
+        'to @Efreak).',
+    'Added an option in settings to display index on story '
+            'tile.':
+        'Added an option in settings to display index on story '
+        'tile.',
+    'Added an option in settings to hide story instead of '
+            'marking it gray.':
+        'Added an option in settings to hide story instead of '
+        'marking it gray.',
+    'Added an option to disable text scaling on share screen.':
+        'Added an option to disable text scaling on share screen.',
+    'Added an option to save image on share screen.':
+        'Added an option to save image on share screen.',
+    'Added capitalization to text fields.':
+        'Added capitalization to text fields.',
+    'Added clear data button.': 'Added clear data button.',
+    'Added custom filters for searching.':
+        'Added custom filters for searching.',
+    'Added font size setting to comments screen.':
+        'Added font size setting to comments screen.',
+    'Added import from files options for favorites import.':
+        'Added import from files options for favorites import.',
+    'Added last download date on settings screen.':
+        'Added last download date on settings screen.',
+    'Added metadata of user to bottom menu.':
+        'Added metadata of user to bottom menu.',
+    'Added metadata to story tile. (as suggested in #28)':
+        'Added metadata to story tile. (as suggested in #28)',
+    'Added more usage tips': 'Added more usage tips',
+    'Added offline mode.': 'Added offline mode.',
+    'Added onboarding flow.': 'Added onboarding flow.',
+    'Added option to disable floating buttons on the thread '
+            'screen':
+        'Added option to disable floating buttons on the thread '
+        'screen',
+    'Added option to filter for new comments in thread search':
+        'Added option to filter for new comments in thread search',
+    'Added points and number of comments filters to search '
+            'screen':
+        'Added points and number of comments filters to search '
+        'screen',
+    'Added preview image alignment setting':
+        'Added preview image alignment setting',
+    'Added separate screens for favorite stories and comments.':
+        'Added separate screens for favorite stories and comments.',
+    'Added share button.': 'Added share button.',
+    'Added support for Siri suggestions (iOS only).':
+        'Added support for Siri suggestions (iOS only).',
+    'Added support for tablet.': 'Added support for tablet.',
+    'Added tap anywhere to collapse.': 'Added tap anywhere to collapse.',
+    'Added the ability to tap a comment in Time Machine to '
+            'jump directly to it in the thread':
+        'Added the ability to tap a comment in Time Machine to '
+        'jump directly to it in the thread',
+    'Added the ability to tap a story tile’s favicon to open '
+            'its URL':
+        'Added the ability to tap a story tile’s favicon to open '
+        'its URL',
     'Added to Pins.': 'Added to Pins.',
     'Added to favorites.': 'Added to favorites.',
+    'Adjust dismissal thresholds for search and ancestor '
+            'comment sheets':
+        'Adjust dismissal thresholds for search and ancestor '
+        'comment sheets',
     'All': 'All',
     'All favorites have been removed.': 'All favorites have been removed.',
+    'Allowed favorites and pins to be synced across devices. '
+            '(iOS only)':
+        'Allowed favorites and pins to be synced across devices. '
+        '(iOS only)',
+    'Allowed users to sort comments in story screen.':
+        'Allowed users to sort comments in story screen.',
     'Ancestors:': 'Ancestors:',
     'Android': 'Android',
     'Ask HN (text) posts with at least a few points':
         'Ask HN (text) posts with at least a few points',
     'At level {level}.': 'At level {level}.',
+    'Auto scroll improvements.': 'Auto scroll improvements.',
     'Available tabs': 'Available tabs',
     'BEST': 'BEST',
     'BEST COMMENTS': 'BEST COMMENTS',
@@ -1050,6 +1903,16 @@ translationCatalogs = <String, Map<String, String>>{
     'Back to previous position': 'Back to previous position',
     'Block': 'Block',
     'Block this user?': 'Block this user?',
+    'Bug fixes.': 'Bug fixes.',
+    'Bugfixes.': 'Bugfixes.',
+    'Bump Flutter to 3.22.2.': 'Bump Flutter to 3.22.2.',
+    'Bump Flutter version to 3.47.7': 'Bump Flutter version to 3.47.7',
+    'Bump Flutter version to 3.7.1.': 'Bump Flutter version to 3.7.1.',
+    'Bump flutter version to 3.22.3.': 'Bump flutter version to 3.22.3.',
+    'Bumped Flutter version to 3.24.3.': 'Bumped Flutter version to 3.24.3.',
+    'Bumped Flutter version to 3.3.2.': 'Bumped Flutter version to 3.3.2.',
+    'Bumped JVM and Java versions for Android':
+        'Bumped JVM and Java versions for Android',
     'CLASSIC': 'CLASSIC',
     'Cache cleared!': 'Cache cleared!',
     'Cancel': 'Cancel',
@@ -1061,6 +1924,12 @@ translationCatalogs = <String, Map<String, String>>{
     'Cat sitting on a yellow bag in a cubby':
         'Cat sitting on a yellow bag in a cubby',
     'Changed': 'Changed',
+    'Changed caching strategy for comments so that rate limit '
+            'error happens less often':
+        'Changed caching strategy for comments so that rate limit '
+        'error happens less often',
+    'Changed reply fetching interval from 1 min to 5 mins.':
+        'Changed reply fetching interval from 1 min to 5 mins.',
     'Changelog': 'Changelog',
     'Choose from 10 app languages. On Android and iOS 18 or '
             'later, translate English comments on your device '
@@ -1113,6 +1982,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Could not read file.': 'Could not read file.',
     'Current front page submissions': 'Current front page submissions',
     'Current tabs': 'Current tabs',
+    'Customization of tab bar.': 'Customization of tab bar.',
     'Customize item actions': 'Customize item actions',
     'Customize swipe actions and swap the left and right '
             'sides. Preview, hide or reorder menu actions.':
@@ -1130,15 +2000,36 @@ translationCatalogs = <String, Map<String, String>>{
     'Default settings restored.': 'Default settings restored.',
     'Default tab bar': 'Default tab bar',
     'Default text scale factor': 'Default text scale factor',
+    'Delayed collapse cache initialization for smoother startup':
+        'Delayed collapse cache initialization for smoother startup',
     'Dev Mode': 'Dev Mode',
     'Dev mode disabled.': 'Dev mode disabled.',
     'Developer': 'Developer',
+    'Disabled `barrierDismissible` for download completion '
+            'dialog':
+        'Disabled `barrierDismissible` for download completion '
+        'dialog',
+    'Disabled auto focus on in-thread search field if user '
+            'entered from completion snack bar.':
+        'Disabled auto focus on in-thread search field if user '
+        'entered from completion snack bar.',
+    'Disabled collapse state caching for comment threads. '
+            '(Need to think through this more, right now only story '
+            'threads will have their comments collapse state cached)':
+        'Disabled collapse state caching for comment threads. '
+        '(Need to think through this more, right now only story '
+        'threads will have their comments collapse state cached)',
+    'Disabled last visit reminder when there is no internet '
+            'connection':
+        'Disabled last visit reminder when there is no internet '
+        'connection',
     'Disabling `Mark Read Stories` in settings will clear your '
             'existing read history':
         'Disabling `Mark Read Stories` in settings will clear your '
         'existing read history',
     'Dismiss': 'Dismiss',
     'Divider': 'Divider',
+    'Divider between story tiles.': 'Divider between story tiles.',
     'Do you want to block {author} and hide comments posted by '
             'this user?':
         'Do you want to block {author} and hide comments posted by '
@@ -1163,6 +2054,10 @@ translationCatalogs = <String, Map<String, String>>{
         'Downloading stories ({downloaded}/{total})',
     'Downvote': 'Downvote',
     'Downvoted': 'Downvoted',
+    'Draft will be cached and restored when the app is '
+            'relaunched. (temporary solution/walk-around for #53 )':
+        'Draft will be cached and restored when the app is '
+        'relaunched. (temporary solution/walk-around for #53 )',
     'Drag tabs across the divider to keep 1 to 5 tabs.':
         'Drag tabs across the divider to keep 1 to 5 tabs.',
     'Dynamic Colors': 'Dynamic Colors',
@@ -1192,7 +2087,9 @@ translationCatalogs = <String, Map<String, String>>{
         'logging in here again later after CAPTCHA is no longer '
         'needed.',
     'Failed to save image.': 'Failed to save image.',
+    'Fallback for web fetching failure': 'Fallback for web fetching failure',
     'Fav a Story': 'Fav a Story',
+    'Favicon in story tile.': 'Favicon in story tile.',
     'Favorite': 'Favorite',
     'Favorites imported successfully.': 'Favorites imported successfully.',
     'Feature Request': 'Feature Request',
@@ -1202,13 +2099,174 @@ translationCatalogs = <String, Map<String, String>>{
     'Filter Keywords': 'Filter Keywords',
     'Filter stories by domain, including subdomains.':
         'Filter stories by domain, including subdomains.',
+    'Fix comment tile.': 'Fix comment tile.',
+    'Fix download progress bar.': 'Fix download progress bar.',
+    'Fix splash screen.': 'Fix splash screen.',
     'Fixed': 'Fixed',
+    'Fixed QR code favorites export': 'Fixed QR code favorites export',
+    'Fixed an issue in comment cache which caused missing '
+            'comments in sub-thread screen.':
+        'Fixed an issue in comment cache which caused missing '
+        'comments in sub-thread screen.',
+    'Fixed auto-scroll on search target tap':
+        'Fixed auto-scroll on search target tap',
+    "Fixed bug that collapsed comment still visible when it's "
+            'parent is collapsed. (#32)':
+        "Fixed bug that collapsed comment still visible when it's "
+        'parent is collapsed. (#32)',
+    "Fixed bug that opening link doesn't work when the link "
+            'ends with a parenthesis (#33)':
+        "Fixed bug that opening link doesn't work when the link "
+        'ends with a parenthesis (#33)',
+    'Fixed collapsed comment tile when comment is flagged or '
+            'deleted':
+        'Fixed collapsed comment tile when comment is flagged or '
+        'deleted',
+    'Fixed comment list view auto-scroll behavior':
+        'Fixed comment list view auto-scroll behavior',
+    'Fixed comment order update while loading is in progress':
+        'Fixed comment order update while loading is in progress',
+    'Fixed comment parser.': 'Fixed comment parser.',
+    'Fixed comment seeking animation for in-thread search':
+        'Fixed comment seeking animation for in-thread search',
+    'Fixed comment text parsing': 'Fixed comment text parsing',
+    'Fixed comment tile on share screen.':
+        'Fixed comment tile on share screen.',
+    'Fixed comments being incorrectly marked as collapsed or '
+            'hidden':
+        'Fixed comments being incorrectly marked as collapsed or '
+        'hidden',
+    'Fixed comments cubit.': 'Fixed comments cubit.',
+    'Fixed comments not being uncollapsed on refresh.':
+        'Fixed comments not being uncollapsed on refresh.',
+    'Fixed conflicting gestures.': 'Fixed conflicting gestures.',
+    'Fixed deep links, including iOS cold start and back '
+            'navigation (contributed by @eames-palmer)':
+        'Fixed deep links, including iOS cold start and back '
+        'navigation (contributed by @eames-palmer)',
+    'Fixed deleted and dead comments being uncollapsible.':
+        'Fixed deleted and dead comments being uncollapsible.',
+    'Fixed download progress indicator blocking active snack '
+            'bars':
+        'Fixed download progress indicator blocking active snack '
+        'bars',
+    'Fixed download progress indicator.': 'Fixed download progress indicator.',
+    'Fixed duplicate search request due to incorrect equality '
+            'check':
+        'Fixed duplicate search request due to incorrect equality '
+        'check',
+    'Fixed error reporting in the HN web repository':
+        'Fixed error reporting in the HN web repository',
+    'Fixed exit button color on offline banner':
+        'Fixed exit button color on offline banner',
+    'Fixed favorites sync.': 'Fixed favorites sync.',
+    'Fixed feature discovery on thread screen':
+        'Fixed feature discovery on thread screen',
     'Fixed freezes and scrolling issues after posting a reply, '
             'duplicate navigation history entries and home tab '
             'reordering.':
         'Fixed freezes and scrolling issues after posting a reply, '
         'duplicate navigation history entries and home tab '
         'reordering.',
+    'Fixed highlighted text being dropped in comments':
+        'Fixed highlighted text being dropped in comments',
+    'Fixed in-thread search result navigation':
+        'Fixed in-thread search result navigation',
+    'Fixed in-thread search text reset button':
+        'Fixed in-thread search text reset button',
+    'Fixed inconsistent background color of modal sheets':
+        'Fixed inconsistent background color of modal sheets',
+    'Fixed inconsistent color on tips': 'Fixed inconsistent color on tips',
+    'Fixed inconsistent font size.': 'Fixed inconsistent font size.',
+    'Fixed incorrect meta data about stories in comment tiles.':
+        'Fixed incorrect meta data about stories in comment tiles.',
+    'Fixed infinite loading during login flow. (#58)':
+        'Fixed infinite loading during login flow. (#58)',
+    'Fixed irresponsive search field when query is empty':
+        'Fixed irresponsive search field when query is empty',
+    'Fixed janky auto-scroll animation on the thread screen':
+        'Fixed janky auto-scroll animation on the thread screen',
+    'Fixed janky indent line collapse animation':
+        'Fixed janky indent line collapse animation',
+    'Fixed jerky animation of skip buttons':
+        'Fixed jerky animation of skip buttons',
+    'Fixed labels.': 'Fixed labels.',
+    'Fixed login snack bar not being dismissed automatically':
+        'Fixed login snack bar not being dismissed automatically',
+    'Fixed lost collapse state on sub-thread screen.':
+        'Fixed lost collapse state on sub-thread screen.',
+    'Fixed lost collapse state when user quits the app on '
+            'thread screen':
+        'Fixed lost collapse state when user quits the app on '
+        'thread screen',
+    'Fixed missing indent line on thread screen when entered '
+            'from submission or favorites screen':
+        'Fixed missing indent line on thread screen when entered '
+        'from submission or favorites screen',
+    'Fixed navigation bar background color on Android. '
+            '(Suggested by @wnhrt , thanks!)':
+        'Fixed navigation bar background color on Android. '
+        '(Suggested by @wnhrt , thanks!)',
+    'Fixed new comments being erased after comments order '
+            'change':
+        'Fixed new comments being erased after comments order '
+        'change',
+    'Fixed new replies notifications': 'Fixed new replies notifications',
+    'Fixed new state being wrongly erased when changing '
+            'comments order.':
+        'Fixed new state being wrongly erased when changing '
+        'comments order.',
+    'Fixed occasional stale or missing comments after refresh '
+            'on thread screen':
+        'Fixed occasional stale or missing comments after refresh '
+        'on thread screen',
+    'Fixed parsing of embedded URLs in comments':
+        'Fixed parsing of embedded URLs in comments',
+    'Fixed poll not being refreshed after pulling down to '
+            'refresh.':
+        'Fixed poll not being refreshed after pulling down to '
+        'refresh.',
+    'Fixed quote button missing on the reply sheet':
+        'Fixed quote button missing on the reply sheet',
+    "Fixed reply box's behavior.": "Fixed reply box's behavior.",
+    'Fixed scrolling physics of thread screen on iOS':
+        'Fixed scrolling physics of thread screen on iOS',
+    'Fixed search screen overflow': 'Fixed search screen overflow',
+    'Fixed stack view overflowing on thread screen':
+        'Fixed stack view overflowing on thread screen',
+    'Fixed story tile UI for hidden stories':
+        'Fixed story tile UI for hidden stories',
+    'Fixed tablet mode.': 'Fixed tablet mode.',
+    'Fixed tap on status bar to scroll to top':
+        'Fixed tap on status bar to scroll to top',
+    "Fixed the bug that pinned stories won't open comment "
+            'section directly.':
+        "Fixed the bug that pinned stories won't open comment "
+        'section directly.',
+    "Fixed the bug that refreshing story screen won't properly "
+            'refresh the poll.':
+        "Fixed the bug that refreshing story screen won't properly "
+        'refresh the poll.',
+    'Fixed the bug where reply box cannot be expanded in '
+            'editing mode.':
+        'Fixed the bug where reply box cannot be expanded in '
+        'editing mode.',
+    'Fixed the issue where certain scroll views ignored the '
+            'status bar tap gesture for scrolling to top on iOS':
+        'Fixed the issue where certain scroll views ignored the '
+        'status bar tap gesture for scrolling to top on iOS',
+    'Fixed the issue where home page content keeps getting '
+            'refreshed every time the orientation changes.':
+        'Fixed the issue where home page content keeps getting '
+        'refreshed every time the orientation changes.',
+    'Fixed time machine cubit.': 'Fixed time machine cubit.',
+    'Fixed time machine dialog.': 'Fixed time machine dialog.',
+    'Fixed unexpected sound when opening certain stories':
+        'Fixed unexpected sound when opening certain stories',
+    'Fixed unresponsive ancestor comments sheet':
+        'Fixed unresponsive ancestor comments sheet',
+    'Fixed web parser.': 'Fixed web parser.',
+    'Fixes': 'Fixes',
     'Flag': 'Flag',
     'Flag this comment posted by {author}?':
         'Flag this comment posted by {author}?',
@@ -1225,10 +2283,13 @@ translationCatalogs = <String, Map<String, String>>{
         'Front page submissions for a given day (e.g. 2016-06-20)',
     'Frontpage as voted by ancient accounts':
         'Frontpage as voted by ancient accounts',
+    'Full Changelog': 'Full Changelog',
     'Go to Settings': 'Go to Settings',
     'Go to parent': 'Go to parent',
     'Go to root': 'Go to root',
     'Go to settings': 'Go to settings',
+    'Graceful handling of rate limit errors from HN':
+        'Graceful handling of rate limit errors from HN',
     'Gray Out Read Stories': 'Gray Out Read Stories',
     'HIGHLIGHTS': 'HIGHLIGHTS',
     'HIRING': 'HIRING',
@@ -1242,6 +2303,7 @@ translationCatalogs = <String, Map<String, String>>{
         'connection of that browser.',
     'Hacker News Guidelines': 'Hacker News Guidelines',
     'Hacker News Theme': 'Hacker News Theme',
+    'Hacker News theme.': 'Hacker News theme.',
     'Hacki is completely free and open source. Your feedback '
             'keeps me motivated to make it even better.':
         'Hacki is completely free and open source. Your feedback '
@@ -1266,6 +2328,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Highest-voted recent comments': 'Highest-voted recent comments',
     'Highest-voted recent links': 'Highest-voted recent links',
     'Highlight New Comments': 'Highlight New Comments',
+    'Highlighted target comment after tapping it from search '
+            'results':
+        'Highlighted target comment after tapping it from search '
+        'results',
     'History': 'History',
     'Home Screen widgets match Hacki’s theme and show up to '
             'three stories in a medium widget or six in a large one.':
@@ -1281,14 +2347,84 @@ translationCatalogs = <String, Map<String, String>>{
     'How many stories do you want to download?':
         'How many stories do you want to download?',
     'How would you rate Hacki so far?': 'How would you rate Hacki so far?',
+    'Huge performance boost!': 'Huge performance boost!',
     'I agree to ': 'I agree to ',
     'Ids of favorites have been copied to clipboard.':
         'Ids of favorites have been copied to clipboard.',
     'Image Alignment': 'Image Alignment',
     'Image saved.': 'Image saved.',
     'Import Favorites': 'Import Favorites',
+    'Improve loading mechanism.': 'Improve loading mechanism.',
+    'Improved': 'Improved',
+    'Improved Split View on tablet.': 'Improved Split View on tablet.',
+    'Improved Time Machine for ancestors lookup':
+        'Improved Time Machine for ancestors lookup',
+    'Improved back gesture.': 'Improved back gesture.',
+    'Improved collapsed state of comment tile':
+        'Improved collapsed state of comment tile',
+    'Improved comment collapsing feature.':
+        'Improved comment collapsing feature.',
+    'Improved comments fetching by automatically falling back '
+            'to API when web scraping fails.':
+        'Improved comments fetching by automatically falling back '
+        'to API when web scraping fails.',
+    'Improved download progress bar': 'Improved download progress bar',
+    'Improved download speed for offline mode.':
+        'Improved download speed for offline mode.',
+    'Improved feature discovery': 'Improved feature discovery',
+    'Improved feature discovery flow.': 'Improved feature discovery flow.',
+    'Improved handling of HN rate limits and countdown banner '
+            'dismissal':
+        'Improved handling of HN rate limits and countdown banner '
+        'dismissal',
+    'Improved image preview on story tile':
+        'Improved image preview on story tile',
+    'Improved in-thread search results with highlighted '
+            'matching texts.':
+        'Improved in-thread search results with highlighted '
+        'matching texts.',
+    'Improved link preview.': 'Improved link preview.',
+    'Improved logging and error handling in some places.':
+        'Improved logging and error handling in some places.',
+    'Improved offline experience.': 'Improved offline experience.',
+    'Improved offline experience: you can now choose how many '
+            'stories you want to download.':
+        'Improved offline experience: you can now choose how many '
+        'stories you want to download.',
+    'Improved offline reading experience.':
+        'Improved offline reading experience.',
+    'Improved parser checker action': 'Improved parser checker action',
+    'Improved performance by using compute to parse HTML.':
+        'Improved performance by using compute to parse HTML.',
+    'Improved post sharing experience.': 'Improved post sharing experience.',
+    'Improved scrolling performance of story screen.':
+        'Improved scrolling performance of story screen.',
+    'Improved semantics for a11y.': 'Improved semantics for a11y.',
+    'Improved story tile on tablet.': 'Improved story tile on tablet.',
+    'Improved story tile preview with a better scraper':
+        'Improved story tile preview with a better scraper',
+    'Improved story tile.': 'Improved story tile.',
+    'Improved thread appearance': 'Improved thread appearance',
+    'Improved thread list scrolling performance':
+        'Improved thread list scrolling performance',
     'In memory of Taro': 'In memory of Taro',
     'Inbox: {count}': 'Inbox: {count}',
+    'Increased cache size of collapse state to 100_000 entries':
+        'Increased cache size of collapse state to 100_000 entries',
+    'Increased hit test area of URLs in comment text':
+        'Increased hit test area of URLs in comment text',
+    'Increased max stale duration in cache interceptor for '
+            'comments from one minute to two minutes to lower chances '
+            'of being rate limited by HN (lemme know if you have '
+            'better idea for a more graceful way of comments fetching)':
+        'Increased max stale duration in cache interceptor for '
+        'comments from one minute to two minutes to lower chances '
+        'of being rate limited by HN (lemme know if you have '
+        'better idea for a more graceful way of comments fetching)',
+    'Increased pixel ratio of shared screenshots':
+        'Increased pixel ratio of shared screenshots',
+    'Increased right side padding of compact story tile':
+        'Increased right side padding of compact story tile',
     'Indexed Story Tile': 'Indexed Story Tile',
     'Interesting': 'Interesting',
     'It will take longer time.': 'It will take longer time.',
@@ -1303,6 +2439,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Last downloaded at {dateTime}': 'Last downloaded at {dateTime}',
     'Launches of YC startups': 'Launches of YC startups',
     'Lazy': 'Lazy',
+    'Lazy loading.': 'Lazy loading.',
     'Leading slide action': 'Leading slide action',
     'Left': 'Left',
     'Light': 'Light',
@@ -1340,9 +2477,16 @@ translationCatalogs = <String, Map<String, String>>{
     'Long press on story title to copy its article URL':
         'Long press on story title to copy its article URL',
     'Look And Feel': 'Look And Feel',
+    'Lowered iOS minimal requirement from 26 to 18.6':
+        'Lowered iOS minimal requirement from 26 to 18.6',
     'Manual Pagination': 'Manual Pagination',
     'Mark all as read': 'Mark all as read',
     'Mark as Read on': 'Mark as Read on',
+    'Material 3 design.': 'Material 3 design.',
+    'Missing comments in sub-thread due to corrupt collapse '
+            'state':
+        'Missing comments in sub-thread due to corrupt collapse '
+        'state',
     'Monthly "Who Is Hiring" threads': 'Monthly "Who Is Hiring" threads',
     'More': 'More',
     'Most active current discussions': 'Most active current discussions',
@@ -1354,8 +2498,12 @@ translationCatalogs = <String, Map<String, String>>{
     'NOOB COMMENTS': 'NOOB COMMENTS',
     'NOOB STORIES': 'NOOB STORIES',
     'Natural': 'Natural',
+    'New comment indicator.': 'New comment indicator.',
+    'New features suggested by @octoshrimpy':
+        'New features suggested by @octoshrimpy',
     'New replies to your comments or stories will show up here.':
         'New replies to your comments or stories will show up here.',
+    'New story tile layout.': 'New story tile layout.',
     'Newest first': 'Newest first',
     'No': 'No',
     'No favorite comment.': 'No favorite comment.',
@@ -1377,6 +2525,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Offline Mode': 'Offline Mode',
     'Offline mode activated.': 'Offline mode activated.',
     'Offline mode deactivated.': 'Offline mode deactivated.',
+    'Offline mode now can include web pages.':
+        'Offline mode now can include web pages.',
     'Okay': 'Okay',
     'Oldest first': 'Oldest first',
     'Open any Hacker News links in Hacki via the system share '
@@ -1387,13 +2537,39 @@ translationCatalogs = <String, Map<String, String>>{
             'stories stay hidden after a refresh.':
         'Opening Hacki offline no longer signs you out. Hidden '
         'stories stay hidden after a refresh.',
+    'Optimized URL preview parsing': 'Optimized URL preview parsing',
+    'Option to disable highlighted new comments (new comments '
+            'snack bar will still be displayed)':
+        'Option to disable highlighted new comments (new comments '
+        'snack bar will still be displayed)',
+    'Option to disable preview text on collapsed comment tile':
+        'Option to disable preview text on collapsed comment tile',
+    'Option to enable swipe gesture for switching between tabs.':
+        'Option to enable swipe gesture for switching between tabs.',
+    'Option to skip collapsed comments when using thread '
+            'navigation buttons':
+        'Option to skip collapsed comments when using thread '
+        'navigation buttons',
+    'Other minor UI changes.': 'Other minor UI changes.',
+    'Overrode back button to shrink the story screen instead '
+            'of returning on tablet.':
+        'Overrode back button to shrink the story screen instead '
+        'of returning on tablet.',
     'POOL': 'POOL',
     'Particularly good comments from over the years':
         'Particularly good comments from over the years',
     'Password': 'Password',
     'Pause video': 'Pause video',
+    'Performance and small UI improvements.':
+        'Performance and small UI improvements.',
+    'Performance boost. (Thanks to Flutter 3.0)':
+        'Performance boost. (Thanks to Flutter 3.0)',
+    'Performance improvements.': 'Performance improvements.',
     'Persist Collapse State': 'Persist Collapse State',
+    'Persisted collapse state for comments':
+        'Persisted collapse state for comments',
     'Pick up where you left off': 'Pick up where you left off',
+    'Pick up where you left off.': 'Pick up where you left off.',
     'Pin': 'Pin',
     'Pin a Thread': 'Pin a Thread',
     'Pin comment threads and revisit your last 50 stories in '
@@ -1411,6 +2587,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Please {dependencies} first.': 'Please {dependencies} first.',
     'Points': 'Points',
     'Port': 'Port',
+    'Possible bug fix for #58. (fingers crossed)':
+        'Possible bug fix for #58. (fingers crossed)',
     'Possible parsing failure for item with id {itemId}...':
         'Possible parsing failure for item with id {itemId}...',
     'Post submitted.': 'Post submitted.',
@@ -1432,14 +2610,35 @@ translationCatalogs = <String, Map<String, String>>{
             'Settings.':
         'Read release notes after an update or open Changelog in '
         'Settings.',
+    'Read stories will now be greyed out.':
+        'Read stories will now be greyed out.',
+    'Read story IDs caching': 'Read story IDs caching',
     'Read story marking is disabled.': 'Read story marking is disabled.',
+    'Reading experience improvements.': 'Reading experience improvements.',
+    'Reduced haptic feedback when collapsing comments.':
+        'Reduced haptic feedback when collapsing comments.',
     'Regular': 'Regular',
+    'Release comment lock on tap': 'Release comment lock on tap',
     'Remove': 'Remove',
     'Remove all favorites?': 'Remove all favorites?',
     'Remove all pins?': 'Remove all pins?',
+    "Removed `no new comments` snack bar. (I think it's rather "
+            'noisy)':
+        "Removed `no new comments` snack bar. (I think it's rather "
+        'noisy)',
+    'Removed comments refresh guard which prevents user to see '
+            'latest comments':
+        'Removed comments refresh guard which prevents user to see '
+        'latest comments',
+    'Removed duplicate highlight animation':
+        'Removed duplicate highlight animation',
     'Removed from Pins.': 'Removed from Pins.',
     'Removed from favorites.': 'Removed from favorites.',
     'Reorder {action}': 'Reorder {action}',
+    'Replaced `ListView` with `ListView.builder`.':
+        'Replaced `ListView` with `ListView.builder`.',
+    'Replaced `jobs` tab with `best` tab.':
+        'Replaced `jobs` tab with `best` tab.',
     'Replies and edits appear immediately after you submit '
             'them.':
         'Replies and edits appear immediately after you submit '
@@ -1453,6 +2652,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Reset Tips': 'Reset Tips',
     'Reset item actions': 'Reset item actions',
     'Reset tabs': 'Reset tabs',
+    'Reset thread navigation button positions when disabled':
+        'Reset thread navigation button positions when disabled',
+    'Resizable submission panel in tablet mode.':
+        'Resizable submission panel in tablet mode.',
     'Restore Default Settings': 'Restore Default Settings',
     'Restore default settings?': 'Restore default settings?',
     'Restore default tabs?': 'Restore default tabs?',
@@ -1463,8 +2666,10 @@ translationCatalogs = <String, Map<String, String>>{
         'confirmations, and immediate download progress on the '
         'home screen.',
     'Retry': 'Retry',
+    'Return of true dark mode.': 'Return of true dark mode.',
     'Rich Story Tile': 'Rich Story Tile',
     'Right': 'Right',
+    'Roboto Slab as default font.': 'Roboto Slab as default font.',
     'SHOW': 'SHOW',
     'Safari Reader': 'Safari Reader',
     'Save': 'Save',
@@ -1488,6 +2693,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Search on HN': 'Search on HN',
     'Secondary slide action': 'Secondary slide action',
     'See all pins': 'See all pins',
+    'Separate screen for pins': 'Separate screen for pins',
     'Settings': 'Settings',
     'Share': 'Share',
     'Share as image': 'Share as image',
@@ -1508,9 +2714,14 @@ translationCatalogs = <String, Map<String, String>>{
     'Show translated comments when opening a thread.':
         'Show translated comments when opening a thread.',
     'Show translation': 'Show translation',
+    'Shrunk comment JSON before storing it in local DB':
+        'Shrunk comment JSON before storing it in local DB',
     'Skip Buttons': 'Skip Buttons',
     'Skip over Collapsed Comments': 'Skip over Collapsed Comments',
     'Small': 'Small',
+    'Small improvements.': 'Small improvements.',
+    'Some refactoring.': 'Some refactoring.',
+    'Some small bugfixes.': 'Some small bugfixes.',
     'Something went wrong...': 'Something went wrong...',
     'Something went wrong...{face}': 'Something went wrong...{face}',
     'Source code': 'Source code',
@@ -1530,9 +2741,15 @@ translationCatalogs = <String, Map<String, String>>{
     'Submit': 'Submit',
     'Submit?': 'Submit?',
     'Submitted': 'Submitted',
+    'Support for predictive back gesture.':
+        'Support for predictive back gesture.',
     'Swap leading and trailing panes': 'Swap leading and trailing panes',
     'Swap slidable panes': 'Swap slidable panes',
     'Swipe Gesture for Switching Tabs': 'Swipe Gesture for Switching Tabs',
+    'Swipe left on comment tile to view its parents without '
+            'scrolling all the way up.':
+        'Swipe left on comment tile to view its parents without '
+        'scrolling all the way up.',
     'Swipe left to view all ancestor comments.':
         'Swipe left to view all ancestor comments.',
     'Swipe right on a comment and tap the dots icon to search '
@@ -1543,6 +2760,10 @@ translationCatalogs = <String, Map<String, String>>{
         'Swipe right on story title to vote or share',
     'Swipe right to reply, vote, and more.':
         'Swipe right to reply, vote, and more.',
+    'Switched from `ListView` to `ListView.builder` for '
+            'displaying comments in story screen.':
+        'Switched from `ListView` to `ListView.builder` for '
+        'displaying comments in story screen.',
     'Sync completed.': 'Sync completed.',
     'Sync from Hacker News': 'Sync from Hacker News',
     'System': 'System',
@@ -1553,6 +2774,7 @@ translationCatalogs = <String, Map<String, String>>{
         'T_T Oops... Unable to parse the URL, please try again '
         'later.',
     'Tab Settings': 'Tab Settings',
+    'Tab customization settings': 'Tab customization settings',
     'Tab order': 'Tab order',
     'Take a quick tour to see what Hacki can do?':
         'Take a quick tour to see what Hacki can do?',
@@ -1582,6 +2804,10 @@ translationCatalogs = <String, Map<String, String>>{
         'thread.\n\nDrag to move the button around.',
     'Tap to adjust thread appearance in Settings.':
         'Tap to adjust thread appearance in Settings.',
+    'Tapping on comment in notification or history screen will '
+            'now lead you directly to the comment.':
+        'Tapping on comment in notification or history screen will '
+        'now lead you directly to the comment.',
     'Taro and a dog curled up asleep, back to back':
         'Taro and a dog curled up asleep, back to back',
     'Taro and a dog napping together on a pet bed':
@@ -1606,11 +2832,13 @@ translationCatalogs = <String, Map<String, String>>{
             'settings':
         'Text preview on collapsed comment can be turned off in '
         'settings',
+    'Text rendering improvements.': 'Text rendering improvements.',
     'Text scale factor: {label}': 'Text scale factor: {label}',
     'The newest Ask HN (text) posts': 'The newest Ask HN (text) posts',
     'The newest Show HN posts': 'The newest Show HN posts',
     'The newest submissions': 'The newest submissions',
     'Theme': 'Theme',
+    'Theming refactor': 'Theming refactor',
     'This will not affect favorites saved in your Hacker News '
             'account.':
         'This will not affect favorites saved in your Hacker News '
@@ -1640,14 +2868,22 @@ translationCatalogs = <String, Map<String, String>>{
     'True Dark Mode': 'True Dark Mode',
     'Turn on True Dark Mode in settings to use black background':
         'Turn on True Dark Mode in settings to use black background',
+    'UI improvements.': 'UI improvements.',
+    'UX improvements.': 'UX improvements.',
     'Unblock': 'Unblock',
     'Unblock this user?': 'Unblock this user?',
+    'Under the Hood': 'Under the Hood',
     'Undo flags on stories and comments.':
         'Undo flags on stories and comments.',
     'Unfavorite': 'Unfavorite',
     'Unflag': 'Unflag',
     'Unpin': 'Unpin',
     'Updated Flutter to 3.50.4.': 'Updated Flutter to 3.50.4.',
+    'Updated colors across onboarding and thread screens':
+        'Updated colors across onboarding and thread screens',
+    'Updated thread appearance with multi-color indent lines':
+        'Updated thread appearance with multi-color indent lines',
+    'Upgraded to Flutter 3.41.4': 'Upgraded to Flutter 3.41.4',
     'Upvote': 'Upvote',
     'Upvoted': 'Upvoted',
     'Url': 'Url',
@@ -1687,6 +2923,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Web View Bottom Sheet': 'Web View Bottom Sheet',
     'Web page not available.': 'Web page not available.',
     'Welcome to Hacki!': 'Welcome to Hacki!',
+    "What's Changed": "What's Changed",
+    "What's New": "What's New",
     "What's beyond the universe?": "What's beyond the universe?",
     'What’s new in Hacki {version}': 'What’s new in Hacki {version}',
     'When you find yourself too deep in a thread, you can '
@@ -1713,6 +2951,27 @@ translationCatalogs = <String, Map<String, String>>{
             'stories.':
         'You are currently in offline mode. Exit to fetch latest '
         'stories.',
+    'You can now be directed straight to reader mode when it '
+            'is available.':
+        'You can now be directed straight to reader mode when it '
+        'is available.',
+    'You can now edit your comments.': 'You can now edit your comments.',
+    'You can now open and view comment thread in separate '
+            'screen.':
+        'You can now open and view comment thread in separate '
+        'screen.',
+    'You can now submit links to Hacker News using Hacki.':
+        'You can now submit links to Hacker News using Hacki.',
+    'You can now swipe the comment tile to right to reply and '
+            'vote.':
+        'You can now swipe the comment tile to right to reply and '
+        'vote.',
+    'You can now tap on the top of comment tile to collapse '
+            'the comment.':
+        'You can now tap on the top of comment tile to collapse '
+        'the comment.',
+    'You can now view and participate in polls.':
+        'You can now view and participate in polls.',
     'You can select text in the comment before tapping on '
             'Share button and the text will be highlighted in the '
             'resulting screenshot.':
@@ -1737,15 +2996,71 @@ translationCatalogs = <String, Map<String, String>>{
         'Your latest 50 visited stories will show up here.',
     'Your past comments and stories will show up here.':
         'Your past comments and stories will show up here.',
+    'access to Wikipedia and Wiktionary from text selection '
+            'toolbar.':
+        'access to Wikipedia and Wiktionary from text selection '
+        'toolbar.',
+    'add `View root` button.': 'add `View root` button.',
+    "add ability to customize app's accent color.":
+        "add ability to customize app's accent color.",
+    'add ability to customize text scale factor.':
+        'add ability to customize text scale factor.',
+    'add ability to import favorites using QR code.':
+        'add ability to import favorites using QR code.',
+    'add ability to launch URLs in Custom Tabs on Android.':
+        'add ability to launch URLs in Custom Tabs on Android.',
+    'add ability to mark stories as read once scrolling past.':
+        'add ability to mark stories as read once scrolling past.',
+    'add ability to remove favorites by swiping.':
+        'add ability to remove favorites by swiping.',
+    'add ability to render code snippets.':
+        'add ability to render code snippets.',
+    'add ability to search in thread.': 'add ability to search in thread.',
+    'add ability to use Material 3 (experimental).':
+        'add ability to use Material 3 (experimental).',
+    'add ability to use pagination in home page.':
+        'add ability to use pagination in home page.',
+    'add collapse/expand animation to comment tile.':
+        'add collapse/expand animation to comment tile.',
+    'add date range quick actions in search screen. (suggested '
+            'by @LazyGeniusMan)':
+        'add date range quick actions in search screen. (suggested '
+        'by @LazyGeniusMan)',
+    'add favorite to action menu.': 'add favorite to action menu.',
+    'add flutter as submodule': 'add flutter as submodule',
+    'add keyword filter.': 'add keyword filter.',
+    'add link to privacy policy.': 'add link to privacy policy.',
+    'add monochrome icons for Android 13. (suggested by '
+            '@bblacher)':
+        'add monochrome icons for Android 13. (suggested by '
+        '@bblacher)',
+    'add sharing option.': 'add sharing option.',
+    'add timeout.': 'add timeout.',
+    'allow exporting favorites to clipboard.':
+        'allow exporting favorites to clipboard.',
     'ask_hn': 'ask_hn',
+    'banner cleanup.': 'banner cleanup.',
     'blocked': 'blocked',
+    'bugfixes.': 'bugfixes.',
+    'bump Flutter version and add `Noto Serif` font.':
+        'bump Flutter version and add `Noto Serif` font.',
+    'bump Flutter version to 3.10.1': 'bump Flutter version to 3.10.1',
+    'bump Flutter version to 3.19.4': 'bump Flutter version to 3.19.4',
+    'bump flutter to 3.7.2': 'bump flutter to 3.7.2',
+    'bump flutter to 3.7.3': 'bump flutter to 3.7.3',
+    'bump flutter version.': 'bump flutter version.',
+    'bump versions.': 'bump versions.',
+    'bumped version.': 'bumped version.',
     'by OP': 'by OP',
     'by me': 'by me',
+    'by {author} in {pullRequest}': 'by {author} in {pullRequest}',
     'by {author} {time}': 'by {author} {time}',
+    'cleanup.': 'cleanup.',
     'clear': 'clear',
     'close': 'close',
     'comment': 'comment',
     'date range': 'date range',
+    'date time display customization.': 'date time display customization.',
     'dead': 'dead',
     'deleted': 'deleted',
     'disable {preference}': 'disable {preference}',
@@ -1772,6 +3087,44 @@ translationCatalogs = <String, Map<String, String>>{
     'exact match': 'exact match',
     'expand': 'expand',
     'experimental.': 'experimental.',
+    'fetch comments from HN web more gracefully while on wifi.':
+        'fetch comments from HN web more gracefully while on wifi.',
+    'fix RegExp.': 'fix RegExp.',
+    'fix auth for user with no activity.':
+        'fix auth for user with no activity.',
+    'fix broken lazy loading.': 'fix broken lazy loading.',
+    'fix capitalization.': 'fix capitalization.',
+    'fix ci.': 'fix ci.',
+    'fix comment text parsing.': 'fix comment text parsing.',
+    'fix comment tile and bottom navigation bar.':
+        'fix comment tile and bottom navigation bar.',
+    'fix comments repo.': 'fix comments repo.',
+    'fix crashing on iOS.': 'fix crashing on iOS.',
+    'fix err msg.': 'fix err msg.',
+    'fix expand animation.': 'fix expand animation.',
+    'fix link button.': 'fix link button.',
+    'fix manual pagination button.': 'fix manual pagination button.',
+    'fix new comment indicator.': 'fix new comment indicator.',
+    'fix offline mode.': 'fix offline mode.',
+    'fix onboarding flow.': 'fix onboarding flow.',
+    'fix push notification.': 'fix push notification.',
+    'fix regex for getting item id.': 'fix regex for getting item id.',
+    'fix reply box in full screen.': 'fix reply box in full screen.',
+    'fix status bar for android.': 'fix status bar for android.',
+    'fix story tile description fallback.':
+        'fix story tile description fallback.',
+    'fix text scaling.': 'fix text scaling.',
+    'fix the bug where draft is deleted without confirmation.':
+        'fix the bug where draft is deleted without confirmation.',
+    'fix time machine.': 'fix time machine.',
+    'fix url parsing.': 'fix url parsing.',
+    'fixed inconsistent color on status bar.':
+        'fixed inconsistent color on status bar.',
+    'fixed occasional over scrolling after collapsing a '
+            'comment.':
+        'fixed occasional over scrolling after collapsing a '
+        'comment.',
+    'font customization.': 'font customization.',
     'from {date}': 'from {date}',
     'from {start} to {end}': 'from {start} to {end}',
     'front_page': 'front_page',
@@ -1782,6 +3135,15 @@ translationCatalogs = <String, Map<String, String>>{
     'iOS': 'iOS',
     'if disabled, tap on the top of comment tile to collapse.':
         'if disabled, tap on the top of comment tile to collapse.',
+    'improve date range picker in search screen. (suggested by '
+            '@LazyGeniusMan)':
+        'improve date range picker in search screen. (suggested by '
+        '@LazyGeniusMan)',
+    'improve onboarding experience.': 'improve onboarding experience.',
+    'improve search experience.': 'improve search experience.',
+    'improve shortcut buttons.': 'improve shortcut buttons.',
+    'improvements on HN and in-thread search UX.':
+        'improvements on HN and in-thread search UX.',
     'just now': 'just now',
     'keep the back and forward buttons together with the skip '
             'buttons. If disabled, they can be dragged around on their '
@@ -1790,15 +3152,23 @@ translationCatalogs = <String, Map<String, String>>{
         'buttons. If disabled, they can be dragged around on their '
         'own.',
     'loading failed.': 'loading failed.',
+    'make slide panel less sensitive to gestures while thread '
+            'is being scrolled.':
+        'make slide panel less sensitive to gestures while thread '
+        'is being scrolled.',
+    'minor UI fixes and improvements.': 'minor UI fixes and improvements.',
     'more space for more text on rich story tile.':
         'more space for more text on rich story tile.',
+    'navigation shorts.': 'navigation shorts.',
     'new': 'new',
+    'new font.': 'new font.',
     'newest first': 'newest first',
     'no comment yet': 'no comment yet',
     'no comment yet.': 'no comment yet.',
     'no preview text for collapsed comments.':
         'no preview text for collapsed comments.',
     'num_cmt': 'num_cmt',
+    'option to disable auto-scroll.': 'option to disable auto-scroll.',
     'or': 'or',
     'past day': 'past day',
     'past month': 'past month',
@@ -1812,8 +3182,14 @@ translationCatalogs = <String, Map<String, String>>{
     'preserve collapse state of comments upon leaving a thread.':
         'preserve collapse state of comments upon leaving a thread.',
     'quote': 'quote',
+    'quotes and emphasis rendering.': 'quotes and emphasis rendering.',
     'real dark.': 'real dark.',
+    'remove extra bottom padding of modal sheet on Android.':
+        'remove extra bottom padding of modal sheet on Android.',
     'reset': 'reset',
+    'response indicator.': 'response indicator.',
+    'revert removal of dark mode with gray background.':
+        'revert removal of dark mode with gray background.',
     'scrolling past': 'scrolling past',
     'scrolling past or tapping': 'scrolling past or tapping',
     'send': 'send',
@@ -1841,6 +3217,10 @@ translationCatalogs = <String, Map<String, String>>{
     'show_hn': 'show_hn',
     'skip over collapsed comments during navigation.':
         'skip over collapsed comments during navigation.',
+    'slightly optimize homepage performance.':
+        'slightly optimize homepage performance.',
+    'small UI changes to search screen.': 'small UI changes to search screen.',
+    'small UI fixes.': 'small UI fixes.',
     'so you can get stuff done.': 'so you can get stuff done.',
     'story': 'story',
     'swipe gesture only': 'swipe gesture only',
@@ -1850,10 +3230,22 @@ translationCatalogs = <String, Map<String, String>>{
         'hide the story instead of marking it gray.',
     'system default': 'system default',
     'tapping': 'tapping',
+    'tiny fix.': 'tiny fix.',
+    'update Fastfile.': 'update Fastfile.',
+    'update GitHub action.': 'update GitHub action.',
+    'update bottom sheet.': 'update bottom sheet.',
+    'update comment tile.': 'update comment tile.',
+    'update commit_check.yml': 'update commit_check.yml',
+    'update fontsize.': 'update fontsize.',
+    'update publish_ios.yml': 'update publish_ios.yml',
+    'update story tile.': 'update story tile.',
+    'update tap target of story tile.': 'update tap target of story tile.',
     'use Custom tabs for URLs. If disabled, default browser is '
             'used instead.':
         'use Custom tabs for URLs. If disabled, default browser is '
         'used instead.',
+    'use version number from `pubspec.yaml`':
+        'use version number from `pubspec.yaml`',
     'wallpaper colors.': 'wallpaper colors.',
     '{count, plural, =1{1 new comment fetched.} other{{count} '
             'new comments fetched.}}':
@@ -1946,31 +3338,167 @@ translationCatalogs = <String, Map<String, String>>{
     'ACTIVE': 'ACTIVOS',
     'API': 'API',
     'ASK': 'PREGUNTAS',
+    'Ability to drag thread navigation buttons to place them '
+            'anywhere on the screen':
+        'Puedes arrastrar los botones de navegación del hilo a '
+        'cualquier punto de la pantalla',
+    'Ability to mark stories as read from home page.':
+        'Ahora puedes marcar historias como leídas desde la página '
+        'de inicio.',
+    'Ability to restore default settings (excluding accent '
+            'color and light/dark mode settings)':
+        'Opción para restablecer los ajustes predeterminados sin '
+        'cambiar el color de acento ni el modo claro u oscuro',
+    'Ability to share pins': 'Ahora puedes compartir elementos fijados',
+    'Ability to show url in story tile.':
+        'Opción para mostrar la URL en la tarjeta de la historia.',
+    'Ability to swipe to vote or open the Time Machine sheet':
+        'Desliza el dedo para votar o abrir el panel de la Máquina '
+        'del tiempo',
+    'Ability to sync favorites from your Hacker News account.':
+        'Ahora puedes sincronizar los favoritos de tu cuenta de '
+        'Hacker News.',
     'Abort downloading?': '¿Cancelar la descarga?',
     'Abort editing?': '¿Cancelar la edición?',
     'About': 'Acerca de',
     'About {username}': 'Acerca de {username}',
     'About {username}. {about}': 'Acerca de {username}. {about}',
     'Accent Color': 'Color de acento',
+    'Access to action menu from home screen.':
+        'Acceso al menú de acciones desde la pantalla de inicio.',
     'Add domain': 'Añadir dominio',
     'Add it to your favorites.': 'Añádela a tus favoritos.',
     'Add keyword': 'Añadir palabra clave',
+    'Add local push notification for iOS.':
+        'Se añadieron notificaciones locales en iOS.',
+    'Add tests.': 'Nuevas pruebas.',
     'Add the new Stories on Hacker News widget and resize it '
             'to show one, three, six or ten stories.':
         'Añade el nuevo widget «Stories on Hacker News» y ajusta '
         'su tamaño para mostrar una, tres, seis o diez historias.',
     'Add to favorites': 'Añadir a favoritos',
     'Added': 'Novedades',
+    'Added "Search Hacker News" shortcut to the context menu':
+        'Nuevo atajo «Buscar en Hacker News» en el menú contextual',
+    'Added GitHub Action for building Android APKs':
+        'Nueva acción de GitHub para generar APK de Android',
+    'Added Material You dynamic colors on Android (contributed '
+            'by @eames-palmer)':
+        'Nuevos colores dinámicos de Material You en Android '
+        '(contribución de @eames-palmer)',
+    'Added `View in Browser` button to swipe right menu':
+        'Nuevo botón `Ver en el navegador` en el menú que aparece '
+        'al deslizar a la derecha',
+    'Added a button on the thread screen for quick access to '
+            'settings screen':
+        'Nuevo botón para acceder rápidamente a los ajustes desde '
+        'un hilo',
+    'Added a selector on settings page to select the data '
+            'source for stories.':
+        'Ahora puedes elegir en Ajustes la fuente de datos de las '
+        'historias.',
+    'Added ability for split view to be expanded to full '
+            'screen.':
+        'Ahora puedes ampliar la vista dividida a pantalla '
+        'completa.',
+    'Added ability to launch Hacki using Hacker News links '
+            '(Android only).':
+        'Ahora puedes abrir Hacki desde enlaces de Hacker News '
+        '(solo en Android).',
+    'Added ability to launch from system share sheet.':
+        'Ahora puedes abrir Hacki desde el menú de compartir del '
+        'sistema.',
+    'Added ability to open HTTP links (Android only) (Thanks '
+            'to @Efreak).':
+        'Ahora se pueden abrir enlaces HTTP (solo en Android). '
+        'Gracias a @Efreak.',
+    'Added an option in settings to display index on story '
+            'tile.':
+        'Nueva opción en Ajustes para numerar las tarjetas de las '
+        'historias.',
+    'Added an option in settings to hide story instead of '
+            'marking it gray.':
+        'Nueva opción en Ajustes para ocultar las historias leídas '
+        'en vez de mostrarlas en gris.',
+    'Added an option to disable text scaling on share screen.':
+        'Opción para desactivar el ajuste de escala del texto en '
+        'la pantalla de compartir.',
+    'Added an option to save image on share screen.':
+        'Nueva opción para guardar la imagen desde la pantalla de '
+        'compartir.',
+    'Added capitalization to text fields.':
+        'Los campos de texto ahora usan mayúsculas automáticas.',
+    'Added clear data button.': 'Nuevo botón para borrar los datos.',
+    'Added custom filters for searching.':
+        'Se añadieron filtros de búsqueda personalizados.',
+    'Added font size setting to comments screen.':
+        'Nuevo ajuste del tamaño de letra en la pantalla de '
+        'comentarios.',
+    'Added import from files options for favorites import.':
+        'Nuevas opciones para importar favoritos desde archivos.',
+    'Added last download date on settings screen.':
+        'La pantalla de ajustes ahora muestra la fecha de la '
+        'última descarga.',
+    'Added metadata of user to bottom menu.':
+        'Se añadieron metadatos del usuario al menú inferior.',
+    'Added metadata to story tile. (as suggested in #28)':
+        'Se añadieron metadatos a las tarjetas de las historias, '
+        'como se sugirió en #28.',
+    'Added more usage tips': 'Nuevos consejos de uso',
+    'Added offline mode.': 'Nuevo modo sin conexión.',
+    'Added onboarding flow.': 'Nueva guía de bienvenida.',
+    'Added option to disable floating buttons on the thread '
+            'screen':
+        'Opción para desactivar los botones flotantes del hilo',
+    'Added option to filter for new comments in thread search':
+        'Opción para buscar solo comentarios nuevos en un hilo',
+    'Added points and number of comments filters to search '
+            'screen':
+        'Nuevos filtros de búsqueda por puntos y número de '
+        'comentarios',
+    'Added preview image alignment setting':
+        'Nuevo ajuste de alineación de la imagen de vista previa',
+    'Added separate screens for favorite stories and comments.':
+        'Nuevas pantallas separadas para historias y comentarios '
+        'favoritos.',
+    'Added share button.': 'Nuevo botón para compartir.',
+    'Added support for Siri suggestions (iOS only).':
+        'Se añadió compatibilidad con las sugerencias de Siri '
+        '(solo en iOS).',
+    'Added support for tablet.': 'Se añadió compatibilidad con tabletas.',
+    'Added tap anywhere to collapse.':
+        'Ahora puedes tocar cualquier parte de un comentario para '
+        'contraerlo.',
+    'Added the ability to tap a comment in Time Machine to '
+            'jump directly to it in the thread':
+        'Toca un comentario en la Máquina del tiempo para ir '
+        'directamente a él en el hilo',
+    'Added the ability to tap a story tile’s favicon to open '
+            'its URL':
+        'Toca el icono del sitio en la tarjeta de la historia para '
+        'abrir su URL',
     'Added to Pins.': 'Añadido a Fijados.',
     'Added to favorites.': 'Añadido a favoritos.',
+    'Adjust dismissal thresholds for search and ancestor '
+            'comment sheets':
+        'Se ajustó el gesto necesario para cerrar los paneles de '
+        'búsqueda y de comentarios anteriores',
     'All': 'Todas',
     'All favorites have been removed.': 'Se han eliminado todos los favoritos.',
+    'Allowed favorites and pins to be synced across devices. '
+            '(iOS only)':
+        'Ahora puedes sincronizar los favoritos y los elementos '
+        'fijados entre dispositivos (solo en iOS).',
+    'Allowed users to sort comments in story screen.':
+        'Ahora puedes ordenar los comentarios en la pantalla de la '
+        'historia.',
     'Ancestors:': 'Comentarios superiores:',
     'Android': 'Android',
     'Ask HN (text) posts with at least a few points':
         'Publicaciones de texto de Ask HN con al menos unos pocos '
         'puntos',
     'At level {level}.': 'En el nivel {level}.',
+    'Auto scroll improvements.': 'Mejoras en el desplazamiento automático.',
     'Available tabs': 'Pestañas disponibles',
     'BEST': 'MEJORES',
     'BEST COMMENTS': 'MEJORES COMENTARIOS',
@@ -1978,6 +3506,21 @@ translationCatalogs = <String, Map<String, String>>{
     'Back to previous position': 'Volver a la posición anterior',
     'Block': 'Bloquear',
     'Block this user?': '¿Bloquear a este usuario?',
+    'Bug fixes.': 'Corrección de errores.',
+    'Bugfixes.': 'Correcciones de errores.',
+    'Bump Flutter to 3.22.2.': 'Actualización de Flutter a la versión 3.22.2.',
+    'Bump Flutter version to 3.47.7':
+        'Actualización de Flutter a la versión 3.47.7',
+    'Bump Flutter version to 3.7.1.':
+        'Actualización de Flutter a la versión 3.7.1.',
+    'Bump flutter version to 3.22.3.':
+        'Actualización de Flutter a la versión 3.22.3.',
+    'Bumped Flutter version to 3.24.3.':
+        'Se actualizó Flutter a la versión 3.24.3.',
+    'Bumped Flutter version to 3.3.2.':
+        'Se actualizó Flutter a la versión 3.3.2.',
+    'Bumped JVM and Java versions for Android':
+        'Actualización de la JVM y Java para Android',
     'CLASSIC': 'CLÁSICO',
     'Cache cleared!': '¡Caché borrada!',
     'Cancel': 'Cancelar',
@@ -1989,6 +3532,13 @@ translationCatalogs = <String, Map<String, String>>{
     'Cat sitting on a yellow bag in a cubby':
         'Gato sentado sobre una bolsa amarilla en un estante',
     'Changed': 'Cambios',
+    'Changed caching strategy for comments so that rate limit '
+            'error happens less often':
+        'Se ajustó la caché de comentarios para reducir los '
+        'errores por exceso de solicitudes',
+    'Changed reply fetching interval from 1 min to 5 mins.':
+        'El intervalo de consulta de respuestas pasó de 1 a 5 '
+        'minutos.',
     'Changelog': 'Historial de cambios',
     'Choose from 10 app languages. On Android and iOS 18 or '
             'later, translate English comments on your device '
@@ -2048,6 +3598,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Could not read file.': 'No se pudo leer el archivo.',
     'Current front page submissions': 'Publicaciones actuales de portada',
     'Current tabs': 'Pestañas actuales',
+    'Customization of tab bar.': 'Personalización de la barra de pestañas.',
     'Customize item actions': 'Personalizar acciones de elementos',
     'Customize swipe actions and swap the left and right '
             'sides. Preview, hide or reorder menu actions.':
@@ -2067,15 +3618,38 @@ translationCatalogs = <String, Map<String, String>>{
         'Se han restablecido los ajustes predeterminados.',
     'Default tab bar': 'Barra de pestañas predeterminada',
     'Default text scale factor': 'Escala de texto predeterminada',
+    'Delayed collapse cache initialization for smoother startup':
+        'Se retrasó la inicialización de la caché de comentarios '
+        'contraídos para agilizar el inicio',
     'Dev Mode': 'Modo de desarrollador',
     'Dev mode disabled.': 'Modo de desarrollador desactivado.',
     'Developer': 'Desarrollador',
+    'Disabled `barrierDismissible` for download completion '
+            'dialog':
+        'Se desactivó `barrierDismissible` en el aviso de descarga '
+        'completada',
+    'Disabled auto focus on in-thread search field if user '
+            'entered from completion snack bar.':
+        'Al acceder desde el aviso de finalización, el campo de '
+        'búsqueda del hilo ya no se activa automáticamente.',
+    'Disabled collapse state caching for comment threads. '
+            '(Need to think through this more, right now only story '
+            'threads will have their comments collapse state cached)':
+        'Se desactivó la caché del estado de contracción en los '
+        'hilos de comentarios. Por ahora solo se guarda en los '
+        'hilos de historias, a la espera de una solución mejor.',
+    'Disabled last visit reminder when there is no internet '
+            'connection':
+        'Se desactivó el recordatorio de la última visita cuando '
+        'no hay conexión a Internet',
     'Disabling `Mark Read Stories` in settings will clear your '
             'existing read history':
         'Desactivar «Atenuar historias leídas» en ajustes borrará '
         'tu historial de lectura',
     'Dismiss': 'Cerrar',
     'Divider': 'Separador',
+    'Divider between story tiles.':
+        'Separador entre las tarjetas de las historias.',
     'Do you want to block {author} and hide comments posted by '
             'this user?':
         '¿Quieres bloquear a {author} y ocultar sus comentarios?',
@@ -2098,6 +3672,11 @@ translationCatalogs = <String, Map<String, String>>{
         'Descargando historias ({downloaded}/{total})',
     'Downvote': 'Votar en contra',
     'Downvoted': 'Voto en contra enviado',
+    'Draft will be cached and restored when the app is '
+            'relaunched. (temporary solution/walk-around for #53 )':
+        'Los borradores se guardan en caché y se recuperan al '
+        'volver a abrir la aplicación. Solución provisional para '
+        '#53.',
     'Drag tabs across the divider to keep 1 to 5 tabs.':
         'Arrastra las pestañas de un lado al otro de la línea para '
         'elegir entre 1 y 5.',
@@ -2128,7 +3707,10 @@ translationCatalogs = <String, Map<String, String>>{
         'navegador para comprobarlo. Puedes volver a intentarlo '
         'aquí cuando ya no se requiera el CAPTCHA.',
     'Failed to save image.': 'No se pudo guardar la imagen.',
+    'Fallback for web fetching failure':
+        'Método alternativo cuando falla la carga desde la web',
     'Fav a Story': 'Añadir una historia a favoritos',
+    'Favicon in story tile.': 'Icono del sitio en la tarjeta de la historia.',
     'Favorite': 'Favorito',
     'Favorites imported successfully.': 'Favoritos importados correctamente.',
     'Feature Request': 'Solicitar función',
@@ -2138,7 +3720,83 @@ translationCatalogs = <String, Map<String, String>>{
     'Filter Keywords': 'Filtrar palabras clave',
     'Filter stories by domain, including subdomains.':
         'Filtra historias por dominio, incluidos los subdominios.',
+    'Fix comment tile.': 'Corrección de la tarjeta de comentarios.',
+    'Fix download progress bar.':
+        'Corrección de la barra de progreso de las descargas.',
+    'Fix splash screen.':
+        'Corrección de la pantalla de inicio de la aplicación.',
     'Fixed': 'Correcciones',
+    'Fixed QR code favorites export':
+        'Se corrigió la exportación de favoritos mediante código QR',
+    'Fixed an issue in comment cache which caused missing '
+            'comments in sub-thread screen.':
+        'Se corrigió un error de la caché que ocultaba comentarios '
+        'al abrir un hilo secundario.',
+    'Fixed auto-scroll on search target tap':
+        'Se corrigió el desplazamiento automático al tocar un '
+        'resultado de búsqueda',
+    "Fixed bug that collapsed comment still visible when it's "
+            'parent is collapsed. (#32)':
+        'Se corrigió un error que dejaba visible un comentario '
+        'contraído al contraer el comentario superior. (#32)',
+    "Fixed bug that opening link doesn't work when the link "
+            'ends with a parenthesis (#33)':
+        'Ya se abren correctamente los enlaces que terminan en '
+        'paréntesis. (#33)',
+    'Fixed collapsed comment tile when comment is flagged or '
+            'deleted':
+        'Se corrigió la tarjeta contraída de los comentarios '
+        'denunciados o eliminados',
+    'Fixed comment list view auto-scroll behavior':
+        'Se corrigió el desplazamiento automático de la lista de '
+        'comentarios',
+    'Fixed comment order update while loading is in progress':
+        'Se corrigió el cambio de orden de los comentarios durante '
+        'la carga',
+    'Fixed comment parser.': 'Se corrigió el analizador de comentarios.',
+    'Fixed comment seeking animation for in-thread search':
+        'Se corrigió la animación al ir a un comentario desde la '
+        'búsqueda del hilo',
+    'Fixed comment text parsing':
+        'Se corrigió el análisis del texto de los comentarios',
+    'Fixed comment tile on share screen.':
+        'Se corrigió la tarjeta de comentarios en la pantalla de '
+        'compartir.',
+    'Fixed comments being incorrectly marked as collapsed or '
+            'hidden':
+        'Los comentarios ya no se marcan por error como contraídos '
+        'u ocultos',
+    'Fixed comments cubit.': 'Se corrigió el Cubit de los comentarios.',
+    'Fixed comments not being uncollapsed on refresh.':
+        'Los comentarios vuelven a expandirse al actualizar.',
+    'Fixed conflicting gestures.': 'Se resolvieron conflictos entre gestos.',
+    'Fixed deep links, including iOS cold start and back '
+            'navigation (contributed by @eames-palmer)':
+        'Se corrigieron los enlaces profundos, incluidos el inicio '
+        'en frío en iOS y la navegación hacia atrás (contribución '
+        'de @eames-palmer)',
+    'Fixed deleted and dead comments being uncollapsible.':
+        'Ya se pueden contraer los comentarios eliminados y '
+        'inactivos.',
+    'Fixed download progress indicator blocking active snack '
+            'bars':
+        'El indicador de progreso de las descargas ya no tapa los '
+        'avisos visibles',
+    'Fixed download progress indicator.':
+        'Se corrigió el indicador de progreso de las descargas.',
+    'Fixed duplicate search request due to incorrect equality '
+            'check':
+        'Se corrigió una comprobación de igualdad que duplicaba '
+        'las solicitudes de búsqueda',
+    'Fixed error reporting in the HN web repository':
+        'Se corrigió el informe de errores del repositorio web de '
+        'HN',
+    'Fixed exit button color on offline banner':
+        'Se corrigió el color del botón de salida en el aviso del '
+        'modo sin conexión',
+    'Fixed favorites sync.': 'Se corrigió la sincronización de favoritos.',
+    'Fixed feature discovery on thread screen':
+        'Se corrigió la presentación de las funciones en los hilos',
     'Fixed freezes and scrolling issues after posting a reply, '
             'duplicate navigation history entries and home tab '
             'reordering.':
@@ -2146,6 +3804,125 @@ translationCatalogs = <String, Map<String, String>>{
         'desplazamiento tras enviar una respuesta, las entradas '
         'duplicadas en el historial de navegación y los errores al '
         'reordenar las pestañas de inicio.',
+    'Fixed highlighted text being dropped in comments':
+        'El texto resaltado ya no desaparece de los comentarios',
+    'Fixed in-thread search result navigation':
+        'Se corrigió la navegación por los resultados de búsqueda '
+        'dentro de un hilo',
+    'Fixed in-thread search text reset button':
+        'Se corrigió el botón para borrar el texto de búsqueda '
+        'dentro de un hilo',
+    'Fixed inconsistent background color of modal sheets':
+        'Se unificó el color de fondo de los paneles modales',
+    'Fixed inconsistent color on tips': 'Se unificó el color de los consejos',
+    'Fixed inconsistent font size.': 'Se unificó el tamaño de la letra.',
+    'Fixed incorrect meta data about stories in comment tiles.':
+        'Se corrigieron los metadatos de las historias que '
+        'aparecen en las tarjetas de comentarios.',
+    'Fixed infinite loading during login flow. (#58)':
+        'Se corrigió la carga infinita al iniciar sesión. (#58)',
+    'Fixed irresponsive search field when query is empty':
+        'El campo de búsqueda vuelve a responder cuando la '
+        'consulta está vacía',
+    'Fixed janky auto-scroll animation on the thread screen':
+        'Se suavizó la animación del desplazamiento automático en '
+        'los hilos',
+    'Fixed janky indent line collapse animation':
+        'Se suavizó la animación de las líneas de sangría al '
+        'contraer comentarios',
+    'Fixed jerky animation of skip buttons':
+        'La animación de los botones de salto ya no da tirones',
+    'Fixed labels.': 'Se corrigieron las etiquetas.',
+    'Fixed login snack bar not being dismissed automatically':
+        'El aviso de inicio de sesión vuelve a cerrarse '
+        'automáticamente',
+    'Fixed lost collapse state on sub-thread screen.':
+        'Los hilos secundarios vuelven a conservar qué comentarios '
+        'están contraídos.',
+    'Fixed lost collapse state when user quits the app on '
+            'thread screen':
+        'Al cerrar la aplicación con un hilo abierto se conserva '
+        'qué comentarios estaban contraídos',
+    'Fixed missing indent line on thread screen when entered '
+            'from submission or favorites screen':
+        'Se restauró la línea de sangría que faltaba al abrir un '
+        'hilo desde los envíos o los favoritos',
+    'Fixed navigation bar background color on Android. '
+            '(Suggested by @wnhrt , thanks!)':
+        'Se corrigió el color de fondo de la barra de navegación '
+        'en Android. ¡Gracias a @wnhrt por la sugerencia!',
+    'Fixed new comments being erased after comments order '
+            'change':
+        'Los comentarios nuevos ya no desaparecen al cambiar el '
+        'orden',
+    'Fixed new replies notifications':
+        'Se corrigieron las notificaciones de nuevas respuestas',
+    'Fixed new state being wrongly erased when changing '
+            'comments order.':
+        'Al cambiar el orden de los comentarios ya no se pierde la '
+        'marca de comentario nuevo.',
+    'Fixed occasional stale or missing comments after refresh '
+            'on thread screen':
+        'Se corrigió un fallo que a veces dejaba comentarios '
+        'desactualizados o ausentes al actualizar un hilo',
+    'Fixed parsing of embedded URLs in comments':
+        'Se corrigió el análisis de las URL incluidas en los '
+        'comentarios',
+    'Fixed poll not being refreshed after pulling down to '
+            'refresh.':
+        'Las encuestas vuelven a actualizarse al deslizar hacia '
+        'abajo.',
+    'Fixed quote button missing on the reply sheet':
+        'Se restauró el botón de cita que faltaba en el panel de '
+        'respuesta',
+    "Fixed reply box's behavior.":
+        'Se corrigió el funcionamiento del cuadro de respuesta.',
+    'Fixed scrolling physics of thread screen on iOS':
+        'Se corrigió el comportamiento del desplazamiento en los '
+        'hilos de iOS',
+    'Fixed search screen overflow':
+        'Se corrigió el desbordamiento del contenido en la '
+        'pantalla de búsqueda',
+    'Fixed stack view overflowing on thread screen':
+        'Se corrigió el desbordamiento de la vista apilada en la '
+        'pantalla del hilo',
+    'Fixed story tile UI for hidden stories':
+        'Se corrigió la presentación de las tarjetas de historias '
+        'ocultas',
+    'Fixed tablet mode.': 'Se corrigió el modo tableta.',
+    'Fixed tap on status bar to scroll to top':
+        'Tocar la barra de estado vuelve a llevarte al principio',
+    "Fixed the bug that pinned stories won't open comment "
+            'section directly.':
+        'Las historias fijadas vuelven a abrirse directamente en '
+        'los comentarios.',
+    "Fixed the bug that refreshing story screen won't properly "
+            'refresh the poll.':
+        'Al actualizar una historia, la encuesta también se '
+        'actualiza correctamente.',
+    'Fixed the bug where reply box cannot be expanded in '
+            'editing mode.':
+        'Se corrigió un error que impedía ampliar el cuadro de '
+        'respuesta al editar.',
+    'Fixed the issue where certain scroll views ignored the '
+            'status bar tap gesture for scrolling to top on iOS':
+        'En iOS, tocar la barra de estado vuelve a llevarte al '
+        'principio de las vistas que no respondían al gesto',
+    'Fixed the issue where home page content keeps getting '
+            'refreshed every time the orientation changes.':
+        'El contenido de la página de inicio ya no se actualiza '
+        'cada vez que giras el dispositivo.',
+    'Fixed time machine cubit.':
+        'Se corrigió el Cubit de la Máquina del tiempo.',
+    'Fixed time machine dialog.':
+        'Se corrigió el cuadro de diálogo de la Máquina del tiempo.',
+    'Fixed unexpected sound when opening certain stories':
+        'Se eliminó un sonido inesperado al abrir ciertas historias',
+    'Fixed unresponsive ancestor comments sheet':
+        'Se corrigió el panel de comentarios anteriores que no '
+        'respondía',
+    'Fixed web parser.': 'Se corrigió el analizador de páginas web.',
+    'Fixes': 'Correcciones',
     'Flag': 'Denunciar',
     'Flag this comment posted by {author}?':
         '¿Denunciar este comentario de {author}?',
@@ -2163,10 +3940,14 @@ translationCatalogs = <String, Map<String, String>>{
         '2016-06-20)',
     'Frontpage as voted by ancient accounts':
         'La portada según los votos de las cuentas más antiguas',
+    'Full Changelog': 'Historial completo de cambios',
     'Go to Settings': 'Ir a ajustes',
     'Go to parent': 'Ir al comentario superior',
     'Go to root': 'Ir a la raíz',
     'Go to settings': 'Ir a ajustes',
+    'Graceful handling of rate limit errors from HN':
+        'Mejor gestión de los errores por superar el límite de '
+        'solicitudes de HN',
     'Gray Out Read Stories': 'Atenuar historias leídas',
     'HIGHLIGHTS': 'DESTACADOS',
     'HIRING': 'EMPLEO',
@@ -2180,6 +3961,7 @@ translationCatalogs = <String, Map<String, String>>{
         'la conexión de ese navegador.',
     'Hacker News Guidelines': 'Normas de Hacker News',
     'Hacker News Theme': 'Tema de Hacker News',
+    'Hacker News theme.': 'Tema de Hacker News.',
     'Hacki is completely free and open source. Your feedback '
             'keeps me motivated to make it even better.':
         'Hacki es completamente gratuito y de código abierto. Tu '
@@ -2204,6 +3986,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Highest-voted recent comments': 'Comentarios recientes con más votos',
     'Highest-voted recent links': 'Enlaces recientes con más votos',
     'Highlight New Comments': 'Resaltar comentarios nuevos',
+    'Highlighted target comment after tapping it from search '
+            'results':
+        'Al tocar un resultado de búsqueda se resalta el '
+        'comentario correspondiente',
     'History': 'Historial',
     'Home Screen widgets match Hacki’s theme and show up to '
             'three stories in a medium widget or six in a large one.':
@@ -2220,14 +4006,101 @@ translationCatalogs = <String, Map<String, String>>{
     'How many stories do you want to download?':
         '¿Cuántas historias quieres descargar?',
     'How would you rate Hacki so far?': '¿Cómo valorarías Hacki hasta ahora?',
+    'Huge performance boost!': '¡Gran mejora del rendimiento!',
     'I agree to ': 'Acepto el ',
     'Ids of favorites have been copied to clipboard.':
         'Los ID de los favoritos se han copiado al portapapeles.',
     'Image Alignment': 'Alineación de la imagen',
     'Image saved.': 'Imagen guardada.',
     'Import Favorites': 'Importar favoritos',
+    'Improve loading mechanism.': 'Mejoras en el mecanismo de carga.',
+    'Improved': 'Mejoras',
+    'Improved Split View on tablet.':
+        'Se mejoró la vista dividida en tabletas.',
+    'Improved Time Machine for ancestors lookup':
+        'Se mejoró la consulta de comentarios anteriores en la '
+        'Máquina del tiempo',
+    'Improved back gesture.': 'Se mejoró el gesto para volver atrás.',
+    'Improved collapsed state of comment tile':
+        'Se mejoró el aspecto de las tarjetas de comentarios '
+        'contraídos',
+    'Improved comment collapsing feature.':
+        'Se mejoró la función de contraer comentarios.',
+    'Improved comments fetching by automatically falling back '
+            'to API when web scraping fails.':
+        'Si falla la extracción de comentarios de la web, la '
+        'aplicación usa automáticamente la API.',
+    'Improved download progress bar':
+        'Mejoras en la barra de progreso de las descargas',
+    'Improved download speed for offline mode.':
+        'Descargas más rápidas para el modo sin conexión.',
+    'Improved feature discovery': 'Se mejoró la presentación de las funciones',
+    'Improved feature discovery flow.':
+        'Se mejoró la presentación de las funciones de la '
+        'aplicación.',
+    'Improved handling of HN rate limits and countdown banner '
+            'dismissal':
+        'Mejoras en la gestión de los límites de solicitudes de HN '
+        'y al cerrar el aviso de cuenta atrás',
+    'Improved image preview on story tile':
+        'Se mejoró la vista previa de las imágenes en las tarjetas '
+        'de las historias',
+    'Improved in-thread search results with highlighted '
+            'matching texts.':
+        'Las búsquedas dentro de un hilo ahora resaltan las '
+        'coincidencias.',
+    'Improved link preview.': 'Se mejoró la vista previa de los enlaces.',
+    'Improved logging and error handling in some places.':
+        'Se mejoraron el registro y la gestión de errores en '
+        'varias partes de la aplicación.',
+    'Improved offline experience.': 'Mejoras en el modo sin conexión.',
+    'Improved offline experience: you can now choose how many '
+            'stories you want to download.':
+        'Ahora puedes elegir cuántas historias descargar para leer '
+        'sin conexión.',
+    'Improved offline reading experience.':
+        'Se mejoró la lectura sin conexión.',
+    'Improved parser checker action':
+        'Mejoras en la acción que verifica el analizador',
+    'Improved performance by using compute to parse HTML.':
+        'Mejor rendimiento al analizar el HTML con compute.',
+    'Improved post sharing experience.':
+        'Se mejoró la forma de compartir publicaciones.',
+    'Improved scrolling performance of story screen.':
+        'Desplazamiento más fluido en la pantalla de la historia.',
+    'Improved semantics for a11y.':
+        'Se mejoraron las etiquetas semánticas de accesibilidad '
+        '(a11y).',
+    'Improved story tile on tablet.':
+        'Se mejoró la tarjeta de las historias en tabletas.',
+    'Improved story tile preview with a better scraper':
+        'Mejor vista previa de las historias gracias a una '
+        'extracción de datos más precisa',
+    'Improved story tile.': 'Se mejoró la tarjeta de la historia.',
+    'Improved thread appearance': 'Mejoras en el aspecto de los hilos',
+    'Improved thread list scrolling performance':
+        'Desplazamiento más fluido en la lista de hilos',
     'In memory of Taro': 'En memoria de Taro',
     'Inbox: {count}': 'Bandeja de entrada: {count}',
+    'Increased cache size of collapse state to 100_000 entries':
+        'Se amplió a 100_000 entradas la caché del estado de '
+        'contracción',
+    'Increased hit test area of URLs in comment text':
+        'Se amplió la zona táctil de los enlaces en los comentarios',
+    'Increased max stale duration in cache interceptor for '
+            'comments from one minute to two minutes to lower chances '
+            'of being rate limited by HN (lemme know if you have '
+            'better idea for a more graceful way of comments fetching)':
+        'Para evitar el límite de solicitudes de HN, ahora se '
+        'pueden usar comentarios caducados de la caché durante dos '
+        'minutos en lugar de uno. Si se te ocurre una forma mejor '
+        'de cargarlos, ¡cuéntamela!',
+    'Increased pixel ratio of shared screenshots':
+        'Se aumentó la densidad de píxeles de las capturas '
+        'compartidas',
+    'Increased right side padding of compact story tile':
+        'Se amplió el margen interior derecho de las tarjetas '
+        'compactas de historias',
     'Indexed Story Tile': 'Numerar historias',
     'Interesting': 'Interesante',
     'It will take longer time.': 'Esto llevará más tiempo.',
@@ -2243,6 +4116,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Last downloaded at {dateTime}': 'Última descarga: {dateTime}',
     'Launches of YC startups': 'Lanzamientos de startups de YC',
     'Lazy': 'Bajo demanda',
+    'Lazy loading.': 'Carga diferida.',
     'Leading slide action': 'Acción al deslizar al inicio',
     'Left': 'Izquierda',
     'Light': 'Claro',
@@ -2284,9 +4158,16 @@ translationCatalogs = <String, Map<String, String>>{
         'Mantén pulsado el título de una historia para copiar la '
         'URL del artículo',
     'Look And Feel': 'Apariencia',
+    'Lowered iOS minimal requirement from 26 to 18.6':
+        'La versión mínima de iOS bajó de 26 a 18.6',
     'Manual Pagination': 'Paginación manual',
     'Mark all as read': 'Marcar todo como leído',
     'Mark as Read on': 'Marcar como leído al',
+    'Material 3 design.': 'Diseño de Material 3.',
+    'Missing comments in sub-thread due to corrupt collapse '
+            'state':
+        'Faltaban comentarios en los hilos secundarios por datos '
+        'dañados sobre los comentarios contraídos',
     'Monthly "Who Is Hiring" threads': 'Hilos mensuales de «Who Is Hiring»',
     'More': 'Más',
     'Most active current discussions': 'Debates más activos del momento',
@@ -2298,9 +4179,13 @@ translationCatalogs = <String, Map<String, String>>{
     'NOOB COMMENTS': 'COMENTARIOS NOVATOS',
     'NOOB STORIES': 'POSTS NOVATOS',
     'Natural': 'Natural',
+    'New comment indicator.': 'Indicador de comentarios nuevos.',
+    'New features suggested by @octoshrimpy':
+        'Nuevas funciones sugeridas por @octoshrimpy',
     'New replies to your comments or stories will show up here.':
         'Aquí aparecerán las nuevas respuestas a tus comentarios o '
         'historias.',
+    'New story tile layout.': 'Nuevo diseño de las tarjetas de las historias.',
     'Newest first': 'Más recientes primero',
     'No': 'No',
     'No favorite comment.': 'No hay comentarios favoritos.',
@@ -2323,6 +4208,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Offline Mode': 'Modo sin conexión',
     'Offline mode activated.': 'Modo sin conexión activado.',
     'Offline mode deactivated.': 'Modo sin conexión desactivado.',
+    'Offline mode now can include web pages.':
+        'El modo sin conexión ahora puede incluir páginas web.',
     'Okay': 'Aceptar',
     'Oldest first': 'Más antiguos primero',
     'Open any Hacker News links in Hacki via the system share '
@@ -2334,13 +4221,41 @@ translationCatalogs = <String, Map<String, String>>{
         'Tu sesión sigue abierta aunque abras Hacki sin conexión. '
         'Las historias ocultas siguen ocultas al actualizar la '
         'lista.',
+    'Optimized URL preview parsing':
+        'Se optimizó el análisis de las vistas previas de URL',
+    'Option to disable highlighted new comments (new comments '
+            'snack bar will still be displayed)':
+        'Opción para desactivar el resaltado de comentarios nuevos '
+        'sin ocultar el aviso de novedades',
+    'Option to disable preview text on collapsed comment tile':
+        'Opción para ocultar la vista previa del texto en los '
+        'comentarios contraídos',
+    'Option to enable swipe gesture for switching between tabs.':
+        'Opción para cambiar de pestaña deslizando el dedo.',
+    'Option to skip collapsed comments when using thread '
+            'navigation buttons':
+        'Opción para omitir comentarios contraídos al usar los '
+        'botones de navegación del hilo',
+    'Other minor UI changes.': 'Otros pequeños cambios en la interfaz.',
+    'Overrode back button to shrink the story screen instead '
+            'of returning on tablet.':
+        'En tabletas, el botón Atrás ahora reduce la vista de la '
+        'historia en vez de salir de ella.',
     'POOL': 'REPESCA',
     'Particularly good comments from over the years':
         'Comentarios destacados a lo largo de los años',
     'Password': 'Contraseña',
     'Pause video': 'Pausar video',
+    'Performance and small UI improvements.':
+        'Mejor rendimiento y pequeños ajustes en la interfaz.',
+    'Performance boost. (Thanks to Flutter 3.0)':
+        'Mejor rendimiento gracias a Flutter 3.0.',
+    'Performance improvements.': 'Mejoras de rendimiento.',
     'Persist Collapse State': 'Guardar estado de contracción',
+    'Persisted collapse state for comments':
+        'Se guarda el estado de los comentarios contraídos',
     'Pick up where you left off': 'Continúa donde lo dejaste',
+    'Pick up where you left off.': 'Continúa donde lo dejaste.',
     'Pin': 'Fijar',
     'Pin a Thread': 'Fijar un hilo',
     'Pin comment threads and revisit your last 50 stories in '
@@ -2360,6 +4275,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Please {dependencies} first.': 'Primero debes {dependencies}.',
     'Points': 'Puntos',
     'Port': 'Puerto',
+    'Possible bug fix for #58. (fingers crossed)':
+        'Posible solución para #58. ¡Crucemos los dedos!',
     'Possible parsing failure for item with id {itemId}...':
         'Posible error al procesar el elemento con ID {itemId}...',
     'Post submitted.': 'Publicación enviada.',
@@ -2383,15 +4300,37 @@ translationCatalogs = <String, Map<String, String>>{
             'Settings.':
         'Lee las notas de la versión tras una actualización o abre '
         'el Historial de cambios en Ajustes.',
+    'Read stories will now be greyed out.':
+        'Las historias leídas ahora aparecen en gris.',
+    'Read story IDs caching':
+        'Caché de los identificadores de las historias leídas',
     'Read story marking is disabled.':
         'El marcado de historias leídas está desactivado.',
+    'Reading experience improvements.': 'Mejoras en la lectura.',
+    'Reduced haptic feedback when collapsing comments.':
+        'Se redujo la vibración al contraer comentarios.',
     'Regular': 'Normal',
+    'Release comment lock on tap': 'Se desbloquea el comentario al tocarlo',
     'Remove': 'Eliminar',
     'Remove all favorites?': '¿Eliminar todos los favoritos?',
     'Remove all pins?': '¿Quitar todos los fijados?',
+    "Removed `no new comments` snack bar. (I think it's rather "
+            'noisy)':
+        'Se eliminó el aviso `No hay comentarios nuevos` porque '
+        'resultaba molesto.',
+    'Removed comments refresh guard which prevents user to see '
+            'latest comments':
+        'Se eliminó una restricción de actualización que impedía '
+        'ver los comentarios más recientes',
+    'Removed duplicate highlight animation':
+        'Se eliminó la animación de resaltado duplicada',
     'Removed from Pins.': 'Eliminado de Fijados.',
     'Removed from favorites.': 'Eliminado de favoritos.',
     'Reorder {action}': 'Reordenar {action}',
+    'Replaced `ListView` with `ListView.builder`.':
+        'Se sustituyó `ListView` por `ListView.builder`.',
+    'Replaced `jobs` tab with `best` tab.':
+        'La pestaña `Mejores` sustituye a `Empleos`.',
     'Replies and edits appear immediately after you submit '
             'them.':
         'Las respuestas y las modificaciones aparecen en cuanto '
@@ -2405,6 +4344,12 @@ translationCatalogs = <String, Map<String, String>>{
     'Reset Tips': 'Restablecer consejos',
     'Reset item actions': 'Restablecer acciones de elementos',
     'Reset tabs': 'Restablecer pestañas',
+    'Reset thread navigation button positions when disabled':
+        'Al desactivar los botones de navegación del hilo se '
+        'restablecen sus posiciones',
+    'Resizable submission panel in tablet mode.':
+        'Ahora puedes cambiar el tamaño del panel de envío en '
+        'tabletas.',
     'Restore Default Settings': 'Restablecer ajustes predeterminados',
     'Restore default settings?': '¿Restablecer los ajustes predeterminados?',
     'Restore default tabs?': '¿Restablecer las pestañas predeterminadas?',
@@ -2416,8 +4361,10 @@ translationCatalogs = <String, Map<String, String>>{
         'desfijar elementos y el progreso de las descargas se '
         'muestra de inmediato en la pantalla de inicio.',
     'Retry': 'Reintentar',
+    'Return of true dark mode.': 'Vuelve el modo oscuro con fondo negro.',
     'Rich Story Tile': 'Vista enriquecida de historias',
     'Right': 'Derecha',
+    'Roboto Slab as default font.': 'Roboto Slab como fuente predeterminada.',
     'SHOW': 'PROYECTOS',
     'Safari Reader': 'Lector de Safari',
     'Save': 'Guardar',
@@ -2440,6 +4387,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Search on HN': 'Buscar en HN',
     'Secondary slide action': 'Acción secundaria al deslizar',
     'See all pins': 'Ver todos los fijados',
+    'Separate screen for pins':
+        'Pantalla independiente para los elementos fijados',
     'Settings': 'Ajustes',
     'Share': 'Compartir',
     'Share as image': 'Compartir como imagen',
@@ -2461,9 +4410,15 @@ translationCatalogs = <String, Map<String, String>>{
     'Show translated comments when opening a thread.':
         'Mostrar los comentarios traducidos al abrir un hilo.',
     'Show translation': 'Mostrar traducción',
+    'Shrunk comment JSON before storing it in local DB':
+        'Se redujo el tamaño del JSON de los comentarios antes de '
+        'guardarlo en la base de datos local',
     'Skip Buttons': 'Botones de salto',
     'Skip over Collapsed Comments': 'Omitir comentarios contraídos',
     'Small': 'Pequeño',
+    'Small improvements.': 'Pequeñas mejoras.',
+    'Some refactoring.': 'Se reorganizó parte del código.',
+    'Some small bugfixes.': 'Corrección de algunos errores menores.',
     'Something went wrong...': 'Algo salió mal...',
     'Something went wrong...{face}': 'Algo salió mal...{face}',
     'Source code': 'Código fuente',
@@ -2483,9 +4438,16 @@ translationCatalogs = <String, Map<String, String>>{
     'Submit': 'Enviar',
     'Submit?': '¿Enviar?',
     'Submitted': 'Publicaciones',
+    'Support for predictive back gesture.':
+        'Compatibilidad con el gesto de retroceso predictivo.',
     'Swap leading and trailing panes': 'Intercambiar paneles de inicio y final',
     'Swap slidable panes': 'Intercambiar paneles deslizantes',
     'Swipe Gesture for Switching Tabs': 'Deslizar para cambiar de pestaña',
+    'Swipe left on comment tile to view its parents without '
+            'scrolling all the way up.':
+        'Desliza un comentario hacia la izquierda para ver los '
+        'anteriores del mismo hilo sin tener que subir hasta el '
+        'principio.',
     'Swipe left to view all ancestor comments.':
         'Desliza hacia la izquierda para ver todos los comentarios '
         'superiores.',
@@ -2498,6 +4460,10 @@ translationCatalogs = <String, Map<String, String>>{
         'votar o compartir',
     'Swipe right to reply, vote, and more.':
         'Desliza hacia la derecha para responder, votar y más.',
+    'Switched from `ListView` to `ListView.builder` for '
+            'displaying comments in story screen.':
+        'Se sustituyó `ListView` por `ListView.builder` para '
+        'mostrar los comentarios de una historia.',
     'Sync completed.': 'Sincronización completada.',
     'Sync from Hacker News': 'Sincronizar desde Hacker News',
     'System': 'Sistema',
@@ -2508,6 +4474,7 @@ translationCatalogs = <String, Map<String, String>>{
         'T_T Vaya... No se pudo procesar la URL. Inténtalo de '
         'nuevo más tarde.',
     'Tab Settings': 'Ajustes de pestañas',
+    'Tab customization settings': 'Ajustes de personalización de pestañas',
     'Tab order': 'Orden de las pestañas',
     'Take a quick tour to see what Hacki can do?':
         '¿Quieres hacer un recorrido rápido para ver lo que Hacki '
@@ -2539,6 +4506,10 @@ translationCatalogs = <String, Map<String, String>>{
         'para mover el botón.',
     'Tap to adjust thread appearance in Settings.':
         'Toca para ajustar la apariencia del hilo en Ajustes.',
+    'Tapping on comment in notification or history screen will '
+            'now lead you directly to the comment.':
+        'Toca un comentario en Notificaciones o en el historial '
+        'para ir directamente a él.',
     'Taro and a dog curled up asleep, back to back':
         'Taro y un perro duermen hechos un ovillo, espalda contra '
         'espalda',
@@ -2565,12 +4536,14 @@ translationCatalogs = <String, Map<String, String>>{
             'settings':
         'Puedes desactivar en ajustes la vista previa de los '
         'comentarios contraídos',
+    'Text rendering improvements.': 'Mejoras en la visualización del texto.',
     'Text scale factor: {label}': 'Escala del texto: {label}',
     'The newest Ask HN (text) posts':
         'Las publicaciones de texto más recientes de Ask HN',
     'The newest Show HN posts': 'Las publicaciones más recientes de Show HN',
     'The newest submissions': 'Las publicaciones más recientes',
     'Theme': 'Tema',
+    'Theming refactor': 'Reorganización del código de los temas',
     'This will not affect favorites saved in your Hacker News '
             'account.':
         'Esto no afectará a los favoritos guardados en tu cuenta '
@@ -2601,8 +4574,11 @@ translationCatalogs = <String, Map<String, String>>{
     'Turn on True Dark Mode in settings to use black background':
         'Activa el modo negro puro en ajustes para usar un fondo '
         'negro',
+    'UI improvements.': 'Mejoras en la interfaz.',
+    'UX improvements.': 'Mejoras de usabilidad.',
     'Unblock': 'Desbloquear',
     'Unblock this user?': '¿Desbloquear a este usuario?',
+    'Under the Hood': 'Cambios internos',
     'Undo flags on stories and comments.':
         'Retira tus denuncias de historias y comentarios.',
     'Unfavorite': 'Quitar de favoritos',
@@ -2610,6 +4586,12 @@ translationCatalogs = <String, Map<String, String>>{
     'Unpin': 'Desfijar',
     'Updated Flutter to 3.50.4.':
         'Se ha actualizado Flutter a la versión 3.50.4.',
+    'Updated colors across onboarding and thread screens':
+        'Nuevos colores en la guía de bienvenida y en los hilos',
+    'Updated thread appearance with multi-color indent lines':
+        'Los hilos ahora muestran líneas de sangría de varios '
+        'colores',
+    'Upgraded to Flutter 3.41.4': 'Actualización a Flutter 3.41.4',
     'Upvote': 'Votar a favor',
     'Upvoted': 'Voto a favor enviado',
     'Url': 'URL',
@@ -2652,6 +4634,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Web View Bottom Sheet': 'Vista web en panel inferior',
     'Web page not available.': 'Página web no disponible.',
     'Welcome to Hacki!': '¡Bienvenido a Hacki!',
+    "What's Changed": 'Cambios',
+    "What's New": 'Novedades',
     "What's beyond the universe?": '¿Qué hay más allá del universo?',
     'What’s new in Hacki {version}': 'Novedades de Hacki {version}',
     'When you find yourself too deep in a thread, you can '
@@ -2677,6 +4661,27 @@ translationCatalogs = <String, Map<String, String>>{
             'stories.':
         'Estás en modo sin conexión. Sal de este modo para cargar '
         'las últimas historias.',
+    'You can now be directed straight to reader mode when it '
+            'is available.':
+        'Ahora puedes abrir directamente el modo de lectura cuando '
+        'esté disponible.',
+    'You can now edit your comments.': 'Ahora puedes editar tus comentarios.',
+    'You can now open and view comment thread in separate '
+            'screen.':
+        'Ahora puedes abrir un hilo de comentarios en otra '
+        'pantalla.',
+    'You can now submit links to Hacker News using Hacki.':
+        'Ahora puedes enviar enlaces a Hacker News desde Hacki.',
+    'You can now swipe the comment tile to right to reply and '
+            'vote.':
+        'Desliza la tarjeta de un comentario hacia la derecha para '
+        'responder o votar.',
+    'You can now tap on the top of comment tile to collapse '
+            'the comment.':
+        'Toca la parte superior de la tarjeta de un comentario '
+        'para contraerlo.',
+    'You can now view and participate in polls.':
+        'Ahora puedes consultar encuestas y participar en ellas.',
     'You can select text in the comment before tapping on '
             'Share button and the text will be highlighted in the '
             'resulting screenshot.':
@@ -2702,15 +4707,80 @@ translationCatalogs = <String, Map<String, String>>{
         'visitado.',
     'Your past comments and stories will show up here.':
         'Aquí aparecerán tus comentarios e historias anteriores.',
+    'access to Wikipedia and Wiktionary from text selection '
+            'toolbar.':
+        'Acceso a Wikipedia y Wikcionario desde la barra de '
+        'selección de texto.',
+    'add `View root` button.': 'Nuevo botón `Ver raíz`.',
+    "add ability to customize app's accent color.":
+        'Opción para personalizar el color de acento de la '
+        'aplicación.',
+    'add ability to customize text scale factor.':
+        'Opción para personalizar la escala del texto.',
+    'add ability to import favorites using QR code.':
+        'Ahora puedes importar favoritos con un código QR.',
+    'add ability to launch URLs in Custom Tabs on Android.':
+        'Opción para abrir URL en pestañas personalizadas de '
+        'Android.',
+    'add ability to mark stories as read once scrolling past.':
+        'Opción para marcar las historias como leídas al pasar por '
+        'ellas.',
+    'add ability to remove favorites by swiping.':
+        'Ahora puedes deslizar un favorito para eliminarlo.',
+    'add ability to render code snippets.':
+        'Compatibilidad con el formato de fragmentos de código.',
+    'add ability to search in thread.':
+        'Ahora puedes buscar dentro de un hilo.',
+    'add ability to use Material 3 (experimental).':
+        'Opción para usar Material 3 (experimental).',
+    'add ability to use pagination in home page.':
+        'Opción para usar la paginación en la página de inicio.',
+    'add collapse/expand animation to comment tile.':
+        'Nueva animación al contraer o expandir comentarios.',
+    'add date range quick actions in search screen. (suggested '
+            'by @LazyGeniusMan)':
+        'Nuevas acciones rápidas para elegir un intervalo de '
+        'fechas en la búsqueda (sugerencia de @LazyGeniusMan).',
+    'add favorite to action menu.':
+        'Nueva opción para añadir a favoritos desde el menú de '
+        'acciones.',
+    'add flutter as submodule': 'Flutter como submódulo',
+    'add keyword filter.': 'Nuevo filtro de palabras clave.',
+    'add link to privacy policy.': 'Nuevo enlace a la política de privacidad.',
+    'add monochrome icons for Android 13. (suggested by '
+            '@bblacher)':
+        'Nuevos iconos monocromáticos para Android 13 (sugerencia '
+        'de @bblacher).',
+    'add sharing option.': 'Nueva opción para compartir.',
+    'add timeout.': 'Nuevo tiempo de espera máximo.',
+    'allow exporting favorites to clipboard.':
+        'Ahora puedes exportar tus favoritos al portapapeles.',
     'ask_hn': 'PREGUNTAS',
+    'banner cleanup.': 'Se simplificó el aviso.',
     'blocked': 'bloqueado',
+    'bugfixes.': 'Corrección de errores.',
+    'bump Flutter version and add `Noto Serif` font.':
+        'Se actualizó Flutter y se añadió la fuente `Noto Serif`.',
+    'bump Flutter version to 3.10.1':
+        'Actualización de Flutter a la versión 3.10.1',
+    'bump Flutter version to 3.19.4':
+        'Actualización de Flutter a la versión 3.19.4',
+    'bump flutter to 3.7.2': 'Actualización de Flutter a la versión 3.7.2',
+    'bump flutter to 3.7.3': 'Actualización de Flutter a la versión 3.7.3',
+    'bump flutter version.': 'Actualización de la versión de Flutter.',
+    'bump versions.': 'Actualización de versiones.',
+    'bumped version.': 'Actualización de la versión.',
     'by OP': 'del autor',
     'by me': 'míos',
+    'by {author} in {pullRequest}': 'por {author} en {pullRequest}',
     'by {author} {time}': 'por {author} {time}',
+    'cleanup.': 'Limpieza del código.',
     'clear': 'Borrar',
     'close': 'cerrar',
     'comment': 'Comentario',
     'date range': 'Intervalo de fechas',
+    'date time display customization.':
+        'Personalización del formato de fecha y hora.',
     'dead': 'inactivo',
     'deleted': 'eliminado',
     'disable {preference}': 'desactivar {preference}',
@@ -2738,6 +4808,55 @@ translationCatalogs = <String, Map<String, String>>{
     'exact match': 'coincidencia exacta',
     'expand': 'expandir',
     'experimental.': 'Experimental.',
+    'fetch comments from HN web more gracefully while on wifi.':
+        'Se mejoró la carga de comentarios desde la web de HN al '
+        'usar wifi.',
+    'fix RegExp.': 'Corrección de RegExp.',
+    'fix auth for user with no activity.':
+        'Se corrigió la autenticación de los usuarios sin '
+        'actividad.',
+    'fix broken lazy loading.': 'Se reparó la carga diferida.',
+    'fix capitalization.': 'Corrección del uso de mayúsculas.',
+    'fix ci.': 'Corrección de la integración continua.',
+    'fix comment text parsing.':
+        'Corrección del análisis del texto de los comentarios.',
+    'fix comment tile and bottom navigation bar.':
+        'Correcciones en la tarjeta de comentarios y la barra de '
+        'navegación inferior.',
+    'fix comments repo.': 'Corrección del repositorio de comentarios.',
+    'fix crashing on iOS.': 'Se corrigió un cierre inesperado en iOS.',
+    'fix err msg.': 'Corrección del mensaje de error.',
+    'fix expand animation.': 'Corrección de la animación de expansión.',
+    'fix link button.': 'Corrección del botón de enlace.',
+    'fix manual pagination button.':
+        'Corrección del botón de paginación manual.',
+    'fix new comment indicator.':
+        'Corrección del indicador de comentarios nuevos.',
+    'fix offline mode.': 'Corrección del modo sin conexión.',
+    'fix onboarding flow.': 'Corrección de la guía de bienvenida.',
+    'fix push notification.': 'Corrección de las notificaciones push.',
+    'fix regex for getting item id.':
+        'Corrección de la expresión regular que obtiene el ID del '
+        'elemento.',
+    'fix reply box in full screen.':
+        'Corrección del cuadro de respuesta a pantalla completa.',
+    'fix status bar for android.':
+        'Corrección de la barra de estado de Android.',
+    'fix story tile description fallback.':
+        'Corrección del texto alternativo cuando falta la '
+        'descripción de una historia.',
+    'fix text scaling.': 'Corrección del ajuste del tamaño del texto.',
+    'fix the bug where draft is deleted without confirmation.':
+        'Ya no se eliminan borradores sin confirmación.',
+    'fix time machine.': 'Corrección de la Máquina del tiempo.',
+    'fix url parsing.': 'Corrección del análisis de las URL.',
+    'fixed inconsistent color on status bar.':
+        'Se unificó el color de la barra de estado.',
+    'fixed occasional over scrolling after collapsing a '
+            'comment.':
+        'Se corrigió un desplazamiento excesivo que a veces '
+        'ocurría al contraer un comentario.',
+    'font customization.': 'Personalización de la fuente.',
     'from {date}': 'Desde {date}',
     'from {start} to {end}': 'Del {start} al {end}',
     'front_page': 'PRINCIPALES',
@@ -2749,6 +4868,15 @@ translationCatalogs = <String, Map<String, String>>{
     'if disabled, tap on the top of comment tile to collapse.':
         'Si se desactiva, toca la parte superior de un comentario '
         'para contraerlo.',
+    'improve date range picker in search screen. (suggested by '
+            '@LazyGeniusMan)':
+        'Mejoras en el selector de fechas de la pantalla de '
+        'búsqueda (sugerencia de @LazyGeniusMan).',
+    'improve onboarding experience.': 'Mejoras en la guía de bienvenida.',
+    'improve search experience.': 'Mejoras en la búsqueda.',
+    'improve shortcut buttons.': 'Mejoras en los botones de acceso rápido.',
+    'improvements on HN and in-thread search UX.':
+        'Mejoras en las búsquedas en HN y dentro de los hilos.',
     'just now': 'ahora mismo',
     'keep the back and forward buttons together with the skip '
             'buttons. If disabled, they can be dragged around on their '
@@ -2757,16 +4885,26 @@ translationCatalogs = <String, Map<String, String>>{
         'salto. Si se desactiva, se pueden mover de forma '
         'independiente.',
     'loading failed.': 'Error al cargar.',
+    'make slide panel less sensitive to gestures while thread '
+            'is being scrolled.':
+        'El panel deslizante responde menos a los gestos al '
+        'desplazarse por un hilo.',
+    'minor UI fixes and improvements.':
+        'Pequeñas correcciones y mejoras en la interfaz.',
     'more space for more text on rich story tile.':
         'Más espacio para el texto en la vista enriquecida de '
         'historias.',
+    'navigation shorts.': 'Atajos de navegación.',
     'new': 'nuevos',
+    'new font.': 'Nueva fuente.',
     'newest first': 'más recientes primero',
     'no comment yet': 'sin comentarios aún',
     'no comment yet.': 'Sin comentarios aún.',
     'no preview text for collapsed comments.':
         'Sin vista previa de texto en los comentarios contraídos.',
     'num_cmt': 'Número de comentarios',
+    'option to disable auto-scroll.':
+        'Opción para desactivar el desplazamiento automático.',
     'or': 'o',
     'past day': 'Último día',
     'past month': 'Último mes',
@@ -2782,8 +4920,15 @@ translationCatalogs = <String, Map<String, String>>{
         'Conserva el estado de contracción de los comentarios al '
         'salir de un hilo.',
     'quote': 'citar',
+    'quotes and emphasis rendering.': 'Formato de citas y texto resaltado.',
     'real dark.': 'Oscuridad de verdad.',
+    'remove extra bottom padding of modal sheet on Android.':
+        'Se eliminó el espacio inferior sobrante del panel modal '
+        'en Android.',
     'reset': 'restablecer',
+    'response indicator.': 'Indicador de respuesta.',
+    'revert removal of dark mode with gray background.':
+        'Vuelve el modo oscuro con fondo gris.',
     'scrolling past': 'pasar al desplazarse',
     'scrolling past or tapping': 'pasar al desplazarse o tocar',
     'send': 'enviar',
@@ -2817,6 +4962,11 @@ translationCatalogs = <String, Map<String, String>>{
     'show_hn': 'PROYECTOS',
     'skip over collapsed comments during navigation.':
         'Omite los comentarios contraídos durante la navegación.',
+    'slightly optimize homepage performance.':
+        'Ligera mejora del rendimiento de la página de inicio.',
+    'small UI changes to search screen.':
+        'Pequeños ajustes en la interfaz de búsqueda.',
+    'small UI fixes.': 'Pequeñas correcciones en la interfaz.',
     'so you can get stuff done.': 'Para que puedas hacer otras cosas.',
     'story': 'Historia',
     'swipe gesture only': 'solo deslizar',
@@ -2826,10 +4976,23 @@ translationCatalogs = <String, Map<String, String>>{
         'de la papelera para ocultarla en lugar de atenuarla.',
     'system default': 'predeterminado del sistema',
     'tapping': 'tocar',
+    'tiny fix.': 'Pequeña corrección.',
+    'update Fastfile.': 'Actualización de Fastfile.',
+    'update GitHub action.': 'Actualización de la acción de GitHub.',
+    'update bottom sheet.': 'Actualización del panel inferior.',
+    'update comment tile.': 'Actualización de la tarjeta de comentarios.',
+    'update commit_check.yml': 'Actualización de commit_check.yml',
+    'update fontsize.': 'Actualización del tamaño de letra.',
+    'update publish_ios.yml': 'Actualización de publish_ios.yml',
+    'update story tile.': 'Actualización de la tarjeta de la historia.',
+    'update tap target of story tile.':
+        'Se ajustó la zona táctil de las tarjetas de las historias.',
     'use Custom tabs for URLs. If disabled, default browser is '
             'used instead.':
         'Usa pestañas personalizadas para las URL. Si se '
         'desactiva, se usa el navegador predeterminado.',
+    'use version number from `pubspec.yaml`':
+        'Uso del número de versión de `pubspec.yaml`',
     'wallpaper colors.': 'Colores del fondo de pantalla.',
     '{count, plural, =1{1 new comment fetched.} other{{count} '
             'new comments fetched.}}':
@@ -2925,15 +5088,42 @@ translationCatalogs = <String, Map<String, String>>{
     'ACTIVE': 'ACTIFS',
     'API': 'API',
     'ASK': 'QUESTIONS',
+    'Ability to drag thread navigation buttons to place them '
+            'anywhere on the screen':
+        'Faites glisser les boutons de navigation du fil pour les '
+        'placer où vous voulez à l’écran',
+    'Ability to mark stories as read from home page.':
+        'Vous pouvez marquer des publications comme lues depuis la '
+        'page d’accueil.',
+    'Ability to restore default settings (excluding accent '
+            'color and light/dark mode settings)':
+        'Possibilité de rétablir les paramètres par défaut en '
+        'conservant la couleur d’accentuation et le mode clair ou '
+        'sombre',
+    'Ability to share pins': 'Vous pouvez partager les éléments épinglés',
+    'Ability to show url in story tile.':
+        'Possibilité d’afficher l’URL sur la carte de la '
+        'publication.',
+    'Ability to swipe to vote or open the Time Machine sheet':
+        'Balayez l’écran pour voter ou ouvrir le panneau de la '
+        'Machine à remonter le temps',
+    'Ability to sync favorites from your Hacker News account.':
+        'Vous pouvez synchroniser les favoris de votre compte '
+        'Hacker News.',
     'Abort downloading?': 'Annuler le téléchargement ?',
     'Abort editing?': 'Annuler la modification ?',
     'About': 'À propos',
     'About {username}': 'À propos de {username}',
     'About {username}. {about}': 'À propos de {username}. {about}',
     'Accent Color': 'Couleur d’accentuation',
+    'Access to action menu from home screen.':
+        'Accès au menu des actions depuis l’écran d’accueil.',
     'Add domain': 'Ajouter un domaine',
     'Add it to your favorites.': 'Ajoutez-la à vos favoris.',
     'Add keyword': 'Ajouter un mot-clé',
+    'Add local push notification for iOS.':
+        'Ajout de notifications locales sur iOS.',
+    'Add tests.': 'Ajout de tests.',
     'Add the new Stories on Hacker News widget and resize it '
             'to show one, three, six or ten stories.':
         'Ajoutez le nouveau widget « Stories on Hacker News » et '
@@ -2941,16 +5131,129 @@ translationCatalogs = <String, Map<String, String>>{
         'publications.',
     'Add to favorites': 'Ajouter aux favoris',
     'Added': 'Nouveautés',
+    'Added "Search Hacker News" shortcut to the context menu':
+        'Ajout du raccourci « Rechercher sur Hacker News » au menu '
+        'contextuel',
+    'Added GitHub Action for building Android APKs':
+        'Ajout d’une action GitHub pour générer les APK Android',
+    'Added Material You dynamic colors on Android (contributed '
+            'by @eames-palmer)':
+        'Ajout des couleurs dynamiques de Material You sur Android '
+        '(contribution de @eames-palmer)',
+    'Added `View in Browser` button to swipe right menu':
+        'Ajout du bouton `Voir dans le navigateur` au menu '
+        'accessible par balayage vers la droite',
+    'Added a button on the thread screen for quick access to '
+            'settings screen':
+        'Ajout d’un bouton d’accès rapide aux paramètres depuis un '
+        'fil',
+    'Added a selector on settings page to select the data '
+            'source for stories.':
+        'Vous pouvez choisir la source des données des '
+        'publications dans les paramètres.',
+    'Added ability for split view to be expanded to full '
+            'screen.':
+        'La vue partagée peut désormais passer en plein écran.',
+    'Added ability to launch Hacki using Hacker News links '
+            '(Android only).':
+        'Vous pouvez ouvrir Hacki à partir de liens Hacker News '
+        '(Android uniquement).',
+    'Added ability to launch from system share sheet.':
+        'Vous pouvez désormais ouvrir Hacki depuis le menu de '
+        'partage du système.',
+    'Added ability to open HTTP links (Android only) (Thanks '
+            'to @Efreak).':
+        'Ouverture des liens HTTP sur Android uniquement. Merci à '
+        '@Efreak.',
+    'Added an option in settings to display index on story '
+            'tile.':
+        'Ajout d’une option dans les paramètres pour numéroter les '
+        'cartes des publications.',
+    'Added an option in settings to hide story instead of '
+            'marking it gray.':
+        'Ajout d’une option dans les paramètres pour masquer les '
+        'publications lues au lieu de les griser.',
+    'Added an option to disable text scaling on share screen.':
+        'Option pour désactiver la mise à l’échelle du texte sur '
+        'l’écran de partage.',
+    'Added an option to save image on share screen.':
+        'Ajout d’une option pour enregistrer l’image depuis '
+        'l’écran de partage.',
+    'Added capitalization to text fields.':
+        'Ajout des majuscules automatiques dans les champs de '
+        'texte.',
+    'Added clear data button.': 'Ajout d’un bouton pour effacer les données.',
+    'Added custom filters for searching.':
+        'Ajout de filtres de recherche personnalisés.',
+    'Added font size setting to comments screen.':
+        'Ajout d’un réglage de la taille du texte sur l’écran des '
+        'commentaires.',
+    'Added import from files options for favorites import.':
+        'Ajout d’options pour importer des favoris depuis des '
+        'fichiers.',
+    'Added last download date on settings screen.':
+        'Les paramètres affichent désormais la date du dernier '
+        'téléchargement.',
+    'Added metadata of user to bottom menu.':
+        'Ajout des métadonnées de l’utilisateur au menu du bas.',
+    'Added metadata to story tile. (as suggested in #28)':
+        'Ajout de métadonnées aux cartes des publications, comme '
+        'suggéré dans #28.',
+    'Added more usage tips': 'Ajout de conseils d’utilisation',
+    'Added offline mode.': 'Ajout du mode hors ligne.',
+    'Added onboarding flow.': 'Ajout d’un guide de prise en main.',
+    'Added option to disable floating buttons on the thread '
+            'screen':
+        'Option pour désactiver les boutons flottants dans les fils',
+    'Added option to filter for new comments in thread search':
+        'Option pour limiter la recherche dans un fil aux nouveaux '
+        'commentaires',
+    'Added points and number of comments filters to search '
+            'screen':
+        'Ajout de filtres de recherche par points et nombre de '
+        'commentaires',
+    'Added preview image alignment setting':
+        'Ajout d’un réglage pour aligner l’image d’aperçu',
+    'Added separate screens for favorite stories and comments.':
+        'Ajout d’écrans distincts pour les publications et les '
+        'commentaires favoris.',
+    'Added share button.': 'Ajout d’un bouton de partage.',
+    'Added support for Siri suggestions (iOS only).':
+        'Prise en charge des suggestions de Siri (iOS uniquement).',
+    'Added support for tablet.': 'Prise en charge des tablettes.',
+    'Added tap anywhere to collapse.':
+        'Vous pouvez toucher un commentaire n’importe où pour le '
+        'replier.',
+    'Added the ability to tap a comment in Time Machine to '
+            'jump directly to it in the thread':
+        'Touchez un commentaire dans la Machine à remonter le '
+        'temps pour le retrouver directement dans le fil',
+    'Added the ability to tap a story tile’s favicon to open '
+            'its URL':
+        'Touchez l’icône du site sur la carte d’une publication '
+        'pour ouvrir son URL',
     'Added to Pins.': 'Ajouté aux éléments épinglés.',
     'Added to favorites.': 'Ajouté aux favoris.',
+    'Adjust dismissal thresholds for search and ancestor '
+            'comment sheets':
+        'Ajustement des seuils de fermeture des panneaux de '
+        'recherche et de commentaires parents',
     'All': 'Toutes',
     'All favorites have been removed.': 'Tous les favoris ont été supprimés.',
+    'Allowed favorites and pins to be synced across devices. '
+            '(iOS only)':
+        'Les favoris et les éléments épinglés peuvent être '
+        'synchronisés entre appareils (iOS uniquement).',
+    'Allowed users to sort comments in story screen.':
+        'Vous pouvez trier les commentaires sur l’écran de la '
+        'publication.',
     'Ancestors:': 'Commentaires parents :',
     'Android': 'Android',
     'Ask HN (text) posts with at least a few points':
         'Publications textuelles d’Ask HN avec au moins quelques '
         'points',
     'At level {level}.': 'Au niveau {level}.',
+    'Auto scroll improvements.': 'Amélioration du défilement automatique.',
     'Available tabs': 'Onglets disponibles',
     'BEST': 'MEILLEURES',
     'BEST COMMENTS': 'TOP COMMENTAIRES',
@@ -2958,6 +5261,21 @@ translationCatalogs = <String, Map<String, String>>{
     'Back to previous position': 'Revenir à la position précédente',
     'Block': 'Bloquer',
     'Block this user?': 'Bloquer cet utilisateur ?',
+    'Bug fixes.': 'Corrections de bugs.',
+    'Bugfixes.': 'Corrections de bugs.',
+    'Bump Flutter to 3.22.2.': 'Mise à jour de Flutter vers la version 3.22.2.',
+    'Bump Flutter version to 3.47.7':
+        'Mise à jour de Flutter vers la version 3.47.7',
+    'Bump Flutter version to 3.7.1.':
+        'Mise à jour de Flutter vers la version 3.7.1.',
+    'Bump flutter version to 3.22.3.':
+        'Mise à jour de Flutter vers la version 3.22.3.',
+    'Bumped Flutter version to 3.24.3.':
+        'Mise à jour de Flutter vers la version 3.24.3.',
+    'Bumped Flutter version to 3.3.2.':
+        'Mise à jour de Flutter vers la version 3.3.2.',
+    'Bumped JVM and Java versions for Android':
+        'Mise à jour de la JVM et de Java pour Android',
     'CLASSIC': 'CLASSIQUE',
     'Cache cleared!': 'Cache vidé !',
     'Cancel': 'Annuler',
@@ -2969,6 +5287,13 @@ translationCatalogs = <String, Map<String, String>>{
     'Cat sitting on a yellow bag in a cubby':
         'Chat assis sur un sac jaune dans un casier',
     'Changed': 'Modifications',
+    'Changed caching strategy for comments so that rate limit '
+            'error happens less often':
+        'Ajustement du cache des commentaires pour limiter les '
+        'erreurs dues à un trop grand nombre de requêtes',
+    'Changed reply fetching interval from 1 min to 5 mins.':
+        'L’intervalle de vérification des réponses passe de 1 à 5 '
+        'minutes.',
     'Changelog': 'Historique des versions',
     'Choose from 10 app languages. On Android and iOS 18 or '
             'later, translate English comments on your device '
@@ -3028,6 +5353,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Could not read file.': 'Impossible de lire le fichier.',
     'Current front page submissions': 'Publications actuellement à la une',
     'Current tabs': 'Onglets actuels',
+    'Customization of tab bar.': 'Personnalisation de la barre d’onglets.',
     'Customize item actions': 'Personnaliser les actions des éléments',
     'Customize swipe actions and swap the left and right '
             'sides. Preview, hide or reorder menu actions.':
@@ -3046,15 +5372,40 @@ translationCatalogs = <String, Map<String, String>>{
     'Default settings restored.': 'Paramètres par défaut rétablis.',
     'Default tab bar': 'Barre d’onglets par défaut',
     'Default text scale factor': 'Échelle du texte par défaut',
+    'Delayed collapse cache initialization for smoother startup':
+        'Initialisation différée du cache de l’état de repli pour '
+        'un démarrage plus fluide',
     'Dev Mode': 'Mode développeur',
     'Dev mode disabled.': 'Mode développeur désactivé.',
     'Developer': 'Développeur',
+    'Disabled `barrierDismissible` for download completion '
+            'dialog':
+        'Désactivation de `barrierDismissible` pour la boîte de '
+        'dialogue de fin de téléchargement',
+    'Disabled auto focus on in-thread search field if user '
+            'entered from completion snack bar.':
+        'Le champ de recherche du fil ne s’active plus '
+        'automatiquement à l’ouverture depuis le message de fin '
+        'd’opération.',
+    'Disabled collapse state caching for comment threads. '
+            '(Need to think through this more, right now only story '
+            'threads will have their comments collapse state cached)':
+        'Désactivation du cache de l’état de repli dans les fils '
+        'de commentaires. En attendant une meilleure solution, '
+        'seuls les fils de publications mémorisent les '
+        'commentaires repliés.',
+    'Disabled last visit reminder when there is no internet '
+            'connection':
+        'Le rappel de dernière visite est désactivé en l’absence '
+        'de connexion Internet',
     'Disabling `Mark Read Stories` in settings will clear your '
             'existing read history':
         'Désactiver « Griser les publications lues » dans les '
         'paramètres effacera votre historique de lecture',
     'Dismiss': 'Fermer',
     'Divider': 'Séparateur',
+    'Divider between story tiles.':
+        'Séparateur entre les cartes des publications.',
     'Do you want to block {author} and hide comments posted by '
             'this user?':
         'Voulez-vous bloquer {author} et masquer ses commentaires ?',
@@ -3079,6 +5430,11 @@ translationCatalogs = <String, Map<String, String>>{
         'Téléchargement des publications ({downloaded}/{total})',
     'Downvote': 'Voter contre',
     'Downvoted': 'Vote contre envoyé',
+    'Draft will be cached and restored when the app is '
+            'relaunched. (temporary solution/walk-around for #53 )':
+        'Le brouillon est mis en cache et restauré à la '
+        'réouverture de l’application. Solution provisoire pour '
+        '#53.',
     'Drag tabs across the divider to keep 1 to 5 tabs.':
         'Faites glisser les onglets de part et d’autre de la ligne '
         'pour en garder 1 à 5.',
@@ -3110,7 +5466,11 @@ translationCatalogs = <String, Map<String, String>>{
         'navigateur pour le vérifier. Vous pourrez réessayer ici '
         'lorsque le CAPTCHA ne sera plus nécessaire.',
     'Failed to save image.': 'Impossible d’enregistrer l’image.',
+    'Fallback for web fetching failure':
+        'Solution de secours en cas d’échec du chargement depuis '
+        'le site',
     'Fav a Story': 'Ajouter une publication aux favoris',
+    'Favicon in story tile.': 'Icône du site sur la carte de la publication.',
     'Favorite': 'Favori',
     'Favorites imported successfully.': 'Favoris importés avec succès.',
     'Feature Request': 'Demander une fonctionnalité',
@@ -3121,7 +5481,85 @@ translationCatalogs = <String, Map<String, String>>{
     'Filter stories by domain, including subdomains.':
         'Filtrez les publications par domaine, sous-domaines '
         'compris.',
+    'Fix comment tile.': 'Correction de la carte des commentaires.',
+    'Fix download progress bar.':
+        'Correction de la barre de progression des téléchargements.',
+    'Fix splash screen.': 'Correction de l’écran de démarrage.',
     'Fixed': 'Corrections',
+    'Fixed QR code favorites export':
+        'Correction de l’exportation des favoris par code QR',
+    'Fixed an issue in comment cache which caused missing '
+            'comments in sub-thread screen.':
+        'Correction d’un problème de cache qui masquait des '
+        'commentaires dans les sous-fils.',
+    'Fixed auto-scroll on search target tap':
+        'Correction du défilement automatique au toucher d’un '
+        'résultat de recherche',
+    "Fixed bug that collapsed comment still visible when it's "
+            'parent is collapsed. (#32)':
+        'Un commentaire replié ne reste plus visible lorsque son '
+        'parent est replié. (#32)',
+    "Fixed bug that opening link doesn't work when the link "
+            'ends with a parenthesis (#33)':
+        'Les liens se terminant par une parenthèse s’ouvrent de '
+        'nouveau correctement. (#33)',
+    'Fixed collapsed comment tile when comment is flagged or '
+            'deleted':
+        'Correction de la carte repliée des commentaires signalés '
+        'ou supprimés',
+    'Fixed comment list view auto-scroll behavior':
+        'Correction du défilement automatique de la liste des '
+        'commentaires',
+    'Fixed comment order update while loading is in progress':
+        'Correction du changement d’ordre des commentaires pendant '
+        'le chargement',
+    'Fixed comment parser.': 'Correction de l’analyseur de commentaires.',
+    'Fixed comment seeking animation for in-thread search':
+        'Correction de l’animation d’accès à un commentaire depuis '
+        'la recherche dans un fil',
+    'Fixed comment text parsing':
+        'Correction de l’analyse du texte des commentaires',
+    'Fixed comment tile on share screen.':
+        'Correction de la carte des commentaires sur l’écran de '
+        'partage.',
+    'Fixed comments being incorrectly marked as collapsed or '
+            'hidden':
+        'Les commentaires ne sont plus marqués à tort comme '
+        'repliés ou masqués',
+    'Fixed comments cubit.': 'Correction du Cubit des commentaires.',
+    'Fixed comments not being uncollapsed on refresh.':
+        'Les commentaires se déplient de nouveau lors de '
+        'l’actualisation.',
+    'Fixed conflicting gestures.': 'Résolution de conflits entre gestes.',
+    'Fixed deep links, including iOS cold start and back '
+            'navigation (contributed by @eames-palmer)':
+        'Correction des liens profonds, y compris le démarrage à '
+        'froid sur iOS et la navigation arrière (contribution de '
+        '@eames-palmer)',
+    'Fixed deleted and dead comments being uncollapsible.':
+        'Les commentaires supprimés ou désactivés peuvent de '
+        'nouveau être repliés.',
+    'Fixed download progress indicator blocking active snack '
+            'bars':
+        'L’indicateur de progression des téléchargements ne masque '
+        'plus les messages affichés',
+    'Fixed download progress indicator.':
+        'Correction de l’indicateur de progression des '
+        'téléchargements.',
+    'Fixed duplicate search request due to incorrect equality '
+            'check':
+        'Correction d’un test d’égalité erroné qui doublait les '
+        'requêtes de recherche',
+    'Fixed error reporting in the HN web repository':
+        'Correction du signalement des erreurs dans le dépôt web '
+        'de HN',
+    'Fixed exit button color on offline banner':
+        'Correction de la couleur du bouton de sortie sur le '
+        'bandeau du mode hors ligne',
+    'Fixed favorites sync.': 'Correction de la synchronisation des favoris.',
+    'Fixed feature discovery on thread screen':
+        'Correction de la présentation des fonctionnalités dans '
+        'les fils',
     'Fixed freezes and scrolling issues after posting a reply, '
             'duplicate navigation history entries and home tab '
             'reordering.':
@@ -3129,6 +5567,129 @@ translationCatalogs = <String, Map<String, String>>{
         'd’une réponse ont été corrigés, tout comme les doublons '
         'dans l’historique de navigation et les erreurs de '
         'réorganisation des onglets d’accueil.',
+    'Fixed highlighted text being dropped in comments':
+        'Le texte surligné ne disparaît plus des commentaires',
+    'Fixed in-thread search result navigation':
+        'Correction de la navigation entre les résultats de '
+        'recherche dans un fil',
+    'Fixed in-thread search text reset button':
+        'Correction du bouton d’effacement du champ de recherche '
+        'dans un fil',
+    'Fixed inconsistent background color of modal sheets':
+        'Uniformisation de la couleur de fond des panneaux modaux',
+    'Fixed inconsistent color on tips':
+        'Uniformisation de la couleur des astuces',
+    'Fixed inconsistent font size.':
+        'La taille de la police est désormais uniforme.',
+    'Fixed incorrect meta data about stories in comment tiles.':
+        'Correction des métadonnées des publications dans les '
+        'cartes des commentaires.',
+    'Fixed infinite loading during login flow. (#58)':
+        'Correction du chargement sans fin à la connexion. (#58)',
+    'Fixed irresponsive search field when query is empty':
+        'Le champ de recherche répond de nouveau lorsque la '
+        'requête est vide',
+    'Fixed janky auto-scroll animation on the thread screen':
+        'L’animation du défilement automatique dans les fils est '
+        'plus fluide',
+    'Fixed janky indent line collapse animation':
+        'L’animation des lignes de retrait est plus fluide lors du '
+        'repli',
+    'Fixed jerky animation of skip buttons':
+        'L’animation des boutons de saut ne présente plus de '
+        'saccades',
+    'Fixed labels.': 'Correction des libellés.',
+    'Fixed login snack bar not being dismissed automatically':
+        'Le message de connexion disparaît de nouveau '
+        'automatiquement',
+    'Fixed lost collapse state on sub-thread screen.':
+        'Les sous-fils conservent de nouveau l’état de repli des '
+        'commentaires.',
+    'Fixed lost collapse state when user quits the app on '
+            'thread screen':
+        'L’état de repli des commentaires est désormais conservé '
+        'si vous quittez l’application depuis un fil',
+    'Fixed missing indent line on thread screen when entered '
+            'from submission or favorites screen':
+        'Rétablissement de la ligne de retrait manquante à '
+        'l’ouverture d’un fil depuis les soumissions ou les favoris',
+    'Fixed navigation bar background color on Android. '
+            '(Suggested by @wnhrt , thanks!)':
+        'Correction de la couleur de fond de la barre de '
+        'navigation sur Android. Merci à @wnhrt pour la suggestion '
+        '!',
+    'Fixed new comments being erased after comments order '
+            'change':
+        'Les nouveaux commentaires ne disparaissent plus après un '
+        'changement d’ordre',
+    'Fixed new replies notifications':
+        'Correction des notifications de nouvelles réponses',
+    'Fixed new state being wrongly erased when changing '
+            'comments order.':
+        'Le changement d’ordre des commentaires ne supprime plus '
+        'le marquage des nouveaux commentaires.',
+    'Fixed occasional stale or missing comments after refresh '
+            'on thread screen':
+        'Correction d’un problème qui laissait parfois des '
+        'commentaires obsolètes ou manquants après l’actualisation '
+        'd’un fil',
+    'Fixed parsing of embedded URLs in comments':
+        'Correction de l’analyse des URL intégrées aux commentaires',
+    'Fixed poll not being refreshed after pulling down to '
+            'refresh.':
+        'Les sondages s’actualisent de nouveau lorsque vous tirez '
+        'vers le bas.',
+    'Fixed quote button missing on the reply sheet':
+        'Rétablissement du bouton de citation dans le panneau de '
+        'réponse',
+    "Fixed reply box's behavior.":
+        'Correction du fonctionnement de la zone de réponse.',
+    'Fixed scrolling physics of thread screen on iOS':
+        'Correction du comportement du défilement des fils sur iOS',
+    'Fixed search screen overflow':
+        'Correction d’un débordement du contenu sur l’écran de '
+        'recherche',
+    'Fixed stack view overflowing on thread screen':
+        'Correction du débordement de la vue empilée dans les fils',
+    'Fixed story tile UI for hidden stories':
+        'Correction de l’affichage des cartes des publications '
+        'masquées',
+    'Fixed tablet mode.': 'Correction du mode tablette.',
+    'Fixed tap on status bar to scroll to top':
+        'Toucher la barre d’état permet de nouveau de revenir en '
+        'haut',
+    "Fixed the bug that pinned stories won't open comment "
+            'section directly.':
+        'Les publications épinglées s’ouvrent de nouveau '
+        'directement sur les commentaires.',
+    "Fixed the bug that refreshing story screen won't properly "
+            'refresh the poll.':
+        'L’actualisation d’une publication met désormais son '
+        'sondage à jour correctement.',
+    'Fixed the bug where reply box cannot be expanded in '
+            'editing mode.':
+        'Correction d’un bug qui empêchait d’agrandir la zone de '
+        'réponse en mode édition.',
+    'Fixed the issue where certain scroll views ignored the '
+            'status bar tap gesture for scrolling to top on iOS':
+        'Sur iOS, les vues qui ignoraient le toucher sur la barre '
+        'd’état défilent de nouveau jusqu’en haut',
+    'Fixed the issue where home page content keeps getting '
+            'refreshed every time the orientation changes.':
+        'Le contenu de la page d’accueil ne se recharge plus à '
+        'chaque changement d’orientation.',
+    'Fixed time machine cubit.':
+        'Correction du Cubit de la Machine à remonter le temps.',
+    'Fixed time machine dialog.':
+        'Correction de la boîte de dialogue de la Machine à '
+        'remonter le temps.',
+    'Fixed unexpected sound when opening certain stories':
+        'Suppression d’un son inattendu à l’ouverture de certaines '
+        'publications',
+    'Fixed unresponsive ancestor comments sheet':
+        'Le panneau des commentaires parents répond de nouveau',
+    'Fixed web parser.': 'Correction de l’analyseur de pages web.',
+    'Fixes': 'Correctifs',
     'Flag': 'Signaler',
     'Flag this comment posted by {author}?':
         'Signaler ce commentaire publié par {author} ?',
@@ -3146,10 +5707,14 @@ translationCatalogs = <String, Map<String, String>>{
         '2016-06-20)',
     'Frontpage as voted by ancient accounts':
         'La une selon les votes des comptes les plus anciens',
+    'Full Changelog': 'Historique complet des modifications',
     'Go to Settings': 'Aller aux paramètres',
     'Go to parent': 'Aller au parent',
     'Go to root': 'Aller à la racine',
     'Go to settings': 'Aller aux paramètres',
+    'Graceful handling of rate limit errors from HN':
+        'Meilleure gestion des erreurs liées à la limite de '
+        'requêtes de HN',
     'Gray Out Read Stories': 'Griser les publications lues',
     'HIGHLIGHTS': 'SÉLECTION',
     'HIRING': 'EMPLOIS',
@@ -3163,6 +5728,7 @@ translationCatalogs = <String, Map<String, String>>{
         'connexion de ce navigateur.',
     'Hacker News Guidelines': 'Règles de Hacker News',
     'Hacker News Theme': 'Thème Hacker News',
+    'Hacker News theme.': 'Thème Hacker News.',
     'Hacki is completely free and open source. Your feedback '
             'keeps me motivated to make it even better.':
         'Hacki est entièrement gratuit et open source. Vos avis me '
@@ -3188,6 +5754,10 @@ translationCatalogs = <String, Map<String, String>>{
         'Commentaires récents ayant reçu le plus de votes',
     'Highest-voted recent links': 'Liens récents ayant reçu le plus de votes',
     'Highlight New Comments': 'Surligner les nouveaux commentaires',
+    'Highlighted target comment after tapping it from search '
+            'results':
+        'Touchez un résultat de recherche pour mettre en évidence '
+        'le commentaire correspondant',
     'History': 'Historique',
     'Home Screen widgets match Hacki’s theme and show up to '
             'three stories in a medium widget or six in a large one.':
@@ -3206,6 +5776,7 @@ translationCatalogs = <String, Map<String, String>>{
         'Combien de publications voulez-vous télécharger ?',
     'How would you rate Hacki so far?':
         'Comment évalueriez-vous Hacki jusqu’à présent ?',
+    'Huge performance boost!': 'Nette amélioration des performances !',
     'I agree to ': 'J’accepte le ',
     'Ids of favorites have been copied to clipboard.':
         'Les identifiants des favoris ont été copiés dans le '
@@ -3213,8 +5784,96 @@ translationCatalogs = <String, Map<String, String>>{
     'Image Alignment': 'Alignement de l’image',
     'Image saved.': 'Image enregistrée.',
     'Import Favorites': 'Importer des favoris',
+    'Improve loading mechanism.': 'Amélioration du mécanisme de chargement.',
+    'Improved': 'Améliorations',
+    'Improved Split View on tablet.':
+        'Amélioration de la vue partagée sur tablette.',
+    'Improved Time Machine for ancestors lookup':
+        'Amélioration de la consultation des commentaires parents '
+        'dans la Machine à remonter le temps',
+    'Improved back gesture.': 'Amélioration du geste de retour.',
+    'Improved collapsed state of comment tile':
+        'Amélioration de l’affichage des cartes de commentaires '
+        'repliés',
+    'Improved comment collapsing feature.':
+        'Amélioration du repli des commentaires.',
+    'Improved comments fetching by automatically falling back '
+            'to API when web scraping fails.':
+        'Si l’extraction des commentaires du site échoue, '
+        'l’application utilise automatiquement l’API.',
+    'Improved download progress bar':
+        'Amélioration de la barre de progression des '
+        'téléchargements',
+    'Improved download speed for offline mode.':
+        'Téléchargements plus rapides pour le mode hors ligne.',
+    'Improved feature discovery':
+        'Amélioration de la présentation des fonctionnalités',
+    'Improved feature discovery flow.':
+        'Amélioration de la présentation des fonctionnalités.',
+    'Improved handling of HN rate limits and countdown banner '
+            'dismissal':
+        'Amélioration de la gestion des limites de requêtes de HN '
+        'et de la fermeture du bandeau de compte à rebours',
+    'Improved image preview on story tile':
+        'Amélioration de l’aperçu des images sur les cartes des '
+        'publications',
+    'Improved in-thread search results with highlighted '
+            'matching texts.':
+        'Les résultats de recherche dans un fil mettent désormais '
+        'les correspondances en évidence.',
+    'Improved link preview.': 'Amélioration de l’aperçu des liens.',
+    'Improved logging and error handling in some places.':
+        'Amélioration de la journalisation et de la gestion des '
+        'erreurs à plusieurs endroits.',
+    'Improved offline experience.': 'Amélioration du mode hors ligne.',
+    'Improved offline experience: you can now choose how many '
+            'stories you want to download.':
+        'Vous pouvez désormais choisir le nombre de publications à '
+        'télécharger pour la lecture hors ligne.',
+    'Improved offline reading experience.':
+        'Amélioration de la lecture hors ligne.',
+    'Improved parser checker action':
+        'Amélioration de l’action de vérification de l’analyseur',
+    'Improved performance by using compute to parse HTML.':
+        'L’analyse du HTML avec compute améliore les performances.',
+    'Improved post sharing experience.':
+        'Amélioration du partage des publications.',
+    'Improved scrolling performance of story screen.':
+        'Défilement plus fluide dans les publications.',
+    'Improved semantics for a11y.':
+        'Amélioration des libellés sémantiques pour '
+        'l’accessibilité (a11y).',
+    'Improved story tile on tablet.':
+        'Amélioration de la carte des publications sur tablette.',
+    'Improved story tile preview with a better scraper':
+        'Un extracteur plus performant améliore l’aperçu des '
+        'publications',
+    'Improved story tile.': 'Amélioration de la carte de la publication.',
+    'Improved thread appearance': 'Amélioration de l’apparence des fils',
+    'Improved thread list scrolling performance':
+        'Défilement plus fluide de la liste des fils',
     'In memory of Taro': 'En mémoire de Taro',
     'Inbox: {count}': 'Boîte de réception : {count}',
+    'Increased cache size of collapse state to 100_000 entries':
+        'La capacité du cache de l’état de repli passe à 100_000 '
+        'entrées',
+    'Increased hit test area of URLs in comment text':
+        'Agrandissement de la zone tactile des liens dans les '
+        'commentaires',
+    'Increased max stale duration in cache interceptor for '
+            'comments from one minute to two minutes to lower chances '
+            'of being rate limited by HN (lemme know if you have '
+            'better idea for a more graceful way of comments fetching)':
+        'Pour éviter d’atteindre la limite de requêtes de HN, les '
+        'commentaires expirés du cache peuvent servir pendant deux '
+        'minutes au lieu d’une. Si vous connaissez une meilleure '
+        'façon de les charger, dites-le-moi !',
+    'Increased pixel ratio of shared screenshots':
+        'Augmentation de la densité de pixels des captures d’écran '
+        'partagées',
+    'Increased right side padding of compact story tile':
+        'Augmentation de la marge intérieure droite des cartes '
+        'compactes des publications',
     'Indexed Story Tile': 'Numéroter les publications',
     'Interesting': 'Intéressant',
     'It will take longer time.': 'Cela prendra plus de temps.',
@@ -3230,6 +5889,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Last downloaded at {dateTime}': 'Dernier téléchargement : {dateTime}',
     'Launches of YC startups': 'Lancements de start-up de YC',
     'Lazy': 'À la demande',
+    'Lazy loading.': 'Chargement à la demande.',
     'Leading slide action': 'Action de glissement initiale',
     'Left': 'Gauche',
     'Light': 'Clair',
@@ -3272,9 +5932,16 @@ translationCatalogs = <String, Map<String, String>>{
         'Appuyez longuement sur le titre d’une publication pour '
         'copier l’URL de l’article',
     'Look And Feel': 'Apparence',
+    'Lowered iOS minimal requirement from 26 to 18.6':
+        'La version minimale d’iOS passe de 26 à 18.6',
     'Manual Pagination': 'Pagination manuelle',
     'Mark all as read': 'Tout marquer comme lu',
     'Mark as Read on': 'Marquer comme lu en',
+    'Material 3 design.': 'Interface Material 3.',
+    'Missing comments in sub-thread due to corrupt collapse '
+            'state':
+        'Des données de repli corrompues masquaient des '
+        'commentaires dans les sous-fils',
     'Monthly "Who Is Hiring" threads':
         'Fils de discussion mensuels « Who Is Hiring »',
     'More': 'Plus',
@@ -3287,9 +5954,14 @@ translationCatalogs = <String, Map<String, String>>{
     'NOOB COMMENTS': 'COMMENTAIRES DÉBUTANTS',
     'NOOB STORIES': 'POSTS DÉBUTANTS',
     'Natural': 'Naturel',
+    'New comment indicator.': 'Indicateur de nouveaux commentaires.',
+    'New features suggested by @octoshrimpy':
+        'Nouvelles fonctionnalités suggérées par @octoshrimpy',
     'New replies to your comments or stories will show up here.':
         'Les nouvelles réponses à vos commentaires ou publications '
         'apparaîtront ici.',
+    'New story tile layout.':
+        'Nouvelle mise en page des cartes des publications.',
     'Newest first': 'Plus récents d’abord',
     'No': 'Non',
     'No favorite comment.': 'Aucun commentaire favori.',
@@ -3314,6 +5986,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Offline Mode': 'Mode hors ligne',
     'Offline mode activated.': 'Mode hors ligne activé.',
     'Offline mode deactivated.': 'Mode hors ligne désactivé.',
+    'Offline mode now can include web pages.':
+        'Le mode hors ligne peut désormais inclure les pages web.',
     'Okay': 'OK',
     'Oldest first': 'Plus anciens d’abord',
     'Open any Hacker News links in Hacki via the system share '
@@ -3325,13 +5999,42 @@ translationCatalogs = <String, Map<String, String>>{
         'Votre session reste ouverte quand vous lancez Hacki hors '
         'ligne. Les publications masquées le restent après '
         'actualisation.',
+    'Optimized URL preview parsing':
+        'Optimisation de l’analyse des aperçus d’URL',
+    'Option to disable highlighted new comments (new comments '
+            'snack bar will still be displayed)':
+        'Option pour désactiver le surlignage des nouveaux '
+        'commentaires tout en gardant le message qui les signale',
+    'Option to disable preview text on collapsed comment tile':
+        'Option pour masquer l’aperçu du texte des commentaires '
+        'repliés',
+    'Option to enable swipe gesture for switching between tabs.':
+        'Option pour changer d’onglet par balayage.',
+    'Option to skip collapsed comments when using thread '
+            'navigation buttons':
+        'Option pour ignorer les commentaires repliés avec les '
+        'boutons de navigation du fil',
+    'Other minor UI changes.': 'Autres ajustements mineurs de l’interface.',
+    'Overrode back button to shrink the story screen instead '
+            'of returning on tablet.':
+        'Sur tablette, le bouton Retour réduit désormais la vue de '
+        'la publication au lieu de la quitter.',
     'POOL': 'REPÊCHAGE',
     'Particularly good comments from over the years':
         'Commentaires remarquables au fil des ans',
     'Password': 'Mot de passe',
     'Pause video': 'Mettre la vidéo en pause',
+    'Performance and small UI improvements.':
+        'Amélioration des performances et ajustements mineurs de '
+        'l’interface.',
+    'Performance boost. (Thanks to Flutter 3.0)':
+        'Amélioration des performances grâce à Flutter 3.0.',
+    'Performance improvements.': 'Amélioration des performances.',
     'Persist Collapse State': 'Mémoriser les commentaires repliés',
+    'Persisted collapse state for comments':
+        'Mémorisation de l’état de repli des commentaires',
     'Pick up where you left off': 'Reprenez là où vous en étiez',
+    'Pick up where you left off.': 'Reprenez là où vous en étiez.',
     'Pin': 'Épingler',
     'Pin a Thread': 'Épingler un fil',
     'Pin comment threads and revisit your last 50 stories in '
@@ -3350,6 +6053,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Please {dependencies} first.': 'Veuillez d’abord {dependencies}.',
     'Points': 'Points',
     'Port': 'Port',
+    'Possible bug fix for #58. (fingers crossed)':
+        'Correctif possible pour #58. On croise les doigts !',
     'Possible parsing failure for item with id {itemId}...':
         'Échec possible du traitement de l’élément d’identifiant '
         '{itemId}…',
@@ -3374,15 +6079,37 @@ translationCatalogs = <String, Map<String, String>>{
             'Settings.':
         'Lisez les notes de version après une mise à jour ou '
         'ouvrez l’historique des versions dans les paramètres.',
+    'Read stories will now be greyed out.':
+        'Les publications lues s’affichent désormais en gris.',
+    'Read story IDs caching':
+        'Mise en cache des identifiants des publications lues',
     'Read story marking is disabled.':
         'Le marquage des publications lues est désactivé.',
+    'Reading experience improvements.': 'Amélioration du confort de lecture.',
+    'Reduced haptic feedback when collapsing comments.':
+        'Retour haptique atténué lors du repli des commentaires.',
     'Regular': 'Normal',
+    'Release comment lock on tap': 'Déverrouillage du commentaire au toucher',
     'Remove': 'Supprimer',
     'Remove all favorites?': 'Supprimer tous les favoris ?',
     'Remove all pins?': 'Retirer tous les éléments épinglés ?',
+    "Removed `no new comments` snack bar. (I think it's rather "
+            'noisy)':
+        'Suppression du message `Aucun nouveau commentaire`, que '
+        'je trouvais un peu envahissant.',
+    'Removed comments refresh guard which prevents user to see '
+            'latest comments':
+        'Suppression d’une restriction d’actualisation qui '
+        'empêchait de voir les derniers commentaires',
+    'Removed duplicate highlight animation':
+        'Suppression de l’animation de surlignage en double',
     'Removed from Pins.': 'Retiré des éléments épinglés.',
     'Removed from favorites.': 'Retiré des favoris.',
     'Reorder {action}': 'Réordonner {action}',
+    'Replaced `ListView` with `ListView.builder`.':
+        'Remplacement de `ListView` par `ListView.builder`.',
+    'Replaced `jobs` tab with `best` tab.':
+        'L’onglet `Meilleures` remplace l’onglet `Emplois`.',
     'Replies and edits appear immediately after you submit '
             'them.':
         'Vos réponses et modifications apparaissent dès l’envoi.',
@@ -3397,6 +6124,12 @@ translationCatalogs = <String, Map<String, String>>{
     'Reset Tips': 'Réinitialiser les conseils',
     'Reset item actions': 'Réinitialiser les actions des éléments',
     'Reset tabs': 'Réinitialiser les onglets',
+    'Reset thread navigation button positions when disabled':
+        'La désactivation des boutons de navigation du fil '
+        'réinitialise leur position',
+    'Resizable submission panel in tablet mode.':
+        'Le panneau de soumission est redimensionnable en mode '
+        'tablette.',
     'Restore Default Settings': 'Rétablir les paramètres par défaut',
     'Restore default settings?': 'Rétablir les paramètres par défaut ?',
     'Restore default tabs?': 'Rétablir les onglets par défaut ?',
@@ -3409,8 +6142,10 @@ translationCatalogs = <String, Map<String, String>>{
         'téléchargements s’affiche immédiatement sur l’écran '
         'd’accueil.',
     'Retry': 'Réessayer',
+    'Return of true dark mode.': 'Retour du mode sombre sur fond noir.',
     'Rich Story Tile': 'Affichage enrichi des publications',
     'Right': 'Droite',
+    'Roboto Slab as default font.': 'Roboto Slab devient la police par défaut.',
     'SHOW': 'PROJETS',
     'Safari Reader': 'Lecteur Safari',
     'Save': 'Enregistrer',
@@ -3434,6 +6169,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Search on HN': 'Rechercher sur HN',
     'Secondary slide action': 'Action de glissement secondaire',
     'See all pins': 'Voir tous les éléments épinglés',
+    'Separate screen for pins': 'Écran distinct pour les éléments épinglés',
     'Settings': 'Paramètres',
     'Share': 'Partager',
     'Share as image': 'Partager en image',
@@ -3457,9 +6193,15 @@ translationCatalogs = <String, Map<String, String>>{
         'Afficher les commentaires traduits à l’ouverture d’une '
         'discussion.',
     'Show translation': 'Afficher la traduction',
+    'Shrunk comment JSON before storing it in local DB':
+        'Réduction de la taille du JSON des commentaires avant son '
+        'enregistrement dans la base de données locale',
     'Skip Buttons': 'Boutons de saut',
     'Skip over Collapsed Comments': 'Ignorer les commentaires repliés',
     'Small': 'Petit',
+    'Small improvements.': 'Petites améliorations.',
+    'Some refactoring.': 'Réorganisation d’une partie du code.',
+    'Some small bugfixes.': 'Correction de quelques bugs mineurs.',
     'Something went wrong...': 'Une erreur s’est produite…',
     'Something went wrong...{face}': 'Une erreur s’est produite…{face}',
     'Source code': 'Code source',
@@ -3479,10 +6221,16 @@ translationCatalogs = <String, Map<String, String>>{
     'Submit': 'Envoyer',
     'Submit?': 'Envoyer ?',
     'Submitted': 'Contributions',
+    'Support for predictive back gesture.':
+        'Prise en charge du geste de retour prédictif.',
     'Swap leading and trailing panes':
         'Intervertir les volets de début et de fin',
     'Swap slidable panes': 'Intervertir les volets de glissement',
     'Swipe Gesture for Switching Tabs': 'Balayer pour changer d’onglet',
+    'Swipe left on comment tile to view its parents without '
+            'scrolling all the way up.':
+        'Balayez un commentaire vers la gauche pour voir les '
+        'commentaires parents sans remonter tout le fil.',
     'Swipe left to view all ancestor comments.':
         'Balayez vers la gauche pour voir tous les commentaires '
         'parents.',
@@ -3496,6 +6244,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Swipe right to reply, vote, and more.':
         'Balayez vers la droite pour répondre, voter et plus '
         'encore.',
+    'Switched from `ListView` to `ListView.builder` for '
+            'displaying comments in story screen.':
+        'Remplacement de `ListView` par `ListView.builder` pour '
+        'afficher les commentaires d’une publication.',
     'Sync completed.': 'Synchronisation terminée.',
     'Sync from Hacker News': 'Synchroniser depuis Hacker News',
     'System': 'Système',
@@ -3506,6 +6258,7 @@ translationCatalogs = <String, Map<String, String>>{
         'T_T Oups… Impossible de traiter l’URL. Réessayez plus '
         'tard.',
     'Tab Settings': 'Paramètres des onglets',
+    'Tab customization settings': 'Paramètres de personnalisation des onglets',
     'Tab order': 'Ordre des onglets',
     'Take a quick tour to see what Hacki can do?':
         'Voulez-vous faire une visite rapide pour découvrir Hacki ?',
@@ -3537,6 +6290,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Tap to adjust thread appearance in Settings.':
         'Touchez pour ajuster l’apparence du fil dans les '
         'paramètres.',
+    'Tapping on comment in notification or history screen will '
+            'now lead you directly to the comment.':
+        'Touchez un commentaire dans les notifications ou '
+        'l’historique pour y accéder directement.',
     'Taro and a dog curled up asleep, back to back':
         'Taro et un chien dorment en boule, dos à dos',
     'Taro and a dog napping together on a pet bed':
@@ -3562,12 +6319,14 @@ translationCatalogs = <String, Map<String, String>>{
             'settings':
         'L’aperçu des commentaires repliés peut être désactivé '
         'dans les paramètres',
+    'Text rendering improvements.': 'Amélioration du rendu du texte.',
     'Text scale factor: {label}': 'Échelle du texte : {label}',
     'The newest Ask HN (text) posts':
         'Les publications textuelles les plus récentes d’Ask HN',
     'The newest Show HN posts': 'Les publications les plus récentes de Show HN',
     'The newest submissions': 'Les publications les plus récentes',
     'Theme': 'Thème',
+    'Theming refactor': 'Refonte du code des thèmes',
     'This will not affect favorites saved in your Hacker News '
             'account.':
         'Cela n’affectera pas les favoris enregistrés dans votre '
@@ -3598,8 +6357,11 @@ translationCatalogs = <String, Map<String, String>>{
     'Turn on True Dark Mode in settings to use black background':
         'Activez le mode noir intégral dans les paramètres pour '
         'utiliser un fond noir',
+    'UI improvements.': 'Améliorations de l’interface.',
+    'UX improvements.': 'Amélioration de l’expérience utilisateur.',
     'Unblock': 'Débloquer',
     'Unblock this user?': 'Débloquer cet utilisateur ?',
+    'Under the Hood': 'En coulisses',
     'Undo flags on stories and comments.':
         'Annulez vos signalements de publications et de '
         'commentaires.',
@@ -3607,6 +6369,13 @@ translationCatalogs = <String, Map<String, String>>{
     'Unflag': 'Annuler le signalement',
     'Unpin': 'Désépingler',
     'Updated Flutter to 3.50.4.': 'Flutter passe à la version 3.50.4.',
+    'Updated colors across onboarding and thread screens':
+        'Mise à jour des couleurs du guide de prise en main et des '
+        'fils',
+    'Updated thread appearance with multi-color indent lines':
+        'Les fils affichent désormais des lignes de retrait de '
+        'plusieurs couleurs',
+    'Upgraded to Flutter 3.41.4': 'Passage à Flutter 3.41.4',
     'Upvote': 'Voter pour',
     'Upvoted': 'Vote pour envoyé',
     'Url': 'URL',
@@ -3649,6 +6418,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Web View Bottom Sheet': 'Vue web dans un volet inférieur',
     'Web page not available.': 'Page web indisponible.',
     'Welcome to Hacki!': 'Bienvenue dans Hacki !',
+    "What's Changed": 'Modifications',
+    "What's New": 'Nouveautés',
     "What's beyond the universe?": 'Qu’y a-t-il au-delà de l’univers ?',
     'What’s new in Hacki {version}': 'Nouveautés de Hacki {version}',
     'When you find yourself too deep in a thread, you can '
@@ -3676,6 +6447,30 @@ translationCatalogs = <String, Map<String, String>>{
             'stories.':
         'Vous êtes en mode hors ligne. Quittez-le pour charger les '
         'dernières publications.',
+    'You can now be directed straight to reader mode when it '
+            'is available.':
+        'Vous pouvez désormais ouvrir directement le mode lecture '
+        'lorsqu’il est disponible.',
+    'You can now edit your comments.':
+        'Vous pouvez désormais modifier vos commentaires.',
+    'You can now open and view comment thread in separate '
+            'screen.':
+        'Vous pouvez désormais ouvrir un fil de commentaires sur '
+        'un écran distinct.',
+    'You can now submit links to Hacker News using Hacki.':
+        'Vous pouvez désormais soumettre des liens à Hacker News '
+        'depuis Hacki.',
+    'You can now swipe the comment tile to right to reply and '
+            'vote.':
+        'Faites glisser la carte d’un commentaire vers la droite '
+        'pour répondre ou voter.',
+    'You can now tap on the top of comment tile to collapse '
+            'the comment.':
+        'Touchez le haut de la carte d’un commentaire pour le '
+        'replier.',
+    'You can now view and participate in polls.':
+        'Vous pouvez désormais consulter les sondages et y '
+        'participer.',
     'You can select text in the comment before tapping on '
             'Share button and the text will be highlighted in the '
             'resulting screenshot.':
@@ -3703,15 +6498,84 @@ translationCatalogs = <String, Map<String, String>>{
     'Your past comments and stories will show up here.':
         'Vos commentaires et publications précédents apparaîtront '
         'ici.',
+    'access to Wikipedia and Wiktionary from text selection '
+            'toolbar.':
+        'Accès à Wikipédia et au Wiktionnaire depuis la barre de '
+        'sélection de texte.',
+    'add `View root` button.': 'Ajout du bouton `Voir la racine`.',
+    "add ability to customize app's accent color.":
+        'Possibilité de personnaliser la couleur d’accentuation de '
+        'l’application.',
+    'add ability to customize text scale factor.':
+        'Possibilité de personnaliser le facteur d’échelle du '
+        'texte.',
+    'add ability to import favorites using QR code.':
+        'Vous pouvez désormais importer des favoris avec un code '
+        'QR.',
+    'add ability to launch URLs in Custom Tabs on Android.':
+        'Ouverture des URL dans des onglets personnalisés sur '
+        'Android.',
+    'add ability to mark stories as read once scrolling past.':
+        'Possibilité de marquer les publications comme lues en les '
+        'faisant défiler.',
+    'add ability to remove favorites by swiping.':
+        'Vous pouvez supprimer un favori par balayage.',
+    'add ability to render code snippets.':
+        'Prise en charge de l’affichage des extraits de code.',
+    'add ability to search in thread.':
+        'Vous pouvez effectuer une recherche dans un fil.',
+    'add ability to use Material 3 (experimental).':
+        'Option pour utiliser Material 3 (expérimental).',
+    'add ability to use pagination in home page.':
+        'Possibilité d’activer la pagination sur la page d’accueil.',
+    'add collapse/expand animation to comment tile.':
+        'Ajout d’une animation au repli et au dépli des '
+        'commentaires.',
+    'add date range quick actions in search screen. (suggested '
+            'by @LazyGeniusMan)':
+        'Ajout de raccourcis pour choisir une période sur l’écran '
+        'de recherche (suggestion de @LazyGeniusMan).',
+    'add favorite to action menu.':
+        'Ajout d’une option pour mettre un élément en favori '
+        'depuis le menu des actions.',
+    'add flutter as submodule': 'Ajout de Flutter comme sous-module',
+    'add keyword filter.': 'Ajout d’un filtre par mots-clés.',
+    'add link to privacy policy.':
+        'Ajout d’un lien vers la politique de confidentialité.',
+    'add monochrome icons for Android 13. (suggested by '
+            '@bblacher)':
+        'Ajout d’icônes monochromes pour Android 13 (suggestion de '
+        '@bblacher).',
+    'add sharing option.': 'Ajout d’une option de partage.',
+    'add timeout.': 'Ajout d’un délai d’expiration.',
+    'allow exporting favorites to clipboard.':
+        'Vous pouvez exporter vos favoris vers le presse-papiers.',
     'ask_hn': 'QUESTIONS',
+    'banner cleanup.': 'Simplification du bandeau.',
     'blocked': 'bloqué',
+    'bugfixes.': 'Correction de bugs.',
+    'bump Flutter version and add `Noto Serif` font.':
+        'Mise à jour de Flutter et ajout de la police `Noto Serif`.',
+    'bump Flutter version to 3.10.1':
+        'Mise à jour de Flutter vers la version 3.10.1',
+    'bump Flutter version to 3.19.4':
+        'Mise à jour de Flutter vers la version 3.19.4',
+    'bump flutter to 3.7.2': 'Mise à jour de Flutter vers la version 3.7.2',
+    'bump flutter to 3.7.3': 'Mise à jour de Flutter vers la version 3.7.3',
+    'bump flutter version.': 'Mise à jour de la version de Flutter.',
+    'bump versions.': 'Mise à jour des versions.',
+    'bumped version.': 'Mise à jour de la version.',
     'by OP': 'de l’auteur',
     'by me': 'de moi',
+    'by {author} in {pullRequest}': 'par {author} dans {pullRequest}',
     'by {author} {time}': 'par {author} {time}',
+    'cleanup.': 'Nettoyage du code.',
     'clear': 'Effacer',
     'close': 'fermer',
     'comment': 'Commentaire',
     'date range': 'Période',
+    'date time display customization.':
+        'Personnalisation de l’affichage de la date et de l’heure.',
     'dead': 'désactivé',
     'deleted': 'supprimé',
     'disable {preference}': 'désactiver {preference}',
@@ -3739,6 +6603,54 @@ translationCatalogs = <String, Map<String, String>>{
     'exact match': 'correspondance exacte',
     'expand': 'déplier',
     'experimental.': 'Expérimental.',
+    'fetch comments from HN web more gracefully while on wifi.':
+        'Amélioration du chargement des commentaires depuis le '
+        'site de HN en Wi-Fi.',
+    'fix RegExp.': 'Correction de RegExp.',
+    'fix auth for user with no activity.':
+        'Correction de l’authentification des comptes sans '
+        'activité.',
+    'fix broken lazy loading.': 'Correction du chargement à la demande.',
+    'fix capitalization.': 'Correction des majuscules.',
+    'fix ci.': 'Correction de l’intégration continue.',
+    'fix comment text parsing.':
+        'Correction de l’analyse du texte des commentaires.',
+    'fix comment tile and bottom navigation bar.':
+        'Corrections de la carte des commentaires et de la barre '
+        'de navigation inférieure.',
+    'fix comments repo.': 'Correction du dépôt des commentaires.',
+    'fix crashing on iOS.': 'Correction d’un plantage sur iOS.',
+    'fix err msg.': 'Correction du message d’erreur.',
+    'fix expand animation.': 'Correction de l’animation de dépliage.',
+    'fix link button.': 'Correction du bouton de lien.',
+    'fix manual pagination button.':
+        'Correction du bouton de pagination manuelle.',
+    'fix new comment indicator.':
+        'Correction de l’indicateur de nouveaux commentaires.',
+    'fix offline mode.': 'Correction du mode hors ligne.',
+    'fix onboarding flow.': 'Correction du guide de prise en main.',
+    'fix push notification.': 'Correction des notifications push.',
+    'fix regex for getting item id.':
+        'Correction de l’expression régulière qui extrait '
+        'l’identifiant de l’élément.',
+    'fix reply box in full screen.':
+        'Correction de la zone de réponse en plein écran.',
+    'fix status bar for android.': 'Correction de la barre d’état sur Android.',
+    'fix story tile description fallback.':
+        'Correction du texte de remplacement en cas de description '
+        'manquante sur la carte d’une publication.',
+    'fix text scaling.': 'Correction de la mise à l’échelle du texte.',
+    'fix the bug where draft is deleted without confirmation.':
+        'Les brouillons ne sont plus supprimés sans confirmation.',
+    'fix time machine.': 'Correction de la Machine à remonter le temps.',
+    'fix url parsing.': 'Correction de l’analyse des URL.',
+    'fixed inconsistent color on status bar.':
+        'Uniformisation de la couleur de la barre d’état.',
+    'fixed occasional over scrolling after collapsing a '
+            'comment.':
+        'Correction d’un défilement parfois excessif après le '
+        'repli d’un commentaire.',
+    'font customization.': 'Personnalisation de la police.',
     'from {date}': 'Depuis le {date}',
     'from {start} to {end}': 'Du {start} au {end}',
     'front_page': 'À LA UNE',
@@ -3752,6 +6664,15 @@ translationCatalogs = <String, Map<String, String>>{
     'if disabled, tap on the top of comment tile to collapse.':
         'Si désactivé, touchez le haut d’un commentaire pour le '
         'replier.',
+    'improve date range picker in search screen. (suggested by '
+            '@LazyGeniusMan)':
+        'Amélioration du sélecteur de période sur l’écran de '
+        'recherche (suggestion de @LazyGeniusMan).',
+    'improve onboarding experience.': 'Amélioration du guide de prise en main.',
+    'improve search experience.': 'Amélioration de la recherche.',
+    'improve shortcut buttons.': 'Amélioration des boutons de raccourci.',
+    'improvements on HN and in-thread search UX.':
+        'Amélioration de la recherche sur HN et dans les fils.',
     'just now': 'à l’instant',
     'keep the back and forward buttons together with the skip '
             'buttons. If disabled, they can be dragged around on their '
@@ -3759,10 +6680,18 @@ translationCatalogs = <String, Map<String, String>>{
         'Garder les boutons précédent et suivant avec les boutons '
         'de saut. Sinon, ils peuvent être déplacés indépendamment.',
     'loading failed.': 'Échec du chargement.',
+    'make slide panel less sensitive to gestures while thread '
+            'is being scrolled.':
+        'Le panneau coulissant est moins sensible aux gestes '
+        'pendant le défilement d’un fil.',
+    'minor UI fixes and improvements.':
+        'Corrections et améliorations mineures de l’interface.',
     'more space for more text on rich story tile.':
         'Plus d’espace pour le texte dans l’affichage enrichi des '
         'publications.',
+    'navigation shorts.': 'Raccourcis de navigation.',
     'new': 'nouveaux',
+    'new font.': 'Nouvelle police.',
     'newest first': 'plus récents d’abord',
     'no comment yet': 'aucun commentaire pour le moment',
     'no comment yet.': 'Aucun commentaire pour le moment.',
@@ -3770,6 +6699,8 @@ translationCatalogs = <String, Map<String, String>>{
         'Ne pas afficher d’aperçu du texte des commentaires '
         'repliés.',
     'num_cmt': 'Nombre de commentaires',
+    'option to disable auto-scroll.':
+        'Option pour désactiver le défilement automatique.',
     'or': 'ou',
     'past day': 'Dernières 24 heures',
     'past month': 'Mois passé',
@@ -3785,8 +6716,16 @@ translationCatalogs = <String, Map<String, String>>{
         'Conserver l’état de repli des commentaires lorsque vous '
         'quittez un fil.',
     'quote': 'citer',
+    'quotes and emphasis rendering.':
+        'Affichage des citations et du texte mis en valeur.',
     'real dark.': 'Vraiment sombre.',
+    'remove extra bottom padding of modal sheet on Android.':
+        'Suppression de l’espace superflu au bas du panneau modal '
+        'sur Android.',
     'reset': 'réinitialiser',
+    'response indicator.': 'Indicateur de réponse.',
+    'revert removal of dark mode with gray background.':
+        'Retour du mode sombre sur fond gris.',
     'scrolling past': 'faisant défiler',
     'scrolling past or tapping': 'faisant défiler ou touchant',
     'send': 'envoyer',
@@ -3821,6 +6760,11 @@ translationCatalogs = <String, Map<String, String>>{
     'show_hn': 'PROJETS',
     'skip over collapsed comments during navigation.':
         'Ignorer les commentaires repliés pendant la navigation.',
+    'slightly optimize homepage performance.':
+        'Légère amélioration des performances de la page d’accueil.',
+    'small UI changes to search screen.':
+        'Ajustements mineurs de l’interface de recherche.',
+    'small UI fixes.': 'Corrections mineures de l’interface.',
     'so you can get stuff done.': 'Pour vous laisser faire autre chose.',
     'story': 'Publication',
     'swipe gesture only': 'balayant uniquement',
@@ -3830,10 +6774,23 @@ translationCatalogs = <String, Map<String, String>>{
         'de corbeille pour la masquer au lieu de la griser.',
     'system default': 'valeur du système',
     'tapping': 'touchant',
+    'tiny fix.': 'Petite correction.',
+    'update Fastfile.': 'Mise à jour de Fastfile.',
+    'update GitHub action.': 'Mise à jour de l’action GitHub.',
+    'update bottom sheet.': 'Mise à jour du panneau inférieur.',
+    'update comment tile.': 'Mise à jour de la carte des commentaires.',
+    'update commit_check.yml': 'Mise à jour de commit_check.yml',
+    'update fontsize.': 'Mise à jour de la taille de la police.',
+    'update publish_ios.yml': 'Mise à jour de publish_ios.yml',
+    'update story tile.': 'Mise à jour de la carte de la publication.',
+    'update tap target of story tile.':
+        'Ajustement de la zone tactile des cartes des publications.',
     'use Custom tabs for URLs. If disabled, default browser is '
             'used instead.':
         'Utiliser les onglets personnalisés pour les URL. Sinon, '
         'utiliser le navigateur par défaut.',
+    'use version number from `pubspec.yaml`':
+        'Utilisation du numéro de version de `pubspec.yaml`',
     'wallpaper colors.': 'Couleurs du fond d’écran.',
     '{count, plural, =1{1 new comment fetched.} other{{count} '
             'new comments fetched.}}':
@@ -3933,30 +6890,158 @@ translationCatalogs = <String, Map<String, String>>{
     'ACTIVE': 'सक्रिय',
     'API': 'API',
     'ASK': 'सवाल',
+    'Ability to drag thread navigation buttons to place them '
+            'anywhere on the screen':
+        'चर्चा के नेविगेशन बटन खींचकर स्क्रीन पर कहीं भी रख सकते '
+        'हैं।',
+    'Ability to mark stories as read from home page.':
+        'होम स्क्रीन से लेखों को पढ़ा हुआ चिह्नित कर सकते हैं।',
+    'Ability to restore default settings (excluding accent '
+            'color and light/dark mode settings)':
+        'मुख्य रंग और हल्के या गहरे मोड को छोड़कर बाकी सेटिंग्स को '
+        'डिफ़ॉल्ट पर वापस ला सकते हैं।',
+    'Ability to share pins': 'पिन साझा कर सकते हैं।',
+    'Ability to show url in story tile.':
+        'अब लेख की टाइल में URL दिखा सकते हैं।',
+    'Ability to swipe to vote or open the Time Machine sheet':
+        'स्वाइप करके वोट दे सकते हैं या टाइम मशीन का पैनल खोल सकते '
+        'हैं।',
+    'Ability to sync favorites from your Hacker News account.':
+        'अब अपने Hacker News खाते से पसंदीदा सिंक कर सकते हैं।',
     'Abort downloading?': 'डाउनलोड रोकें?',
     'Abort editing?': 'संपादन रद्द करें?',
     'About': 'परिचय',
     'About {username}': '{username} का परिचय',
     'About {username}. {about}': '{username} का परिचय। {about}',
     'Accent Color': 'मुख्य रंग',
+    'Access to action menu from home screen.':
+        'होम स्क्रीन से कार्रवाइयों का मेन्यू खोल सकते हैं।',
     'Add domain': 'डोमेन जोड़ें',
     'Add it to your favorites.': 'इसे अपने पसंदीदा में जोड़ें।',
     'Add keyword': 'कीवर्ड जोड़ें',
+    'Add local push notification for iOS.':
+        'iOS पर स्थानीय पुश सूचनाएँ जोड़ी गईं।',
+    'Add tests.': 'टेस्ट जोड़े गए।',
     'Add the new Stories on Hacker News widget and resize it '
             'to show one, three, six or ten stories.':
         'नया “Stories on Hacker News” विजेट जोड़ें और एक, तीन, छह '
         'या दस लेख दिखाने के लिए उसका आकार बदलें।',
     'Add to favorites': 'पसंदीदा में जोड़ें',
     'Added': 'नई सुविधाएँ',
+    'Added "Search Hacker News" shortcut to the context menu':
+        'संदर्भ मेन्यू में “Hacker News खोजें” शॉर्टकट जोड़ा गया।',
+    'Added GitHub Action for building Android APKs':
+        'Android APK बनाने के लिए GitHub Action जोड़ा गया।',
+    'Added Material You dynamic colors on Android (contributed '
+            'by @eames-palmer)':
+        'Android पर Material You के डाइनैमिक रंग जोड़े गए। '
+        '(@eames-palmer का योगदान)',
+    'Added `View in Browser` button to swipe right menu':
+        'दाएँ स्वाइप करने पर खुलने वाले मेन्यू में `ब्राउज़र में '
+        'देखें` बटन जोड़ा गया।',
+    'Added a button on the thread screen for quick access to '
+            'settings screen':
+        'चर्चा की स्क्रीन से सीधे सेटिंग्स खोलने का बटन जोड़ा गया।',
+    'Added a selector on settings page to select the data '
+            'source for stories.':
+        'सेटिंग्स में लेखों के डेटा का स्रोत चुनने का विकल्प जोड़ा '
+        'गया।',
+    'Added ability for split view to be expanded to full '
+            'screen.':
+        'अब विभाजित दृश्य को पूरी स्क्रीन पर फैला सकते हैं।',
+    'Added ability to launch Hacki using Hacker News links '
+            '(Android only).':
+        'अब Hacker News के लिंक से Hacki खोल सकते हैं। (केवल '
+        'Android पर)',
+    'Added ability to launch from system share sheet.':
+        'अब सिस्टम के शेयर मेन्यू से ऐप खोल सकते हैं।',
+    'Added ability to open HTTP links (Android only) (Thanks '
+            'to @Efreak).':
+        'अब HTTP लिंक खोल सकते हैं। (केवल Android पर, @Efreak का '
+        'धन्यवाद।)',
+    'Added an option in settings to display index on story '
+            'tile.':
+        'सेटिंग्स में लेख की टाइल पर क्रमांक दिखाने का विकल्प '
+        'जोड़ा गया।',
+    'Added an option in settings to hide story instead of '
+            'marking it gray.':
+        'सेटिंग्स में पढ़े गए लेखों को धूसर रंग में दिखाने की जगह '
+        'छिपाने का विकल्प जोड़ा गया।',
+    'Added an option to disable text scaling on share screen.':
+        'साझा करने की स्क्रीन पर टेक्स्ट स्केलिंग बंद करने का '
+        'विकल्प जोड़ा गया।',
+    'Added an option to save image on share screen.':
+        'साझा करने की स्क्रीन पर तस्वीर सहेजने का विकल्प जोड़ा गया।',
+    'Added capitalization to text fields.':
+        'टेक्स्ट फ़ील्ड में अब पहला अक्षर अपने आप बड़ा हो जाता है।',
+    'Added clear data button.': 'डेटा मिटाने का बटन जोड़ा गया।',
+    'Added custom filters for searching.': 'खोज के लिए कस्टम फ़िल्टर जोड़े गए।',
+    'Added font size setting to comments screen.':
+        'टिप्पणियों की स्क्रीन पर फ़ॉन्ट का आकार बदलने की सेटिंग '
+        'जोड़ी गई।',
+    'Added import from files options for favorites import.':
+        'फ़ाइलों से पसंदीदा आयात करने के विकल्प जोड़े गए।',
+    'Added last download date on settings screen.':
+        'सेटिंग्स में पिछले डाउनलोड की तारीख जोड़ी गई।',
+    'Added metadata of user to bottom menu.':
+        'नीचे के मेन्यू में उपयोगकर्ता का मेटाडेटा जोड़ा गया।',
+    'Added metadata to story tile. (as suggested in #28)':
+        'लेख की टाइल में मेटाडेटा जोड़ा गया। (#28 में दिए गए सुझाव '
+        'पर)',
+    'Added more usage tips': 'ऐप इस्तेमाल करने के कुछ और सुझाव जोड़े गए।',
+    'Added offline mode.': 'ऑफ़लाइन मोड जोड़ा गया।',
+    'Added onboarding flow.': 'नए उपयोगकर्ताओं के लिए शुरुआती परिचय जोड़ा गया।',
+    'Added option to disable floating buttons on the thread '
+            'screen':
+        'चर्चा की स्क्रीन पर फ़्लोटिंग बटन बंद करने का विकल्प '
+        'जोड़ा गया।',
+    'Added option to filter for new comments in thread search':
+        'चर्चा में खोजते समय सिर्फ़ नई टिप्पणियाँ देखने का फ़िल्टर '
+        'जोड़ा गया।',
+    'Added points and number of comments filters to search '
+            'screen':
+        'खोज स्क्रीन पर अंकों और टिप्पणियों की संख्या के फ़िल्टर '
+        'जोड़े गए।',
+    'Added preview image alignment setting':
+        'पूर्वावलोकन तस्वीर का संरेखण चुनने की सेटिंग जोड़ी गई।',
+    'Added separate screens for favorite stories and comments.':
+        'पसंदीदा लेखों और टिप्पणियों के लिए अलग-अलग स्क्रीन जोड़ी '
+        'गईं।',
+    'Added share button.': 'साझा करने का बटन जोड़ा गया।',
+    'Added support for Siri suggestions (iOS only).':
+        'Siri के सुझावों के लिए समर्थन जोड़ा गया। (केवल iOS पर)',
+    'Added support for tablet.': 'टैबलेट के लिए समर्थन जोड़ा गया।',
+    'Added tap anywhere to collapse.':
+        'अब कहीं भी टैप करके टिप्पणी समेट सकते हैं।',
+    'Added the ability to tap a comment in Time Machine to '
+            'jump directly to it in the thread':
+        'टाइम मशीन में किसी टिप्पणी पर टैप करके चर्चा में सीधे उस '
+        'पर पहुँच सकते हैं।',
+    'Added the ability to tap a story tile’s favicon to open '
+            'its URL':
+        'लेख की टाइल में फ़ेविकॉन पर टैप करके उसका URL खोल सकते '
+        'हैं।',
     'Added to Pins.': 'पिन में जोड़ा गया।',
     'Added to favorites.': 'पसंदीदा में जोड़ा गया।',
+    'Adjust dismissal thresholds for search and ancestor '
+            'comment sheets':
+        'खोज और पिछली टिप्पणियों के पैनल बंद करने के लिए स्वाइप की '
+        'दूरी बदली गई।',
     'All': 'सभी',
     'All favorites have been removed.': 'सभी पसंदीदा हटा दिए गए।',
+    'Allowed favorites and pins to be synced across devices. '
+            '(iOS only)':
+        'अब अलग-अलग डिवाइस पर पसंदीदा और पिन सिंक किए जा सकते हैं। '
+        '(केवल iOS पर)',
+    'Allowed users to sort comments in story screen.':
+        'अब लेख की स्क्रीन पर टिप्पणियों का क्रम बदल सकते हैं।',
     'Ancestors:': 'पिछली टिप्पणियाँ:',
     'Android': 'Android',
     'Ask HN (text) posts with at least a few points':
         'कम से कम कुछ अंक पाने वाली Ask HN की टेक्स्ट पोस्ट',
     'At level {level}.': 'स्तर {level} पर।',
+    'Auto scroll improvements.':
+        'अपने आप स्क्रॉल करने की सुविधा बेहतर बनाई गई।',
     'Available tabs': 'उपलब्ध टैब',
     'BEST': 'सर्वश्रेष्ठ',
     'BEST COMMENTS': 'शीर्ष टिप्पणियाँ',
@@ -3964,6 +7049,16 @@ translationCatalogs = <String, Map<String, String>>{
     'Back to previous position': 'पिछली जगह पर जाएँ',
     'Block': 'ब्लॉक करें',
     'Block this user?': 'इस उपयोगकर्ता को ब्लॉक करें?',
+    'Bug fixes.': 'बग ठीक किए गए।',
+    'Bugfixes.': 'बग ठीक किए गए।',
+    'Bump Flutter to 3.22.2.': 'Flutter को 3.22.2 पर अपडेट किया गया।',
+    'Bump Flutter version to 3.47.7': 'Flutter को 3.47.7 पर अपडेट किया गया।',
+    'Bump Flutter version to 3.7.1.': 'Flutter को 3.7.1 पर अपडेट किया गया।',
+    'Bump flutter version to 3.22.3.': 'Flutter को 3.22.3 पर अपडेट किया गया।',
+    'Bumped Flutter version to 3.24.3.': 'Flutter को 3.24.3 पर अपडेट किया गया।',
+    'Bumped Flutter version to 3.3.2.': 'Flutter को 3.3.2 पर अपडेट किया गया।',
+    'Bumped JVM and Java versions for Android':
+        'Android के लिए JVM और Java के संस्करण अपडेट किए गए।',
     'CLASSIC': 'क्लासिक',
     'Cache cleared!': 'कैश साफ़ हो गया!',
     'Cancel': 'रद्द करें',
@@ -3975,6 +7070,13 @@ translationCatalogs = <String, Map<String, String>>{
     'Cat sitting on a yellow bag in a cubby':
         'शेल्फ़ के एक खाने में पीले बैग पर बैठी बिल्ली',
     'Changed': 'बदलाव',
+    'Changed caching strategy for comments so that rate limit '
+            'error happens less often':
+        'अनुरोधों की सीमा से जुड़ी त्रुटियाँ कम करने के लिए '
+        'टिप्पणियाँ कैश करने का तरीका बदला गया।',
+    'Changed reply fetching interval from 1 min to 5 mins.':
+        'अब नए जवाबों की जाँच हर 1 मिनट के बजाय हर 5 मिनट में होती '
+        'है।',
     'Changelog': 'बदलावों की सूची',
     'Choose from 10 app languages. On Android and iOS 18 or '
             'later, translate English comments on your device '
@@ -4031,6 +7133,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Could not read file.': 'फ़ाइल पढ़ी नहीं जा सकी।',
     'Current front page submissions': 'फ़िलहाल मुख्य पृष्ठ पर दिखने वाली पोस्ट',
     'Current tabs': 'मौजूदा टैब',
+    'Customization of tab bar.':
+        'टैब बार को अपनी पसंद के मुताबिक बदल सकते हैं।',
     'Customize item actions': 'पोस्ट की कार्रवाइयाँ बदलें',
     'Customize swipe actions and swap the left and right '
             'sides. Preview, hide or reorder menu actions.':
@@ -4050,15 +7154,38 @@ translationCatalogs = <String, Map<String, String>>{
     'Default settings restored.': 'डिफ़ॉल्ट सेटिंग्स बहाल हो गईं।',
     'Default tab bar': 'डिफ़ॉल्ट टैब बार',
     'Default text scale factor': 'टेक्स्ट का डिफ़ॉल्ट आकार',
+    'Delayed collapse cache initialization for smoother startup':
+        'ऐप आसानी से खुल सके, इसलिए अब समेटी गई टिप्पणियों का कैश '
+        'थोड़ी देर बाद तैयार होता है।',
     'Dev Mode': 'डेवलपर मोड',
     'Dev mode disabled.': 'डेवलपर मोड बंद है।',
     'Developer': 'डेवलपर',
+    'Disabled `barrierDismissible` for download completion '
+            'dialog':
+        'डाउनलोड पूरा होने के डायलॉग के लिए `barrierDismissible` '
+        'बंद किया गया।',
+    'Disabled auto focus on in-thread search field if user '
+            'entered from completion snack bar.':
+        'पढ़ना पूरा होने के संदेश से चर्चा में खोज खोलने पर अब खोज '
+        'फ़ील्ड पर अपने आप फ़ोकस नहीं होता।',
+    'Disabled collapse state caching for comment threads. '
+            '(Need to think through this more, right now only story '
+            'threads will have their comments collapse state cached)':
+        'टिप्पणियों से शुरू हुई चर्चाओं में समेटी गई स्थिति को कैश '
+        'करना बंद किया गया। (इस पर और विचार करना है। फ़िलहाल '
+        'सिर्फ़ लेखों की चर्चाओं में टिप्पणियों की यह स्थिति कैश '
+        'होगी।)',
+    'Disabled last visit reminder when there is no internet '
+            'connection':
+        'इंटरनेट कनेक्शन न होने पर अब पिछली विज़िट का रिमाइंडर '
+        'नहीं दिखता।',
     'Disabling `Mark Read Stories` in settings will clear your '
             'existing read history':
         'सेटिंग्स में पढ़े गए लेख चिह्नित करना बंद करने से मौजूदा '
         'पढ़ने का इतिहास मिट जाएगा',
     'Dismiss': 'बंद करें',
     'Divider': 'विभाजक',
+    'Divider between story tiles.': 'लेखों की टाइलों के बीच विभाजक जोड़ा गया।',
     'Do you want to block {author} and hide comments posted by '
             'this user?':
         'क्या आप {author} को ब्लॉक करके उनकी टिप्पणियाँ छिपाना '
@@ -4082,6 +7209,10 @@ translationCatalogs = <String, Map<String, String>>{
         'लेख डाउनलोड हो रहे हैं ({downloaded}/{total})',
     'Downvote': 'विपक्ष में वोट दें',
     'Downvoted': 'विपक्ष में वोट दिया',
+    'Draft will be cached and restored when the app is '
+            'relaunched. (temporary solution/walk-around for #53 )':
+        'ड्राफ़्ट अब कैश में सहेजा जाता है और ऐप दोबारा खोलने पर '
+        'वापस मिल जाता है। (#53 का अस्थायी हल)',
     'Drag tabs across the divider to keep 1 to 5 tabs.':
         '1 से 5 टैब रखने के लिए टैब को रेखा के आर-पार खींचें।',
     'Dynamic Colors': 'बदलते रंग',
@@ -4110,7 +7241,11 @@ translationCatalogs = <String, Map<String, String>>{
         'करें। अगर यही कारण है, तो CAPTCHA की ज़रूरत ख़त्म होने पर '
         'यहाँ दोबारा कोशिश कर सकते हैं।',
     'Failed to save image.': 'तस्वीर सहेजी नहीं जा सकी।',
+    'Fallback for web fetching failure':
+        'वेब से डेटा न मिलने पर उसे लोड करने का वैकल्पिक तरीका '
+        'जोड़ा गया।',
     'Fav a Story': 'लेख पसंदीदा बनाएँ',
+    'Favicon in story tile.': 'लेख की टाइल में फ़ेविकॉन जोड़ा गया।',
     'Favorite': 'पसंदीदा',
     'Favorites imported successfully.': 'पसंदीदा आयात हो गए।',
     'Feature Request': 'फ़ीचर का अनुरोध करें',
@@ -4120,7 +7255,79 @@ translationCatalogs = <String, Map<String, String>>{
     'Filter Keywords': 'कीवर्ड फ़िल्टर करें',
     'Filter stories by domain, including subdomains.':
         'डोमेन और उसके सबडोमेन के आधार पर लेख फ़िल्टर करें।',
+    'Fix comment tile.': 'टिप्पणी की टाइल ठीक की गई।',
+    'Fix download progress bar.':
+        'डाउनलोड की प्रगति दिखाने वाली पट्टी ठीक की गई।',
+    'Fix splash screen.': 'ऐप खुलते समय दिखने वाली स्क्रीन ठीक की गई।',
     'Fixed': 'सुधार',
+    'Fixed QR code favorites export':
+        'QR कोड के ज़रिए पसंदीदा निर्यात करने की समस्या ठीक की गई।',
+    'Fixed an issue in comment cache which caused missing '
+            'comments in sub-thread screen.':
+        'टिप्पणियों के कैश की वह त्रुटि ठीक की गई जिससे उपचर्चा '
+        'में कुछ टिप्पणियाँ नहीं दिखती थीं।',
+    'Fixed auto-scroll on search target tap':
+        'खोज के नतीजे पर टैप करने से अब स्क्रीन अपने आप सही जगह तक '
+        'स्क्रॉल होती है।',
+    "Fixed bug that collapsed comment still visible when it's "
+            'parent is collapsed. (#32)':
+        'मूल टिप्पणी समेटने के बाद भी उसके समेटे गए जवाब दिखने की '
+        'समस्या ठीक की गई। (#32)',
+    "Fixed bug that opening link doesn't work when the link "
+            'ends with a parenthesis (#33)':
+        'कोष्ठक पर खत्म होने वाले लिंक न खुलने की समस्या ठीक की '
+        'गई। (#33)',
+    'Fixed collapsed comment tile when comment is flagged or '
+            'deleted':
+        'समेटी गई टिप्पणी की रिपोर्ट करने या उसे हटाने पर टाइल में '
+        'आने वाली समस्या ठीक की गई।',
+    'Fixed comment list view auto-scroll behavior':
+        'टिप्पणियों की सूची में अपने आप स्क्रॉल करने की सुविधा ठीक '
+        'की गई।',
+    'Fixed comment order update while loading is in progress':
+        'टिप्पणियाँ लोड होते समय उनका क्रम बदलने की समस्या ठीक की '
+        'गई।',
+    'Fixed comment parser.': 'टिप्पणियों का पार्सर ठीक किया गया।',
+    'Fixed comment seeking animation for in-thread search':
+        'चर्चा में खोजी गई टिप्पणी पर जाने का ऐनिमेशन ठीक किया गया।',
+    'Fixed comment text parsing':
+        'टिप्पणी का टेक्स्ट पार्स करने की समस्या ठीक की गई।',
+    'Fixed comment tile on share screen.':
+        'साझा करने की स्क्रीन पर टिप्पणी की टाइल ठीक की गई।',
+    'Fixed comments being incorrectly marked as collapsed or '
+            'hidden':
+        'टिप्पणियाँ गलती से समेटी हुई या छिपी हुई दिखने की समस्या '
+        'ठीक की गई।',
+    'Fixed comments cubit.': 'टिप्पणियों का Cubit ठीक किया गया।',
+    'Fixed comments not being uncollapsed on refresh.':
+        'रीफ़्रेश करने पर समेटी गई टिप्पणियाँ न खुलने की समस्या '
+        'ठीक की गई।',
+    'Fixed conflicting gestures.': 'अलग-अलग जेस्चर के बीच टकराव दूर किया गया।',
+    'Fixed deep links, including iOS cold start and back '
+            'navigation (contributed by @eames-palmer)':
+        'डीप लिंक से जुड़ी समस्याएँ ठीक की गईं, जिनमें iOS पर बंद '
+        'ऐप खोलना और पिछली स्क्रीन पर लौटना शामिल हैं। '
+        '(@eames-palmer का योगदान)',
+    'Fixed deleted and dead comments being uncollapsible.':
+        'अब हटाई गई और निष्क्रिय टिप्पणियाँ भी समेट सकते हैं।',
+    'Fixed download progress indicator blocking active snack '
+            'bars':
+        'डाउनलोड की प्रगति का संकेतक अब स्क्रीन पर दिख रहे संदेशों '
+        'को नहीं ढकता।',
+    'Fixed download progress indicator.':
+        'डाउनलोड की प्रगति का संकेतक ठीक किया गया।',
+    'Fixed duplicate search request due to incorrect equality '
+            'check':
+        'तुलना में गलती के कारण एक ही खोज अनुरोध दो बार भेजे जाने '
+        'की समस्या ठीक की गई।',
+    'Fixed error reporting in the HN web repository':
+        'HN की वेब रिपॉज़िटरी में त्रुटियों की रिपोर्टिंग ठीक की '
+        'गई।',
+    'Fixed exit button color on offline banner':
+        'ऑफ़लाइन बैनर पर बाहर निकलने के बटन का रंग ठीक किया गया।',
+    'Fixed favorites sync.': 'पसंदीदा सिंक करने की समस्या ठीक की गई।',
+    'Fixed feature discovery on thread screen':
+        'चर्चा की स्क्रीन पर सुविधाओं का परिचय ठीक किया गया।',
     'Fixed freezes and scrolling issues after posting a reply, '
             'duplicate navigation history entries and home tab '
             'reordering.':
@@ -4128,6 +7335,120 @@ translationCatalogs = <String, Map<String, String>>{
         'दिक्कतें ठीक की गईं। नेविगेशन इतिहास में एक ही जगह दो बार '
         'दिखने और होम टैब का क्रम बदलने से जुड़ी समस्याएँ भी ठीक '
         'की गईं।',
+    'Fixed highlighted text being dropped in comments':
+        'टिप्पणियों में हाइलाइट किया गया टेक्स्ट गायब होने की '
+        'समस्या ठीक की गई।',
+    'Fixed in-thread search result navigation':
+        'चर्चा में खोज के नतीजों के बीच आने-जाने की समस्या ठीक की '
+        'गई।',
+    'Fixed in-thread search text reset button':
+        'चर्चा में खोज का टेक्स्ट मिटाने का बटन ठीक किया गया।',
+    'Fixed inconsistent background color of modal sheets':
+        'मोडल शीट की पृष्ठभूमि के रंग में असमानता दूर की गई।',
+    'Fixed inconsistent color on tips':
+        'सुझावों के रंगों में असमानता दूर की गई।',
+    'Fixed inconsistent font size.': 'फ़ॉन्ट के आकार में असमानता दूर की गई।',
+    'Fixed incorrect meta data about stories in comment tiles.':
+        'टिप्पणियों की टाइलों में लेखों का गलत मेटाडेटा दिखने की '
+        'समस्या ठीक की गई।',
+    'Fixed infinite loading during login flow. (#58)':
+        'लॉगिन के दौरान लोडिंग कभी खत्म न होने की समस्या ठीक की '
+        'गई। (#58)',
+    'Fixed irresponsive search field when query is empty':
+        'खोज फ़ील्ड खाली होने पर उसके काम न करने की समस्या ठीक की '
+        'गई।',
+    'Fixed janky auto-scroll animation on the thread screen':
+        'चर्चा की स्क्रीन पर अपने आप स्क्रॉल होने के ऐनिमेशन में '
+        'आने वाले झटके दूर किए गए।',
+    'Fixed janky indent line collapse animation':
+        'जवाबों के स्तर की रेखाएँ समेटते समय ऐनिमेशन में आने वाले '
+        'झटके दूर किए गए।',
+    'Fixed jerky animation of skip buttons':
+        'आगे-पीछे जाने के बटनों का ऐनिमेशन अब बिना झटकों के चलता '
+        'है।',
+    'Fixed labels.': 'लेबल ठीक किए गए।',
+    'Fixed login snack bar not being dismissed automatically':
+        'लॉगिन का संदेश अपने आप न हटने की समस्या ठीक की गई।',
+    'Fixed lost collapse state on sub-thread screen.':
+        'उपचर्चा की स्क्रीन पर समेटी गई टिप्पणियों की स्थिति खो '
+        'जाने की समस्या ठीक की गई।',
+    'Fixed lost collapse state when user quits the app on '
+            'thread screen':
+        'चर्चा की स्क्रीन से ऐप बंद करने पर समेटी गई टिप्पणियों की '
+        'स्थिति खो जाने की समस्या ठीक की गई।',
+    'Fixed missing indent line on thread screen when entered '
+            'from submission or favorites screen':
+        'अपनी पोस्ट या पसंदीदा से चर्चा खोलने पर जवाबों के स्तर की '
+        'रेखा न दिखने की समस्या ठीक की गई।',
+    'Fixed navigation bar background color on Android. '
+            '(Suggested by @wnhrt , thanks!)':
+        'Android पर नेविगेशन बार की पृष्ठभूमि का रंग ठीक किया गया। '
+        '(सुझाव के लिए @wnhrt का धन्यवाद!)',
+    'Fixed new comments being erased after comments order '
+            'change':
+        'टिप्पणियों का क्रम बदलने पर नई टिप्पणियाँ गायब होने की '
+        'समस्या ठीक की गई।',
+    'Fixed new replies notifications': 'नए जवाबों की सूचनाएँ ठीक की गईं।',
+    'Fixed new state being wrongly erased when changing '
+            'comments order.':
+        'टिप्पणियों का क्रम बदलने पर उनके नए होने का संकेत गलत '
+        'तरीके से हट जाता था। इसे ठीक किया गया।',
+    'Fixed occasional stale or missing comments after refresh '
+            'on thread screen':
+        'चर्चा रीफ़्रेश करने के बाद कभी-कभी पुरानी टिप्पणियाँ '
+        'दिखने या कुछ टिप्पणियाँ गायब होने की समस्या ठीक की गई।',
+    'Fixed parsing of embedded URLs in comments':
+        'टिप्पणियों में शामिल URL पार्स करने की समस्या ठीक की गई।',
+    'Fixed poll not being refreshed after pulling down to '
+            'refresh.':
+        'नीचे खींचकर रीफ़्रेश करने पर भी पोल अपडेट न होने की '
+        'समस्या ठीक की गई।',
+    'Fixed quote button missing on the reply sheet':
+        'जवाब के पैनल में उद्धरण का बटन न दिखने की समस्या ठीक की '
+        'गई।',
+    "Fixed reply box's behavior.": 'जवाब के बॉक्स की समस्या ठीक की गई।',
+    'Fixed scrolling physics of thread screen on iOS':
+        'iOS पर चर्चा की स्क्रीन में स्क्रॉल करने की समस्या ठीक की '
+        'गई।',
+    'Fixed search screen overflow':
+        'खोज स्क्रीन की सामग्री किनारों से बाहर निकलने की समस्या '
+        'ठीक की गई।',
+    'Fixed stack view overflowing on thread screen':
+        'चर्चा की स्क्रीन पर स्टैक व्यू के अपनी सीमा से बाहर '
+        'निकलने की समस्या ठीक की गई।',
+    'Fixed story tile UI for hidden stories':
+        'छिपाए गए लेखों की टाइल का इंटरफ़ेस ठीक किया गया।',
+    'Fixed tablet mode.': 'टैबलेट मोड ठीक किया गया।',
+    'Fixed tap on status bar to scroll to top':
+        'स्टेटस बार पर टैप करके सबसे ऊपर जाने की सुविधा ठीक की गई।',
+    "Fixed the bug that pinned stories won't open comment "
+            'section directly.':
+        'अब पिन किए गए लेख खोलते ही सीधे टिप्पणियों पर पहुँचते हैं।',
+    "Fixed the bug that refreshing story screen won't properly "
+            'refresh the poll.':
+        'लेख की स्क्रीन रीफ़्रेश करने पर पोल ठीक से अपडेट न होने '
+        'की समस्या दूर की गई।',
+    'Fixed the bug where reply box cannot be expanded in '
+            'editing mode.':
+        'संपादन के दौरान जवाब का बॉक्स बड़ा न कर पाने की समस्या '
+        'ठीक की गई।',
+    'Fixed the issue where certain scroll views ignored the '
+            'status bar tap gesture for scrolling to top on iOS':
+        'iOS पर कुछ स्क्रीन में स्टेटस बार पर टैप करने से सबसे ऊपर '
+        'नहीं पहुँच पाते थे। यह समस्या ठीक की गई।',
+    'Fixed the issue where home page content keeps getting '
+            'refreshed every time the orientation changes.':
+        'डिवाइस घुमाने पर हर बार होम स्क्रीन की सामग्री रीफ़्रेश '
+        'होने की समस्या ठीक की गई।',
+    'Fixed time machine cubit.': 'टाइम मशीन का Cubit ठीक किया गया।',
+    'Fixed time machine dialog.': 'टाइम मशीन का डायलॉग ठीक किया गया।',
+    'Fixed unexpected sound when opening certain stories':
+        'कुछ लेख खोलने पर अचानक आवाज़ आने की समस्या ठीक की गई।',
+    'Fixed unresponsive ancestor comments sheet':
+        'पिछली टिप्पणियों के पैनल के काम न करने की समस्या ठीक की '
+        'गई।',
+    'Fixed web parser.': 'वेब पार्सर ठीक किया गया।',
+    'Fixes': 'त्रुटि सुधार',
     'Flag': 'रिपोर्ट करें',
     'Flag this comment posted by {author}?':
         '{author} की इस टिप्पणी की रिपोर्ट करें?',
@@ -4144,10 +7465,14 @@ translationCatalogs = <String, Map<String, String>>{
         'किसी खास दिन (जैसे 2016-06-20) के मुख्य पृष्ठ की पोस्ट',
     'Frontpage as voted by ancient accounts':
         'बहुत पुराने खातों के वोट के आधार पर बना मुख्य पृष्ठ',
+    'Full Changelog': 'बदलावों की पूरी सूची',
     'Go to Settings': 'सेटिंग्स खोलें',
     'Go to parent': 'पिछली पोस्ट पर जाएँ',
     'Go to root': 'मूल पोस्ट पर जाएँ',
     'Go to settings': 'सेटिंग्स खोलें',
+    'Graceful handling of rate limit errors from HN':
+        'अब ऐप HN पर अनुरोधों की सीमा से जुड़ी त्रुटियों को बेहतर '
+        'ढंग से सँभालता है।',
     'Gray Out Read Stories': 'पढ़े गए लेख धूसर दिखाएँ',
     'HIGHLIGHTS': 'खास टिप्पणियाँ',
     'HIRING': 'नौकरियाँ',
@@ -4161,6 +7486,7 @@ translationCatalogs = <String, Map<String, String>>{
         'के कनेक्शन का उपयोग करेंगे।',
     'Hacker News Guidelines': 'Hacker News के दिशा-निर्देश',
     'Hacker News Theme': 'Hacker News थीम',
+    'Hacker News theme.': 'Hacker News की थीम जोड़ी गई।',
     'Hacki is completely free and open source. Your feedback '
             'keeps me motivated to make it even better.':
         'Hacki पूरी तरह मुफ़्त और ओपन सोर्स है। आपकी प्रतिक्रिया '
@@ -4185,6 +7511,10 @@ translationCatalogs = <String, Map<String, String>>{
         'हाल की सबसे ज़्यादा वोट पाने वाली टिप्पणियाँ',
     'Highest-voted recent links': 'हाल के सबसे ज़्यादा वोट पाने वाले लिंक',
     'Highlight New Comments': 'नई टिप्पणियाँ हाइलाइट करें',
+    'Highlighted target comment after tapping it from search '
+            'results':
+        'खोज के नतीजे पर टैप करने से अब संबंधित टिप्पणी हाइलाइट '
+        'होती है।',
     'History': 'इतिहास',
     'Home Screen widgets match Hacki’s theme and show up to '
             'three stories in a medium widget or six in a large one.':
@@ -4201,14 +7531,94 @@ translationCatalogs = <String, Map<String, String>>{
     'How many stories do you want to download?':
         'आप कितने लेख डाउनलोड करना चाहते हैं?',
     'How would you rate Hacki so far?': 'अब तक आप Hacki को कैसी रेटिंग देंगे?',
+    'Huge performance boost!': 'ऐप के प्रदर्शन में ज़बरदस्त सुधार!',
     'I agree to ': 'मैं सहमत हूँ: ',
     'Ids of favorites have been copied to clipboard.':
         'पसंदीदा पोस्ट के आईडी क्लिपबोर्ड पर कॉपी हो गए।',
     'Image Alignment': 'तस्वीर का संरेखण',
     'Image saved.': 'तस्वीर सहेजी गई।',
     'Import Favorites': 'पसंदीदा आयात करें',
+    'Improve loading mechanism.': 'लोड करने का तरीका बेहतर किया गया।',
+    'Improved': 'बेहतर सुविधाएँ',
+    'Improved Split View on tablet.':
+        'टैबलेट पर विभाजित दृश्य बेहतर बनाया गया।',
+    'Improved Time Machine for ancestors lookup':
+        'टाइम मशीन में पिछली टिप्पणियाँ ढूँढना आसान बनाया गया।',
+    'Improved back gesture.': 'वापस जाने का जेस्चर बेहतर बनाया गया।',
+    'Improved collapsed state of comment tile':
+        'समेटी गई टिप्पणी की टाइल का रूप सुधारा गया।',
+    'Improved comment collapsing feature.':
+        'टिप्पणियाँ समेटने की सुविधा बेहतर की गई।',
+    'Improved comments fetching by automatically falling back '
+            'to API when web scraping fails.':
+        'वेबसाइट से टिप्पणियाँ न मिलने पर अब ऐप अपने आप API से '
+        'उन्हें लोड करता है।',
+    'Improved download progress bar':
+        'डाउनलोड की प्रगति दिखाने वाली पट्टी बेहतर बनाई गई।',
+    'Improved download speed for offline mode.':
+        'ऑफ़लाइन मोड के लिए डाउनलोड की गति बढ़ाई गई।',
+    'Improved feature discovery': 'सुविधाओं का परिचय बेहतर बनाया गया।',
+    'Improved feature discovery flow.':
+        'सुविधाओं का परिचय देने का तरीका बेहतर किया गया।',
+    'Improved handling of HN rate limits and countdown banner '
+            'dismissal':
+        'HN पर अनुरोधों की सीमा सँभालने और उलटी गिनती का बैनर '
+        'हटाने का तरीका बेहतर बनाया गया।',
+    'Improved image preview on story tile':
+        'लेख की टाइल में तस्वीर का पूर्वावलोकन बेहतर बनाया गया।',
+    'Improved in-thread search results with highlighted '
+            'matching texts.':
+        'चर्चा में खोज के नतीजों में मेल खाने वाला टेक्स्ट अब '
+        'हाइलाइट होता है।',
+    'Improved link preview.': 'लिंक का पूर्वावलोकन बेहतर किया गया।',
+    'Improved logging and error handling in some places.':
+        'कुछ जगहों पर लॉग रखने और त्रुटियाँ सँभालने का तरीका बेहतर '
+        'किया गया।',
+    'Improved offline experience.': 'ऑफ़लाइन मोड का अनुभव बेहतर बनाया गया।',
+    'Improved offline experience: you can now choose how many '
+            'stories you want to download.':
+        'अब आप चुन सकते हैं कि ऑफ़लाइन पढ़ने के लिए कितने लेख '
+        'डाउनलोड करने हैं।',
+    'Improved offline reading experience.':
+        'ऑफ़लाइन पढ़ने का अनुभव बेहतर बनाया गया।',
+    'Improved parser checker action':
+        'पार्सर की जाँच करने वाला ऐक्शन बेहतर बनाया गया।',
+    'Improved performance by using compute to parse HTML.':
+        'HTML को पार्स करने के लिए compute का इस्तेमाल कर ऐप का '
+        'प्रदर्शन बेहतर किया गया।',
+    'Improved post sharing experience.': 'पोस्ट साझा करना आसान बनाया गया।',
+    'Improved scrolling performance of story screen.':
+        'लेख की स्क्रीन पर स्क्रॉल करना ज़्यादा सुचारु हो गया है।',
+    'Improved semantics for a11y.':
+        'सुलभता (a11y) के लिए स्क्रीन के तत्वों के विवरण बेहतर किए '
+        'गए।',
+    'Improved story tile on tablet.': 'टैबलेट पर लेख की टाइल बेहतर की गई।',
+    'Improved story tile preview with a better scraper':
+        'वेब से जानकारी निकालने का तरीका बेहतर बनाया गया, जिससे '
+        'लेख की टाइल में ज़्यादा सटीक पूर्वावलोकन दिखता है।',
+    'Improved story tile.': 'लेख की टाइल बेहतर बनाई गई।',
+    'Improved thread appearance': 'चर्चा की स्क्रीन का रूप सुधारा गया।',
+    'Improved thread list scrolling performance':
+        'चर्चाओं की सूची स्क्रॉल करना ज़्यादा सुचारु हो गया है।',
     'In memory of Taro': 'Taro की याद में',
     'Inbox: {count}': 'इनबॉक्स: {count}',
+    'Increased cache size of collapse state to 100_000 entries':
+        'समेटी गई स्थिति के कैश में अब 100_000 प्रविष्टियाँ रखी जा '
+        'सकती हैं।',
+    'Increased hit test area of URLs in comment text':
+        'टिप्पणियों में URL पर टैप करने का क्षेत्र बढ़ाया गया।',
+    'Increased max stale duration in cache interceptor for '
+            'comments from one minute to two minutes to lower chances '
+            'of being rate limited by HN (lemme know if you have '
+            'better idea for a more graceful way of comments fetching)':
+        'HN पर अनुरोधों की सीमा तक पहुँचने की आशंका कम करने के लिए '
+        'कैश इंटरसेप्टर अब पुरानी टिप्पणियाँ एक मिनट के बजाय दो '
+        'मिनट तक इस्तेमाल कर सकता है। (टिप्पणियाँ लोड करने का कोई '
+        'बेहतर तरीका सूझे तो मुझे बताएँ।)',
+    'Increased pixel ratio of shared screenshots':
+        'साझा किए गए स्क्रीनशॉट का पिक्सेल अनुपात बढ़ाया गया।',
+    'Increased right side padding of compact story tile':
+        'लेख की कॉम्पैक्ट टाइल में दाईं ओर खाली जगह बढ़ाई गई।',
     'Indexed Story Tile': 'क्रमांक वाली लेख टाइल',
     'Interesting': 'दिलचस्प',
     'It will take longer time.': 'इसमें अधिक समय लगेगा।',
@@ -4224,6 +7634,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Last downloaded at {dateTime}': 'पिछला डाउनलोड: {dateTime}',
     'Launches of YC startups': 'YC स्टार्टअप के लॉन्च',
     'Lazy': 'ज़रूरत के अनुसार',
+    'Lazy loading.': 'ज़रूरत के हिसाब से सामग्री लोड करने की सुविधा जोड़ी गई।',
     'Leading slide action': 'शुरुआती स्वाइप कार्रवाई',
     'Left': 'बाएँ',
     'Light': 'हल्की',
@@ -4262,9 +7673,17 @@ translationCatalogs = <String, Map<String, String>>{
     'Long press on story title to copy its article URL':
         'लेख का URL कॉपी करने के लिए उसका शीर्षक दबाकर रखें',
     'Look And Feel': 'रूप और अनुभव',
+    'Lowered iOS minimal requirement from 26 to 18.6':
+        'iOS के लिए न्यूनतम आवश्यक संस्करण 26 से घटाकर 18.6 किया '
+        'गया।',
     'Manual Pagination': 'पेज अपने आप न बदलें',
     'Mark all as read': 'सभी को पढ़ा हुआ चिह्नित करें',
     'Mark as Read on': 'पढ़ा हुआ कब चिह्नित करें',
+    'Material 3 design.': 'Material 3 का डिज़ाइन अपनाया गया।',
+    'Missing comments in sub-thread due to corrupt collapse '
+            'state':
+        'समेटी गई स्थिति का डेटा खराब होने के कारण उपचर्चा में '
+        'टिप्पणियाँ न दिखने की समस्या ठीक की गई।',
     'Monthly "Who Is Hiring" threads': 'हर महीने के “Who Is Hiring” थ्रेड',
     'More': 'और',
     'Most active current discussions': 'फ़िलहाल सबसे सक्रिय चर्चाएँ',
@@ -4276,8 +7695,12 @@ translationCatalogs = <String, Map<String, String>>{
     'NOOB COMMENTS': 'नवागंतुकों की टिप्पणियाँ',
     'NOOB STORIES': 'नवागंतुकों की पोस्ट',
     'Natural': 'स्वाभाविक',
+    'New comment indicator.': 'नई टिप्पणियों के लिए संकेतक जोड़ा गया।',
+    'New features suggested by @octoshrimpy':
+        '@octoshrimpy के सुझाव पर जोड़ी गई नई सुविधाएँ',
     'New replies to your comments or stories will show up here.':
         'आपके लेखों या टिप्पणियों के नए जवाब यहाँ दिखेंगे।',
+    'New story tile layout.': 'लेख की टाइल का नया लेआउट।',
     'Newest first': 'नवीनतम पहले',
     'No': 'नहीं',
     'No favorite comment.': 'कोई पसंदीदा टिप्पणी नहीं।',
@@ -4302,6 +7725,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Offline Mode': 'ऑफ़लाइन मोड',
     'Offline mode activated.': 'ऑफ़लाइन मोड चालू है।',
     'Offline mode deactivated.': 'ऑफ़लाइन मोड बंद है।',
+    'Offline mode now can include web pages.':
+        'ऑफ़लाइन मोड में अब वेब पेज भी शामिल कर सकते हैं।',
     'Okay': 'ठीक है',
     'Oldest first': 'सबसे पुरानी पहले',
     'Open any Hacker News links in Hacki via the system share '
@@ -4312,13 +7737,42 @@ translationCatalogs = <String, Map<String, String>>{
             'stories stay hidden after a refresh.':
         'ऑफ़लाइन Hacki खोलने पर अब आप लॉग आउट नहीं होते। रीफ़्रेश '
         'करने के बाद भी छिपाए गए लेख छिपे रहते हैं।',
+    'Optimized URL preview parsing':
+        'URL के पूर्वावलोकन की पार्सिंग बेहतर बनाई गई।',
+    'Option to disable highlighted new comments (new comments '
+            'snack bar will still be displayed)':
+        'नई टिप्पणियाँ हाइलाइट करना बंद कर सकते हैं। (नई '
+        'टिप्पणियों का संदेश अब भी दिखेगा।)',
+    'Option to disable preview text on collapsed comment tile':
+        'समेटी गई टिप्पणी की टाइल में पूर्वावलोकन का टेक्स्ट छिपा '
+        'सकते हैं।',
+    'Option to enable swipe gesture for switching between tabs.':
+        'स्वाइप करके टैब बदलने का विकल्प जोड़ा गया।',
+    'Option to skip collapsed comments when using thread '
+            'navigation buttons':
+        'चर्चा के नेविगेशन बटन इस्तेमाल करते समय समेटी गई '
+        'टिप्पणियाँ छोड़ने का विकल्प जोड़ा गया।',
+    'Other minor UI changes.': 'इंटरफ़ेस में कुछ और छोटे बदलाव किए गए।',
+    'Overrode back button to shrink the story screen instead '
+            'of returning on tablet.':
+        'टैबलेट पर अब वापस जाने का बटन दबाने से पिछली स्क्रीन पर '
+        'लौटने के बजाय लेख की स्क्रीन छोटी हो जाती है।',
     'POOL': 'दूसरा मौका',
     'Particularly good comments from over the years':
         'बीते वर्षों की बेहतरीन टिप्पणियाँ',
     'Password': 'पासवर्ड',
     'Pause video': 'वीडियो रोकें',
+    'Performance and small UI improvements.':
+        'ऐप का प्रदर्शन बेहतर किया गया और इंटरफ़ेस में कुछ छोटे '
+        'सुधार किए गए।',
+    'Performance boost. (Thanks to Flutter 3.0)':
+        'Flutter 3.0 की बदौलत ऐप का प्रदर्शन बेहतर हुआ।',
+    'Performance improvements.': 'ऐप का प्रदर्शन बेहतर किया गया।',
     'Persist Collapse State': 'समेटी गई स्थिति सहेजें',
+    'Persisted collapse state for comments':
+        'कौन सी टिप्पणियाँ समेटी गई हैं, यह अब सहेजा जाता है।',
     'Pick up where you left off': 'जहाँ छोड़ा था, वहीं से पढ़ें',
+    'Pick up where you left off.': 'जहाँ पढ़ना छोड़ा था, वहीं से आगे पढ़ें।',
     'Pin': 'पिन करें',
     'Pin a Thread': 'चर्चा पिन करें',
     'Pin comment threads and revisit your last 50 stories in '
@@ -4337,6 +7791,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Please {dependencies} first.': 'कृपया पहले {dependencies}।',
     'Points': 'अंक',
     'Port': 'पोर्ट',
+    'Possible bug fix for #58. (fingers crossed)':
+        'शायद #58 की समस्या हल हो गई है। (उम्मीद तो यही है!)',
     'Possible parsing failure for item with id {itemId}...':
         'आईडी {itemId} वाली पोस्ट समझने में समस्या हो सकती है…',
     'Post submitted.': 'पोस्ट भेज दी गई।',
@@ -4359,14 +7815,36 @@ translationCatalogs = <String, Map<String, String>>{
             'Settings.':
         'अपडेट के बाद रिलीज़ नोट पढ़ें या सेटिंग्स में बदलावों की '
         'सूची खोलें।',
+    'Read stories will now be greyed out.':
+        'पढ़े गए लेख अब धूसर रंग में दिखेंगे।',
+    'Read story IDs caching':
+        'पढ़े गए लेखों की आईडी कैश करने की समस्या ठीक की गई।',
     'Read story marking is disabled.': 'पढ़े गए लेखों को चिह्नित करना बंद है।',
+    'Reading experience improvements.': 'पढ़ने का अनुभव बेहतर बनाया गया।',
+    'Reduced haptic feedback when collapsing comments.':
+        'टिप्पणियाँ समेटते समय कंपन कम किया गया।',
     'Regular': 'सामान्य',
+    'Release comment lock on tap': 'टैप करने पर टिप्पणी का लॉक हट जाता है।',
     'Remove': 'हटाएँ',
     'Remove all favorites?': 'सभी पसंदीदा हटाएँ?',
     'Remove all pins?': 'सभी पिन हटाएँ?',
+    "Removed `no new comments` snack bar. (I think it's rather "
+            'noisy)':
+        '`कोई नई टिप्पणी नहीं है` वाला संदेश हटा दिया गया। (मुझे '
+        'लगा कि यह कुछ ज़्यादा ही बार दिखता है।)',
+    'Removed comments refresh guard which prevents user to see '
+            'latest comments':
+        'रीफ़्रेश करने पर लगी वह रोक हटाई गई जिसके कारण नई '
+        'टिप्पणियाँ नहीं दिखती थीं।',
+    'Removed duplicate highlight animation':
+        'दो बार चलने वाला हाइलाइट ऐनिमेशन हटाया गया।',
     'Removed from Pins.': 'पिन से हटाया गया।',
     'Removed from favorites.': 'पसंदीदा से हटाया गया।',
     'Reorder {action}': '{action} का क्रम बदलें',
+    'Replaced `ListView` with `ListView.builder`.':
+        '`ListView` की जगह `ListView.builder` का इस्तेमाल किया गया।',
+    'Replaced `jobs` tab with `best` tab.':
+        '`नौकरियाँ` टैब की जगह `सर्वश्रेष्ठ` टैब जोड़ा गया।',
     'Replies and edits appear immediately after you submit '
             'them.':
         'जवाब और संपादन सबमिट करते ही दिखने लगते हैं।',
@@ -4379,6 +7857,11 @@ translationCatalogs = <String, Map<String, String>>{
     'Reset Tips': 'सुझाव रीसेट करें',
     'Reset item actions': 'पोस्ट की कार्रवाइयाँ रीसेट करें',
     'Reset tabs': 'टैब रीसेट करें',
+    'Reset thread navigation button positions when disabled':
+        'चर्चा के नेविगेशन बटन बंद करने पर उनकी स्थिति रीसेट हो '
+        'जाती है।',
+    'Resizable submission panel in tablet mode.':
+        'टैबलेट मोड में पोस्ट के पैनल का आकार बदल सकते हैं।',
     'Restore Default Settings': 'डिफ़ॉल्ट सेटिंग्स बहाल करें',
     'Restore default settings?': 'डिफ़ॉल्ट सेटिंग्स बहाल करें?',
     'Restore default tabs?': 'डिफ़ॉल्ट टैब बहाल करें?',
@@ -4389,8 +7872,10 @@ translationCatalogs = <String, Map<String, String>>{
         'पुष्टि संदेश फिर दिखने लगे हैं। डाउनलोड शुरू होते ही उसकी '
         'प्रगति होम स्क्रीन पर दिखती है।',
     'Retry': 'फिर से कोशिश करें',
+    'Return of true dark mode.': 'पूरी तरह गहरा मोड वापस आ गया है।',
     'Rich Story Tile': 'विस्तृत लेख टाइल',
     'Right': 'दाएँ',
+    'Roboto Slab as default font.': 'Roboto Slab अब डिफ़ॉल्ट फ़ॉन्ट है।',
     'SHOW': 'प्रदर्शन',
     'Safari Reader': 'Safari रीडर',
     'Save': 'सहेजें',
@@ -4413,6 +7898,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Search on HN': 'HN पर खोजें',
     'Secondary slide action': 'दूसरी स्वाइप कार्रवाई',
     'See all pins': 'सभी पिन देखें',
+    'Separate screen for pins': 'पिन के लिए अलग स्क्रीन जोड़ी गई।',
     'Settings': 'सेटिंग्स',
     'Share': 'साझा करें',
     'Share as image': 'तस्वीर के रूप में साझा करें',
@@ -4434,9 +7920,15 @@ translationCatalogs = <String, Map<String, String>>{
     'Show translated comments when opening a thread.':
         'थ्रेड खोलते समय अनुवाद की गई टिप्पणियाँ दिखाएँ।',
     'Show translation': 'अनुवाद दिखाएँ',
+    'Shrunk comment JSON before storing it in local DB':
+        'स्थानीय डेटाबेस में सहेजने से पहले टिप्पणी के JSON का '
+        'आकार कम किया गया।',
     'Skip Buttons': 'आगे-पीछे जाने के बटन',
     'Skip over Collapsed Comments': 'समेटी गई टिप्पणियाँ छोड़ें',
     'Small': 'छोटा',
+    'Small improvements.': 'कुछ छोटे सुधार किए गए।',
+    'Some refactoring.': 'कोड के कुछ हिस्से व्यवस्थित किए गए।',
+    'Some small bugfixes.': 'कुछ छोटे बग ठीक किए गए।',
     'Something went wrong...': 'कुछ गड़बड़ हो गई…',
     'Something went wrong...{face}': 'कुछ गड़बड़ हो गई…{face}',
     'Source code': 'स्रोत कोड',
@@ -4454,9 +7946,16 @@ translationCatalogs = <String, Map<String, String>>{
     'Submit': 'भेजें',
     'Submit?': 'भेजें?',
     'Submitted': 'भेजी गई पोस्ट',
+    'Support for predictive back gesture.':
+        'वापस जाने का जेस्चर पूरा करने से पहले पिछली स्क्रीन की '
+        'झलक देख सकते हैं।',
     'Swap leading and trailing panes': 'शुरुआती और अंतिम स्वाइप पैनल बदलें',
     'Swap slidable panes': 'स्वाइप पैनल बदलें',
     'Swipe Gesture for Switching Tabs': 'स्वाइप करके टैब बदलें',
+    'Swipe left on comment tile to view its parents without '
+            'scrolling all the way up.':
+        'ऊपर तक स्क्रॉल किए बिना पिछली टिप्पणियाँ देखने के लिए '
+        'टिप्पणी की टाइल पर बाएँ स्वाइप करें।',
     'Swipe left to view all ancestor comments.':
         'पिछली सभी टिप्पणियाँ देखने के लिए बाएँ स्वाइप करें।',
     'Swipe right on a comment and tap the dots icon to search '
@@ -4469,6 +7968,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Swipe right to reply, vote, and more.':
         'जवाब देने, वोट करने और अन्य कार्रवाइयों के लिए दाएँ '
         'स्वाइप करें।',
+    'Switched from `ListView` to `ListView.builder` for '
+            'displaying comments in story screen.':
+        'लेख की स्क्रीन पर टिप्पणियाँ दिखाने के लिए अब `ListView` '
+        'की जगह `ListView.builder` का इस्तेमाल होता है।',
     'Sync completed.': 'सिंक पूरा हुआ।',
     'Sync from Hacker News': 'Hacker News से सिंक करें',
     'System': 'सिस्टम',
@@ -4479,6 +7982,8 @@ translationCatalogs = <String, Map<String, String>>{
         'T_T ओह… URL समझा नहीं जा सका। कृपया बाद में दोबारा कोशिश '
         'करें।',
     'Tab Settings': 'टैब की सेटिंग्स',
+    'Tab customization settings':
+        'टैब को अपनी पसंद के मुताबिक बदलने की सेटिंग्स जोड़ी गईं।',
     'Tab order': 'टैब का क्रम',
     'Take a quick tour to see what Hacki can do?':
         'Hacki की सुविधाओं का छोटा परिचय देखना चाहेंगे?',
@@ -4508,6 +8013,10 @@ translationCatalogs = <String, Map<String, String>>{
         'बदलने के लिए खींचें।',
     'Tap to adjust thread appearance in Settings.':
         'सेटिंग्स में चर्चा का रूप बदलने के लिए टैप करें।',
+    'Tapping on comment in notification or history screen will '
+            'now lead you directly to the comment.':
+        'सूचनाओं या इतिहास में किसी टिप्पणी पर टैप करने से अब आप '
+        'सीधे उस टिप्पणी पर पहुँचेंगे।',
     'Taro and a dog curled up asleep, back to back':
         'Taro और एक कुत्ता एक-दूसरे से पीठ सटाकर गोल होकर सो रहे '
         'हैं',
@@ -4535,11 +8044,13 @@ translationCatalogs = <String, Map<String, String>>{
             'settings':
         'सेटिंग्स में समेटी गई टिप्पणी का टेक्स्ट पूर्वावलोकन बंद '
         'कर सकते हैं',
+    'Text rendering improvements.': 'टेक्स्ट दिखाने का तरीका बेहतर बनाया गया।',
     'Text scale factor: {label}': 'टेक्स्ट का आकार: {label}',
     'The newest Ask HN (text) posts': 'Ask HN की सबसे नई टेक्स्ट पोस्ट',
     'The newest Show HN posts': 'Show HN की सबसे नई पोस्ट',
     'The newest submissions': 'सबसे नई पोस्ट',
     'Theme': 'थीम',
+    'Theming refactor': 'थीम से जुड़ा कोड फिर से व्यवस्थित किया गया।',
     'This will not affect favorites saved in your Hacker News '
             'account.':
         'इससे आपके Hacker News खाते में सहेजे गए पसंदीदा प्रभावित '
@@ -4570,8 +8081,11 @@ translationCatalogs = <String, Map<String, String>>{
     'Turn on True Dark Mode in settings to use black background':
         'काला बैकग्राउंड इस्तेमाल करने के लिए सेटिंग्स में पूरी '
         'तरह गहरा मोड चालू करें',
+    'UI improvements.': 'इंटरफ़ेस बेहतर बनाया गया।',
+    'UX improvements.': 'ऐप का इस्तेमाल आसान बनाया गया।',
     'Unblock': 'अनब्लॉक करें',
     'Unblock this user?': 'इस उपयोगकर्ता को अनब्लॉक करें?',
+    'Under the Hood': 'आंतरिक बदलाव',
     'Undo flags on stories and comments.':
         'लेखों और टिप्पणियों पर की गई रिपोर्ट वापस लें।',
     'Unfavorite': 'पसंदीदा से हटाएँ',
@@ -4579,6 +8093,12 @@ translationCatalogs = <String, Map<String, String>>{
     'Unpin': 'पिन हटाएँ',
     'Updated Flutter to 3.50.4.':
         'Flutter को संस्करण 3.50.4 पर अपडेट किया गया है।',
+    'Updated colors across onboarding and thread screens':
+        'शुरुआती परिचय और चर्चा की स्क्रीन के रंग बदले गए।',
+    'Updated thread appearance with multi-color indent lines':
+        'चर्चा में जवाबों के अलग-अलग स्तर दिखाने के लिए रंगीन '
+        'रेखाएँ जोड़ी गईं।',
+    'Upgraded to Flutter 3.41.4': 'Flutter को 3.41.4 पर अपडेट किया गया।',
     'Upvote': 'पक्ष में वोट दें',
     'Upvoted': 'पक्ष में वोट दिया',
     'Url': 'URL',
@@ -4621,6 +8141,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Web View Bottom Sheet': 'नीचे खिसकने वाला वेब व्यू',
     'Web page not available.': 'वेब पेज उपलब्ध नहीं है।',
     'Welcome to Hacki!': 'Hacki में आपका स्वागत है!',
+    "What's Changed": 'क्या बदला है',
+    "What's New": 'नया क्या है',
     "What's beyond the universe?": 'ब्रह्मांड के पार क्या है?',
     'What’s new in Hacki {version}': 'Hacki {version} में नया क्या है',
     'When you find yourself too deep in a thread, you can '
@@ -4647,6 +8169,27 @@ translationCatalogs = <String, Map<String, String>>{
             'stories.':
         'आप अभी ऑफ़लाइन मोड में हैं। नवीनतम लेख लोड करने के लिए '
         'इससे बाहर निकलें।',
+    'You can now be directed straight to reader mode when it '
+            'is available.':
+        'जहाँ रीडर मोड उपलब्ध है, वहाँ अब आप सीधे उसी मोड में जा '
+        'सकते हैं।',
+    'You can now edit your comments.':
+        'अब आप अपनी टिप्पणियाँ संपादित कर सकते हैं।',
+    'You can now open and view comment thread in separate '
+            'screen.':
+        'अब टिप्पणियों की चर्चा अलग स्क्रीन पर खोलकर देख सकते हैं।',
+    'You can now submit links to Hacker News using Hacki.':
+        'अब आप Hacki से Hacker News पर लिंक पोस्ट कर सकते हैं।',
+    'You can now swipe the comment tile to right to reply and '
+            'vote.':
+        'जवाब देने या वोट करने के लिए टिप्पणी की टाइल पर दाएँ '
+        'स्वाइप करें।',
+    'You can now tap on the top of comment tile to collapse '
+            'the comment.':
+        'टिप्पणी समेटने के लिए अब उसकी टाइल के ऊपरी हिस्से पर टैप '
+        'करें।',
+    'You can now view and participate in polls.':
+        'अब आप पोल देख सकते हैं और उनमें वोट दे सकते हैं।',
     'You can select text in the comment before tapping on '
             'Share button and the text will be highlighted in the '
             'resulting screenshot.':
@@ -4672,15 +8215,75 @@ translationCatalogs = <String, Map<String, String>>{
         'आपके देखे गए पिछले 50 लेख यहाँ दिखेंगे।',
     'Your past comments and stories will show up here.':
         'आपकी पिछली टिप्पणियाँ और लेख यहाँ दिखेंगे।',
+    'access to Wikipedia and Wiktionary from text selection '
+            'toolbar.':
+        'टेक्स्ट चुनने पर दिखने वाले टूलबार से विकिपीडिया और '
+        'विक्शनरी खोल सकते हैं।',
+    'add `View root` button.': '`मूल पोस्ट देखें` बटन जोड़ा गया।',
+    "add ability to customize app's accent color.":
+        'ऐप का मुख्य रंग अपनी पसंद के अनुसार बदल सकते हैं।',
+    'add ability to customize text scale factor.':
+        'टेक्स्ट का स्केल अपनी पसंद के अनुसार बदल सकते हैं।',
+    'add ability to import favorites using QR code.':
+        'अब QR कोड से पसंदीदा आयात कर सकते हैं।',
+    'add ability to launch URLs in Custom Tabs on Android.':
+        'Android पर URL को कस्टम टैब में खोल सकते हैं।',
+    'add ability to mark stories as read once scrolling past.':
+        'अब स्क्रॉल करके आगे बढ़ने पर पीछे छूटे लेखों को पढ़ा हुआ '
+        'चिह्नित कर सकते हैं।',
+    'add ability to remove favorites by swiping.':
+        'स्वाइप करके किसी आइटम को पसंदीदा से हटा सकते हैं।',
+    'add ability to render code snippets.':
+        'अब कोड के अंश सही फ़ॉर्मैट में दिखते हैं।',
+    'add ability to search in thread.': 'अब चर्चा के भीतर खोज कर सकते हैं।',
+    'add ability to use Material 3 (experimental).':
+        'Material 3 इस्तेमाल करने की सुविधा जोड़ी गई। (प्रायोगिक)',
+    'add ability to use pagination in home page.':
+        'अब होम स्क्रीन पर सामग्री पेज दर पेज देख सकते हैं।',
+    'add collapse/expand animation to comment tile.':
+        'टिप्पणी की टाइल समेटने और खोलने के लिए ऐनिमेशन जोड़ा गया।',
+    'add date range quick actions in search screen. (suggested '
+            'by @LazyGeniusMan)':
+        'खोज स्क्रीन पर तारीखों की सीमा जल्दी चुनने के विकल्प '
+        'जोड़े गए। (@LazyGeniusMan के सुझाव पर)',
+    'add favorite to action menu.':
+        'कार्रवाई मेन्यू से अब पसंदीदा में जोड़ सकते हैं।',
+    'add flutter as submodule': 'Flutter को सबमॉड्यूल के रूप में जोड़ा गया।',
+    'add keyword filter.': 'कीवर्ड फ़िल्टर जोड़ा गया।',
+    'add link to privacy policy.': 'गोपनीयता नीति का लिंक जोड़ा गया।',
+    'add monochrome icons for Android 13. (suggested by '
+            '@bblacher)':
+        'Android 13 के लिए एकरंगी आइकन जोड़े गए। (@bblacher के '
+        'सुझाव पर)',
+    'add sharing option.': 'साझा करने का विकल्प जोड़ा गया।',
+    'add timeout.': 'समय सीमा जोड़ी गई।',
+    'allow exporting favorites to clipboard.':
+        'पसंदीदा को क्लिपबोर्ड पर निर्यात कर सकते हैं।',
     'ask_hn': 'सवाल',
+    'banner cleanup.': 'बैनर को व्यवस्थित किया गया।',
     'blocked': 'ब्लॉक किया गया',
+    'bugfixes.': 'बग ठीक किए गए।',
+    'bump Flutter version and add `Noto Serif` font.':
+        'Flutter का संस्करण अपडेट किया गया और `Noto Serif` फ़ॉन्ट '
+        'जोड़ा गया।',
+    'bump Flutter version to 3.10.1': 'Flutter को 3.10.1 पर अपडेट किया गया।',
+    'bump Flutter version to 3.19.4': 'Flutter को 3.19.4 पर अपडेट किया गया।',
+    'bump flutter to 3.7.2': 'Flutter को 3.7.2 पर अपडेट किया गया।',
+    'bump flutter to 3.7.3': 'Flutter को 3.7.3 पर अपडेट किया गया।',
+    'bump flutter version.': 'Flutter का संस्करण अपडेट किया गया।',
+    'bump versions.': 'संस्करण अपडेट किए गए।',
+    'bumped version.': 'संस्करण अपडेट किया गया।',
     'by OP': 'मूल लेखक द्वारा',
     'by me': 'मेरे द्वारा',
+    'by {author} in {pullRequest}': '{pullRequest} में {author} का योगदान',
     'by {author} {time}': '{author} द्वारा {time}',
+    'cleanup.': 'कोड को व्यवस्थित किया गया।',
     'clear': 'साफ़ करें',
     'close': 'बंद करें',
     'comment': 'टिप्पणी',
     'date range': 'तारीख की सीमा',
+    'date time display customization.':
+        'तारीख और समय दिखाने का प्रारूप बदल सकते हैं।',
     'dead': 'निष्क्रिय',
     'deleted': 'हटाया गया',
     'disable {preference}': '{preference} बंद करें',
@@ -4706,6 +8309,52 @@ translationCatalogs = <String, Map<String, String>>{
     'exact match': 'सटीक मिलान',
     'expand': 'विस्तृत करें',
     'experimental.': 'प्रयोगात्मक।',
+    'fetch comments from HN web more gracefully while on wifi.':
+        'वाई-फ़ाई पर HN की वेबसाइट से टिप्पणियाँ अब ज़्यादा '
+        'भरोसेमंद तरीके से लोड होती हैं।',
+    'fix RegExp.': 'RegExp ठीक किया गया।',
+    'fix auth for user with no activity.':
+        'बिना किसी पिछली गतिविधि वाले खातों के प्रमाणीकरण की '
+        'समस्या ठीक की गई।',
+    'fix broken lazy loading.':
+        'ज़रूरत के हिसाब से सामग्री लोड न होने की समस्या ठीक की गई।',
+    'fix capitalization.': 'बड़े और छोटे अक्षरों का इस्तेमाल ठीक किया गया।',
+    'fix ci.': 'CI की समस्या ठीक की गई।',
+    'fix comment text parsing.':
+        'टिप्पणी का टेक्स्ट पार्स करने की समस्या ठीक की गई।',
+    'fix comment tile and bottom navigation bar.':
+        'टिप्पणी की टाइल और नीचे का नेविगेशन बार ठीक किए गए।',
+    'fix comments repo.': 'टिप्पणियों की रिपॉज़िटरी ठीक की गई।',
+    'fix crashing on iOS.': 'iOS पर ऐप क्रैश होने की समस्या ठीक की गई।',
+    'fix err msg.': 'त्रुटि का संदेश ठीक किया गया।',
+    'fix expand animation.': 'खोलने का ऐनिमेशन ठीक किया गया।',
+    'fix link button.': 'लिंक बटन ठीक किया गया।',
+    'fix manual pagination button.':
+        'अगला पेज खुद लोड करने का बटन ठीक किया गया।',
+    'fix new comment indicator.': 'नई टिप्पणियों का संकेतक ठीक किया गया।',
+    'fix offline mode.': 'ऑफ़लाइन मोड ठीक किया गया।',
+    'fix onboarding flow.': 'शुरुआती परिचय की समस्या ठीक की गई।',
+    'fix push notification.': 'पुश सूचनाओं की समस्या ठीक की गई।',
+    'fix regex for getting item id.':
+        'पोस्ट की आईडी निकालने वाला रेगुलर एक्सप्रेशन ठीक किया गया।',
+    'fix reply box in full screen.':
+        'पूरी स्क्रीन पर जवाब के बॉक्स की समस्या ठीक की गई।',
+    'fix status bar for android.': 'Android पर स्टेटस बार ठीक किया गया।',
+    'fix story tile description fallback.':
+        'लेख का विवरण न मिलने पर टाइल में दिखने वाला वैकल्पिक '
+        'टेक्स्ट ठीक किया गया।',
+    'fix text scaling.': 'टेक्स्ट का आकार बदलने की समस्या ठीक की गई।',
+    'fix the bug where draft is deleted without confirmation.':
+        'बिना पुष्टि के ड्राफ़्ट मिट जाने की समस्या ठीक की गई।',
+    'fix time machine.': 'टाइम मशीन ठीक की गई।',
+    'fix url parsing.': 'URL पार्स करने की समस्या ठीक की गई।',
+    'fixed inconsistent color on status bar.':
+        'स्टेटस बार के रंग में असमानता दूर की गई।',
+    'fixed occasional over scrolling after collapsing a '
+            'comment.':
+        'टिप्पणी समेटने के बाद कभी-कभी स्क्रीन ज़रूरत से ज़्यादा '
+        'स्क्रॉल हो जाती थी। इसे ठीक किया गया।',
+    'font customization.': 'फ़ॉन्ट अपनी पसंद के अनुसार बदल सकते हैं।',
     'from {date}': '{date} से',
     'from {start} to {end}': '{start} से {end} तक',
     'front_page': 'शीर्ष',
@@ -4717,6 +8366,16 @@ translationCatalogs = <String, Map<String, String>>{
     'if disabled, tap on the top of comment tile to collapse.':
         'बंद होने पर टिप्पणी समेटने के लिए उसकी टाइल के ऊपर टैप '
         'करें।',
+    'improve date range picker in search screen. (suggested by '
+            '@LazyGeniusMan)':
+        'खोज स्क्रीन पर तारीखों की सीमा चुनना आसान बनाया गया। '
+        '(@LazyGeniusMan के सुझाव पर)',
+    'improve onboarding experience.':
+        'नए उपयोगकर्ताओं के लिए शुरुआती परिचय बेहतर बनाया गया।',
+    'improve search experience.': 'खोज का अनुभव बेहतर बनाया गया।',
+    'improve shortcut buttons.': 'शॉर्टकट बटन बेहतर बनाए गए।',
+    'improvements on HN and in-thread search UX.':
+        'HN और चर्चा के भीतर खोज का अनुभव बेहतर बनाया गया।',
     'just now': 'अभी-अभी',
     'keep the back and forward buttons together with the skip '
             'buttons. If disabled, they can be dragged around on their '
@@ -4724,15 +8383,26 @@ translationCatalogs = <String, Map<String, String>>{
         'पीछे और आगे के बटनों को टिप्पणी बदलने वाले बटनों के साथ '
         'रखें। बंद होने पर इन्हें अलग-अलग खिसका सकते हैं।',
     'loading failed.': 'लोड नहीं हो सका।',
+    'make slide panel less sensitive to gestures while thread '
+            'is being scrolled.':
+        'चर्चा स्क्रॉल करते समय अब उँगली की हल्की हरकत से स्लाइड '
+        'पैनल नहीं खिसकता।',
+    'minor UI fixes and improvements.':
+        'इंटरफ़ेस की छोटी त्रुटियाँ ठीक की गईं और कुछ सुधार किए गए।',
     'more space for more text on rich story tile.':
         'विस्तृत लेख टाइल पर टेक्स्ट के लिए अधिक जगह।',
+    'navigation shorts.': 'नेविगेशन शॉर्टकट जोड़े गए।',
     'new': 'नया',
+    'new font.': 'नया फ़ॉन्ट जोड़ा गया।',
     'newest first': 'नवीनतम पहले',
     'no comment yet': 'अभी कोई टिप्पणी नहीं',
     'no comment yet.': 'अभी कोई टिप्पणी नहीं।',
     'no preview text for collapsed comments.':
         'समेटी गई टिप्पणियों का टेक्स्ट पूर्वावलोकन न दिखाएँ।',
     'num_cmt': 'टिप्पणियों की संख्या',
+    'option to disable auto-scroll.':
+        'अपने आप स्क्रॉल करने की सुविधा बंद करने का विकल्प जोड़ा '
+        'गया।',
     'or': 'या',
     'past day': 'पिछला दिन',
     'past month': 'पिछला महीना',
@@ -4746,8 +8416,16 @@ translationCatalogs = <String, Map<String, String>>{
     'preserve collapse state of comments upon leaving a thread.':
         'चर्चा छोड़ने पर टिप्पणियों की समेटी गई स्थिति बनाए रखें।',
     'quote': 'उद्धृत करें',
+    'quotes and emphasis rendering.':
+        'उद्धरण और ज़ोर देकर लिखा गया टेक्स्ट अब सही फ़ॉर्मैट में '
+        'दिखता है।',
     'real dark.': 'बिल्कुल काला।',
+    'remove extra bottom padding of modal sheet on Android.':
+        'Android पर मोडल शीट के नीचे की अतिरिक्त जगह हटाई गई।',
     'reset': 'रीसेट करें',
+    'response indicator.': 'प्रतिक्रिया का संकेतक जोड़ा गया।',
+    'revert removal of dark mode with gray background.':
+        'धूसर पृष्ठभूमि वाला डार्क मोड वापस लाया गया।',
     'scrolling past': 'आगे स्क्रॉल करने पर',
     'scrolling past or tapping': 'आगे स्क्रॉल या टैप करने पर',
     'send': 'भेजें',
@@ -4777,6 +8455,11 @@ translationCatalogs = <String, Map<String, String>>{
     'show_hn': 'प्रदर्शन',
     'skip over collapsed comments during navigation.':
         'आगे-पीछे जाते समय समेटी गई टिप्पणियाँ छोड़ दें।',
+    'slightly optimize homepage performance.':
+        'होम स्क्रीन का प्रदर्शन थोड़ा बेहतर बनाया गया।',
+    'small UI changes to search screen.':
+        'खोज स्क्रीन के इंटरफ़ेस में छोटे बदलाव किए गए।',
+    'small UI fixes.': 'इंटरफ़ेस की कुछ छोटी त्रुटियाँ ठीक की गईं।',
     'so you can get stuff done.': 'ताकि आप दूसरे काम भी कर सकें।',
     'story': 'लेख',
     'swipe gesture only': 'केवल स्वाइप करने पर',
@@ -4786,10 +8469,23 @@ translationCatalogs = <String, Map<String, String>>{
         'स्वाइप करें या कूड़ेदान के चिह्न पर टैप करें।',
     'system default': 'सिस्टम डिफ़ॉल्ट',
     'tapping': 'टैप करने पर',
+    'tiny fix.': 'एक छोटी त्रुटि ठीक की गई।',
+    'update Fastfile.': 'Fastfile अपडेट की गई।',
+    'update GitHub action.': 'GitHub Actions का वर्कफ़्लो अपडेट किया गया।',
+    'update bottom sheet.': 'निचला पैनल अपडेट किया गया।',
+    'update comment tile.': 'टिप्पणी की टाइल अपडेट की गई।',
+    'update commit_check.yml': 'commit_check.yml अपडेट की गई।',
+    'update fontsize.': 'फ़ॉन्ट का आकार बदला गया।',
+    'update publish_ios.yml': 'publish_ios.yml अपडेट की गई।',
+    'update story tile.': 'लेख की टाइल अपडेट की गई।',
+    'update tap target of story tile.':
+        'लेख की टाइल पर टैप करने का क्षेत्र बदला गया।',
     'use Custom tabs for URLs. If disabled, default browser is '
             'used instead.':
         'URL के लिए कस्टम टैब इस्तेमाल करें। बंद होने पर डिफ़ॉल्ट '
         'ब्राउज़र इस्तेमाल होगा।',
+    'use version number from `pubspec.yaml`':
+        'अब संस्करण संख्या `pubspec.yaml` से ली जाती है।',
     'wallpaper colors.': 'वॉलपेपर के रंग।',
     '{count, plural, =1{1 new comment fetched.} other{{count} '
             'new comments fetched.}}':
@@ -4884,30 +8580,128 @@ translationCatalogs = <String, Map<String, String>>{
     'ACTIVE': '活発',
     'API': 'API',
     'ASK': '質問',
+    'Ability to drag thread navigation buttons to place them '
+            'anywhere on the screen':
+        'スレッドのナビゲーションボタンを画面上の好きな位置にドラッグできるようになりました。',
+    'Ability to mark stories as read from home page.':
+        'ホーム画面で記事を既読にできるようになりました。',
+    'Ability to restore default settings (excluding accent '
+            'color and light/dark mode settings)':
+        'アクセントカラーとライト／ダークモードの設定を除き、既定の設定に戻せるようになりました。',
+    'Ability to share pins': 'ピン留めを共有できるようになりました。',
+    'Ability to show url in story tile.': '記事タイルに URL を表示できるようになりました。',
+    'Ability to swipe to vote or open the Time Machine sheet':
+        'スワイプで投票したり、タイムマシンのシートを開いたりできるようになりました。',
+    'Ability to sync favorites from your Hacker News account.':
+        'Hacker News アカウントからお気に入りを同期できるようになりました。',
     'Abort downloading?': 'ダウンロードを中止しますか？',
     'Abort editing?': '編集を中止しますか？',
     'About': 'このアプリについて',
     'About {username}': '{username} について',
     'About {username}. {about}': '{username} について。{about}',
     'Accent Color': 'アクセントカラー',
+    'Access to action menu from home screen.': 'ホーム画面から操作メニューを開けるようになりました。',
     'Add domain': 'ドメインを追加',
     'Add it to your favorites.': 'お気に入りに追加します。',
     'Add keyword': 'キーワードを追加',
+    'Add local push notification for iOS.': 'iOS にローカル通知を追加しました。',
+    'Add tests.': 'テストを追加しました。',
     'Add the new Stories on Hacker News widget and resize it '
             'to show one, three, six or ten stories.':
         '新しい「Stories on Hacker News」ウィジェットを追加し、サイズを変更して記事の表示件数を 1 '
         '件、3 件、6 件、10 件から選べます。',
     'Add to favorites': 'お気に入りに追加',
     'Added': '新機能',
+    'Added "Search Hacker News" shortcut to the context menu':
+        'コンテキストメニューに「Hacker News を検索」のショートカットを追加しました。',
+    'Added GitHub Action for building Android APKs':
+        'Android の APK をビルドする GitHub Action を追加しました。',
+    'Added Material You dynamic colors on Android (contributed '
+            'by @eames-palmer)':
+        'Android で Material You のダイナミックカラーに対応しました（@eames-palmer '
+        'の貢献）。',
+    'Added `View in Browser` button to swipe right menu':
+        '右スワイプのメニューに `ブラウザで表示`ボタンを追加しました。',
+    'Added a button on the thread screen for quick access to '
+            'settings screen':
+        'スレッド画面に設定をすぐ開けるボタンを追加しました。',
+    'Added a selector on settings page to select the data '
+            'source for stories.':
+        '設定画面で記事のデータソースを選べるようになりました。',
+    'Added ability for split view to be expanded to full '
+            'screen.':
+        '分割表示を全画面に拡大できるようになりました。',
+    'Added ability to launch Hacki using Hacker News links '
+            '(Android only).':
+        'Hacker News のリンクから Hacki を起動できるようになりました（Android のみ）。',
+    'Added ability to launch from system share sheet.':
+        'システムの共有メニューから Hacki を起動できるようになりました。',
+    'Added ability to open HTTP links (Android only) (Thanks '
+            'to @Efreak).':
+        'HTTP リンクを開けるようになりました（Android のみ、@Efreak に感謝）。',
+    'Added an option in settings to display index on story '
+            'tile.':
+        '設定で記事タイルに番号を表示できるようになりました。',
+    'Added an option in settings to hide story instead of '
+            'marking it gray.':
+        '既読の記事をグレーで表示する代わりに非表示にできる設定を追加しました。',
+    'Added an option to disable text scaling on share screen.':
+        '共有画面で文字の拡大縮小を無効にできるようになりました。',
+    'Added an option to save image on share screen.':
+        '共有画面に画像を保存するオプションを追加しました。',
+    'Added capitalization to text fields.': '入力欄での自動大文字化に対応しました。',
+    'Added clear data button.': 'データを消去するボタンを追加しました。',
+    'Added custom filters for searching.': '検索条件をカスタマイズできるようになりました。',
+    'Added font size setting to comments screen.': 'コメント画面に文字サイズの設定を追加しました。',
+    'Added import from files options for favorites import.':
+        'ファイルからお気に入りをインポートできるようになりました。',
+    'Added last download date on settings screen.': '設定画面に前回のダウンロード日を追加しました。',
+    'Added metadata of user to bottom menu.': '下部メニューにユーザー情報を追加しました。',
+    'Added metadata to story tile. (as suggested in #28)':
+        '記事タイルにメタデータを追加しました（#28 の提案）。',
+    'Added more usage tips': '使い方のヒントを追加しました。',
+    'Added offline mode.': 'オフラインモードを追加しました。',
+    'Added onboarding flow.': '初回利用時のガイドを追加しました。',
+    'Added option to disable floating buttons on the thread '
+            'screen':
+        'スレッド画面のフローティングボタンを無効にできるようになりました。',
+    'Added option to filter for new comments in thread search':
+        'スレッド内の検索結果を新しいコメントだけに絞り込めるようになりました。',
+    'Added points and number of comments filters to search '
+            'screen':
+        '検索画面でポイントとコメント数による絞り込みができるようになりました。',
+    'Added preview image alignment setting': 'プレビュー画像の配置を選べるようになりました。',
+    'Added separate screens for favorite stories and comments.':
+        'お気に入りの記事とコメントをそれぞれ別の画面で表示するようにしました。',
+    'Added share button.': '共有ボタンを追加しました。',
+    'Added support for Siri suggestions (iOS only).':
+        'Siri からの提案に対応しました（iOS のみ）。',
+    'Added support for tablet.': 'タブレットに対応しました。',
+    'Added tap anywhere to collapse.': 'どこをタップしても折りたためるようになりました。',
+    'Added the ability to tap a comment in Time Machine to '
+            'jump directly to it in the thread':
+        'タイムマシンのコメントをタップすると、スレッド内の該当コメントに直接移動できます。',
+    'Added the ability to tap a story tile’s favicon to open '
+            'its URL':
+        '記事タイルのファビコンをタップして記事の URL を開けるようになりました。',
     'Added to Pins.': 'ピン留めに追加しました。',
     'Added to favorites.': 'お気に入りに追加しました。',
+    'Adjust dismissal thresholds for search and ancestor '
+            'comment sheets':
+        '検索シートと親コメントのシートを閉じるために必要なスワイプのしきい値を調整しました。',
     'All': 'すべて',
     'All favorites have been removed.': 'お気に入りをすべて削除しました。',
+    'Allowed favorites and pins to be synced across devices. '
+            '(iOS only)':
+        'お気に入りとピン留めを端末間で同期できるようになりました（iOS のみ）。',
+    'Allowed users to sort comments in story screen.':
+        '記事画面でコメントを並べ替えられるようになりました。',
     'Ancestors:': '親コメント：',
     'Android': 'Android',
     'Ask HN (text) posts with at least a few points':
         '数ポイント以上を獲得した Ask HN の投稿（テキスト）',
     'At level {level}.': '階層 {level}。',
+    'Auto scroll improvements.': '自動スクロールを改善しました。',
     'Available tabs': '追加できるタブ',
     'BEST': 'ベスト',
     'BEST COMMENTS': '人気コメント',
@@ -4915,6 +8709,16 @@ translationCatalogs = <String, Map<String, String>>{
     'Back to previous position': '前の位置に戻る',
     'Block': 'ブロック',
     'Block this user?': 'このユーザーをブロックしますか？',
+    'Bug fixes.': '不具合を修正しました。',
+    'Bugfixes.': '不具合を修正しました。',
+    'Bump Flutter to 3.22.2.': 'Flutter を 3.22.2 に更新しました。',
+    'Bump Flutter version to 3.47.7': 'Flutter を 3.47.7 に更新しました。',
+    'Bump Flutter version to 3.7.1.': 'Flutter を 3.7.1 に更新しました。',
+    'Bump flutter version to 3.22.3.': 'Flutter を 3.22.3 に更新しました。',
+    'Bumped Flutter version to 3.24.3.': 'Flutter を 3.24.3 に更新しました。',
+    'Bumped Flutter version to 3.3.2.': 'Flutter を 3.3.2 に更新しました。',
+    'Bumped JVM and Java versions for Android':
+        'Android 用の JVM と Java のバージョンを更新しました。',
     'CLASSIC': 'クラシック',
     'Cache cleared!': 'キャッシュを削除しました！',
     'Cancel': 'キャンセル',
@@ -4923,6 +8727,11 @@ translationCatalogs = <String, Map<String, String>>{
     'Cat resting on a brown bag': '茶色いバッグの上でくつろぐ猫',
     'Cat sitting on a yellow bag in a cubby': '棚の中の黄色いバッグの上に座る猫',
     'Changed': '変更点',
+    'Changed caching strategy for comments so that rate limit '
+            'error happens less often':
+        'レート制限にかかりにくくなるよう、コメントのキャッシュ方法を変更しました。',
+    'Changed reply fetching interval from 1 min to 5 mins.':
+        '返信の取得間隔を 1 分から 5 分に変更しました。',
     'Changelog': '変更履歴',
     'Choose from 10 app languages. On Android and iOS 18 or '
             'later, translate English comments on your device '
@@ -4970,6 +8779,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Could not read file.': 'ファイルを読み込めませんでした。',
     'Current front page submissions': '現在トップページに掲載されている投稿',
     'Current tabs': '現在のタブ',
+    'Customization of tab bar.': 'タブバーをカスタマイズできるようになりました。',
     'Customize item actions': '項目の操作をカスタマイズ',
     'Customize swipe actions and swap the left and right '
             'sides. Preview, hide or reorder menu actions.':
@@ -4986,14 +8796,31 @@ translationCatalogs = <String, Map<String, String>>{
     'Default settings restored.': '既定の設定に戻しました。',
     'Default tab bar': '既定のタブバー',
     'Default text scale factor': '既定の文字の拡大率',
+    'Delayed collapse cache initialization for smoother startup':
+        '起動を滑らかにするため、折りたたみ状態のキャッシュの初期化を遅らせました。',
     'Dev Mode': '開発者モード',
     'Dev mode disabled.': '開発者モードを無効にしました。',
     'Developer': '開発者',
+    'Disabled `barrierDismissible` for download completion '
+            'dialog':
+        'ダウンロード完了ダイアログの `barrierDismissible` '
+        'を無効にし、外側をタップしても閉じないようにしました。',
+    'Disabled auto focus on in-thread search field if user '
+            'entered from completion snack bar.':
+        '完了通知のスナックバーから開いたときは、スレッド内の検索欄に自動でフォーカスしないようにしました。',
+    'Disabled collapse state caching for comment threads. '
+            '(Need to think through this more, right now only story '
+            'threads will have their comments collapse state cached)':
+        'コメントのスレッドでは折りたたみ状態のキャッシュを無効にしました。仕様を再検討するため、当面は記事のスレッドのみで保存します。',
+    'Disabled last visit reminder when there is no internet '
+            'connection':
+        'インターネットに接続していないときは、前回の訪問に関する通知を表示しないようにしました。',
     'Disabling `Mark Read Stories` in settings will clear your '
             'existing read history':
         '設定で「既読記事のマーキング」を無効にすると、これまでの閲覧履歴が消去されます',
     'Dismiss': '閉じる',
     'Divider': '区切り線',
+    'Divider between story tiles.': '記事タイルの間に区切り線を追加しました。',
     'Do you want to block {author} and hide comments posted by '
             'this user?':
         '{author} をブロックして、このユーザーのコメントを非表示にしますか？',
@@ -5015,6 +8842,9 @@ translationCatalogs = <String, Map<String, String>>{
         '記事をダウンロード中（{downloaded}/{total}）',
     'Downvote': '低評価',
     'Downvoted': '低評価済み',
+    'Draft will be cached and restored when the app is '
+            'relaunched. (temporary solution/walk-around for #53 )':
+        '下書きをキャッシュし、アプリの再起動時に復元するようにしました（#53 の暫定対応）。',
     'Drag tabs across the divider to keep 1 to 5 tabs.':
         '区切り線を越えてタブをドラッグし、1〜5個のタブを選べます。',
     'Dynamic Colors': 'ダイナミックカラー',
@@ -5040,7 +8870,9 @@ translationCatalogs = <String, Map<String, String>>{
         '認証が必要な場合があります。ブラウザでログインしてご確認ください。CAPTCHA '
         'が不要になったら、後でもう一度こちらでログインをお試しください。',
     'Failed to save image.': '画像を保存できませんでした。',
+    'Fallback for web fetching failure': 'Web ページを取得できない場合の代替手段を追加しました。',
     'Fav a Story': '記事をお気に入りに',
+    'Favicon in story tile.': '記事タイルにファビコンを表示するようになりました。',
     'Favorite': 'お気に入り',
     'Favorites imported successfully.': 'お気に入りをインポートしました。',
     'Feature Request': '機能のリクエスト',
@@ -5050,11 +8882,140 @@ translationCatalogs = <String, Map<String, String>>{
     'Filter Keywords': 'キーワードフィルター',
     'Filter stories by domain, including subdomains.':
         'サブドメインも含め、ドメインごとに記事をフィルタリングできます。',
+    'Fix comment tile.': 'コメントタイルを修正しました。',
+    'Fix download progress bar.': 'ダウンロードの進捗バーを修正しました。',
+    'Fix splash screen.': '起動画面を修正しました。',
     'Fixed': '修正点',
+    'Fixed QR code favorites export': 'QR コードによるお気に入りのエクスポートを修正しました。',
+    'Fixed an issue in comment cache which caused missing '
+            'comments in sub-thread screen.':
+        'コメントのキャッシュが原因でサブスレッド画面の一部のコメントが表示されない問題を修正しました。',
+    'Fixed auto-scroll on search target tap': '検索結果をタップしたときの自動スクロールを修正しました。',
+    "Fixed bug that collapsed comment still visible when it's "
+            'parent is collapsed. (#32)':
+        '親コメントを折りたたんでも、折りたたみ済みの子コメントが残る問題を修正しました（#32）。',
+    "Fixed bug that opening link doesn't work when the link "
+            'ends with a parenthesis (#33)':
+        '末尾が括弧のリンクを開けない問題を修正しました（#33）。',
+    'Fixed collapsed comment tile when comment is flagged or '
+            'deleted':
+        '通報済みまたは削除済みのコメントを折りたたんだときのタイル表示を修正しました。',
+    'Fixed comment list view auto-scroll behavior': 'コメント一覧の自動スクロールを修正しました。',
+    'Fixed comment order update while loading is in progress':
+        '読み込み中にコメントの並び順を変更したときの動作を修正しました。',
+    'Fixed comment parser.': 'コメントのパーサーを修正しました。',
+    'Fixed comment seeking animation for in-thread search':
+        'スレッド内検索で該当コメントに移動するときのアニメーションを修正しました。',
+    'Fixed comment text parsing': 'コメント本文の解析を修正しました。',
+    'Fixed comment tile on share screen.': '共有画面のコメントタイルを修正しました。',
+    'Fixed comments being incorrectly marked as collapsed or '
+            'hidden':
+        'コメントが誤って折りたたみ済みまたは非表示になる問題を修正しました。',
+    'Fixed comments cubit.': 'コメントの Cubit を修正しました。',
+    'Fixed comments not being uncollapsed on refresh.':
+        '更新後にコメントが展開されない問題を修正しました。',
+    'Fixed conflicting gestures.': 'ジェスチャーの競合を解消しました。',
+    'Fixed deep links, including iOS cold start and back '
+            'navigation (contributed by @eames-palmer)':
+        'iOS のコールドスタートや戻る操作を含むディープリンクの問題を修正しました（@eames-palmer の貢献）。',
+    'Fixed deleted and dead comments being uncollapsible.':
+        '削除済みのコメントや無効なコメントを折りたためない問題を修正しました。',
+    'Fixed download progress indicator blocking active snack '
+            'bars':
+        'ダウンロードの進捗表示がスナックバーに重なる問題を修正しました。',
+    'Fixed download progress indicator.': 'ダウンロードの進捗表示を修正しました。',
+    'Fixed duplicate search request due to incorrect equality '
+            'check':
+        '同一性の判定ミスで検索リクエストが重複する問題を修正しました。',
+    'Fixed error reporting in the HN web repository':
+        'HN の Web リポジトリでのエラー報告を修正しました。',
+    'Fixed exit button color on offline banner': 'オフラインバナーの終了ボタンの色を修正しました。',
+    'Fixed favorites sync.': 'お気に入りの同期を修正しました。',
+    'Fixed feature discovery on thread screen': 'スレッド画面の機能ガイドを修正しました。',
     'Fixed freezes and scrolling issues after posting a reply, '
             'duplicate navigation history entries and home tab '
             'reordering.':
         '返信後に画面が固まる問題やスクロールの不具合、移動履歴の重複、ホームのタブの並べ替えに関する不具合を修正しました。',
+    'Fixed highlighted text being dropped in comments':
+        'コメント内で強調表示されたテキストが消える問題を修正しました。',
+    'Fixed in-thread search result navigation': 'スレッド内の検索結果への移動を修正しました。',
+    'Fixed in-thread search text reset button': 'スレッド内の検索語を消去するボタンを修正しました。',
+    'Fixed inconsistent background color of modal sheets':
+        'モーダルシートの背景色を統一しました。',
+    'Fixed inconsistent color on tips': 'ヒントの色のばらつきを修正しました。',
+    'Fixed inconsistent font size.': '文字サイズのばらつきを修正しました。',
+    'Fixed incorrect meta data about stories in comment tiles.':
+        'コメントタイルの記事情報の誤りを修正しました。',
+    'Fixed infinite loading during login flow. (#58)':
+        'ログイン中に読み込みが終わらない問題を修正しました（#58）。',
+    'Fixed irresponsive search field when query is empty':
+        '検索語が空のときに検索欄が反応しない問題を修正しました。',
+    'Fixed janky auto-scroll animation on the thread screen':
+        'スレッド画面で自動スクロールがぎこちなくなる問題を修正しました。',
+    'Fixed janky indent line collapse animation':
+        'インデント線を折りたたむ際のアニメーションのちらつきを修正しました。',
+    'Fixed jerky animation of skip buttons': '移動ボタンのアニメーションがぎこちない問題を修正しました。',
+    'Fixed labels.': 'ラベルを修正しました。',
+    'Fixed login snack bar not being dismissed automatically':
+        'ログインの通知が自動で消えない問題を修正しました。',
+    'Fixed lost collapse state on sub-thread screen.':
+        'サブスレッド画面で折りたたみ状態が失われる問題を修正しました。',
+    'Fixed lost collapse state when user quits the app on '
+            'thread screen':
+        'スレッド画面でアプリを終了すると折りたたみ状態が失われる問題を修正しました。',
+    'Fixed missing indent line on thread screen when entered '
+            'from submission or favorites screen':
+        '投稿やお気に入りの画面からスレッドを開くとインデント線が表示されない問題を修正しました。',
+    'Fixed navigation bar background color on Android. '
+            '(Suggested by @wnhrt , thanks!)':
+        'Android のナビゲーションバーの背景色を修正しました（提案してくれた @wnhrt に感謝）。',
+    'Fixed new comments being erased after comments order '
+            'change':
+        '並び順を変更すると新しいコメントが消える問題を修正しました。',
+    'Fixed new replies notifications': '新しい返信の通知を修正しました。',
+    'Fixed new state being wrongly erased when changing '
+            'comments order.':
+        'コメントの並び順を変えると新着マークが誤って消える問題を修正しました。',
+    'Fixed occasional stale or missing comments after refresh '
+            'on thread screen':
+        'スレッドを更新しても古いコメントが残ったり、一部のコメントが表示されなかったりする問題を修正しました。',
+    'Fixed parsing of embedded URLs in comments': 'コメントに埋め込まれた URL の解析を修正しました。',
+    'Fixed poll not being refreshed after pulling down to '
+            'refresh.':
+        '下に引いて更新してもアンケートの結果が更新されない問題を修正しました。',
+    'Fixed quote button missing on the reply sheet':
+        '返信シートに引用ボタンが表示されない問題を修正しました。',
+    "Fixed reply box's behavior.": '返信欄の動作を修正しました。',
+    'Fixed scrolling physics of thread screen on iOS':
+        'iOS のスレッド画面でのスクロールの挙動を修正しました。',
+    'Fixed search screen overflow': '検索画面で内容がはみ出す問題を修正しました。',
+    'Fixed stack view overflowing on thread screen':
+        'スレッド画面でスタック表示がはみ出す問題を修正しました。',
+    'Fixed story tile UI for hidden stories': '非表示にした記事のタイル表示を修正しました。',
+    'Fixed tablet mode.': 'タブレットモードを修正しました。',
+    'Fixed tap on status bar to scroll to top': 'ステータスバーをタップして先頭に戻る操作を修正しました。',
+    "Fixed the bug that pinned stories won't open comment "
+            'section directly.':
+        'ピン留めした記事からコメント欄を直接開けない問題を修正しました。',
+    "Fixed the bug that refreshing story screen won't properly "
+            'refresh the poll.':
+        '記事画面を更新してもアンケートが正しく更新されない問題を修正しました。',
+    'Fixed the bug where reply box cannot be expanded in '
+            'editing mode.':
+        '編集中に返信欄を拡大できない問題を修正しました。',
+    'Fixed the issue where certain scroll views ignored the '
+            'status bar tap gesture for scrolling to top on iOS':
+        'iOS の一部の画面でステータスバーをタップしても先頭に戻れない問題を修正しました。',
+    'Fixed the issue where home page content keeps getting '
+            'refreshed every time the orientation changes.':
+        '画面の向きが変わるたびにホーム画面の内容が更新される問題を修正しました。',
+    'Fixed time machine cubit.': 'タイムマシンの Cubit を修正しました。',
+    'Fixed time machine dialog.': 'タイムマシンのダイアログを修正しました。',
+    'Fixed unexpected sound when opening certain stories':
+        '一部の記事を開くと意図せず音が鳴る問題を修正しました。',
+    'Fixed unresponsive ancestor comments sheet': '親コメントのシートが反応しない問題を修正しました。',
+    'Fixed web parser.': 'Web ページのパーサーを修正しました。',
+    'Fixes': '不具合の修正',
     'Flag': '通報',
     'Flag this comment posted by {author}?': '{author} のこのコメントを通報しますか？',
     'Flag this comment?': 'このコメントを通報しますか？',
@@ -5068,10 +9029,12 @@ translationCatalogs = <String, Map<String, String>>{
     'Front page submissions for a given day (e.g. 2016-06-20)':
         '指定した日（例：2016-06-20）のトップページ掲載記事',
     'Frontpage as voted by ancient accounts': '古参ユーザーの投票によるトップページ',
+    'Full Changelog': 'すべての変更履歴',
     'Go to Settings': '設定を開く',
     'Go to parent': '親に移動',
     'Go to root': 'ルートに移動',
     'Go to settings': '設定を開く',
+    'Graceful handling of rate limit errors from HN': 'HN のレート制限エラーの処理を改善しました。',
     'Gray Out Read Stories': '既読の記事をグレー表示',
     'HIGHLIGHTS': '注目コメント',
     'HIRING': '求人',
@@ -5083,6 +9046,7 @@ translationCatalogs = <String, Map<String, String>>{
         'プロキシを使用します。代替接続はないため、プロキシに接続できないと何も読み込めません。ブラウザで開くリンクには、そのブラウザの接続が使われます。',
     'Hacker News Guidelines': 'Hacker News ガイドライン',
     'Hacker News Theme': 'Hacker News テーマ',
+    'Hacker News theme.': 'Hacker News テーマを追加しました。',
     'Hacki is completely free and open source. Your feedback '
             'keeps me motivated to make it even better.':
         'Hacki は完全無料のオープンソースアプリです。皆さんのご意見が、改善を続ける励みになります。',
@@ -5103,6 +9067,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Highest-voted recent comments': '最近のコメントのうち得票数が最も多いもの',
     'Highest-voted recent links': '最近のリンクのうち得票数が最も多いもの',
     'Highlight New Comments': '新しいコメントを強調表示',
+    'Highlighted target comment after tapping it from search '
+            'results':
+        '検索結果をタップすると該当するコメントが強調表示されるようになりました。',
     'History': '履歴',
     'Home Screen widgets match Hacki’s theme and show up to '
             'three stories in a medium widget or six in a large one.':
@@ -5116,14 +9083,69 @@ translationCatalogs = <String, Map<String, String>>{
     'Host': 'ホスト',
     'How many stories do you want to download?': '何件の記事をダウンロードしますか？',
     'How would you rate Hacki so far?': 'これまで使ってみて、Hacki をどう評価しますか？',
+    'Huge performance boost!': 'パフォーマンスが大幅に向上しました！',
     'I agree to ': '同意します：',
     'Ids of favorites have been copied to clipboard.':
         'お気に入りの ID をクリップボードにコピーしました。',
     'Image Alignment': '画像の配置',
     'Image saved.': '画像を保存しました。',
     'Import Favorites': 'お気に入りをインポート',
+    'Improve loading mechanism.': '読み込みの仕組みを改善しました。',
+    'Improved': '改善点',
+    'Improved Split View on tablet.': 'タブレットの分割表示を改善しました。',
+    'Improved Time Machine for ancestors lookup': 'タイムマシンで親コメントをたどりやすくしました。',
+    'Improved back gesture.': '戻るジェスチャーを改善しました。',
+    'Improved collapsed state of comment tile': '折りたたんだコメントタイルの表示を改善しました。',
+    'Improved comment collapsing feature.': 'コメントの折りたたみ機能を改善しました。',
+    'Improved comments fetching by automatically falling back '
+            'to API when web scraping fails.':
+        'Web ページからコメントを取得できない場合は、自動的に API に切り替わるようになりました。',
+    'Improved download progress bar': 'ダウンロードの進捗バーを改善しました。',
+    'Improved download speed for offline mode.': 'オフラインモードのダウンロード速度を改善しました。',
+    'Improved feature discovery': '機能ガイドを改善しました。',
+    'Improved feature discovery flow.': '機能ガイドの流れを改善しました。',
+    'Improved handling of HN rate limits and countdown banner '
+            'dismissal':
+        'HN のレート制限への対応とカウントダウンバナーを閉じる動作を改善しました。',
+    'Improved image preview on story tile': '記事タイルの画像プレビューを改善しました。',
+    'Improved in-thread search results with highlighted '
+            'matching texts.':
+        'スレッド内の検索結果で一致するテキストを強調表示するようにしました。',
+    'Improved link preview.': 'リンクのプレビューを改善しました。',
+    'Improved logging and error handling in some places.':
+        '一部のログ記録とエラー処理を改善しました。',
+    'Improved offline experience.': 'オフライン時の使い勝手を改善しました。',
+    'Improved offline experience: you can now choose how many '
+            'stories you want to download.':
+        'オフラインで読むためにダウンロードする記事数を選べるようになりました。',
+    'Improved offline reading experience.': 'オフラインでの読書体験を改善しました。',
+    'Improved parser checker action': 'パーサーを検証するアクションを改善しました。',
+    'Improved performance by using compute to parse HTML.':
+        'compute で HTML を解析し、処理速度を改善しました。',
+    'Improved post sharing experience.': '投稿を共有しやすくしました。',
+    'Improved scrolling performance of story screen.': '記事画面のスクロールを滑らかにしました。',
+    'Improved semantics for a11y.': 'アクセシビリティ向けのセマンティクスを改善しました。',
+    'Improved story tile on tablet.': 'タブレットの記事タイルを改善しました。',
+    'Improved story tile preview with a better scraper':
+        'Web ページの取得処理を改良し、記事タイルのプレビューを改善しました。',
+    'Improved story tile.': '記事タイルを改善しました。',
+    'Improved thread appearance': 'スレッドの表示を改善しました。',
+    'Improved thread list scrolling performance': 'スレッド一覧のスクロールを滑らかにしました。',
     'In memory of Taro': 'Taroを偲んで',
     'Inbox: {count}': '受信トレイ：{count}',
+    'Increased cache size of collapse state to 100_000 entries':
+        '折りたたみ状態のキャッシュ上限を 100_000 件に増やしました。',
+    'Increased hit test area of URLs in comment text':
+        'コメント内の URL をタップできる範囲を広げました。',
+    'Increased max stale duration in cache interceptor for '
+            'comments from one minute to two minutes to lower chances '
+            'of being rate limited by HN (lemme know if you have '
+            'better idea for a more graceful way of comments fetching)':
+        'HN のレート制限にかかりにくくするため、期限切れのコメントキャッシュを利用できる時間を最長 1 分から 2 '
+        '分に延ばしました。もっとよい取得方法があればぜひ教えてください。',
+    'Increased pixel ratio of shared screenshots': '共有するスクリーンショットの画素比を引き上げました。',
+    'Increased right side padding of compact story tile':
+        'コンパクトな記事タイルの右側の余白を広げました。',
     'Indexed Story Tile': '記事タイルの番号',
     'Interesting': 'なるほど',
     'It will take longer time.': 'さらに時間がかかります。',
@@ -5138,6 +9160,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Last downloaded at {dateTime}': '最終ダウンロード：{dateTime}',
     'Launches of YC startups': 'YC スタートアップのローンチ',
     'Lazy': '必要に応じて取得',
+    'Lazy loading.': '遅延読み込みに対応しました。',
     'Leading slide action': '先頭側のスワイプ操作',
     'Left': '左',
     'Light': 'ライト',
@@ -5174,9 +9197,15 @@ translationCatalogs = <String, Map<String, String>>{
     'Long press on story title to copy its article URL':
         '記事のタイトルを長押しすると記事の URL をコピーできます',
     'Look And Feel': '表示と操作感',
+    'Lowered iOS minimal requirement from 26 to 18.6':
+        'iOS の最低対応バージョンを 26 から 18.6 に引き下げました。',
     'Manual Pagination': '手動ページ送り',
     'Mark all as read': 'すべて既読にする',
     'Mark as Read on': '既読にするタイミング',
+    'Material 3 design.': 'Material 3 のデザインを採用しました。',
+    'Missing comments in sub-thread due to corrupt collapse '
+            'state':
+        '折りたたみ状態の破損によりサブスレッドのコメントが一部表示されない問題を修正しました。',
     'Monthly "Who Is Hiring" threads': '毎月の「Who Is Hiring」スレッド',
     'More': 'その他',
     'Most active current discussions': '現在最も活発な議論',
@@ -5188,8 +9217,11 @@ translationCatalogs = <String, Map<String, String>>{
     'NOOB COMMENTS': '新人のコメント',
     'NOOB STORIES': '新人の投稿',
     'Natural': '標準',
+    'New comment indicator.': '新しいコメントの目印を追加しました。',
+    'New features suggested by @octoshrimpy': '@octoshrimpy の提案による新機能',
     'New replies to your comments or stories will show up here.':
         '自分のコメントや記事への新しい返信がここに表示されます。',
+    'New story tile layout.': '記事タイルのレイアウトを一新しました。',
     'Newest first': '新しい順',
     'No': 'いいえ',
     'No favorite comment.': 'お気に入りのコメントはありません。',
@@ -5210,6 +9242,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Offline Mode': 'オフラインモード',
     'Offline mode activated.': 'オフラインモードを有効にしました。',
     'Offline mode deactivated.': 'オフラインモードを無効にしました。',
+    'Offline mode now can include web pages.':
+        'オフラインモードで Web ページも保存できるようになりました。',
     'Okay': 'OK',
     'Oldest first': '古い順',
     'Open any Hacker News links in Hacki via the system share '
@@ -5219,12 +9253,33 @@ translationCatalogs = <String, Map<String, String>>{
             'stories stay hidden after a refresh.':
         'オフラインで Hacki '
         'を開いてもログイン状態が維持されます。非表示にした記事が更新後に再び表示される問題も修正しました。',
+    'Optimized URL preview parsing': 'URL プレビューの解析を最適化しました。',
+    'Option to disable highlighted new comments (new comments '
+            'snack bar will still be displayed)':
+        '新しいコメントの強調表示を無効にできます。新着通知のスナックバーは引き続き表示されます。',
+    'Option to disable preview text on collapsed comment tile':
+        '折りたたんだコメントタイルのプレビュー文を非表示にできるようになりました。',
+    'Option to enable swipe gesture for switching between tabs.':
+        'スワイプでのタブ切り替えを有効にする設定を追加しました。',
+    'Option to skip collapsed comments when using thread '
+            'navigation buttons':
+        'スレッドのナビゲーションボタンで移動するときに、折りたたんだコメントをスキップできるようになりました。',
+    'Other minor UI changes.': 'その他、画面表示を細かく調整しました。',
+    'Overrode back button to shrink the story screen instead '
+            'of returning on tablet.':
+        'タブレットで戻るボタンを押すと、記事画面を閉じずに縮小するようになりました。',
     'POOL': '再注目',
     'Particularly good comments from over the years': 'これまでに寄せられた特に優れたコメント',
     'Password': 'パスワード',
     'Pause video': '動画を一時停止',
+    'Performance and small UI improvements.': 'パフォーマンスを向上し、画面表示を微調整しました。',
+    'Performance boost. (Thanks to Flutter 3.0)':
+        'Flutter 3.0 によりパフォーマンスが向上しました。',
+    'Performance improvements.': 'パフォーマンスを改善しました。',
     'Persist Collapse State': '折りたたみ状態を永続保存',
+    'Persisted collapse state for comments': 'コメントの折りたたみ状態を保存するようにしました。',
     'Pick up where you left off': '前回の続きから読む',
+    'Pick up where you left off.': '前回の続きから読めるようになりました。',
     'Pin': 'ピン留め',
     'Pin a Thread': 'スレッドをピン留め',
     'Pin comment threads and revisit your last 50 stories in '
@@ -5240,6 +9295,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Please {dependencies} first.': '先に次の設定を変更してください：{dependencies}。',
     'Points': 'ポイント',
     'Port': 'ポート',
+    'Possible bug fix for #58. (fingers crossed)':
+        '#58 の修正を試みました。今度こそ直っていますように。',
     'Possible parsing failure for item with id {itemId}...':
         'ID {itemId} の項目を解析できなかった可能性があります…',
     'Post submitted.': '投稿しました。',
@@ -5260,14 +9317,30 @@ translationCatalogs = <String, Map<String, String>>{
     'Read release notes after an update or open Changelog in '
             'Settings.':
         'アップデート後にリリースノートを読めます。「設定」から「変更履歴」を開くこともできます。',
+    'Read stories will now be greyed out.': '既読の記事がグレーで表示されるようになりました。',
+    'Read story IDs caching': '既読記事の ID をキャッシュするようにしました。',
     'Read story marking is disabled.': '既読記事のマーキングは無効です。',
+    'Reading experience improvements.': '読みやすさを改善しました。',
+    'Reduced haptic feedback when collapsing comments.':
+        'コメントを折りたたむときの触覚フィードバックを弱めました。',
     'Regular': '標準',
+    'Release comment lock on tap': 'タップ時にコメントのロックを解除するようにしました。',
     'Remove': '削除',
     'Remove all favorites?': 'お気に入りをすべて削除しますか？',
     'Remove all pins?': 'ピン留めをすべて解除しますか？',
+    "Removed `no new comments` snack bar. (I think it's rather "
+            'noisy)':
+        '`新しいコメントはありません`の通知が少し煩わしかったので削除しました。',
+    'Removed comments refresh guard which prevents user to see '
+            'latest comments':
+        '最新のコメントを表示できなくしていた更新制限を解除しました。',
+    'Removed duplicate highlight animation': '重複していたハイライトのアニメーションを削除しました。',
     'Removed from Pins.': 'ピン留めを解除しました。',
     'Removed from favorites.': 'お気に入りから削除しました。',
     'Reorder {action}': '{action}を並べ替え',
+    'Replaced `ListView` with `ListView.builder`.':
+        '`ListView` を `ListView.builder` に置き換えました。',
+    'Replaced `jobs` tab with `best` tab.': '`求人` タブを `ベスト` タブに変更しました。',
     'Replies and edits appear immediately after you submit '
             'them.':
         '返信や編集の内容が送信後すぐに表示されます。',
@@ -5280,6 +9353,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Reset Tips': 'ヒントをリセット',
     'Reset item actions': '項目の操作をリセット',
     'Reset tabs': 'タブをリセット',
+    'Reset thread navigation button positions when disabled':
+        'スレッドのナビゲーションボタンを無効にすると、位置がリセットされるようにしました。',
+    'Resizable submission panel in tablet mode.':
+        'タブレットモードで投稿パネルのサイズを変更できるようになりました。',
     'Restore Default Settings': '既定の設定に戻す',
     'Restore default settings?': '既定の設定に戻しますか？',
     'Restore default tabs?': 'タブを初期設定に戻しますか？',
@@ -5289,8 +9366,10 @@ translationCatalogs = <String, Map<String, String>>{
         'Web '
         'モードで記事の投稿者が表示されるようになりました。ピン留めや解除の確認メッセージも再び表示され、ホーム画面ではダウンロードの進捗がすぐにわかります。',
     'Retry': '再試行',
+    'Return of true dark mode.': '完全なダークモードが復活しました。',
     'Rich Story Tile': 'リッチな記事タイル',
     'Right': '右',
+    'Roboto Slab as default font.': '既定のフォントを Roboto Slab に変更しました。',
     'SHOW': '紹介',
     'Safari Reader': 'Safari リーダー',
     'Save': '保存',
@@ -5311,6 +9390,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Search on HN': 'HN で検索',
     'Secondary slide action': '第 2 のスワイプ操作',
     'See all pins': 'ピン留めをすべて表示',
+    'Separate screen for pins': 'ピン留め専用の画面を追加しました。',
     'Settings': '設定',
     'Share': '共有',
     'Share as image': '画像として共有',
@@ -5330,9 +9410,14 @@ translationCatalogs = <String, Map<String, String>>{
     'Show translated comments when opening a thread.':
         'スレッドを開いたときに翻訳されたコメントを表示します。',
     'Show translation': '翻訳を表示',
+    'Shrunk comment JSON before storing it in local DB':
+        'コメントの JSON を小さくしてからローカルデータベースに保存するようにしました。',
     'Skip Buttons': '移動ボタン',
     'Skip over Collapsed Comments': '折りたたんだコメントをスキップ',
     'Small': '小',
+    'Small improvements.': '細かな改善を行いました。',
+    'Some refactoring.': 'コードの一部をリファクタリングしました。',
+    'Some small bugfixes.': '軽微な不具合を修正しました。',
     'Something went wrong...': '問題が発生しました…',
     'Something went wrong...{face}': '問題が発生しました…{face}',
     'Source code': 'ソースコード',
@@ -5350,9 +9435,13 @@ translationCatalogs = <String, Map<String, String>>{
     'Submit': '投稿',
     'Submit?': '投稿しますか？',
     'Submitted': '投稿済み',
+    'Support for predictive back gesture.': '予測型「戻る」ジェスチャーに対応しました。',
     'Swap leading and trailing panes': '先頭側と末尾側のパネルを入れ替え',
     'Swap slidable panes': 'スワイプパネルを入れ替え',
     'Swipe Gesture for Switching Tabs': 'スワイプでタブを切り替え',
+    'Swipe left on comment tile to view its parents without '
+            'scrolling all the way up.':
+        '上までスクロールしなくても、コメントタイルを左にスワイプして親コメントを確認できます。',
     'Swipe left to view all ancestor comments.': '左にスワイプするとすべての親コメントを表示できます。',
     'Swipe right on a comment and tap the dots icon to search '
             'for the poster within the thread or across HN':
@@ -5360,6 +9449,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Swipe right on story title to vote or share':
         '記事のタイトルを右にスワイプすると投票や共有ができます',
     'Swipe right to reply, vote, and more.': '右にスワイプすると返信や投票などができます。',
+    'Switched from `ListView` to `ListView.builder` for '
+            'displaying comments in story screen.':
+        '記事画面のコメント表示を `ListView` から `ListView.builder` に変更しました。',
     'Sync completed.': '同期が完了しました。',
     'Sync from Hacker News': 'Hacker News から同期',
     'System': 'システムに合わせる',
@@ -5369,6 +9461,7 @@ translationCatalogs = <String, Map<String, String>>{
             'later.':
         'T_T URL を解析できませんでした。後でもう一度お試しください。',
     'Tab Settings': 'タブ設定',
+    'Tab customization settings': 'タブのカスタマイズ設定を追加しました。',
     'Tab order': 'タブの順序',
     'Take a quick tour to see what Hacki can do?': '簡単なツアーで Hacki の機能を見てみませんか？',
     'Tap Anywhere to Collapse': 'どこでもタップして折りたたむ',
@@ -5391,6 +9484,9 @@ translationCatalogs = <String, Map<String, String>>{
         'タップすると前のルート階層のコメントに移動します。\n\n長押しするとスレッドの先頭に移動します。\n\n'
         'ドラッグしてボタンの位置を変更できます。',
     'Tap to adjust thread appearance in Settings.': 'タップして設定でスレッドの表示を調整できます。',
+    'Tapping on comment in notification or history screen will '
+            'now lead you directly to the comment.':
+        '通知や履歴画面でコメントをタップすると、そのコメントに直接移動します。',
     'Taro and a dog curled up asleep, back to back': '背中合わせに丸くなって眠るTaroと犬',
     'Taro and a dog napping together on a pet bed': 'ペット用ベッドで一緒にお昼寝するTaroと犬',
     'Taro asleep on a fluffy gray blanket': 'ふわふわのグレーの毛布の上で眠るTaro',
@@ -5409,11 +9505,13 @@ translationCatalogs = <String, Map<String, String>>{
     'Text preview on collapsed comment can be turned off in '
             'settings':
         '折りたたんだコメントの文字プレビューは設定で無効にできます',
+    'Text rendering improvements.': 'テキストの描画を改善しました。',
     'Text scale factor: {label}': '文字の拡大率：{label}',
     'The newest Ask HN (text) posts': 'Ask HN の新着投稿（テキスト）',
     'The newest Show HN posts': 'Show HN の新着投稿',
     'The newest submissions': '最新の投稿',
     'Theme': 'テーマ',
+    'Theming refactor': 'テーマ関連のコードをリファクタリングしました。',
     'This will not affect favorites saved in your Hacker News '
             'account.':
         'Hacker News アカウントに保存されたお気に入りには影響しません。',
@@ -5439,13 +9537,21 @@ translationCatalogs = <String, Map<String, String>>{
     'True Dark Mode': '完全なダークモード',
     'Turn on True Dark Mode in settings to use black background':
         '設定で完全なダークモードを有効にすると背景を黒にできます',
+    'UI improvements.': '画面表示を改善しました。',
+    'UX improvements.': '使いやすさを改善しました。',
     'Unblock': 'ブロックを解除',
     'Unblock this user?': 'このユーザーのブロックを解除しますか？',
+    'Under the Hood': '内部の改善',
     'Undo flags on stories and comments.': '記事やコメントの通報を取り消せます。',
     'Unfavorite': 'お気に入りから削除',
     'Unflag': '通報を取り消す',
     'Unpin': 'ピン留めを解除',
     'Updated Flutter to 3.50.4.': 'Flutter を 3.50.4 に更新しました。',
+    'Updated colors across onboarding and thread screens':
+        '初回利用時のガイドとスレッド画面の配色を更新しました。',
+    'Updated thread appearance with multi-color indent lines':
+        'スレッドのインデント線を色分けしました。',
+    'Upgraded to Flutter 3.41.4': 'Flutter 3.41.4 にアップグレードしました。',
     'Upvote': '高評価',
     'Upvoted': '高評価済み',
     'Url': 'URL',
@@ -5482,6 +9588,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Web View Bottom Sheet': 'Web ビューのボトムシート',
     'Web page not available.': 'Web ページを表示できません。',
     'Welcome to Hacki!': 'Hacki へようこそ！',
+    "What's Changed": '変更内容',
+    "What's New": '新機能',
     "What's beyond the universe?": '宇宙の向こうには何がある？',
     'What’s new in Hacki {version}': 'Hacki {version} の新機能',
     'When you find yourself too deep in a thread, you can '
@@ -5503,6 +9611,22 @@ translationCatalogs = <String, Map<String, String>>{
     'You are currently in offline mode. Exit to fetch latest '
             'stories.':
         '現在オフラインモードです。最新の記事を取得するには解除してください。',
+    'You can now be directed straight to reader mode when it '
+            'is available.':
+        '対応するページをリーダーモードで直接開けるようになりました。',
+    'You can now edit your comments.': '自分のコメントを編集できるようになりました。',
+    'You can now open and view comment thread in separate '
+            'screen.':
+        'コメントのスレッドを別の画面で開いて読めるようになりました。',
+    'You can now submit links to Hacker News using Hacki.':
+        'Hacki から Hacker News にリンクを投稿できるようになりました。',
+    'You can now swipe the comment tile to right to reply and '
+            'vote.':
+        'コメントタイルを右にスワイプして返信や投票ができます。',
+    'You can now tap on the top of comment tile to collapse '
+            'the comment.':
+        'コメントタイルの上部をタップしてコメントを折りたためます。',
+    'You can now view and participate in polls.': 'アンケートの閲覧と投票ができるようになりました。',
     'You can select text in the comment before tapping on '
             'Share button and the text will be highlighted in the '
             'resulting screenshot.':
@@ -5523,15 +9647,65 @@ translationCatalogs = <String, Map<String, String>>{
         '最近閲覧した 50 件の記事がここに表示されます。',
     'Your past comments and stories will show up here.':
         '過去に投稿したコメントや記事がここに表示されます。',
+    'access to Wikipedia and Wiktionary from text selection '
+            'toolbar.':
+        'テキスト選択時のツールバーからウィキペディアとウィクショナリーを開けるようになりました。',
+    'add `View root` button.': '`ルートを表示`ボタンを追加しました。',
+    "add ability to customize app's accent color.":
+        'アプリのアクセントカラーを変更できるようになりました。',
+    'add ability to customize text scale factor.': '文字の拡大率を調整できるようになりました。',
+    'add ability to import favorites using QR code.':
+        'QR コードでお気に入りをインポートできるようになりました。',
+    'add ability to launch URLs in Custom Tabs on Android.':
+        'Android のカスタムタブで URL を開けるようになりました。',
+    'add ability to mark stories as read once scrolling past.':
+        'スクロールで通過した記事を既読にできるようになりました。',
+    'add ability to remove favorites by swiping.': 'スワイプでお気に入りから削除できるようになりました。',
+    'add ability to render code snippets.': 'コードスニペットの表示に対応しました。',
+    'add ability to search in thread.': 'スレッド内を検索できるようになりました。',
+    'add ability to use Material 3 (experimental).':
+        'Material 3 を試せるようになりました（試験的機能）。',
+    'add ability to use pagination in home page.':
+        'ホーム画面でページを切り替えて閲覧できるようになりました。',
+    'add collapse/expand animation to comment tile.':
+        'コメントタイルの折りたたみと展開にアニメーションを追加しました。',
+    'add date range quick actions in search screen. (suggested '
+            'by @LazyGeniusMan)':
+        '検索画面に日付範囲をすばやく指定できる操作を追加しました（@LazyGeniusMan の提案）。',
+    'add favorite to action menu.': '操作メニューにお気に入りへの追加を用意しました。',
+    'add flutter as submodule': 'Flutter をサブモジュールとして追加しました。',
+    'add keyword filter.': 'キーワードフィルターを追加しました。',
+    'add link to privacy policy.': 'プライバシーポリシーへのリンクを追加しました。',
+    'add monochrome icons for Android 13. (suggested by '
+            '@bblacher)':
+        'Android 13 向けにモノクロアイコンを追加しました（@bblacher の提案）。',
+    'add sharing option.': '共有オプションを追加しました。',
+    'add timeout.': 'タイムアウトを追加しました。',
+    'allow exporting favorites to clipboard.':
+        'お気に入りをクリップボードにエクスポートできるようになりました。',
     'ask_hn': '質問',
+    'banner cleanup.': 'バナーを整理しました。',
     'blocked': 'ブロック済み',
+    'bugfixes.': '不具合を修正しました。',
+    'bump Flutter version and add `Noto Serif` font.':
+        'Flutter を更新し、`Noto Serif` フォントを追加しました。',
+    'bump Flutter version to 3.10.1': 'Flutter を 3.10.1 に更新しました。',
+    'bump Flutter version to 3.19.4': 'Flutter を 3.19.4 に更新しました。',
+    'bump flutter to 3.7.2': 'Flutter を 3.7.2 に更新しました。',
+    'bump flutter to 3.7.3': 'Flutter を 3.7.3 に更新しました。',
+    'bump flutter version.': 'Flutter のバージョンを更新しました。',
+    'bump versions.': '複数のバージョンを更新しました。',
+    'bumped version.': 'バージョンを更新しました。',
     'by OP': '投稿者のコメント',
     'by me': '自分のコメント',
+    'by {author} in {pullRequest}': '{author} による変更（{pullRequest}）',
     'by {author} {time}': '{author} が {time} に投稿',
+    'cleanup.': 'コードを整理しました。',
     'clear': 'クリア',
     'close': '閉じる',
     'comment': 'コメント',
     'date range': '日付の範囲',
+    'date time display customization.': '日付と時刻の表示を変更できるようになりました。',
     'dead': '無効',
     'deleted': '削除済み',
     'disable {preference}': '「{preference}」を無効にする',
@@ -5554,6 +9728,40 @@ translationCatalogs = <String, Map<String, String>>{
     'exact match': '完全一致',
     'expand': '展開',
     'experimental.': '試験的な機能です。',
+    'fetch comments from HN web more gracefully while on wifi.':
+        'Wi-Fi 接続時に HN の Web ページからコメントを取得する処理を改善しました。',
+    'fix RegExp.': 'RegExp を修正しました。',
+    'fix auth for user with no activity.': '活動履歴のないユーザーの認証に関する問題を修正しました。',
+    'fix broken lazy loading.': '遅延読み込みが機能しない問題を修正しました。',
+    'fix capitalization.': '大文字と小文字の表記を修正しました。',
+    'fix ci.': 'CI を修正しました。',
+    'fix comment text parsing.': 'コメント本文の解析を修正しました。',
+    'fix comment tile and bottom navigation bar.':
+        'コメントタイルと下部ナビゲーションバーを修正しました。',
+    'fix comments repo.': 'コメントのリポジトリを修正しました。',
+    'fix crashing on iOS.': 'iOS でアプリがクラッシュする問題を修正しました。',
+    'fix err msg.': 'エラーメッセージを修正しました。',
+    'fix expand animation.': '展開時のアニメーションを修正しました。',
+    'fix link button.': 'リンクボタンを修正しました。',
+    'fix manual pagination button.': '手動でページを切り替えるボタンを修正しました。',
+    'fix new comment indicator.': '新しいコメントの目印を修正しました。',
+    'fix offline mode.': 'オフラインモードを修正しました。',
+    'fix onboarding flow.': '初回利用時のガイドの流れを修正しました。',
+    'fix push notification.': 'プッシュ通知を修正しました。',
+    'fix regex for getting item id.': '項目 ID を取得する正規表現を修正しました。',
+    'fix reply box in full screen.': '全画面表示時の返信欄を修正しました。',
+    'fix status bar for android.': 'Android のステータスバーを修正しました。',
+    'fix story tile description fallback.': '記事タイルの説明がない場合の代替表示を修正しました。',
+    'fix text scaling.': '文字の拡大縮小を修正しました。',
+    'fix the bug where draft is deleted without confirmation.':
+        '確認なしに下書きが削除される問題を修正しました。',
+    'fix time machine.': 'タイムマシンを修正しました。',
+    'fix url parsing.': 'URL の解析を修正しました。',
+    'fixed inconsistent color on status bar.': 'ステータスバーの色のばらつきを修正しました。',
+    'fixed occasional over scrolling after collapsing a '
+            'comment.':
+        'コメントを折りたたむとスクロールしすぎることがある問題を修正しました。',
+    'font customization.': 'フォントを変更できるようになりました。',
     'from {date}': '{date} 以降',
     'from {start} to {end}': '{start} から {end} まで',
     'front_page': '人気',
@@ -5564,20 +9772,34 @@ translationCatalogs = <String, Map<String, String>>{
     'iOS': 'iOS',
     'if disabled, tap on the top of comment tile to collapse.':
         '無効にすると、コメントタイルの上部をタップした場合にのみ折りたたみます。',
+    'improve date range picker in search screen. (suggested by '
+            '@LazyGeniusMan)':
+        '検索画面で日付の範囲を選びやすくしました（@LazyGeniusMan の提案）。',
+    'improve onboarding experience.': '初回利用時のガイドを改善しました。',
+    'improve search experience.': '検索を使いやすくしました。',
+    'improve shortcut buttons.': 'ショートカットボタンを改善しました。',
+    'improvements on HN and in-thread search UX.': 'HN 検索とスレッド内検索を使いやすくしました。',
     'just now': 'たった今',
     'keep the back and forward buttons together with the skip '
             'buttons. If disabled, they can be dragged around on their '
             'own.':
         '戻る・進むボタンを移動ボタンとまとめて表示します。無効にすると別々にドラッグできます。',
     'loading failed.': '読み込みに失敗しました。',
+    'make slide panel less sensitive to gestures while thread '
+            'is being scrolled.':
+        'スレッドのスクロール中にスライドパネルが誤って反応しにくくなりました。',
+    'minor UI fixes and improvements.': '画面表示の細かな修正と改善を行いました。',
     'more space for more text on rich story tile.':
         'リッチな記事タイルでより多くの文字を表示できるようにします。',
+    'navigation shorts.': 'ナビゲーションのショートカットを追加しました。',
     'new': '新着',
+    'new font.': 'フォントを追加しました。',
     'newest first': '新しい順',
     'no comment yet': 'コメントはまだありません',
     'no comment yet.': 'コメントはまだありません。',
     'no preview text for collapsed comments.': '折りたたんだコメントのプレビュー文字を表示しません。',
     'num_cmt': 'コメント数',
+    'option to disable auto-scroll.': '自動スクロールを無効にできるようになりました。',
     'or': 'または',
     'past day': '過去 1 日',
     'past month': '過去 1 か月',
@@ -5591,8 +9813,14 @@ translationCatalogs = <String, Map<String, String>>{
     'preserve collapse state of comments upon leaving a thread.':
         'スレッドを離れてもコメントの折りたたみ状態を保持します。',
     'quote': '引用',
+    'quotes and emphasis rendering.': '引用と強調の書式に対応しました。',
     'real dark.': '背景を真っ黒にします。',
+    'remove extra bottom padding of modal sheet on Android.':
+        'Android のモーダルシート下部の余分な余白を削除しました。',
     'reset': 'リセット',
+    'response indicator.': '応答インジケーターを追加しました。',
+    'revert removal of dark mode with gray background.':
+        'グレーの背景のダークモードを復活させました。',
     'scrolling past': 'スクロールで通過',
     'scrolling past or tapping': 'スクロールで通過またはタップ',
     'send': '送信',
@@ -5616,6 +9844,9 @@ translationCatalogs = <String, Map<String, String>>{
     'show_hn': '紹介',
     'skip over collapsed comments during navigation.':
         '移動時に折りたたまれたコメントをスキップします。',
+    'slightly optimize homepage performance.': 'ホーム画面のパフォーマンスを少し改善しました。',
+    'small UI changes to search screen.': '検索画面の表示を微調整しました。',
+    'small UI fixes.': '画面表示の軽微な不具合を修正しました。',
     'so you can get stuff done.': 'ほかのことをする時間も大切に。',
     'story': '記事',
     'swipe gesture only': 'スワイプ操作のみ',
@@ -5624,9 +9855,21 @@ translationCatalogs = <String, Map<String, String>>{
         '記事タイルを左にスワイプするかゴミ箱アイコンをタップしたとき、グレー表示ではなく記事を非表示にします。',
     'system default': 'システムの既定値',
     'tapping': 'タップ',
+    'tiny fix.': '細かな修正を行いました。',
+    'update Fastfile.': 'Fastfile を更新しました。',
+    'update GitHub action.': 'GitHub Action を更新しました。',
+    'update bottom sheet.': 'ボトムシートを更新しました。',
+    'update comment tile.': 'コメントタイルを更新しました。',
+    'update commit_check.yml': 'commit_check.yml を更新しました。',
+    'update fontsize.': '文字サイズを調整しました。',
+    'update publish_ios.yml': 'publish_ios.yml を更新しました。',
+    'update story tile.': '記事タイルを更新しました。',
+    'update tap target of story tile.': '記事タイルのタップ領域を調整しました。',
     'use Custom tabs for URLs. If disabled, default browser is '
             'used instead.':
         'URL をカスタムタブで開きます。無効にすると既定のブラウザを使用します。',
+    'use version number from `pubspec.yaml`':
+        '`pubspec.yaml` のバージョン番号を使うようにしました。',
     'wallpaper colors.': '壁紙の色を使用します。',
     '{count, plural, =1{1 new comment fetched.} other{{count} '
             'new comments fetched.}}':
@@ -5707,30 +9950,128 @@ translationCatalogs = <String, Map<String, String>>{
     'ACTIVE': '활발한 토론',
     'API': 'API',
     'ASK': '질문',
+    'Ability to drag thread navigation buttons to place them '
+            'anywhere on the screen':
+        '스레드 탐색 버튼을 화면 어디로든 드래그해 배치할 수 있습니다.',
+    'Ability to mark stories as read from home page.':
+        '홈 화면에서 게시글을 읽음으로 표시할 수 있습니다.',
+    'Ability to restore default settings (excluding accent '
+            'color and light/dark mode settings)':
+        '강조 색상과 라이트·다크 모드를 제외한 설정을 기본값으로 복원할 수 있습니다.',
+    'Ability to share pins': '고정 목록을 공유할 수 있습니다.',
+    'Ability to show url in story tile.': '게시글 타일에 URL을 표시할 수 있습니다.',
+    'Ability to swipe to vote or open the Time Machine sheet':
+        '스와이프로 투표하거나 타임머신 시트를 열 수 있습니다.',
+    'Ability to sync favorites from your Hacker News account.':
+        'Hacker News 계정에서 즐겨찾기를 동기화할 수 있습니다.',
     'Abort downloading?': '다운로드를 중단할까요?',
     'Abort editing?': '편집을 취소할까요?',
     'About': '정보',
     'About {username}': '{username} 님 정보',
     'About {username}. {about}': '{username} 님 정보. {about}',
     'Accent Color': '강조 색상',
+    'Access to action menu from home screen.': '홈 화면에서 동작 메뉴를 열 수 있습니다.',
     'Add domain': '도메인 추가',
     'Add it to your favorites.': '즐겨찾기에 추가합니다.',
     'Add keyword': '키워드 추가',
+    'Add local push notification for iOS.': 'iOS에 로컬 알림을 추가했습니다.',
+    'Add tests.': '테스트를 추가했습니다.',
     'Add the new Stories on Hacker News widget and resize it '
             'to show one, three, six or ten stories.':
         '새로운 ‘Stories on Hacker News’ 위젯을 추가하고 크기를 조절해 게시글을 한 개, 세 '
         '개, 여섯 개 또는 열 개씩 표시하세요.',
     'Add to favorites': '즐겨찾기에 추가',
     'Added': '새 기능',
+    'Added "Search Hacker News" shortcut to the context menu':
+        '상황에 맞는 메뉴에 ‘Hacker News 검색’ 바로가기를 추가했습니다.',
+    'Added GitHub Action for building Android APKs':
+        'Android APK 빌드용 GitHub Actions 워크플로를 추가했습니다.',
+    'Added Material You dynamic colors on Android (contributed '
+            'by @eames-palmer)':
+        'Android에서 Material You 동적 색상을 지원합니다. (@eames-palmer 님 기여)',
+    'Added `View in Browser` button to swipe right menu':
+        '오른쪽 스와이프 메뉴에 `브라우저에서 보기` 버튼을 추가했습니다.',
+    'Added a button on the thread screen for quick access to '
+            'settings screen':
+        '스레드 화면에 설정을 바로 여는 버튼을 추가했습니다.',
+    'Added a selector on settings page to select the data '
+            'source for stories.':
+        '설정에서 게시글 데이터 소스를 선택할 수 있습니다.',
+    'Added ability for split view to be expanded to full '
+            'screen.':
+        '분할 보기를 전체 화면으로 확장할 수 있습니다.',
+    'Added ability to launch Hacki using Hacker News links '
+            '(Android only).':
+        'Hacker News 링크로 Hacki를 실행할 수 있습니다. (Android 전용)',
+    'Added ability to launch from system share sheet.':
+        '시스템 공유 메뉴에서 앱을 실행할 수 있습니다.',
+    'Added ability to open HTTP links (Android only) (Thanks '
+            'to @Efreak).':
+        'HTTP 링크를 열 수 있습니다. (Android 전용, @Efreak 님 감사합니다.)',
+    'Added an option in settings to display index on story '
+            'tile.':
+        '설정에서 게시글 타일에 번호를 표시할 수 있습니다.',
+    'Added an option in settings to hide story instead of '
+            'marking it gray.':
+        '설정에서 읽은 게시글을 회색으로 표시하는 대신 숨길 수 있습니다.',
+    'Added an option to disable text scaling on share screen.':
+        '공유 화면에서 텍스트 크기 조절을 끌 수 있습니다.',
+    'Added an option to save image on share screen.':
+        '공유 화면에서 이미지를 저장할 수 있습니다.',
+    'Added capitalization to text fields.': '텍스트 입력란에 자동 대문자 변환을 적용했습니다.',
+    'Added clear data button.': '데이터 삭제 버튼을 추가했습니다.',
+    'Added custom filters for searching.': '맞춤 검색 필터를 추가했습니다.',
+    'Added font size setting to comments screen.': '댓글 화면에 글자 크기 설정을 추가했습니다.',
+    'Added import from files options for favorites import.':
+        '파일에서 즐겨찾기를 가져올 수 있습니다.',
+    'Added last download date on settings screen.':
+        '설정 화면에 마지막 다운로드 날짜를 추가했습니다.',
+    'Added metadata of user to bottom menu.': '하단 메뉴에 사용자 메타데이터를 추가했습니다.',
+    'Added metadata to story tile. (as suggested in #28)':
+        '게시글 타일에 메타데이터를 추가했습니다. (#28의 제안)',
+    'Added more usage tips': '사용 팁을 더 추가했습니다.',
+    'Added offline mode.': '오프라인 모드를 추가했습니다.',
+    'Added onboarding flow.': '처음 사용하는 분들을 위한 안내를 추가했습니다.',
+    'Added option to disable floating buttons on the thread '
+            'screen':
+        '스레드 화면에서 플로팅 버튼을 끄는 옵션을 추가했습니다.',
+    'Added option to filter for new comments in thread search':
+        '스레드 내 검색에서 새 댓글만 표시하는 필터를 추가했습니다.',
+    'Added points and number of comments filters to search '
+            'screen':
+        '검색 화면에 점수와 댓글 수 필터를 추가했습니다.',
+    'Added preview image alignment setting': '미리 보기 이미지 정렬 설정을 추가했습니다.',
+    'Added separate screens for favorite stories and comments.':
+        '즐겨찾기한 게시글과 댓글을 별도 화면에서 볼 수 있습니다.',
+    'Added share button.': '공유 버튼을 추가했습니다.',
+    'Added support for Siri suggestions (iOS only).':
+        'Siri 제안을 지원합니다. (iOS 전용)',
+    'Added support for tablet.': '태블릿을 지원합니다.',
+    'Added tap anywhere to collapse.': '어디든 탭하여 댓글을 접을 수 있습니다.',
+    'Added the ability to tap a comment in Time Machine to '
+            'jump directly to it in the thread':
+        '타임머신에서 댓글을 탭하면 스레드의 해당 댓글로 바로 이동합니다.',
+    'Added the ability to tap a story tile’s favicon to open '
+            'its URL':
+        '게시글 타일의 파비콘을 탭하면 해당 URL을 열 수 있습니다.',
     'Added to Pins.': '고정 목록에 추가했습니다.',
     'Added to favorites.': '즐겨찾기에 추가했습니다.',
+    'Adjust dismissal thresholds for search and ancestor '
+            'comment sheets':
+        '검색 시트와 상위 댓글 시트를 닫는 데 필요한 스와이프 거리를 조정했습니다.',
     'All': '모두',
     'All favorites have been removed.': '즐겨찾기를 모두 삭제했습니다.',
+    'Allowed favorites and pins to be synced across devices. '
+            '(iOS only)':
+        '기기 간에 즐겨찾기와 고정 목록을 동기화할 수 있습니다. (iOS 전용)',
+    'Allowed users to sort comments in story screen.':
+        '게시글 화면에서 댓글을 정렬할 수 있습니다.',
     'Ancestors:': '상위 항목:',
     'Android': 'Android',
     'Ask HN (text) posts with at least a few points':
         '최소 몇 포인트를 얻은 Ask HN 게시글(텍스트)',
     'At level {level}.': '{level}단계 댓글입니다.',
+    'Auto scroll improvements.': '자동 스크롤을 개선했습니다.',
     'Available tabs': '사용 가능한 탭',
     'BEST': '최고',
     'BEST COMMENTS': '인기 댓글',
@@ -5738,6 +10079,15 @@ translationCatalogs = <String, Map<String, String>>{
     'Back to previous position': '이전 위치로 돌아가기',
     'Block': '차단',
     'Block this user?': '이 사용자를 차단할까요?',
+    'Bug fixes.': '버그를 수정했습니다.',
+    'Bugfixes.': '버그를 수정했습니다.',
+    'Bump Flutter to 3.22.2.': 'Flutter를 3.22.2로 업데이트했습니다.',
+    'Bump Flutter version to 3.47.7': 'Flutter를 3.47.7로 업데이트했습니다.',
+    'Bump Flutter version to 3.7.1.': 'Flutter를 3.7.1로 업데이트했습니다.',
+    'Bump flutter version to 3.22.3.': 'Flutter를 3.22.3으로 업데이트했습니다.',
+    'Bumped Flutter version to 3.24.3.': 'Flutter를 3.24.3으로 업데이트했습니다.',
+    'Bumped Flutter version to 3.3.2.': 'Flutter를 3.3.2로 업데이트했습니다.',
+    'Bumped JVM and Java versions for Android': 'Android용 JVM과 Java 버전을 올렸습니다.',
     'CLASSIC': '클래식',
     'Cache cleared!': '캐시를 지웠습니다!',
     'Cancel': '취소',
@@ -5746,6 +10096,11 @@ translationCatalogs = <String, Map<String, String>>{
     'Cat resting on a brown bag': '갈색 가방 위에서 쉬는 고양이',
     'Cat sitting on a yellow bag in a cubby': '수납장 안의 노란 가방 위에 앉아 있는 고양이',
     'Changed': '변경 사항',
+    'Changed caching strategy for comments so that rate limit '
+            'error happens less often':
+        '요청 횟수 제한 오류를 줄이기 위해 댓글 캐시 방식을 변경했습니다.',
+    'Changed reply fetching interval from 1 min to 5 mins.':
+        '답글 확인 주기를 1분에서 5분으로 변경했습니다.',
     'Changelog': '변경 기록',
     'Choose from 10 app languages. On Android and iOS 18 or '
             'later, translate English comments on your device '
@@ -5795,6 +10150,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Could not read file.': '파일을 읽을 수 없습니다.',
     'Current front page submissions': '현재 첫 페이지에 올라온 글',
     'Current tabs': '현재 탭',
+    'Customization of tab bar.': '탭 표시줄을 원하는 대로 설정할 수 있습니다.',
     'Customize item actions': '항목 동작 맞춤 설정',
     'Customize swipe actions and swap the left and right '
             'sides. Preview, hide or reorder menu actions.':
@@ -5812,14 +10168,31 @@ translationCatalogs = <String, Map<String, String>>{
     'Default settings restored.': '기본 설정을 복원했습니다.',
     'Default tab bar': '기본 탭 표시줄',
     'Default text scale factor': '기본 텍스트 배율',
+    'Delayed collapse cache initialization for smoother startup':
+        '앱이 더 부드럽게 시작되도록 접기 상태 캐시 초기화를 늦췄습니다.',
     'Dev Mode': '개발자 모드',
     'Dev mode disabled.': '개발자 모드가 꺼졌습니다.',
     'Developer': '개발자',
+    'Disabled `barrierDismissible` for download completion '
+            'dialog':
+        '다운로드 완료 대화상자에서 `barrierDismissible`을 껐습니다.',
+    'Disabled auto focus on in-thread search field if user '
+            'entered from completion snack bar.':
+        '읽기 완료 알림에서 스레드 내 검색을 열 때 입력란에 자동으로 초점이 가지 않도록 했습니다.',
+    'Disabled collapse state caching for comment threads. '
+            '(Need to think through this more, right now only story '
+            'threads will have their comments collapse state cached)':
+        '댓글 스레드에서는 접기 상태를 캐시에 저장하지 않습니다. (조금 더 고민해 보겠습니다. 당분간 게시글 '
+        '스레드에서만 댓글 접기 상태를 저장합니다.)',
+    'Disabled last visit reminder when there is no internet '
+            'connection':
+        '인터넷에 연결되어 있지 않으면 마지막 방문 알림을 표시하지 않습니다.',
     'Disabling `Mark Read Stories` in settings will clear your '
             'existing read history':
         '설정에서 `읽은 게시글 표시`를 끄면 기존 읽기 기록이 지워집니다',
     'Dismiss': '닫기',
     'Divider': '구분선',
+    'Divider between story tiles.': '게시글 타일 사이에 구분선을 추가했습니다.',
     'Do you want to block {author} and hide comments posted by '
             'this user?':
         '{author} 님을 차단하고 이 사용자의 댓글을 숨길까요?',
@@ -5841,6 +10214,9 @@ translationCatalogs = <String, Map<String, String>>{
         '게시글 다운로드 중 ({downloaded}/{total})',
     'Downvote': '비추천',
     'Downvoted': '비추천함',
+    'Draft will be cached and restored when the app is '
+            'relaunched. (temporary solution/walk-around for #53 )':
+        '초안을 임시 저장하고 앱을 다시 실행할 때 복원합니다. (#53의 임시 해결책)',
     'Drag tabs across the divider to keep 1 to 5 tabs.':
         '구분선 너머로 탭을 드래그해 1~5개의 탭을 선택하세요.',
     'Dynamic Colors': '동적 색상',
@@ -5866,7 +10242,10 @@ translationCatalogs = <String, Map<String, String>>{
         '로그인하여 확인해 보세요. CAPTCHA 인증이 더 이상 필요하지 않게 되면 나중에 여기에서 다시 '
         '로그인할 수 있습니다.',
     'Failed to save image.': '이미지를 저장하지 못했습니다.',
+    'Fallback for web fetching failure':
+        '웹에서 데이터를 불러오지 못할 때 사용할 대체 경로를 추가했습니다.',
     'Fav a Story': '게시글 즐겨찾기',
+    'Favicon in story tile.': '게시글 타일에 파비콘을 표시합니다.',
     'Favorite': '즐겨찾기',
     'Favorites imported successfully.': '즐겨찾기를 가져왔습니다.',
     'Feature Request': '기능 요청',
@@ -5876,12 +10255,146 @@ translationCatalogs = <String, Map<String, String>>{
     'Filter Keywords': '키워드 필터',
     'Filter stories by domain, including subdomains.':
         '하위 도메인을 포함해 도메인별로 게시글을 필터링하세요.',
+    'Fix comment tile.': '댓글 타일을 수정했습니다.',
+    'Fix download progress bar.': '다운로드 진행 표시줄을 수정했습니다.',
+    'Fix splash screen.': '앱 시작 화면을 수정했습니다.',
     'Fixed': '수정 사항',
+    'Fixed QR code favorites export': '즐겨찾기를 QR 코드로 내보내는 기능을 수정했습니다.',
+    'Fixed an issue in comment cache which caused missing '
+            'comments in sub-thread screen.':
+        '댓글 캐시 오류로 하위 스레드 화면에서 일부 댓글이 누락되던 문제를 해결했습니다.',
+    'Fixed auto-scroll on search target tap':
+        '검색 결과를 탭할 때 자동 스크롤이 제대로 작동하도록 수정했습니다.',
+    "Fixed bug that collapsed comment still visible when it's "
+            'parent is collapsed. (#32)':
+        '상위 댓글을 접어도 이미 접어 둔 하위 댓글이 계속 보이던 문제를 해결했습니다. (#32)',
+    "Fixed bug that opening link doesn't work when the link "
+            'ends with a parenthesis (#33)':
+        '괄호로 끝나는 링크가 열리지 않던 문제를 해결했습니다. (#33)',
+    'Fixed collapsed comment tile when comment is flagged or '
+            'deleted':
+        '댓글을 신고하거나 삭제했을 때 접힌 댓글 타일이 잘못 표시되던 문제를 해결했습니다.',
+    'Fixed comment list view auto-scroll behavior': '댓글 목록의 자동 스크롤 동작을 수정했습니다.',
+    'Fixed comment order update while loading is in progress':
+        '로딩 중에 댓글 정렬 순서를 변경할 때 발생하던 오류를 수정했습니다.',
+    'Fixed comment parser.': '댓글 파서를 수정했습니다.',
+    'Fixed comment seeking animation for in-thread search':
+        '스레드 내 검색에서 댓글로 이동하는 애니메이션을 수정했습니다.',
+    'Fixed comment text parsing': '댓글 텍스트 분석 오류를 수정했습니다.',
+    'Fixed comment tile on share screen.': '공유 화면의 댓글 타일을 수정했습니다.',
+    'Fixed comments being incorrectly marked as collapsed or '
+            'hidden':
+        '댓글이 잘못 접히거나 숨겨지던 문제를 해결했습니다.',
+    'Fixed comments cubit.': '댓글 Cubit을 수정했습니다.',
+    'Fixed comments not being uncollapsed on refresh.':
+        '새로고침할 때 접힌 댓글이 펼쳐지지 않던 문제를 해결했습니다.',
+    'Fixed conflicting gestures.': '제스처 간 충돌을 해결했습니다.',
+    'Fixed deep links, including iOS cold start and back '
+            'navigation (contributed by @eames-palmer)':
+        'iOS에서 앱이 종료된 상태로 링크를 열거나 뒤로 이동할 때 발생하던 문제를 포함해 딥 링크 오류를 '
+        '수정했습니다. (@eames-palmer 님 기여)',
+    'Fixed deleted and dead comments being uncollapsible.':
+        '삭제되거나 비활성화된 댓글을 접을 수 없던 문제를 해결했습니다.',
+    'Fixed download progress indicator blocking active snack '
+            'bars':
+        '다운로드 진행 표시가 화면에 떠 있는 알림을 가리던 문제를 해결했습니다.',
+    'Fixed download progress indicator.': '다운로드 진행 표시를 수정했습니다.',
+    'Fixed duplicate search request due to incorrect equality '
+            'check':
+        '잘못된 동등성 비교로 검색 요청이 중복되던 문제를 해결했습니다.',
+    'Fixed error reporting in the HN web repository':
+        'HN 웹 저장소의 오류 보고 기능을 수정했습니다.',
+    'Fixed exit button color on offline banner': '오프라인 배너의 종료 버튼 색상을 수정했습니다.',
+    'Fixed favorites sync.': '즐겨찾기 동기화 문제를 해결했습니다.',
+    'Fixed feature discovery on thread screen': '스레드 화면의 기능 안내를 수정했습니다.',
     'Fixed freezes and scrolling issues after posting a reply, '
             'duplicate navigation history entries and home tab '
             'reordering.':
         '답글을 게시한 후 앱이 멈추거나 스크롤이 제대로 되지 않는 문제, 탐색 기록이 중복되는 문제, 홈 탭의 '
         '순서를 변경할 때 발생하는 문제를 수정했습니다.',
+    'Fixed highlighted text being dropped in comments':
+        '댓글에서 강조된 텍스트가 누락되던 문제를 해결했습니다.',
+    'Fixed in-thread search result navigation': '스레드 내 검색 결과 간 이동을 수정했습니다.',
+    'Fixed in-thread search text reset button': '스레드 내 검색어 초기화 버튼을 수정했습니다.',
+    'Fixed inconsistent background color of modal sheets':
+        '모달 시트의 배경색이 일정하지 않던 문제를 해결했습니다.',
+    'Fixed inconsistent color on tips': '사용 팁의 색상이 일정하지 않던 문제를 해결했습니다.',
+    'Fixed inconsistent font size.': '글자 크기가 일정하지 않던 문제를 해결했습니다.',
+    'Fixed incorrect meta data about stories in comment tiles.':
+        '댓글 타일에 잘못된 게시글 메타데이터가 표시되던 문제를 해결했습니다.',
+    'Fixed infinite loading during login flow. (#58)':
+        '로그인 중 로딩이 끝나지 않던 문제를 해결했습니다. (#58)',
+    'Fixed irresponsive search field when query is empty':
+        '검색어가 비어 있을 때 검색창이 반응하지 않던 문제를 해결했습니다.',
+    'Fixed janky auto-scroll animation on the thread screen':
+        '스레드 화면에서 자동 스크롤 애니메이션이 끊기던 문제를 해결했습니다.',
+    'Fixed janky indent line collapse animation':
+        '들여쓰기 안내선이 접힐 때 애니메이션이 끊기던 문제를 해결했습니다.',
+    'Fixed jerky animation of skip buttons': '댓글 이동 버튼의 애니메이션이 끊기던 문제를 해결했습니다.',
+    'Fixed labels.': '라벨을 수정했습니다.',
+    'Fixed login snack bar not being dismissed automatically':
+        '로그인 알림이 자동으로 사라지지 않던 문제를 해결했습니다.',
+    'Fixed lost collapse state on sub-thread screen.':
+        '하위 스레드 화면에서 댓글 접기 상태가 사라지던 문제를 해결했습니다.',
+    'Fixed lost collapse state when user quits the app on '
+            'thread screen':
+        '스레드 화면에서 앱을 종료하면 댓글 접기 상태가 사라지던 문제를 해결했습니다.',
+    'Fixed missing indent line on thread screen when entered '
+            'from submission or favorites screen':
+        '내가 올린 글이나 즐겨찾기 화면에서 스레드를 열 때 들여쓰기 안내선이 보이지 않던 문제를 해결했습니다.',
+    'Fixed navigation bar background color on Android. '
+            '(Suggested by @wnhrt , thanks!)':
+        'Android 탐색 메뉴의 배경색을 수정했습니다. (제안해 주신 @wnhrt 님 감사합니다!)',
+    'Fixed new comments being erased after comments order '
+            'change':
+        '댓글 순서를 바꾸면 새 댓글이 사라지던 문제를 해결했습니다.',
+    'Fixed new replies notifications': '새 답글 알림을 수정했습니다.',
+    'Fixed new state being wrongly erased when changing '
+            'comments order.':
+        '댓글 순서를 바꾸면 새 댓글 표시가 잘못 지워지던 문제를 해결했습니다.',
+    'Fixed occasional stale or missing comments after refresh '
+            'on thread screen':
+        '스레드를 새로고침해도 가끔 이전 댓글이 표시되거나 일부 댓글이 누락되던 문제를 해결했습니다.',
+    'Fixed parsing of embedded URLs in comments':
+        '댓글에 포함된 URL을 분석할 때 발생하던 오류를 수정했습니다.',
+    'Fixed poll not being refreshed after pulling down to '
+            'refresh.':
+        '아래로 당겨 새로고침해도 설문이 갱신되지 않던 문제를 해결했습니다.',
+    'Fixed quote button missing on the reply sheet':
+        '답글 작성 시트에 인용 버튼이 보이지 않던 문제를 해결했습니다.',
+    "Fixed reply box's behavior.": '답글 입력창의 동작을 수정했습니다.',
+    'Fixed scrolling physics of thread screen on iOS':
+        'iOS에서 스레드 화면의 스크롤 동작을 수정했습니다.',
+    'Fixed search screen overflow': '검색 화면의 내용이 화면 밖으로 넘치던 문제를 해결했습니다.',
+    'Fixed stack view overflowing on thread screen':
+        '스레드 화면에서 스택 뷰가 영역 밖으로 넘치던 문제를 해결했습니다.',
+    'Fixed story tile UI for hidden stories': '숨긴 게시글의 타일 UI를 수정했습니다.',
+    'Fixed tablet mode.': '태블릿 모드를 수정했습니다.',
+    'Fixed tap on status bar to scroll to top':
+        '상태 표시줄을 탭해 맨 위로 이동하는 기능을 수정했습니다.',
+    "Fixed the bug that pinned stories won't open comment "
+            'section directly.':
+        '고정된 게시글을 열 때 댓글 영역으로 바로 이동하지 않던 문제를 해결했습니다.',
+    "Fixed the bug that refreshing story screen won't properly "
+            'refresh the poll.':
+        '게시글 화면을 새로고침해도 설문이 제대로 갱신되지 않던 문제를 해결했습니다.',
+    'Fixed the bug where reply box cannot be expanded in '
+            'editing mode.':
+        '수정 모드에서 답글 입력창을 펼칠 수 없던 문제를 해결했습니다.',
+    'Fixed the issue where certain scroll views ignored the '
+            'status bar tap gesture for scrolling to top on iOS':
+        'iOS에서 일부 화면의 상태 표시줄을 탭해도 맨 위로 이동하지 않던 문제를 해결했습니다.',
+    'Fixed the issue where home page content keeps getting '
+            'refreshed every time the orientation changes.':
+        '화면 방향이 바뀔 때마다 홈 화면이 새로고침되던 문제를 해결했습니다.',
+    'Fixed time machine cubit.': '타임머신 Cubit을 수정했습니다.',
+    'Fixed time machine dialog.': '타임머신 대화상자를 수정했습니다.',
+    'Fixed unexpected sound when opening certain stories':
+        '일부 게시글을 열 때 갑자기 소리가 나던 문제를 해결했습니다.',
+    'Fixed unresponsive ancestor comments sheet':
+        '상위 댓글 시트가 반응하지 않던 문제를 해결했습니다.',
+    'Fixed web parser.': '웹 파서를 수정했습니다.',
+    'Fixes': '오류 수정',
     'Flag': '신고',
     'Flag this comment posted by {author}?': '{author} 님이 작성한 이 댓글을 신고할까요?',
     'Flag this comment?': '이 댓글을 신고할까요?',
@@ -5895,10 +10408,13 @@ translationCatalogs = <String, Map<String, String>>{
     'Front page submissions for a given day (e.g. 2016-06-20)':
         '특정 날짜(예: 2016-06-20)의 첫 페이지 게시글',
     'Frontpage as voted by ancient accounts': '오래전부터 활동한 회원들의 투표로 선정된 첫 페이지',
+    'Full Changelog': '전체 변경 기록',
     'Go to Settings': '설정으로 이동',
     'Go to parent': '상위 댓글로 이동',
     'Go to root': '최상위로 이동',
     'Go to settings': '설정으로 이동',
+    'Graceful handling of rate limit errors from HN':
+        'HN의 요청 횟수 제한 오류를 더 안정적으로 처리합니다.',
     'Gray Out Read Stories': '읽은 게시글 회색 처리',
     'HIGHLIGHTS': '주목할 댓글',
     'HIRING': '채용',
@@ -5911,6 +10427,7 @@ translationCatalogs = <String, Map<String, String>>{
         '사용합니다.',
     'Hacker News Guidelines': 'Hacker News 가이드라인',
     'Hacker News Theme': 'Hacker News 테마',
+    'Hacker News theme.': 'Hacker News 테마를 추가했습니다.',
     'Hacki is completely free and open source. Your feedback '
             'keeps me motivated to make it even better.':
         'Hacki는 완전 무료 오픈 소스 앱입니다. 여러분의 의견은 더 나은 앱을 만드는 데 큰 힘이 됩니다.',
@@ -5931,6 +10448,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Highest-voted recent comments': '최근 가장 많은 추천을 받은 댓글',
     'Highest-voted recent links': '최근 가장 많은 추천을 받은 링크',
     'Highlight New Comments': '새 댓글 강조',
+    'Highlighted target comment after tapping it from search '
+            'results':
+        '검색 결과를 탭하면 해당 댓글을 강조 표시합니다.',
     'History': '기록',
     'Home Screen widgets match Hacki’s theme and show up to '
             'three stories in a medium widget or six in a large one.':
@@ -5944,14 +10464,71 @@ translationCatalogs = <String, Map<String, String>>{
     'Host': '호스트',
     'How many stories do you want to download?': '게시글을 몇 개 다운로드할까요?',
     'How would you rate Hacki so far?': '지금까지 Hacki를 사용해 보니 어떠셨나요?',
+    'Huge performance boost!': '성능이 크게 향상되었습니다!',
     'I agree to ': '다음 약관에 동의합니다: ',
     'Ids of favorites have been copied to clipboard.':
         '즐겨찾기 항목의 ID를 클립보드에 복사했습니다.',
     'Image Alignment': '이미지 정렬',
     'Image saved.': '이미지를 저장했습니다.',
     'Import Favorites': '즐겨찾기 가져오기',
+    'Improve loading mechanism.': '로딩 방식을 개선했습니다.',
+    'Improved': '개선 사항',
+    'Improved Split View on tablet.': '태블릿의 분할 보기를 개선했습니다.',
+    'Improved Time Machine for ancestors lookup':
+        '타임머신에서 상위 댓글을 더 쉽게 찾을 수 있도록 개선했습니다.',
+    'Improved back gesture.': '뒤로 가기 제스처를 개선했습니다.',
+    'Improved collapsed state of comment tile': '접힌 댓글 타일의 표시를 개선했습니다.',
+    'Improved comment collapsing feature.': '댓글 접기 기능을 개선했습니다.',
+    'Improved comments fetching by automatically falling back '
+            'to API when web scraping fails.':
+        '웹에서 댓글을 추출하지 못하면 자동으로 API를 통해 불러옵니다.',
+    'Improved download progress bar': '다운로드 진행 표시줄을 개선했습니다.',
+    'Improved download speed for offline mode.': '오프라인 모드의 다운로드 속도를 높였습니다.',
+    'Improved feature discovery': '기능 안내를 개선했습니다.',
+    'Improved feature discovery flow.': '기능 안내 과정을 개선했습니다.',
+    'Improved handling of HN rate limits and countdown banner '
+            'dismissal':
+        'HN 요청 횟수 제한 처리와 카운트다운 배너 닫기 동작을 개선했습니다.',
+    'Improved image preview on story tile': '게시글 타일의 이미지 미리 보기를 개선했습니다.',
+    'Improved in-thread search results with highlighted '
+            'matching texts.':
+        '스레드 내 검색 결과에 일치하는 텍스트를 강조 표시합니다.',
+    'Improved link preview.': '링크 미리 보기를 개선했습니다.',
+    'Improved logging and error handling in some places.':
+        '일부 기능의 로그 기록과 오류 처리를 개선했습니다.',
+    'Improved offline experience.': '오프라인 모드를 개선했습니다.',
+    'Improved offline experience: you can now choose how many '
+            'stories you want to download.':
+        '오프라인에서 읽을 게시글을 몇 개 다운로드할지 선택할 수 있습니다.',
+    'Improved offline reading experience.': '오프라인에서 더 편하게 읽을 수 있도록 개선했습니다.',
+    'Improved parser checker action': '파서 검사 작업을 개선했습니다.',
+    'Improved performance by using compute to parse HTML.':
+        'HTML 파싱에 compute를 사용해 성능을 개선했습니다.',
+    'Improved post sharing experience.': '게시물을 더 편하게 공유할 수 있도록 개선했습니다.',
+    'Improved scrolling performance of story screen.':
+        '게시글 화면의 스크롤 성능을 개선했습니다.',
+    'Improved semantics for a11y.': '접근성(a11y)을 위해 화면 요소의 의미 정보를 개선했습니다.',
+    'Improved story tile on tablet.': '태블릿에서 게시글 타일을 개선했습니다.',
+    'Improved story tile preview with a better scraper':
+        '웹 페이지 추출 방식을 개선해 게시글 타일의 미리 보기를 더 정확하게 표시합니다.',
+    'Improved story tile.': '게시글 타일을 개선했습니다.',
+    'Improved thread appearance': '스레드 화면의 디자인을 개선했습니다.',
+    'Improved thread list scrolling performance': '스레드 목록의 스크롤 성능을 개선했습니다.',
     'In memory of Taro': 'Taro를 추억하며',
     'Inbox: {count}': '받은 편지함: {count}',
+    'Increased cache size of collapse state to 100_000 entries':
+        '접기 상태 캐시의 크기를 100_000개 항목으로 늘렸습니다.',
+    'Increased hit test area of URLs in comment text':
+        '댓글 본문에서 URL을 탭할 수 있는 영역을 넓혔습니다.',
+    'Increased max stale duration in cache interceptor for '
+            'comments from one minute to two minutes to lower chances '
+            'of being rate limited by HN (lemme know if you have '
+            'better idea for a more graceful way of comments fetching)':
+        'HN의 요청 횟수 제한에 걸릴 가능성을 줄이기 위해 캐시 인터셉터에서 만료된 댓글을 사용할 수 있는 '
+        '시간을 1분에서 2분으로 늘렸습니다. (댓글을 더 원활하게 불러올 방법이 있다면 알려 주세요.)',
+    'Increased pixel ratio of shared screenshots': '공유하는 스크린샷의 픽셀 밀도를 높였습니다.',
+    'Increased right side padding of compact story tile':
+        '간결한 게시글 타일의 오른쪽 여백을 늘렸습니다.',
     'Indexed Story Tile': '게시글 번호 표시',
     'Interesting': '흥미롭네요',
     'It will take longer time.': '시간이 더 걸립니다.',
@@ -5966,6 +10543,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Last downloaded at {dateTime}': '마지막 다운로드: {dateTime}',
     'Launches of YC startups': 'YC 스타트업의 출시 소식',
     'Lazy': '필요할 때만',
+    'Lazy loading.': '지연 로딩을 적용했습니다.',
     'Leading slide action': '시작 방향 스와이프 동작',
     'Left': '왼쪽',
     'Light': '라이트',
@@ -6002,9 +10580,15 @@ translationCatalogs = <String, Map<String, String>>{
     'Long press on story title to copy its article URL':
         '게시글 제목을 길게 눌러 원문 URL을 복사하세요',
     'Look And Feel': '화면 및 효과',
+    'Lowered iOS minimal requirement from 26 to 18.6':
+        '최소 지원 iOS 버전을 26에서 18.6으로 낮췄습니다.',
     'Manual Pagination': '수동 페이지 넘김',
     'Mark all as read': '모두 읽음으로 표시',
     'Mark as Read on': '읽음으로 표시하는 조건',
+    'Material 3 design.': 'Material 3 디자인을 적용했습니다.',
+    'Missing comments in sub-thread due to corrupt collapse '
+            'state':
+        '접기 상태가 손상되어 하위 스레드에서 댓글이 누락되던 문제를 해결했습니다.',
     'Monthly "Who Is Hiring" threads': '매월 열리는 ‘Who Is Hiring’ 스레드',
     'More': '더 보기',
     'Most active current discussions': '현재 가장 활발한 토론',
@@ -6016,8 +10600,11 @@ translationCatalogs = <String, Map<String, String>>{
     'NOOB COMMENTS': '신규 회원 댓글',
     'NOOB STORIES': '신규 회원 글',
     'Natural': '기본 순서',
+    'New comment indicator.': '새 댓글 표시를 추가했습니다.',
+    'New features suggested by @octoshrimpy': '@octoshrimpy 님이 제안한 새 기능',
     'New replies to your comments or stories will show up here.':
         '내 댓글이나 게시글에 달린 새 답글이 여기에 표시됩니다.',
+    'New story tile layout.': '게시글 타일의 레이아웃을 새롭게 바꿨습니다.',
     'Newest first': '최신순',
     'No': '아니요',
     'No favorite comment.': '즐겨찾기한 댓글이 없습니다.',
@@ -6038,6 +10625,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Offline Mode': '오프라인 모드',
     'Offline mode activated.': '오프라인 모드를 켰습니다.',
     'Offline mode deactivated.': '오프라인 모드를 껐습니다.',
+    'Offline mode now can include web pages.': '오프라인 모드에 웹 페이지도 포함할 수 있습니다.',
     'Okay': '확인',
     'Oldest first': '오래된순',
     'Open any Hacker News links in Hacki via the system share '
@@ -6046,12 +10634,33 @@ translationCatalogs = <String, Map<String, String>>{
     'Opening Hacki offline no longer signs you out. Hidden '
             'stories stay hidden after a refresh.':
         '오프라인에서 Hacki를 열어도 로그인이 유지됩니다. 숨긴 게시글은 새로고침 후에도 계속 숨겨집니다.',
+    'Optimized URL preview parsing': 'URL 미리 보기 분석을 최적화했습니다.',
+    'Option to disable highlighted new comments (new comments '
+            'snack bar will still be displayed)':
+        '새 댓글 강조 표시를 끌 수 있습니다. (새 댓글 알림은 계속 표시됩니다.)',
+    'Option to disable preview text on collapsed comment tile':
+        '접힌 댓글 타일에서 미리 보기 텍스트를 숨길 수 있습니다.',
+    'Option to enable swipe gesture for switching between tabs.':
+        '스와이프로 탭을 전환하는 옵션을 추가했습니다.',
+    'Option to skip collapsed comments when using thread '
+            'navigation buttons':
+        '스레드 탐색 버튼으로 이동할 때 접힌 댓글을 건너뛸 수 있습니다.',
+    'Other minor UI changes.': '그 밖에 UI를 일부 변경했습니다.',
+    'Overrode back button to shrink the story screen instead '
+            'of returning on tablet.':
+        '태블릿에서 뒤로 가기 버튼을 누르면 이전 화면으로 돌아가는 대신 게시글 화면이 축소됩니다.',
     'POOL': '재조명',
     'Particularly good comments from over the years': '지난 여러 해 동안의 명댓글 모음',
     'Password': '비밀번호',
     'Pause video': '동영상 일시 정지',
+    'Performance and small UI improvements.': '성능을 개선하고 UI를 조금 다듬었습니다.',
+    'Performance boost. (Thanks to Flutter 3.0)':
+        'Flutter 3.0 덕분에 성능이 향상되었습니다.',
+    'Performance improvements.': '성능을 개선했습니다.',
     'Persist Collapse State': '접기 상태 저장',
+    'Persisted collapse state for comments': '댓글 접기 상태를 저장합니다.',
     'Pick up where you left off': '읽던 곳에서 계속하기',
+    'Pick up where you left off.': '마지막으로 읽던 곳부터 이어서 읽을 수 있습니다.',
     'Pin': '고정',
     'Pin a Thread': '스레드 고정',
     'Pin comment threads and revisit your last 50 stories in '
@@ -6067,6 +10676,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Please {dependencies} first.': '먼저 다음 설정을 변경해 주세요: {dependencies}.',
     'Points': '점수',
     'Port': '포트',
+    'Possible bug fix for #58. (fingers crossed)':
+        '#58 문제를 해결했을지도 모릅니다. (잘되길 바랍니다!)',
     'Possible parsing failure for item with id {itemId}...':
         'ID가 {itemId}인 항목을 분석하지 못한 것 같습니다...',
     'Post submitted.': '게시글을 등록했습니다.',
@@ -6087,14 +10698,30 @@ translationCatalogs = <String, Map<String, String>>{
     'Read release notes after an update or open Changelog in '
             'Settings.':
         '업데이트 후 출시 노트를 읽거나 설정에서 변경 기록을 열어 보세요.',
+    'Read stories will now be greyed out.': '읽은 게시글은 회색으로 표시됩니다.',
+    'Read story IDs caching': '읽은 게시글 ID 캐시를 수정했습니다.',
     'Read story marking is disabled.': '읽은 게시글 표시가 꺼져 있습니다.',
+    'Reading experience improvements.': '글을 더 편하게 읽을 수 있도록 개선했습니다.',
+    'Reduced haptic feedback when collapsing comments.':
+        '댓글을 접을 때 햅틱 피드백을 줄였습니다.',
     'Regular': '보통',
+    'Release comment lock on tap': '탭하면 댓글 잠금이 해제됩니다.',
     'Remove': '삭제',
     'Remove all favorites?': '즐겨찾기를 모두 삭제할까요?',
     'Remove all pins?': '고정 항목을 모두 삭제할까요?',
+    "Removed `no new comments` snack bar. (I think it's rather "
+            'noisy)':
+        '`새 댓글 없음` 알림을 없앴습니다. (너무 자주 뜨는 것 같아서요.)',
+    'Removed comments refresh guard which prevents user to see '
+            'latest comments':
+        '최신 댓글 확인을 막던 새로고침 제한을 없앴습니다.',
+    'Removed duplicate highlight animation': '중복된 강조 애니메이션을 제거했습니다.',
     'Removed from Pins.': '고정 목록에서 삭제했습니다.',
     'Removed from favorites.': '즐겨찾기에서 삭제했습니다.',
     'Reorder {action}': '{action} 순서 변경',
+    'Replaced `ListView` with `ListView.builder`.':
+        '`ListView`를 `ListView.builder`로 교체했습니다.',
+    'Replaced `jobs` tab with `best` tab.': '`채용` 탭을 `최고` 탭으로 교체했습니다.',
     'Replies and edits appear immediately after you submit '
             'them.':
         '답글과 수정 내용이 제출 즉시 표시됩니다.',
@@ -6107,6 +10734,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Reset Tips': '도움말 초기화',
     'Reset item actions': '항목 동작 초기화',
     'Reset tabs': '탭 초기화',
+    'Reset thread navigation button positions when disabled':
+        '스레드 탐색 버튼을 끄면 버튼 위치가 초기화됩니다.',
+    'Resizable submission panel in tablet mode.':
+        '태블릿 모드에서 게시글 패널의 크기를 조절할 수 있습니다.',
     'Restore Default Settings': '기본 설정 복원',
     'Restore default settings?': '기본 설정을 복원할까요?',
     'Restore default tabs?': '기본 탭으로 복원할까요?',
@@ -6116,8 +10747,10 @@ translationCatalogs = <String, Map<String, String>>{
         '웹 모드에서 누락된 게시글 작성자와 고정 및 고정 해제 확인 메시지가 다시 표시됩니다. 홈 화면에 '
         '다운로드 진행 상황도 즉시 표시됩니다.',
     'Retry': '다시 시도',
+    'Return of true dark mode.': '완전한 다크 모드가 돌아왔습니다.',
     'Rich Story Tile': '확장 게시글 타일',
     'Right': '오른쪽',
+    'Roboto Slab as default font.': '기본 글꼴을 Roboto Slab으로 변경했습니다.',
     'SHOW': '소개',
     'Safari Reader': 'Safari 읽기 도구',
     'Save': '저장',
@@ -6138,6 +10771,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Search on HN': 'HN에서 검색',
     'Secondary slide action': '보조 스와이프 동작',
     'See all pins': '고정 항목 모두 보기',
+    'Separate screen for pins': '고정 목록을 위한 별도 화면을 추가했습니다.',
     'Settings': '설정',
     'Share': '공유',
     'Share as image': '이미지로 공유',
@@ -6157,9 +10791,14 @@ translationCatalogs = <String, Map<String, String>>{
     'Show translated comments when opening a thread.':
         '스레드를 열 때 번역된 댓글을 표시합니다.',
     'Show translation': '번역 표시',
+    'Shrunk comment JSON before storing it in local DB':
+        '로컬 데이터베이스에 저장하기 전에 댓글 JSON의 크기를 줄였습니다.',
     'Skip Buttons': '댓글 이동 버튼',
     'Skip over Collapsed Comments': '접힌 댓글 건너뛰기',
     'Small': '작게',
+    'Small improvements.': '몇 가지 세부 사항을 개선했습니다.',
+    'Some refactoring.': '코드 일부를 리팩터링했습니다.',
+    'Some small bugfixes.': '몇 가지 작은 버그를 수정했습니다.',
     'Something went wrong...': '문제가 발생했습니다...',
     'Something went wrong...{face}': '문제가 발생했습니다...{face}',
     'Source code': '소스 코드',
@@ -6177,9 +10816,13 @@ translationCatalogs = <String, Map<String, String>>{
     'Submit': '등록',
     'Submit?': '등록할까요?',
     'Submitted': '작성한 글',
+    'Support for predictive back gesture.': '예측 뒤로 가기 제스처를 지원합니다.',
     'Swap leading and trailing panes': '시작 및 끝 방향 패널 바꾸기',
     'Swap slidable panes': '스와이프 패널 바꾸기',
     'Swipe Gesture for Switching Tabs': '스와이프로 탭 전환',
+    'Swipe left on comment tile to view its parents without '
+            'scrolling all the way up.':
+        '댓글 타일을 왼쪽으로 스와이프하면 위로 스크롤하지 않고도 상위 댓글을 볼 수 있습니다.',
     'Swipe left to view all ancestor comments.': '왼쪽으로 스와이프하여 모든 상위 댓글을 보세요.',
     'Swipe right on a comment and tap the dots icon to search '
             'for the poster within the thread or across HN':
@@ -6189,6 +10832,9 @@ translationCatalogs = <String, Map<String, String>>{
         '게시글 제목을 오른쪽으로 스와이프하여 투표하거나 공유하세요',
     'Swipe right to reply, vote, and more.':
         '오른쪽으로 스와이프하여 답글, 투표 등의 동작을 사용하세요.',
+    'Switched from `ListView` to `ListView.builder` for '
+            'displaying comments in story screen.':
+        '게시글 화면의 댓글 표시에 `ListView` 대신 `ListView.builder`를 사용합니다.',
     'Sync completed.': '동기화가 완료되었습니다.',
     'Sync from Hacker News': 'Hacker News에서 동기화',
     'System': '시스템',
@@ -6198,6 +10844,7 @@ translationCatalogs = <String, Map<String, String>>{
             'later.':
         'T_T URL을 분석할 수 없습니다. 나중에 다시 시도해 주세요.',
     'Tab Settings': '탭 설정',
+    'Tab customization settings': '탭 맞춤 설정을 추가했습니다.',
     'Tab order': '탭 순서',
     'Take a quick tour to see what Hacki can do?':
         '간단한 안내를 통해 Hacki의 기능을 알아볼까요?',
@@ -6221,6 +10868,9 @@ translationCatalogs = <String, Map<String, String>>{
         '이 버튼을 탭하면 이전 최상위 댓글로 이동합니다.\n\n길게 누르면 스레드의 처음으로 이동합니다.\n\n'
         '드래그하여 버튼 위치를 바꿀 수 있습니다.',
     'Tap to adjust thread appearance in Settings.': '탭하여 설정에서 스레드 모양을 조정하세요.',
+    'Tapping on comment in notification or history screen will '
+            'now lead you directly to the comment.':
+        '알림이나 기록 화면에서 댓글을 탭하면 해당 댓글로 바로 이동합니다.',
     'Taro and a dog curled up asleep, back to back':
         '서로 등을 맞대고 몸을 웅크린 채 자는 Taro와 강아지',
     'Taro and a dog napping together on a pet bed':
@@ -6243,11 +10893,13 @@ translationCatalogs = <String, Map<String, String>>{
     'Text preview on collapsed comment can be turned off in '
             'settings':
         '설정에서 접힌 댓글의 텍스트 미리 보기를 끌 수 있습니다',
+    'Text rendering improvements.': '텍스트 렌더링을 개선했습니다.',
     'Text scale factor: {label}': '텍스트 배율: {label}',
     'The newest Ask HN (text) posts': '최신 Ask HN 게시글(텍스트)',
     'The newest Show HN posts': '최신 Show HN 게시글',
     'The newest submissions': '최신 게시글',
     'Theme': '테마',
+    'Theming refactor': '테마 관련 코드를 리팩터링했습니다.',
     'This will not affect favorites saved in your Hacker News '
             'account.':
         'Hacker News 계정에 저장된 즐겨찾기에는 영향을 주지 않습니다.',
@@ -6274,13 +10926,21 @@ translationCatalogs = <String, Map<String, String>>{
     'True Dark Mode': '완전한 다크 모드',
     'Turn on True Dark Mode in settings to use black background':
         '설정에서 완전한 다크 모드를 켜면 검은색 배경을 사용할 수 있습니다',
+    'UI improvements.': 'UI를 개선했습니다.',
+    'UX improvements.': '사용성을 개선했습니다.',
     'Unblock': '차단 해제',
     'Unblock this user?': '이 사용자의 차단을 해제할까요?',
+    'Under the Hood': '내부 변경 사항',
     'Undo flags on stories and comments.': '게시글과 댓글에 대한 신고를 취소할 수 있습니다.',
     'Unfavorite': '즐겨찾기 해제',
     'Unflag': '신고 취소',
     'Unpin': '고정 해제',
     'Updated Flutter to 3.50.4.': 'Flutter를 3.50.4 버전으로 업데이트했습니다.',
+    'Updated colors across onboarding and thread screens':
+        '첫 사용 안내와 스레드 화면의 색상을 변경했습니다.',
+    'Updated thread appearance with multi-color indent lines':
+        '스레드에 여러 색상의 들여쓰기 안내선을 적용했습니다.',
+    'Upgraded to Flutter 3.41.4': 'Flutter를 3.41.4로 업데이트했습니다.',
     'Upvote': '추천',
     'Upvoted': '추천함',
     'Url': 'URL',
@@ -6318,6 +10978,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Web View Bottom Sheet': '웹 보기 하단 시트',
     'Web page not available.': '웹 페이지를 사용할 수 없습니다.',
     'Welcome to Hacki!': 'Hacki에 오신 것을 환영합니다!',
+    "What's Changed": '변경 사항',
+    "What's New": '새로운 기능',
     "What's beyond the universe?": '우주 너머에는 무엇이 있을까요?',
     'What’s new in Hacki {version}': 'Hacki {version}의 새로운 기능',
     'When you find yourself too deep in a thread, you can '
@@ -6340,6 +11002,22 @@ translationCatalogs = <String, Map<String, String>>{
     'You are currently in offline mode. Exit to fetch latest '
             'stories.':
         '현재 오프라인 모드입니다. 최신 게시글을 불러오려면 오프라인 모드를 종료하세요.',
+    'You can now be directed straight to reader mode when it '
+            'is available.':
+        '읽기 모드를 지원하는 페이지는 바로 읽기 모드로 열 수 있습니다.',
+    'You can now edit your comments.': '내 댓글을 수정할 수 있습니다.',
+    'You can now open and view comment thread in separate '
+            'screen.':
+        '별도 화면에서 댓글 스레드를 열어 볼 수 있습니다.',
+    'You can now submit links to Hacker News using Hacki.':
+        '이제 Hacki에서 Hacker News에 링크를 올릴 수 있습니다.',
+    'You can now swipe the comment tile to right to reply and '
+            'vote.':
+        '댓글 타일을 오른쪽으로 스와이프해 답글을 쓰거나 투표할 수 있습니다.',
+    'You can now tap on the top of comment tile to collapse '
+            'the comment.':
+        '댓글 타일 상단을 탭하면 댓글이 접힙니다.',
+    'You can now view and participate in polls.': '설문을 보고 투표에 참여할 수 있습니다.',
     'You can select text in the comment before tapping on '
             'Share button and the text will be highlighted in the '
             'resulting screenshot.':
@@ -6360,15 +11038,64 @@ translationCatalogs = <String, Map<String, String>>{
         '최근에 방문한 게시글 50개가 여기에 표시됩니다.',
     'Your past comments and stories will show up here.':
         '이전에 작성한 댓글과 게시글이 여기에 표시됩니다.',
+    'access to Wikipedia and Wiktionary from text selection '
+            'toolbar.':
+        '텍스트 선택 도구 모음에서 위키백과와 위키낱말사전을 열 수 있습니다.',
+    'add `View root` button.': '`최상위 보기` 버튼을 추가했습니다.',
+    "add ability to customize app's accent color.": '앱의 강조 색상을 변경할 수 있습니다.',
+    'add ability to customize text scale factor.': '텍스트 크기 배율을 조정할 수 있습니다.',
+    'add ability to import favorites using QR code.':
+        'QR 코드로 즐겨찾기를 가져올 수 있습니다.',
+    'add ability to launch URLs in Custom Tabs on Android.':
+        'Android에서 맞춤 탭으로 URL을 열 수 있습니다.',
+    'add ability to mark stories as read once scrolling past.':
+        '스크롤하여 지나간 게시글을 읽음으로 표시할 수 있습니다.',
+    'add ability to remove favorites by swiping.':
+        '스와이프하여 즐겨찾기에서 항목을 삭제할 수 있습니다.',
+    'add ability to render code snippets.': '코드 조각을 서식에 맞게 표시할 수 있습니다.',
+    'add ability to search in thread.': '스레드 안에서 검색할 수 있습니다.',
+    'add ability to use Material 3 (experimental).':
+        'Material 3을 사용할 수 있습니다. (실험적 기능)',
+    'add ability to use pagination in home page.':
+        '홈 화면에서 페이지 단위로 게시글을 볼 수 있습니다.',
+    'add collapse/expand animation to comment tile.':
+        '댓글 타일을 접고 펼칠 때 애니메이션을 추가했습니다.',
+    'add date range quick actions in search screen. (suggested '
+            'by @LazyGeniusMan)':
+        '검색 화면에서 날짜 범위를 빠르게 선택할 수 있습니다. (@LazyGeniusMan 님의 제안)',
+    'add favorite to action menu.': '동작 메뉴에 즐겨찾기를 추가했습니다.',
+    'add flutter as submodule': 'Flutter를 서브모듈로 추가했습니다.',
+    'add keyword filter.': '키워드 필터를 추가했습니다.',
+    'add link to privacy policy.': '개인정보 처리방침 링크를 추가했습니다.',
+    'add monochrome icons for Android 13. (suggested by '
+            '@bblacher)':
+        'Android 13에 단색 아이콘을 추가했습니다. (@bblacher 님의 제안)',
+    'add sharing option.': '공유 옵션을 추가했습니다.',
+    'add timeout.': '시간 제한을 추가했습니다.',
+    'allow exporting favorites to clipboard.': '즐겨찾기를 클립보드로 내보낼 수 있습니다.',
     'ask_hn': '질문',
+    'banner cleanup.': '배너를 정리했습니다.',
     'blocked': '차단됨',
+    'bugfixes.': '버그를 수정했습니다.',
+    'bump Flutter version and add `Noto Serif` font.':
+        'Flutter 버전을 올리고 `Noto Serif` 글꼴을 추가했습니다.',
+    'bump Flutter version to 3.10.1': 'Flutter를 3.10.1로 업데이트했습니다.',
+    'bump Flutter version to 3.19.4': 'Flutter를 3.19.4로 업데이트했습니다.',
+    'bump flutter to 3.7.2': 'Flutter를 3.7.2로 업데이트했습니다.',
+    'bump flutter to 3.7.3': 'Flutter를 3.7.3으로 업데이트했습니다.',
+    'bump flutter version.': 'Flutter 버전을 올렸습니다.',
+    'bump versions.': '여러 버전을 올렸습니다.',
+    'bumped version.': '버전을 올렸습니다.',
     'by OP': '게시글 작성자',
     'by me': '내 댓글',
+    'by {author} in {pullRequest}': '{author} 님이 {pullRequest}에서 기여',
     'by {author} {time}': '{author} 작성 · {time}',
+    'cleanup.': '코드를 정리했습니다.',
     'clear': '지우기',
     'close': '닫기',
     'comment': '댓글',
     'date range': '날짜 범위',
+    'date time display customization.': '날짜와 시간 표시 형식을 변경할 수 있습니다.',
     'dead': '비활성',
     'deleted': '삭제됨',
     'disable {preference}': '{preference} 끄기',
@@ -6391,6 +11118,40 @@ translationCatalogs = <String, Map<String, String>>{
     'exact match': '정확히 일치',
     'expand': '펼치기',
     'experimental.': '실험적 기능입니다.',
+    'fetch comments from HN web more gracefully while on wifi.':
+        'Wi-Fi 사용 시 HN 웹사이트에서 댓글을 더 안정적으로 불러옵니다.',
+    'fix RegExp.': 'RegExp를 수정했습니다.',
+    'fix auth for user with no activity.': '활동 내역이 없는 사용자의 인증 문제를 해결했습니다.',
+    'fix broken lazy loading.': '지연 로딩이 작동하지 않던 문제를 해결했습니다.',
+    'fix capitalization.': '대소문자 표기를 수정했습니다.',
+    'fix ci.': 'CI를 수정했습니다.',
+    'fix comment text parsing.': '댓글 텍스트 분석 오류를 수정했습니다.',
+    'fix comment tile and bottom navigation bar.': '댓글 타일과 하단 탐색 메뉴를 수정했습니다.',
+    'fix comments repo.': '댓글 저장소를 수정했습니다.',
+    'fix crashing on iOS.': 'iOS에서 앱이 비정상 종료되던 문제를 해결했습니다.',
+    'fix err msg.': '오류 메시지를 수정했습니다.',
+    'fix expand animation.': '펼치기 애니메이션을 수정했습니다.',
+    'fix link button.': '링크 버튼을 수정했습니다.',
+    'fix manual pagination button.': '수동 페이지 이동 버튼을 수정했습니다.',
+    'fix new comment indicator.': '새 댓글 표시를 수정했습니다.',
+    'fix offline mode.': '오프라인 모드를 수정했습니다.',
+    'fix onboarding flow.': '첫 사용 안내 과정을 수정했습니다.',
+    'fix push notification.': '푸시 알림을 수정했습니다.',
+    'fix regex for getting item id.': '항목 ID를 추출하는 정규식을 수정했습니다.',
+    'fix reply box in full screen.': '전체 화면에서 답글 입력창의 문제를 해결했습니다.',
+    'fix status bar for android.': 'Android 상태 표시줄을 수정했습니다.',
+    'fix story tile description fallback.':
+        '게시글 타일에 설명이 없을 때 대체 텍스트를 표시하는 방식을 수정했습니다.',
+    'fix text scaling.': '텍스트 크기 조절을 수정했습니다.',
+    'fix the bug where draft is deleted without confirmation.':
+        '확인 없이 초안이 삭제되던 문제를 해결했습니다.',
+    'fix time machine.': '타임머신을 수정했습니다.',
+    'fix url parsing.': 'URL 분석 오류를 수정했습니다.',
+    'fixed inconsistent color on status bar.': '상태 표시줄 색상이 일정하지 않던 문제를 해결했습니다.',
+    'fixed occasional over scrolling after collapsing a '
+            'comment.':
+        '댓글을 접으면 가끔 스크롤이 너무 멀리 이동하던 문제를 해결했습니다.',
+    'font customization.': '글꼴을 원하는 대로 설정할 수 있습니다.',
     'from {date}': '{date}부터',
     'from {start} to {end}': '{start}부터 {end}까지',
     'front_page': '인기',
@@ -6401,6 +11162,14 @@ translationCatalogs = <String, Map<String, String>>{
     'iOS': 'iOS',
     'if disabled, tap on the top of comment tile to collapse.':
         '끄면 댓글 타일 상단을 탭해야 댓글이 접힙니다.',
+    'improve date range picker in search screen. (suggested by '
+            '@LazyGeniusMan)':
+        '검색 화면에서 날짜 범위 선택기를 개선했습니다. (@LazyGeniusMan 님의 제안)',
+    'improve onboarding experience.': '첫 사용 안내를 개선했습니다.',
+    'improve search experience.': '검색 기능을 개선했습니다.',
+    'improve shortcut buttons.': '바로가기 버튼을 개선했습니다.',
+    'improvements on HN and in-thread search UX.':
+        'HN 검색과 스레드 내 검색을 더 편리하게 개선했습니다.',
     'just now': '방금',
     'keep the back and forward buttons together with the skip '
             'buttons. If disabled, they can be dragged around on their '
@@ -6408,14 +11177,21 @@ translationCatalogs = <String, Map<String, String>>{
         '뒤로 및 앞으로 버튼을 댓글 이동 버튼과 함께 표시합니다. 끄면 각 버튼을 따로 드래그하여 이동할 수 '
         '있습니다.',
     'loading failed.': '불러오지 못했습니다.',
+    'make slide panel less sensitive to gestures while thread '
+            'is being scrolled.':
+        '스레드를 스크롤하는 동안 슬라이드 패널이 제스처에 덜 민감하게 반응하도록 조정했습니다.',
+    'minor UI fixes and improvements.': 'UI를 일부 수정하고 개선했습니다.',
     'more space for more text on rich story tile.':
         '확장 게시글 타일에 더 많은 텍스트를 표시합니다.',
+    'navigation shorts.': '탐색 바로가기를 추가했습니다.',
     'new': '새 댓글',
+    'new font.': '새 글꼴을 추가했습니다.',
     'newest first': '최신순',
     'no comment yet': '아직 댓글이 없습니다',
     'no comment yet.': '아직 댓글이 없습니다.',
     'no preview text for collapsed comments.': '접힌 댓글의 미리 보기 텍스트를 표시하지 않습니다.',
     'num_cmt': '댓글 수',
+    'option to disable auto-scroll.': '자동 스크롤을 끄는 옵션을 추가했습니다.',
     'or': '또는',
     'past day': '지난 하루',
     'past month': '지난 한 달',
@@ -6429,8 +11205,14 @@ translationCatalogs = <String, Map<String, String>>{
     'preserve collapse state of comments upon leaving a thread.':
         '스레드를 나가도 댓글 접기 상태를 유지합니다.',
     'quote': '인용',
+    'quotes and emphasis rendering.': '인용문과 강조 표시를 지원합니다.',
     'real dark.': '진정한 검은색 배경을 사용합니다.',
+    'remove extra bottom padding of modal sheet on Android.':
+        'Android에서 모달 시트 하단의 불필요한 여백을 제거했습니다.',
     'reset': '초기화',
+    'response indicator.': '응답 표시를 추가했습니다.',
+    'revert removal of dark mode with gray background.':
+        '회색 배경의 다크 모드를 다시 추가했습니다.',
     'scrolling past': '스크롤하여 지나갈 때',
     'scrolling past or tapping': '스크롤하여 지나가거나 탭할 때',
     'send': '보내기',
@@ -6454,6 +11236,9 @@ translationCatalogs = <String, Map<String, String>>{
     'show_hn': '소개',
     'skip over collapsed comments during navigation.':
         '댓글 간 이동 시 접힌 댓글을 건너뜁니다.',
+    'slightly optimize homepage performance.': '홈 화면의 성능을 조금 개선했습니다.',
+    'small UI changes to search screen.': '검색 화면의 UI를 조금 변경했습니다.',
+    'small UI fixes.': 'UI의 사소한 오류를 수정했습니다.',
     'so you can get stuff done.': '잠시 쉬어 가며 다른 일도 해 보세요.',
     'story': '게시글',
     'swipe gesture only': '스와이프할 때만',
@@ -6462,9 +11247,20 @@ translationCatalogs = <String, Map<String, String>>{
         '게시글 타일을 왼쪽으로 스와이프하거나 휴지통 아이콘을 탭하면 회색 처리하는 대신 게시글을 숨깁니다.',
     'system default': '시스템 기본값',
     'tapping': '탭할 때',
+    'tiny fix.': '작은 오류를 수정했습니다.',
+    'update Fastfile.': 'Fastfile을 업데이트했습니다.',
+    'update GitHub action.': 'GitHub Actions 워크플로를 업데이트했습니다.',
+    'update bottom sheet.': '하단 시트를 업데이트했습니다.',
+    'update comment tile.': '댓글 타일을 업데이트했습니다.',
+    'update commit_check.yml': 'commit_check.yml을 업데이트했습니다.',
+    'update fontsize.': '글자 크기를 변경했습니다.',
+    'update publish_ios.yml': 'publish_ios.yml을 업데이트했습니다.',
+    'update story tile.': '게시글 타일을 업데이트했습니다.',
+    'update tap target of story tile.': '게시글 타일의 탭 영역을 조정했습니다.',
     'use Custom tabs for URLs. If disabled, default browser is '
             'used instead.':
         'URL을 맞춤 탭에서 엽니다. 끄면 기본 브라우저를 사용합니다.',
+    'use version number from `pubspec.yaml`': '`pubspec.yaml`의 버전 번호를 사용합니다.',
     'wallpaper colors.': '배경화면의 색상을 사용합니다.',
     '{count, plural, =1{1 new comment fetched.} other{{count} '
             'new comments fetched.}}':
@@ -6545,31 +11341,164 @@ translationCatalogs = <String, Map<String, String>>{
     'ACTIVE': 'ATIVOS',
     'API': 'API',
     'ASK': 'PERGUNTAS',
+    'Ability to drag thread navigation buttons to place them '
+            'anywhere on the screen':
+        'Arraste os botões de navegação da discussão para qualquer '
+        'ponto da tela',
+    'Ability to mark stories as read from home page.':
+        'Agora você pode marcar publicações como lidas na página '
+        'inicial.',
+    'Ability to restore default settings (excluding accent '
+            'color and light/dark mode settings)':
+        'Opção de restaurar as configurações padrão sem alterar a '
+        'cor de destaque nem o modo claro ou escuro',
+    'Ability to share pins': 'Agora você pode compartilhar itens fixados',
+    'Ability to show url in story tile.':
+        'Opção de mostrar a URL no cartão da publicação.',
+    'Ability to swipe to vote or open the Time Machine sheet':
+        'Deslize para votar ou abrir o painel da Máquina do tempo',
+    'Ability to sync favorites from your Hacker News account.':
+        'Agora você pode sincronizar os favoritos da sua conta do '
+        'Hacker News.',
     'Abort downloading?': 'Cancelar o download?',
     'Abort editing?': 'Cancelar edição?',
     'About': 'Sobre',
     'About {username}': 'Sobre {username}',
     'About {username}. {about}': 'Sobre {username}. {about}',
     'Accent Color': 'Cor de destaque',
+    'Access to action menu from home screen.':
+        'Acesso ao menu de ações pela tela inicial.',
     'Add domain': 'Adicionar domínio',
     'Add it to your favorites.': 'Adicione aos seus favoritos.',
     'Add keyword': 'Adicionar palavra-chave',
+    'Add local push notification for iOS.':
+        'Adicionadas notificações locais no iOS.',
+    'Add tests.': 'Novos testes.',
     'Add the new Stories on Hacker News widget and resize it '
             'to show one, three, six or ten stories.':
         'Adicione o novo widget “Stories on Hacker News” e ajuste '
         'o tamanho para exibir uma, três, seis ou dez publicações.',
     'Add to favorites': 'Adicionar aos favoritos',
     'Added': 'Novidades',
+    'Added "Search Hacker News" shortcut to the context menu':
+        'Novo atalho “Buscar no Hacker News” no menu de contexto',
+    'Added GitHub Action for building Android APKs':
+        'Nova ação do GitHub para gerar APKs do Android',
+    'Added Material You dynamic colors on Android (contributed '
+            'by @eames-palmer)':
+        'Novas cores dinâmicas do Material You no Android '
+        '(contribuição de @eames-palmer)',
+    'Added `View in Browser` button to swipe right menu':
+        'Novo botão `Ver no navegador` no menu que aparece ao '
+        'deslizar para a direita',
+    'Added a button on the thread screen for quick access to '
+            'settings screen':
+        'Novo botão de acesso rápido às configurações na tela da '
+        'discussão',
+    'Added a selector on settings page to select the data '
+            'source for stories.':
+        'Agora você pode escolher a fonte de dados das publicações '
+        'nas configurações.',
+    'Added ability for split view to be expanded to full '
+            'screen.':
+        'Agora você pode expandir a visualização dividida para a '
+        'tela inteira.',
+    'Added ability to launch Hacki using Hacker News links '
+            '(Android only).':
+        'Agora você pode abrir o Hacki por links do Hacker News '
+        '(somente no Android).',
+    'Added ability to launch from system share sheet.':
+        'Agora você pode abrir o Hacki pelo menu de '
+        'compartilhamento do sistema.',
+    'Added ability to open HTTP links (Android only) (Thanks '
+            'to @Efreak).':
+        'Agora é possível abrir links HTTP (somente no Android). '
+        'Obrigado a @Efreak.',
+    'Added an option in settings to display index on story '
+            'tile.':
+        'Nova opção nas configurações para numerar os cartões das '
+        'publicações.',
+    'Added an option in settings to hide story instead of '
+            'marking it gray.':
+        'Nova opção nas configurações para ocultar publicações '
+        'lidas em vez de exibi-las em cinza.',
+    'Added an option to disable text scaling on share screen.':
+        'Opção de desativar o ajuste de escala do texto na tela de '
+        'compartilhamento.',
+    'Added an option to save image on share screen.':
+        'Nova opção para salvar a imagem na tela de '
+        'compartilhamento.',
+    'Added capitalization to text fields.':
+        'Adicionadas maiúsculas automáticas aos campos de texto.',
+    'Added clear data button.': 'Adicionado um botão para limpar os dados.',
+    'Added custom filters for searching.':
+        'Adicionados filtros de busca personalizados.',
+    'Added font size setting to comments screen.':
+        'Adicionado um ajuste de tamanho da fonte na tela de '
+        'comentários.',
+    'Added import from files options for favorites import.':
+        'Novas opções para importar favoritos de arquivos.',
+    'Added last download date on settings screen.':
+        'A tela de configurações agora mostra a data do último '
+        'download.',
+    'Added metadata of user to bottom menu.':
+        'Adicionados metadados do usuário ao menu inferior.',
+    'Added metadata to story tile. (as suggested in #28)':
+        'Adicionados metadados aos cartões das publicações, '
+        'conforme sugerido em #28.',
+    'Added more usage tips': 'Novas dicas de uso',
+    'Added offline mode.': 'Adicionado o modo offline.',
+    'Added onboarding flow.': 'Adicionado um guia de boas-vindas.',
+    'Added option to disable floating buttons on the thread '
+            'screen':
+        'Opção de desativar os botões flutuantes na tela da '
+        'discussão',
+    'Added option to filter for new comments in thread search':
+        'Opção de buscar apenas comentários novos na discussão',
+    'Added points and number of comments filters to search '
+            'screen':
+        'Novos filtros de busca por pontos e número de comentários',
+    'Added preview image alignment setting':
+        'Novo ajuste de alinhamento da imagem de prévia',
+    'Added separate screens for favorite stories and comments.':
+        'Telas separadas para publicações e comentários favoritos.',
+    'Added share button.': 'Adicionado um botão de compartilhamento.',
+    'Added support for Siri suggestions (iOS only).':
+        'Adicionado suporte às sugestões da Siri (somente no iOS).',
+    'Added support for tablet.': 'Adicionado suporte a tablets.',
+    'Added tap anywhere to collapse.':
+        'Agora você pode tocar em qualquer parte de um comentário '
+        'para recolhê-lo.',
+    'Added the ability to tap a comment in Time Machine to '
+            'jump directly to it in the thread':
+        'Toque em um comentário na Máquina do tempo para ir direto '
+        'a ele na discussão',
+    'Added the ability to tap a story tile’s favicon to open '
+            'its URL':
+        'Toque no ícone do site no cartão da publicação para abrir '
+        'a URL',
     'Added to Pins.': 'Adicionado aos itens fixados.',
     'Added to favorites.': 'Adicionado aos favoritos.',
+    'Adjust dismissal thresholds for search and ancestor '
+            'comment sheets':
+        'Ajustada a distância do gesto para fechar os painéis de '
+        'busca e de comentários anteriores',
     'All': 'Todas',
     'All favorites have been removed.': 'Todos os favoritos foram removidos.',
+    'Allowed favorites and pins to be synced across devices. '
+            '(iOS only)':
+        'Agora você pode sincronizar favoritos e itens fixados '
+        'entre dispositivos (somente no iOS).',
+    'Allowed users to sort comments in story screen.':
+        'Agora você pode ordenar os comentários na tela da '
+        'publicação.',
     'Ancestors:': 'Comentários anteriores:',
     'Android': 'Android',
     'Ask HN (text) posts with at least a few points':
         'Publicações de texto do Ask HN com pelo menos alguns '
         'pontos',
     'At level {level}.': 'No nível {level}.',
+    'Auto scroll improvements.': 'Melhorias na rolagem automática.',
     'Available tabs': 'Abas disponíveis',
     'BEST': 'MELHORES',
     'BEST COMMENTS': 'MELHORES COMENTÁRIOS',
@@ -6577,6 +11506,21 @@ translationCatalogs = <String, Map<String, String>>{
     'Back to previous position': 'Voltar à posição anterior',
     'Block': 'Bloquear',
     'Block this user?': 'Bloquear este usuário?',
+    'Bug fixes.': 'Correções de erros.',
+    'Bugfixes.': 'Correções de erros.',
+    'Bump Flutter to 3.22.2.': 'Atualização do Flutter para a versão 3.22.2.',
+    'Bump Flutter version to 3.47.7':
+        'Atualização do Flutter para a versão 3.47.7',
+    'Bump Flutter version to 3.7.1.':
+        'Atualização do Flutter para a versão 3.7.1.',
+    'Bump flutter version to 3.22.3.':
+        'Atualização do Flutter para a versão 3.22.3.',
+    'Bumped Flutter version to 3.24.3.':
+        'Flutter atualizado para a versão 3.24.3.',
+    'Bumped Flutter version to 3.3.2.':
+        'Flutter atualizado para a versão 3.3.2.',
+    'Bumped JVM and Java versions for Android':
+        'Atualização da JVM e do Java para Android',
     'CLASSIC': 'CLÁSSICO',
     'Cache cleared!': 'Cache limpo!',
     'Cancel': 'Cancelar',
@@ -6588,6 +11532,13 @@ translationCatalogs = <String, Map<String, String>>{
     'Cat sitting on a yellow bag in a cubby':
         'Gato sentado em uma bolsa amarela em um nicho da estante',
     'Changed': 'Alterações',
+    'Changed caching strategy for comments so that rate limit '
+            'error happens less often':
+        'Ajustado o cache de comentários para reduzir os erros por '
+        'excesso de solicitações',
+    'Changed reply fetching interval from 1 min to 5 mins.':
+        'O intervalo de verificação de respostas passou de 1 para '
+        '5 minutos.',
     'Changelog': 'Histórico de alterações',
     'Choose from 10 app languages. On Android and iOS 18 or '
             'later, translate English comments on your device '
@@ -6646,6 +11597,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Could not read file.': 'Não foi possível ler o arquivo.',
     'Current front page submissions': 'Publicações atuais da página inicial',
     'Current tabs': 'Abas atuais',
+    'Customization of tab bar.': 'Personalização da barra de abas.',
     'Customize item actions': 'Personalizar ações dos itens',
     'Customize swipe actions and swap the left and right '
             'sides. Preview, hide or reorder menu actions.':
@@ -6664,15 +11616,39 @@ translationCatalogs = <String, Map<String, String>>{
     'Default settings restored.': 'Configurações padrão restauradas.',
     'Default tab bar': 'Barra de abas padrão',
     'Default text scale factor': 'Escala de texto padrão',
+    'Delayed collapse cache initialization for smoother startup':
+        'A inicialização do cache de recolhimento foi adiada para '
+        'tornar a abertura do app mais fluida',
     'Dev Mode': 'Modo de desenvolvedor',
     'Dev mode disabled.': 'Modo de desenvolvedor desativado.',
     'Developer': 'Desenvolvedor',
+    'Disabled `barrierDismissible` for download completion '
+            'dialog':
+        'Desativação de `barrierDismissible` na caixa de diálogo '
+        'de download concluído',
+    'Disabled auto focus on in-thread search field if user '
+            'entered from completion snack bar.':
+        'O campo de busca na discussão não recebe mais o foco '
+        'automaticamente ao abrir pelo aviso de conclusão.',
+    'Disabled collapse state caching for comment threads. '
+            '(Need to think through this more, right now only story '
+            'threads will have their comments collapse state cached)':
+        'Desativado o cache do estado de recolhimento nas '
+        'discussões de comentários. Por enquanto, só as discussões '
+        'de publicações guardam esse estado, até encontrarmos uma '
+        'solução melhor.',
+    'Disabled last visit reminder when there is no internet '
+            'connection':
+        'O lembrete da última visita é desativado quando não há '
+        'conexão com a internet',
     'Disabling `Mark Read Stories` in settings will clear your '
             'existing read history':
         'Desativar `Marcar publicações lidas` nas configurações '
         'apagará seu histórico de leitura',
     'Dismiss': 'Fechar',
     'Divider': 'Divisor',
+    'Divider between story tiles.':
+        'Divisória entre os cartões das publicações.',
     'Do you want to block {author} and hide comments posted by '
             'this user?':
         'Deseja bloquear {author} e ocultar os comentários deste '
@@ -6697,6 +11673,10 @@ translationCatalogs = <String, Map<String, String>>{
         'Baixando publicações ({downloaded}/{total})',
     'Downvote': 'Votar contra',
     'Downvoted': 'Voto contra enviado',
+    'Draft will be cached and restored when the app is '
+            'relaunched. (temporary solution/walk-around for #53 )':
+        'O rascunho fica em cache e é restaurado ao reabrir o app. '
+        'Solução temporária para #53.',
     'Drag tabs across the divider to keep 1 to 5 tabs.':
         'Arraste as abas de um lado para o outro da linha para '
         'manter de 1 a 5 abas.',
@@ -6728,7 +11708,10 @@ translationCatalogs = <String, Map<String, String>>{
         'aqui novamente mais tarde, quando o CAPTCHA não for mais '
         'necessário.',
     'Failed to save image.': 'Não foi possível salvar a imagem.',
+    'Fallback for web fetching failure':
+        'Método alternativo quando o carregamento pelo site falha',
     'Fav a Story': 'Adicionar publicação aos favoritos',
+    'Favicon in story tile.': 'Ícone do site no cartão da publicação.',
     'Favorite': 'Favorito',
     'Favorites imported successfully.': 'Favoritos importados com sucesso.',
     'Feature Request': 'Sugerir recurso',
@@ -6738,13 +11721,200 @@ translationCatalogs = <String, Map<String, String>>{
     'Filter Keywords': 'Filtrar palavras-chave',
     'Filter stories by domain, including subdomains.':
         'Filtre publicações por domínio, incluindo subdomínios.',
+    'Fix comment tile.': 'Correção do cartão de comentários.',
+    'Fix download progress bar.':
+        'Correção da barra de progresso dos downloads.',
+    'Fix splash screen.': 'Correção da tela de abertura.',
     'Fixed': 'Correções',
+    'Fixed QR code favorites export':
+        'Corrigida a exportação de favoritos por código QR',
+    'Fixed an issue in comment cache which caused missing '
+            'comments in sub-thread screen.':
+        'Corrigido um erro de cache que ocultava comentários na '
+        'tela de uma discussão secundária.',
+    'Fixed auto-scroll on search target tap':
+        'Corrigida a rolagem automática ao tocar em um resultado '
+        'de busca',
+    "Fixed bug that collapsed comment still visible when it's "
+            'parent is collapsed. (#32)':
+        'Um comentário recolhido não fica mais visível ao recolher '
+        'o comentário pai. (#32)',
+    "Fixed bug that opening link doesn't work when the link "
+            'ends with a parenthesis (#33)':
+        'Links terminados em parênteses voltaram a abrir '
+        'corretamente. (#33)',
+    'Fixed collapsed comment tile when comment is flagged or '
+            'deleted':
+        'Corrigido o cartão recolhido de comentários denunciados '
+        'ou excluídos',
+    'Fixed comment list view auto-scroll behavior':
+        'Corrigida a rolagem automática da lista de comentários',
+    'Fixed comment order update while loading is in progress':
+        'Corrigida a alteração da ordem dos comentários durante o '
+        'carregamento',
+    'Fixed comment parser.': 'Corrigido o analisador de comentários.',
+    'Fixed comment seeking animation for in-thread search':
+        'Corrigida a animação ao ir para um comentário pela busca '
+        'na discussão',
+    'Fixed comment text parsing':
+        'Corrigida a análise do texto dos comentários',
+    'Fixed comment tile on share screen.':
+        'Corrigido o cartão de comentários na tela de '
+        'compartilhamento.',
+    'Fixed comments being incorrectly marked as collapsed or '
+            'hidden':
+        'Corrigido um erro que marcava comentários indevidamente '
+        'como recolhidos ou ocultos',
+    'Fixed comments cubit.': 'Corrigido o Cubit dos comentários.',
+    'Fixed comments not being uncollapsed on refresh.':
+        'Os comentários voltaram a se expandir ao atualizar.',
+    'Fixed conflicting gestures.': 'Resolvidos conflitos entre gestos.',
+    'Fixed deep links, including iOS cold start and back '
+            'navigation (contributed by @eames-palmer)':
+        'Corrigidos os links diretos, inclusive na inicialização a '
+        'frio no iOS e na navegação de volta (contribuição de '
+        '@eames-palmer)',
+    'Fixed deleted and dead comments being uncollapsible.':
+        'Agora é possível recolher comentários excluídos ou '
+        'removidos.',
+    'Fixed download progress indicator blocking active snack '
+            'bars':
+        'O indicador de progresso dos downloads não cobre mais os '
+        'avisos ativos',
+    'Fixed download progress indicator.':
+        'Corrigido o indicador de progresso dos downloads.',
+    'Fixed duplicate search request due to incorrect equality '
+            'check':
+        'Corrigida uma comparação incorreta que duplicava as '
+        'solicitações de busca',
+    'Fixed error reporting in the HN web repository':
+        'Corrigido o envio de relatórios de erros no repositório '
+        'web do HN',
+    'Fixed exit button color on offline banner':
+        'Corrigida a cor do botão de saída na faixa do modo offline',
+    'Fixed favorites sync.': 'Corrigida a sincronização de favoritos.',
+    'Fixed feature discovery on thread screen':
+        'Corrigida a apresentação dos recursos na tela da discussão',
     'Fixed freezes and scrolling issues after posting a reply, '
             'duplicate navigation history entries and home tab '
             'reordering.':
         'Foram corrigidos travamentos e problemas de rolagem após '
         'o envio de respostas, entradas duplicadas no histórico de '
         'navegação e falhas ao reordenar as abas da tela inicial.',
+    'Fixed highlighted text being dropped in comments':
+        'O texto destacado não desaparece mais dos comentários',
+    'Fixed in-thread search result navigation':
+        'Corrigida a navegação entre resultados de busca na '
+        'discussão',
+    'Fixed in-thread search text reset button':
+        'Corrigido o botão para limpar o texto da busca na '
+        'discussão',
+    'Fixed inconsistent background color of modal sheets':
+        'A cor de fundo dos painéis modais foi uniformizada',
+    'Fixed inconsistent color on tips': 'A cor das dicas foi uniformizada',
+    'Fixed inconsistent font size.': 'O tamanho da fonte foi uniformizado.',
+    'Fixed incorrect meta data about stories in comment tiles.':
+        'Corrigidos os metadados das publicações nos cartões de '
+        'comentários.',
+    'Fixed infinite loading during login flow. (#58)':
+        'Corrigido o carregamento sem fim ao entrar na conta. (#58)',
+    'Fixed irresponsive search field when query is empty':
+        'O campo de busca voltou a responder quando a consulta '
+        'está vazia',
+    'Fixed janky auto-scroll animation on the thread screen':
+        'A animação da rolagem automática nas discussões ficou '
+        'mais fluida',
+    'Fixed janky indent line collapse animation':
+        'A animação das linhas de recuo ficou mais fluida ao '
+        'recolher comentários',
+    'Fixed jerky animation of skip buttons':
+        'A animação dos botões de navegação entre comentários não '
+        'engasga mais',
+    'Fixed labels.': 'Corrigidos os rótulos.',
+    'Fixed login snack bar not being dismissed automatically':
+        'O aviso de login voltou a desaparecer automaticamente',
+    'Fixed lost collapse state on sub-thread screen.':
+        'O estado de recolhimento dos comentários voltou a ser '
+        'mantido nas discussões secundárias.',
+    'Fixed lost collapse state when user quits the app on '
+            'thread screen':
+        'O estado de recolhimento dos comentários agora é mantido '
+        'ao sair do app com uma discussão aberta',
+    'Fixed missing indent line on thread screen when entered '
+            'from submission or favorites screen':
+        'Restaurada a linha de recuo que faltava ao abrir uma '
+        'discussão pelos envios ou favoritos',
+    'Fixed navigation bar background color on Android. '
+            '(Suggested by @wnhrt , thanks!)':
+        'Corrigida a cor de fundo da barra de navegação no '
+        'Android. Obrigado a @wnhrt pela sugestão!',
+    'Fixed new comments being erased after comments order '
+            'change':
+        'Os comentários novos não desaparecem mais ao alterar a '
+        'ordem',
+    'Fixed new replies notifications':
+        'Corrigidas as notificações de novas respostas',
+    'Fixed new state being wrongly erased when changing '
+            'comments order.':
+        'Alterar a ordem dos comentários não remove mais a '
+        'marcação de comentário novo.',
+    'Fixed occasional stale or missing comments after refresh '
+            'on thread screen':
+        'Corrigida uma falha que às vezes deixava comentários '
+        'desatualizados ou ausentes ao atualizar uma discussão',
+    'Fixed parsing of embedded URLs in comments':
+        'Corrigida a análise das URLs incluídas nos comentários',
+    'Fixed poll not being refreshed after pulling down to '
+            'refresh.':
+        'As enquetes voltaram a ser atualizadas ao puxar a tela '
+        'para baixo.',
+    'Fixed quote button missing on the reply sheet':
+        'Restaurado o botão de citação que faltava no painel de '
+        'resposta',
+    "Fixed reply box's behavior.":
+        'Corrigido o funcionamento da caixa de resposta.',
+    'Fixed scrolling physics of thread screen on iOS':
+        'Corrigido o comportamento da rolagem nas discussões no iOS',
+    'Fixed search screen overflow':
+        'Corrigido o conteúdo que ultrapassava os limites da tela '
+        'de busca',
+    'Fixed stack view overflowing on thread screen':
+        'O conteúdo empilhado não ultrapassa mais os limites da '
+        'tela da discussão',
+    'Fixed story tile UI for hidden stories':
+        'Corrigida a exibição dos cartões de publicações ocultas',
+    'Fixed tablet mode.': 'Corrigido o modo tablet.',
+    'Fixed tap on status bar to scroll to top':
+        'Tocar na barra de status volta a levar você ao topo',
+    "Fixed the bug that pinned stories won't open comment "
+            'section directly.':
+        'As publicações fixadas voltaram a abrir diretamente na '
+        'seção de comentários.',
+    "Fixed the bug that refreshing story screen won't properly "
+            'refresh the poll.':
+        'A enquete agora é atualizada corretamente ao atualizar a '
+        'tela da publicação.',
+    'Fixed the bug where reply box cannot be expanded in '
+            'editing mode.':
+        'Corrigido um erro que impedia a expansão da caixa de '
+        'resposta durante a edição.',
+    'Fixed the issue where certain scroll views ignored the '
+            'status bar tap gesture for scrolling to top on iOS':
+        'No iOS, tocar na barra de status volta a levar ao topo '
+        'das telas que ignoravam o gesto',
+    'Fixed the issue where home page content keeps getting '
+            'refreshed every time the orientation changes.':
+        'O conteúdo da página inicial não é mais recarregado '
+        'sempre que você gira o dispositivo.',
+    'Fixed time machine cubit.': 'Corrigido o Cubit da Máquina do tempo.',
+    'Fixed time machine dialog.':
+        'Corrigida a caixa de diálogo da Máquina do tempo.',
+    'Fixed unexpected sound when opening certain stories':
+        'Eliminado um som inesperado ao abrir certas publicações',
+    'Fixed unresponsive ancestor comments sheet':
+        'O painel de comentários anteriores voltou a responder',
+    'Fixed web parser.': 'Corrigido o analisador de páginas da web.',
+    'Fixes': 'Correções',
     'Flag': 'Denunciar',
     'Flag this comment posted by {author}?':
         'Denunciar este comentário de {author}?',
@@ -6762,10 +11932,14 @@ translationCatalogs = <String, Map<String, String>>{
         'exemplo, 2016-06-20)',
     'Frontpage as voted by ancient accounts':
         'Página inicial segundo os votos das contas mais antigas',
+    'Full Changelog': 'Histórico completo de alterações',
     'Go to Settings': 'Ir às configurações',
     'Go to parent': 'Ir ao comentário pai',
     'Go to root': 'Ir ao início',
     'Go to settings': 'Ir às configurações',
+    'Graceful handling of rate limit errors from HN':
+        'Melhor tratamento de erros ao atingir o limite de '
+        'solicitações do HN',
     'Gray Out Read Stories': 'Esmaecer publicações lidas',
     'HIGHLIGHTS': 'DESTAQUES',
     'HIRING': 'VAGAS',
@@ -6779,6 +11953,7 @@ translationCatalogs = <String, Map<String, String>>{
         'em um navegador usam a conexão desse navegador.',
     'Hacker News Guidelines': 'Diretrizes do Hacker News',
     'Hacker News Theme': 'Tema do Hacker News',
+    'Hacker News theme.': 'Tema do Hacker News.',
     'Hacki is completely free and open source. Your feedback '
             'keeps me motivated to make it even better.':
         'O Hacki é totalmente gratuito e de código aberto. Sua '
@@ -6803,6 +11978,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Highest-voted recent comments': 'Comentários recentes mais votados',
     'Highest-voted recent links': 'Links recentes mais votados',
     'Highlight New Comments': 'Destacar novos comentários',
+    'Highlighted target comment after tapping it from search '
+            'results':
+        'Ao tocar em um resultado da busca, o comentário '
+        'correspondente fica em destaque',
     'History': 'Histórico',
     'Home Screen widgets match Hacki’s theme and show up to '
             'three stories in a medium widget or six in a large one.':
@@ -6819,6 +11998,7 @@ translationCatalogs = <String, Map<String, String>>{
     'How many stories do you want to download?':
         'Quantas publicações você deseja baixar?',
     'How would you rate Hacki so far?': 'Como você avalia o Hacki até agora?',
+    'Huge performance boost!': 'Grande ganho de desempenho!',
     'I agree to ': 'Concordo com o ',
     'Ids of favorites have been copied to clipboard.':
         'Os IDs dos favoritos foram copiados para a área de '
@@ -6826,8 +12006,91 @@ translationCatalogs = <String, Map<String, String>>{
     'Image Alignment': 'Alinhamento da imagem',
     'Image saved.': 'Imagem salva.',
     'Import Favorites': 'Importar favoritos',
+    'Improve loading mechanism.': 'Melhorias no mecanismo de carregamento.',
+    'Improved': 'Melhorias',
+    'Improved Split View on tablet.':
+        'Melhorias na visualização dividida em tablets.',
+    'Improved Time Machine for ancestors lookup':
+        'Melhorias na consulta de comentários anteriores na '
+        'Máquina do tempo',
+    'Improved back gesture.': 'Melhorias no gesto de voltar.',
+    'Improved collapsed state of comment tile':
+        'Melhorias na exibição dos cartões de comentários '
+        'recolhidos',
+    'Improved comment collapsing feature.':
+        'Melhorias ao recolher comentários.',
+    'Improved comments fetching by automatically falling back '
+            'to API when web scraping fails.':
+        'Se a extração dos comentários do site falhar, o app usa a '
+        'API automaticamente.',
+    'Improved download progress bar':
+        'Melhorias na barra de progresso dos downloads',
+    'Improved download speed for offline mode.':
+        'Downloads mais rápidos para o modo offline.',
+    'Improved feature discovery': 'Melhorias na apresentação dos recursos',
+    'Improved feature discovery flow.':
+        'Melhorias na apresentação dos recursos.',
+    'Improved handling of HN rate limits and countdown banner '
+            'dismissal':
+        'Melhorias no tratamento dos limites de solicitações do HN '
+        'e no fechamento da faixa de contagem regressiva',
+    'Improved image preview on story tile':
+        'Melhorias na prévia de imagens nos cartões das publicações',
+    'Improved in-thread search results with highlighted '
+            'matching texts.':
+        'Os resultados de busca na discussão agora destacam os '
+        'trechos correspondentes.',
+    'Improved link preview.': 'Melhorias na prévia dos links.',
+    'Improved logging and error handling in some places.':
+        'Melhorias nos registros e no tratamento de erros em '
+        'algumas partes do app.',
+    'Improved offline experience.': 'Melhorias no modo offline.',
+    'Improved offline experience: you can now choose how many '
+            'stories you want to download.':
+        'Agora você pode escolher quantas publicações baixar para '
+        'ler offline.',
+    'Improved offline reading experience.': 'Melhorias na leitura offline.',
+    'Improved parser checker action':
+        'Melhorias na ação que verifica o analisador',
+    'Improved performance by using compute to parse HTML.':
+        'O uso de compute para analisar o HTML melhorou o '
+        'desempenho.',
+    'Improved post sharing experience.':
+        'Melhorias no compartilhamento de publicações.',
+    'Improved scrolling performance of story screen.':
+        'Rolagem mais fluida na tela da publicação.',
+    'Improved semantics for a11y.':
+        'Melhorias na semântica de acessibilidade (a11y).',
+    'Improved story tile on tablet.':
+        'Melhorias no cartão da publicação em tablets.',
+    'Improved story tile preview with a better scraper':
+        'Prévia das publicações aprimorada com uma extração de '
+        'dados mais precisa',
+    'Improved story tile.': 'Melhorias no cartão da publicação.',
+    'Improved thread appearance': 'Melhorias na aparência das discussões',
+    'Improved thread list scrolling performance':
+        'Rolagem mais fluida na lista de discussões',
     'In memory of Taro': 'Em memória de Taro',
     'Inbox: {count}': 'Caixa de entrada: {count}',
+    'Increased cache size of collapse state to 100_000 entries':
+        'O cache do estado de recolhimento passou a comportar '
+        '100_000 entradas',
+    'Increased hit test area of URLs in comment text':
+        'Ampliada a área de toque dos links nos comentários',
+    'Increased max stale duration in cache interceptor for '
+            'comments from one minute to two minutes to lower chances '
+            'of being rate limited by HN (lemme know if you have '
+            'better idea for a more graceful way of comments fetching)':
+        'Para reduzir o risco de atingir o limite de solicitações '
+        'do HN, o cache pode fornecer comentários vencidos por '
+        'dois minutos em vez de um. Se tiver uma ideia melhor para '
+        'carregar os comentários, me avise!',
+    'Increased pixel ratio of shared screenshots':
+        'Aumento da densidade de pixels das capturas de tela '
+        'compartilhadas',
+    'Increased right side padding of compact story tile':
+        'Aumentado o espaçamento interno à direita nos cartões '
+        'compactos das publicações',
     'Indexed Story Tile': 'Numerar cartões de publicações',
     'Interesting': 'Interessante',
     'It will take longer time.': 'Isso levará mais tempo.',
@@ -6843,6 +12106,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Last downloaded at {dateTime}': 'Último download em {dateTime}',
     'Launches of YC startups': 'Lançamentos de startups da YC',
     'Lazy': 'Sob demanda',
+    'Lazy loading.': 'Carregamento sob demanda.',
     'Leading slide action': 'Ação ao deslizar no início',
     'Left': 'Esquerda',
     'Light': 'Claro',
@@ -6884,9 +12148,16 @@ translationCatalogs = <String, Map<String, String>>{
         'Mantenha pressionado o título da publicação para copiar a '
         'URL do artigo',
     'Look And Feel': 'Aparência',
+    'Lowered iOS minimal requirement from 26 to 18.6':
+        'A versão mínima do iOS passou de 26 para 18.6',
     'Manual Pagination': 'Paginação manual',
     'Mark all as read': 'Marcar tudo como lido',
     'Mark as Read on': 'Marcar como lida ao',
+    'Material 3 design.': 'Design do Material 3.',
+    'Missing comments in sub-thread due to corrupt collapse '
+            'state':
+        'Dados corrompidos sobre o estado de recolhimento '
+        'ocultavam comentários nas discussões secundárias',
     'Monthly "Who Is Hiring" threads': 'Tópicos mensais de “Who Is Hiring”',
     'More': 'Mais',
     'Most active current discussions': 'Discussões mais ativas do momento',
@@ -6898,9 +12169,13 @@ translationCatalogs = <String, Map<String, String>>{
     'NOOB COMMENTS': 'COMENTÁRIOS INICIANTES',
     'NOOB STORIES': 'POSTS INICIANTES',
     'Natural': 'Natural',
+    'New comment indicator.': 'Indicador de novos comentários.',
+    'New features suggested by @octoshrimpy':
+        'Novos recursos sugeridos por @octoshrimpy',
     'New replies to your comments or stories will show up here.':
         'Novas respostas aos seus comentários ou publicações '
         'aparecerão aqui.',
+    'New story tile layout.': 'Novo layout dos cartões das publicações.',
     'Newest first': 'Mais recentes primeiro',
     'No': 'Não',
     'No favorite comment.': 'Nenhum comentário favorito.',
@@ -6924,6 +12199,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Offline Mode': 'Modo offline',
     'Offline mode activated.': 'Modo offline ativado.',
     'Offline mode deactivated.': 'Modo offline desativado.',
+    'Offline mode now can include web pages.':
+        'O modo offline agora pode incluir páginas da web.',
     'Okay': 'OK',
     'Oldest first': 'Mais antigos primeiro',
     'Open any Hacker News links in Hacki via the system share '
@@ -6935,13 +12212,40 @@ translationCatalogs = <String, Map<String, String>>{
         'Abrir o Hacki sem conexão não encerra mais sua sessão. As '
         'publicações ocultas continuam ocultas após atualizar a '
         'lista.',
+    'Optimized URL preview parsing': 'Otimizada a análise das prévias de URLs',
+    'Option to disable highlighted new comments (new comments '
+            'snack bar will still be displayed)':
+        'Opção de desativar o destaque de comentários novos sem '
+        'ocultar o aviso de novos comentários',
+    'Option to disable preview text on collapsed comment tile':
+        'Opção de ocultar a prévia do texto nos comentários '
+        'recolhidos',
+    'Option to enable swipe gesture for switching between tabs.':
+        'Opção de deslizar para trocar de aba.',
+    'Option to skip collapsed comments when using thread '
+            'navigation buttons':
+        'Opção de pular comentários recolhidos ao usar os botões '
+        'de navegação da discussão',
+    'Other minor UI changes.': 'Outros pequenos ajustes na interface.',
+    'Overrode back button to shrink the story screen instead '
+            'of returning on tablet.':
+        'Em tablets, o botão Voltar agora reduz a tela da '
+        'publicação em vez de sair dela.',
     'POOL': 'REPESCAGEM',
     'Particularly good comments from over the years':
         'Comentários que se destacaram ao longo dos anos',
     'Password': 'Senha',
     'Pause video': 'Pausar vídeo',
+    'Performance and small UI improvements.':
+        'Melhor desempenho e pequenos ajustes na interface.',
+    'Performance boost. (Thanks to Flutter 3.0)':
+        'Melhor desempenho graças ao Flutter 3.0.',
+    'Performance improvements.': 'Melhorias de desempenho.',
     'Persist Collapse State': 'Salvar estado de recolhimento',
+    'Persisted collapse state for comments':
+        'O estado de recolhimento dos comentários fica salvo',
     'Pick up where you left off': 'Continue de onde parou',
+    'Pick up where you left off.': 'Continue de onde parou.',
     'Pin': 'Fixar',
     'Pin a Thread': 'Fixar uma discussão',
     'Pin comment threads and revisit your last 50 stories in '
@@ -6960,6 +12264,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Please {dependencies} first.': 'Primeiro, {dependencies}.',
     'Points': 'Pontos',
     'Port': 'Porta',
+    'Possible bug fix for #58. (fingers crossed)':
+        'Possível solução para #58. Vamos torcer!',
     'Possible parsing failure for item with id {itemId}...':
         'Possível falha de análise no item de ID {itemId}...',
     'Post submitted.': 'Publicação enviada.',
@@ -6983,15 +12289,36 @@ translationCatalogs = <String, Map<String, String>>{
             'Settings.':
         'Leia as notas de versão após uma atualização ou abra o '
         'Histórico de alterações nas Configurações.',
+    'Read stories will now be greyed out.':
+        'As publicações lidas agora aparecem em cinza.',
+    'Read story IDs caching': 'Cache dos IDs das publicações lidas',
     'Read story marking is disabled.':
         'A marcação de publicações lidas está desativada.',
+    'Reading experience improvements.': 'Melhorias na experiência de leitura.',
+    'Reduced haptic feedback when collapsing comments.':
+        'Reduzida a resposta tátil ao recolher comentários.',
     'Regular': 'Normal',
+    'Release comment lock on tap': 'O comentário é desbloqueado ao toque',
     'Remove': 'Remover',
     'Remove all favorites?': 'Remover todos os favoritos?',
     'Remove all pins?': 'Remover todos os itens fixados?',
+    "Removed `no new comments` snack bar. (I think it's rather "
+            'noisy)':
+        'Removido o aviso `Não há novos comentários`, que eu '
+        'achava um pouco incômodo.',
+    'Removed comments refresh guard which prevents user to see '
+            'latest comments':
+        'Removida uma restrição de atualização que impedia a '
+        'exibição dos comentários mais recentes',
+    'Removed duplicate highlight animation':
+        'Removida a animação de destaque duplicada',
     'Removed from Pins.': 'Removido dos itens fixados.',
     'Removed from favorites.': 'Removido dos favoritos.',
     'Reorder {action}': 'Reordenar {action}',
+    'Replaced `ListView` with `ListView.builder`.':
+        'Substituição de `ListView` por `ListView.builder`.',
+    'Replaced `jobs` tab with `best` tab.':
+        'A aba `Melhores` substitui a aba `Empregos`.',
     'Replies and edits appear immediately after you submit '
             'them.':
         'As respostas e edições aparecem assim que você as envia.',
@@ -7005,6 +12332,12 @@ translationCatalogs = <String, Map<String, String>>{
     'Reset Tips': 'Redefinir dicas',
     'Reset item actions': 'Redefinir ações dos itens',
     'Reset tabs': 'Redefinir abas',
+    'Reset thread navigation button positions when disabled':
+        'As posições dos botões de navegação da discussão são '
+        'restauradas ao desativá-los',
+    'Resizable submission panel in tablet mode.':
+        'Agora você pode redimensionar o painel de envio no modo '
+        'tablet.',
     'Restore Default Settings': 'Restaurar configurações padrão',
     'Restore default settings?': 'Restaurar configurações padrão?',
     'Restore default tabs?': 'Restaurar as abas padrão?',
@@ -7016,8 +12349,10 @@ translationCatalogs = <String, Map<String, String>>{
         'tela inicial voltou a mostrar o progresso dos downloads '
         'assim que começam.',
     'Retry': 'Tentar novamente',
+    'Return of true dark mode.': 'Retorno do modo escuro com fundo preto.',
     'Rich Story Tile': 'Cartão detalhado de publicação',
     'Right': 'Direita',
+    'Roboto Slab as default font.': 'Roboto Slab como fonte padrão.',
     'SHOW': 'PROJETOS',
     'Safari Reader': 'Leitor do Safari',
     'Save': 'Salvar',
@@ -7041,6 +12376,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Search on HN': 'Buscar no HN',
     'Secondary slide action': 'Ação secundária ao deslizar',
     'See all pins': 'Ver todos os itens fixados',
+    'Separate screen for pins': 'Tela separada para os itens fixados',
     'Settings': 'Configurações',
     'Share': 'Compartilhar',
     'Share as image': 'Compartilhar como imagem',
@@ -7062,9 +12398,15 @@ translationCatalogs = <String, Map<String, String>>{
     'Show translated comments when opening a thread.':
         'Mostrar comentários traduzidos ao abrir uma discussão.',
     'Show translation': 'Mostrar tradução',
+    'Shrunk comment JSON before storing it in local DB':
+        'Reduzido o tamanho do JSON dos comentários antes de '
+        'salvá-lo no banco de dados local',
     'Skip Buttons': 'Botões de navegação entre comentários',
     'Skip over Collapsed Comments': 'Pular comentários recolhidos',
     'Small': 'Pequena',
+    'Small improvements.': 'Pequenas melhorias.',
+    'Some refactoring.': 'Parte do código foi reorganizada.',
+    'Some small bugfixes.': 'Correção de alguns erros menores.',
     'Something went wrong...': 'Algo deu errado...',
     'Something went wrong...{face}': 'Algo deu errado...{face}',
     'Source code': 'Código-fonte',
@@ -7084,9 +12426,16 @@ translationCatalogs = <String, Map<String, String>>{
     'Submit': 'Publicar',
     'Submit?': 'Publicar?',
     'Submitted': 'Enviados',
+    'Support for predictive back gesture.':
+        'Suporte ao gesto de voltar preditivo.',
     'Swap leading and trailing panes': 'Trocar os painéis de início e fim',
     'Swap slidable panes': 'Trocar painéis deslizantes',
     'Swipe Gesture for Switching Tabs': 'Deslizar para alternar abas',
+    'Swipe left on comment tile to view its parents without '
+            'scrolling all the way up.':
+        'Deslize um comentário para a esquerda para ver os '
+        'anteriores na mesma discussão sem precisar rolar até o '
+        'topo.',
     'Swipe left to view all ancestor comments.':
         'Deslize para a esquerda para ver todos os comentários '
         'anteriores.',
@@ -7100,6 +12449,10 @@ translationCatalogs = <String, Map<String, String>>{
         'ou compartilhar',
     'Swipe right to reply, vote, and more.':
         'Deslize para a direita para responder, votar e mais.',
+    'Switched from `ListView` to `ListView.builder` for '
+            'displaying comments in story screen.':
+        'Substituição de `ListView` por `ListView.builder` para '
+        'exibir comentários na tela da publicação.',
     'Sync completed.': 'Sincronização concluída.',
     'Sync from Hacker News': 'Sincronizar com o Hacker News',
     'System': 'Sistema',
@@ -7110,6 +12463,7 @@ translationCatalogs = <String, Map<String, String>>{
         'T_T Ops... Não foi possível interpretar a URL. Tente '
         'novamente mais tarde.',
     'Tab Settings': 'Configurações das abas',
+    'Tab customization settings': 'Configurações de personalização das abas',
     'Tab order': 'Ordem das abas',
     'Take a quick tour to see what Hacki can do?':
         'Fazer um tour rápido para conhecer os recursos do Hacki?',
@@ -7141,6 +12495,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Tap to adjust thread appearance in Settings.':
         'Toque para ajustar a aparência das discussões nas '
         'configurações.',
+    'Tapping on comment in notification or history screen will '
+            'now lead you directly to the comment.':
+        'Toque em um comentário nas notificações ou no histórico '
+        'para ir direto a ele.',
     'Taro and a dog curled up asleep, back to back':
         'Taro e um cachorro dormindo enroscados, de costas um para '
         'o outro',
@@ -7169,12 +12527,14 @@ translationCatalogs = <String, Map<String, String>>{
             'settings':
         'A prévia do texto em comentários recolhidos pode ser '
         'desativada nas configurações',
+    'Text rendering improvements.': 'Melhorias na exibição do texto.',
     'Text scale factor: {label}': 'Escala do texto: {label}',
     'The newest Ask HN (text) posts':
         'As publicações de texto mais recentes do Ask HN',
     'The newest Show HN posts': 'As publicações mais recentes do Show HN',
     'The newest submissions': 'As publicações mais recentes',
     'Theme': 'Tema',
+    'Theming refactor': 'Reorganização do código dos temas',
     'This will not affect favorites saved in your Hacker News '
             'account.':
         'Isso não afetará os favoritos salvos na sua conta do '
@@ -7205,8 +12565,11 @@ translationCatalogs = <String, Map<String, String>>{
     'Turn on True Dark Mode in settings to use black background':
         'Ative o modo escuro absoluto nas configurações para usar '
         'um fundo preto',
+    'UI improvements.': 'Melhorias na interface.',
+    'UX improvements.': 'Melhorias na experiência de uso.',
     'Unblock': 'Desbloquear',
     'Unblock this user?': 'Desbloquear este usuário?',
+    'Under the Hood': 'Nos bastidores',
     'Undo flags on stories and comments.':
         'Retire denúncias de publicações e comentários.',
     'Unfavorite': 'Remover dos favoritos',
@@ -7214,6 +12577,12 @@ translationCatalogs = <String, Map<String, String>>{
     'Unpin': 'Desafixar',
     'Updated Flutter to 3.50.4.':
         'O Flutter foi atualizado para a versão 3.50.4.',
+    'Updated colors across onboarding and thread screens':
+        'Novas cores no guia de boas-vindas e nas discussões',
+    'Updated thread appearance with multi-color indent lines':
+        'As discussões agora mostram linhas de recuo de várias '
+        'cores',
+    'Upgraded to Flutter 3.41.4': 'Atualização para o Flutter 3.41.4',
     'Upvote': 'Votar a favor',
     'Upvoted': 'Voto a favor enviado',
     'Url': 'URL',
@@ -7256,6 +12625,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Web View Bottom Sheet': 'Painel inferior de navegação',
     'Web page not available.': 'Página da web indisponível.',
     'Welcome to Hacki!': 'Boas-vindas ao Hacki!',
+    "What's Changed": 'Alterações',
+    "What's New": 'Novidades',
     "What's beyond the universe?": 'O que existe além do universo?',
     'What’s new in Hacki {version}': 'Novidades do Hacki {version}',
     'When you find yourself too deep in a thread, you can '
@@ -7283,6 +12654,28 @@ translationCatalogs = <String, Map<String, String>>{
             'stories.':
         'Você está no modo offline. Saia desse modo para buscar as '
         'publicações mais recentes.',
+    'You can now be directed straight to reader mode when it '
+            'is available.':
+        'Agora você pode ir direto para o modo de leitura quando '
+        'ele estiver disponível.',
+    'You can now edit your comments.':
+        'Agora você pode editar seus comentários.',
+    'You can now open and view comment thread in separate '
+            'screen.':
+        'Agora você pode abrir uma discussão em outra tela.',
+    'You can now submit links to Hacker News using Hacki.':
+        'Agora você pode enviar links para o Hacker News pelo '
+        'Hacki.',
+    'You can now swipe the comment tile to right to reply and '
+            'vote.':
+        'Deslize o cartão de um comentário para a direita para '
+        'responder ou votar.',
+    'You can now tap on the top of comment tile to collapse '
+            'the comment.':
+        'Toque na parte superior do cartão de um comentário para '
+        'recolhê-lo.',
+    'You can now view and participate in polls.':
+        'Agora você pode consultar enquetes e participar delas.',
     'You can select text in the comment before tapping on '
             'Share button and the text will be highlighted in the '
             'resulting screenshot.':
@@ -7309,15 +12702,80 @@ translationCatalogs = <String, Map<String, String>>{
         'aqui.',
     'Your past comments and stories will show up here.':
         'Seus comentários e publicações anteriores aparecerão aqui.',
+    'access to Wikipedia and Wiktionary from text selection '
+            'toolbar.':
+        'Acesso à Wikipédia e ao Wikcionário pela barra de seleção '
+        'de texto.',
+    'add `View root` button.': 'Adicionado o botão `Ver início`.',
+    "add ability to customize app's accent color.":
+        'Opção de personalizar a cor de destaque do app.',
+    'add ability to customize text scale factor.':
+        'Opção de personalizar o fator de escala do texto.',
+    'add ability to import favorites using QR code.':
+        'Agora você pode importar favoritos com um código QR.',
+    'add ability to launch URLs in Custom Tabs on Android.':
+        'Opção de abrir URLs nas Custom Tabs do Android.',
+    'add ability to mark stories as read once scrolling past.':
+        'Opção de marcar as publicações como lidas ao rolar a tela '
+        'e passar por elas.',
+    'add ability to remove favorites by swiping.':
+        'Agora você pode deslizar um favorito para removê-lo.',
+    'add ability to render code snippets.':
+        'Suporte à exibição de trechos de código.',
+    'add ability to search in thread.':
+        'Agora você pode buscar dentro de uma discussão.',
+    'add ability to use Material 3 (experimental).':
+        'Opção de usar o Material 3 (experimental).',
+    'add ability to use pagination in home page.':
+        'Opção de usar paginação na página inicial.',
+    'add collapse/expand animation to comment tile.':
+        'Nova animação ao recolher ou expandir comentários.',
+    'add date range quick actions in search screen. (suggested '
+            'by @LazyGeniusMan)':
+        'Novos atalhos para escolher um intervalo de datas na '
+        'busca (sugestão de @LazyGeniusMan).',
+    'add favorite to action menu.':
+        'Nova opção para adicionar aos favoritos pelo menu de '
+        'ações.',
+    'add flutter as submodule': 'Flutter adicionado como submódulo',
+    'add keyword filter.': 'Adicionado um filtro de palavras-chave.',
+    'add link to privacy policy.':
+        'Adicionado um link para a política de privacidade.',
+    'add monochrome icons for Android 13. (suggested by '
+            '@bblacher)':
+        'Novos ícones monocromáticos para Android 13 (sugestão de '
+        '@bblacher).',
+    'add sharing option.': 'Nova opção de compartilhamento.',
+    'add timeout.': 'Adicionado um limite de tempo de espera.',
+    'allow exporting favorites to clipboard.':
+        'Agora você pode exportar os favoritos para a área de '
+        'transferência.',
     'ask_hn': 'PERGUNTAS',
+    'banner cleanup.': 'Simplificação da faixa de aviso.',
     'blocked': 'bloqueado',
+    'bugfixes.': 'Correção de erros.',
+    'bump Flutter version and add `Noto Serif` font.':
+        'Flutter atualizado e fonte `Noto Serif` adicionada.',
+    'bump Flutter version to 3.10.1':
+        'Atualização do Flutter para a versão 3.10.1',
+    'bump Flutter version to 3.19.4':
+        'Atualização do Flutter para a versão 3.19.4',
+    'bump flutter to 3.7.2': 'Atualização do Flutter para a versão 3.7.2',
+    'bump flutter to 3.7.3': 'Atualização do Flutter para a versão 3.7.3',
+    'bump flutter version.': 'Atualização da versão do Flutter.',
+    'bump versions.': 'Atualização de versões.',
+    'bumped version.': 'Atualização da versão.',
     'by OP': 'pelo autor da publicação',
     'by me': 'por mim',
+    'by {author} in {pullRequest}': 'por {author} em {pullRequest}',
     'by {author} {time}': 'por {author} {time}',
+    'cleanup.': 'Limpeza do código.',
     'clear': 'Limpar',
     'close': 'fechar',
     'comment': 'Comentário',
     'date range': 'Intervalo de datas',
+    'date time display customization.':
+        'Personalização da exibição de data e hora.',
     'dead': 'removido',
     'deleted': 'excluído',
     'disable {preference}': 'desative {preference}',
@@ -7345,6 +12803,50 @@ translationCatalogs = <String, Map<String, String>>{
     'exact match': 'correspondência exata',
     'expand': 'expandir',
     'experimental.': 'experimental.',
+    'fetch comments from HN web more gracefully while on wifi.':
+        'Melhorias no carregamento dos comentários do site do HN '
+        'via Wi-Fi.',
+    'fix RegExp.': 'Correção de RegExp.',
+    'fix auth for user with no activity.':
+        'Corrigida a autenticação de usuários sem atividade.',
+    'fix broken lazy loading.': 'Correção do carregamento sob demanda.',
+    'fix capitalization.': 'Correção do uso de maiúsculas.',
+    'fix ci.': 'Correção da integração contínua.',
+    'fix comment text parsing.':
+        'Correção da análise do texto dos comentários.',
+    'fix comment tile and bottom navigation bar.':
+        'Correções no cartão de comentários e na barra de '
+        'navegação inferior.',
+    'fix comments repo.': 'Correção do repositório de comentários.',
+    'fix crashing on iOS.': 'Corrigida uma falha que fechava o app no iOS.',
+    'fix err msg.': 'Correção da mensagem de erro.',
+    'fix expand animation.': 'Correção da animação de expansão.',
+    'fix link button.': 'Correção do botão de link.',
+    'fix manual pagination button.': 'Correção do botão de paginação manual.',
+    'fix new comment indicator.': 'Correção do indicador de novos comentários.',
+    'fix offline mode.': 'Correção do modo offline.',
+    'fix onboarding flow.': 'Correção do guia de boas-vindas.',
+    'fix push notification.': 'Correção das notificações push.',
+    'fix regex for getting item id.':
+        'Correção da expressão regular que extrai o ID do item.',
+    'fix reply box in full screen.':
+        'Correção da caixa de resposta em tela cheia.',
+    'fix status bar for android.': 'Correção da barra de status no Android.',
+    'fix story tile description fallback.':
+        'Correção do texto alternativo quando falta a descrição no '
+        'cartão da publicação.',
+    'fix text scaling.': 'Correção do ajuste de escala do texto.',
+    'fix the bug where draft is deleted without confirmation.':
+        'Os rascunhos não são mais excluídos sem confirmação.',
+    'fix time machine.': 'Correção da Máquina do tempo.',
+    'fix url parsing.': 'Correção da análise de URLs.',
+    'fixed inconsistent color on status bar.':
+        'A cor da barra de status foi uniformizada.',
+    'fixed occasional over scrolling after collapsing a '
+            'comment.':
+        'Corrigida a rolagem excessiva que às vezes ocorria ao '
+        'recolher um comentário.',
+    'font customization.': 'Personalização da fonte.',
     'from {date}': 'De {date}',
     'from {start} to {end}': 'De {start} a {end}',
     'front_page': 'DESTAQUES',
@@ -7357,6 +12859,15 @@ translationCatalogs = <String, Map<String, String>>{
     'if disabled, tap on the top of comment tile to collapse.':
         'se desativado, toque na parte superior do cartão do '
         'comentário para recolher.',
+    'improve date range picker in search screen. (suggested by '
+            '@LazyGeniusMan)':
+        'Melhorias no seletor de intervalo de datas da tela de '
+        'busca (sugestão de @LazyGeniusMan).',
+    'improve onboarding experience.': 'Melhorias no guia de boas-vindas.',
+    'improve search experience.': 'Melhorias na busca.',
+    'improve shortcut buttons.': 'Melhorias nos botões de atalho.',
+    'improvements on HN and in-thread search UX.':
+        'Melhorias na busca no HN e nas discussões.',
     'just now': 'agora mesmo',
     'keep the back and forward buttons together with the skip '
             'buttons. If disabled, they can be dragged around on their '
@@ -7365,15 +12876,25 @@ translationCatalogs = <String, Map<String, String>>{
         'navegação entre comentários. Se desativado, eles podem '
         'ser arrastados separadamente.',
     'loading failed.': 'falha ao carregar.',
+    'make slide panel less sensitive to gestures while thread '
+            'is being scrolled.':
+        'O painel deslizante ficou menos sensível a gestos durante '
+        'a rolagem de uma discussão.',
+    'minor UI fixes and improvements.':
+        'Pequenas correções e melhorias na interface.',
     'more space for more text on rich story tile.':
         'mais espaço para texto no cartão detalhado da publicação.',
+    'navigation shorts.': 'Atalhos de navegação.',
     'new': 'novos',
+    'new font.': 'Nova fonte.',
     'newest first': 'mais recentes primeiro',
     'no comment yet': 'ainda sem comentários',
     'no comment yet.': 'ainda sem comentários.',
     'no preview text for collapsed comments.':
         'não mostrar a prévia do texto em comentários recolhidos.',
     'num_cmt': 'Número de comentários',
+    'option to disable auto-scroll.':
+        'Opção de desativar a rolagem automática.',
     'or': 'ou',
     'past day': 'Último dia',
     'past month': 'Último mês',
@@ -7389,8 +12910,16 @@ translationCatalogs = <String, Map<String, String>>{
         'manter o estado de recolhimento dos comentários ao sair '
         'de uma discussão.',
     'quote': 'citar',
+    'quotes and emphasis rendering.':
+        'Formatação de citações e trechos em destaque.',
     'real dark.': 'escuro de verdade.',
+    'remove extra bottom padding of modal sheet on Android.':
+        'Removido o espaço extra na parte inferior do painel modal '
+        'no Android.',
     'reset': 'redefinir',
+    'response indicator.': 'Indicador de resposta.',
+    'revert removal of dark mode with gray background.':
+        'Retorno do modo escuro com fundo cinza.',
     'scrolling past': 'passar pela publicação',
     'scrolling past or tapping': 'passar pela publicação ou tocar',
     'send': 'enviar',
@@ -7423,6 +12952,11 @@ translationCatalogs = <String, Map<String, String>>{
     'show_hn': 'PROJETOS',
     'skip over collapsed comments during navigation.':
         'pular os comentários recolhidos durante a navegação.',
+    'slightly optimize homepage performance.':
+        'Pequena melhoria no desempenho da página inicial.',
+    'small UI changes to search screen.':
+        'Pequenos ajustes na interface de busca.',
+    'small UI fixes.': 'Pequenas correções na interface.',
     'so you can get stuff done.': 'para você conseguir fazer outras coisas.',
     'story': 'Publicação',
     'swipe gesture only': 'apenas com gesto de deslizar',
@@ -7432,10 +12966,23 @@ translationCatalogs = <String, Map<String, String>>{
         'na lixeira para ocultar a publicação em vez de esmaecê-la.',
     'system default': 'padrão do sistema',
     'tapping': 'tocar',
+    'tiny fix.': 'Pequena correção.',
+    'update Fastfile.': 'Atualização de Fastfile.',
+    'update GitHub action.': 'Atualização da ação do GitHub.',
+    'update bottom sheet.': 'Atualização do painel inferior.',
+    'update comment tile.': 'Atualização do cartão de comentários.',
+    'update commit_check.yml': 'Atualização de commit_check.yml',
+    'update fontsize.': 'Atualização do tamanho da fonte.',
+    'update publish_ios.yml': 'Atualização de publish_ios.yml',
+    'update story tile.': 'Atualização do cartão da publicação.',
+    'update tap target of story tile.':
+        'Ajustada a área de toque dos cartões das publicações.',
     'use Custom tabs for URLs. If disabled, default browser is '
             'used instead.':
         'usar abas personalizadas para URLs. Se desativado, usar o '
         'navegador padrão.',
+    'use version number from `pubspec.yaml`':
+        'Uso do número de versão de `pubspec.yaml`',
     'wallpaper colors.': 'cores do papel de parede.',
     '{count, plural, =1{1 new comment fetched.} other{{count} '
             'new comments fetched.}}':
@@ -7530,28 +13077,118 @@ translationCatalogs = <String, Map<String, String>>{
     'ACTIVE': '活跃',
     'API': 'API',
     'ASK': '问答',
+    'Ability to drag thread navigation buttons to place them '
+            'anywhere on the screen':
+        '可将讨论串导航按钮拖到屏幕上的任意位置。',
+    'Ability to mark stories as read from home page.': '可在首页将文章标记为已读。',
+    'Ability to restore default settings (excluding accent '
+            'color and light/dark mode settings)':
+        '可恢复默认设置，保留强调色和浅色或深色模式设置。',
+    'Ability to share pins': '可分享置顶内容。',
+    'Ability to show url in story tile.': '可在文章卡片上显示网址。',
+    'Ability to swipe to vote or open the Time Machine sheet':
+        '可通过滑动投票或打开时光机面板。',
+    'Ability to sync favorites from your Hacker News account.':
+        '可从 Hacker News 账号同步收藏。',
     'Abort downloading?': '中止下载？',
     'Abort editing?': '放弃编辑？',
     'About': '关于',
     'About {username}': '关于 {username}',
     'About {username}. {about}': '关于 {username}。{about}',
     'Accent Color': '强调色',
+    'Access to action menu from home screen.': '可从首页打开操作菜单。',
     'Add domain': '添加域名',
     'Add it to your favorites.': '将其添加到收藏。',
     'Add keyword': '添加关键词',
+    'Add local push notification for iOS.': 'iOS 新增本地通知。',
+    'Add tests.': '新增测试。',
     'Add the new Stories on Hacker News widget and resize it '
             'to show one, three, six or ten stories.':
         '添加新的“Stories on Hacker News”小组件，调整大小即可显示 1、3、6 或 10 篇文章。',
     'Add to favorites': '添加到收藏',
     'Added': '新增',
+    'Added "Search Hacker News" shortcut to the context menu':
+        '在快捷菜单中添加了“搜索 Hacker News”快捷方式。',
+    'Added GitHub Action for building Android APKs':
+        '新增用于构建 Android APK 的 GitHub Action。',
+    'Added Material You dynamic colors on Android (contributed '
+            'by @eames-palmer)':
+        'Android 新增 Material You 动态配色（由 @eames-palmer 贡献）。',
+    'Added `View in Browser` button to swipe right menu':
+        '在右滑菜单中添加了 `在浏览器中查看`按钮。',
+    'Added a button on the thread screen for quick access to '
+            'settings screen':
+        '讨论串页面新增快速打开设置的按钮。',
+    'Added a selector on settings page to select the data '
+            'source for stories.':
+        '可在设置页面选择文章的数据来源。',
+    'Added ability for split view to be expanded to full '
+            'screen.':
+        '分栏视图现在可展开为全屏。',
+    'Added ability to launch Hacki using Hacker News links '
+            '(Android only).':
+        '支持通过 Hacker News 链接启动 Hacki（仅限 Android）。',
+    'Added ability to launch from system share sheet.': '可从系统分享菜单启动 Hacki。',
+    'Added ability to open HTTP links (Android only) (Thanks '
+            'to @Efreak).':
+        '支持打开 HTTP 链接（仅限 Android，感谢 @Efreak）。',
+    'Added an option in settings to display index on story '
+            'tile.':
+        '可在设置中选择显示文章卡片序号。',
+    'Added an option in settings to hide story instead of '
+            'marking it gray.':
+        '可在设置中选择隐藏已读文章，不再将其显示为灰色。',
+    'Added an option to disable text scaling on share screen.': '可在分享页面关闭文字缩放。',
+    'Added an option to save image on share screen.': '分享页面新增保存图片选项。',
+    'Added capitalization to text fields.': '输入框新增自动大写功能。',
+    'Added clear data button.': '新增清除数据按钮。',
+    'Added custom filters for searching.': '新增自定义搜索筛选条件。',
+    'Added font size setting to comments screen.': '评论页面新增字号设置。',
+    'Added import from files options for favorites import.': '新增从文件导入收藏的选项。',
+    'Added last download date on settings screen.': '设置页面新增上次下载日期。',
+    'Added metadata of user to bottom menu.': '底部菜单新增用户信息。',
+    'Added metadata to story tile. (as suggested in #28)':
+        '文章卡片新增元数据（采纳 #28 的建议）。',
+    'Added more usage tips': '新增更多使用提示。',
+    'Added offline mode.': '新增离线模式。',
+    'Added onboarding flow.': '新增新手引导。',
+    'Added option to disable floating buttons on the thread '
+            'screen':
+        '可选择关闭讨论串页面的浮动按钮。',
+    'Added option to filter for new comments in thread search':
+        '在讨论串中搜索时，可选择只显示新评论。',
+    'Added points and number of comments filters to search '
+            'screen':
+        '搜索页面新增按得分和评论数量筛选的功能。',
+    'Added preview image alignment setting': '新增预览图片对齐方式设置。',
+    'Added separate screens for favorite stories and comments.':
+        '收藏的文章和评论现在分别在独立页面显示。',
+    'Added share button.': '新增分享按钮。',
+    'Added support for Siri suggestions (iOS only).': '支持 Siri 建议（仅限 iOS）。',
+    'Added support for tablet.': '新增平板电脑支持。',
+    'Added tap anywhere to collapse.': '新增点击任意位置折叠的功能。',
+    'Added the ability to tap a comment in Time Machine to '
+            'jump directly to it in the thread':
+        '点击时光机中的评论，即可直接跳转到讨论串中的对应位置。',
+    'Added the ability to tap a story tile’s favicon to open '
+            'its URL':
+        '点击文章卡片上的网站图标即可打开文章链接。',
     'Added to Pins.': '已添加到置顶。',
     'Added to favorites.': '已添加到收藏。',
+    'Adjust dismissal thresholds for search and ancestor '
+            'comment sheets':
+        '调整了滑动关闭搜索和上级评论面板所需的距离。',
     'All': '全部',
     'All favorites have been removed.': '已删除所有收藏。',
+    'Allowed favorites and pins to be synced across devices. '
+            '(iOS only)':
+        '收藏和置顶可在设备间同步（仅限 iOS）。',
+    'Allowed users to sort comments in story screen.': '可在文章页面对评论排序。',
     'Ancestors:': '上级评论：',
     'Android': 'Android',
     'Ask HN (text) posts with at least a few points': '至少获得几分的 Ask HN 文字投稿',
     'At level {level}.': '第 {level} 层。',
+    'Auto scroll improvements.': '改进了自动滚动。',
     'Available tabs': '可用标签页',
     'BEST': '精选',
     'BEST COMMENTS': '热门评论',
@@ -7559,6 +13196,16 @@ translationCatalogs = <String, Map<String, String>>{
     'Back to previous position': '返回上一个位置',
     'Block': '屏蔽',
     'Block this user?': '屏蔽此用户？',
+    'Bug fixes.': '修复了一些问题。',
+    'Bugfixes.': '修复了一些问题。',
+    'Bump Flutter to 3.22.2.': 'Flutter 已更新至 3.22.2。',
+    'Bump Flutter version to 3.47.7': 'Flutter 已更新至 3.47.7。',
+    'Bump Flutter version to 3.7.1.': 'Flutter 已更新至 3.7.1。',
+    'Bump flutter version to 3.22.3.': 'Flutter 已更新至 3.22.3。',
+    'Bumped Flutter version to 3.24.3.': 'Flutter 已更新至 3.24.3。',
+    'Bumped Flutter version to 3.3.2.': 'Flutter 已更新至 3.3.2。',
+    'Bumped JVM and Java versions for Android':
+        '升级了 Android 使用的 JVM 和 Java 版本。',
     'CLASSIC': '经典',
     'Cache cleared!': '缓存已清除！',
     'Cancel': '取消',
@@ -7567,6 +13214,11 @@ translationCatalogs = <String, Map<String, String>>{
     'Cat resting on a brown bag': '趴在棕色包包上休息的猫',
     'Cat sitting on a yellow bag in a cubby': '坐在柜格里黄色包包上的猫',
     'Changed': '变更',
+    'Changed caching strategy for comments so that rate limit '
+            'error happens less often':
+        '调整了评论缓存策略，减少请求频率超限的情况。',
+    'Changed reply fetching interval from 1 min to 5 mins.':
+        '获取回复的间隔从 1 分钟改为 5 分钟。',
     'Changelog': '更新日志',
     'Choose from 10 app languages. On Android and iOS 18 or '
             'later, translate English comments on your device '
@@ -7610,6 +13262,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Could not read file.': '无法读取文件。',
     'Current front page submissions': '当前首页上的投稿',
     'Current tabs': '当前标签页',
+    'Customization of tab bar.': '可自定义标签栏。',
     'Customize item actions': '自定义条目操作',
     'Customize swipe actions and swap the left and right '
             'sides. Preview, hide or reorder menu actions.':
@@ -7626,14 +13279,30 @@ translationCatalogs = <String, Map<String, String>>{
     'Default settings restored.': '已恢复默认设置。',
     'Default tab bar': '默认标签栏',
     'Default text scale factor': '默认文字缩放比例',
+    'Delayed collapse cache initialization for smoother startup':
+        '延后初始化折叠状态缓存，让应用启动更流畅。',
     'Dev Mode': '开发者模式',
     'Dev mode disabled.': '开发者模式已关闭。',
     'Developer': '开发者',
+    'Disabled `barrierDismissible` for download completion '
+            'dialog':
+        '下载完成对话框已禁用 `barrierDismissible`，点击外部不再关闭对话框。',
+    'Disabled auto focus on in-thread search field if user '
+            'entered from completion snack bar.':
+        '从完成提示栏进入时，不再自动聚焦讨论串内的搜索框。',
+    'Disabled collapse state caching for comment threads. '
+            '(Need to think through this more, right now only story '
+            'threads will have their comments collapse state cached)':
+        '暂停缓存评论讨论串的折叠状态。这个功能还需再斟酌，目前仅缓存文章讨论串中的评论折叠状态。',
+    'Disabled last visit reminder when there is no internet '
+            'connection':
+        '未连接网络时，不再显示上次访问提醒。',
     'Disabling `Mark Read Stories` in settings will clear your '
             'existing read history':
         '在设置中关闭“已读文章标记”会清除现有的阅读记录',
     'Dismiss': '关闭',
     'Divider': '分隔线',
+    'Divider between story tiles.': '在文章卡片之间添加了分隔线。',
     'Do you want to block {author} and hide comments posted by '
             'this user?':
         '屏蔽 {author} 并隐藏此用户发布的评论？',
@@ -7653,6 +13322,9 @@ translationCatalogs = <String, Map<String, String>>{
         '正在下载文章（{downloaded}/{total}）',
     'Downvote': '反对',
     'Downvoted': '已反对',
+    'Draft will be cached and restored when the app is '
+            'relaunched. (temporary solution/walk-around for #53 )':
+        '草稿会缓存起来，重新启动应用时会自动恢复（#53 的临时解决方案）。',
     'Drag tabs across the divider to keep 1 to 5 tabs.':
         '将标签页拖过分隔线，保留 1 到 5 个标签页。',
     'Dynamic Colors': '动态配色',
@@ -7677,7 +13349,9 @@ translationCatalogs = <String, Map<String, String>>{
         '登录失败 '
         '{face}，你的账号可能需要完成验证码验证。请尝试在浏览器中登录以确认。如果确实需要验证，可在不再需要验证码后，稍晚在这里重试。',
     'Failed to save image.': '图片保存失败。',
+    'Fallback for web fetching failure': '新增网页获取失败时的备用方案。',
     'Fav a Story': '收藏文章',
+    'Favicon in story tile.': '文章卡片现在会显示网站图标。',
     'Favorite': '收藏',
     'Favorites imported successfully.': '收藏已成功导入。',
     'Feature Request': '功能建议',
@@ -7686,11 +13360,130 @@ translationCatalogs = <String, Map<String, String>>{
     'Filter Domains': '过滤域名',
     'Filter Keywords': '过滤关键词',
     'Filter stories by domain, including subdomains.': '可按域名过滤文章，子域名也在过滤范围内。',
+    'Fix comment tile.': '修复了评论卡片。',
+    'Fix download progress bar.': '修复了下载进度条。',
+    'Fix splash screen.': '修复了启动画面。',
     'Fixed': '修复',
+    'Fixed QR code favorites export': '修复了通过二维码导出收藏的功能。',
+    'Fixed an issue in comment cache which caused missing '
+            'comments in sub-thread screen.':
+        '修复了评论缓存导致子讨论串页面缺少评论的问题。',
+    'Fixed auto-scroll on search target tap': '修复了点击搜索结果时的自动滚动问题。',
+    "Fixed bug that collapsed comment still visible when it's "
+            'parent is collapsed. (#32)':
+        '修复了折叠上级评论后，已折叠的子评论仍然可见的问题（#32）。',
+    "Fixed bug that opening link doesn't work when the link "
+            'ends with a parenthesis (#33)':
+        '修复了以括号结尾的链接无法打开的问题（#33）。',
+    'Fixed collapsed comment tile when comment is flagged or '
+            'deleted':
+        '修复了已举报或已删除的评论卡片折叠后的显示问题。',
+    'Fixed comment list view auto-scroll behavior': '修复了评论列表的自动滚动问题。',
+    'Fixed comment order update while loading is in progress':
+        '修复了加载期间更新评论顺序的问题。',
+    'Fixed comment parser.': '修复了评论解析器。',
+    'Fixed comment seeking animation for in-thread search':
+        '修复了在讨论串中搜索时定位评论的动画。',
+    'Fixed comment text parsing': '修复了评论文本解析问题。',
+    'Fixed comment tile on share screen.': '修复了分享页面的评论卡片。',
+    'Fixed comments being incorrectly marked as collapsed or '
+            'hidden':
+        '修复了评论被错误标记为已折叠或已隐藏的问题。',
+    'Fixed comments cubit.': '修复了评论的 Cubit。',
+    'Fixed comments not being uncollapsed on refresh.': '修复了刷新后评论不展开的问题。',
+    'Fixed conflicting gestures.': '解决了手势冲突问题。',
+    'Fixed deep links, including iOS cold start and back '
+            'navigation (contributed by @eames-palmer)':
+        '修复了深层链接问题，包括 iOS 冷启动和返回导航（由 @eames-palmer 贡献）。',
+    'Fixed deleted and dead comments being uncollapsible.':
+        '修复了无法折叠已删除或已失效评论的问题。',
+    'Fixed download progress indicator blocking active snack '
+            'bars':
+        '修复了下载进度指示器遮挡提示栏的问题。',
+    'Fixed download progress indicator.': '修复了下载进度指示器。',
+    'Fixed duplicate search request due to incorrect equality '
+            'check':
+        '修复了相等性判断错误导致搜索请求重复发送的问题。',
+    'Fixed error reporting in the HN web repository': '修复了 HN 网页数据仓库的错误报告功能。',
+    'Fixed exit button color on offline banner': '修复了离线横幅中退出按钮的颜色。',
+    'Fixed favorites sync.': '修复了收藏同步问题。',
+    'Fixed feature discovery on thread screen': '修复了讨论串页面的功能引导。',
     'Fixed freezes and scrolling issues after posting a reply, '
             'duplicate navigation history entries and home tab '
             'reordering.':
         '修复了发布回复后卡死或滚动异常、导航历史记录重复以及首页标签页排序异常的问题。',
+    'Fixed highlighted text being dropped in comments': '修复了评论中突出显示的文字丢失的问题。',
+    'Fixed in-thread search result navigation': '修复了讨论串内搜索结果的跳转问题。',
+    'Fixed in-thread search text reset button': '修复了讨论串内搜索的清空按钮。',
+    'Fixed inconsistent background color of modal sheets': '修复了弹出面板背景色不一致的问题。',
+    'Fixed inconsistent color on tips': '修复了提示文字颜色不一致的问题。',
+    'Fixed inconsistent font size.': '修复了字号不一致的问题。',
+    'Fixed incorrect meta data about stories in comment tiles.':
+        '修复了评论卡片中文章信息有误的问题。',
+    'Fixed infinite loading during login flow. (#58)': '修复了登录过程中一直加载的问题（#58）。',
+    'Fixed irresponsive search field when query is empty':
+        '修复了搜索内容为空时搜索框无响应的问题。',
+    'Fixed janky auto-scroll animation on the thread screen':
+        '修复了讨论串页面自动滚动动画卡顿的问题。',
+    'Fixed janky indent line collapse animation': '修复了缩进线折叠动画卡顿的问题。',
+    'Fixed jerky animation of skip buttons': '修复了跳转按钮动画卡顿的问题。',
+    'Fixed labels.': '修正了标签文字。',
+    'Fixed login snack bar not being dismissed automatically':
+        '修复了登录提示栏无法自动消失的问题。',
+    'Fixed lost collapse state on sub-thread screen.': '修复了子讨论串页面折叠状态丢失的问题。',
+    'Fixed lost collapse state when user quits the app on '
+            'thread screen':
+        '修复了在讨论串页面退出应用后折叠状态丢失的问题。',
+    'Fixed missing indent line on thread screen when entered '
+            'from submission or favorites screen':
+        '修复了从投稿或收藏页面进入讨论串时缺少缩进线的问题。',
+    'Fixed navigation bar background color on Android. '
+            '(Suggested by @wnhrt , thanks!)':
+        '修复了 Android 导航栏背景色的问题（感谢 @wnhrt 的建议）。',
+    'Fixed new comments being erased after comments order '
+            'change':
+        '修复了更改评论顺序后新评论消失的问题。',
+    'Fixed new replies notifications': '修复了新回复通知。',
+    'Fixed new state being wrongly erased when changing '
+            'comments order.':
+        '修复了更改评论顺序时错误清除新评论标记的问题。',
+    'Fixed occasional stale or missing comments after refresh '
+            'on thread screen':
+        '修复了刷新讨论串后偶尔显示旧评论或缺少评论的问题。',
+    'Fixed parsing of embedded URLs in comments': '修复了评论中内嵌网址的解析问题。',
+    'Fixed poll not being refreshed after pulling down to '
+            'refresh.':
+        '修复了下拉刷新后投票结果不更新的问题。',
+    'Fixed quote button missing on the reply sheet': '修复了回复面板缺少引用按钮的问题。',
+    "Fixed reply box's behavior.": '修复了回复框的异常行为。',
+    'Fixed scrolling physics of thread screen on iOS': '修复了 iOS 上讨论串页面的滚动效果。',
+    'Fixed search screen overflow': '修复了搜索页面内容溢出的问题。',
+    'Fixed stack view overflowing on thread screen': '修复了讨论串页面中堆叠视图溢出的问题。',
+    'Fixed story tile UI for hidden stories': '修复了已隐藏文章的卡片显示问题。',
+    'Fixed tablet mode.': '修复了平板模式。',
+    'Fixed tap on status bar to scroll to top': '修复了点击状态栏无法滚动到顶部的问题。',
+    "Fixed the bug that pinned stories won't open comment "
+            'section directly.':
+        '修复了打开置顶文章时无法直接进入评论区的问题。',
+    "Fixed the bug that refreshing story screen won't properly "
+            'refresh the poll.':
+        '修复了刷新文章页面时投票结果未正确更新的问题。',
+    'Fixed the bug where reply box cannot be expanded in '
+            'editing mode.':
+        '修复了编辑时无法展开回复框的问题。',
+    'Fixed the issue where certain scroll views ignored the '
+            'status bar tap gesture for scrolling to top on iOS':
+        '修复了 iOS 上部分页面点击状态栏无法滚动到顶部的问题。',
+    'Fixed the issue where home page content keeps getting '
+            'refreshed every time the orientation changes.':
+        '修复了每次旋转屏幕时首页内容都会刷新的问题。',
+    'Fixed time machine cubit.': '修复了时光机的 Cubit。',
+    'Fixed time machine dialog.': '修复了时光机对话框。',
+    'Fixed unexpected sound when opening certain stories':
+        '修复了打开某些文章时意外播放声音的问题。',
+    'Fixed unresponsive ancestor comments sheet': '修复了上级评论面板无响应的问题。',
+    'Fixed web parser.': '修复了网页解析器。',
+    'Fixes': '问题修复',
     'Flag': '举报',
     'Flag this comment posted by {author}?': '举报 {author} 发布的此评论？',
     'Flag this comment?': '举报此评论？',
@@ -7704,10 +13497,12 @@ translationCatalogs = <String, Map<String, String>>{
     'Front page submissions for a given day (e.g. 2016-06-20)':
         '指定日期（如 2016-06-20）的首页投稿',
     'Frontpage as voted by ancient accounts': '由资深用户投票选出的首页',
+    'Full Changelog': '完整更新日志',
     'Go to Settings': '前往设置',
     'Go to parent': '前往上级',
     'Go to root': '前往根节点',
     'Go to settings': '前往设置',
+    'Graceful handling of rate limit errors from HN': '改进了对 HN 请求频率限制错误的处理。',
     'Gray Out Read Stories': '已读文章显示为灰色',
     'HIGHLIGHTS': '精彩评论',
     'HIRING': '招聘',
@@ -7719,6 +13514,7 @@ translationCatalogs = <String, Map<String, String>>{
         '代理。没有备用连接：如果无法连接到代理，所有内容都将无法加载。在浏览器中打开的链接使用该浏览器的连接。',
     'Hacker News Guidelines': 'Hacker News 社区准则',
     'Hacker News Theme': 'Hacker News 主题',
+    'Hacker News theme.': '新增 Hacker News 主题。',
     'Hacki is completely free and open source. Your feedback '
             'keeps me motivated to make it even better.':
         'Hacki 完全免费且开源。你的反馈是我继续改进它的动力。',
@@ -7739,6 +13535,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Highest-voted recent comments': '近期得票最多的评论',
     'Highest-voted recent links': '近期得票最多的链接',
     'Highlight New Comments': '突出显示新评论',
+    'Highlighted target comment after tapping it from search '
+            'results':
+        '点击搜索结果后，会突出显示对应的评论。',
     'History': '历史记录',
     'Home Screen widgets match Hacki’s theme and show up to '
             'three stories in a medium widget or six in a large one.':
@@ -7751,13 +13550,65 @@ translationCatalogs = <String, Map<String, String>>{
     'Host': '主机',
     'How many stories do you want to download?': '你想下载多少篇文章？',
     'How would you rate Hacki so far?': '目前你会给 Hacki 打几分？',
+    'Huge performance boost!': '性能大幅提升！',
     'I agree to ': '我同意',
     'Ids of favorites have been copied to clipboard.': '收藏条目的 ID 已复制到剪贴板。',
     'Image Alignment': '图片对齐方式',
     'Image saved.': '图片已保存。',
     'Import Favorites': '导入收藏',
+    'Improve loading mechanism.': '改进了加载机制。',
+    'Improved': '改进',
+    'Improved Split View on tablet.': '改进了平板电脑上的分栏视图。',
+    'Improved Time Machine for ancestors lookup': '改进了使用时光机查找上级评论的体验。',
+    'Improved back gesture.': '改进了返回手势。',
+    'Improved collapsed state of comment tile': '改进了评论卡片折叠时的显示效果。',
+    'Improved comment collapsing feature.': '改进了评论折叠功能。',
+    'Improved comments fetching by automatically falling back '
+            'to API when web scraping fails.':
+        '获取评论时，如果网页抓取失败，会自动改用 API。',
+    'Improved download progress bar': '改进了下载进度条。',
+    'Improved download speed for offline mode.': '提升了离线模式的下载速度。',
+    'Improved feature discovery': '改进了功能引导。',
+    'Improved feature discovery flow.': '改进了功能引导流程。',
+    'Improved handling of HN rate limits and countdown banner '
+            'dismissal':
+        '改进了对 HN 请求频率限制的处理和倒计时横幅的关闭方式。',
+    'Improved image preview on story tile': '改进了文章卡片上的图片预览。',
+    'Improved in-thread search results with highlighted '
+            'matching texts.':
+        '讨论串内的搜索结果会突出显示匹配的文字。',
+    'Improved link preview.': '改进了链接预览。',
+    'Improved logging and error handling in some places.': '改进了部分日志记录和错误处理。',
+    'Improved offline experience.': '改善了离线体验。',
+    'Improved offline experience: you can now choose how many '
+            'stories you want to download.':
+        '改善了离线体验，现在可选择要下载的文章数量。',
+    'Improved offline reading experience.': '改善了离线阅读体验。',
+    'Improved parser checker action': '改进了解析器检查工作流。',
+    'Improved performance by using compute to parse HTML.':
+        '使用 compute 解析 HTML，提升了性能。',
+    'Improved post sharing experience.': '改善了帖子分享体验。',
+    'Improved scrolling performance of story screen.': '提升了文章页面的滚动性能。',
+    'Improved semantics for a11y.': '改进了无障碍功能的语义标注。',
+    'Improved story tile on tablet.': '改进了平板电脑上的文章卡片。',
+    'Improved story tile preview with a better scraper':
+        '改进了网页抓取工具，提升了文章卡片的预览效果。',
+    'Improved story tile.': '改进了文章卡片。',
+    'Improved thread appearance': '改进了讨论串的显示效果。',
+    'Improved thread list scrolling performance': '提升了讨论串列表的滚动性能。',
     'In memory of Taro': '怀念 Taro',
     'Inbox: {count}': '收件箱：{count}',
+    'Increased cache size of collapse state to 100_000 entries':
+        '将折叠状态的缓存容量增加到 100_000 条。',
+    'Increased hit test area of URLs in comment text': '扩大了评论中网址的点击区域。',
+    'Increased max stale duration in cache interceptor for '
+            'comments from one minute to two minutes to lower chances '
+            'of being rate limited by HN (lemme know if you have '
+            'better idea for a more graceful way of comments fetching)':
+        '为减少触发 HN 请求频率限制的情况，评论缓存过期后可继续使用的时长从 1 分钟延长至 2 '
+        '分钟。如果你有更好的评论获取方案，欢迎告诉我。',
+    'Increased pixel ratio of shared screenshots': '提高了分享截图的像素比。',
+    'Increased right side padding of compact story tile': '增大了紧凑型文章卡片的右侧留白。',
     'Indexed Story Tile': '文章卡片序号',
     'Interesting': '有意思',
     'It will take longer time.': '这将花费更长时间。',
@@ -7772,6 +13623,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Last downloaded at {dateTime}': '上次下载时间：{dateTime}',
     'Launches of YC startups': 'YC 初创公司的发布动态',
     'Lazy': '按需加载',
+    'Lazy loading.': '支持延迟加载。',
     'Leading slide action': '前侧滑动操作',
     'Left': '左侧',
     'Light': '浅色',
@@ -7803,9 +13655,15 @@ translationCatalogs = <String, Map<String, String>>{
     'Long press on any link in comment or story to copy': '长按评论或文章中的任意链接可复制',
     'Long press on story title to copy its article URL': '长按文章标题可复制文章网址',
     'Look And Feel': '外观与体验',
+    'Lowered iOS minimal requirement from 26 to 18.6':
+        '将最低 iOS 版本要求从 26 降至 18.6。',
     'Manual Pagination': '手动翻页',
     'Mark all as read': '全部标为已读',
     'Mark as Read on': '标为已读的时机',
+    'Material 3 design.': '采用 Material 3 设计。',
+    'Missing comments in sub-thread due to corrupt collapse '
+            'state':
+        '修复了折叠状态损坏导致子讨论串中部分评论缺失的问题。',
     'Monthly "Who Is Hiring" threads': '每月的“Who Is Hiring”招聘帖',
     'More': '更多',
     'Most active current discussions': '当前最活跃的讨论',
@@ -7817,8 +13675,11 @@ translationCatalogs = <String, Map<String, String>>{
     'NOOB COMMENTS': '新人评论',
     'NOOB STORIES': '新人投稿',
     'Natural': '默认顺序',
+    'New comment indicator.': '新增新评论提示。',
+    'New features suggested by @octoshrimpy': '由 @octoshrimpy 建议的新功能',
     'New replies to your comments or stories will show up here.':
         '你的评论或文章收到的新回复将显示在这里。',
+    'New story tile layout.': '采用新的文章卡片布局。',
     'Newest first': '最新优先',
     'No': '否',
     'No favorite comment.': '暂无收藏评论。',
@@ -7839,6 +13700,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Offline Mode': '离线模式',
     'Offline mode activated.': '离线模式已开启。',
     'Offline mode deactivated.': '离线模式已关闭。',
+    'Offline mode now can include web pages.': '离线模式现在也可保存网页。',
     'Okay': '好的',
     'Oldest first': '最早优先',
     'Open any Hacker News links in Hacki via the system share '
@@ -7847,12 +13709,32 @@ translationCatalogs = <String, Map<String, String>>{
     'Opening Hacki offline no longer signs you out. Hidden '
             'stories stay hidden after a refresh.':
         '离线打开 Hacki 时会保持登录状态。刷新后，已隐藏的文章仍会保持隐藏。',
+    'Optimized URL preview parsing': '优化了网址预览的解析。',
+    'Option to disable highlighted new comments (new comments '
+            'snack bar will still be displayed)':
+        '可关闭新评论的突出显示，仍会显示新评论提示栏。',
+    'Option to disable preview text on collapsed comment tile':
+        '可选择隐藏折叠评论卡片的预览文字。',
+    'Option to enable swipe gesture for switching between tabs.':
+        '可选择开启滑动切换标签页。',
+    'Option to skip collapsed comments when using thread '
+            'navigation buttons':
+        '使用讨论串导航按钮时，可选择跳过已折叠的评论。',
+    'Other minor UI changes.': '对界面做了其他小调整。',
+    'Overrode back button to shrink the story screen instead '
+            'of returning on tablet.':
+        '在平板电脑上，按返回键会缩小文章页面，而不退出该页面。',
     'POOL': '二次推荐',
     'Particularly good comments from over the years': '历年来的精彩评论',
     'Password': '密码',
     'Pause video': '暂停视频',
+    'Performance and small UI improvements.': '提升了性能，并对界面做了小调整。',
+    'Performance boost. (Thanks to Flutter 3.0)': '得益于 Flutter 3.0，性能有所提升。',
+    'Performance improvements.': '提升了性能。',
     'Persist Collapse State': '持久保存折叠状态',
+    'Persisted collapse state for comments': '现在会保存评论的折叠状态。',
     'Pick up where you left off': '继续上次阅读',
+    'Pick up where you left off.': '可从上次离开的地方继续阅读。',
     'Pin': '置顶',
     'Pin a Thread': '置顶讨论串',
     'Pin comment threads and revisit your last 50 stories in '
@@ -7868,6 +13750,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Please {dependencies} first.': '请先{dependencies}。',
     'Points': '分数',
     'Port': '端口',
+    'Possible bug fix for #58. (fingers crossed)': '尝试修复了 #58，希望这次能解决。',
     'Possible parsing failure for item with id {itemId}...':
         'ID 为 {itemId} 的条目可能解析失败……',
     'Post submitted.': '帖子已提交。',
@@ -7888,14 +13771,29 @@ translationCatalogs = <String, Map<String, String>>{
     'Read release notes after an update or open Changelog in '
             'Settings.':
         '更新后可阅读版本说明，也可在“设置”中打开“更新日志”。',
+    'Read stories will now be greyed out.': '已读文章现在会显示为灰色。',
+    'Read story IDs caching': '缓存已读文章的 ID。',
     'Read story marking is disabled.': '已关闭已读文章标记。',
+    'Reading experience improvements.': '改善了阅读体验。',
+    'Reduced haptic feedback when collapsing comments.': '减弱了折叠评论时的触觉反馈。',
     'Regular': '标准',
+    'Release comment lock on tap': '点击时解除评论锁定。',
     'Remove': '移除',
     'Remove all favorites?': '删除所有收藏？',
     'Remove all pins?': '移除所有置顶？',
+    "Removed `no new comments` snack bar. (I think it's rather "
+            'noisy)':
+        '移除了 `没有新评论`提示栏，之前的提示有些频繁。',
+    'Removed comments refresh guard which prevents user to see '
+            'latest comments':
+        '移除了会导致用户看不到最新评论的刷新限制。',
+    'Removed duplicate highlight animation': '移除了重复的高亮动画。',
     'Removed from Pins.': '已从置顶中移除。',
     'Removed from favorites.': '已取消收藏。',
     'Reorder {action}': '调整{action}的顺序',
+    'Replaced `ListView` with `ListView.builder`.':
+        '用 `ListView.builder` 替换了 `ListView`。',
+    'Replaced `jobs` tab with `best` tab.': '将 `招聘` 标签页替换为 `精选` 标签页。',
     'Replies and edits appear immediately after you submit '
             'them.':
         '提交回复或编辑后，内容立即显示。',
@@ -7908,6 +13806,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Reset Tips': '重置提示',
     'Reset item actions': '重置条目操作',
     'Reset tabs': '重置标签页',
+    'Reset thread navigation button positions when disabled':
+        '关闭讨论串导航按钮时会重置按钮位置。',
+    'Resizable submission panel in tablet mode.': '平板模式下可调整投稿面板的大小。',
     'Restore Default Settings': '恢复默认设置',
     'Restore default settings?': '恢复默认设置？',
     'Restore default tabs?': '恢复默认标签页？',
@@ -7916,8 +13817,10 @@ translationCatalogs = <String, Map<String, String>>{
             'home screen.':
         '网页模式下会正常显示文章作者。置顶或取消置顶时会再次显示确认提示，首页也会立即显示下载进度。',
     'Retry': '重试',
+    'Return of true dark mode.': '恢复了纯黑深色模式。',
     'Rich Story Tile': '丰富文章卡片',
     'Right': '右侧',
+    'Roboto Slab as default font.': '将 Roboto Slab 设为默认字体。',
     'SHOW': '展示',
     'Safari Reader': 'Safari 阅读器',
     'Save': '保存',
@@ -7938,6 +13841,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Search on HN': '在 HN 上搜索',
     'Secondary slide action': '次要滑动操作',
     'See all pins': '查看所有置顶',
+    'Separate screen for pins': '新增独立的置顶页面。',
     'Settings': '设置',
     'Share': '分享',
     'Share as image': '分享为图片',
@@ -7956,9 +13860,14 @@ translationCatalogs = <String, Map<String, String>>{
     'Show URL': '显示网址',
     'Show translated comments when opening a thread.': '打开讨论串时显示已翻译的评论。',
     'Show translation': '显示翻译',
+    'Shrunk comment JSON before storing it in local DB':
+        '在将评论存入本地数据库前缩减了 JSON 数据的大小。',
     'Skip Buttons': '跳转按钮',
     'Skip over Collapsed Comments': '跳过已折叠的评论',
     'Small': '小',
+    'Small improvements.': '做了一些小改进。',
+    'Some refactoring.': '重构了部分代码。',
+    'Some small bugfixes.': '修复了一些小问题。',
     'Something went wrong...': '发生了一些问题……',
     'Something went wrong...{face}': '发生了一些问题……{face}',
     'Source code': '源代码',
@@ -7976,15 +13885,22 @@ translationCatalogs = <String, Map<String, String>>{
     'Submit': '提交',
     'Submit?': '提交？',
     'Submitted': '已发布',
+    'Support for predictive back gesture.': '支持预测性返回手势。',
     'Swap leading and trailing panes': '交换前后侧滑动面板',
     'Swap slidable panes': '交换滑动面板',
     'Swipe Gesture for Switching Tabs': '滑动切换标签页',
+    'Swipe left on comment tile to view its parents without '
+            'scrolling all the way up.':
+        '向左滑动评论卡片即可查看上级评论，无需一路向上滚动。',
     'Swipe left to view all ancestor comments.': '向左滑动可查看所有上级评论。',
     'Swipe right on a comment and tap the dots icon to search '
             'for the poster within the thread or across HN':
         '在评论上向右滑动并点击省略号图标，可在讨论串或整个 HN 中搜索该作者',
     'Swipe right on story title to vote or share': '在文章标题上向右滑动可投票或分享',
     'Swipe right to reply, vote, and more.': '向右滑动可回复、投票等。',
+    'Switched from `ListView` to `ListView.builder` for '
+            'displaying comments in story screen.':
+        '文章页面的评论列表改用 `ListView.builder` 代替 `ListView`。',
     'Sync completed.': '同步完成。',
     'Sync from Hacker News': '从 Hacker News 同步',
     'System': '跟随系统',
@@ -7994,6 +13910,7 @@ translationCatalogs = <String, Map<String, String>>{
             'later.':
         'T_T 哎呀……无法解析网址，请稍后重试。',
     'Tab Settings': '标签页设置',
+    'Tab customization settings': '新增标签页自定义设置。',
     'Tab order': '标签页顺序',
     'Take a quick tour to see what Hacki can do?': '快速了解 Hacki 的功能？',
     'Tap Anywhere to Collapse': '点击任意位置折叠',
@@ -8014,6 +13931,9 @@ translationCatalogs = <String, Map<String, String>>{
             'thread.\n\nDrag to move the button around.':
         '点击此按钮可前往上一条根评论。\n\n长按可跳至讨论串开头。\n\n拖动可调整按钮位置。',
     'Tap to adjust thread appearance in Settings.': '点击可在设置中调整讨论串外观。',
+    'Tapping on comment in notification or history screen will '
+            'now lead you directly to the comment.':
+        '在通知或历史记录页面点击评论，可直接跳转到该评论。',
     'Taro and a dog curled up asleep, back to back': 'Taro 和一只狗背靠背，各自蜷成一团睡着了',
     'Taro and a dog napping together on a pet bed': 'Taro 和一只狗在宠物床上一起打盹',
     'Taro asleep on a fluffy gray blanket': 'Taro 睡在毛茸茸的灰色毯子上',
@@ -8030,11 +13950,13 @@ translationCatalogs = <String, Map<String, String>>{
     'Text preview on collapsed comment can be turned off in '
             'settings':
         '可以在设置中关闭已折叠评论的文字预览',
+    'Text rendering improvements.': '改进了文字渲染。',
     'Text scale factor: {label}': '文字缩放比例：{label}',
     'The newest Ask HN (text) posts': '最新的 Ask HN 文字投稿',
     'The newest Show HN posts': '最新的 Show HN 投稿',
     'The newest submissions': '最新投稿',
     'Theme': '主题',
+    'Theming refactor': '重构了主题相关代码。',
     'This will not affect favorites saved in your Hacker News '
             'account.':
         '这不会影响你在 Hacker News 账号中保存的收藏。',
@@ -8059,13 +13981,20 @@ translationCatalogs = <String, Map<String, String>>{
     'True Dark Mode': '纯黑深色模式',
     'Turn on True Dark Mode in settings to use black background':
         '在设置中开启纯黑深色模式可使用黑色背景',
+    'UI improvements.': '改进了界面。',
+    'UX improvements.': '改善了使用体验。',
     'Unblock': '取消屏蔽',
     'Unblock this user?': '取消屏蔽此用户？',
+    'Under the Hood': '内部改进',
     'Undo flags on stories and comments.': '可撤销对文章和评论的举报。',
     'Unfavorite': '取消收藏',
     'Unflag': '撤销举报',
     'Unpin': '取消置顶',
     'Updated Flutter to 3.50.4.': 'Flutter 已更新至 3.50.4。',
+    'Updated colors across onboarding and thread screens': '更新了新手引导和讨论串页面的配色。',
+    'Updated thread appearance with multi-color indent lines':
+        '讨论串现在使用多种颜色的缩进线。',
+    'Upgraded to Flutter 3.41.4': '升级至 Flutter 3.41.4。',
     'Upvote': '赞同',
     'Upvoted': '已赞同',
     'Url': '网址',
@@ -8101,6 +14030,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Web View Bottom Sheet': '底部网页面板',
     'Web page not available.': '网页不可用。',
     'Welcome to Hacki!': '欢迎使用 Hacki！',
+    "What's Changed": '更新内容',
+    "What's New": '新功能',
     "What's beyond the universe?": '宇宙之外是什么？',
     'What’s new in Hacki {version}': 'Hacki {version} 更新内容',
     'When you find yourself too deep in a thread, you can '
@@ -8122,6 +14053,22 @@ translationCatalogs = <String, Map<String, String>>{
     'You are currently in offline mode. Exit to fetch latest '
             'stories.':
         '你目前处于离线模式。退出以获取最新文章。',
+    'You can now be directed straight to reader mode when it '
+            'is available.':
+        '网页支持阅读模式时，可直接进入阅读模式。',
+    'You can now edit your comments.': '现在可以编辑自己的评论。',
+    'You can now open and view comment thread in separate '
+            'screen.':
+        '现在可在单独的页面打开并查看评论讨论串。',
+    'You can now submit links to Hacker News using Hacki.':
+        '现在可以通过 Hacki 向 Hacker News 提交链接。',
+    'You can now swipe the comment tile to right to reply and '
+            'vote.':
+        '向右滑动评论卡片即可回复或投票。',
+    'You can now tap on the top of comment tile to collapse '
+            'the comment.':
+        '点击评论卡片顶部即可折叠评论。',
+    'You can now view and participate in polls.': '现在可以查看并参与投票。',
     'You can select text in the comment before tapping on '
             'Share button and the text will be highlighted in the '
             'resulting screenshot.':
@@ -8138,15 +14085,59 @@ translationCatalogs = <String, Map<String, String>>{
         '收藏的文章将显示在这里。\n登录后，它们会同步到你的 Hacker News 账号。',
     'Your latest 50 visited stories will show up here.': '最近浏览的 50 篇文章将显示在这里。',
     'Your past comments and stories will show up here.': '你过去发布的评论和文章将显示在这里。',
+    'access to Wikipedia and Wiktionary from text selection '
+            'toolbar.':
+        '选中文字后，可从工具栏打开维基百科和维基词典。',
+    'add `View root` button.': '新增 `查看根节点`按钮。',
+    "add ability to customize app's accent color.": '可自定义应用的强调色。',
+    'add ability to customize text scale factor.': '可自定义文字缩放比例。',
+    'add ability to import favorites using QR code.': '支持通过二维码导入收藏。',
+    'add ability to launch URLs in Custom Tabs on Android.':
+        'Android 上可使用自定义标签页打开网址。',
+    'add ability to mark stories as read once scrolling past.':
+        '可在滚动经过文章时将其标记为已读。',
+    'add ability to remove favorites by swiping.': '可通过滑动取消收藏。',
+    'add ability to render code snippets.': '支持显示代码片段。',
+    'add ability to search in thread.': '可在讨论串中搜索。',
+    'add ability to use Material 3 (experimental).': '可试用 Material 3（实验性功能）。',
+    'add ability to use pagination in home page.': '首页支持分页浏览。',
+    'add collapse/expand animation to comment tile.': '为评论卡片添加了折叠和展开动画。',
+    'add date range quick actions in search screen. (suggested '
+            'by @LazyGeniusMan)':
+        '搜索页面新增快速选择日期范围的操作（感谢 @LazyGeniusMan 的建议）。',
+    'add favorite to action menu.': '在操作菜单中添加了收藏选项。',
+    'add flutter as submodule': '将 Flutter 添加为子模块。',
+    'add keyword filter.': '新增关键词过滤功能。',
+    'add link to privacy policy.': '新增隐私政策链接。',
+    'add monochrome icons for Android 13. (suggested by '
+            '@bblacher)':
+        '为 Android 13 添加了单色图标（感谢 @bblacher 的建议）。',
+    'add sharing option.': '新增分享选项。',
+    'add timeout.': '新增超时机制。',
+    'allow exporting favorites to clipboard.': '可将收藏导出到剪贴板。',
     'ask_hn': '问答',
+    'banner cleanup.': '整理了横幅。',
     'blocked': '已屏蔽',
+    'bugfixes.': '修复了一些问题。',
+    'bump Flutter version and add `Noto Serif` font.':
+        '更新了 Flutter 版本，并新增 `Noto Serif` 字体。',
+    'bump Flutter version to 3.10.1': 'Flutter 已更新至 3.10.1。',
+    'bump Flutter version to 3.19.4': 'Flutter 已更新至 3.19.4。',
+    'bump flutter to 3.7.2': 'Flutter 已更新至 3.7.2。',
+    'bump flutter to 3.7.3': 'Flutter 已更新至 3.7.3。',
+    'bump flutter version.': '更新了 Flutter 版本。',
+    'bump versions.': '更新了多个版本号。',
+    'bumped version.': '更新了版本号。',
     'by OP': '原作者',
     'by me': '我发布的',
+    'by {author} in {pullRequest}': '{author} 在 {pullRequest} 中提交',
     'by {author} {time}': '{author} 于{time}发布',
+    'cleanup.': '清理了代码。',
     'clear': '清除',
     'close': '关闭',
     'comment': '评论',
     'date range': '日期范围',
+    'date time display customization.': '可自定义日期和时间的显示方式。',
     'dead': '已失效',
     'deleted': '已删除',
     'disable {preference}': '关闭“{preference}”',
@@ -8168,6 +14159,39 @@ translationCatalogs = <String, Map<String, String>>{
     'exact match': '完全匹配',
     'expand': '展开',
     'experimental.': '实验性功能。',
+    'fetch comments from HN web more gracefully while on wifi.':
+        '优化了连接 Wi-Fi 时从 HN 网页获取评论的方式。',
+    'fix RegExp.': '修复了 RegExp。',
+    'fix auth for user with no activity.': '修复了没有活动记录的用户无法通过身份验证的问题。',
+    'fix broken lazy loading.': '修复了延迟加载失效的问题。',
+    'fix capitalization.': '修正了大小写。',
+    'fix ci.': '修复了 CI。',
+    'fix comment text parsing.': '修复了评论文本的解析问题。',
+    'fix comment tile and bottom navigation bar.': '修复了评论卡片和底部导航栏。',
+    'fix comments repo.': '修复了评论数据仓库。',
+    'fix crashing on iOS.': '修复了 iOS 上的闪退问题。',
+    'fix err msg.': '修复了错误提示。',
+    'fix expand animation.': '修复了展开动画。',
+    'fix link button.': '修复了链接按钮。',
+    'fix manual pagination button.': '修复了手动翻页按钮。',
+    'fix new comment indicator.': '修复了新评论提示。',
+    'fix offline mode.': '修复了离线模式。',
+    'fix onboarding flow.': '修复了新手引导流程。',
+    'fix push notification.': '修复了推送通知。',
+    'fix regex for getting item id.': '修复了获取条目 ID 的正则表达式。',
+    'fix reply box in full screen.': '修复了全屏模式下的回复框。',
+    'fix status bar for android.': '修复了 Android 状态栏。',
+    'fix story tile description fallback.': '修复了文章卡片缺少描述时的备用显示内容。',
+    'fix text scaling.': '修复了文字缩放问题。',
+    'fix the bug where draft is deleted without confirmation.':
+        '修复了未经确认就删除草稿的问题。',
+    'fix time machine.': '修复了时光机。',
+    'fix url parsing.': '修复了网址解析问题。',
+    'fixed inconsistent color on status bar.': '修复了状态栏颜色不一致的问题。',
+    'fixed occasional over scrolling after collapsing a '
+            'comment.':
+        '修复了折叠评论后偶尔滚动过头的问题。',
+    'font customization.': '可自定义字体。',
     'from {date}': '从 {date} 起',
     'from {start} to {end}': '从 {start} 到 {end}',
     'front_page': '热门',
@@ -8177,19 +14201,33 @@ translationCatalogs = <String, Map<String, String>>{
     'iOS': 'iOS',
     'if disabled, tap on the top of comment tile to collapse.':
         '关闭后，点击评论卡片顶部才能折叠。',
+    'improve date range picker in search screen. (suggested by '
+            '@LazyGeniusMan)':
+        '改进了搜索页面的日期范围选择器（感谢 @LazyGeniusMan 的建议）。',
+    'improve onboarding experience.': '改善了新手引导体验。',
+    'improve search experience.': '改善了搜索体验。',
+    'improve shortcut buttons.': '改进了快捷按钮。',
+    'improvements on HN and in-thread search UX.': '改善了 HN 搜索和讨论串内搜索的体验。',
     'just now': '刚刚',
     'keep the back and forward buttons together with the skip '
             'buttons. If disabled, they can be dragged around on their '
             'own.':
         '将后退和前进按钮与跳转按钮放在一起。关闭后，可以分别拖动它们。',
     'loading failed.': '加载失败。',
+    'make slide panel less sensitive to gestures while thread '
+            'is being scrolled.':
+        '滚动讨论串时，降低了滑动面板的手势灵敏度。',
+    'minor UI fixes and improvements.': '对界面做了一些小修复和改进。',
     'more space for more text on rich story tile.': '为丰富文章卡片中的文字提供更多空间。',
+    'navigation shorts.': '新增导航快捷操作。',
     'new': '新',
+    'new font.': '新增字体。',
     'newest first': '最新优先',
     'no comment yet': '暂无评论',
     'no comment yet.': '暂无评论。',
     'no preview text for collapsed comments.': '不显示已折叠评论的预览文字。',
     'num_cmt': '评论数量',
+    'option to disable auto-scroll.': '可选择关闭自动滚动。',
     'or': '或',
     'past day': '过去一天',
     'past month': '过去一个月',
@@ -8203,8 +14241,13 @@ translationCatalogs = <String, Map<String, String>>{
     'preserve collapse state of comments upon leaving a thread.':
         '离开讨论串后仍保留评论的折叠状态。',
     'quote': '引用',
+    'quotes and emphasis rendering.': '支持显示引用和强调格式。',
     'real dark.': '真正的黑色。',
+    'remove extra bottom padding of modal sheet on Android.':
+        '移除了 Android 弹出面板底部多余的留白。',
     'reset': '重置',
+    'response indicator.': '新增响应指示器。',
+    'revert removal of dark mode with gray background.': '恢复了灰色背景的深色模式。',
     'scrolling past': '滚动经过',
     'scrolling past or tapping': '滚动经过或点击',
     'send': '发送',
@@ -8226,6 +14269,9 @@ translationCatalogs = <String, Map<String, String>>{
     'show web preview on story tile.': '在文章卡片上显示网页预览。',
     'show_hn': '展示',
     'skip over collapsed comments during navigation.': '导航时跳过已折叠的评论。',
+    'slightly optimize homepage performance.': '略微提升了首页性能。',
+    'small UI changes to search screen.': '微调了搜索页面的界面。',
+    'small UI fixes.': '修复了一些小的界面问题。',
     'so you can get stuff done.': '让你有时间去做其他事情。',
     'story': '文章',
     'swipe gesture only': '仅滑动手势',
@@ -8234,9 +14280,20 @@ translationCatalogs = <String, Map<String, String>>{
         '在文章卡片上向左滑动或点击垃圾桶图标时，隐藏文章，而不只是将其显示为灰色。',
     'system default': '系统默认',
     'tapping': '点击',
+    'tiny fix.': '做了一处小修复。',
+    'update Fastfile.': '更新了 Fastfile。',
+    'update GitHub action.': '更新了 GitHub Action。',
+    'update bottom sheet.': '更新了底部面板。',
+    'update comment tile.': '更新了评论卡片。',
+    'update commit_check.yml': '更新了 commit_check.yml。',
+    'update fontsize.': '调整了字号。',
+    'update publish_ios.yml': '更新了 publish_ios.yml。',
+    'update story tile.': '更新了文章卡片。',
+    'update tap target of story tile.': '调整了文章卡片的点击区域。',
     'use Custom tabs for URLs. If disabled, default browser is '
             'used instead.':
         '使用自定义标签页打开网址。关闭后将使用默认浏览器。',
+    'use version number from `pubspec.yaml`': '改用 `pubspec.yaml` 中的版本号。',
     'wallpaper colors.': '使用壁纸中的颜色。',
     '{count, plural, =1{1 new comment fetched.} other{{count} '
             'new comments fetched.}}':
@@ -8317,28 +14374,117 @@ translationCatalogs = <String, Map<String, String>>{
     'ACTIVE': '活躍',
     'API': 'API',
     'ASK': '問答',
+    'Ability to drag thread navigation buttons to place them '
+            'anywhere on the screen':
+        '可將討論串導覽按鈕拖曳至螢幕上的任意位置。',
+    'Ability to mark stories as read from home page.': '可在首頁將文章標記為已讀。',
+    'Ability to restore default settings (excluding accent '
+            'color and light/dark mode settings)':
+        '可還原預設值，並保留強調色與淺色或深色模式設定。',
+    'Ability to share pins': '可分享釘選項目。',
+    'Ability to show url in story tile.': '可在文章卡片上顯示網址。',
+    'Ability to swipe to vote or open the Time Machine sheet': '可滑動投票或開啟時光機面板。',
+    'Ability to sync favorites from your Hacker News account.':
+        '可從 Hacker News 帳號同步收藏。',
     'Abort downloading?': '中止下載？',
     'Abort editing?': '放棄編輯？',
     'About': '關於',
     'About {username}': '關於 {username}',
     'About {username}. {about}': '關於 {username}。{about}',
     'Accent Color': '強調色',
+    'Access to action menu from home screen.': '可從首頁開啟操作選單。',
     'Add domain': '新增網域',
     'Add it to your favorites.': '將它加入收藏。',
     'Add keyword': '新增關鍵字',
+    'Add local push notification for iOS.': 'iOS 新增本機通知。',
+    'Add tests.': '新增測試。',
     'Add the new Stories on Hacker News widget and resize it '
             'to show one, three, six or ten stories.':
         '加入新的「Stories on Hacker News」小工具，調整大小即可顯示 1、3、6 或 10 篇文章。',
     'Add to favorites': '加入收藏',
     'Added': '新增',
+    'Added "Search Hacker News" shortcut to the context menu':
+        '在快顯選單中加入「搜尋 Hacker News」捷徑。',
+    'Added GitHub Action for building Android APKs':
+        '新增用來建置 Android APK 的 GitHub Action。',
+    'Added Material You dynamic colors on Android (contributed '
+            'by @eames-palmer)':
+        'Android 新增 Material You 動態配色（由 @eames-palmer 貢獻）。',
+    'Added `View in Browser` button to swipe right menu':
+        '在右滑選單中加入 `在瀏覽器中檢視`按鈕。',
+    'Added a button on the thread screen for quick access to '
+            'settings screen':
+        '討論串頁面新增快速開啟設定的按鈕。',
+    'Added a selector on settings page to select the data '
+            'source for stories.':
+        '可在設定頁面選擇文章的資料來源。',
+    'Added ability for split view to be expanded to full '
+            'screen.':
+        '分割檢視現在可展開為全螢幕。',
+    'Added ability to launch Hacki using Hacker News links '
+            '(Android only).':
+        '支援透過 Hacker News 連結啟動 Hacki（僅限 Android）。',
+    'Added ability to launch from system share sheet.': '可從系統分享選單啟動 Hacki。',
+    'Added ability to open HTTP links (Android only) (Thanks '
+            'to @Efreak).':
+        '支援開啟 HTTP 連結（僅限 Android，感謝 @Efreak）。',
+    'Added an option in settings to display index on story '
+            'tile.':
+        '可在設定中選擇顯示文章卡片序號。',
+    'Added an option in settings to hide story instead of '
+            'marking it gray.':
+        '可在設定中選擇隱藏已讀文章，不再將其顯示為灰色。',
+    'Added an option to disable text scaling on share screen.': '可在分享頁面關閉文字縮放。',
+    'Added an option to save image on share screen.': '分享頁面新增儲存圖片選項。',
+    'Added capitalization to text fields.': '輸入欄位新增自動大寫功能。',
+    'Added clear data button.': '新增清除資料按鈕。',
+    'Added custom filters for searching.': '新增自訂搜尋篩選條件。',
+    'Added font size setting to comments screen.': '留言頁面新增字級設定。',
+    'Added import from files options for favorites import.': '新增從檔案匯入收藏的選項。',
+    'Added last download date on settings screen.': '設定頁面新增上次下載日期。',
+    'Added metadata of user to bottom menu.': '底部選單新增使用者資訊。',
+    'Added metadata to story tile. (as suggested in #28)':
+        '文章卡片新增中繼資料（採納 #28 的建議）。',
+    'Added more usage tips': '新增更多使用提示。',
+    'Added offline mode.': '新增離線模式。',
+    'Added onboarding flow.': '新增新手導覽。',
+    'Added option to disable floating buttons on the thread '
+            'screen':
+        '可選擇關閉討論串頁面的浮動按鈕。',
+    'Added option to filter for new comments in thread search':
+        '在討論串中搜尋時，可選擇只顯示新留言。',
+    'Added points and number of comments filters to search '
+            'screen':
+        '搜尋頁面新增依得分和留言數量篩選的功能。',
+    'Added preview image alignment setting': '新增預覽圖片對齊方式設定。',
+    'Added separate screens for favorite stories and comments.':
+        '收藏的文章和留言現在分別顯示在獨立頁面。',
+    'Added share button.': '新增分享按鈕。',
+    'Added support for Siri suggestions (iOS only).': '支援 Siri 建議（僅限 iOS）。',
+    'Added support for tablet.': '新增平板電腦支援。',
+    'Added tap anywhere to collapse.': '新增點選任意位置即可收合的功能。',
+    'Added the ability to tap a comment in Time Machine to '
+            'jump directly to it in the thread':
+        '點選時光機中的留言，即可直接跳到討論串中的對應位置。',
+    'Added the ability to tap a story tile’s favicon to open '
+            'its URL':
+        '點選文章卡片上的網站圖示即可開啟文章連結。',
     'Added to Pins.': '已加入釘選項目。',
     'Added to favorites.': '已加入收藏。',
+    'Adjust dismissal thresholds for search and ancestor '
+            'comment sheets':
+        '調整滑動關閉搜尋與上層留言面板所需的距離。',
     'All': '全部',
     'All favorites have been removed.': '已刪除所有收藏。',
+    'Allowed favorites and pins to be synced across devices. '
+            '(iOS only)':
+        '收藏和釘選項目可跨裝置同步（僅限 iOS）。',
+    'Allowed users to sort comments in story screen.': '可在文章頁面為留言排序。',
     'Ancestors:': '上層留言：',
     'Android': 'Android',
     'Ask HN (text) posts with at least a few points': '至少獲得幾分的 Ask HN 文字投稿',
     'At level {level}.': '第 {level} 層。',
+    'Auto scroll improvements.': '改善自動捲動。',
     'Available tabs': '可用的分頁',
     'BEST': '精選',
     'BEST COMMENTS': '熱門留言',
@@ -8346,6 +14492,15 @@ translationCatalogs = <String, Map<String, String>>{
     'Back to previous position': '返回上一個位置',
     'Block': '封鎖',
     'Block this user?': '封鎖此使用者？',
+    'Bug fixes.': '修正了一些問題。',
+    'Bugfixes.': '修正了一些問題。',
+    'Bump Flutter to 3.22.2.': 'Flutter 已更新至 3.22.2。',
+    'Bump Flutter version to 3.47.7': 'Flutter 已更新至 3.47.7。',
+    'Bump Flutter version to 3.7.1.': 'Flutter 已更新至 3.7.1。',
+    'Bump flutter version to 3.22.3.': 'Flutter 已更新至 3.22.3。',
+    'Bumped Flutter version to 3.24.3.': 'Flutter 已更新至 3.24.3。',
+    'Bumped Flutter version to 3.3.2.': 'Flutter 已更新至 3.3.2。',
+    'Bumped JVM and Java versions for Android': '升級 Android 使用的 JVM 和 Java 版本。',
     'CLASSIC': '經典',
     'Cache cleared!': '快取已清除！',
     'Cancel': '取消',
@@ -8354,6 +14509,11 @@ translationCatalogs = <String, Map<String, String>>{
     'Cat resting on a brown bag': '趴在棕色包包上休息的貓',
     'Cat sitting on a yellow bag in a cubby': '坐在櫃子裡黃色包包上的貓',
     'Changed': '變更',
+    'Changed caching strategy for comments so that rate limit '
+            'error happens less often':
+        '調整留言快取策略，減少請求頻率超限的情況。',
+    'Changed reply fetching interval from 1 min to 5 mins.':
+        '擷取回覆的間隔從 1 分鐘改為 5 分鐘。',
     'Changelog': '更新紀錄',
     'Choose from 10 app languages. On Android and iOS 18 or '
             'later, translate English comments on your device '
@@ -8397,6 +14557,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Could not read file.': '無法讀取檔案。',
     'Current front page submissions': '目前首頁上的投稿',
     'Current tabs': '目前的分頁',
+    'Customization of tab bar.': '可自訂分頁列。',
     'Customize item actions': '自訂項目操作',
     'Customize swipe actions and swap the left and right '
             'sides. Preview, hide or reorder menu actions.':
@@ -8413,14 +14574,30 @@ translationCatalogs = <String, Map<String, String>>{
     'Default settings restored.': '已還原預設設定。',
     'Default tab bar': '預設分頁列',
     'Default text scale factor': '預設文字縮放比例',
+    'Delayed collapse cache initialization for smoother startup':
+        '延後初始化收合狀態快取，讓 App 啟動更順暢。',
     'Dev Mode': '開發者模式',
     'Dev mode disabled.': '開發者模式已關閉。',
     'Developer': '開發者',
+    'Disabled `barrierDismissible` for download completion '
+            'dialog':
+        '下載完成對話框已停用 `barrierDismissible`，點選外部不會再關閉對話框。',
+    'Disabled auto focus on in-thread search field if user '
+            'entered from completion snack bar.':
+        '從完成提示列進入時，不再自動將焦點移至討論串內的搜尋欄。',
+    'Disabled collapse state caching for comment threads. '
+            '(Need to think through this more, right now only story '
+            'threads will have their comments collapse state cached)':
+        '暫停快取留言討論串的收合狀態。這項功能還需再斟酌，目前僅快取文章討論串中的留言收合狀態。',
+    'Disabled last visit reminder when there is no internet '
+            'connection':
+        '未連上網路時，不再顯示上次造訪提醒。',
     'Disabling `Mark Read Stories` in settings will clear your '
             'existing read history':
         '在設定中關閉「標記已讀文章」會清除現有的閱讀紀錄',
     'Dismiss': '關閉',
     'Divider': '分隔線',
+    'Divider between story tiles.': '在文章卡片之間加入分隔線。',
     'Do you want to block {author} and hide comments posted by '
             'this user?':
         '要封鎖 {author} 並隱藏這位使用者發表的留言嗎？',
@@ -8440,6 +14617,9 @@ translationCatalogs = <String, Map<String, String>>{
         '正在下載文章（{downloaded}/{total}）',
     'Downvote': '反對',
     'Downvoted': '已反對',
+    'Draft will be cached and restored when the app is '
+            'relaunched. (temporary solution/walk-around for #53 )':
+        '草稿會暫存起來，重新啟動 App 時會自動還原（#53 的暫時解決方案）。',
     'Drag tabs across the divider to keep 1 to 5 tabs.':
         '將分頁拖過分隔線，保留 1 到 5 個分頁。',
     'Dynamic Colors': '動態配色',
@@ -8464,7 +14644,9 @@ translationCatalogs = <String, Map<String, String>>{
         '登入失敗 '
         '{face}，你的帳號可能需要完成驗證碼驗證。請嘗試在瀏覽器中登入以確認。如果確實需要驗證，可在不再需要驗證碼後，稍晚在這裡重試。',
     'Failed to save image.': '圖片儲存失敗。',
+    'Fallback for web fetching failure': '新增網頁擷取失敗時的備援方案。',
     'Fav a Story': '收藏文章',
+    'Favicon in story tile.': '文章卡片現在會顯示網站圖示。',
     'Favorite': '收藏',
     'Favorites imported successfully.': '收藏已成功匯入。',
     'Feature Request': '功能建議',
@@ -8473,11 +14655,130 @@ translationCatalogs = <String, Map<String, String>>{
     'Filter Domains': '過濾網域',
     'Filter Keywords': '過濾關鍵字',
     'Filter stories by domain, including subdomains.': '可依網域過濾文章，子網域也包含在內。',
+    'Fix comment tile.': '修正留言卡片。',
+    'Fix download progress bar.': '修正下載進度列。',
+    'Fix splash screen.': '修正啟動畫面。',
     'Fixed': '修正',
+    'Fixed QR code favorites export': '修正透過 QR 碼匯出收藏的功能。',
+    'Fixed an issue in comment cache which caused missing '
+            'comments in sub-thread screen.':
+        '修正留言快取導致子討論串頁面缺少留言的問題。',
+    'Fixed auto-scroll on search target tap': '修正點選搜尋結果時的自動捲動問題。',
+    "Fixed bug that collapsed comment still visible when it's "
+            'parent is collapsed. (#32)':
+        '修正收合上層留言後，已收合的子留言仍然可見的問題（#32）。',
+    "Fixed bug that opening link doesn't work when the link "
+            'ends with a parenthesis (#33)':
+        '修正以括號結尾的連結無法開啟的問題（#33）。',
+    'Fixed collapsed comment tile when comment is flagged or '
+            'deleted':
+        '修正已檢舉或已刪除的留言卡片收合後的顯示問題。',
+    'Fixed comment list view auto-scroll behavior': '修正留言清單的自動捲動問題。',
+    'Fixed comment order update while loading is in progress':
+        '修正載入期間更新留言順序的問題。',
+    'Fixed comment parser.': '修正留言剖析器。',
+    'Fixed comment seeking animation for in-thread search':
+        '修正在討論串中搜尋時定位留言的動畫。',
+    'Fixed comment text parsing': '修正留言文字解析問題。',
+    'Fixed comment tile on share screen.': '修正分享頁面的留言卡片。',
+    'Fixed comments being incorrectly marked as collapsed or '
+            'hidden':
+        '修正留言被誤標為已收合或已隱藏的問題。',
+    'Fixed comments cubit.': '修正留言的 Cubit。',
+    'Fixed comments not being uncollapsed on refresh.': '修正重新整理後留言未展開的問題。',
+    'Fixed conflicting gestures.': '解決手勢衝突問題。',
+    'Fixed deep links, including iOS cold start and back '
+            'navigation (contributed by @eames-palmer)':
+        '修正深層連結問題，包括 iOS 冷啟動及返回導覽（由 @eames-palmer 貢獻）。',
+    'Fixed deleted and dead comments being uncollapsible.':
+        '修正無法收合已刪除或已失效留言的問題。',
+    'Fixed download progress indicator blocking active snack '
+            'bars':
+        '修正下載進度指示器遮住提示列的問題。',
+    'Fixed download progress indicator.': '修正下載進度指示器。',
+    'Fixed duplicate search request due to incorrect equality '
+            'check':
+        '修正相等性判斷錯誤導致搜尋請求重複傳送的問題。',
+    'Fixed error reporting in the HN web repository': '修正 HN 網頁資料儲存庫的錯誤回報功能。',
+    'Fixed exit button color on offline banner': '修正離線橫幅中結束按鈕的顏色。',
+    'Fixed favorites sync.': '修正收藏同步問題。',
+    'Fixed feature discovery on thread screen': '修正討論串頁面的功能導覽。',
     'Fixed freezes and scrolling issues after posting a reply, '
             'duplicate navigation history entries and home tab '
             'reordering.':
         '修正發布回覆後畫面凍結或捲動異常、導覽紀錄重複，以及首頁分頁排序異常的問題。',
+    'Fixed highlighted text being dropped in comments': '修正留言中醒目標示的文字遺失的問題。',
+    'Fixed in-thread search result navigation': '修正討論串內搜尋結果的跳轉問題。',
+    'Fixed in-thread search text reset button': '修正討論串內搜尋的清除按鈕。',
+    'Fixed inconsistent background color of modal sheets': '修正彈出面板背景色不一致的問題。',
+    'Fixed inconsistent color on tips': '修正提示文字顏色不一致的問題。',
+    'Fixed inconsistent font size.': '修正字級不一致的問題。',
+    'Fixed incorrect meta data about stories in comment tiles.':
+        '修正留言卡片中文章資訊有誤的問題。',
+    'Fixed infinite loading during login flow. (#58)': '修正登入時一直載入的問題（#58）。',
+    'Fixed irresponsive search field when query is empty':
+        '修正搜尋內容為空時搜尋欄沒有回應的問題。',
+    'Fixed janky auto-scroll animation on the thread screen':
+        '修正討論串頁面自動捲動動畫不流暢的問題。',
+    'Fixed janky indent line collapse animation': '修正縮排線收合動畫不流暢的問題。',
+    'Fixed jerky animation of skip buttons': '修正跳轉按鈕動畫不流暢的問題。',
+    'Fixed labels.': '修正標籤文字。',
+    'Fixed login snack bar not being dismissed automatically':
+        '修正登入提示列無法自動消失的問題。',
+    'Fixed lost collapse state on sub-thread screen.': '修正子討論串頁面收合狀態遺失的問題。',
+    'Fixed lost collapse state when user quits the app on '
+            'thread screen':
+        '修正在討論串頁面結束 App 後收合狀態遺失的問題。',
+    'Fixed missing indent line on thread screen when entered '
+            'from submission or favorites screen':
+        '修正從投稿或收藏頁面進入討論串時缺少縮排線的問題。',
+    'Fixed navigation bar background color on Android. '
+            '(Suggested by @wnhrt , thanks!)':
+        '修正 Android 導覽列背景色的問題（感謝 @wnhrt 的建議）。',
+    'Fixed new comments being erased after comments order '
+            'change':
+        '修正變更留言順序後新留言消失的問題。',
+    'Fixed new replies notifications': '修正新回覆通知。',
+    'Fixed new state being wrongly erased when changing '
+            'comments order.':
+        '修正變更留言順序時誤清除新留言標記的問題。',
+    'Fixed occasional stale or missing comments after refresh '
+            'on thread screen':
+        '修正重新整理討論串後偶爾顯示舊留言或缺少留言的問題。',
+    'Fixed parsing of embedded URLs in comments': '修正留言中內嵌網址的解析問題。',
+    'Fixed poll not being refreshed after pulling down to '
+            'refresh.':
+        '修正下拉重新整理後投票結果未更新的問題。',
+    'Fixed quote button missing on the reply sheet': '修正回覆面板缺少引用按鈕的問題。',
+    "Fixed reply box's behavior.": '修正回覆框的異常行為。',
+    'Fixed scrolling physics of thread screen on iOS': '修正 iOS 上討論串頁面的捲動效果。',
+    'Fixed search screen overflow': '修正搜尋頁面內容溢出的問題。',
+    'Fixed stack view overflowing on thread screen': '修正討論串頁面中堆疊檢視溢出的問題。',
+    'Fixed story tile UI for hidden stories': '修正已隱藏文章的卡片顯示問題。',
+    'Fixed tablet mode.': '修正平板模式。',
+    'Fixed tap on status bar to scroll to top': '修正點選狀態列無法捲動至頂端的問題。',
+    "Fixed the bug that pinned stories won't open comment "
+            'section directly.':
+        '修正開啟釘選文章時無法直接進入留言區的問題。',
+    "Fixed the bug that refreshing story screen won't properly "
+            'refresh the poll.':
+        '修正重新整理文章頁面時投票結果未正確更新的問題。',
+    'Fixed the bug where reply box cannot be expanded in '
+            'editing mode.':
+        '修正編輯時無法展開回覆框的問題。',
+    'Fixed the issue where certain scroll views ignored the '
+            'status bar tap gesture for scrolling to top on iOS':
+        '修正 iOS 上部分頁面點選狀態列無法捲動至頂端的問題。',
+    'Fixed the issue where home page content keeps getting '
+            'refreshed every time the orientation changes.':
+        '修正每次旋轉螢幕時首頁內容都會重新整理的問題。',
+    'Fixed time machine cubit.': '修正時光機的 Cubit。',
+    'Fixed time machine dialog.': '修正時光機對話框。',
+    'Fixed unexpected sound when opening certain stories':
+        '修正開啟某些文章時意外播放聲音的問題。',
+    'Fixed unresponsive ancestor comments sheet': '修正上層留言面板沒有回應的問題。',
+    'Fixed web parser.': '修正網頁剖析器。',
+    'Fixes': '問題修正',
     'Flag': '檢舉',
     'Flag this comment posted by {author}?': '要檢舉 {author} 發表的這則留言嗎？',
     'Flag this comment?': '要檢舉這則留言嗎？',
@@ -8491,10 +14792,12 @@ translationCatalogs = <String, Map<String, String>>{
     'Front page submissions for a given day (e.g. 2016-06-20)':
         '指定日期（如 2016-06-20）的首頁投稿',
     'Frontpage as voted by ancient accounts': '由資深使用者投票選出的首頁',
+    'Full Changelog': '完整更新紀錄',
     'Go to Settings': '前往設定',
     'Go to parent': '前往上層',
     'Go to root': '前往最上層',
     'Go to settings': '前往設定',
+    'Graceful handling of rate limit errors from HN': '改善 HN 請求頻率超限時的錯誤處理。',
     'Gray Out Read Stories': '已讀文章顯示為灰色',
     'HIGHLIGHTS': '精彩留言',
     'HIRING': '徵才',
@@ -8506,6 +14809,7 @@ translationCatalogs = <String, Map<String, String>>{
         '代理伺服器，且不會改用其他連線方式。如果無法連上代理伺服器，就無法載入任何內容。在瀏覽器中開啟的連結則使用該瀏覽器的連線。',
     'Hacker News Guidelines': 'Hacker News 社群準則',
     'Hacker News Theme': 'Hacker News 主題',
+    'Hacker News theme.': '新增 Hacker News 主題。',
     'Hacki is completely free and open source. Your feedback '
             'keeps me motivated to make it even better.':
         'Hacki 完全免費且開放原始碼。你的回饋是我持續改進它的動力。',
@@ -8526,6 +14830,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Highest-voted recent comments': '近期得票最多的留言',
     'Highest-voted recent links': '近期得票最多的連結',
     'Highlight New Comments': '醒目標示新留言',
+    'Highlighted target comment after tapping it from search '
+            'results':
+        '點選搜尋結果後，會醒目標示對應的留言。',
     'History': '歷史紀錄',
     'Home Screen widgets match Hacki’s theme and show up to '
             'three stories in a medium widget or six in a large one.':
@@ -8538,13 +14845,65 @@ translationCatalogs = <String, Map<String, String>>{
     'Host': '主機',
     'How many stories do you want to download?': '你想下載多少篇文章？',
     'How would you rate Hacki so far?': '目前你會給 Hacki 打幾分？',
+    'Huge performance boost!': '效能大幅提升！',
     'I agree to ': '我同意 ',
     'Ids of favorites have been copied to clipboard.': '收藏項目的 ID 已複製到剪貼簿。',
     'Image Alignment': '圖片對齊方式',
     'Image saved.': '圖片已儲存。',
     'Import Favorites': '匯入收藏',
+    'Improve loading mechanism.': '改善載入機制。',
+    'Improved': '改善',
+    'Improved Split View on tablet.': '改善平板電腦上的分割檢視。',
+    'Improved Time Machine for ancestors lookup': '改善使用時光機查找上層留言的體驗。',
+    'Improved back gesture.': '改善返回手勢。',
+    'Improved collapsed state of comment tile': '改善留言卡片收合時的顯示效果。',
+    'Improved comment collapsing feature.': '改善留言收合功能。',
+    'Improved comments fetching by automatically falling back '
+            'to API when web scraping fails.':
+        '擷取留言時，如果網頁擷取失敗，會自動改用 API。',
+    'Improved download progress bar': '改善下載進度列。',
+    'Improved download speed for offline mode.': '提升離線模式的下載速度。',
+    'Improved feature discovery': '改善功能導覽。',
+    'Improved feature discovery flow.': '改善功能導覽流程。',
+    'Improved handling of HN rate limits and countdown banner '
+            'dismissal':
+        '改善 HN 請求頻率限制的處理方式及倒數計時橫幅的關閉方式。',
+    'Improved image preview on story tile': '改善文章卡片上的圖片預覽。',
+    'Improved in-thread search results with highlighted '
+            'matching texts.':
+        '討論串內的搜尋結果會醒目標示相符的文字。',
+    'Improved link preview.': '改善連結預覽。',
+    'Improved logging and error handling in some places.': '改善部分記錄與錯誤處理機制。',
+    'Improved offline experience.': '改善離線體驗。',
+    'Improved offline experience: you can now choose how many '
+            'stories you want to download.':
+        '改善離線體驗，現在可選擇要下載的文章數量。',
+    'Improved offline reading experience.': '改善離線閱讀體驗。',
+    'Improved parser checker action': '改善剖析器檢查工作流程。',
+    'Improved performance by using compute to parse HTML.':
+        '使用 compute 解析 HTML，提升了效能。',
+    'Improved post sharing experience.': '改善貼文分享體驗。',
+    'Improved scrolling performance of story screen.': '提升文章頁面的捲動效能。',
+    'Improved semantics for a11y.': '改善無障礙功能的語意標示。',
+    'Improved story tile on tablet.': '改善平板電腦上的文章卡片。',
+    'Improved story tile preview with a better scraper':
+        '改善網頁擷取工具，提升文章卡片的預覽效果。',
+    'Improved story tile.': '改善文章卡片。',
+    'Improved thread appearance': '改善討論串的顯示效果。',
+    'Improved thread list scrolling performance': '提升討論串清單的捲動效能。',
     'In memory of Taro': '懷念 Taro',
     'Inbox: {count}': '收件匣：{count}',
+    'Increased cache size of collapse state to 100_000 entries':
+        '將收合狀態的快取容量提高至 100_000 筆。',
+    'Increased hit test area of URLs in comment text': '擴大留言中網址的點選範圍。',
+    'Increased max stale duration in cache interceptor for '
+            'comments from one minute to two minutes to lower chances '
+            'of being rate limited by HN (lemme know if you have '
+            'better idea for a more graceful way of comments fetching)':
+        '為了減少觸發 HN 請求頻率限制的情況，留言快取過期後可繼續使用的時間從 1 分鐘延長至 2 '
+        '分鐘。如果你有更好的留言擷取方式，歡迎告訴我。',
+    'Increased pixel ratio of shared screenshots': '提高分享截圖的像素比。',
+    'Increased right side padding of compact story tile': '增加精簡文章卡片的右側留白。',
     'Indexed Story Tile': '文章卡片序號',
     'Interesting': '有意思',
     'It will take longer time.': '這將花費更長時間。',
@@ -8559,6 +14918,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Last downloaded at {dateTime}': '上次下載時間：{dateTime}',
     'Launches of YC startups': 'YC 新創公司的發表消息',
     'Lazy': '按需載入',
+    'Lazy loading.': '支援延遲載入。',
     'Leading slide action': '前側滑動操作',
     'Left': '左側',
     'Light': '淺色',
@@ -8590,9 +14950,15 @@ translationCatalogs = <String, Map<String, String>>{
     'Long press on any link in comment or story to copy': '長按留言或文章中的任意連結可複製',
     'Long press on story title to copy its article URL': '長按文章標題可複製文章網址',
     'Look And Feel': '外觀與體驗',
+    'Lowered iOS minimal requirement from 26 to 18.6':
+        '將最低 iOS 版本需求從 26 降至 18.6。',
     'Manual Pagination': '手動翻頁',
     'Mark all as read': '全部標為已讀',
     'Mark as Read on': '標為已讀的時機',
+    'Material 3 design.': '採用 Material 3 設計。',
+    'Missing comments in sub-thread due to corrupt collapse '
+            'state':
+        '修正收合狀態損毀導致子討論串中部分留言遺失的問題。',
     'Monthly "Who Is Hiring" threads': '每月的「Who Is Hiring」徵才討論串',
     'More': '更多',
     'Most active current discussions': '目前最熱烈的討論',
@@ -8604,8 +14970,11 @@ translationCatalogs = <String, Map<String, String>>{
     'NOOB COMMENTS': '新人留言',
     'NOOB STORIES': '新人投稿',
     'Natural': '原始順序',
+    'New comment indicator.': '新增新留言提示。',
+    'New features suggested by @octoshrimpy': '由 @octoshrimpy 提議的新功能',
     'New replies to your comments or stories will show up here.':
         '你的留言或文章收到的新回覆將顯示在這裡。',
+    'New story tile layout.': '採用新的文章卡片配置。',
     'Newest first': '最新優先',
     'No': '否',
     'No favorite comment.': '尚無收藏的留言。',
@@ -8626,6 +14995,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Offline Mode': '離線模式',
     'Offline mode activated.': '離線模式已開啟。',
     'Offline mode deactivated.': '離線模式已關閉。',
+    'Offline mode now can include web pages.': '離線模式現在也可儲存網頁。',
     'Okay': '好的',
     'Oldest first': '最早優先',
     'Open any Hacker News links in Hacki via the system share '
@@ -8634,12 +15004,32 @@ translationCatalogs = <String, Map<String, String>>{
     'Opening Hacki offline no longer signs you out. Hidden '
             'stories stay hidden after a refresh.':
         '離線開啟 Hacki 時會保持登入狀態。重新整理後，已隱藏的文章仍會保持隱藏。',
+    'Optimized URL preview parsing': '最佳化網址預覽的解析。',
+    'Option to disable highlighted new comments (new comments '
+            'snack bar will still be displayed)':
+        '可關閉新留言的醒目標示，仍會顯示新留言提示列。',
+    'Option to disable preview text on collapsed comment tile':
+        '可選擇隱藏已收合留言卡片的預覽文字。',
+    'Option to enable swipe gesture for switching between tabs.':
+        '可選擇開啟滑動切換分頁。',
+    'Option to skip collapsed comments when using thread '
+            'navigation buttons':
+        '使用討論串導覽按鈕時，可選擇跳過已收合的留言。',
+    'Other minor UI changes.': '其他介面細節調整。',
+    'Overrode back button to shrink the story screen instead '
+            'of returning on tablet.':
+        '在平板電腦上，按返回鍵會縮小文章頁面，並保留目前的頁面。',
     'POOL': '再次推薦',
     'Particularly good comments from over the years': '歷年來的精彩留言',
     'Password': '密碼',
     'Pause video': '暫停影片',
+    'Performance and small UI improvements.': '提升效能並微調介面。',
+    'Performance boost. (Thanks to Flutter 3.0)': '得益於 Flutter 3.0，效能有所提升。',
+    'Performance improvements.': '提升效能。',
     'Persist Collapse State': '儲存收合狀態',
+    'Persisted collapse state for comments': '現在會儲存留言的收合狀態。',
     'Pick up where you left off': '繼續上次閱讀',
+    'Pick up where you left off.': '可從上次離開的位置繼續閱讀。',
     'Pin': '釘選',
     'Pin a Thread': '釘選討論串',
     'Pin comment threads and revisit your last 50 stories in '
@@ -8655,6 +15045,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Please {dependencies} first.': '請先{dependencies}。',
     'Points': '分數',
     'Port': '連接埠',
+    'Possible bug fix for #58. (fingers crossed)': '嘗試修正 #58，希望這次能解決。',
     'Possible parsing failure for item with id {itemId}...':
         'ID 為 {itemId} 的項目可能解析失敗……',
     'Post submitted.': '貼文已送出。',
@@ -8675,14 +15066,29 @@ translationCatalogs = <String, Map<String, String>>{
     'Read release notes after an update or open Changelog in '
             'Settings.':
         '更新後可閱讀版本說明，也可在「設定」中開啟「更新紀錄」。',
+    'Read stories will now be greyed out.': '已讀文章現在會顯示為灰色。',
+    'Read story IDs caching': '快取已讀文章的 ID。',
     'Read story marking is disabled.': '已關閉已讀文章標記。',
+    'Reading experience improvements.': '改善閱讀體驗。',
+    'Reduced haptic feedback when collapsing comments.': '減弱收合留言時的觸覺回饋。',
     'Regular': '標準',
+    'Release comment lock on tap': '點選時解除留言鎖定。',
     'Remove': '移除',
     'Remove all favorites?': '刪除所有收藏？',
     'Remove all pins?': '移除所有釘選？',
+    "Removed `no new comments` snack bar. (I think it's rather "
+            'noisy)':
+        '移除 `沒有新留言`提示列，之前的提示有些頻繁。',
+    'Removed comments refresh guard which prevents user to see '
+            'latest comments':
+        '移除會導致使用者看不到最新留言的重新整理限制。',
+    'Removed duplicate highlight animation': '移除重複的醒目標示動畫。',
     'Removed from Pins.': '已從釘選項目中移除。',
     'Removed from favorites.': '已取消收藏。',
     'Reorder {action}': '調整{action}的順序',
+    'Replaced `ListView` with `ListView.builder`.':
+        '改用 `ListView.builder` 取代 `ListView`。',
+    'Replaced `jobs` tab with `best` tab.': '將 `徵才` 分頁改為 `精選` 分頁。',
     'Replies and edits appear immediately after you submit '
             'them.':
         '送出回覆或編輯後，內容會立即顯示。',
@@ -8695,6 +15101,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Reset Tips': '重設提示',
     'Reset item actions': '重設項目操作',
     'Reset tabs': '重設分頁',
+    'Reset thread navigation button positions when disabled':
+        '停用討論串導覽按鈕時會重設按鈕位置。',
+    'Resizable submission panel in tablet mode.': '平板模式下可調整投稿面板的大小。',
     'Restore Default Settings': '還原預設設定',
     'Restore default settings?': '還原預設設定？',
     'Restore default tabs?': '還原預設分頁？',
@@ -8703,8 +15112,10 @@ translationCatalogs = <String, Map<String, String>>{
             'home screen.':
         '網頁模式下會正常顯示文章作者。釘選或取消釘選時會再次顯示確認提示，首頁也會立即顯示下載進度。',
     'Retry': '重試',
+    'Return of true dark mode.': '恢復純黑深色模式。',
     'Rich Story Tile': '圖文文章卡片',
     'Right': '右側',
+    'Roboto Slab as default font.': '將 Roboto Slab 設為預設字型。',
     'SHOW': '展示',
     'Safari Reader': 'Safari 閱讀器',
     'Save': '儲存',
@@ -8725,6 +15136,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Search on HN': '在 HN 上搜尋',
     'Secondary slide action': '次要滑動操作',
     'See all pins': '檢視所有釘選項目',
+    'Separate screen for pins': '新增獨立的釘選頁面。',
     'Settings': '設定',
     'Share': '分享',
     'Share as image': '分享為圖片',
@@ -8743,9 +15155,14 @@ translationCatalogs = <String, Map<String, String>>{
     'Show URL': '顯示網址',
     'Show translated comments when opening a thread.': '開啟討論串時顯示已翻譯的留言。',
     'Show translation': '顯示翻譯',
+    'Shrunk comment JSON before storing it in local DB':
+        '在將留言存入本機資料庫前縮減 JSON 資料大小。',
     'Skip Buttons': '跳轉按鈕',
     'Skip over Collapsed Comments': '跳過已收合的留言',
     'Small': '小',
+    'Small improvements.': '做了一些小幅改善。',
+    'Some refactoring.': '重構部分程式碼。',
+    'Some small bugfixes.': '修正了一些小問題。',
     'Something went wrong...': '發生了一些問題……',
     'Something went wrong...{face}': '發生了一些問題……{face}',
     'Source code': '原始碼',
@@ -8763,15 +15180,22 @@ translationCatalogs = <String, Map<String, String>>{
     'Submit': '送出',
     'Submit?': '送出？',
     'Submitted': '已發表',
+    'Support for predictive back gesture.': '支援預測返回手勢。',
     'Swap leading and trailing panes': '交換前後側滑動面板',
     'Swap slidable panes': '交換滑動面板',
     'Swipe Gesture for Switching Tabs': '滑動切換分頁',
+    'Swipe left on comment tile to view its parents without '
+            'scrolling all the way up.':
+        '向左滑動留言卡片即可檢視上層留言，不必一路往上捲動。',
     'Swipe left to view all ancestor comments.': '向左滑動可檢視所有上層留言。',
     'Swipe right on a comment and tap the dots icon to search '
             'for the poster within the thread or across HN':
         '在留言上向右滑動並點選省略號圖示，可在討論串或整個 HN 中搜尋該作者',
     'Swipe right on story title to vote or share': '在文章標題上向右滑動可投票或分享',
     'Swipe right to reply, vote, and more.': '向右滑動可回覆、投票等。',
+    'Switched from `ListView` to `ListView.builder` for '
+            'displaying comments in story screen.':
+        '文章頁面的留言清單改用 `ListView.builder` 取代 `ListView`。',
     'Sync completed.': '同步完成。',
     'Sync from Hacker News': '從 Hacker News 同步',
     'System': '跟隨系統',
@@ -8781,6 +15205,7 @@ translationCatalogs = <String, Map<String, String>>{
             'later.':
         'T_T 哎呀……無法解析網址，請稍後重試。',
     'Tab Settings': '分頁設定',
+    'Tab customization settings': '新增分頁自訂設定。',
     'Tab order': '分頁順序',
     'Take a quick tour to see what Hacki can do?': '要快速了解 Hacki 的功能嗎？',
     'Tap Anywhere to Collapse': '點選任意位置即可收合',
@@ -8801,6 +15226,9 @@ translationCatalogs = <String, Map<String, String>>{
             'thread.\n\nDrag to move the button around.':
         '點選這個按鈕可前往上一則頂層留言。\n\n長按可跳至討論串開頭。\n\n拖曳可調整按鈕的位置。',
     'Tap to adjust thread appearance in Settings.': '點選可在設定中調整討論串外觀。',
+    'Tapping on comment in notification or history screen will '
+            'now lead you directly to the comment.':
+        '在通知或歷史紀錄頁面點選留言，即可直接跳到該則留言。',
     'Taro and a dog curled up asleep, back to back': 'Taro 和一隻狗背靠背，各自蜷成一團睡著了',
     'Taro and a dog napping together on a pet bed': 'Taro 和一隻狗在寵物床上一起打盹',
     'Taro asleep on a fluffy gray blanket': 'Taro 睡在毛茸茸的灰色毯子上',
@@ -8817,11 +15245,13 @@ translationCatalogs = <String, Map<String, String>>{
     'Text preview on collapsed comment can be turned off in '
             'settings':
         '可以在設定中關閉已收合留言的文字預覽',
+    'Text rendering improvements.': '改善文字顯示效果。',
     'Text scale factor: {label}': '文字縮放比例：{label}',
     'The newest Ask HN (text) posts': '最新的 Ask HN 文字投稿',
     'The newest Show HN posts': '最新的 Show HN 投稿',
     'The newest submissions': '最新投稿',
     'Theme': '主題',
+    'Theming refactor': '重構主題相關程式碼。',
     'This will not affect favorites saved in your Hacker News '
             'account.':
         '這不會影響你在 Hacker News 帳號中儲存的收藏。',
@@ -8846,13 +15276,20 @@ translationCatalogs = <String, Map<String, String>>{
     'True Dark Mode': '純黑深色模式',
     'Turn on True Dark Mode in settings to use black background':
         '在設定中開啟純黑深色模式可使用黑色背景',
+    'UI improvements.': '改善介面。',
+    'UX improvements.': '改善使用體驗。',
     'Unblock': '解除封鎖',
     'Unblock this user?': '要解除封鎖這位使用者嗎？',
+    'Under the Hood': '內部改進',
     'Undo flags on stories and comments.': '可撤銷對文章和留言的檢舉。',
     'Unfavorite': '取消收藏',
     'Unflag': '撤銷檢舉',
     'Unpin': '取消釘選',
     'Updated Flutter to 3.50.4.': 'Flutter 已更新至 3.50.4。',
+    'Updated colors across onboarding and thread screens': '更新新手導覽和討論串頁面的配色。',
+    'Updated thread appearance with multi-color indent lines':
+        '討論串現在使用多種顏色的縮排線。',
+    'Upgraded to Flutter 3.41.4': '升級至 Flutter 3.41.4。',
     'Upvote': '贊成',
     'Upvoted': '已贊成',
     'Url': '網址',
@@ -8888,6 +15325,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Web View Bottom Sheet': '底部網頁面板',
     'Web page not available.': '無法顯示網頁。',
     'Welcome to Hacki!': '歡迎使用 Hacki！',
+    "What's Changed": '更新內容',
+    "What's New": '新功能',
     "What's beyond the universe?": '宇宙之外是什麼？',
     'What’s new in Hacki {version}': 'Hacki {version} 更新內容',
     'When you find yourself too deep in a thread, you can '
@@ -8909,6 +15348,22 @@ translationCatalogs = <String, Map<String, String>>{
     'You are currently in offline mode. Exit to fetch latest '
             'stories.':
         '你目前處於離線模式。請結束離線模式以取得最新文章。',
+    'You can now be directed straight to reader mode when it '
+            'is available.':
+        '網頁支援閱讀模式時，可直接進入閱讀模式。',
+    'You can now edit your comments.': '現在可以編輯自己的留言。',
+    'You can now open and view comment thread in separate '
+            'screen.':
+        '現在可在獨立頁面開啟並檢視留言討論串。',
+    'You can now submit links to Hacker News using Hacki.':
+        '現在可透過 Hacki 向 Hacker News 提交連結。',
+    'You can now swipe the comment tile to right to reply and '
+            'vote.':
+        '向右滑動留言卡片即可回覆或投票。',
+    'You can now tap on the top of comment tile to collapse '
+            'the comment.':
+        '點選留言卡片頂端即可收合留言。',
+    'You can now view and participate in polls.': '現在可以檢視並參與投票。',
     'You can select text in the comment before tapping on '
             'Share button and the text will be highlighted in the '
             'resulting screenshot.':
@@ -8926,15 +15381,59 @@ translationCatalogs = <String, Map<String, String>>{
         '收藏的文章將顯示在這裡。\n登入後，它們會同步到你的 Hacker News 帳號。',
     'Your latest 50 visited stories will show up here.': '最近瀏覽的 50 篇文章將顯示在這裡。',
     'Your past comments and stories will show up here.': '你過去發表的留言和文章將顯示在這裡。',
+    'access to Wikipedia and Wiktionary from text selection '
+            'toolbar.':
+        '選取文字後，可從工具列開啟維基百科和維基詞典。',
+    'add `View root` button.': '新增 `檢視最上層`按鈕。',
+    "add ability to customize app's accent color.": '可自訂 App 的強調色。',
+    'add ability to customize text scale factor.': '可自訂文字縮放比例。',
+    'add ability to import favorites using QR code.': '支援透過 QR 碼匯入收藏。',
+    'add ability to launch URLs in Custom Tabs on Android.':
+        'Android 上可使用自訂分頁開啟網址。',
+    'add ability to mark stories as read once scrolling past.':
+        '可在捲動經過文章時將其標記為已讀。',
+    'add ability to remove favorites by swiping.': '可滑動取消收藏。',
+    'add ability to render code snippets.': '支援顯示程式碼片段。',
+    'add ability to search in thread.': '可在討論串中搜尋。',
+    'add ability to use Material 3 (experimental).': '可試用 Material 3（實驗性功能）。',
+    'add ability to use pagination in home page.': '首頁支援分頁瀏覽。',
+    'add collapse/expand animation to comment tile.': '為留言卡片加入收合與展開動畫。',
+    'add date range quick actions in search screen. (suggested '
+            'by @LazyGeniusMan)':
+        '搜尋頁面新增快速選擇日期範圍的操作（感謝 @LazyGeniusMan 的建議）。',
+    'add favorite to action menu.': '在操作選單中加入收藏選項。',
+    'add flutter as submodule': '將 Flutter 加入為子模組。',
+    'add keyword filter.': '新增關鍵字過濾功能。',
+    'add link to privacy policy.': '新增隱私權政策連結。',
+    'add monochrome icons for Android 13. (suggested by '
+            '@bblacher)':
+        '為 Android 13 加入單色圖示（感謝 @bblacher 的建議）。',
+    'add sharing option.': '新增分享選項。',
+    'add timeout.': '新增逾時機制。',
+    'allow exporting favorites to clipboard.': '可將收藏匯出到剪貼簿。',
     'ask_hn': '問答',
+    'banner cleanup.': '整理橫幅。',
     'blocked': '已封鎖',
+    'bugfixes.': '修正了一些問題。',
+    'bump Flutter version and add `Noto Serif` font.':
+        '更新 Flutter 版本，並新增 `Noto Serif` 字型。',
+    'bump Flutter version to 3.10.1': 'Flutter 已更新至 3.10.1。',
+    'bump Flutter version to 3.19.4': 'Flutter 已更新至 3.19.4。',
+    'bump flutter to 3.7.2': 'Flutter 已更新至 3.7.2。',
+    'bump flutter to 3.7.3': 'Flutter 已更新至 3.7.3。',
+    'bump flutter version.': '更新 Flutter 版本。',
+    'bump versions.': '更新多個版本號碼。',
+    'bumped version.': '更新版本號碼。',
     'by OP': '原作者',
     'by me': '我發表的',
+    'by {author} in {pullRequest}': '{author} 於 {pullRequest} 提交',
     'by {author} {time}': '{author} 於 {time} 發表',
+    'cleanup.': '整理程式碼。',
     'clear': '清除',
     'close': '關閉',
     'comment': '留言',
     'date range': '日期範圍',
+    'date time display customization.': '可自訂日期和時間的顯示方式。',
     'dead': '已失效',
     'deleted': '已刪除',
     'disable {preference}': '關閉「{preference}」',
@@ -8956,6 +15455,39 @@ translationCatalogs = <String, Map<String, String>>{
     'exact match': '完全比對',
     'expand': '展開',
     'experimental.': '實驗性功能。',
+    'fetch comments from HN web more gracefully while on wifi.':
+        '改善連上 Wi-Fi 時從 HN 網頁擷取留言的方式。',
+    'fix RegExp.': '修正 RegExp。',
+    'fix auth for user with no activity.': '修正沒有活動紀錄的使用者無法通過身分驗證的問題。',
+    'fix broken lazy loading.': '修正延遲載入失效的問題。',
+    'fix capitalization.': '修正大小寫。',
+    'fix ci.': '修正 CI。',
+    'fix comment text parsing.': '修正留言文字的解析問題。',
+    'fix comment tile and bottom navigation bar.': '修正留言卡片和底部導覽列。',
+    'fix comments repo.': '修正留言資料儲存庫。',
+    'fix crashing on iOS.': '修正 iOS 上的閃退問題。',
+    'fix err msg.': '修正錯誤訊息。',
+    'fix expand animation.': '修正展開動畫。',
+    'fix link button.': '修正連結按鈕。',
+    'fix manual pagination button.': '修正手動翻頁按鈕。',
+    'fix new comment indicator.': '修正新留言提示。',
+    'fix offline mode.': '修正離線模式。',
+    'fix onboarding flow.': '修正新手導覽流程。',
+    'fix push notification.': '修正推播通知。',
+    'fix regex for getting item id.': '修正取得項目 ID 的正規表示式。',
+    'fix reply box in full screen.': '修正全螢幕模式下的回覆框。',
+    'fix status bar for android.': '修正 Android 狀態列。',
+    'fix story tile description fallback.': '修正文章卡片缺少說明時的替代顯示內容。',
+    'fix text scaling.': '修正文字縮放問題。',
+    'fix the bug where draft is deleted without confirmation.':
+        '修正未經確認就刪除草稿的問題。',
+    'fix time machine.': '修正時光機。',
+    'fix url parsing.': '修正網址解析問題。',
+    'fixed inconsistent color on status bar.': '修正狀態列顏色不一致的問題。',
+    'fixed occasional over scrolling after collapsing a '
+            'comment.':
+        '修正收合留言後偶爾捲動過頭的問題。',
+    'font customization.': '可自訂字型。',
     'from {date}': '從 {date} 起',
     'from {start} to {end}': '從 {start} 到 {end}',
     'front_page': '熱門',
@@ -8965,19 +15497,33 @@ translationCatalogs = <String, Map<String, String>>{
     'iOS': 'iOS',
     'if disabled, tap on the top of comment tile to collapse.':
         '關閉後，點選留言卡片頂部才能收合。',
+    'improve date range picker in search screen. (suggested by '
+            '@LazyGeniusMan)':
+        '改善搜尋頁面的日期範圍選擇器（感謝 @LazyGeniusMan 的建議）。',
+    'improve onboarding experience.': '改善新手導覽體驗。',
+    'improve search experience.': '改善搜尋體驗。',
+    'improve shortcut buttons.': '改善快捷按鈕。',
+    'improvements on HN and in-thread search UX.': '改善 HN 搜尋和討論串內搜尋的體驗。',
     'just now': '剛剛',
     'keep the back and forward buttons together with the skip '
             'buttons. If disabled, they can be dragged around on their '
             'own.':
         '將後退和前進按鈕與跳轉按鈕放在一起。關閉後，可以分別拖曳它們。',
     'loading failed.': '載入失敗。',
+    'make slide panel less sensitive to gestures while thread '
+            'is being scrolled.':
+        '捲動討論串時，降低滑動面板對手勢的靈敏度。',
+    'minor UI fixes and improvements.': '修正並改善部分介面細節。',
     'more space for more text on rich story tile.': '為圖文文章卡片中的文字提供更多空間。',
+    'navigation shorts.': '新增導覽快捷操作。',
     'new': '新',
+    'new font.': '新增字型。',
     'newest first': '最新優先',
     'no comment yet': '尚無留言',
     'no comment yet.': '尚無留言。',
     'no preview text for collapsed comments.': '不顯示已收合留言的預覽文字。',
     'num_cmt': '留言數量',
+    'option to disable auto-scroll.': '可選擇關閉自動捲動。',
     'or': '或',
     'past day': '過去一天',
     'past month': '過去一個月',
@@ -8991,8 +15537,13 @@ translationCatalogs = <String, Map<String, String>>{
     'preserve collapse state of comments upon leaving a thread.':
         '離開討論串後仍保留留言的收合狀態。',
     'quote': '引用',
+    'quotes and emphasis rendering.': '支援顯示引言和強調格式。',
     'real dark.': '真正的黑色。',
+    'remove extra bottom padding of modal sheet on Android.':
+        '移除 Android 彈出面板底部多餘的留白。',
     'reset': '重設',
+    'response indicator.': '新增回應指示器。',
+    'revert removal of dark mode with gray background.': '恢復灰色背景的深色模式。',
     'scrolling past': '捲動經過',
     'scrolling past or tapping': '捲動經過或點選',
     'send': '傳送',
@@ -9014,6 +15565,9 @@ translationCatalogs = <String, Map<String, String>>{
     'show web preview on story tile.': '在文章卡片上顯示網頁預覽。',
     'show_hn': '展示',
     'skip over collapsed comments during navigation.': '導覽時跳過已收合的留言。',
+    'slightly optimize homepage performance.': '略微提升首頁效能。',
+    'small UI changes to search screen.': '微調搜尋頁面介面。',
+    'small UI fixes.': '修正一些介面小問題。',
     'so you can get stuff done.': '讓你有時間去做其他事情。',
     'story': '文章',
     'swipe gesture only': '僅滑動手勢',
@@ -9022,9 +15576,20 @@ translationCatalogs = <String, Map<String, String>>{
         '在文章卡片上向左滑動或點選垃圾桶圖示時，隱藏文章，而不只是將其顯示為灰色。',
     'system default': '系統預設',
     'tapping': '點選',
+    'tiny fix.': '做了一處小修正。',
+    'update Fastfile.': '更新 Fastfile。',
+    'update GitHub action.': '更新 GitHub Action。',
+    'update bottom sheet.': '更新底部面板。',
+    'update comment tile.': '更新留言卡片。',
+    'update commit_check.yml': '更新 commit_check.yml。',
+    'update fontsize.': '調整字級。',
+    'update publish_ios.yml': '更新 publish_ios.yml。',
+    'update story tile.': '更新文章卡片。',
+    'update tap target of story tile.': '調整文章卡片的點選範圍。',
     'use Custom tabs for URLs. If disabled, default browser is '
             'used instead.':
         '使用自訂分頁開啟網址。關閉後將使用預設瀏覽器。',
+    'use version number from `pubspec.yaml`': '改用 `pubspec.yaml` 中的版本號碼。',
     'wallpaper colors.': '使用桌布中的顏色。',
     '{count, plural, =1{1 new comment fetched.} other{{count} '
             'new comments fetched.}}':

@@ -57,14 +57,20 @@ jobs:
             echo 'changed=true' >> "$GITHUB_OUTPUT"
           fi
 
-      # Replacing local highlights with published Markdown can retire translations.
-      - name: Synchronize translations and test the bundled history
+      - name: Install dependencies
         if: steps.refresh.outputs.changed == 'true'
-        run: |
-          set -euo pipefail
-          submodules/flutter/bin/flutter pub get
-          submodules/flutter/bin/dart run tool/sync_i18n.dart --all
-          submodules/flutter/bin/flutter test --no-pub test/screens/changelog test/repositories/changelog_repository_test.dart
+        run: submodules/flutter/bin/flutter pub get
+
+      - name: Translate new release notes
+        if: steps.refresh.outputs.changed == 'true'
+        env:
+          TRANSLATION_API_KEY: ${{ secrets.TRANSLATION_API_KEY }}
+          TRANSLATION_MODEL: ${{ vars.TRANSLATION_MODEL || 'gpt-4.1-mini' }}
+        run: submodules/flutter/bin/dart run tool/sync_i18n.dart --all
+
+      - name: Test the bundled history
+        if: steps.refresh.outputs.changed == 'true'
+        run: submodules/flutter/bin/flutter test --no-pub test/screens/changelog test/repositories/changelog_repository_test.dart
 
       # Use a Livinglist fine-grained token scoped to Hacki with read/write
       # access to Contents and Pull requests. Never fall back to the Actions bot.

@@ -11,36 +11,18 @@ class ChangelogNotes extends StatelessWidget {
 
   final ChangelogEntry entry;
 
-  // Keep GitHub's comparison and pull request links readable on narrow screens.
-  static final RegExp _comparison = RegExp(
-    r'\*\*Full Changelog\*\*: (https://github\.com/Livinglist/Hacki/compare/\S+)',
-  );
-  static final RegExp _pullRequest = RegExp(
-    r'in (https://github\.com/Livinglist/Hacki/pull/(\d+))',
-  );
-
-  String get _localizedNotes => <String>[
-    for (final (:String prefix, :String text) in entry.noteLines(
+  String get _markdown => <String>[
+    for (final ChangelogLine line in entry.noteLines(
       includeAndroid: Platform.isAndroid,
       includeIos: Platform.isIOS,
+      formatCredit: (String author, String pullRequest) =>
+          'by {author} in {pullRequest}'.i18nWith(<String, Object>{
+            'author': author,
+            'pullRequest': pullRequest,
+          }),
     ))
-      '$prefix${L10n.current.translate(text)}',
+      '${line.prefix}${L10n.current.translate(line.text)}${line.suffix}',
   ].join('\n');
-
-  String get _markdown {
-    final String notes = entry.publishedAt == null
-        ? _localizedNotes
-        : entry.notes;
-    return notes
-        .replaceAllMapped(
-          _comparison,
-          (Match match) => '[Full Changelog](${match[1]})',
-        )
-        .replaceAllMapped(
-          _pullRequest,
-          (Match match) => 'in [#${match[2]}](${match[1]})',
-        );
-  }
 
   @override
   Widget build(BuildContext context) {

@@ -1,5 +1,7 @@
 import 'dart:convert';
 
+typedef ChangelogLine = ({String prefix, String text, String suffix});
+
 class ChangelogEntry {
   ChangelogEntry.fromJson(Map<String, dynamic> json)
     : tag = json['tag'] as String,
@@ -13,7 +15,14 @@ class ChangelogEntry {
       iosNotes = (json['iosNotes'] as String?)?.trim();
 
   static const String assetPath = 'assets/changelog.json';
-  static final RegExp _marker = RegExp('^(?:#{1,6}|[-*]) ');
+  static final RegExp _marker = RegExp('^(?:#{1,6}|[-*•]) ');
+  static final RegExp _comparison = RegExp(
+    r'^\*\*Full Changelog\*\*: (https://github\.com/Livinglist/Hacki/compare/\S+)$',
+  );
+  static final RegExp _credit = RegExp(
+    r' (?<open>\(?)by (?<author>@[\w-]+) in '
+    r'(?<url>https://github\.com/Livinglist/Hacki/pull/(?<number>\d+))(?<close>\)?)$',
+  );
 
   final String tag;
   final DateTime? publishedAt;
@@ -23,19 +32,41 @@ class ChangelogEntry {
 
   String get version => tag.startsWith('v') ? tag.substring(1) : tag;
 
-  /// Keeps Markdown headings and bullet markers out of translation keys.
-  Iterable<({String prefix, String text})> noteLines({
+  /// Separates translatable text from Markdown markers and GitHub links.
+  Iterable<ChangelogLine> noteLines({
     bool includeAndroid = false,
     bool includeIos = false,
+    String Function(String author, String pullRequest)? formatCredit,
   }) sync* {
     final String markdown = <String>[
       notes,
       if (includeAndroid) ?androidNotes,
       if (includeIos) ?iosNotes,
     ].join('\n\n');
-    for (final String line in const LineSplitter().convert(markdown)) {
+    for (final String raw in const LineSplitter().convert(markdown)) {
+      final String line = raw.trimRight();
+      final RegExpMatch? comparison = _comparison.firstMatch(line);
+      if (comparison != null) {
+        yield (
+          prefix: '[',
+          text: 'Full Changelog',
+          suffix: '](${comparison[1]})',
+        );
+        continue;
+      }
       final String prefix = _marker.stringMatch(line) ?? '';
-      yield (prefix: prefix, text: line.substring(prefix.length));
+      final String body = line.substring(prefix.length);
+      final RegExpMatch? credit = _credit.firstMatch(body);
+      final String text = body.substring(0, credit?.start);
+      String suffix = raw.substring(prefix.length + text.length);
+      if (credit != null && formatCredit != null) {
+        final String link =
+            '[#${credit.namedGroup('number')}](${credit.namedGroup('url')})';
+        final String label = formatCredit(credit.namedGroup('author')!, link);
+        suffix =
+            ' ${credit.namedGroup('open')}$label${credit.namedGroup('close')}';
+      }
+      yield (prefix: prefix, text: text, suffix: suffix);
     }
   }
 

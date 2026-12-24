@@ -2,8 +2,11 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/services.dart';
+import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hacki/l10n/l10n.dart';
 import 'package:hacki/models/changelog_entry.dart';
+import 'package:hacki/screens/changelog/changelog_notes.dart';
 import 'package:hacki/screens/changelog/changelog_screen.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -53,11 +56,11 @@ void main() {
       'iosNotes': '## iOS\n\n- Medium widgets',
     });
     String render({bool android = false, bool ios = false}) => <String>[
-      for (final (:String prefix, :String text) in entry.noteLines(
+      for (final ChangelogLine line in entry.noteLines(
         includeAndroid: android,
         includeIos: ios,
       ))
-        '$prefix${text.toUpperCase()}',
+        '${line.prefix}${line.text.toUpperCase()}${line.suffix}',
     ].join('\n');
     const String shared = '## ADDED\n\n- SAVED STORIES';
     const String android = '## ANDROID\n\n- RESIZE WIDGETS';
@@ -66,6 +69,48 @@ void main() {
     expect(render(android: true), '$shared\n\n$android');
     expect(render(ios: true), '$shared\n\n$ios');
     expect(render(android: true, ios: true), '$shared\n\n$android\n\n$ios');
+  });
+
+  testWidgets('published notes translate text and keep GitHub links intact', (
+    WidgetTester tester,
+  ) async {
+    addTearDown(L10n.reset);
+    final ChangelogEntry entry = ChangelogEntry.fromJson(<String, dynamic>{
+      'tag': 'v3.2.0',
+      'publishedAt': '2026-01-01T00:00:00Z',
+      'notes':
+          "## What's Changed\n\n"
+          '* Bugfixes. (by @ZacBozer in https://github.com/Livinglist/Hacki/pull/560)\n'
+          '• Performance improvements.\n\n'
+          '**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v3.1.2...v3.2.0',
+    });
+
+    Future<String> render(String language) async {
+      L10n.languageCode = language;
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(body: ChangelogNotes(entry: entry)),
+        ),
+      );
+      return tester.widget<MarkdownBody>(find.byType(MarkdownBody)).data;
+    }
+
+    const String pr = '[#560](https://github.com/Livinglist/Hacki/pull/560)';
+    const String comparison =
+        '(https://github.com/Livinglist/Hacki/compare/v3.1.2...v3.2.0)';
+    expect(
+      await render('de'),
+      '## Was sich geändert hat\n\n'
+      '* Fehler behoben. (von @ZacBozer in $pr)\n'
+      '• Leistung verbessert.\n\n'
+      '[Vollständiges Änderungsprotokoll]$comparison',
+    );
+    expect(
+      find.text('Was sich geändert hat', findRichText: true),
+      findsOneWidget,
+    );
+    expect(await render('en'), contains('Bugfixes. (by @ZacBozer in $pr)'));
+    expect(find.text('Full Changelog', findRichText: true), findsOneWidget);
   });
 
   testWidgets('starts newest first and can reverse the release order', (

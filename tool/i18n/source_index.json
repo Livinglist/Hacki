@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "revision": "0abb9adfa1973a76bcbe1523b99fa040b4e07eb4",
+  "revision": "914bfc9f6af4fb9f1b9faf314df58e0c6cdf8c55",
   "files": {
     "lib/config/constants.dart": [
       "Added to Pins.",
@@ -338,7 +338,8 @@
       "Retry"
     ],
     "lib/screens/changelog/changelog_notes.dart": [
-      "No release notes were published."
+      "No release notes were published.",
+      "by {author} in {pullRequest}"
     ],
     "lib/screens/changelog/changelog_screen.dart": [
       "Changelog",

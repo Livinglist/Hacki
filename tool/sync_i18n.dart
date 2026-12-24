@@ -18,17 +18,15 @@ Future<void> main(List<String> arguments) async {
       head: options.head,
       all: options.all,
     );
-    // Bundled highlights live outside Dart. Published Markdown stays verbatim.
+    // The bundled release history lives outside the Dart source index.
     final Set<String> sources = snapshot.sources;
     final String history = File(ChangelogEntry.assetPath).readAsStringSync();
     for (final ChangelogEntry entry in ChangelogEntry.parse(history)) {
-      if (entry.publishedAt == null) {
-        for (final (:String text, prefix: _) in entry.noteLines(
-          includeAndroid: true,
-          includeIos: true,
-        )) {
-          if (text.isNotEmpty) sources.add(text);
-        }
+      for (final ChangelogLine line in entry.noteLines(
+        includeAndroid: true,
+        includeIos: true,
+      )) {
+        if (line.text.isNotEmpty) sources.add(line.text);
       }
     }
     stdout.writeln(
