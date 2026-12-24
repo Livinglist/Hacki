@@ -43,12 +43,6 @@ A [Hacker News](https://news.ycombinator.com/) client built with Flutter.
   30-minute SQLite caching when Hacker News rate limits HTML requests
 - [x] And more...
 
-## Home Screen widgets
-
-On Android and iOS, add **Stories on Hacker News** to your Home Screen. Each widget can show any of Hacki’s 14 story lists, including New Show, New Ask, Noob Stories, Hiring, and Launches. Tap a headline to open its discussion in Hacki.
-
-On Android, resize the widget to show one, three, six, or ten stories. Tap the source to switch lists or the timestamp to refresh.
-
 ## Home page and story tile customization
 <p align="center">
     <img width="200" src="assets/new_screenshots/hacki_01.png">
