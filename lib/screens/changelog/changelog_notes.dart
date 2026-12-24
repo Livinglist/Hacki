@@ -21,6 +21,7 @@ class ChangelogNotes extends StatelessWidget {
 
   String get _localizedNotes => <String>[
     for (final (:String prefix, :String text) in entry.noteLines(
+      includeAndroid: Platform.isAndroid,
       includeIos: Platform.isIOS,
     ))
       '$prefix${L10n.current.translate(text)}',

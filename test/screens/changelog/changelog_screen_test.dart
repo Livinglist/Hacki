@@ -44,24 +44,28 @@ void main() {
     expect(entries.length, greaterThanOrEqualTo(144));
   });
 
-  test('translation preserves Markdown and keeps widget notes on iOS', () {
+  test('translation preserves Markdown for the selected platforms', () {
     final ChangelogEntry entry = ChangelogEntry.fromJson(<String, dynamic>{
       'tag': 'v7.1.0',
       'publishedAt': null,
       'notes': '## Added\n\n- Saved stories',
-      'iosNotes': '## iOS\n\n- Widgets',
+      'androidNotes': '## Android\n\n- Resize widgets',
+      'iosNotes': '## iOS\n\n- Medium widgets',
     });
-    String render({required bool includeIos}) => <String>[
+    String render({bool android = false, bool ios = false}) => <String>[
       for (final (:String prefix, :String text) in entry.noteLines(
-        includeIos: includeIos,
+        includeAndroid: android,
+        includeIos: ios,
       ))
         '$prefix${text.toUpperCase()}',
     ].join('\n');
-    expect(render(includeIos: false), '## ADDED\n\n- SAVED STORIES');
-    expect(
-      render(includeIos: true),
-      '## ADDED\n\n- SAVED STORIES\n\n## IOS\n\n- WIDGETS',
-    );
+    const String shared = '## ADDED\n\n- SAVED STORIES';
+    const String android = '## ANDROID\n\n- RESIZE WIDGETS';
+    const String ios = '## IOS\n\n- MEDIUM WIDGETS';
+    expect(render(), shared);
+    expect(render(android: true), '$shared\n\n$android');
+    expect(render(ios: true), '$shared\n\n$ios');
+    expect(render(android: true, ios: true), '$shared\n\n$android\n\n$ios');
   });
 
   testWidgets('starts newest first and can reverse the release order', (

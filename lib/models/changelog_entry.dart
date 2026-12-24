@@ -9,6 +9,7 @@ class ChangelogEntry {
         _ => throw const FormatException('Invalid publication date'),
       },
       notes = (json['notes'] as String).trim(),
+      androidNotes = (json['androidNotes'] as String?)?.trim(),
       iosNotes = (json['iosNotes'] as String?)?.trim();
 
   static const String assetPath = 'assets/changelog.json';
@@ -17,17 +18,21 @@ class ChangelogEntry {
   final String tag;
   final DateTime? publishedAt;
   final String notes;
+  final String? androidNotes;
   final String? iosNotes;
 
   String get version => tag.startsWith('v') ? tag.substring(1) : tag;
 
   /// Keeps Markdown headings and bullet markers out of translation keys.
   Iterable<({String prefix, String text})> noteLines({
-    required bool includeIos,
+    bool includeAndroid = false,
+    bool includeIos = false,
   }) sync* {
-    final String markdown = includeIos && iosNotes != null
-        ? '$notes\n\n$iosNotes'
-        : notes;
+    final String markdown = <String>[
+      notes,
+      if (includeAndroid) ?androidNotes,
+      if (includeIos) ?iosNotes,
+    ].join('\n\n');
     for (final String line in const LineSplitter().convert(markdown)) {
       final String prefix = _marker.stringMatch(line) ?? '';
       yield (prefix: prefix, text: line.substring(prefix.length));

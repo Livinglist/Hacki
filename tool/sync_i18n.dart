@@ -24,6 +24,7 @@ Future<void> main(List<String> arguments) async {
     for (final ChangelogEntry entry in ChangelogEntry.parse(history)) {
       if (entry.publishedAt == null) {
         for (final (:String text, prefix: _) in entry.noteLines(
+          includeAndroid: true,
           includeIos: true,
         )) {
           if (text.isNotEmpty) sources.add(text);

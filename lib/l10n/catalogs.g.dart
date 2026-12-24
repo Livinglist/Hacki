@@ -25,6 +25,11 @@ translationCatalogs = <String, Map<String, String>>{
     'Add domain': 'Domain hinzufügen',
     'Add it to your favorites.': 'Zu deinen Favoriten hinzufügen.',
     'Add keyword': 'Schlüsselwort hinzufügen',
+    'Add the new Stories on Hacker News widget and resize it '
+            'to show one, three, six or ten stories.':
+        'Füge das neue Widget „Stories on Hacker News“ hinzu und '
+        'passe seine Größe an, um einen, drei, sechs oder zehn '
+        'Artikel anzuzeigen.',
     'Add to favorites': 'Zu Favoriten hinzufügen',
     'Added': 'Neu',
     'Added to Pins.': 'Angeheftet.',
@@ -32,6 +37,7 @@ translationCatalogs = <String, Map<String, String>>{
     'All': 'Alle',
     'All favorites have been removed.': 'Alle Favoriten wurden entfernt.',
     'Ancestors:': 'Übergeordnete Kommentare:',
+    'Android': 'Android',
     'Ask HN (text) posts with at least a few points':
         'Textbeiträge aus Ask HN mit mindestens ein paar Punkten',
     'At level {level}.': 'Auf Ebene {level}.',
@@ -278,6 +284,12 @@ translationCatalogs = <String, Map<String, String>>{
         'Widgets auf dem Home-Bildschirm übernehmen das Design von '
         'Hacki. Mittelgroße Widgets zeigen bis zu drei Artikel an, '
         'große bis zu sechs.',
+    'Home Screen widgets on Android and iOS now support all 14 '
+            'story lists. Tap a headline to open its discussion in '
+            'Hacki.':
+        'Die Widgets auf dem Home-Bildschirm unterstützen unter '
+        'Android und iOS jetzt alle 14 Artikellisten. Tippe auf '
+        'eine Überschrift, um die Diskussion in Hacki zu öffnen.',
     'Host': 'Host',
     'How many stories do you want to download?':
         'Wie viele Artikel möchtest du herunterladen?',
@@ -591,6 +603,10 @@ translationCatalogs = <String, Map<String, String>>{
         'kopieren.',
     'Tap on story tile to view its comments.':
         'Tippe auf eine Artikelkachel, um die Kommentare zu sehen.',
+    'Tap the list name to switch feeds or the timestamp to '
+            'refresh.':
+        'Tippe auf den Listennamen, um den Feed zu wechseln, oder '
+        'auf die Zeitangabe, um ihn zu aktualisieren.',
     'Tap this button to go to the next root-level comment.\n\n'
             'Long press to jump to the end of the thread.\n\nDrag to '
             'move the button around.':
@@ -732,6 +748,11 @@ translationCatalogs = <String, Map<String, String>>{
         'auf einem Kommentar nach links wischen, um alle '
         'übergeordneten Kommentare einschließlich des '
         'ursprünglichen Artikels (oder Kommentars) zu sehen.',
+    'Widgets set to Jobs now show the monthly hiring threads '
+            'under Hiring.':
+        'Widgets, die auf „Jobs“ eingestellt waren, zeigen jetzt '
+        'unter „Hiring“ die monatlichen Threads mit '
+        'Stellenangeboten.',
     'Wikipedia': 'Wikipedia',
     'Wiktionary': 'Wiktionary',
     'Would you like to leave a review?':
@@ -1007,6 +1028,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Add domain': 'Add domain',
     'Add it to your favorites.': 'Add it to your favorites.',
     'Add keyword': 'Add keyword',
+    'Add the new Stories on Hacker News widget and resize it '
+            'to show one, three, six or ten stories.':
+        'Add the new Stories on Hacker News widget and resize it '
+        'to show one, three, six or ten stories.',
     'Add to favorites': 'Add to favorites',
     'Added': 'Added',
     'Added to Pins.': 'Added to Pins.',
@@ -1014,6 +1039,7 @@ translationCatalogs = <String, Map<String, String>>{
     'All': 'All',
     'All favorites have been removed.': 'All favorites have been removed.',
     'Ancestors:': 'Ancestors:',
+    'Android': 'Android',
     'Ask HN (text) posts with at least a few points':
         'Ask HN (text) posts with at least a few points',
     'At level {level}.': 'At level {level}.',
@@ -1245,6 +1271,12 @@ translationCatalogs = <String, Map<String, String>>{
             'three stories in a medium widget or six in a large one.':
         'Home Screen widgets match Hacki’s theme and show up to '
         'three stories in a medium widget or six in a large one.',
+    'Home Screen widgets on Android and iOS now support all 14 '
+            'story lists. Tap a headline to open its discussion in '
+            'Hacki.':
+        'Home Screen widgets on Android and iOS now support all 14 '
+        'story lists. Tap a headline to open its discussion in '
+        'Hacki.',
     'Host': 'Host',
     'How many stories do you want to download?':
         'How many stories do you want to download?',
@@ -1532,6 +1564,10 @@ translationCatalogs = <String, Map<String, String>>{
         'link to copy it.',
     'Tap on story tile to view its comments.':
         'Tap on story tile to view its comments.',
+    'Tap the list name to switch feeds or the timestamp to '
+            'refresh.':
+        'Tap the list name to switch feeds or the timestamp to '
+        'refresh.',
     'Tap this button to go to the next root-level comment.\n\n'
             'Long press to jump to the end of the thread.\n\nDrag to '
             'move the button around.':
@@ -1659,6 +1695,10 @@ translationCatalogs = <String, Map<String, String>>{
         'When you find yourself too deep in a thread, you can '
         'swipe left on a comment to see all its ancestors '
         'including the root story (or comment).',
+    'Widgets set to Jobs now show the monthly hiring threads '
+            'under Hiring.':
+        'Widgets set to Jobs now show the monthly hiring threads '
+        'under Hiring.',
     'Wikipedia': 'Wikipedia',
     'Wiktionary': 'Wiktionary',
     'Would you like to leave a review?': 'Would you like to leave a review?',
@@ -1915,6 +1955,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Add domain': 'Añadir dominio',
     'Add it to your favorites.': 'Añádela a tus favoritos.',
     'Add keyword': 'Añadir palabra clave',
+    'Add the new Stories on Hacker News widget and resize it '
+            'to show one, three, six or ten stories.':
+        'Añade el nuevo widget «Stories on Hacker News» y ajusta '
+        'su tamaño para mostrar una, tres, seis o diez historias.',
     'Add to favorites': 'Añadir a favoritos',
     'Added': 'Novedades',
     'Added to Pins.': 'Añadido a Fijados.',
@@ -1922,6 +1966,7 @@ translationCatalogs = <String, Map<String, String>>{
     'All': 'Todas',
     'All favorites have been removed.': 'Se han eliminado todos los favoritos.',
     'Ancestors:': 'Comentarios superiores:',
+    'Android': 'Android',
     'Ask HN (text) posts with at least a few points':
         'Publicaciones de texto de Ask HN con al menos unos pocos '
         'puntos',
@@ -2165,6 +2210,12 @@ translationCatalogs = <String, Map<String, String>>{
         'Los widgets de la pantalla de inicio adoptan el tema de '
         'Hacki. Los de tamaño mediano muestran hasta tres '
         'historias y los grandes, hasta seis.',
+    'Home Screen widgets on Android and iOS now support all 14 '
+            'story lists. Tap a headline to open its discussion in '
+            'Hacki.':
+        'Los widgets de la pantalla de inicio de Android e iOS '
+        'ahora admiten las 14 listas de historias. Toca un titular '
+        'para abrir el hilo de comentarios en Hacki.',
     'Host': 'Servidor',
     'How many stories do you want to download?':
         '¿Cuántas historias quieres descargar?',
@@ -2470,6 +2521,10 @@ translationCatalogs = <String, Map<String, String>>{
         'Mantén pulsado un enlace para copiarlo.',
     'Tap on story tile to view its comments.':
         'Toca una historia para ver sus comentarios.',
+    'Tap the list name to switch feeds or the timestamp to '
+            'refresh.':
+        'Toca el nombre de la lista para cambiar de fuente o la '
+        'hora para actualizarla.',
     'Tap this button to go to the next root-level comment.\n\n'
             'Long press to jump to the end of the thread.\n\nDrag to '
             'move the button around.':
@@ -2605,6 +2660,10 @@ translationCatalogs = <String, Map<String, String>>{
         'Si estás muy adentro de un hilo, puedes deslizar un '
         'comentario hacia la izquierda para ver sus comentarios '
         'superiores, incluida la historia o el comentario raíz.',
+    'Widgets set to Jobs now show the monthly hiring threads '
+            'under Hiring.':
+        'Los widgets configurados con «Jobs» ahora muestran en '
+        '«Hiring» los hilos mensuales de ofertas de empleo.',
     'Wikipedia': 'Wikipedia',
     'Wiktionary': 'Wikcionario',
     'Would you like to leave a review?': '¿Quieres dejar una reseña?',
@@ -2875,6 +2934,11 @@ translationCatalogs = <String, Map<String, String>>{
     'Add domain': 'Ajouter un domaine',
     'Add it to your favorites.': 'Ajoutez-la à vos favoris.',
     'Add keyword': 'Ajouter un mot-clé',
+    'Add the new Stories on Hacker News widget and resize it '
+            'to show one, three, six or ten stories.':
+        'Ajoutez le nouveau widget « Stories on Hacker News » et '
+        'ajustez sa taille pour afficher une, trois, six ou dix '
+        'publications.',
     'Add to favorites': 'Ajouter aux favoris',
     'Added': 'Nouveautés',
     'Added to Pins.': 'Ajouté aux éléments épinglés.',
@@ -2882,6 +2946,7 @@ translationCatalogs = <String, Map<String, String>>{
     'All': 'Toutes',
     'All favorites have been removed.': 'Tous les favoris ont été supprimés.',
     'Ancestors:': 'Commentaires parents :',
+    'Android': 'Android',
     'Ask HN (text) posts with at least a few points':
         'Publications textuelles d’Ask HN avec au moins quelques '
         'points',
@@ -3129,6 +3194,13 @@ translationCatalogs = <String, Map<String, String>>{
         'Les widgets de l’écran d’accueil reprennent le thème de '
         'Hacki. Ils affichent jusqu’à trois publications au format '
         'moyen et six au grand format.',
+    'Home Screen widgets on Android and iOS now support all 14 '
+            'story lists. Tap a headline to open its discussion in '
+            'Hacki.':
+        'Sur Android et iOS, les widgets de l’écran d’accueil '
+        'prennent désormais en charge les 14 listes de '
+        'publications. Touchez un titre pour ouvrir la discussion '
+        'dans Hacki.',
     'Host': 'Hôte',
     'How many stories do you want to download?':
         'Combien de publications voulez-vous télécharger ?',
@@ -3446,6 +3518,10 @@ translationCatalogs = <String, Map<String, String>>{
         'Appuyez longuement sur un lien pour le copier.',
     'Tap on story tile to view its comments.':
         'Touchez une publication pour voir ses commentaires.',
+    'Tap the list name to switch feeds or the timestamp to '
+            'refresh.':
+        'Touchez le nom de la liste pour changer de flux ou '
+        'l’heure affichée pour actualiser le flux.',
     'Tap this button to go to the next root-level comment.\n\n'
             'Long press to jump to the end of the thread.\n\nDrag to '
             'move the button around.':
@@ -3581,6 +3657,11 @@ translationCatalogs = <String, Map<String, String>>{
         'Si vous êtes très loin dans un fil, balayez un '
         'commentaire vers la gauche pour voir tous ses parents, y '
         'compris la publication ou le commentaire racine.',
+    'Widgets set to Jobs now show the monthly hiring threads '
+            'under Hiring.':
+        'Les widgets configurés sur « Jobs » affichent désormais '
+        'les fils de discussion mensuels consacrés au recrutement '
+        'sous « Hiring ».',
     'Wikipedia': 'Wikipédia',
     'Wiktionary': 'Wiktionnaire',
     'Would you like to leave a review?': 'Souhaitez-vous laisser un avis ?',
@@ -3861,6 +3942,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Add domain': 'डोमेन जोड़ें',
     'Add it to your favorites.': 'इसे अपने पसंदीदा में जोड़ें।',
     'Add keyword': 'कीवर्ड जोड़ें',
+    'Add the new Stories on Hacker News widget and resize it '
+            'to show one, three, six or ten stories.':
+        'नया “Stories on Hacker News” विजेट जोड़ें और एक, तीन, छह '
+        'या दस लेख दिखाने के लिए उसका आकार बदलें।',
     'Add to favorites': 'पसंदीदा में जोड़ें',
     'Added': 'नई सुविधाएँ',
     'Added to Pins.': 'पिन में जोड़ा गया।',
@@ -3868,6 +3953,7 @@ translationCatalogs = <String, Map<String, String>>{
     'All': 'सभी',
     'All favorites have been removed.': 'सभी पसंदीदा हटा दिए गए।',
     'Ancestors:': 'पिछली टिप्पणियाँ:',
+    'Android': 'Android',
     'Ask HN (text) posts with at least a few points':
         'कम से कम कुछ अंक पाने वाली Ask HN की टेक्स्ट पोस्ट',
     'At level {level}.': 'स्तर {level} पर।',
@@ -4105,6 +4191,12 @@ translationCatalogs = <String, Map<String, String>>{
         'होम स्क्रीन के विजेट अब Hacki की थीम से मेल खाते हैं। '
         'मध्यम आकार के विजेट में अधिकतम तीन और बड़े विजेट में '
         'अधिकतम छह लेख दिखते हैं।',
+    'Home Screen widgets on Android and iOS now support all 14 '
+            'story lists. Tap a headline to open its discussion in '
+            'Hacki.':
+        'Android और iOS पर होम स्क्रीन के विजेट अब लेखों की सभी 14 '
+        'सूचियाँ दिखा सकते हैं। किसी लेख की चर्चा Hacki में खोलने '
+        'के लिए उसके शीर्षक पर टैप करें।',
     'Host': 'होस्ट',
     'How many stories do you want to download?':
         'आप कितने लेख डाउनलोड करना चाहते हैं?',
@@ -4398,6 +4490,10 @@ translationCatalogs = <String, Map<String, String>>{
         'करने के लिए उसे दबाकर रखें।',
     'Tap on story tile to view its comments.':
         'टिप्पणियाँ देखने के लिए लेख की टाइल पर टैप करें।',
+    'Tap the list name to switch feeds or the timestamp to '
+            'refresh.':
+        'फ़ीड बदलने के लिए सूची के नाम पर और उसे रीफ़्रेश करने के '
+        'लिए समय पर टैप करें।',
     'Tap this button to go to the next root-level comment.\n\n'
             'Long press to jump to the end of the thread.\n\nDrag to '
             'move the button around.':
@@ -4533,6 +4629,10 @@ translationCatalogs = <String, Map<String, String>>{
         'किसी चर्चा में बहुत अंदर चले जाने पर टिप्पणी पर बाएँ '
         'स्वाइप करके उसकी सभी पिछली टिप्पणियाँ और मूल लेख (या '
         'टिप्पणी) देख सकते हैं।',
+    'Widgets set to Jobs now show the monthly hiring threads '
+            'under Hiring.':
+        '“Jobs” के लिए सेट किए गए विजेट अब नौकरियों से जुड़े मासिक '
+        'थ्रेड “Hiring” में दिखाते हैं।',
     'Wikipedia': 'विकिपीडिया',
     'Wiktionary': 'विक्षनरी',
     'Would you like to leave a review?': 'क्या आप समीक्षा लिखना चाहेंगे?',
@@ -4793,6 +4893,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Add domain': 'ドメインを追加',
     'Add it to your favorites.': 'お気に入りに追加します。',
     'Add keyword': 'キーワードを追加',
+    'Add the new Stories on Hacker News widget and resize it '
+            'to show one, three, six or ten stories.':
+        '新しい「Stories on Hacker News」ウィジェットを追加し、サイズを変更して記事の表示件数を 1 '
+        '件、3 件、6 件、10 件から選べます。',
     'Add to favorites': 'お気に入りに追加',
     'Added': '新機能',
     'Added to Pins.': 'ピン留めに追加しました。',
@@ -4800,6 +4904,7 @@ translationCatalogs = <String, Map<String, String>>{
     'All': 'すべて',
     'All favorites have been removed.': 'お気に入りをすべて削除しました。',
     'Ancestors:': '親コメント：',
+    'Android': 'Android',
     'Ask HN (text) posts with at least a few points':
         '数ポイント以上を獲得した Ask HN の投稿（テキスト）',
     'At level {level}.': '階層 {level}。',
@@ -5003,6 +5108,11 @@ translationCatalogs = <String, Map<String, String>>{
             'three stories in a medium widget or six in a large one.':
         'ホーム画面のウィジェットに Hacki のテーマが反映されます。中サイズでは最大 3 件、大サイズでは最大 6 '
         '件の記事を表示できます。',
+    'Home Screen widgets on Android and iOS now support all 14 '
+            'story lists. Tap a headline to open its discussion in '
+            'Hacki.':
+        'Android と iOS のホーム画面ウィジェットが全 14 '
+        '種類の記事リストに対応しました。見出しをタップすると、Hacki でその記事のスレッドが開きます。',
     'Host': 'ホスト',
     'How many stories do you want to download?': '何件の記事をダウンロードしますか？',
     'How would you rate Hacki so far?': 'これまで使ってみて、Hacki をどう評価しますか？',
@@ -5267,6 +5377,9 @@ translationCatalogs = <String, Map<String, String>>{
             'link to copy it.':
         'コメントのどこかをタップすると折りたためます。リンクを長押しするとコピーできます。',
     'Tap on story tile to view its comments.': '記事のタイルをタップするとコメントを表示します。',
+    'Tap the list name to switch feeds or the timestamp to '
+            'refresh.':
+        'リスト名をタップするとフィードが切り替わり、時刻をタップすると更新されます。',
     'Tap this button to go to the next root-level comment.\n\n'
             'Long press to jump to the end of the thread.\n\nDrag to '
             'move the button around.':
@@ -5375,6 +5488,9 @@ translationCatalogs = <String, Map<String, String>>{
             'swipe left on a comment to see all its ancestors '
             'including the root story (or comment).':
         'スレッドの深い階層にいるときは、コメントを左にスワイプすると、元の記事（またはコメント）までのすべての親コメントを表示できます。',
+    'Widgets set to Jobs now show the monthly hiring threads '
+            'under Hiring.':
+        '「Jobs」に設定していたウィジェットでは、「Hiring」に毎月の求人スレッドが表示されるようになりました。',
     'Wikipedia': 'ウィキペディア',
     'Wiktionary': 'ウィクショナリー',
     'Would you like to leave a review?': 'レビューを書いていただけますか？',
@@ -5600,6 +5716,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Add domain': '도메인 추가',
     'Add it to your favorites.': '즐겨찾기에 추가합니다.',
     'Add keyword': '키워드 추가',
+    'Add the new Stories on Hacker News widget and resize it '
+            'to show one, three, six or ten stories.':
+        '새로운 ‘Stories on Hacker News’ 위젯을 추가하고 크기를 조절해 게시글을 한 개, 세 '
+        '개, 여섯 개 또는 열 개씩 표시하세요.',
     'Add to favorites': '즐겨찾기에 추가',
     'Added': '새 기능',
     'Added to Pins.': '고정 목록에 추가했습니다.',
@@ -5607,6 +5727,7 @@ translationCatalogs = <String, Map<String, String>>{
     'All': '모두',
     'All favorites have been removed.': '즐겨찾기를 모두 삭제했습니다.',
     'Ancestors:': '상위 항목:',
+    'Android': 'Android',
     'Ask HN (text) posts with at least a few points':
         '최소 몇 포인트를 얻은 Ask HN 게시글(텍스트)',
     'At level {level}.': '{level}단계 댓글입니다.',
@@ -5815,6 +5936,11 @@ translationCatalogs = <String, Map<String, String>>{
             'three stories in a medium widget or six in a large one.':
         '홈 화면 위젯에 Hacki 테마가 적용됩니다. 중간 크기 위젯에는 게시글이 최대 세 개, 큰 위젯에는 '
         '최대 여섯 개 표시됩니다.',
+    'Home Screen widgets on Android and iOS now support all 14 '
+            'story lists. Tap a headline to open its discussion in '
+            'Hacki.':
+        '이제 Android와 iOS 홈 화면 위젯에서 게시글 목록 14개를 모두 지원합니다. 제목을 탭하면 '
+        'Hacki에서 해당 게시글의 토론이 열립니다.',
     'Host': '호스트',
     'How many stories do you want to download?': '게시글을 몇 개 다운로드할까요?',
     'How would you rate Hacki so far?': '지금까지 Hacki를 사용해 보니 어떠셨나요?',
@@ -6081,6 +6207,9 @@ translationCatalogs = <String, Map<String, String>>{
             'link to copy it.':
         '댓글의 아무 곳이나 탭하여 접을 수 있습니다. 링크를 길게 누르면 복사됩니다.',
     'Tap on story tile to view its comments.': '게시글 타일을 탭하여 댓글을 보세요.',
+    'Tap the list name to switch feeds or the timestamp to '
+            'refresh.':
+        '목록 이름을 탭하면 피드가 바뀌고, 시간을 탭하면 새로고침됩니다.',
     'Tap this button to go to the next root-level comment.\n\n'
             'Long press to jump to the end of the thread.\n\nDrag to '
             'move the button around.':
@@ -6196,6 +6325,9 @@ translationCatalogs = <String, Map<String, String>>{
             'including the root story (or comment).':
         '스레드에서 너무 깊이 들어갔을 때 댓글을 왼쪽으로 스와이프하면 최상위 게시글 또는 댓글을 포함한 모든 '
         '상위 항목을 볼 수 있습니다.',
+    'Widgets set to Jobs now show the monthly hiring threads '
+            'under Hiring.':
+        '‘Jobs’로 설정한 위젯에는 이제 ‘Hiring’이라는 이름으로 매월 열리는 채용 스레드가 표시됩니다.',
     'Wikipedia': '위키백과',
     'Wiktionary': '위키낱말사전',
     'Would you like to leave a review?': '리뷰를 남겨 주시겠어요?',
@@ -6422,6 +6554,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Add domain': 'Adicionar domínio',
     'Add it to your favorites.': 'Adicione aos seus favoritos.',
     'Add keyword': 'Adicionar palavra-chave',
+    'Add the new Stories on Hacker News widget and resize it '
+            'to show one, three, six or ten stories.':
+        'Adicione o novo widget “Stories on Hacker News” e ajuste '
+        'o tamanho para exibir uma, três, seis ou dez publicações.',
     'Add to favorites': 'Adicionar aos favoritos',
     'Added': 'Novidades',
     'Added to Pins.': 'Adicionado aos itens fixados.',
@@ -6429,6 +6565,7 @@ translationCatalogs = <String, Map<String, String>>{
     'All': 'Todas',
     'All favorites have been removed.': 'Todos os favoritos foram removidos.',
     'Ancestors:': 'Comentários anteriores:',
+    'Android': 'Android',
     'Ask HN (text) posts with at least a few points':
         'Publicações de texto do Ask HN com pelo menos alguns '
         'pontos',
@@ -6672,6 +6809,12 @@ translationCatalogs = <String, Map<String, String>>{
         'Os widgets da Tela de Início seguem o tema do Hacki e '
         'mostram até três publicações no tamanho médio ou seis no '
         'grande.',
+    'Home Screen widgets on Android and iOS now support all 14 '
+            'story lists. Tap a headline to open its discussion in '
+            'Hacki.':
+        'Os widgets da tela inicial do Android e do iOS agora são '
+        'compatíveis com todas as 14 listas de publicações. Toque '
+        'em um título para abrir a discussão no Hacki.',
     'Host': 'Servidor',
     'How many stories do you want to download?':
         'Quantas publicações você deseja baixar?',
@@ -6979,6 +7122,10 @@ translationCatalogs = <String, Map<String, String>>{
         'Mantenha pressionado um link para copiá-lo.',
     'Tap on story tile to view its comments.':
         'Toque no cartão da publicação para ver os comentários.',
+    'Tap the list name to switch feeds or the timestamp to '
+            'refresh.':
+        'Toque no nome da lista para trocar de feed ou no horário '
+        'para atualizá-lo.',
     'Tap this button to go to the next root-level comment.\n\n'
             'Long press to jump to the end of the thread.\n\nDrag to '
             'move the button around.':
@@ -7118,6 +7265,10 @@ translationCatalogs = <String, Map<String, String>>{
         'a esquerda em um comentário para ver todos os comentários '
         'anteriores, incluindo a publicação ou o comentário '
         'inicial.',
+    'Widgets set to Jobs now show the monthly hiring threads '
+            'under Hiring.':
+        'Os widgets configurados para “Jobs” agora mostram os '
+        'tópicos mensais de vagas em “Hiring”.',
     'Wikipedia': 'Wikipédia',
     'Wiktionary': 'Wikcionário',
     'Would you like to leave a review?': 'Gostaria de deixar uma avaliação?',
@@ -7388,6 +7539,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Add domain': '添加域名',
     'Add it to your favorites.': '将其添加到收藏。',
     'Add keyword': '添加关键词',
+    'Add the new Stories on Hacker News widget and resize it '
+            'to show one, three, six or ten stories.':
+        '添加新的“Stories on Hacker News”小组件，调整大小即可显示 1、3、6 或 10 篇文章。',
     'Add to favorites': '添加到收藏',
     'Added': '新增',
     'Added to Pins.': '已添加到置顶。',
@@ -7395,6 +7549,7 @@ translationCatalogs = <String, Map<String, String>>{
     'All': '全部',
     'All favorites have been removed.': '已删除所有收藏。',
     'Ancestors:': '上级评论：',
+    'Android': 'Android',
     'Ask HN (text) posts with at least a few points': '至少获得几分的 Ask HN 文字投稿',
     'At level {level}.': '第 {level} 层。',
     'Available tabs': '可用标签页',
@@ -7588,6 +7743,11 @@ translationCatalogs = <String, Map<String, String>>{
     'Home Screen widgets match Hacki’s theme and show up to '
             'three stories in a medium widget or six in a large one.':
         '主屏幕小组件会跟随 Hacki 的主题。中号小组件最多显示 3 篇文章，大号小组件最多显示 6 篇。',
+    'Home Screen widgets on Android and iOS now support all 14 '
+            'story lists. Tap a headline to open its discussion in '
+            'Hacki.':
+        'Android 和 iOS 的主屏幕小组件现已支持全部 14 个文章列表。点击标题即可在 Hacki '
+        '中打开对应的讨论串。',
     'Host': '主机',
     'How many stories do you want to download?': '你想下载多少篇文章？',
     'How would you rate Hacki so far?': '目前你会给 Hacki 打几分？',
@@ -7842,6 +8002,9 @@ translationCatalogs = <String, Map<String, String>>{
             'link to copy it.':
         '点击评论的任意位置可折叠。长按任意链接可复制。',
     'Tap on story tile to view its comments.': '点击文章卡片可查看评论。',
+    'Tap the list name to switch feeds or the timestamp to '
+            'refresh.':
+        '点击列表名称切换信息流，点击时间戳刷新。',
     'Tap this button to go to the next root-level comment.\n\n'
             'Long press to jump to the end of the thread.\n\nDrag to '
             'move the button around.':
@@ -7944,6 +8107,9 @@ translationCatalogs = <String, Map<String, String>>{
             'swipe left on a comment to see all its ancestors '
             'including the root story (or comment).':
         '在讨论串中阅读到较深层级时，可在评论上向左滑动，查看其所有上级评论及根文章（或根评论）。',
+    'Widgets set to Jobs now show the monthly hiring threads '
+            'under Hiring.':
+        '原先设为“Jobs”的小组件现在会在“Hiring”下显示每月的招聘帖。',
     'Wikipedia': '维基百科',
     'Wiktionary': '维基词典',
     'Would you like to leave a review?': '愿意留下评价吗？',
@@ -8160,6 +8326,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Add domain': '新增網域',
     'Add it to your favorites.': '將它加入收藏。',
     'Add keyword': '新增關鍵字',
+    'Add the new Stories on Hacker News widget and resize it '
+            'to show one, three, six or ten stories.':
+        '加入新的「Stories on Hacker News」小工具，調整大小即可顯示 1、3、6 或 10 篇文章。',
     'Add to favorites': '加入收藏',
     'Added': '新增',
     'Added to Pins.': '已加入釘選項目。',
@@ -8167,6 +8336,7 @@ translationCatalogs = <String, Map<String, String>>{
     'All': '全部',
     'All favorites have been removed.': '已刪除所有收藏。',
     'Ancestors:': '上層留言：',
+    'Android': 'Android',
     'Ask HN (text) posts with at least a few points': '至少獲得幾分的 Ask HN 文字投稿',
     'At level {level}.': '第 {level} 層。',
     'Available tabs': '可用的分頁',
@@ -8360,6 +8530,11 @@ translationCatalogs = <String, Map<String, String>>{
     'Home Screen widgets match Hacki’s theme and show up to '
             'three stories in a medium widget or six in a large one.':
         '主畫面小工具會套用 Hacki 的佈景主題。中型小工具最多顯示 3 篇文章，大型小工具最多顯示 6 篇。',
+    'Home Screen widgets on Android and iOS now support all 14 '
+            'story lists. Tap a headline to open its discussion in '
+            'Hacki.':
+        'Android 和 iOS 的主畫面小工具現已支援全部 14 個文章清單。點選標題即可在 Hacki '
+        '中開啟對應的討論串。',
     'Host': '主機',
     'How many stories do you want to download?': '你想下載多少篇文章？',
     'How would you rate Hacki so far?': '目前你會給 Hacki 打幾分？',
@@ -8614,6 +8789,9 @@ translationCatalogs = <String, Map<String, String>>{
             'link to copy it.':
         '點選留言的任意位置即可收合。長按任意連結即可複製。',
     'Tap on story tile to view its comments.': '點選文章卡片可檢視留言。',
+    'Tap the list name to switch feeds or the timestamp to '
+            'refresh.':
+        '點選清單名稱可切換動態消息，點選時間戳記可重新整理。',
     'Tap this button to go to the next root-level comment.\n\n'
             'Long press to jump to the end of the thread.\n\nDrag to '
             'move the button around.':
@@ -8716,6 +8894,9 @@ translationCatalogs = <String, Map<String, String>>{
             'swipe left on a comment to see all its ancestors '
             'including the root story (or comment).':
         '在討論串中閱讀到較深層級時，可在留言上向左滑動，檢視其所有上層留言及最上層文章（或頂層留言）。',
+    'Widgets set to Jobs now show the monthly hiring threads '
+            'under Hiring.':
+        '原先設為「Jobs」的小工具現在會在「Hiring」下顯示每月的徵才討論串。',
     'Wikipedia': '維基百科',
     'Wiktionary': '維基詞典',
     'Would you like to leave a review?': '願意留下評價嗎？',
