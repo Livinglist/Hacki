@@ -34,6 +34,9 @@ class MorePopupMenu extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final bool flagged = context.select(
+      (AuthBloc bloc) => bloc.state.flaggedItemIds.contains(item.id),
+    );
     return BlocProvider<VoteCubit>(
       create: (BuildContext context) =>
           VoteCubit(item: item, authBloc: context.read<AuthBloc>()),
@@ -198,7 +201,7 @@ class MorePopupMenu extends StatelessWidget {
                       onReplyTapped?.call();
                     },
                   ),
-                // Hacker News accepts neither votes nor flags on a dead item.
+                // A dead item cannot receive votes or new flags.
                 if (!item.dead)
                   ItemMenuAction.upvote: ListTile(
                     leading: Icon(
@@ -267,11 +270,16 @@ class MorePopupMenu extends StatelessWidget {
                     leading: Icon(ItemMenuAction.vouch.icon),
                     title: Text('Vouch'.i18n),
                     onTap: () => context.pop(MenuAction.vouch),
-                  )
-                else
+                  ),
+                if (!item.dead || flagged)
                   ItemMenuAction.flag: ListTile(
-                    leading: const Icon(Icons.local_police),
-                    title: Text('Flag'.i18n),
+                    leading: Icon(
+                      ItemMenuAction.flag.icon,
+                      color: flagged
+                          ? Theme.of(context).colorScheme.primary
+                          : null,
+                    ),
+                    title: Text(flagged ? 'Unflag'.i18n : 'Flag'.i18n),
                     onTap: () => context.pop(MenuAction.flag),
                   ),
                 ItemMenuAction.block: ListTile(

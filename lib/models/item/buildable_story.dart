@@ -28,6 +28,8 @@ class BuildableStory extends Story with Buildable {
         score: story.score,
         by: story.by,
         text: story.text,
+        dead: story.dead,
+        deleted: story.deleted,
         kids: story.kids,
         descendants: story.descendants,
         title: story.title,

@@ -7,12 +7,14 @@ class AuthState extends Equatable {
     required this.status,
     required this.agreedToEULA,
     this.isProfilePending = false,
+    this.flaggedItemIds = const <int>{},
   });
 
   const AuthState.init()
     : user = const User.empty(),
       isLoggedIn = false,
       isProfilePending = false,
+      flaggedItemIds = const <int>{},
       status = Status.success,
       agreedToEULA = false;
 
@@ -22,6 +24,7 @@ class AuthState extends Equatable {
   /// The saved account is signed in, but its public profile is still offline
   /// or loading. A successful lookup can also return an empty profile.
   final bool isProfilePending;
+  final Set<int> flaggedItemIds;
   final bool agreedToEULA;
   final Status status;
 
@@ -32,6 +35,7 @@ class AuthState extends Equatable {
     bool? isLoggedIn,
     bool? agreedToEULA,
     bool? isProfilePending,
+    Set<int>? flaggedItemIds,
     Status? status,
   }) {
     return AuthState(
@@ -39,6 +43,7 @@ class AuthState extends Equatable {
       isLoggedIn: isLoggedIn ?? this.isLoggedIn,
       agreedToEULA: agreedToEULA ?? this.agreedToEULA,
       isProfilePending: isProfilePending ?? this.isProfilePending,
+      flaggedItemIds: flaggedItemIds ?? this.flaggedItemIds,
       status: status ?? this.status,
     );
   }
@@ -50,5 +55,6 @@ class AuthState extends Equatable {
     agreedToEULA,
     status,
     isProfilePending,
+    flaggedItemIds,
   ];
 }

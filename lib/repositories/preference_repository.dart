@@ -335,6 +335,23 @@ class PreferenceRepository with Loggable {
 
   //#endregion
 
+  static String _getFlagsKey(String username) => 'flags_$username';
+
+  Future<Set<int>> flaggedItemIds(String username) async {
+    final SharedPreferences prefs = await _prefs;
+    final List<String> ids =
+        prefs.getStringList(_getFlagsKey(username)) ?? const <String>[];
+    return ids.map(int.tryParse).whereType<int>().toSet();
+  }
+
+  Future<void> updateFlaggedItemIds(String username, Set<int> ids) async {
+    final SharedPreferences prefs = await _prefs;
+    await prefs.setStringList(
+      _getFlagsKey(username),
+      ids.map((int id) => id.toString()).toList(),
+    );
+  }
+
   //#region blocklist
 
   Future<List<String>> get blocklist async => _prefs.then(
