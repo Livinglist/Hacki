@@ -76,32 +76,29 @@ enum StoryType {
     launches => 'LAUNCHES'.i18n,
   };
 
-  /// The subtitle that explains the feed behind each short tab label.
+  /// The subtitle shown in Tab Settings.
+  ///
+  /// Uses the [Hacker News Lists](https://news.ycombinator.com/lists) wording
+  /// where available. Top, New, Ask and Show have no entries there.
   String get description => switch (this) {
     top => 'Stories on the Hacker News front page'.i18n,
-    best => 'Recent stories with the most votes'.i18n,
+    best => 'Highest-voted recent links'.i18n,
     latest => 'All submissions, newest first'.i18n,
     ask =>
       'Ask HN questions that have earned enough points to appear here'.i18n,
     show =>
       'Show HN projects that have earned enough points to appear here'.i18n,
-    pool => 'Stories given a second chance at the front page'.i18n,
-    front => 'Daily archive of front page stories'.i18n,
-    highlights => 'Standout comments from over the years'.i18n,
-    showNew => _newSubmissions('Show HN', show),
-    askNew => _newSubmissions('Ask HN', ask),
-    bestComments => 'Most upvoted comments in the last 48 hours'.i18n,
-    active => 'The most active discussions right now'.i18n,
-    noobStories => 'Stories from new accounts'.i18n,
+    pool => 'Links selected for a second chance at the front page'.i18n,
+    front => 'Front page submissions for a given day (e.g. 2016-06-20)'.i18n,
+    highlights => 'Particularly good comments from over the years'.i18n,
+    showNew => 'The newest Show HN posts'.i18n,
+    askNew => 'The newest Ask HN (text) posts'.i18n,
+    bestComments => 'Highest-voted recent comments'.i18n,
+    active => 'Most active current discussions'.i18n,
+    noobStories => 'Submissions from new accounts'.i18n,
     noobComments => 'Comments from new accounts'.i18n,
-    classic => 'The front page as voted by longtime users'.i18n,
-    whoIsHiring => 'Monthly threads for employers and job seekers'.i18n,
-    launches => 'Product launches from Y Combinator startups'.i18n,
+    classic => 'Frontpage as voted by ancient accounts'.i18n,
+    whoIsHiring => 'Monthly "Who Is Hiring" threads'.i18n,
+    launches => 'Launches of YC startups'.i18n,
   };
-
-  // Keep the Hacker News feed name and use the app's localized tab label.
-  static String _newSubmissions(String feed, StoryType tab) =>
-      'All {feed} submissions, newest first, including those that haven’t '
-              'earned enough points to appear in {tab}'
-          .i18nWith(<String, Object>{'feed': feed, 'tab': tab.label});
 }

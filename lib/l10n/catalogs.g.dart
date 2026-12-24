@@ -31,11 +31,6 @@ translationCatalogs = <String, Map<String, String>>{
     'All': 'Alle',
     'All favorites have been removed.': 'Alle Favoriten wurden entfernt.',
     'All submissions, newest first': 'Alle Beiträge, neueste zuerst',
-    'All {feed} submissions, newest first, including those '
-            'that haven’t earned enough points to appear in {tab}':
-        'Alle Beiträge aus {feed}, die neuesten zuerst. Dazu '
-        'gehören auch Beiträge, die noch nicht genug Punkte für '
-        '„{tab}“ haben',
     'Ancestors:': 'Übergeordnete Kommentare:',
     'Ask HN questions that have earned enough points to appear '
             'here':
@@ -93,8 +88,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Could not read file.': 'Datei konnte nicht gelesen werden.',
     'Current tabs': 'Aktuelle Tabs',
     'Customize item actions': 'Beitragsaktionen anpassen',
-    'Daily archive of front page stories':
-        'Tagesarchiv der Beiträge auf der Startseite',
     'Dark': 'Dunkel',
     'Data source': 'Datenquelle',
     'Date Format': 'Datumsformat',
@@ -192,6 +185,11 @@ translationCatalogs = <String, Map<String, String>>{
     'Found a bug in Hacki': 'Fehler in Hacki gefunden',
     'From File': 'Aus Datei',
     'From Hacker News:': 'Von Hacker News:',
+    'Front page submissions for a given day (e.g. 2016-06-20)':
+        'Beiträge auf der Startseite an einem bestimmten Tag (z. '
+        'B. 2016-06-20)',
+    'Frontpage as voted by ancient accounts':
+        'Die Startseite nach den Stimmen der ältesten Konten',
     'Go to Settings': 'Zu den Einstellungen',
     'Go to parent': 'Zum übergeordneten Beitrag',
     'Go to root': 'Zum ursprünglichen Beitrag',
@@ -230,6 +228,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Hide Preview on Collapse': 'Vorschau beim Einklappen ausblenden',
     'Hide Read Stories': 'Gelesene Artikel ausblenden',
     'Hide translation': 'Übersetzung ausblenden',
+    'Highest-voted recent comments':
+        'Aktuelle Kommentare mit den meisten Stimmen',
+    'Highest-voted recent links': 'Aktuelle Links mit den meisten Stimmen',
     'Highlight New Comments': 'Neue Kommentare hervorheben',
     'History': 'Verlauf',
     'Host': 'Host',
@@ -255,6 +256,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Language': 'Sprache',
     'Large': 'Groß',
     'Last downloaded at {dateTime}': 'Zuletzt heruntergeladen: {dateTime}',
+    'Launches of YC startups': 'Starts von YC-Start-ups',
     'Lazy': 'Bei Bedarf',
     'Leading slide action': 'Vordere Wischaktion',
     'Left': 'Links',
@@ -263,6 +265,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Link copied.': 'Link kopiert.',
     'Link to HN': 'Link zu HN',
     'Link to article': 'Link zum Artikel',
+    'Links selected for a second chance at the front page':
+        'Links, die eine zweite Chance auf die Startseite bekommen',
     'Load Page {page}': 'Seite {page} laden',
     'Log In': 'Anmelden',
     'Log Out': 'Abmelden',
@@ -298,12 +302,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Manual Pagination': 'Manueller Seitenwechsel',
     'Mark all as read': 'Alle als gelesen markieren',
     'Mark as Read on': 'Als gelesen markieren beim',
-    'Monthly threads for employers and job seekers':
-        'Monatliche Threads für Arbeitgeber und Jobsuchende',
+    'Monthly "Who Is Hiring" threads': 'Monatliche „Who Is Hiring“-Threads',
     'More': 'Mehr',
-    'Most upvoted comments in the last 48 hours':
-        'Kommentare mit den meisten Stimmen in den letzten 48 '
-        'Stunden',
+    'Most active current discussions': 'Die derzeit aktivsten Diskussionen',
     'Move {tab} to current tabs': '{tab} zu den aktuellen Tabs verschieben',
     'Music I listen to': 'Musik, die ich höre',
     'NEW': 'NEU',
@@ -344,6 +345,8 @@ translationCatalogs = <String, Map<String, String>>{
         'Hacker News-Links über das Teilen-Menü des Systems in '
         'Hacki öffnen',
     'POOL': 'POOL',
+    'Particularly good comments from over the years':
+        'Besonders gute Kommentare aus vielen Jahren',
     'Password': 'Passwort',
     'Pause video': 'Video pausieren',
     'Persist Collapse State': 'Einklappzustand dauerhaft speichern',
@@ -371,8 +374,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Preserve Collapse State': 'Einklappzustand beibehalten',
     'Preview': 'Vorschau',
     'Privacy policy': 'Datenschutzerklärung',
-    'Product launches from Y Combinator startups':
-        'Produktstarts von Y-Combinator-Start-ups',
     'Proxy': 'Proxy',
     'Proxy is off.': 'Proxy ist ausgeschaltet.',
     'QR Code': 'QR-Code',
@@ -385,8 +386,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Rate limited ({statusCode})...': 'Anfragelimit erreicht ({statusCode}) …',
     'Read story marking is disabled.':
         'Das Markieren gelesener Artikel ist deaktiviert.',
-    'Recent stories with the most votes':
-        'Aktuelle Beiträge mit den meisten Stimmen',
     'Regular': 'Normal',
     'Remove': 'Entfernen',
     'Remove all favorites?': 'Alle Favoriten entfernen?',
@@ -461,15 +460,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Something went wrong...{face}': 'Etwas ist schiefgelaufen …{face}',
     'Source code': 'Quellcode',
     'Split View': 'Geteilte Ansicht',
-    'Standout comments from over the years':
-        'Besonders lesenswerte Kommentare aus vielen Jahren',
-    'Stories from new accounts': 'Beiträge von neuen Konten',
     'Stories from these domains and their subdomains will be '
             'hidden.':
         'Beiträge von diesen Domains und ihren Subdomains werden '
         'ausgeblendet.',
-    'Stories given a second chance at the front page':
-        'Beiträge mit einer zweiten Chance auf die Startseite',
     'Stories on the Hacker News front page':
         'Beiträge auf der Startseite von Hacker News',
     'Stories or comments containing these keywords will be '
@@ -479,6 +473,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Story': 'Artikel',
     'Story flagged!': 'Artikel gemeldet!',
     'Story unflagged!': 'Meldung des Artikels zurückgenommen!',
+    'Submissions from new accounts': 'Beiträge von neuen Konten',
     'Submit': 'Veröffentlichen',
     'Submit?': 'Veröffentlichen?',
     'Submitted': 'Veröffentlicht',
@@ -570,10 +565,8 @@ translationCatalogs = <String, Map<String, String>>{
         'Die Textvorschau eingeklappter Kommentare lässt sich in '
         'den Einstellungen ausschalten',
     'Text scale factor: {label}': 'Textskalierung: {label}',
-    'The front page as voted by longtime users':
-        'Die Startseite nach den Stimmen langjähriger Mitglieder',
-    'The most active discussions right now':
-        'Die derzeit aktivsten Diskussionen',
+    'The newest Ask HN (text) posts': 'Die neuesten Textbeiträge aus Ask HN',
+    'The newest Show HN posts': 'Die neuesten Beiträge aus Show HN',
     'Theme': 'Design',
     'This will not affect favorites saved in your Hacker News '
             'account.':
@@ -928,10 +921,6 @@ translationCatalogs = <String, Map<String, String>>{
     'All': 'All',
     'All favorites have been removed.': 'All favorites have been removed.',
     'All submissions, newest first': 'All submissions, newest first',
-    'All {feed} submissions, newest first, including those '
-            'that haven’t earned enough points to appear in {tab}':
-        'All {feed} submissions, newest first, including those '
-        'that haven’t earned enough points to appear in {tab}',
     'Ancestors:': 'Ancestors:',
     'Ask HN questions that have earned enough points to appear '
             'here':
@@ -986,8 +975,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Could not read file.': 'Could not read file.',
     'Current tabs': 'Current tabs',
     'Customize item actions': 'Customize item actions',
-    'Daily archive of front page stories':
-        'Daily archive of front page stories',
     'Dark': 'Dark',
     'Data source': 'Data source',
     'Date Format': 'Date Format',
@@ -1082,6 +1069,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Found a bug in Hacki': 'Found a bug in Hacki',
     'From File': 'From File',
     'From Hacker News:': 'From Hacker News:',
+    'Front page submissions for a given day (e.g. 2016-06-20)':
+        'Front page submissions for a given day (e.g. 2016-06-20)',
+    'Frontpage as voted by ancient accounts':
+        'Frontpage as voted by ancient accounts',
     'Go to Settings': 'Go to Settings',
     'Go to parent': 'Go to parent',
     'Go to root': 'Go to root',
@@ -1120,6 +1111,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Hide Preview on Collapse': 'Hide Preview on Collapse',
     'Hide Read Stories': 'Hide Read Stories',
     'Hide translation': 'Hide translation',
+    'Highest-voted recent comments': 'Highest-voted recent comments',
+    'Highest-voted recent links': 'Highest-voted recent links',
     'Highlight New Comments': 'Highlight New Comments',
     'History': 'History',
     'Host': 'Host',
@@ -1144,6 +1137,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Language': 'Language',
     'Large': 'Large',
     'Last downloaded at {dateTime}': 'Last downloaded at {dateTime}',
+    'Launches of YC startups': 'Launches of YC startups',
     'Lazy': 'Lazy',
     'Leading slide action': 'Leading slide action',
     'Left': 'Left',
@@ -1152,6 +1146,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Link copied.': 'Link copied.',
     'Link to HN': 'Link to HN',
     'Link to article': 'Link to article',
+    'Links selected for a second chance at the front page':
+        'Links selected for a second chance at the front page',
     'Load Page {page}': 'Load Page {page}',
     'Log In': 'Log In',
     'Log Out': 'Log Out',
@@ -1183,11 +1179,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Manual Pagination': 'Manual Pagination',
     'Mark all as read': 'Mark all as read',
     'Mark as Read on': 'Mark as Read on',
-    'Monthly threads for employers and job seekers':
-        'Monthly threads for employers and job seekers',
+    'Monthly "Who Is Hiring" threads': 'Monthly "Who Is Hiring" threads',
     'More': 'More',
-    'Most upvoted comments in the last 48 hours':
-        'Most upvoted comments in the last 48 hours',
+    'Most active current discussions': 'Most active current discussions',
     'Move {tab} to current tabs': 'Move {tab} to current tabs',
     'Music I listen to': 'Music I listen to',
     'NEW': 'NEW',
@@ -1225,6 +1219,8 @@ translationCatalogs = <String, Map<String, String>>{
         'Open any Hacker News links in Hacki via the system share '
         'menu',
     'POOL': 'POOL',
+    'Particularly good comments from over the years':
+        'Particularly good comments from over the years',
     'Password': 'Password',
     'Pause video': 'Pause video',
     'Persist Collapse State': 'Persist Collapse State',
@@ -1250,8 +1246,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Preserve Collapse State': 'Preserve Collapse State',
     'Preview': 'Preview',
     'Privacy policy': 'Privacy policy',
-    'Product launches from Y Combinator startups':
-        'Product launches from Y Combinator startups',
     'Proxy': 'Proxy',
     'Proxy is off.': 'Proxy is off.',
     'QR Code': 'QR Code',
@@ -1262,7 +1256,6 @@ translationCatalogs = <String, Map<String, String>>{
         'Rate limited ({statusCode}), fetching from API instead...',
     'Rate limited ({statusCode})...': 'Rate limited ({statusCode})...',
     'Read story marking is disabled.': 'Read story marking is disabled.',
-    'Recent stories with the most votes': 'Recent stories with the most votes',
     'Regular': 'Regular',
     'Remove': 'Remove',
     'Remove all favorites?': 'Remove all favorites?',
@@ -1336,15 +1329,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Something went wrong...{face}': 'Something went wrong...{face}',
     'Source code': 'Source code',
     'Split View': 'Split View',
-    'Standout comments from over the years':
-        'Standout comments from over the years',
-    'Stories from new accounts': 'Stories from new accounts',
     'Stories from these domains and their subdomains will be '
             'hidden.':
         'Stories from these domains and their subdomains will be '
         'hidden.',
-    'Stories given a second chance at the front page':
-        'Stories given a second chance at the front page',
     'Stories on the Hacker News front page':
         'Stories on the Hacker News front page',
     'Stories or comments containing these keywords will be '
@@ -1354,6 +1342,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Story': 'Story',
     'Story flagged!': 'Story flagged!',
     'Story unflagged!': 'Story unflagged!',
+    'Submissions from new accounts': 'Submissions from new accounts',
     'Submit': 'Submit',
     'Submit?': 'Submit?',
     'Submitted': 'Submitted',
@@ -1430,10 +1419,8 @@ translationCatalogs = <String, Map<String, String>>{
         'Text preview on collapsed comment can be turned off in '
         'settings',
     'Text scale factor: {label}': 'Text scale factor: {label}',
-    'The front page as voted by longtime users':
-        'The front page as voted by longtime users',
-    'The most active discussions right now':
-        'The most active discussions right now',
+    'The newest Ask HN (text) posts': 'The newest Ask HN (text) posts',
+    'The newest Show HN posts': 'The newest Show HN posts',
     'Theme': 'Theme',
     'This will not affect favorites saved in your Hacker News '
             'account.':
@@ -1767,11 +1754,6 @@ translationCatalogs = <String, Map<String, String>>{
     'All favorites have been removed.': 'Se han eliminado todos los favoritos.',
     'All submissions, newest first':
         'Todos los envíos, del más reciente al más antiguo',
-    'All {feed} submissions, newest first, including those '
-            'that haven’t earned enough points to appear in {tab}':
-        'Todas las publicaciones de {feed}, de la más reciente a '
-        'la más antigua, incluidas las que aún no tienen '
-        'suficientes puntos para aparecer en {tab}',
     'Ancestors:': 'Comentarios superiores:',
     'Ask HN questions that have earned enough points to appear '
             'here':
@@ -1829,8 +1811,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Could not read file.': 'No se pudo leer el archivo.',
     'Current tabs': 'Pestañas actuales',
     'Customize item actions': 'Personalizar acciones de elementos',
-    'Daily archive of front page stories':
-        'Archivo diario de publicaciones de portada',
     'Dark': 'Oscuro',
     'Data source': 'Fuente de datos',
     'Date Format': 'Formato de fecha',
@@ -1925,6 +1905,11 @@ translationCatalogs = <String, Map<String, String>>{
     'Found a bug in Hacki': 'Encontré un error en Hacki',
     'From File': 'Desde un archivo',
     'From Hacker News:': 'Desde Hacker News:',
+    'Front page submissions for a given day (e.g. 2016-06-20)':
+        'Publicaciones de portada de un día concreto (p. ej., '
+        '2016-06-20)',
+    'Frontpage as voted by ancient accounts':
+        'La portada según los votos de las cuentas más antiguas',
     'Go to Settings': 'Ir a ajustes',
     'Go to parent': 'Ir al comentario superior',
     'Go to root': 'Ir a la raíz',
@@ -1963,6 +1948,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Hide Preview on Collapse': 'Ocultar vista previa al contraer',
     'Hide Read Stories': 'Ocultar historias leídas',
     'Hide translation': 'Ocultar traducción',
+    'Highest-voted recent comments': 'Comentarios recientes con más votos',
+    'Highest-voted recent links': 'Enlaces recientes con más votos',
     'Highlight New Comments': 'Resaltar comentarios nuevos',
     'History': 'Historial',
     'Host': 'Servidor',
@@ -1987,6 +1974,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Language': 'Idioma',
     'Large': 'Grande',
     'Last downloaded at {dateTime}': 'Última descarga: {dateTime}',
+    'Launches of YC startups': 'Lanzamientos de startups de YC',
     'Lazy': 'Bajo demanda',
     'Leading slide action': 'Acción al deslizar al inicio',
     'Left': 'Izquierda',
@@ -1995,6 +1983,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Link copied.': 'Enlace copiado.',
     'Link to HN': 'Enlace a HN',
     'Link to article': 'Enlace al artículo',
+    'Links selected for a second chance at the front page':
+        'Enlaces seleccionados para darles otra oportunidad de '
+        'llegar a la portada',
     'Load Page {page}': 'Cargar página {page}',
     'Log In': 'Iniciar sesión',
     'Log Out': 'Cerrar sesión',
@@ -2029,11 +2020,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Manual Pagination': 'Paginación manual',
     'Mark all as read': 'Marcar todo como leído',
     'Mark as Read on': 'Marcar como leído al',
-    'Monthly threads for employers and job seekers':
-        'Hilos mensuales para empresas y personas que buscan empleo',
+    'Monthly "Who Is Hiring" threads': 'Hilos mensuales de «Who Is Hiring»',
     'More': 'Más',
-    'Most upvoted comments in the last 48 hours':
-        'Comentarios con más votos en las últimas 48 horas',
+    'Most active current discussions': 'Debates más activos del momento',
     'Move {tab} to current tabs': 'Mover {tab} a las pestañas actuales',
     'Music I listen to': 'Música que escucho',
     'NEW': 'NUEVAS',
@@ -2072,6 +2061,8 @@ translationCatalogs = <String, Map<String, String>>{
         'Abre cualquier enlace de Hacker News en Hacki desde el '
         'menú de compartir del sistema',
     'POOL': 'REPESCA',
+    'Particularly good comments from over the years':
+        'Comentarios destacados a lo largo de los años',
     'Password': 'Contraseña',
     'Pause video': 'Pausar video',
     'Persist Collapse State': 'Guardar estado de contracción',
@@ -2099,8 +2090,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Preserve Collapse State': 'Conservar estado de contracción',
     'Preview': 'Vista previa',
     'Privacy policy': 'Política de privacidad',
-    'Product launches from Y Combinator startups':
-        'Lanzamientos de productos de startups de Y Combinator',
     'Proxy': 'Proxy',
     'Proxy is off.': 'El proxy está desactivado.',
     'QR Code': 'Código QR',
@@ -2114,8 +2103,6 @@ translationCatalogs = <String, Map<String, String>>{
         'Límite de solicitudes alcanzado ({statusCode})...',
     'Read story marking is disabled.':
         'El marcado de historias leídas está desactivado.',
-    'Recent stories with the most votes':
-        'Publicaciones recientes con más votos',
     'Regular': 'Normal',
     'Remove': 'Eliminar',
     'Remove all favorites?': '¿Eliminar todos los favoritos?',
@@ -2189,15 +2176,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Something went wrong...{face}': 'Algo salió mal...{face}',
     'Source code': 'Código fuente',
     'Split View': 'Vista dividida',
-    'Standout comments from over the years':
-        'Comentarios destacados a lo largo de los años',
-    'Stories from new accounts': 'Publicaciones de cuentas nuevas',
     'Stories from these domains and their subdomains will be '
             'hidden.':
         'Se ocultarán las historias de estos dominios y sus '
         'subdominios.',
-    'Stories given a second chance at the front page':
-        'Publicaciones con otra oportunidad de llegar a la portada',
     'Stories on the Hacker News front page':
         'Publicaciones de la portada de Hacker News',
     'Stories or comments containing these keywords will be '
@@ -2207,6 +2189,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Story': 'Historia',
     'Story flagged!': '¡Historia denunciada!',
     'Story unflagged!': '¡Se retiró la denuncia de la historia!',
+    'Submissions from new accounts': 'Publicaciones de cuentas nuevas',
     'Submit': 'Enviar',
     'Submit?': '¿Enviar?',
     'Submitted': 'Publicaciones',
@@ -2289,9 +2272,9 @@ translationCatalogs = <String, Map<String, String>>{
         'Puedes desactivar en ajustes la vista previa de los '
         'comentarios contraídos',
     'Text scale factor: {label}': 'Escala del texto: {label}',
-    'The front page as voted by longtime users':
-        'La portada según los votos de los usuarios veteranos',
-    'The most active discussions right now': 'Debates más activos del momento',
+    'The newest Ask HN (text) posts':
+        'Las publicaciones de texto más recientes de Ask HN',
+    'The newest Show HN posts': 'Las publicaciones más recientes de Show HN',
     'Theme': 'Tema',
     'This will not affect favorites saved in your Hacker News '
             'account.':
@@ -2641,11 +2624,6 @@ translationCatalogs = <String, Map<String, String>>{
     'All favorites have been removed.': 'Tous les favoris ont été supprimés.',
     'All submissions, newest first':
         'Toutes les publications, les plus récentes en premier',
-    'All {feed} submissions, newest first, including those '
-            'that haven’t earned enough points to appear in {tab}':
-        'Toutes les publications de {feed}, les plus récentes en '
-        'premier, y compris celles qui n’ont pas encore assez de '
-        'points pour figurer dans « {tab} »',
     'Ancestors:': 'Commentaires parents :',
     'Ask HN questions that have earned enough points to appear '
             'here':
@@ -2703,8 +2681,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Could not read file.': 'Impossible de lire le fichier.',
     'Current tabs': 'Onglets actuels',
     'Customize item actions': 'Personnaliser les actions des éléments',
-    'Daily archive of front page stories':
-        'Archives quotidiennes des articles à la une',
     'Dark': 'Sombre',
     'Data source': 'Source des données',
     'Date Format': 'Format de date',
@@ -2801,6 +2777,11 @@ translationCatalogs = <String, Map<String, String>>{
     'Found a bug in Hacki': 'Problème rencontré dans Hacki',
     'From File': 'Depuis un fichier',
     'From Hacker News:': 'Depuis Hacker News :',
+    'Front page submissions for a given day (e.g. 2016-06-20)':
+        'Publications à la une un jour donné (par exemple le '
+        '2016-06-20)',
+    'Frontpage as voted by ancient accounts':
+        'La une selon les votes des comptes les plus anciens',
     'Go to Settings': 'Aller aux paramètres',
     'Go to parent': 'Aller au parent',
     'Go to root': 'Aller à la racine',
@@ -2839,6 +2820,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Hide Preview on Collapse': 'Masquer l’aperçu après repli',
     'Hide Read Stories': 'Masquer les publications lues',
     'Hide translation': 'Masquer la traduction',
+    'Highest-voted recent comments':
+        'Commentaires récents ayant reçu le plus de votes',
+    'Highest-voted recent links': 'Liens récents ayant reçu le plus de votes',
     'Highlight New Comments': 'Surligner les nouveaux commentaires',
     'History': 'Historique',
     'Host': 'Hôte',
@@ -2865,6 +2849,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Language': 'Langue',
     'Large': 'Grand',
     'Last downloaded at {dateTime}': 'Dernier téléchargement : {dateTime}',
+    'Launches of YC startups': 'Lancements de start-up de YC',
     'Lazy': 'À la demande',
     'Leading slide action': 'Action de glissement initiale',
     'Left': 'Gauche',
@@ -2873,6 +2858,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Link copied.': 'Lien copié.',
     'Link to HN': 'Lien vers HN',
     'Link to article': 'Lien vers l’article',
+    'Links selected for a second chance at the front page':
+        'Liens sélectionnés pour une seconde chance de faire la une',
     'Load Page {page}': 'Charger la page {page}',
     'Log In': 'Se connecter',
     'Log Out': 'Se déconnecter',
@@ -2909,11 +2896,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Manual Pagination': 'Pagination manuelle',
     'Mark all as read': 'Tout marquer comme lu',
     'Mark as Read on': 'Marquer comme lu en',
-    'Monthly threads for employers and job seekers':
-        'Fils mensuels pour les recruteurs et les candidats',
+    'Monthly "Who Is Hiring" threads':
+        'Fils de discussion mensuels « Who Is Hiring »',
     'More': 'Plus',
-    'Most upvoted comments in the last 48 hours':
-        'Commentaires les plus plébiscités des dernières 48 heures',
+    'Most active current discussions': 'Discussions les plus actives du moment',
     'Move {tab} to current tabs': 'Déplacer {tab} vers les onglets actuels',
     'Music I listen to': 'La musique que j’écoute',
     'NEW': 'NOUVELLES',
@@ -2954,6 +2940,8 @@ translationCatalogs = <String, Map<String, String>>{
         'Ouvrez les liens Hacker News dans Hacki depuis le menu de '
         'partage du système',
     'POOL': 'REPÊCHAGE',
+    'Particularly good comments from over the years':
+        'Commentaires remarquables au fil des ans',
     'Password': 'Mot de passe',
     'Pause video': 'Mettre la vidéo en pause',
     'Persist Collapse State': 'Mémoriser les commentaires repliés',
@@ -2981,8 +2969,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Preserve Collapse State': 'Conserver les commentaires repliés',
     'Preview': 'Aperçu',
     'Privacy policy': 'Politique de confidentialité',
-    'Product launches from Y Combinator startups':
-        'Lancements de produits des start-up de Y Combinator',
     'Proxy': 'Proxy',
     'Proxy is off.': 'Le proxy est désactivé.',
     'QR Code': 'Code QR',
@@ -2996,8 +2982,6 @@ translationCatalogs = <String, Map<String, String>>{
         'Limite de requêtes atteinte ({statusCode})…',
     'Read story marking is disabled.':
         'Le marquage des publications lues est désactivé.',
-    'Recent stories with the most votes':
-        'Articles récents ayant reçu le plus de votes',
     'Regular': 'Normal',
     'Remove': 'Supprimer',
     'Remove all favorites?': 'Supprimer tous les favoris ?',
@@ -3075,15 +3059,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Something went wrong...{face}': 'Une erreur s’est produite…{face}',
     'Source code': 'Code source',
     'Split View': 'Vue partagée',
-    'Standout comments from over the years':
-        'Commentaires remarquables au fil des ans',
-    'Stories from new accounts': 'Articles publiés par de nouveaux comptes',
     'Stories from these domains and their subdomains will be '
             'hidden.':
         'Les articles de ces domaines et de leurs sous-domaines '
         'seront masqués.',
-    'Stories given a second chance at the front page':
-        'Articles qui ont une seconde chance de faire la une',
     'Stories on the Hacker News front page': 'Articles à la une de Hacker News',
     'Stories or comments containing these keywords will be '
             'hidden.':
@@ -3092,6 +3071,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Story': 'Publication',
     'Story flagged!': 'Publication signalée !',
     'Story unflagged!': 'Signalement de la publication annulé !',
+    'Submissions from new accounts': 'Publications de nouveaux comptes',
     'Submit': 'Envoyer',
     'Submit?': 'Envoyer ?',
     'Submitted': 'Contributions',
@@ -3175,10 +3155,9 @@ translationCatalogs = <String, Map<String, String>>{
         'L’aperçu des commentaires repliés peut être désactivé '
         'dans les paramètres',
     'Text scale factor: {label}': 'Échelle du texte : {label}',
-    'The front page as voted by longtime users':
-        'La une selon les votes des membres de longue date',
-    'The most active discussions right now':
-        'Discussions les plus actives du moment',
+    'The newest Ask HN (text) posts':
+        'Les publications textuelles les plus récentes d’Ask HN',
+    'The newest Show HN posts': 'Les publications les plus récentes de Show HN',
     'Theme': 'Thème',
     'This will not affect favorites saved in your Hacker News '
             'account.':
@@ -3537,11 +3516,6 @@ translationCatalogs = <String, Map<String, String>>{
     'All': 'सभी',
     'All favorites have been removed.': 'सभी पसंदीदा हटा दिए गए।',
     'All submissions, newest first': 'सभी पोस्ट, सबसे नई पहले',
-    'All {feed} submissions, newest first, including those '
-            'that haven’t earned enough points to appear in {tab}':
-        '{feed} की सभी पोस्ट, सबसे नई पहले। इनमें वे पोस्ट भी '
-        'शामिल हैं जिन्हें अभी तक “{tab}” में दिखने के लिए '
-        'पर्याप्त अंक नहीं मिले हैं',
     'Ancestors:': 'पिछली टिप्पणियाँ:',
     'Ask HN questions that have earned enough points to appear '
             'here':
@@ -3597,8 +3571,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Could not read file.': 'फ़ाइल पढ़ी नहीं जा सकी।',
     'Current tabs': 'मौजूदा टैब',
     'Customize item actions': 'पोस्ट की कार्रवाइयाँ बदलें',
-    'Daily archive of front page stories':
-        'मुख्य पृष्ठ की पोस्ट का दिनवार संग्रह',
     'Dark': 'गहरी',
     'Data source': 'डेटा स्रोत',
     'Date Format': 'तारीख का प्रारूप',
@@ -3691,6 +3663,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Found a bug in Hacki': 'Hacki में एक समस्या मिली',
     'From File': 'फ़ाइल से',
     'From Hacker News:': 'Hacker News से:',
+    'Front page submissions for a given day (e.g. 2016-06-20)':
+        'किसी खास दिन (जैसे 2016-06-20) के मुख्य पृष्ठ की पोस्ट',
+    'Frontpage as voted by ancient accounts':
+        'बहुत पुराने खातों के वोट के आधार पर बना मुख्य पृष्ठ',
     'Go to Settings': 'सेटिंग्स खोलें',
     'Go to parent': 'पिछली पोस्ट पर जाएँ',
     'Go to root': 'मूल पोस्ट पर जाएँ',
@@ -3728,6 +3704,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Hide Preview on Collapse': 'समेटने पर पूर्वावलोकन छिपाएँ',
     'Hide Read Stories': 'पढ़े गए लेख छिपाएँ',
     'Hide translation': 'अनुवाद छिपाएँ',
+    'Highest-voted recent comments':
+        'हाल की सबसे ज़्यादा वोट पाने वाली टिप्पणियाँ',
+    'Highest-voted recent links': 'हाल के सबसे ज़्यादा वोट पाने वाले लिंक',
     'Highlight New Comments': 'नई टिप्पणियाँ हाइलाइट करें',
     'History': 'इतिहास',
     'Host': 'होस्ट',
@@ -3752,6 +3731,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Language': 'भाषा',
     'Large': 'बड़ा',
     'Last downloaded at {dateTime}': 'पिछला डाउनलोड: {dateTime}',
+    'Launches of YC startups': 'YC स्टार्टअप के लॉन्च',
     'Lazy': 'ज़रूरत के अनुसार',
     'Leading slide action': 'शुरुआती स्वाइप कार्रवाई',
     'Left': 'बाएँ',
@@ -3760,6 +3740,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Link copied.': 'लिंक कॉपी हो गया।',
     'Link to HN': 'HN का लिंक',
     'Link to article': 'लेख का लिंक',
+    'Links selected for a second chance at the front page':
+        'मुख्य पृष्ठ पर आने का दूसरा मौका देने के लिए चुने गए लिंक',
     'Load Page {page}': 'पेज {page} लोड करें',
     'Log In': 'लॉग इन करें',
     'Log Out': 'लॉग आउट करें',
@@ -3792,11 +3774,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Manual Pagination': 'पेज अपने आप न बदलें',
     'Mark all as read': 'सभी को पढ़ा हुआ चिह्नित करें',
     'Mark as Read on': 'पढ़ा हुआ कब चिह्नित करें',
-    'Monthly threads for employers and job seekers':
-        'भर्ती करने वालों और नौकरी तलाशने वालों के लिए मासिक थ्रेड',
+    'Monthly "Who Is Hiring" threads': 'हर महीने के “Who Is Hiring” थ्रेड',
     'More': 'और',
-    'Most upvoted comments in the last 48 hours':
-        'पिछले 48 घंटों में सबसे ज़्यादा अपवोट पाने वाली टिप्पणियाँ',
+    'Most active current discussions': 'फ़िलहाल सबसे सक्रिय चर्चाएँ',
     'Move {tab} to current tabs': '{tab} को मौजूदा टैब में ले जाएँ',
     'Music I listen to': 'मेरा पसंदीदा संगीत',
     'NEW': 'नया',
@@ -3836,6 +3816,8 @@ translationCatalogs = <String, Map<String, String>>{
         'सिस्टम के साझा करें मेन्यू से Hacker News के लिंक Hacki '
         'में खोलें',
     'POOL': 'दूसरा मौका',
+    'Particularly good comments from over the years':
+        'बीते वर्षों की बेहतरीन टिप्पणियाँ',
     'Password': 'पासवर्ड',
     'Pause video': 'वीडियो रोकें',
     'Persist Collapse State': 'समेटी गई स्थिति सहेजें',
@@ -3862,8 +3844,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Preserve Collapse State': 'समेटी गई स्थिति बनाए रखें',
     'Preview': 'पूर्वावलोकन',
     'Privacy policy': 'निजता नीति',
-    'Product launches from Y Combinator startups':
-        'Y Combinator के स्टार्टअप के नए उत्पाद',
     'Proxy': 'प्रॉक्सी',
     'Proxy is off.': 'प्रॉक्सी बंद है।',
     'QR Code': 'QR कोड',
@@ -3875,8 +3855,6 @@ translationCatalogs = <String, Map<String, String>>{
         'जा रहा है…',
     'Rate limited ({statusCode})...': 'अनुरोध सीमा पूरी हुई ({statusCode})…',
     'Read story marking is disabled.': 'पढ़े गए लेखों को चिह्नित करना बंद है।',
-    'Recent stories with the most votes':
-        'हाल की सबसे ज़्यादा वोट पाने वाली पोस्ट',
     'Regular': 'सामान्य',
     'Remove': 'हटाएँ',
     'Remove all favorites?': 'सभी पसंदीदा हटाएँ?',
@@ -3950,14 +3928,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Something went wrong...{face}': 'कुछ गड़बड़ हो गई…{face}',
     'Source code': 'स्रोत कोड',
     'Split View': 'विभाजित दृश्य',
-    'Standout comments from over the years':
-        'बीते वर्षों की चुनिंदा टिप्पणियाँ',
-    'Stories from new accounts': 'नए खातों की पोस्ट',
     'Stories from these domains and their subdomains will be '
             'hidden.':
         'इन डोमेन और इनके सबडोमेन की कहानियाँ छिपा दी जाएँगी।',
-    'Stories given a second chance at the front page':
-        'मुख्य पृष्ठ पर आने का दूसरा मौका पाने वाली पोस्ट',
     'Stories on the Hacker News front page':
         'Hacker News के मुख्य पृष्ठ पर दिखने वाली पोस्ट',
     'Stories or comments containing these keywords will be '
@@ -3966,6 +3939,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Story': 'लेख',
     'Story flagged!': 'लेख की रिपोर्ट कर दी गई!',
     'Story unflagged!': 'लेख की रिपोर्ट वापस ले ली गई!',
+    'Submissions from new accounts': 'नए खातों की पोस्ट',
     'Submit': 'भेजें',
     'Submit?': 'भेजें?',
     'Submitted': 'भेजी गई पोस्ट',
@@ -4047,9 +4021,8 @@ translationCatalogs = <String, Map<String, String>>{
         'सेटिंग्स में समेटी गई टिप्पणी का टेक्स्ट पूर्वावलोकन बंद '
         'कर सकते हैं',
     'Text scale factor: {label}': 'टेक्स्ट का आकार: {label}',
-    'The front page as voted by longtime users':
-        'पुराने सदस्यों के वोट के आधार पर बना मुख्य पृष्ठ',
-    'The most active discussions right now': 'इस समय की सबसे सक्रिय चर्चाएँ',
+    'The newest Ask HN (text) posts': 'Ask HN की सबसे नई टेक्स्ट पोस्ट',
+    'The newest Show HN posts': 'Show HN की सबसे नई पोस्ट',
     'Theme': 'थीम',
     'This will not affect favorites saved in your Hacker News '
             'account.':
@@ -4388,10 +4361,6 @@ translationCatalogs = <String, Map<String, String>>{
     'All': 'すべて',
     'All favorites have been removed.': 'お気に入りをすべて削除しました。',
     'All submissions, newest first': 'すべての投稿を新しい順に表示',
-    'All {feed} submissions, newest first, including those '
-            'that haven’t earned enough points to appear in {tab}':
-        '「{tab}」に掲載されるのに必要なポイントにまだ達していない投稿も含め、{feed} '
-        'のすべての投稿を新しい順に表示します',
     'Ancestors:': '親コメント：',
     'Ask HN questions that have earned enough points to appear '
             'here':
@@ -4440,7 +4409,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Could not read file.': 'ファイルを読み込めませんでした。',
     'Current tabs': '現在のタブ',
     'Customize item actions': '項目の操作をカスタマイズ',
-    'Daily archive of front page stories': '日付別のトップページ掲載記事',
     'Dark': 'ダーク',
     'Data source': 'データソース',
     'Date Format': '日付の形式',
@@ -4525,6 +4493,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Found a bug in Hacki': 'Hacki の不具合を発見',
     'From File': 'ファイルから',
     'From Hacker News:': 'Hacker News より：',
+    'Front page submissions for a given day (e.g. 2016-06-20)':
+        '指定した日（例：2016-06-20）のトップページ掲載記事',
+    'Frontpage as voted by ancient accounts': '古参ユーザーの投票によるトップページ',
     'Go to Settings': '設定を開く',
     'Go to parent': '親に移動',
     'Go to root': 'ルートに移動',
@@ -4557,6 +4528,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Hide Preview on Collapse': '折りたたみ時にプレビューを非表示',
     'Hide Read Stories': '既読の記事を非表示',
     'Hide translation': '翻訳を非表示',
+    'Highest-voted recent comments': '最近のコメントのうち得票数が最も多いもの',
+    'Highest-voted recent links': '最近のリンクのうち得票数が最も多いもの',
     'Highlight New Comments': '新しいコメントを強調表示',
     'History': '履歴',
     'Host': 'ホスト',
@@ -4580,6 +4553,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Language': '言語',
     'Large': '大',
     'Last downloaded at {dateTime}': '最終ダウンロード：{dateTime}',
+    'Launches of YC startups': 'YC スタートアップのローンチ',
     'Lazy': '必要に応じて取得',
     'Leading slide action': '先頭側のスワイプ操作',
     'Left': '左',
@@ -4588,6 +4562,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Link copied.': 'リンクをコピーしました。',
     'Link to HN': 'HN へのリンク',
     'Link to article': '記事へのリンク',
+    'Links selected for a second chance at the front page':
+        'トップページ掲載のチャンスを再び与えられたリンク',
     'Load Page {page}': '{page} ページ目を読み込む',
     'Log In': 'ログイン',
     'Log Out': 'ログアウト',
@@ -4618,9 +4594,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Manual Pagination': '手動ページ送り',
     'Mark all as read': 'すべて既読にする',
     'Mark as Read on': '既読にするタイミング',
-    'Monthly threads for employers and job seekers': '求人・求職のための月例スレッド',
+    'Monthly "Who Is Hiring" threads': '毎月の「Who Is Hiring」スレッド',
     'More': 'その他',
-    'Most upvoted comments in the last 48 hours': '過去48時間で最も多くの賛成票を集めたコメント',
+    'Most active current discussions': '現在最も活発な議論',
     'Move {tab} to current tabs': '{tab} を現在のタブに移動',
     'Music I listen to': '私が聴く音楽',
     'NEW': '新着',
@@ -4656,6 +4632,7 @@ translationCatalogs = <String, Map<String, String>>{
             'menu':
         'システムの共有メニューから Hacker News のリンクを Hacki で開けます',
     'POOL': '再注目',
+    'Particularly good comments from over the years': 'これまでに寄せられた特に優れたコメント',
     'Password': 'パスワード',
     'Pause video': '動画を一時停止',
     'Persist Collapse State': '折りたたみ状態を永続保存',
@@ -4680,8 +4657,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Preserve Collapse State': '折りたたみ状態を保持',
     'Preview': 'プレビュー',
     'Privacy policy': 'プライバシーポリシー',
-    'Product launches from Y Combinator startups':
-        'Y Combinator のスタートアップによる新製品発表',
     'Proxy': 'プロキシ',
     'Proxy is off.': 'プロキシは無効です。',
     'QR Code': 'QR コード',
@@ -4692,7 +4667,6 @@ translationCatalogs = <String, Map<String, String>>{
         'リクエスト頻度が制限されました（{statusCode}）。代わりに API から取得中…',
     'Rate limited ({statusCode})...': 'リクエスト頻度が制限されました（{statusCode}）…',
     'Read story marking is disabled.': '既読記事のマーキングは無効です。',
-    'Recent stories with the most votes': '最近の記事のうち、得票数の多いもの',
     'Regular': '標準',
     'Remove': '削除',
     'Remove all favorites?': 'お気に入りをすべて削除しますか？',
@@ -4762,12 +4736,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Something went wrong...{face}': '問題が発生しました…{face}',
     'Source code': 'ソースコード',
     'Split View': '分割表示',
-    'Standout comments from over the years': 'これまでに寄せられた秀逸なコメント',
-    'Stories from new accounts': '新規アカウントからの投稿',
     'Stories from these domains and their subdomains will be '
             'hidden.':
         'これらのドメインとサブドメインの記事は非表示になります。',
-    'Stories given a second chance at the front page': 'トップページ掲載のチャンスを再び得た記事',
     'Stories on the Hacker News front page': 'Hacker News のトップページに掲載中の記事',
     'Stories or comments containing these keywords will be '
             'hidden.':
@@ -4775,6 +4746,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Story': '記事',
     'Story flagged!': '記事を通報しました！',
     'Story unflagged!': '記事の通報を取り消しました！',
+    'Submissions from new accounts': '新規アカウントからの投稿',
     'Submit': '投稿',
     'Submit?': '投稿しますか？',
     'Submitted': '投稿済み',
@@ -4835,8 +4807,8 @@ translationCatalogs = <String, Map<String, String>>{
             'settings':
         '折りたたんだコメントの文字プレビューは設定で無効にできます',
     'Text scale factor: {label}': '文字の拡大率：{label}',
-    'The front page as voted by longtime users': '古参ユーザーの投票によるトップページ',
-    'The most active discussions right now': '今最も盛り上がっている議論',
+    'The newest Ask HN (text) posts': 'Ask HN の新着投稿（テキスト）',
+    'The newest Show HN posts': 'Show HN の新着投稿',
     'Theme': 'テーマ',
     'This will not affect favorites saved in your Hacker News '
             'account.':
@@ -5131,10 +5103,6 @@ translationCatalogs = <String, Map<String, String>>{
     'All': '모두',
     'All favorites have been removed.': '즐겨찾기를 모두 삭제했습니다.',
     'All submissions, newest first': '모든 게시글을 최신순으로 표시',
-    'All {feed} submissions, newest first, including those '
-            'that haven’t earned enough points to appear in {tab}':
-        '‘{tab}’에 표시되기에는 아직 포인트가 부족한 게시물까지 포함해 모든 {feed} 게시물을 '
-        '최신순으로 표시합니다',
     'Ancestors:': '상위 항목:',
     'Ask HN questions that have earned enough points to appear '
             'here':
@@ -5184,7 +5152,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Could not read file.': '파일을 읽을 수 없습니다.',
     'Current tabs': '현재 탭',
     'Customize item actions': '항목 동작 맞춤 설정',
-    'Daily archive of front page stories': '날짜별 첫 페이지 게시글 모음',
     'Dark': '다크',
     'Data source': '데이터 소스',
     'Date Format': '날짜 형식',
@@ -5269,6 +5236,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Found a bug in Hacki': 'Hacki에서 버그를 발견했습니다',
     'From File': '파일에서 가져오기',
     'From Hacker News:': 'Hacker News에서:',
+    'Front page submissions for a given day (e.g. 2016-06-20)':
+        '특정 날짜(예: 2016-06-20)의 첫 페이지 게시글',
+    'Frontpage as voted by ancient accounts': '오래전부터 활동한 회원들의 투표로 선정된 첫 페이지',
     'Go to Settings': '설정으로 이동',
     'Go to parent': '상위 댓글로 이동',
     'Go to root': '최상위로 이동',
@@ -5302,6 +5272,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Hide Preview on Collapse': '접힌 댓글 미리 보기 숨기기',
     'Hide Read Stories': '읽은 게시글 숨기기',
     'Hide translation': '번역 숨기기',
+    'Highest-voted recent comments': '최근 가장 많은 추천을 받은 댓글',
+    'Highest-voted recent links': '최근 가장 많은 추천을 받은 링크',
     'Highlight New Comments': '새 댓글 강조',
     'History': '기록',
     'Host': '호스트',
@@ -5325,6 +5297,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Language': '언어',
     'Large': '크게',
     'Last downloaded at {dateTime}': '마지막 다운로드: {dateTime}',
+    'Launches of YC startups': 'YC 스타트업의 출시 소식',
     'Lazy': '필요할 때만',
     'Leading slide action': '시작 방향 스와이프 동작',
     'Left': '왼쪽',
@@ -5333,6 +5306,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Link copied.': '링크를 복사했습니다.',
     'Link to HN': 'HN 링크',
     'Link to article': '원문 링크',
+    'Links selected for a second chance at the front page':
+        '첫 페이지에 오를 기회를 다시 얻은 링크',
     'Load Page {page}': '{page}페이지 불러오기',
     'Log In': '로그인',
     'Log Out': '로그아웃',
@@ -5363,9 +5338,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Manual Pagination': '수동 페이지 넘김',
     'Mark all as read': '모두 읽음으로 표시',
     'Mark as Read on': '읽음으로 표시하는 조건',
-    'Monthly threads for employers and job seekers': '구인·구직을 위한 월간 스레드',
+    'Monthly "Who Is Hiring" threads': '매월 열리는 ‘Who Is Hiring’ 스레드',
     'More': '더 보기',
-    'Most upvoted comments in the last 48 hours': '지난 48시간 동안 가장 많은 추천을 받은 댓글',
+    'Most active current discussions': '현재 가장 활발한 토론',
     'Move {tab} to current tabs': '{tab} 탭을 현재 탭으로 이동',
     'Music I listen to': '제가 듣는 음악',
     'NEW': '최신',
@@ -5401,6 +5376,7 @@ translationCatalogs = <String, Map<String, String>>{
             'menu':
         '시스템 공유 메뉴를 통해 Hacker News 링크를 Hacki에서 여세요',
     'POOL': '재조명',
+    'Particularly good comments from over the years': '지난 여러 해 동안의 명댓글 모음',
     'Password': '비밀번호',
     'Pause video': '동영상 일시 정지',
     'Persist Collapse State': '접기 상태 저장',
@@ -5425,8 +5401,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Preserve Collapse State': '접기 상태 유지',
     'Preview': '미리 보기',
     'Privacy policy': '개인정보 처리방침',
-    'Product launches from Y Combinator startups':
-        'Y Combinator 스타트업의 신제품 출시 소식',
     'Proxy': '프록시',
     'Proxy is off.': '프록시가 꺼져 있습니다.',
     'QR Code': 'QR 코드',
@@ -5437,7 +5411,6 @@ translationCatalogs = <String, Map<String, String>>{
         '요청이 제한되었습니다 ({statusCode}). 대신 API에서 불러오는 중...',
     'Rate limited ({statusCode})...': '요청이 제한되었습니다 ({statusCode})...',
     'Read story marking is disabled.': '읽은 게시글 표시가 꺼져 있습니다.',
-    'Recent stories with the most votes': '최근 가장 많은 추천을 받은 글',
     'Regular': '보통',
     'Remove': '삭제',
     'Remove all favorites?': '즐겨찾기를 모두 삭제할까요?',
@@ -5507,12 +5480,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Something went wrong...{face}': '문제가 발생했습니다...{face}',
     'Source code': '소스 코드',
     'Split View': '분할 보기',
-    'Standout comments from over the years': '지난 몇 년간의 인상적인 댓글',
-    'Stories from new accounts': '신규 회원이 올린 글',
     'Stories from these domains and their subdomains will be '
             'hidden.':
         '이 도메인과 하위 도메인의 게시글이 숨겨집니다.',
-    'Stories given a second chance at the front page': '첫 페이지에 오를 기회를 다시 얻은 글',
     'Stories on the Hacker News front page': 'Hacker News 첫 페이지에 올라온 글',
     'Stories or comments containing these keywords will be '
             'hidden.':
@@ -5520,6 +5490,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Story': '게시글',
     'Story flagged!': '게시글을 신고했습니다!',
     'Story unflagged!': '게시글 신고를 취소했습니다!',
+    'Submissions from new accounts': '신규 회원이 올린 글',
     'Submit': '등록',
     'Submit?': '등록할까요?',
     'Submitted': '작성한 글',
@@ -5587,8 +5558,8 @@ translationCatalogs = <String, Map<String, String>>{
             'settings':
         '설정에서 접힌 댓글의 텍스트 미리 보기를 끌 수 있습니다',
     'Text scale factor: {label}': '텍스트 배율: {label}',
-    'The front page as voted by longtime users': '오랜 회원들의 투표로 선정된 첫 페이지',
-    'The most active discussions right now': '지금 가장 활발한 토론',
+    'The newest Ask HN (text) posts': '최신 Ask HN 게시글(텍스트)',
+    'The newest Show HN posts': '최신 Show HN 게시글',
     'Theme': '테마',
     'This will not affect favorites saved in your Hacker News '
             'account.':
@@ -5887,11 +5858,6 @@ translationCatalogs = <String, Map<String, String>>{
     'All favorites have been removed.': 'Todos os favoritos foram removidos.',
     'All submissions, newest first':
         'Todas as publicações, das mais recentes às mais antigas',
-    'All {feed} submissions, newest first, including those '
-            'that haven’t earned enough points to appear in {tab}':
-        'Todas as publicações do {feed}, das mais recentes às mais '
-        'antigas, inclusive as que ainda não têm pontos '
-        'suficientes para aparecer em {tab}',
     'Ancestors:': 'Comentários anteriores:',
     'Ask HN questions that have earned enough points to appear '
             'here':
@@ -5949,8 +5915,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Could not read file.': 'Não foi possível ler o arquivo.',
     'Current tabs': 'Abas atuais',
     'Customize item actions': 'Personalizar ações dos itens',
-    'Daily archive of front page stories':
-        'Arquivo diário dos posts da página inicial',
     'Dark': 'Escuro',
     'Data source': 'Fonte de dados',
     'Date Format': 'Formato de data',
@@ -6047,6 +6011,11 @@ translationCatalogs = <String, Map<String, String>>{
     'Found a bug in Hacki': 'Encontrei um erro no Hacki',
     'From File': 'De um arquivo',
     'From Hacker News:': 'Do Hacker News:',
+    'Front page submissions for a given day (e.g. 2016-06-20)':
+        'Publicações na página inicial em um dia específico (por '
+        'exemplo, 2016-06-20)',
+    'Frontpage as voted by ancient accounts':
+        'Página inicial segundo os votos das contas mais antigas',
     'Go to Settings': 'Ir às configurações',
     'Go to parent': 'Ir ao comentário pai',
     'Go to root': 'Ir ao início',
@@ -6085,6 +6054,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Hide Preview on Collapse': 'Ocultar prévia ao recolher',
     'Hide Read Stories': 'Ocultar publicações lidas',
     'Hide translation': 'Ocultar tradução',
+    'Highest-voted recent comments': 'Comentários recentes mais votados',
+    'Highest-voted recent links': 'Links recentes mais votados',
     'Highlight New Comments': 'Destacar novos comentários',
     'History': 'Histórico',
     'Host': 'Servidor',
@@ -6110,6 +6081,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Language': 'Idioma',
     'Large': 'Grande',
     'Last downloaded at {dateTime}': 'Último download em {dateTime}',
+    'Launches of YC startups': 'Lançamentos de startups da YC',
     'Lazy': 'Sob demanda',
     'Leading slide action': 'Ação ao deslizar no início',
     'Left': 'Esquerda',
@@ -6118,6 +6090,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Link copied.': 'Link copiado.',
     'Link to HN': 'Link do HN',
     'Link to article': 'Link do artigo',
+    'Links selected for a second chance at the front page':
+        'Links selecionados para uma segunda chance de chegar à '
+        'página inicial',
     'Load Page {page}': 'Carregar página {page}',
     'Log In': 'Entrar',
     'Log Out': 'Sair',
@@ -6152,11 +6127,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Manual Pagination': 'Paginação manual',
     'Mark all as read': 'Marcar tudo como lido',
     'Mark as Read on': 'Marcar como lida ao',
-    'Monthly threads for employers and job seekers':
-        'Tópicos mensais para empresas e quem procura emprego',
+    'Monthly "Who Is Hiring" threads': 'Tópicos mensais de “Who Is Hiring”',
     'More': 'Mais',
-    'Most upvoted comments in the last 48 hours':
-        'Comentários mais votados nas últimas 48 horas',
+    'Most active current discussions': 'Discussões mais ativas do momento',
     'Move {tab} to current tabs': 'Mover {tab} para as abas atuais',
     'Music I listen to': 'Músicas que eu ouço',
     'NEW': 'NOVAS',
@@ -6197,6 +6170,8 @@ translationCatalogs = <String, Map<String, String>>{
         'Abra links do Hacker News no Hacki pelo menu de '
         'compartilhamento do sistema',
     'POOL': 'REPESCAGEM',
+    'Particularly good comments from over the years':
+        'Comentários que se destacaram ao longo dos anos',
     'Password': 'Senha',
     'Pause video': 'Pausar vídeo',
     'Persist Collapse State': 'Salvar estado de recolhimento',
@@ -6223,8 +6198,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Preserve Collapse State': 'Manter estado de recolhimento',
     'Preview': 'Prévia',
     'Privacy policy': 'Política de privacidade',
-    'Product launches from Y Combinator startups':
-        'Lançamentos de produtos de startups da Y Combinator',
     'Proxy': 'Proxy',
     'Proxy is off.': 'O proxy está desativado.',
     'QR Code': 'Código QR',
@@ -6238,7 +6211,6 @@ translationCatalogs = <String, Map<String, String>>{
         'Limite de acesso atingido ({statusCode})...',
     'Read story marking is disabled.':
         'A marcação de publicações lidas está desativada.',
-    'Recent stories with the most votes': 'Posts recentes com mais votos',
     'Regular': 'Normal',
     'Remove': 'Remover',
     'Remove all favorites?': 'Remover todos os favoritos?',
@@ -6313,15 +6285,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Something went wrong...{face}': 'Algo deu errado...{face}',
     'Source code': 'Código-fonte',
     'Split View': 'Visualização dividida',
-    'Standout comments from over the years':
-        'Comentários que se destacaram ao longo dos anos',
-    'Stories from new accounts': 'Posts de contas novas',
     'Stories from these domains and their subdomains will be '
             'hidden.':
         'As histórias destes domínios e seus subdomínios serão '
         'ocultadas.',
-    'Stories given a second chance at the front page':
-        'Posts com uma segunda chance de chegar à página inicial',
     'Stories on the Hacker News front page':
         'Posts na página inicial do Hacker News',
     'Stories or comments containing these keywords will be '
@@ -6331,6 +6298,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Story': 'Publicação',
     'Story flagged!': 'Publicação denunciada!',
     'Story unflagged!': 'Denúncia da publicação retirada!',
+    'Submissions from new accounts': 'Publicações de contas novas',
     'Submit': 'Publicar',
     'Submit?': 'Publicar?',
     'Submitted': 'Enviados',
@@ -6416,10 +6384,9 @@ translationCatalogs = <String, Map<String, String>>{
         'A prévia do texto em comentários recolhidos pode ser '
         'desativada nas configurações',
     'Text scale factor: {label}': 'Escala do texto: {label}',
-    'The front page as voted by longtime users':
-        'Página inicial segundo os votos de usuários veteranos',
-    'The most active discussions right now':
-        'Discussões mais ativas do momento',
+    'The newest Ask HN (text) posts':
+        'As publicações de texto mais recentes do Ask HN',
+    'The newest Show HN posts': 'As publicações mais recentes do Show HN',
     'Theme': 'Tema',
     'This will not affect favorites saved in your Hacker News '
             'account.':
@@ -6769,9 +6736,6 @@ translationCatalogs = <String, Map<String, String>>{
     'All': '全部',
     'All favorites have been removed.': '已删除所有收藏。',
     'All submissions, newest first': '按时间从新到旧排列的所有投稿',
-    'All {feed} submissions, newest first, including those '
-            'that haven’t earned enough points to appear in {tab}':
-        '按从新到旧的顺序列出所有 {feed} 投稿，包括积分尚不足以出现在“{tab}”中的投稿',
     'Ancestors:': '上级评论：',
     'Ask HN questions that have earned enough points to appear '
             'here':
@@ -6818,7 +6782,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Could not read file.': '无法读取文件。',
     'Current tabs': '当前标签页',
     'Customize item actions': '自定义条目操作',
-    'Daily archive of front page stories': '按日期归档的首页文章',
     'Dark': '深色',
     'Data source': '数据来源',
     'Date Format': '日期格式',
@@ -6900,6 +6863,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Found a bug in Hacki': '发现 Hacki 的一个问题',
     'From File': '从文件导入',
     'From Hacker News:': '来自 Hacker News：',
+    'Front page submissions for a given day (e.g. 2016-06-20)':
+        '指定日期（如 2016-06-20）的首页投稿',
+    'Frontpage as voted by ancient accounts': '由资深用户投票选出的首页',
     'Go to Settings': '前往设置',
     'Go to parent': '前往上级',
     'Go to root': '前往根节点',
@@ -6932,6 +6898,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Hide Preview on Collapse': '折叠时隐藏预览',
     'Hide Read Stories': '隐藏已读文章',
     'Hide translation': '隐藏翻译',
+    'Highest-voted recent comments': '近期得票最多的评论',
+    'Highest-voted recent links': '近期得票最多的链接',
     'Highlight New Comments': '突出显示新评论',
     'History': '历史记录',
     'Host': '主机',
@@ -6954,6 +6922,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Language': '语言',
     'Large': '大',
     'Last downloaded at {dateTime}': '上次下载时间：{dateTime}',
+    'Launches of YC startups': 'YC 初创公司的发布动态',
     'Lazy': '按需加载',
     'Leading slide action': '前侧滑动操作',
     'Left': '左侧',
@@ -6962,6 +6931,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Link copied.': '链接已复制。',
     'Link to HN': 'HN 链接',
     'Link to article': '文章链接',
+    'Links selected for a second chance at the front page': '获得第二次登上首页机会的链接',
     'Load Page {page}': '加载第 {page} 页',
     'Log In': '登录',
     'Log Out': '退出登录',
@@ -6988,9 +6958,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Manual Pagination': '手动翻页',
     'Mark all as read': '全部标为已读',
     'Mark as Read on': '标为已读的时机',
-    'Monthly threads for employers and job seekers': '每月的招聘和求职帖',
+    'Monthly "Who Is Hiring" threads': '每月的“Who Is Hiring”招聘帖',
     'More': '更多',
-    'Most upvoted comments in the last 48 hours': '过去 48 小时内获赞最多的评论',
+    'Most active current discussions': '当前最活跃的讨论',
     'Move {tab} to current tabs': '将“{tab}”移到当前标签页',
     'Music I listen to': '我听的音乐',
     'NEW': '最新',
@@ -7026,6 +6996,7 @@ translationCatalogs = <String, Map<String, String>>{
             'menu':
         '通过系统分享菜单，可在 Hacki 中打开任何 Hacker News 链接',
     'POOL': '二次推荐',
+    'Particularly good comments from over the years': '历年来的精彩评论',
     'Password': '密码',
     'Pause video': '暂停视频',
     'Persist Collapse State': '持久保存折叠状态',
@@ -7050,7 +7021,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Preserve Collapse State': '保留折叠状态',
     'Preview': '预览',
     'Privacy policy': '隐私政策',
-    'Product launches from Y Combinator startups': 'Y Combinator 初创公司的新品发布',
     'Proxy': '代理',
     'Proxy is off.': '代理已关闭。',
     'QR Code': '二维码',
@@ -7061,7 +7031,6 @@ translationCatalogs = <String, Map<String, String>>{
         '请求频率受限（{statusCode}），改用 API 获取……',
     'Rate limited ({statusCode})...': '请求频率受限（{statusCode}）……',
     'Read story marking is disabled.': '已关闭已读文章标记。',
-    'Recent stories with the most votes': '近期得票最多的文章',
     'Regular': '标准',
     'Remove': '移除',
     'Remove all favorites?': '删除所有收藏？',
@@ -7130,12 +7099,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Something went wrong...{face}': '发生了一些问题……{face}',
     'Source code': '源代码',
     'Split View': '分栏视图',
-    'Standout comments from over the years': '历年来的精彩评论',
-    'Stories from new accounts': '新用户的投稿',
     'Stories from these domains and their subdomains will be '
             'hidden.':
         '来自这些域名及其子域名的文章将被隐藏。',
-    'Stories given a second chance at the front page': '获得第二次登上首页机会的文章',
     'Stories on the Hacker News front page': 'Hacker News 首页上的文章',
     'Stories or comments containing these keywords will be '
             'hidden.':
@@ -7143,6 +7109,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Story': '文章',
     'Story flagged!': '文章已举报！',
     'Story unflagged!': '已撤销对文章的举报！',
+    'Submissions from new accounts': '新用户的投稿',
     'Submit': '提交',
     'Submit?': '提交？',
     'Submitted': '已发布',
@@ -7198,8 +7165,8 @@ translationCatalogs = <String, Map<String, String>>{
             'settings':
         '可以在设置中关闭已折叠评论的文字预览',
     'Text scale factor: {label}': '文字缩放比例：{label}',
-    'The front page as voted by longtime users': '根据资深用户投票生成的首页',
-    'The most active discussions right now': '当前最活跃的讨论',
+    'The newest Ask HN (text) posts': '最新的 Ask HN 文字投稿',
+    'The newest Show HN posts': '最新的 Show HN 投稿',
     'Theme': '主题',
     'This will not affect favorites saved in your Hacker News '
             'account.':
@@ -7483,9 +7450,6 @@ translationCatalogs = <String, Map<String, String>>{
     'All': '全部',
     'All favorites have been removed.': '已刪除所有收藏。',
     'All submissions, newest first': '所有投稿，由新到舊排列',
-    'All {feed} submissions, newest first, including those '
-            'that haven’t earned enough points to appear in {tab}':
-        '依時間由新到舊列出所有 {feed} 投稿，包括積分尚不足以顯示在「{tab}」中的投稿',
     'Ancestors:': '上層留言：',
     'Ask HN questions that have earned enough points to appear '
             'here':
@@ -7532,7 +7496,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Could not read file.': '無法讀取檔案。',
     'Current tabs': '目前的分頁',
     'Customize item actions': '自訂項目操作',
-    'Daily archive of front page stories': '依日期歸檔的首頁文章',
     'Dark': '深色',
     'Data source': '資料來源',
     'Date Format': '日期格式',
@@ -7614,6 +7577,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Found a bug in Hacki': '發現 Hacki 的一個問題',
     'From File': '從檔案匯入',
     'From Hacker News:': '來自 Hacker News：',
+    'Front page submissions for a given day (e.g. 2016-06-20)':
+        '指定日期（如 2016-06-20）的首頁投稿',
+    'Frontpage as voted by ancient accounts': '由資深使用者投票選出的首頁',
     'Go to Settings': '前往設定',
     'Go to parent': '前往上層',
     'Go to root': '前往最上層',
@@ -7646,6 +7612,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Hide Preview on Collapse': '收合時隱藏預覽',
     'Hide Read Stories': '隱藏已讀文章',
     'Hide translation': '隱藏翻譯',
+    'Highest-voted recent comments': '近期得票最多的留言',
+    'Highest-voted recent links': '近期得票最多的連結',
     'Highlight New Comments': '醒目標示新留言',
     'History': '歷史紀錄',
     'Host': '主機',
@@ -7668,6 +7636,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Language': '語言',
     'Large': '大',
     'Last downloaded at {dateTime}': '上次下載時間：{dateTime}',
+    'Launches of YC startups': 'YC 新創公司的發表消息',
     'Lazy': '按需載入',
     'Leading slide action': '前側滑動操作',
     'Left': '左側',
@@ -7676,6 +7645,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Link copied.': '連結已複製。',
     'Link to HN': 'HN 連結',
     'Link to article': '文章連結',
+    'Links selected for a second chance at the front page': '獲得第二次登上首頁機會的連結',
     'Load Page {page}': '載入第 {page} 頁',
     'Log In': '登入',
     'Log Out': '登出',
@@ -7702,9 +7672,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Manual Pagination': '手動翻頁',
     'Mark all as read': '全部標為已讀',
     'Mark as Read on': '標為已讀的時機',
-    'Monthly threads for employers and job seekers': '每月的徵才與求職討論串',
+    'Monthly "Who Is Hiring" threads': '每月的「Who Is Hiring」徵才討論串',
     'More': '更多',
-    'Most upvoted comments in the last 48 hours': '過去 48 小時內獲得最多推薦的留言',
+    'Most active current discussions': '目前最熱烈的討論',
     'Move {tab} to current tabs': '將「{tab}」移至目前的分頁',
     'Music I listen to': '我聽的音樂',
     'NEW': '最新',
@@ -7740,6 +7710,7 @@ translationCatalogs = <String, Map<String, String>>{
             'menu':
         '透過系統分享選單，可在 Hacki 中開啟任何 Hacker News 連結',
     'POOL': '再次推薦',
+    'Particularly good comments from over the years': '歷年來的精彩留言',
     'Password': '密碼',
     'Pause video': '暫停影片',
     'Persist Collapse State': '儲存收合狀態',
@@ -7764,7 +7735,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Preserve Collapse State': '保留收合狀態',
     'Preview': '預覽',
     'Privacy policy': '隱私政策',
-    'Product launches from Y Combinator startups': 'Y Combinator 新創公司的新品發表',
     'Proxy': '代理伺服器',
     'Proxy is off.': '代理伺服器已關閉。',
     'QR Code': 'QR 碼',
@@ -7775,7 +7745,6 @@ translationCatalogs = <String, Map<String, String>>{
         '請求頻率受限（{statusCode}），改用 API 取得……',
     'Rate limited ({statusCode})...': '請求頻率受限（{statusCode}）……',
     'Read story marking is disabled.': '已關閉已讀文章標記。',
-    'Recent stories with the most votes': '近期得票最多的文章',
     'Regular': '標準',
     'Remove': '移除',
     'Remove all favorites?': '刪除所有收藏？',
@@ -7844,12 +7813,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Something went wrong...{face}': '發生了一些問題……{face}',
     'Source code': '原始碼',
     'Split View': '分割檢視',
-    'Standout comments from over the years': '歷年來的精彩留言',
-    'Stories from new accounts': '新使用者的投稿',
     'Stories from these domains and their subdomains will be '
             'hidden.':
         '來自這些網域及其子網域的文章將被隱藏。',
-    'Stories given a second chance at the front page': '獲得第二次登上首頁機會的文章',
     'Stories on the Hacker News front page': 'Hacker News 首頁上的文章',
     'Stories or comments containing these keywords will be '
             'hidden.':
@@ -7857,6 +7823,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Story': '文章',
     'Story flagged!': '文章已檢舉！',
     'Story unflagged!': '已撤銷對文章的檢舉！',
+    'Submissions from new accounts': '新使用者的投稿',
     'Submit': '送出',
     'Submit?': '送出？',
     'Submitted': '已發表',
@@ -7912,8 +7879,8 @@ translationCatalogs = <String, Map<String, String>>{
             'settings':
         '可以在設定中關閉已收合留言的文字預覽',
     'Text scale factor: {label}': '文字縮放比例：{label}',
-    'The front page as voted by longtime users': '依資深使用者投票產生的首頁',
-    'The most active discussions right now': '目前最熱絡的討論',
+    'The newest Ask HN (text) posts': '最新的 Ask HN 文字投稿',
+    'The newest Show HN posts': '最新的 Show HN 投稿',
     'Theme': '主題',
     'This will not affect favorites saved in your Hacker News '
             'account.':

@@ -79,17 +79,17 @@ void main() {
     );
   });
 
-  test('newest feeds refer to the matching localized tab', () {
+  test('newest feeds keep the Ask HN and Show HN names', () {
     for (final String language in L10n.languageNames.keys) {
       L10n.languageCode = language;
       expect(
         StoryType.askNew.description,
-        contains(StoryType.ask.label),
+        contains('Ask HN'),
         reason: language,
       );
       expect(
         StoryType.showNew.description,
-        contains(StoryType.show.label),
+        contains('Show HN'),
         reason: language,
       );
     }
