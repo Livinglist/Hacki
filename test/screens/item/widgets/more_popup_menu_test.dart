@@ -188,33 +188,46 @@ void main() {
     expect(find.text('View in separate thread'), findsNothing);
   });
 
-  testWidgets('offers Vouch instead of Flag only for a dead comment', (
-    WidgetTester tester,
-  ) async {
+  testWidgets('offers Flag on a live comment', (WidgetTester tester) async {
     await openMenu(tester);
 
     expect(find.text('Flag'), findsOneWidget);
     expect(find.text('Vouch'), findsNothing);
   });
 
-  testWidgets('offers Unflag in the Flag slot for a flagged item', (
-    WidgetTester tester,
-  ) async {
-    when(() => authBloc.state).thenReturn(
-      const AuthState.init().copyWith(
-        user: const User.emptyWithId('me'),
-        isLoggedIn: true,
-        flaggedItemIds: <int>{_comment.id},
-      ),
-    );
-    MenuAction? result;
-    await openMenu(tester, onResult: (MenuAction? value) => result = value);
-
-    expect(find.text('Flag'), findsNothing);
-    await tester.tap(find.text('Unflag'));
-    await tester.pumpAndSettle();
-    expect(result, MenuAction.flag);
+  final Comment deadComment = Comment.fromJson(const <String, dynamic>{
+    'id': 2,
+    'by': 'pg',
+    'text': 'A dead comment',
+    'dead': true,
   });
+
+  for (final Comment item in <Comment>[_comment, deadComment]) {
+    testWidgets(
+      'offers Unflag on a flagged ${item.dead ? 'dead' : 'live'} comment',
+      (WidgetTester tester) async {
+        when(() => authBloc.state).thenReturn(
+          const AuthState.init().copyWith(
+            user: const User.emptyWithId('me'),
+            isLoggedIn: true,
+            flaggedItemIds: <int>{item.id},
+          ),
+        );
+        MenuAction? result;
+        await openMenu(
+          tester,
+          item: item,
+          onResult: (MenuAction? value) => result = value,
+        );
+
+        expect(find.text('Flag'), findsNothing);
+        expect(find.text('Vouch'), item.dead ? findsOneWidget : findsNothing);
+        await tester.tap(find.text('Unflag'));
+        await tester.pumpAndSettle();
+        expect(result, MenuAction.flag);
+      },
+    );
+  }
 
   testWidgets('a dead comment can be vouched for but not voted on', (
     WidgetTester tester,
@@ -222,12 +235,7 @@ void main() {
     MenuAction? result;
     await openMenu(
       tester,
-      item: Comment.fromJson(const <String, dynamic>{
-        'id': 2,
-        'by': 'pg',
-        'text': 'A dead comment',
-        'dead': true,
-      }),
+      item: deadComment,
       onResult: (MenuAction? value) => result = value,
     );
 
@@ -236,6 +244,7 @@ void main() {
       'Upvote',
       'Downvote',
       'Flag',
+      'Unflag',
     ]) {
       expect(find.text(label), findsNothing, reason: label);
     }

@@ -443,6 +443,44 @@ void main() {
       expect((await restore()).state.flaggedItemIds, <int>{comment.id});
     });
 
+    test('a dead story can lose a saved flag but cannot be flagged', () async {
+      final Story deadStory = Story.fromJson(const <String, dynamic>{
+        'id': 42,
+        'title': 'A link story',
+        'dead': true,
+      });
+      final BuildableStory item = BuildableStory.fromTitleOnlyStory(
+        deadStory.copyWith(hidden: false),
+      );
+      await PreferenceRepository().updateFlaggedItemIds(id, <int>{item.id});
+      when(
+        () => mockAuthRepository.flag(id: item.id, unflag: true),
+      ).thenAnswer((_) async => true);
+      final AuthBloc bloc = await restore();
+
+      expect(await flag(bloc, item, unflag: true), isTrue);
+      expect(bloc.state.flaggedItemIds, isEmpty);
+      expect((await restore()).state.flaggedItemIds, isEmpty);
+      expect(await flag(bloc, item), isFalse);
+      verifyNever(() => mockAuthRepository.flag(id: item.id));
+    });
+
+    test('a deleted story cannot be unflagged', () async {
+      final Story deleted = Story.fromJson(const <String, dynamic>{
+        'id': 42,
+        'deleted': true,
+      });
+      final BuildableStory item = BuildableStory.fromTitleOnlyStory(
+        deleted.copyWith(hidden: false),
+      );
+      await PreferenceRepository().updateFlaggedItemIds(id, <int>{item.id});
+      final AuthBloc bloc = await restore();
+
+      expect(await flag(bloc, item, unflag: true), isFalse);
+      verifyNever(() => mockAuthRepository.flag(id: item.id, unflag: true));
+      expect(bloc.state.flaggedItemIds, contains(item.id));
+    });
+
     test('flag changes do not trigger profile reloads', () async {
       when(
         () => mockAuthRepository.flag(id: story.id),

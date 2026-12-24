@@ -148,7 +148,11 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> with Loggable {
   Future<void> onFlag(AuthFlag event, Emitter<AuthState> emit) async {
     bool success = false;
 
-    if (state.isLoggedIn && !event.item.dead && !event.item.deleted) {
+    final bool removingSavedFlag =
+        event.unflag && state.flaggedItemIds.contains(event.item.id);
+    if (state.isLoggedIn &&
+        !event.item.deleted &&
+        (!event.item.dead || removingSavedFlag)) {
       final String username = state.username;
       final int id = event.item.id;
       try {

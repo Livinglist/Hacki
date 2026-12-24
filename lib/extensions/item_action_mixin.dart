@@ -255,11 +255,10 @@ mixin ItemActionMixin<T extends StatefulWidget> on State<T> {
     );
   }
 
-  /// Whether [item] is dead and displayed with its text, which makes it
-  /// actionable again.
+  /// A visible link story can have a title without any body text.
   bool _isDeadShown(Item item) =>
-      item.isDeadWithText &&
-      context.read<PreferenceCubit>().state.isShowDeadEnabled;
+      context.read<PreferenceCubit>().state.isShowDeadEnabled &&
+      (item.isDeadWithText || (item is Story && item.title.trim().isNotEmpty));
 
   void onVouchTapped(Item item) {
     final AuthState authState = context.read<AuthBloc>().state;

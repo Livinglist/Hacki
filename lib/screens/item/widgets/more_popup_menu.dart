@@ -201,7 +201,7 @@ class MorePopupMenu extends StatelessWidget {
                       onReplyTapped?.call();
                     },
                   ),
-                // Hacker News accepts neither votes nor flags on a dead item.
+                // A dead item cannot receive votes or new flags.
                 if (!item.dead)
                   ItemMenuAction.upvote: ListTile(
                     leading: Icon(
@@ -270,8 +270,8 @@ class MorePopupMenu extends StatelessWidget {
                     leading: Icon(ItemMenuAction.vouch.icon),
                     title: Text('Vouch'.i18n),
                     onTap: () => context.pop(MenuAction.vouch),
-                  )
-                else
+                  ),
+                if (!item.dead || flagged)
                   ItemMenuAction.flag: ListTile(
                     leading: Icon(
                       ItemMenuAction.flag.icon,
