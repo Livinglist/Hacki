@@ -67,21 +67,40 @@ class _StoriesListViewState extends State<StoriesListView>
               current.statusByType[storyType],
           listener: (BuildContext context, StoriesState state) {
             if (state.statusByType[storyType] == Status.success) {
+              refreshController.refreshCompleted(resetFooterState: true);
+              if (state.exhaustedTypes.contains(storyType)) {
+                refreshController.loadNoData();
+              } else {
+                refreshController.loadComplete();
+              }
+            } else if (state.statusByType[storyType] == Status.failure) {
               refreshController
-                ..refreshCompleted(resetFooterState: true)
-                ..loadComplete();
+                ..refreshFailed()
+                ..loadFailed();
             }
           },
           buildWhen: (StoriesState previous, StoriesState current) =>
               (current.currentPageByType[storyType] == 1 &&
                   previous.currentPageByType[storyType] == 1) ||
-              (previous.storiesByType[storyType]!.length !=
-                  current.storiesByType[storyType]!.length) ||
+              (previous.storiesByType[storyType]?.length !=
+                  current.storiesByType[storyType]?.length) ||
               (previous.readStoriesIds.length !=
                   current.readStoriesIds.length) ||
               (previous.statusByType[widget.storyType] !=
                   current.statusByType[widget.storyType]),
           builder: (BuildContext context, StoriesState state) {
+            if (state.statusByType[storyType] == Status.failure &&
+                (state.storiesByType[storyType]?.isEmpty ?? true)) {
+              return Center(
+                child: TextButton.icon(
+                  icon: const Icon(Icons.refresh),
+                  label: Text('Retry'.i18n),
+                  onPressed: () => context.read<StoriesBloc>().add(
+                    StoriesRefresh(type: storyType),
+                  ),
+                ),
+              );
+            }
             return ItemsListView<Story>(
               shouldShowDivider: preferenceState.isDividerEnabled,
               shouldShowOfflineBanner: true,
@@ -101,7 +120,7 @@ class _StoriesListViewState extends State<StoriesListView>
               isPreviewImageLeftAligned:
                   preferenceState.isPreviewImageLeftAligned,
               refreshController: refreshController,
-              items: state.storiesByType[storyType]!,
+              items: state.storiesByType[storyType] ?? const <Story>[],
               onRefresh: () {
                 HapticFeedbackUtils.light();
 
@@ -118,7 +137,9 @@ class _StoriesListViewState extends State<StoriesListView>
                 context.read<PinCubit>().refresh();
               },
               onLoadMore: () {
-                if (preferenceState.isManualPaginationEnabled) {
+                if (state.exhaustedTypes.contains(storyType)) {
+                  refreshController.loadNoData();
+                } else if (preferenceState.isManualPaginationEnabled) {
                   refreshController
                     ..refreshCompleted(resetFooterState: true)
                     ..loadComplete();
@@ -141,7 +162,9 @@ class _StoriesListViewState extends State<StoriesListView>
               loadStyle: LoadStyle.HideAlways,
               footer:
                   preferenceState.isManualPaginationEnabled &&
-                      state.statusByType[widget.storyType] == Status.success
+                      !state.exhaustedTypes.contains(storyType) &&
+                      (state.statusByType[storyType] == Status.success ||
+                          state.statusByType[storyType] == Status.failure)
                   ? Center(
                       child: Padding(
                         padding: const EdgeInsets.only(

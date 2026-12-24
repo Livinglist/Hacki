@@ -67,7 +67,9 @@ void main() {
     proxy = _MockNetworkProxyCubit();
     when(() => auth.state).thenReturn(const AuthState.init());
     when(() => stories.state).thenReturn(const StoriesState.init());
-    when(() => tabs.state).thenReturn(const TabState(tabs: StoryType.values));
+    when(
+      () => tabs.state,
+    ).thenReturn(const TabState(tabs: StoryType.defaultTabs));
     when(() => proxy.state).thenReturn(
       const NetworkProxyState(
         proxy: NetworkProxy.none(),

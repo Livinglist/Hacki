@@ -12,22 +12,18 @@ part 'tab_state.dart';
 class TabCubit extends Cubit<TabState> with Loggable {
   TabCubit({required PreferenceCubit preferenceCubit})
     : _preferenceCubit = preferenceCubit,
-      super(TabState.init()) {
-    init();
-  }
-
-  final PreferenceCubit _preferenceCubit;
-  StreamSubscription<List<StoryType>>? _tabsSubscription;
-
-  void init() {
+      super(TabState(tabs: preferenceCubit.state.tabs)) {
     _tabsSubscription = _preferenceCubit.stream
         .map((PreferenceState s) => s.tabs)
         .distinct(listEquals)
         .listen((List<StoryType> tabs) {
           logInfo('updating tabs to $tabs');
-          emit(state.copyWith(tabs: tabs));
+          emit(TabState(tabs: tabs));
         });
   }
+
+  final PreferenceCubit _preferenceCubit;
+  late final StreamSubscription<List<StoryType>> _tabsSubscription;
 
   void update(int startIndex, int endIndex) {
     logDebug('updating ${state.tabs} by moving $startIndex to $endIndex');
@@ -35,17 +31,19 @@ class TabCubit extends Cubit<TabState> with Loggable {
     final StoryType tab = updatedTabs.removeAt(startIndex);
     updatedTabs.insert(endIndex, tab);
 
-    // Check to make sure there's no duplicate.
-    if (updatedTabs.toSet().length == StoryType.values.length) {
-      _preferenceCubit.update<int>(
-        TabOrderPreference(val: StoryType.convertToSettingsValue(updatedTabs)),
-      );
-    }
+    _preferenceCubit.update(TabOrderPreference.fromTabs(updatedTabs));
+  }
+
+  void replace(int index, StoryType tab) {
+    if (state.tabs.contains(tab)) return;
+    final List<StoryType> updatedTabs = List<StoryType>.of(state.tabs)
+      ..[index] = tab;
+    _preferenceCubit.update(TabOrderPreference.fromTabs(updatedTabs));
   }
 
   @override
-  Future<void> close() {
-    _tabsSubscription?.cancel();
+  Future<void> close() async {
+    await _tabsSubscription.cancel();
     return super.close();
   }
 

@@ -113,14 +113,18 @@ class HackerNewsRepository with Loggable {
     return submitted;
   }
 
-  /// Fetch ids of stories of a certain [StoryType].
+  /// Fetches story IDs for a list supported by the Hacker News API.
   Future<List<int>> fetchStoryIds({required StoryType type}) async {
-    final List<int> ids = await _firebaseClient
-        .get('$_baseUrl${type.apiPathParam}.json')
-        .then((dynamic val) {
-          final List<int> ids = (val as List<dynamic>).cast<int>();
-          return ids;
-        });
+    final String? path = type.apiPathParam;
+    if (path == null) {
+      throw UnsupportedError('$type has no Hacker News API endpoint.');
+    }
+    final List<int> ids = await _firebaseClient.get('$_baseUrl$path.json').then(
+      (dynamic val) {
+        final List<int> ids = (val as List<dynamic>).cast<int>();
+        return ids;
+      },
+    );
 
     return ids;
   }

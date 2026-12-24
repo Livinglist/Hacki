@@ -107,6 +107,53 @@ void main() {
     );
   });
 
+  group('tab order', () {
+    test('migrates the old integer including an omitted leading Top', () async {
+      SharedPreferences.setMockInitialValues(<String, Object>{
+        'tabOrder': 4321,
+      });
+      final PreferenceCubit preferences = await loadCubit();
+      expect(preferences.state.tabs, <StoryType>[
+        StoryType.top,
+        StoryType.show,
+        StoryType.ask,
+        StoryType.latest,
+        StoryType.best,
+      ]);
+      final TabCubit tabs = TabCubit(preferenceCubit: preferences);
+      addTearDown(tabs.close);
+      expect(tabs.state.tabs, preferences.state.tabs);
+
+      tabs.replace(1, StoryType.bestComments);
+      expect((await loadCubit()).state.tabs, <StoryType>[
+        StoryType.top,
+        StoryType.bestComments,
+        StoryType.ask,
+        StoryType.latest,
+        StoryType.best,
+      ]);
+      preferences.restoreDefaultSettings();
+      expect((await loadCubit()).state.tabs, StoryType.defaultTabs);
+    });
+
+    test('keeps five unique, known tabs from saved names', () async {
+      SharedPreferences.setMockInitialValues(<String, Object>{
+        const TabOrderPreference().key: 'unknown,pool,pool,ask',
+      });
+      final PreferenceCubit preferences = await loadCubit();
+      expect(preferences.state.tabs, <StoryType>[
+        StoryType.pool,
+        StoryType.ask,
+        StoryType.top,
+        StoryType.best,
+        StoryType.latest,
+      ]);
+
+      preferences.update(TabOrderPreference.fromTabs(StoryType.values));
+      expect(preferences.state.tabs, StoryType.defaultTabs);
+    });
+  });
+
   group('translation language', () {
     test('starts off independently of the app language', () async {
       SharedPreferences.setMockInitialValues(<String, Object>{

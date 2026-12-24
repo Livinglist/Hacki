@@ -3,13 +3,10 @@ part of 'tab_cubit.dart';
 class TabState extends Equatable {
   const TabState({required this.tabs});
 
-  TabState.init() : tabs = <StoryType>[];
-
   final List<StoryType> tabs;
 
-  TabState copyWith({List<StoryType>? tabs}) {
-    return TabState(tabs: tabs ?? this.tabs);
-  }
+  Iterable<StoryType> get availableTabs =>
+      StoryType.values.where((StoryType tab) => !tabs.contains(tab));
 
   @override
   List<Object?> get props => <Object?>[tabs];

@@ -15,7 +15,7 @@ import '../mocks/mocks.dart';
 class _MockRemoteConfigCubit extends Mock implements RemoteConfigCubit {}
 
 void main() {
-  group('fetchStoriesStream authors', () {
+  group('Hacker News lists', () {
     late _MockRemoteConfigCubit remoteConfigCubit;
     late MockHackerNewsRepository hackerNewsRepository;
     late HttpClient httpClient;
@@ -23,8 +23,10 @@ void main() {
     late Dio commentsDio;
     late HackerNewsWebRepository repository;
     late String responseHtml;
+    late List<Uri> requests;
 
     setUp(() {
+      requests = <Uri>[];
       remoteConfigCubit = _MockRemoteConfigCubit();
       when(() => remoteConfigCubit.state).thenReturn(RemoteConfigState.init());
       hackerNewsRepository = MockHackerNewsRepository();
@@ -44,6 +46,7 @@ void main() {
           InterceptorsWrapper(
             onRequest:
                 (RequestOptions options, RequestInterceptorHandler handler) {
+                  requests.add(options.uri);
                   handler.resolve(
                     Response<String>(
                       requestOptions: options,
@@ -61,6 +64,91 @@ void main() {
       commentsDio.close(force: true);
       httpClient.close(force: true);
       verifyNever(() => hackerNewsRepository.fetchStory(id: any(named: 'id')));
+    });
+
+    test(
+      'keeps the pool and hiring cursors separate across offline downloads',
+      () async {
+        final String rows = _storyRows(id: 1, authorHtml: _classlessAuthor);
+        responseHtml = _page("$rows${_moreLink('pool?next=321&amp;n=31')}");
+        await repository.fetchStoriesStream(StoryType.pool, page: 1).first;
+        responseHtml = _page(
+          "${rows.replaceFirst('https://example.com/story/1', 'item?id=1')}"
+          "${_moreLink('submitted?id=whoishiring&amp;next=42&amp;n=31')}",
+        );
+        final Story hiring = await repository
+            .fetchStoriesStream(StoryType.whoIsHiring, page: 1)
+            .first;
+        expect(hiring.url, 'https://news.ycombinator.com/item?id=1');
+
+        responseHtml = _page(rows);
+        expect(await repository.fetchStoryIds(StoryType.pool), <int>[1]);
+        await repository.fetchStoriesStream(StoryType.pool, page: 2).first;
+        await repository
+            .fetchStoriesStream(StoryType.whoIsHiring, page: 2)
+            .first;
+        expect(
+          await repository.fetchStoriesStream(StoryType.pool, page: 3).isEmpty,
+          isTrue,
+        );
+        expect(requests.map((Uri uri) => uri.toString()), <String>[
+          'https://news.ycombinator.com/pool',
+          'https://news.ycombinator.com/submitted?id=whoishiring',
+          'https://news.ycombinator.com/pool',
+          'https://news.ycombinator.com/pool?next=321&n=31',
+          'https://news.ycombinator.com/submitted?id=whoishiring&next=42&n=31',
+        ]);
+      },
+    );
+
+    test('preserves the front page date while paging', () async {
+      responseHtml = _page(
+        '${_storyRows(id: 1, authorHtml: _classlessAuthor)}'
+        "${_moreLink('front?day=2026-12-20&amp;p=2')}",
+      );
+      await repository.fetchStoriesStream(StoryType.front, page: 1).first;
+      await repository.fetchStoriesStream(StoryType.front, page: 2).first;
+      expect(requests.last.query, 'day=2026-12-20&p=2');
+    });
+
+    test('reads highlights directly from flat comment rows', () async {
+      responseHtml = _page('''
+<tr class="athing" id="42"><td class="default">
+  <span class="comhead"><a href="user?id=alice">alice</a>
+    <span class="age" title="2026-11-13T17:55:28"></span>
+    <span class="navs"><a href="item?id=11">parent</a></span>
+  </span>
+  <div class="commtext c00">First<p>Second</p></div>
+</td></tr>
+<tr><td><a class="morelink" href="highlights?next=21">More</a></td></tr>
+''');
+      final List<Comment> comments = await repository.fetchListComments(
+        StoryType.highlights,
+        page: 1,
+      );
+      expect(comments.single.id, 42);
+      expect(comments.single.by, 'alice');
+      expect(comments.single.parent, 11);
+      expect(comments.single.text, 'First\n\nSecond');
+      await repository.fetchListComments(StoryType.highlights, page: 2);
+      expect(requests.last.query, 'next=21');
+    });
+
+    test('reads ranked users and only valid color swatches', () async {
+      responseHtml = _page(
+        '<tr class="athing"><td>1.</td><td><a href="user?id=alice">alice</a></td></tr>',
+      );
+      expect(await repository.fetchLeaders(), <String>['alice']);
+      responseHtml = '''
+<table><tr><td bgcolor="#111111"></td></tr>
+<tr id="bigbox"><td><table><tr>
+  <td bgcolor="#ff6600"></td><td bgcolor="red"></td>
+</tr></table></td></tr></table>''';
+      expect(await repository.fetchTopColors(), <String>['#ff6600']);
+      expect(requests.map((Uri uri) => uri.path), <String>[
+        '/leaders',
+        '/topcolors',
+      ]);
     });
 
     for (final bool hasLegacyClass in <bool>[false, true]) {
@@ -429,6 +517,9 @@ String _commentRow({
     <div class="comment"><div class="commtext c00">$text</div></div>
   </td>
 </tr></tbody></table></td></tr>''';
+
+String _moreLink(String href) =>
+    '<tr><td><a class="morelink" href="$href">More</a></td></tr>';
 
 String _storyRows({required int id, required String authorHtml}) =>
     '''

@@ -61,6 +61,25 @@ void main() {
     expect(served, 1);
   });
 
+  test('chronological lists bypass the story cache', () async {
+    final int index = dio.interceptors.indexWhere(
+      (Interceptor interceptor) => interceptor is CacheInterceptor,
+    );
+    dio.interceptors[index] = StoryCacheInterceptor();
+    for (final String path in <String>[
+      'newest',
+      'asknew',
+      'shownew',
+      'noobstories',
+      'noobcomments',
+    ]) {
+      final String url = 'https://news.ycombinator.com/$path';
+      await get(url);
+      await get(url);
+    }
+    expect(served, 10);
+  });
+
   test('a response for a session is never given to anyone else', () async {
     const String url = 'https://news.ycombinator.com/item?id=102&p=1';
 

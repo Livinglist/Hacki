@@ -59,15 +59,11 @@ class StoriesBloc extends Bloc<StoriesEvent, StoriesState> with Loggable {
     on<UpdateMaxOfflineStoriesCount>(onUpdateMaxOfflineStoriesCount);
     on<ClearMaxOfflineStoriesCount>(onClearMaxOfflineStoriesCount);
 
-    _preferenceStatusSubscription ??= _preferenceCubit.stream
-        .map((PreferenceState s) => s.status)
-        .distinct()
-        .listen((Status status) {
-          if (status.isSuccessful) {
-            add(StoriesInitialize(startup: true));
-            _preferenceStatusSubscription?.cancel();
-          }
-        });
+    _preferenceStatusSubscription = _preferenceCubit.stream
+        .startWith(_preferenceCubit.state)
+        .where((PreferenceState s) => s.status.isSuccessful)
+        .take(1)
+        .listen((_) => add(StoriesInitialize(startup: true)));
   }
 
   final PreferenceCubit _preferenceCubit;
@@ -79,8 +75,8 @@ class StoriesBloc extends Bloc<StoriesEvent, StoriesState> with Loggable {
   final HistoryRepository _historyRepository;
   final PreferenceRepository _preferenceRepository;
   DeviceScreenType? deviceScreenType;
-  StreamSubscription<PreferenceState>? _preferenceSubscription;
-  StreamSubscription<Status>? _preferenceStatusSubscription;
+  StreamSubscription<List<PreferenceState>>? _preferenceSubscription;
+  late final StreamSubscription<PreferenceState> _preferenceStatusSubscription;
   final Map<StoryType, StreamSubscription<Story>> _storySubscriptions =
       <StoryType, StreamSubscription<Story>>{};
 
@@ -94,9 +90,11 @@ class StoriesBloc extends Bloc<StoriesEvent, StoriesState> with Loggable {
     logInfo('initializing stories from data source: $dataSource');
     logInfo('is starting up? ${event.startup}');
 
-    for (final StreamSubscription<Story> s in _storySubscriptions.values) {
+    for (final StreamSubscription<Story> s
+        in _storySubscriptions.values.toList()) {
       await s.cancel();
     }
+    _storySubscriptions.clear();
 
     final int? downloadTimestamp = await _getDownloadTimestamp();
 
@@ -118,19 +116,32 @@ class StoriesBloc extends Bloc<StoriesEvent, StoriesState> with Loggable {
       if (status.contains(ConnectivityResult.none)) {
         logInfo('no network connection, entering offline mode.');
         add(StoriesEnterOfflineMode());
+        return;
       }
     }
 
-    for (final StoryType type in _preferenceCubit.state.tabs) {
-      add(LoadStories(type: type));
+    final PreferenceState preferences = _preferenceCubit.state;
+    for (final StoryType type in preferences.tabs) {
+      if (type.isStoryList) add(LoadStories(type: type));
     }
 
     _preferenceSubscription ??= _preferenceCubit.stream
-        .distinct((PreferenceState lhs, PreferenceState rhs) {
-          return lhs.dataSource == rhs.dataSource;
-        })
-        .listen((PreferenceState prefState) {
-          add(StoriesInitialize());
+        .startWith(preferences)
+        .pairwise()
+        .listen((List<PreferenceState> pair) {
+          if (pair.first.dataSource != pair.last.dataSource) {
+            add(StoriesInitialize());
+            return;
+          }
+
+          final Set<StoryType> previous = pair.first.tabs.toSet();
+          final Set<StoryType> current = pair.last.tabs.toSet();
+          for (final StoryType type in previous.difference(current)) {
+            unawaited(_storySubscriptions.remove(type)?.cancel());
+          }
+          for (final StoryType type in current.difference(previous)) {
+            if (type.isStoryList) add(LoadStories(type: type));
+          }
         });
   }
 
@@ -143,82 +154,102 @@ class StoriesBloc extends Bloc<StoriesEvent, StoriesState> with Loggable {
     }
 
     final StoryType type = event.type;
-    if (state.isOfflineReading) {
-      logInfo('($type) loading stories from local cache.');
-      final List<int> ids = await _offlineRepository.getCachedStoryIds(
-        type: type,
-      );
-      emit(
-        state
-            .copyWithStoryIdsUpdated(type: type, to: ids)
-            .copyWithCurrentPageUpdated(type: type, to: 1)
-            .copyWithStatusUpdated(type: type, to: Status.inProgress),
-      );
-      _offlineRepository
-          .getCachedStoriesStream(
-            ids: ids.sublist(0, min(_pageSize, ids.length)),
-          )
-          .listen((Story story) => add(StoryLoaded(story: story, type: type)))
-          .onDone(() => add(StoryLoadingCompleted(type: type)));
-    } else if (event.shouldUseApi ||
-        state.dataSource == HackerNewsDataSource.api) {
-      logInfo('($type) loading stories from API.');
-      final List<int> ids = await _hackerNewsRepository.fetchStoryIds(
-        type: type,
-      );
+    if (!type.isStoryList) return;
+    emit(state.copyWithRefreshed(type: type));
+    await _loadPage(type, 1, emit);
+  }
 
-      if (_preferenceCubit.state.isHideInsteadOfMarkingGrayEnabled) {
-        ids.removeWhere(_hideCubit.isHidden);
+  Future<void> _loadPage(
+    StoryType type,
+    int page,
+    Emitter<StoriesState> emit, {
+    bool fallback = false,
+  }) async {
+    final bool offline = state.isOfflineReading;
+    // Once a web page falls back to the API, the web cursor can no longer
+    // advance. Use the fetched IDs for subsequent pages until refresh.
+    final bool useWeb =
+        !offline &&
+        (type.isWebOnly ||
+            (!fallback &&
+                state.dataSource == HackerNewsDataSource.web &&
+                (state.storyIdsByType[type]?.isEmpty ?? true)));
+    emit(state.copyWithCurrentPageUpdated(type: type, to: page));
+
+    await _storySubscriptions.remove(type)?.cancel();
+    if (!_preferenceCubit.state.tabs.contains(type)) return;
+
+    void onError(Object error) {
+      logError('($type) error loading page $page: $error');
+      final bool retryWithApi =
+          useWeb &&
+          !type.isWebOnly &&
+          (error is RateLimitedException ||
+              error is RateLimitedWithFallbackException ||
+              error is ParsingException);
+      add(
+        StoryLoadingCompleted(
+          type: type,
+          result: retryWithApi
+              ? StoryPageResult.retryWithApi
+              : StoryPageResult.failure,
+        ),
+      );
+    }
+
+    try {
+      final Stream<Story> stories;
+      final bool lastPage;
+      if (useWeb) {
+        lastPage = false;
+        stories = _hackerNewsWebRepository
+            .fetchStoriesStream(type, page: page)
+            .where((Story story) => !_hideCubit.isHidden(story.id));
+      } else {
+        List<int>? ids = state.storyIdsByType[type];
+        if (page == 1 || ids == null || ids.isEmpty) {
+          ids = offline
+              ? await _offlineRepository.getCachedStoryIds(type: type)
+              : await _hackerNewsRepository.fetchStoryIds(type: type);
+          if (!offline &&
+              _preferenceCubit.state.isHideInsteadOfMarkingGrayEnabled) {
+            ids = ids.where((int id) => !_hideCubit.isHidden(id)).toList();
+          }
+          if (!_preferenceCubit.state.tabs.contains(type)) return;
+          emit(state.copyWithStoryIdsUpdated(type: type, to: ids));
+        }
+        final int lower = min(ids.length, _pageSize * (page - 1));
+        final int upper = min(ids.length, lower + _pageSize);
+        lastPage = upper == ids.length;
+        final List<int> pageIds = ids.sublist(lower, upper);
+        stories = offline
+            ? _offlineRepository.getCachedStoriesStream(ids: pageIds)
+            : _hackerNewsRepository.fetchStoriesStream(
+                ids: pageIds,
+                sequential: page == 1,
+              );
       }
 
-      emit(
-        state
-            .copyWithStoryIdsUpdated(type: type, to: ids)
-            .copyWithCurrentPageUpdated(type: type, to: 1)
-            .copyWithStatusUpdated(type: type, to: Status.inProgress),
+      _storySubscriptions[type] = stories.listen(
+        (Story story) => add(StoryLoaded(story: story, type: type)),
+        onError: onError,
+        onDone: () {
+          final bool exhausted =
+              lastPage ||
+              (useWeb && !_hackerNewsWebRepository.hasNextPage(type));
+          add(
+            StoryLoadingCompleted(
+              type: type,
+              result: exhausted
+                  ? StoryPageResult.exhausted
+                  : StoryPageResult.success,
+            ),
+          );
+        },
+        cancelOnError: true,
       );
-
-      await _storySubscriptions[type]?.cancel();
-      _storySubscriptions[type] =
-          _hackerNewsRepository
-              .fetchStoriesStream(
-                ids: ids.sublist(0, min(_pageSize, ids.length)),
-                sequential: true,
-              )
-              .listen(
-                (Story story) => add(StoryLoaded(story: story, type: type)),
-              )
-            ..onDone(() => add(StoryLoadingCompleted(type: type)));
-    } else {
-      logInfo('($type) loading stories from web.');
-      emit(
-        state
-            .copyWithCurrentPageUpdated(type: type, to: 1)
-            .copyWithStatusUpdated(type: type, to: Status.inProgress),
-      );
-
-      await _storySubscriptions[type]?.cancel();
-      _storySubscriptions[type] =
-          _hackerNewsWebRepository
-              .fetchStoriesStream(event.type, page: 1)
-              .handleError((dynamic e) {
-                logError('($type) error loading stories from web $e');
-
-                switch (e.runtimeType) {
-                  case RateLimitedException:
-                  case RateLimitedWithFallbackException:
-                  case ParsingException:
-                    add(event.copyWith(shouldUseApi: true));
-                }
-              })
-              .listen((Story story) {
-                if (_hideCubit.isHidden(story.id)) {
-                  return;
-                } else {
-                  add(StoryLoaded(story: story, type: type));
-                }
-              })
-            ..onDone(() => add(StoryLoadingCompleted(type: type)));
+    } catch (error) {
+      onError(error);
     }
   }
 
@@ -226,15 +257,17 @@ class StoriesBloc extends Bloc<StoriesEvent, StoriesState> with Loggable {
     StoriesRefresh event,
     Emitter<StoriesState> emit,
   ) async {
-    if (state.statusByType[event.type] == Status.inProgress) return;
+    if (!event.type.isStoryList ||
+        state.statusByType[event.type] == Status.inProgress) {
+      return;
+    }
 
     emit(state.copyWithStatusUpdated(type: event.type, to: Status.inProgress));
 
     if (state.isOfflineReading) {
       emit(state.copyWithStatusUpdated(type: event.type, to: Status.success));
     } else {
-      emit(state.copyWithRefreshed(type: event.type));
-      add(LoadStories(type: event.type, isRefreshing: true));
+      add(LoadStories(type: event.type));
     }
   }
 
@@ -244,79 +277,16 @@ class StoriesBloc extends Bloc<StoriesEvent, StoriesState> with Loggable {
   ) async {
     final StoryType type = event.type;
 
-    if (state.statusByType[type] == Status.inProgress) return;
+    if (!type.isStoryList ||
+        state.statusByType[type] == Status.inProgress ||
+        state.exhaustedTypes.contains(type)) {
+      return;
+    }
 
     emit(state.copyWithStatusUpdated(type: type, to: Status.inProgress));
 
-    final int currentPage = state.currentPageByType[type]! + 1;
-
-    emit(state.copyWithCurrentPageUpdated(type: type, to: currentPage));
-
-    if (state.isOfflineReading) {
-      final List<int>? ids = state.storyIdsByType[type];
-      if (ids == null) {
-        logError('ids should not be null.');
-        emit(state.copyWithStatusUpdated(type: type, to: Status.failure));
-        return;
-      }
-      final int length = ids.length;
-      final int lower = min(length, _pageSize * (currentPage - 1));
-      final int upper = min(length, lower + _pageSize);
-      final List<int> idsForCurrentPage = ids.sublist(lower, upper);
-      _offlineRepository
-          .getCachedStoriesStream(ids: idsForCurrentPage)
-          .listen((Story story) => add(StoryLoaded(story: story, type: type)))
-          .onDone(() => add(StoryLoadingCompleted(type: type)));
-    } else if (event.shouldUseApi ||
-        state.dataSource == HackerNewsDataSource.api) {
-      late final int length;
-      List<int>? ids = state.storyIdsByType[type];
-
-      if (ids == null || ids.isEmpty) {
-        ids = await _hackerNewsRepository.fetchStoryIds(type: type);
-        length = ids.length;
-        emit(state.copyWithStoryIdsUpdated(type: type, to: ids));
-      } else {
-        length = ids.length;
-      }
-
-      final int lower = min(length, _pageSize * (currentPage - 1));
-      final int upper = min(length, lower + _pageSize);
-      final List<int> idsForCurrentPage = ids.sublist(lower, upper);
-      _hackerNewsRepository
-          .fetchStoriesStream(ids: idsForCurrentPage)
-          .listen((Story story) => add(StoryLoaded(story: story, type: type)))
-          .onDone(() => add(StoryLoadingCompleted(type: type)));
-    } else {
-      _hackerNewsWebRepository
-          .fetchStoriesStream(type, page: currentPage)
-          .handleError((dynamic e) {
-            logError('error loading more stories $e');
-
-            switch (e.runtimeType) {
-              case RateLimitedException:
-              case RateLimitedWithFallbackException:
-              case ParsingException:
-
-                /// Fall back to use API instead.
-                add(event.copyWith(shouldUseApi: true));
-                emit(
-                  state.copyWithCurrentPageUpdated(
-                    type: type,
-                    to: currentPage - 1,
-                  ),
-                );
-            }
-          })
-          .listen((Story story) {
-            if (_hideCubit.isHidden(story.id)) {
-              return;
-            } else {
-              add(StoryLoaded(story: story, type: type));
-            }
-          })
-          .onDone(() => add(StoryLoadingCompleted(type: type)));
-    }
+    final int page = (state.currentPageByType[type] ?? 0) + 1;
+    await _loadPage(type, page, emit, fallback: event.shouldUseApi);
   }
 
   Future<void> onStoryLoaded(
@@ -324,8 +294,35 @@ class StoriesBloc extends Bloc<StoriesEvent, StoriesState> with Loggable {
     Emitter<StoriesState> emit,
   ) async {
     if (event is StoryLoadingCompleted) {
-      logInfo('loading of ${event.type} stories completed.');
-      emit(state.copyWithStatusUpdated(type: event.type, to: Status.success));
+      final StoryType type = event.type;
+      switch (event.result) {
+        case StoryPageResult.failure:
+        case StoryPageResult.retryWithApi:
+          final bool retry = event.result == StoryPageResult.retryWithApi;
+          final int previousPage = (state.currentPageByType[type] ?? 1) - 1;
+          emit(
+            state
+                .copyWithCurrentPageUpdated(type: type, to: previousPage)
+                .copyWithStatusUpdated(
+                  type: type,
+                  to: retry ? Status.idle : Status.failure,
+                ),
+          );
+          if (retry) add(StoriesLoadMore(type: type, shouldUseApi: true));
+        case StoryPageResult.success:
+        case StoryPageResult.exhausted:
+          emit(
+            state.copyWith(
+              statusByType: <StoryType, Status>{
+                ...state.statusByType,
+                type: Status.success,
+              },
+              exhaustedTypes: event.result == StoryPageResult.exhausted
+                  ? <StoryType>{...state.exhaustedTypes, type}
+                  : null,
+            ),
+          );
+      }
       return;
     }
 
@@ -362,49 +359,49 @@ class StoriesBloc extends Bloc<StoriesEvent, StoriesState> with Loggable {
   ) async {
     emit(state.copyWith(downloadStatus: StoriesDownloadStatus.downloading));
 
-    await _offlineRepository.deleteAllStoryIds();
-    await _offlineRepository.deleteAllStories();
-    await _offlineRepository.deleteAllComments();
-    await _offlineRepository.deleteAllWebPages();
+    try {
+      final Map<StoryType, List<int>> idsByType = <StoryType, List<int>>{};
+      for (final StoryType type in _preferenceCubit.state.tabs) {
+        if (!type.isStoryList) continue;
+        idsByType[type] = type.isWebOnly
+            ? await _hackerNewsWebRepository.fetchStoryIds(type)
+            : await _hackerNewsRepository.fetchStoryIds(type: type);
+        if (state.downloadStatus == StoriesDownloadStatus.canceled) return;
+      }
 
-    List<int> prioritizedIds = <int>[];
+      // Give stories with discussions priority over the newest submissions.
+      final Set<int> prioritizedIds = <int>{
+        for (final MapEntry<StoryType, List<int>> entry in idsByType.entries)
+          if (entry.key != StoryType.latest) ...entry.value,
+      };
+      final Set<int> latestIds = <int>{...?idsByType[StoryType.latest]};
+      if (prioritizedIds.isEmpty) {
+        prioritizedIds.addAll(latestIds);
+        latestIds.clear();
+      }
+      if (prioritizedIds.isEmpty) {
+        emit(state.copyWith(downloadStatus: StoriesDownloadStatus.failure));
+        return;
+      }
 
-    /// Prioritizing all types of stories except StoryType.latest since
-    /// new stories tend to have less or no comment at all.
-    final List<StoryType> prioritizedTypes = <StoryType>[
-      StoryType.top,
-      StoryType.best,
-      StoryType.ask,
-      StoryType.show,
-    ];
+      await _offlineRepository.deleteAllStoryIds();
+      await _offlineRepository.deleteAllStories();
+      await _offlineRepository.deleteAllComments();
+      await _offlineRepository.deleteAllWebPages();
+      for (final MapEntry<StoryType, List<int>> entry in idsByType.entries) {
+        await _offlineRepository.cacheStoryIds(
+          type: entry.key,
+          ids: entry.value,
+        );
+      }
 
-    for (final StoryType type in prioritizedTypes) {
-      final List<int> ids = await _hackerNewsRepository.fetchStoryIds(
-        type: type,
-      );
-      await _offlineRepository.cacheStoryIds(type: type, ids: ids);
-      prioritizedIds.addAll(ids);
-    }
-
-    prioritizedIds = prioritizedIds.toSet().toList();
-    prioritizedIds = prioritizedIds.sublist(
-      0,
-      min(
+      final int count = min(
         state.maxOfflineStoriesCount?.count ?? prioritizedIds.length,
         prioritizedIds.length,
-      ),
-    );
-
-    emit(
-      state.copyWith(
-        storiesDownloaded: 0,
-        storiesToBeDownloaded: prioritizedIds.length,
-      ),
-    );
-
-    try {
+      );
+      emit(state.copyWith(storiesDownloaded: 0, storiesToBeDownloaded: count));
       await fetchAndCacheStories(
-        prioritizedIds,
+        prioritizedIds.take(count),
         includingWebPage: event.includingWebPage,
         isPrioritized: true,
       );
@@ -413,19 +410,13 @@ class StoriesBloc extends Bloc<StoriesEvent, StoriesState> with Loggable {
       emit(state.copyWith(downloadTimestamp: timestamp));
       await _saveDownloadTimestamp(timestamp);
 
-      final Set<int> latestIds = <int>{};
-      final List<int> ids = await _hackerNewsRepository.fetchStoryIds(
-        type: StoryType.latest,
-      );
-      await _offlineRepository.cacheStoryIds(type: StoryType.latest, ids: ids);
-      latestIds.addAll(ids);
-
       await fetchAndCacheStories(
         latestIds,
         includingWebPage: event.includingWebPage,
         isPrioritized: false,
       );
-    } catch (_) {
+    } catch (error) {
+      logError('Error downloading stories: $error');
       emit(state.copyWith(downloadStatus: StoriesDownloadStatus.failure));
     }
   }
@@ -641,6 +632,7 @@ class StoriesBloc extends Bloc<StoriesEvent, StoriesState> with Loggable {
   @override
   Future<void> close() async {
     await _preferenceSubscription?.cancel();
+    await _preferenceStatusSubscription.cancel();
     for (final StreamSubscription<Story> s in _storySubscriptions.values) {
       await s.cancel();
     }

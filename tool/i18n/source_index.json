@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "revision": "b47fbc43dbfccd702b6894ce9ab2f5dd2b55db59",
+  "revision": "09d48871756cfdc62f8f0899453ab4586b3eac0d",
   "files": {
     "lib/config/constants.dart": [
       "Added to Pins.",
@@ -264,9 +264,23 @@
       "tapping"
     ],
     "lib/models/story_type.dart": [
+      "ACTIVE",
       "ASK",
       "BEST",
+      "BEST COMMENTS",
+      "CLASSIC",
+      "COLORS",
+      "FRONT",
+      "HIGHLIGHTS",
+      "HIRING",
+      "LAUNCHES",
+      "LEADERS",
       "NEW",
+      "NEW ASK",
+      "NEW SHOW",
+      "NOOB COMMENTS",
+      "NOOB STORIES",
+      "POOL",
       "SHOW",
       "TOP"
     ],
@@ -306,6 +320,11 @@
       "Welcome to Hacki!",
       "Yes",
       "{count, plural, one{{count} Pin} other{{count} Pins}}"
+    ],
+    "lib/screens/home/widgets/hn_list_view.dart": [
+      "Load Page {page}",
+      "Nothing found...",
+      "Retry"
     ],
     "lib/screens/home/widgets/pinned_stories.dart": [
       "Unpin"
@@ -665,7 +684,8 @@
       "Trailing slide action"
     ],
     "lib/screens/settings/widgets/tab_bar_settings.dart": [
-      "Default tab bar"
+      "Default tab bar",
+      "Hold and drag a tab below to replace one above."
     ],
     "lib/screens/settings/widgets/text_scale_factor_settings.dart": [
       "Text scale factor: {label}",
@@ -764,7 +784,8 @@
       "Load Page {page}",
       "More",
       "Pin",
-      "Read story marking is disabled."
+      "Read story marking is disabled.",
+      "Retry"
     ],
     "lib/screens/widgets/tips/item_screen_tips.dart": [
       "Dismiss",

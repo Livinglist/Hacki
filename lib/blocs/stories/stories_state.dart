@@ -18,6 +18,7 @@ class StoriesState extends Equatable {
     required this.storyIdsByType,
     required this.statusByType,
     required this.currentPageByType,
+    required this.exhaustedTypes,
     required this.readStoriesIds,
     required this.isOfflineReading,
     required this.downloadStatus,
@@ -29,34 +30,11 @@ class StoriesState extends Equatable {
   });
 
   const StoriesState.init({
-    this.storiesByType = const <StoryType, List<Story>>{
-      StoryType.top: <Story>[],
-      StoryType.best: <Story>[],
-      StoryType.latest: <Story>[],
-      StoryType.ask: <Story>[],
-      StoryType.show: <Story>[],
-    },
-    this.storyIdsByType = const <StoryType, List<int>>{
-      StoryType.top: <int>[],
-      StoryType.best: <int>[],
-      StoryType.latest: <int>[],
-      StoryType.ask: <int>[],
-      StoryType.show: <int>[],
-    },
-    this.statusByType = const <StoryType, Status>{
-      StoryType.top: Status.idle,
-      StoryType.best: Status.idle,
-      StoryType.latest: Status.idle,
-      StoryType.ask: Status.idle,
-      StoryType.show: Status.idle,
-    },
-    this.currentPageByType = const <StoryType, int>{
-      StoryType.top: 0,
-      StoryType.best: 0,
-      StoryType.latest: 0,
-      StoryType.ask: 0,
-      StoryType.show: 0,
-    },
+    this.storiesByType = const <StoryType, List<Story>>{},
+    this.storyIdsByType = const <StoryType, List<int>>{},
+    this.statusByType = const <StoryType, Status>{},
+    this.currentPageByType = const <StoryType, int>{},
+    this.exhaustedTypes = const <StoryType>{},
   }) : isOfflineReading = false,
        downloadStatus = StoriesDownloadStatus.idle,
        readStoriesIds = const <int>{},
@@ -70,6 +48,7 @@ class StoriesState extends Equatable {
   final Map<StoryType, List<int>> storyIdsByType;
   final Map<StoryType, Status> statusByType;
   final Map<StoryType, int> currentPageByType;
+  final Set<StoryType> exhaustedTypes;
   final Set<int> readStoriesIds;
   final StoriesDownloadStatus downloadStatus;
   final bool isOfflineReading;
@@ -84,6 +63,7 @@ class StoriesState extends Equatable {
     Map<StoryType, List<int>>? storyIdsByType,
     Map<StoryType, Status>? statusByType,
     Map<StoryType, int>? currentPageByType,
+    Set<StoryType>? exhaustedTypes,
     Set<int>? readStoriesIds,
     StoriesDownloadStatus? downloadStatus,
     bool? isOfflineReading,
@@ -98,6 +78,7 @@ class StoriesState extends Equatable {
       storyIdsByType: storyIdsByType ?? this.storyIdsByType,
       statusByType: statusByType ?? this.statusByType,
       currentPageByType: currentPageByType ?? this.currentPageByType,
+      exhaustedTypes: exhaustedTypes ?? this.exhaustedTypes,
       readStoriesIds: readStoriesIds ?? this.readStoriesIds,
       isOfflineReading: isOfflineReading ?? this.isOfflineReading,
       downloadStatus: downloadStatus ?? this.downloadStatus,
@@ -117,6 +98,7 @@ class StoriesState extends Equatable {
       storyIdsByType: storyIdsByType,
       statusByType: statusByType,
       currentPageByType: currentPageByType,
+      exhaustedTypes: exhaustedTypes,
       readStoriesIds: readStoriesIds,
       isOfflineReading: isOfflineReading,
       downloadStatus: downloadStatus,
@@ -136,7 +118,7 @@ class StoriesState extends Equatable {
     final Map<StoryType, List<Story>> newMap = Map<StoryType, List<Story>>.from(
       storiesByType,
     );
-    newMap[type] = List<Story>.from(newMap[type]!)..add(story);
+    newMap[type] = <Story>[...?newMap[type], story];
     return copyWith(
       storiesByType: newMap,
       readStoriesIds: <int>{...readStoriesIds, if (hasRead) story.id},
@@ -196,6 +178,7 @@ class StoriesState extends Equatable {
       storyIdsByType: newStoryIdsMap,
       statusByType: newStatusMap,
       currentPageByType: newCurrentPageMap,
+      exhaustedTypes: <StoryType>{...exhaustedTypes}..remove(type),
     );
   }
 
@@ -205,6 +188,7 @@ class StoriesState extends Equatable {
     storyIdsByType,
     statusByType,
     currentPageByType,
+    exhaustedTypes,
     readStoriesIds,
     isOfflineReading,
     downloadStatus,

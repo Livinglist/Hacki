@@ -43,7 +43,7 @@ class _HomeScreenState extends State<HomeScreen>
   late final StreamSubscription<StoriesDownloadStatus>
   downloadStreamSubscription;
 
-  static final int tabLength = StoryType.values.length + 1;
+  static final int tabLength = StoryType.defaultTabs.length + 1;
 
   @override
   void initState() {
@@ -138,6 +138,25 @@ class _HomeScreenState extends State<HomeScreen>
       builder: (BuildContext context, PreferenceState preferenceState) {
         final PinState pinState = context.watch<PinCubit>().state;
         final bool hasPins = pinState.pinnedItems.isNotEmpty;
+        final Widget header = AnimatedSize(
+          duration: AppDurations.ms300,
+          child: hasPins
+              ? ListTile(
+                  leading: const Icon(Icons.push_pin),
+                  title: Text(
+                    '{count, plural, one{{count} '
+                            'Pin} other{{count} Pins}}'
+                        .i18nWith(<String, Object>{
+                          'count': pinState.pinnedItems.length,
+                        }),
+                  ),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () {
+                    context.go(Paths.pins.landing);
+                  },
+                )
+              : const SizedBox.shrink(),
+        );
         return DefaultTabController(
           length: tabLength,
           child: Scaffold(
@@ -167,30 +186,19 @@ class _HomeScreenState extends State<HomeScreen>
                   controller: tabController,
                   children: <Widget>[
                     for (final StoryType type in state.tabs)
-                      StoriesListView(
-                        key: ValueKey<StoryType>(type),
-                        storyType: type,
-                        header: AnimatedSize(
-                          duration: AppDurations.ms300,
-                          child: hasPins
-                              ? ListTile(
-                                  leading: const Icon(Icons.push_pin),
-                                  title: Text(
-                                    '{count, plural, one{{count} '
-                                            'Pin} other{{count} Pins}}'
-                                        .i18nWith(<String, Object>{
-                                          'count': pinState.pinnedItems.length,
-                                        }),
-                                  ),
-                                  trailing: const Icon(Icons.chevron_right),
-                                  onTap: () {
-                                    context.go(Paths.pins.landing);
-                                  },
-                                )
-                              : const SizedBox.shrink(),
+                      if (!type.isStoryList)
+                        HnListView(
+                          key: ValueKey<StoryType>(type),
+                          type: type,
+                          header: header,
+                        )
+                      else
+                        StoriesListView(
+                          key: ValueKey<StoryType>(type),
+                          storyType: type,
+                          header: header,
+                          onStoryTapped: context.onStoryTapped,
                         ),
-                        onStoryTapped: context.onStoryTapped,
-                      ),
                     const ProfileScreen(),
                   ],
                 );

@@ -18,11 +18,9 @@ class CustomTabBar extends StatefulWidget {
 }
 
 class _CustomTabBarState extends State<CustomTabBar> {
-  late List<StoryType> tabs = context.read<TabCubit>().state.tabs;
-
   int currentIndex = 0;
 
-  static const int _profileTabIndex = 5;
+  static final int _profileTabIndex = StoryType.defaultTabs.length;
 
   @override
   void initState() {

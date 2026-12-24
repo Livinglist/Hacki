@@ -13,6 +13,7 @@ translationCatalogs = <String, Map<String, String>>{
     '- 30 days': '− 30 Tage',
     '- day': '− Tag',
     '- week': '− Woche',
+    'ACTIVE': 'AKTIV',
     'API': 'API',
     'ASK': 'FRAGEN',
     'Abort downloading?': 'Download abbrechen?',
@@ -32,10 +33,13 @@ translationCatalogs = <String, Map<String, String>>{
     'Ancestors:': 'Übergeordnete Kommentare:',
     'At level {level}.': 'Auf Ebene {level}.',
     'BEST': 'BESTE',
+    'BEST COMMENTS': 'TOP-KOMMENTARE',
     'Back and Forward Buttons': 'Zurück- und Vorwärtstasten',
     'Back to previous position': 'Zur vorherigen Position zurück',
     'Block': 'Sperren',
     'Block this user?': 'Diesen Nutzer sperren?',
+    'CLASSIC': 'KLASSISCH',
+    'COLORS': 'FARBEN',
     'Cache cleared!': 'Cache geleert!',
     'Cancel': 'Abbrechen',
     'Cat curled up asleep on a black backpack':
@@ -133,6 +137,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Expand Tile for Longer Text': 'Kachel für längeren Text erweitern',
     'Export Favorites': 'Favoriten exportieren',
     'Eye Candy': 'Animationen',
+    'FRONT': 'TAGESBESTE',
     'Failed to log in {face}, this could happen if your '
             'account requires a CAPTCHA, please try logging in inside '
             'a browser to see if this is the case, if so, you may try '
@@ -166,6 +171,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Go to root': 'Zum ursprünglichen Beitrag',
     'Go to settings': 'Zu den Einstellungen',
     'Gray Out Read Stories': 'Gelesene Artikel ausgrauen',
+    'HIGHLIGHTS': 'HIGHLIGHTS',
+    'HIRING': 'JOBS',
     'HTTP proxy for every connection Hacki makes, web views '
             "included. There is no fallback: if the proxy can't be "
             'reached, nothing loads. Links opened in a browser use the '
@@ -199,6 +206,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Hide translation': 'Übersetzung ausblenden',
     'Highlight New Comments': 'Neue Kommentare hervorheben',
     'History': 'Verlauf',
+    'Hold and drag a tab below to replace one above.':
+        'Halte einen Tab unten gedrückt und ziehe ihn auf einen '
+        'Tab oben, um ihn zu ersetzen.',
     'Host': 'Host',
     'How many stories do you want to download?':
         'Wie viele Artikel möchtest du herunterladen?',
@@ -217,6 +227,8 @@ translationCatalogs = <String, Map<String, String>>{
     'It will take longer time.': 'Dies dauert länger.',
     'Item Actions': 'Beitragsaktionen',
     'Item Menu Actions': 'Aktionen im Beitragsmenü',
+    'LAUNCHES': 'STARTS',
+    'LEADERS': 'BESTENLISTE',
     'LGTM': 'Sieht gut aus',
     'Language': 'Sprache',
     'Large': 'Groß',
@@ -267,6 +279,10 @@ translationCatalogs = <String, Map<String, String>>{
     'More': 'Mehr',
     'Music I listen to': 'Musik, die ich höre',
     'NEW': 'NEU',
+    'NEW ASK': 'NEUE FRAGEN',
+    'NEW SHOW': 'NEUE SHOWS',
+    'NOOB COMMENTS': 'NEULINGSKOMMENTARE',
+    'NOOB STORIES': 'NEULINGSBEITRÄGE',
     'Natural': 'Natürlich',
     'New replies to your comments or stories will show up here.':
         'Neue Antworten auf deine Kommentare oder Artikel werden '
@@ -299,6 +315,7 @@ translationCatalogs = <String, Map<String, String>>{
             'menu':
         'Hacker News-Links über das Teilen-Menü des Systems in '
         'Hacki öffnen',
+    'POOL': 'POOL',
     'Password': 'Passwort',
     'Pause video': 'Video pausieren',
     'Persist Collapse State': 'Einklappzustand dauerhaft speichern',
@@ -840,6 +857,7 @@ translationCatalogs = <String, Map<String, String>>{
     '- 30 days': '- 30 days',
     '- day': '- day',
     '- week': '- week',
+    'ACTIVE': 'ACTIVE',
     'API': 'API',
     'ASK': 'ASK',
     'Abort downloading?': 'Abort downloading?',
@@ -859,10 +877,13 @@ translationCatalogs = <String, Map<String, String>>{
     'Ancestors:': 'Ancestors:',
     'At level {level}.': 'At level {level}.',
     'BEST': 'BEST',
+    'BEST COMMENTS': 'BEST COMMENTS',
     'Back and Forward Buttons': 'Back and Forward Buttons',
     'Back to previous position': 'Back to previous position',
     'Block': 'Block',
     'Block this user?': 'Block this user?',
+    'CLASSIC': 'CLASSIC',
+    'COLORS': 'COLORS',
     'Cache cleared!': 'Cache cleared!',
     'Cancel': 'Cancel',
     'Cat curled up asleep on a black backpack':
@@ -956,6 +977,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Expand Tile for Longer Text': 'Expand Tile for Longer Text',
     'Export Favorites': 'Export Favorites',
     'Eye Candy': 'Eye Candy',
+    'FRONT': 'FRONT',
     'Failed to log in {face}, this could happen if your '
             'account requires a CAPTCHA, please try logging in inside '
             'a browser to see if this is the case, if so, you may try '
@@ -989,6 +1011,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Go to root': 'Go to root',
     'Go to settings': 'Go to settings',
     'Gray Out Read Stories': 'Gray Out Read Stories',
+    'HIGHLIGHTS': 'HIGHLIGHTS',
+    'HIRING': 'HIRING',
     'HTTP proxy for every connection Hacki makes, web views '
             "included. There is no fallback: if the proxy can't be "
             'reached, nothing loads. Links opened in a browser use the '
@@ -1022,6 +1046,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Hide translation': 'Hide translation',
     'Highlight New Comments': 'Highlight New Comments',
     'History': 'History',
+    'Hold and drag a tab below to replace one above.':
+        'Hold and drag a tab below to replace one above.',
     'Host': 'Host',
     'How many stories do you want to download?':
         'How many stories do you want to download?',
@@ -1039,6 +1065,8 @@ translationCatalogs = <String, Map<String, String>>{
     'It will take longer time.': 'It will take longer time.',
     'Item Actions': 'Item Actions',
     'Item Menu Actions': 'Item Menu Actions',
+    'LAUNCHES': 'LAUNCHES',
+    'LEADERS': 'LEADERS',
     'LGTM': 'LGTM',
     'Language': 'Language',
     'Large': 'Large',
@@ -1085,6 +1113,10 @@ translationCatalogs = <String, Map<String, String>>{
     'More': 'More',
     'Music I listen to': 'Music I listen to',
     'NEW': 'NEW',
+    'NEW ASK': 'NEW ASK',
+    'NEW SHOW': 'NEW SHOW',
+    'NOOB COMMENTS': 'NOOB COMMENTS',
+    'NOOB STORIES': 'NOOB STORIES',
     'Natural': 'Natural',
     'New replies to your comments or stories will show up here.':
         'New replies to your comments or stories will show up here.',
@@ -1114,6 +1146,7 @@ translationCatalogs = <String, Map<String, String>>{
             'menu':
         'Open any Hacker News links in Hacki via the system share '
         'menu',
+    'POOL': 'POOL',
     'Password': 'Password',
     'Pause video': 'Pause video',
     'Persist Collapse State': 'Persist Collapse State',
@@ -1613,6 +1646,7 @@ translationCatalogs = <String, Map<String, String>>{
     '- 30 days': '− 30 días',
     '- day': '− día',
     '- week': '− semana',
+    'ACTIVE': 'ACTIVOS',
     'API': 'API',
     'ASK': 'PREGUNTAS',
     'Abort downloading?': '¿Cancelar la descarga?',
@@ -1632,10 +1666,13 @@ translationCatalogs = <String, Map<String, String>>{
     'Ancestors:': 'Comentarios superiores:',
     'At level {level}.': 'En el nivel {level}.',
     'BEST': 'MEJORES',
+    'BEST COMMENTS': 'MEJORES COMENTARIOS',
     'Back and Forward Buttons': 'Botones de atrás y adelante',
     'Back to previous position': 'Volver a la posición anterior',
     'Block': 'Bloquear',
     'Block this user?': '¿Bloquear a este usuario?',
+    'CLASSIC': 'CLÁSICO',
+    'COLORS': 'COLORES',
     'Cache cleared!': '¡Caché borrada!',
     'Cancel': 'Cancelar',
     'Cat curled up asleep on a black backpack':
@@ -1731,6 +1768,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Expand Tile for Longer Text': 'Ampliar historias para textos largos',
     'Export Favorites': 'Exportar favoritos',
     'Eye Candy': 'Efectos visuales',
+    'FRONT': 'PORTADA',
     'Failed to log in {face}, this could happen if your '
             'account requires a CAPTCHA, please try logging in inside '
             'a browser to see if this is the case, if so, you may try '
@@ -1763,6 +1801,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Go to root': 'Ir a la raíz',
     'Go to settings': 'Ir a ajustes',
     'Gray Out Read Stories': 'Atenuar historias leídas',
+    'HIGHLIGHTS': 'DESTACADOS',
+    'HIRING': 'EMPLEO',
     'HTTP proxy for every connection Hacki makes, web views '
             "included. There is no fallback: if the proxy can't be "
             'reached, nothing loads. Links opened in a browser use the '
@@ -1796,6 +1836,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Hide translation': 'Ocultar traducción',
     'Highlight New Comments': 'Resaltar comentarios nuevos',
     'History': 'Historial',
+    'Hold and drag a tab below to replace one above.':
+        'Mantén pulsada una pestaña de abajo y arrástrala sobre '
+        'una de arriba para sustituirla.',
     'Host': 'Servidor',
     'How many stories do you want to download?':
         '¿Cuántas historias quieres descargar?',
@@ -1813,6 +1856,8 @@ translationCatalogs = <String, Map<String, String>>{
     'It will take longer time.': 'Esto llevará más tiempo.',
     'Item Actions': 'Acciones de elementos',
     'Item Menu Actions': 'Acciones del menú de elementos',
+    'LAUNCHES': 'LANZAMIENTOS',
+    'LEADERS': 'LÍDERES',
     'LGTM': 'Entendido',
     'Language': 'Idioma',
     'Large': 'Grande',
@@ -1862,6 +1907,10 @@ translationCatalogs = <String, Map<String, String>>{
     'More': 'Más',
     'Music I listen to': 'Música que escucho',
     'NEW': 'NUEVAS',
+    'NEW ASK': 'PREGUNTAS NUEVAS',
+    'NEW SHOW': 'SHOW NUEVOS',
+    'NOOB COMMENTS': 'COMENTARIOS NOVATOS',
+    'NOOB STORIES': 'POSTS NOVATOS',
     'Natural': 'Natural',
     'New replies to your comments or stories will show up here.':
         'Aquí aparecerán las nuevas respuestas a tus comentarios o '
@@ -1892,6 +1941,7 @@ translationCatalogs = <String, Map<String, String>>{
             'menu':
         'Abre cualquier enlace de Hacker News en Hacki desde el '
         'menú de compartir del sistema',
+    'POOL': 'REPESCA',
     'Password': 'Contraseña',
     'Pause video': 'Pausar video',
     'Persist Collapse State': 'Guardar estado de contracción',
@@ -2418,6 +2468,7 @@ translationCatalogs = <String, Map<String, String>>{
     '- 30 days': '− 30 jours',
     '- day': '− jour',
     '- week': '− semaine',
+    'ACTIVE': 'ACTIFS',
     'API': 'API',
     'ASK': 'QUESTIONS',
     'Abort downloading?': 'Annuler le téléchargement ?',
@@ -2437,10 +2488,13 @@ translationCatalogs = <String, Map<String, String>>{
     'Ancestors:': 'Commentaires parents :',
     'At level {level}.': 'Au niveau {level}.',
     'BEST': 'MEILLEURES',
+    'BEST COMMENTS': 'TOP COMMENTAIRES',
     'Back and Forward Buttons': 'Boutons précédent et suivant',
     'Back to previous position': 'Revenir à la position précédente',
     'Block': 'Bloquer',
     'Block this user?': 'Bloquer cet utilisateur ?',
+    'CLASSIC': 'CLASSIQUE',
+    'COLORS': 'COULEURS',
     'Cache cleared!': 'Cache vidé !',
     'Cancel': 'Annuler',
     'Cat curled up asleep on a black backpack':
@@ -2538,6 +2592,7 @@ translationCatalogs = <String, Map<String, String>>{
         'Agrandir les publications pour les textes longs',
     'Export Favorites': 'Exporter les favoris',
     'Eye Candy': 'Effets visuels',
+    'FRONT': 'UNE',
     'Failed to log in {face}, this could happen if your '
             'account requires a CAPTCHA, please try logging in inside '
             'a browser to see if this is the case, if so, you may try '
@@ -2570,6 +2625,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Go to root': 'Aller à la racine',
     'Go to settings': 'Aller aux paramètres',
     'Gray Out Read Stories': 'Griser les publications lues',
+    'HIGHLIGHTS': 'SÉLECTION',
+    'HIRING': 'EMPLOIS',
     'HTTP proxy for every connection Hacki makes, web views '
             "included. There is no fallback: if the proxy can't be "
             'reached, nothing loads. Links opened in a browser use the '
@@ -2603,6 +2660,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Hide translation': 'Masquer la traduction',
     'Highlight New Comments': 'Surligner les nouveaux commentaires',
     'History': 'Historique',
+    'Hold and drag a tab below to replace one above.':
+        'Maintenez un onglet du bas et faites-le glisser sur un '
+        'onglet du haut pour le remplacer.',
     'Host': 'Hôte',
     'How many stories do you want to download?':
         'Combien de publications voulez-vous télécharger ?',
@@ -2622,6 +2682,8 @@ translationCatalogs = <String, Map<String, String>>{
     'It will take longer time.': 'Cela prendra plus de temps.',
     'Item Actions': 'Actions des éléments',
     'Item Menu Actions': 'Actions du menu des éléments',
+    'LAUNCHES': 'LANCEMENTS',
+    'LEADERS': 'CLASSEMENT',
     'LGTM': 'Compris',
     'Language': 'Langue',
     'Large': 'Grand',
@@ -2673,6 +2735,10 @@ translationCatalogs = <String, Map<String, String>>{
     'More': 'Plus',
     'Music I listen to': 'La musique que j’écoute',
     'NEW': 'NOUVELLES',
+    'NEW ASK': 'QUESTIONS RÉCENTES',
+    'NEW SHOW': 'SHOW RÉCENTS',
+    'NOOB COMMENTS': 'COMMENTAIRES DÉBUTANTS',
+    'NOOB STORIES': 'POSTS DÉBUTANTS',
     'Natural': 'Naturel',
     'New replies to your comments or stories will show up here.':
         'Les nouvelles réponses à vos commentaires ou publications '
@@ -2705,6 +2771,7 @@ translationCatalogs = <String, Map<String, String>>{
             'menu':
         'Ouvrez les liens Hacker News dans Hacki depuis le menu de '
         'partage du système',
+    'POOL': 'REPÊCHAGE',
     'Password': 'Mot de passe',
     'Pause video': 'Mettre la vidéo en pause',
     'Persist Collapse State': 'Mémoriser les commentaires repliés',
@@ -3246,6 +3313,7 @@ translationCatalogs = <String, Map<String, String>>{
     '- 30 days': '− 30 दिन',
     '- day': '− दिन',
     '- week': '− सप्ताह',
+    'ACTIVE': 'सक्रिय',
     'API': 'API',
     'ASK': 'सवाल',
     'Abort downloading?': 'डाउनलोड रोकें?',
@@ -3265,10 +3333,13 @@ translationCatalogs = <String, Map<String, String>>{
     'Ancestors:': 'पिछली टिप्पणियाँ:',
     'At level {level}.': 'स्तर {level} पर।',
     'BEST': 'सर्वश्रेष्ठ',
+    'BEST COMMENTS': 'शीर्ष टिप्पणियाँ',
     'Back and Forward Buttons': 'पीछे और आगे के बटन',
     'Back to previous position': 'पिछली जगह पर जाएँ',
     'Block': 'ब्लॉक करें',
     'Block this user?': 'इस उपयोगकर्ता को ब्लॉक करें?',
+    'CLASSIC': 'क्लासिक',
+    'COLORS': 'रंग',
     'Cache cleared!': 'कैश साफ़ हो गया!',
     'Cancel': 'रद्द करें',
     'Cat curled up asleep on a black backpack':
@@ -3361,6 +3432,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Expand Tile for Longer Text': 'लंबे टेक्स्ट के लिए टाइल बढ़ाएँ',
     'Export Favorites': 'पसंदीदा निर्यात करें',
     'Eye Candy': 'एनिमेशन',
+    'FRONT': 'मुखपृष्ठ',
     'Failed to log in {face}, this could happen if your '
             'account requires a CAPTCHA, please try logging in inside '
             'a browser to see if this is the case, if so, you may try '
@@ -3393,6 +3465,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Go to root': 'मूल पोस्ट पर जाएँ',
     'Go to settings': 'सेटिंग्स खोलें',
     'Gray Out Read Stories': 'पढ़े गए लेख धूसर दिखाएँ',
+    'HIGHLIGHTS': 'खास टिप्पणियाँ',
+    'HIRING': 'नौकरियाँ',
     'HTTP proxy for every connection Hacki makes, web views '
             "included. There is no fallback: if the proxy can't be "
             'reached, nothing loads. Links opened in a browser use the '
@@ -3425,6 +3499,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Hide translation': 'अनुवाद छिपाएँ',
     'Highlight New Comments': 'नई टिप्पणियाँ हाइलाइट करें',
     'History': 'इतिहास',
+    'Hold and drag a tab below to replace one above.':
+        'नीचे के किसी टैब को दबाकर रखें और ऊपर के किसी टैब को '
+        'बदलने के लिए उस पर खींचें।',
     'Host': 'होस्ट',
     'How many stories do you want to download?':
         'आप कितने लेख डाउनलोड करना चाहते हैं?',
@@ -3442,6 +3519,8 @@ translationCatalogs = <String, Map<String, String>>{
     'It will take longer time.': 'इसमें अधिक समय लगेगा।',
     'Item Actions': 'पोस्ट की कार्रवाइयाँ',
     'Item Menu Actions': 'पोस्ट मेन्यू की कार्रवाइयाँ',
+    'LAUNCHES': 'लॉन्च',
+    'LEADERS': 'शीर्ष सदस्य',
     'LGTM': 'अच्छा लगा',
     'Language': 'भाषा',
     'Large': 'बड़ा',
@@ -3489,6 +3568,10 @@ translationCatalogs = <String, Map<String, String>>{
     'More': 'और',
     'Music I listen to': 'मेरा पसंदीदा संगीत',
     'NEW': 'नया',
+    'NEW ASK': 'नए सवाल',
+    'NEW SHOW': 'नए शो',
+    'NOOB COMMENTS': 'नवागंतुकों की टिप्पणियाँ',
+    'NOOB STORIES': 'नवागंतुकों की पोस्ट',
     'Natural': 'स्वाभाविक',
     'New replies to your comments or stories will show up here.':
         'आपके लेखों या टिप्पणियों के नए जवाब यहाँ दिखेंगे।',
@@ -3520,6 +3603,7 @@ translationCatalogs = <String, Map<String, String>>{
             'menu':
         'सिस्टम के साझा करें मेन्यू से Hacker News के लिंक Hacki '
         'में खोलें',
+    'POOL': 'दूसरा मौका',
     'Password': 'पासवर्ड',
     'Pause video': 'वीडियो रोकें',
     'Persist Collapse State': 'समेटी गई स्थिति सहेजें',
@@ -4030,6 +4114,7 @@ translationCatalogs = <String, Map<String, String>>{
     '- 30 days': '− 30 日',
     '- day': '− 1 日',
     '- week': '− 1 週間',
+    'ACTIVE': '活発',
     'API': 'API',
     'ASK': '質問',
     'Abort downloading?': 'ダウンロードを中止しますか？',
@@ -4049,10 +4134,13 @@ translationCatalogs = <String, Map<String, String>>{
     'Ancestors:': '親コメント：',
     'At level {level}.': '階層 {level}。',
     'BEST': 'ベスト',
+    'BEST COMMENTS': '人気コメント',
     'Back and Forward Buttons': '戻る・進むボタン',
     'Back to previous position': '前の位置に戻る',
     'Block': 'ブロック',
     'Block this user?': 'このユーザーをブロックしますか？',
+    'CLASSIC': 'クラシック',
+    'COLORS': 'カラー',
     'Cache cleared!': 'キャッシュを削除しました！',
     'Cancel': 'キャンセル',
     'Cat curled up asleep on a black backpack': '黒いリュックの上で丸くなって眠る猫',
@@ -4136,6 +4224,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Expand Tile for Longer Text': '長文用にタイルを拡大',
     'Export Favorites': 'お気に入りをエクスポート',
     'Eye Candy': '視覚効果',
+    'FRONT': '過去のトップ',
     'Failed to log in {face}, this could happen if your '
             'account requires a CAPTCHA, please try logging in inside '
             'a browser to see if this is the case, if so, you may try '
@@ -4166,6 +4255,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Go to root': 'ルートに移動',
     'Go to settings': '設定を開く',
     'Gray Out Read Stories': '既読の記事をグレー表示',
+    'HIGHLIGHTS': '注目コメント',
+    'HIRING': '求人',
     'HTTP proxy for every connection Hacki makes, web views '
             "included. There is no fallback: if the proxy can't be "
             'reached, nothing loads. Links opened in a browser use the '
@@ -4193,6 +4284,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Hide translation': '翻訳を非表示',
     'Highlight New Comments': '新しいコメントを強調表示',
     'History': '履歴',
+    'Hold and drag a tab below to replace one above.':
+        '下のタブを長押しして、入れ替えたい上のタブにドラッグします。',
     'Host': 'ホスト',
     'How many stories do you want to download?': '何件の記事をダウンロードしますか？',
     'How would you rate Hacki so far?': 'これまで使ってみて、Hacki をどう評価しますか？',
@@ -4209,6 +4302,8 @@ translationCatalogs = <String, Map<String, String>>{
     'It will take longer time.': 'さらに時間がかかります。',
     'Item Actions': '項目の操作',
     'Item Menu Actions': '項目メニューの操作',
+    'LAUNCHES': 'ローンチ',
+    'LEADERS': 'ランキング',
     'LGTM': 'いいですね',
     'Language': '言語',
     'Large': '大',
@@ -4254,6 +4349,10 @@ translationCatalogs = <String, Map<String, String>>{
     'More': 'その他',
     'Music I listen to': '私が聴く音楽',
     'NEW': '新着',
+    'NEW ASK': '新着の質問',
+    'NEW SHOW': '新着SHOW',
+    'NOOB COMMENTS': '新人のコメント',
+    'NOOB STORIES': '新人の投稿',
     'Natural': '標準',
     'New replies to your comments or stories will show up here.':
         '自分のコメントや記事への新しい返信がここに表示されます。',
@@ -4281,6 +4380,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Open any Hacker News links in Hacki via the system share '
             'menu':
         'システムの共有メニューから Hacker News のリンクを Hacki で開けます',
+    'POOL': '再注目',
     'Password': 'パスワード',
     'Pause video': '動画を一時停止',
     'Persist Collapse State': '折りたたみ状態を永続保存',
@@ -4720,6 +4820,7 @@ translationCatalogs = <String, Map<String, String>>{
     '- 30 days': '− 30일',
     '- day': '− 하루',
     '- week': '− 일주일',
+    'ACTIVE': '활발한 토론',
     'API': 'API',
     'ASK': '질문',
     'Abort downloading?': '다운로드를 중단할까요?',
@@ -4739,10 +4840,13 @@ translationCatalogs = <String, Map<String, String>>{
     'Ancestors:': '상위 항목:',
     'At level {level}.': '{level}단계 댓글입니다.',
     'BEST': '최고',
+    'BEST COMMENTS': '인기 댓글',
     'Back and Forward Buttons': '뒤로 및 앞으로 버튼',
     'Back to previous position': '이전 위치로 돌아가기',
     'Block': '차단',
     'Block this user?': '이 사용자를 차단할까요?',
+    'CLASSIC': '클래식',
+    'COLORS': '색상',
     'Cache cleared!': '캐시를 지웠습니다!',
     'Cancel': '취소',
     'Cat curled up asleep on a black backpack': '검은 배낭 위에 몸을 둥글게 말고 잠든 고양이',
@@ -4826,6 +4930,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Expand Tile for Longer Text': '긴 텍스트를 위해 타일 확장',
     'Export Favorites': '즐겨찾기 내보내기',
     'Eye Candy': '화려한 효과',
+    'FRONT': '지난 인기글',
     'Failed to log in {face}, this could happen if your '
             'account requires a CAPTCHA, please try logging in inside '
             'a browser to see if this is the case, if so, you may try '
@@ -4856,6 +4961,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Go to root': '최상위로 이동',
     'Go to settings': '설정으로 이동',
     'Gray Out Read Stories': '읽은 게시글 회색 처리',
+    'HIGHLIGHTS': '주목할 댓글',
+    'HIRING': '채용',
     'HTTP proxy for every connection Hacki makes, web views '
             "included. There is no fallback: if the proxy can't be "
             'reached, nothing loads. Links opened in a browser use the '
@@ -4884,6 +4991,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Hide translation': '번역 숨기기',
     'Highlight New Comments': '새 댓글 강조',
     'History': '기록',
+    'Hold and drag a tab below to replace one above.':
+        '아래 탭을 길게 누른 채 위에서 교체할 탭으로 드래그하세요.',
     'Host': '호스트',
     'How many stories do you want to download?': '게시글을 몇 개 다운로드할까요?',
     'How would you rate Hacki so far?': '지금까지 Hacki를 사용해 보니 어떠셨나요?',
@@ -4900,6 +5009,8 @@ translationCatalogs = <String, Map<String, String>>{
     'It will take longer time.': '시간이 더 걸립니다.',
     'Item Actions': '항목 동작',
     'Item Menu Actions': '항목 메뉴 동작',
+    'LAUNCHES': '출시',
+    'LEADERS': '순위',
     'LGTM': '알겠습니다',
     'Language': '언어',
     'Large': '크게',
@@ -4945,6 +5056,10 @@ translationCatalogs = <String, Map<String, String>>{
     'More': '더 보기',
     'Music I listen to': '제가 듣는 음악',
     'NEW': '최신',
+    'NEW ASK': '최신 질문',
+    'NEW SHOW': '최신 소개',
+    'NOOB COMMENTS': '신규 회원 댓글',
+    'NOOB STORIES': '신규 회원 글',
     'Natural': '기본 순서',
     'New replies to your comments or stories will show up here.':
         '내 댓글이나 게시글에 달린 새 답글이 여기에 표시됩니다.',
@@ -4972,6 +5087,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Open any Hacker News links in Hacki via the system share '
             'menu':
         '시스템 공유 메뉴를 통해 Hacker News 링크를 Hacki에서 여세요',
+    'POOL': '재조명',
     'Password': '비밀번호',
     'Pause video': '동영상 일시 정지',
     'Persist Collapse State': '접기 상태 저장',
@@ -5421,6 +5537,7 @@ translationCatalogs = <String, Map<String, String>>{
     '- 30 days': '− 30 dias',
     '- day': '− dia',
     '- week': '− semana',
+    'ACTIVE': 'ATIVOS',
     'API': 'API',
     'ASK': 'PERGUNTAS',
     'Abort downloading?': 'Cancelar o download?',
@@ -5440,10 +5557,13 @@ translationCatalogs = <String, Map<String, String>>{
     'Ancestors:': 'Comentários anteriores:',
     'At level {level}.': 'No nível {level}.',
     'BEST': 'MELHORES',
+    'BEST COMMENTS': 'MELHORES COMENTÁRIOS',
     'Back and Forward Buttons': 'Botões Voltar e Avançar',
     'Back to previous position': 'Voltar à posição anterior',
     'Block': 'Bloquear',
     'Block this user?': 'Bloquear este usuário?',
+    'CLASSIC': 'CLÁSSICO',
+    'COLORS': 'CORES',
     'Cache cleared!': 'Cache limpo!',
     'Cancel': 'Cancelar',
     'Cat curled up asleep on a black backpack':
@@ -5540,6 +5660,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Expand Tile for Longer Text': 'Expandir cartão para textos longos',
     'Export Favorites': 'Exportar favoritos',
     'Eye Candy': 'Efeitos visuais',
+    'FRONT': 'CAPA',
     'Failed to log in {face}, this could happen if your '
             'account requires a CAPTCHA, please try logging in inside '
             'a browser to see if this is the case, if so, you may try '
@@ -5573,6 +5694,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Go to root': 'Ir ao início',
     'Go to settings': 'Ir às configurações',
     'Gray Out Read Stories': 'Esmaecer publicações lidas',
+    'HIGHLIGHTS': 'DESTAQUES',
+    'HIRING': 'VAGAS',
     'HTTP proxy for every connection Hacki makes, web views '
             "included. There is no fallback: if the proxy can't be "
             'reached, nothing loads. Links opened in a browser use the '
@@ -5606,6 +5729,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Hide translation': 'Ocultar tradução',
     'Highlight New Comments': 'Destacar novos comentários',
     'History': 'Histórico',
+    'Hold and drag a tab below to replace one above.':
+        'Mantenha uma aba abaixo pressionada e arraste-a sobre uma '
+        'das abas acima para substituí-la.',
     'Host': 'Servidor',
     'How many stories do you want to download?':
         'Quantas publicações você deseja baixar?',
@@ -5624,6 +5750,8 @@ translationCatalogs = <String, Map<String, String>>{
     'It will take longer time.': 'Isso levará mais tempo.',
     'Item Actions': 'Ações dos itens',
     'Item Menu Actions': 'Ações do menu dos itens',
+    'LAUNCHES': 'LANÇAMENTOS',
+    'LEADERS': 'LÍDERES',
     'LGTM': 'Tudo certo',
     'Language': 'Idioma',
     'Large': 'Grande',
@@ -5673,6 +5801,10 @@ translationCatalogs = <String, Map<String, String>>{
     'More': 'Mais',
     'Music I listen to': 'Músicas que eu ouço',
     'NEW': 'NOVAS',
+    'NEW ASK': 'NOVAS PERGUNTAS',
+    'NEW SHOW': 'SHOW RECENTES',
+    'NOOB COMMENTS': 'COMENTÁRIOS INICIANTES',
+    'NOOB STORIES': 'POSTS INICIANTES',
     'Natural': 'Natural',
     'New replies to your comments or stories will show up here.':
         'Novas respostas aos seus comentários ou publicações '
@@ -5705,6 +5837,7 @@ translationCatalogs = <String, Map<String, String>>{
             'menu':
         'Abra links do Hacker News no Hacki pelo menu de '
         'compartilhamento do sistema',
+    'POOL': 'REPESCAGEM',
     'Password': 'Senha',
     'Pause video': 'Pausar vídeo',
     'Persist Collapse State': 'Salvar estado de recolhimento',
@@ -6235,6 +6368,7 @@ translationCatalogs = <String, Map<String, String>>{
     '- 30 days': '− 30 天',
     '- day': '− 一天',
     '- week': '− 一周',
+    'ACTIVE': '活跃',
     'API': 'API',
     'ASK': '问答',
     'Abort downloading?': '中止下载？',
@@ -6254,10 +6388,13 @@ translationCatalogs = <String, Map<String, String>>{
     'Ancestors:': '上级评论：',
     'At level {level}.': '第 {level} 层。',
     'BEST': '精选',
+    'BEST COMMENTS': '热门评论',
     'Back and Forward Buttons': '后退和前进按钮',
     'Back to previous position': '返回上一个位置',
     'Block': '屏蔽',
     'Block this user?': '屏蔽此用户？',
+    'CLASSIC': '经典',
+    'COLORS': '配色',
     'Cache cleared!': '缓存已清除！',
     'Cancel': '取消',
     'Cat curled up asleep on a black backpack': '蜷缩在黑色双肩包上熟睡的猫',
@@ -6337,6 +6474,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Expand Tile for Longer Text': '扩展卡片以显示更多文字',
     'Export Favorites': '导出收藏',
     'Eye Candy': '视觉特效',
+    'FRONT': '往日头条',
     'Failed to log in {face}, this could happen if your '
             'account requires a CAPTCHA, please try logging in inside '
             'a browser to see if this is the case, if so, you may try '
@@ -6366,6 +6504,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Go to root': '前往根节点',
     'Go to settings': '前往设置',
     'Gray Out Read Stories': '已读文章显示为灰色',
+    'HIGHLIGHTS': '精彩评论',
+    'HIRING': '招聘',
     'HTTP proxy for every connection Hacki makes, web views '
             "included. There is no fallback: if the proxy can't be "
             'reached, nothing loads. Links opened in a browser use the '
@@ -6393,6 +6533,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Hide translation': '隐藏翻译',
     'Highlight New Comments': '突出显示新评论',
     'History': '历史记录',
+    'Hold and drag a tab below to replace one above.': '长按下方标签，将其拖到上方要替换的标签上。',
     'Host': '主机',
     'How many stories do you want to download?': '你想下载多少篇文章？',
     'How would you rate Hacki so far?': '目前你会给 Hacki 打几分？',
@@ -6408,6 +6549,8 @@ translationCatalogs = <String, Map<String, String>>{
     'It will take longer time.': '这将花费更长时间。',
     'Item Actions': '条目操作',
     'Item Menu Actions': '条目菜单操作',
+    'LAUNCHES': '发布',
+    'LEADERS': '排行榜',
     'LGTM': '看起来不错',
     'Language': '语言',
     'Large': '大',
@@ -6449,6 +6592,10 @@ translationCatalogs = <String, Map<String, String>>{
     'More': '更多',
     'Music I listen to': '我听的音乐',
     'NEW': '最新',
+    'NEW ASK': '最新问答',
+    'NEW SHOW': '最新展示',
+    'NOOB COMMENTS': '新人评论',
+    'NOOB STORIES': '新人投稿',
     'Natural': '默认顺序',
     'New replies to your comments or stories will show up here.':
         '你的评论或文章收到的新回复将显示在这里。',
@@ -6476,6 +6623,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Open any Hacker News links in Hacki via the system share '
             'menu':
         '通过系统分享菜单，可在 Hacki 中打开任何 Hacker News 链接',
+    'POOL': '二次推荐',
     'Password': '密码',
     'Pause video': '暂停视频',
     'Persist Collapse State': '持久保存折叠状态',
@@ -6898,6 +7046,7 @@ translationCatalogs = <String, Map<String, String>>{
     '- 30 days': '− 30 天',
     '- day': '− 一天',
     '- week': '− 一週',
+    'ACTIVE': '活躍',
     'API': 'API',
     'ASK': '問答',
     'Abort downloading?': '中止下載？',
@@ -6917,10 +7066,13 @@ translationCatalogs = <String, Map<String, String>>{
     'Ancestors:': '上層留言：',
     'At level {level}.': '第 {level} 層。',
     'BEST': '精選',
+    'BEST COMMENTS': '熱門留言',
     'Back and Forward Buttons': '後退和前進按鈕',
     'Back to previous position': '返回上一個位置',
     'Block': '封鎖',
     'Block this user?': '封鎖此使用者？',
+    'CLASSIC': '經典',
+    'COLORS': '配色',
     'Cache cleared!': '快取已清除！',
     'Cancel': '取消',
     'Cat curled up asleep on a black backpack': '蜷縮在黑色後背包上熟睡的貓',
@@ -7000,6 +7152,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Expand Tile for Longer Text': '加高卡片以顯示更多文字',
     'Export Favorites': '匯出收藏',
     'Eye Candy': '視覺特效',
+    'FRONT': '往日頭條',
     'Failed to log in {face}, this could happen if your '
             'account requires a CAPTCHA, please try logging in inside '
             'a browser to see if this is the case, if so, you may try '
@@ -7029,6 +7182,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Go to root': '前往最上層',
     'Go to settings': '前往設定',
     'Gray Out Read Stories': '已讀文章顯示為灰色',
+    'HIGHLIGHTS': '精彩留言',
+    'HIRING': '徵才',
     'HTTP proxy for every connection Hacki makes, web views '
             "included. There is no fallback: if the proxy can't be "
             'reached, nothing loads. Links opened in a browser use the '
@@ -7056,6 +7211,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Hide translation': '隱藏翻譯',
     'Highlight New Comments': '醒目標示新留言',
     'History': '歷史紀錄',
+    'Hold and drag a tab below to replace one above.': '長按下方分頁，將它拖到上方要替換的分頁上。',
     'Host': '主機',
     'How many stories do you want to download?': '你想下載多少篇文章？',
     'How would you rate Hacki so far?': '目前你會給 Hacki 打幾分？',
@@ -7071,6 +7227,8 @@ translationCatalogs = <String, Map<String, String>>{
     'It will take longer time.': '這將花費更長時間。',
     'Item Actions': '項目操作',
     'Item Menu Actions': '項目選單操作',
+    'LAUNCHES': '發表',
+    'LEADERS': '排行榜',
     'LGTM': '看起來不錯',
     'Language': '語言',
     'Large': '大',
@@ -7112,6 +7270,10 @@ translationCatalogs = <String, Map<String, String>>{
     'More': '更多',
     'Music I listen to': '我聽的音樂',
     'NEW': '最新',
+    'NEW ASK': '最新問答',
+    'NEW SHOW': '最新展示',
+    'NOOB COMMENTS': '新人留言',
+    'NOOB STORIES': '新人投稿',
     'Natural': '原始順序',
     'New replies to your comments or stories will show up here.':
         '你的留言或文章收到的新回覆將顯示在這裡。',
@@ -7139,6 +7301,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Open any Hacker News links in Hacki via the system share '
             'menu':
         '透過系統分享選單，可在 Hacki 中開啟任何 Hacker News 連結',
+    'POOL': '再次推薦',
     'Password': '密碼',
     'Pause video': '暫停影片',
     'Persist Collapse State': '儲存收合狀態',

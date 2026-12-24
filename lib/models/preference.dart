@@ -43,7 +43,7 @@ abstract final class Preference<T> extends Equatable with SettingsDisplayable {
         CommentsOrderPreference(),
         FontPreference(),
         FontSizePreference(),
-        TabOrderPreference(),
+        const TabOrderPreference(),
         StoryMarkingModePreference(),
         AppColorPreference(),
         DateFormatPreference(),
@@ -1114,20 +1114,49 @@ final class FontSizePreference extends IntPreference {
   String get title => 'Default font size'.i18n;
 }
 
-final class TabOrderPreference extends IntPreference {
-  TabOrderPreference({int? val}) : super(val: val ?? _tabOrderDefaultValue);
+final class TabOrderPreference extends StringPreference {
+  const TabOrderPreference({String? val}) : super(val: val ?? '');
 
-  static final int _tabOrderDefaultValue = StoryType.convertToSettingsValue(
-    StoryType.values,
-  );
+  factory TabOrderPreference.fromTabs(Iterable<StoryType> tabs) {
+    return TabOrderPreference(
+      val: tabs.map((StoryType tab) => tab.name).join(','),
+    );
+  }
+
+  factory TabOrderPreference.fromLegacy(int order) {
+    // The old integer omitted the leading zero when Top was first.
+    const List<StoryType> defaults = StoryType.defaultTabs;
+    final String digits = order.toString().padLeft(defaults.length, '0');
+    final List<StoryType> tabs = <StoryType>[];
+    for (final String digit in digits.split('')) {
+      final int? index = int.tryParse(digit);
+      if (index == null || index >= defaults.length) {
+        return const TabOrderPreference();
+      }
+      tabs.add(defaults[index]);
+    }
+    return TabOrderPreference.fromTabs(tabs);
+  }
+
+  static const String legacyKey = 'tabOrder';
+  static final Map<String, StoryType> _tabsByName = StoryType.values
+      .asNameMap();
+
+  List<StoryType> get tabs {
+    // Fill missing slots if a saved list is unavailable in this version.
+    return <StoryType>{
+      for (final String name in val.split(',')) ?_tabsByName[name],
+      ...StoryType.defaultTabs,
+    }.take(StoryType.defaultTabs.length).toList(growable: false);
+  }
 
   @override
-  TabOrderPreference copyWith({required int? val}) {
+  TabOrderPreference copyWith({required String? val}) {
     return TabOrderPreference(val: val);
   }
 
   @override
-  String get key => 'tabOrder';
+  String get key => 'tabNames';
 
   @override
   String get title => 'Tab order'.i18n;
