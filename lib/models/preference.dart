@@ -1114,16 +1114,27 @@ final class FontSizePreference extends IntPreference {
   String get title => 'Default font size'.i18n;
 }
 
-/// The home tab order stored as comma-separated [StoryType] names.
+/// The current and available tab orders stored as [StoryType] names.
 ///
+/// Each section uses comma-separated names. A `|` separates the sections
+/// so a move takes one write. Older values omit the second section.
 /// Names keep selections stable across locale changes and enum insertions.
 /// Renaming an enum value requires migrating its saved name.
 final class TabOrderPreference extends StringPreference {
   const TabOrderPreference({String? val}) : super(val: val ?? '');
 
-  factory TabOrderPreference.fromTabs(Iterable<StoryType> tabs) {
+  factory TabOrderPreference.fromTabs(
+    Iterable<StoryType> tabs, {
+    Iterable<StoryType>? availableTabs,
+  }) {
+    String names(Iterable<StoryType> section) =>
+        section.map((StoryType tab) => tab.name).join(',');
+
     return TabOrderPreference(
-      val: tabs.map((StoryType tab) => tab.name).join(','),
+      val: <String>[
+        names(tabs),
+        if (availableTabs != null) names(availableTabs),
+      ].join('|'),
     );
   }
 
@@ -1155,7 +1166,7 @@ final class TabOrderPreference extends StringPreference {
   /// needs default tabs to replace missing, duplicate or retired names.
   List<StoryType> get tabs {
     if (val.isEmpty) return StoryType.defaultTabs;
-    final List<String> names = val.split(',');
+    final List<String> names = val.split('|').first.split(',');
     final Set<StoryType> selected = <StoryType>{
       for (final String name in names) ?_tabsByName[name],
     };
@@ -1163,6 +1174,17 @@ final class TabOrderPreference extends StringPreference {
       selected.addAll(StoryType.defaultTabs);
     }
     return selected.take(StoryType.defaultTabs.length).toList(growable: false);
+  }
+
+  /// The remaining tabs in saved order, followed by any newly added feeds.
+  List<StoryType> get availableTabs {
+    final List<String> sections = val.split('|');
+    final Set<StoryType> available = <StoryType>{
+      if (sections.length > 1)
+        for (final String name in sections[1].split(',')) ?_tabsByName[name],
+      ...StoryType.values,
+    }..removeAll(tabs);
+    return available.toList(growable: false);
   }
 
   @override

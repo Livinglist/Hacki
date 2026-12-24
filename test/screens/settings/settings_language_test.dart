@@ -73,7 +73,7 @@ void main() {
     when(() => stories.state).thenReturn(const StoriesState.init());
     when(
       () => tabs.state,
-    ).thenReturn(const TabState(tabs: StoryType.defaultTabs));
+    ).thenReturn(TabState.fromPreferences(preferences.state));
     when(() => proxy.state).thenReturn(
       const NetworkProxyState(
         proxy: NetworkProxy.none(),

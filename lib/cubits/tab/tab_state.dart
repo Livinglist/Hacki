@@ -1,19 +1,19 @@
 part of 'tab_cubit.dart';
 
-/// The current home tabs in display order.
+/// Both sections of Tab Settings in their saved order.
 class TabState extends Equatable {
-  const TabState({required this.tabs});
+  const TabState({required this.tabs, required this.availableTabs});
+
+  TabState.fromPreferences(PreferenceState preferences)
+    : tabs = preferences.tabs,
+      availableTabs = preferences.availableTabs;
 
   final List<StoryType> tabs;
-
-  /// Returning a tab to this section always restores its original position
-  /// relative to the other available tabs, regardless of the drop location.
-  List<StoryType> get availableTabs =>
-      StoryType.values.where((StoryType tab) => !tabs.contains(tab)).toList();
+  final List<StoryType> availableTabs;
 
   /// The null row marks the divider and counts toward both drag indices.
   List<StoryType?> get rows => <StoryType?>[...tabs, null, ...availableTabs];
 
   @override
-  List<Object?> get props => <Object?>[tabs];
+  List<Object?> get props => <Object?>[tabs, availableTabs];
 }

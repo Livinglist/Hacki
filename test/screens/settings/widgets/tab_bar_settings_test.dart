@@ -66,7 +66,7 @@ void main() {
     expect(find.byType(TabSettingsScreen), findsOneWidget);
   }
 
-  Future<void> dragTab(
+  Future<TestGesture> hoverTab(
     WidgetTester tester,
     StoryType from,
     StoryType to,
@@ -78,6 +78,16 @@ void main() {
       await gesture.moveBy(distance / 12);
       await tester.pump(const Duration(milliseconds: 30));
     }
+    await tester.pumpAndSettle();
+    return gesture;
+  }
+
+  Future<void> dragTab(
+    WidgetTester tester,
+    StoryType from,
+    StoryType to,
+  ) async {
+    final TestGesture gesture = await hoverTab(tester, from, to);
     await gesture.up();
     await tester.pumpAndSettle();
     expect(
@@ -85,12 +95,7 @@ void main() {
       unorderedEquals(StoryType.values),
     );
     expect(tabs.state.tabs, preferences.state.tabs);
-    expect(
-      tabs.state.availableTabs,
-      StoryType.values.where(
-        (StoryType type) => !tabs.state.tabs.contains(type),
-      ),
-    );
+    expect(tabs.state.availableTabs, preferences.state.availableTabs);
   }
 
   testWidgets(
@@ -131,6 +136,28 @@ void main() {
     },
   );
 
+  testWidgets('the tab settings list ignores safe area insets', (
+    WidgetTester tester,
+  ) async {
+    tester.view.padding = const FakeViewPadding(
+      left: 12,
+      top: 44,
+      right: 12,
+      bottom: 34,
+    );
+    addTearDown(tester.view.resetPadding);
+    await pumpSettings(tester);
+    await openEditor(tester);
+
+    expect(
+      tester.getRect(find.byType(ReorderableListView)),
+      Rect.fromPoints(
+        tester.getBottomLeft(find.byType(AppBar)),
+        tester.getBottomRight(find.byType(Scaffold)),
+      ),
+    );
+  });
+
   testWidgets('long tab names wrap under the left edge of the title', (
     WidgetTester tester,
   ) async {
@@ -164,18 +191,100 @@ void main() {
     expect(find.byType(TabSettingsScreen), findsOneWidget);
   });
 
-  testWidgets('dragging within available tabs leaves both sections unchanged', (
+  testWidgets('reordering available tabs preserves the home bar', (
     WidgetTester tester,
   ) async {
     await pumpSettings(tester);
     await openEditor(tester);
     final TabState before = tabs.state;
     await dragTab(tester, StoryType.front, StoryType.pool);
-    expect(tabs.state, before);
+    expect(tabs.state.tabs, before.tabs);
+    expect(tabs.state.availableTabs, <StoryType>[
+      StoryType.front,
+      StoryType.pool,
+      ...before.availableTabs.skip(2),
+    ]);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    await openEditor(tester);
     expect(
-      tester.getCenter(tab(StoryType.pool)).dy,
-      lessThan(tester.getCenter(tab(StoryType.front)).dy),
+      tester.getCenter(tab(StoryType.front)).dy,
+      lessThan(tester.getCenter(tab(StoryType.pool)).dy),
     );
+  });
+
+  testWidgets('leaving a full bar restores its fifth tab before drop', (
+    WidgetTester tester,
+  ) async {
+    await pumpSettings(tester);
+    await openEditor(tester);
+    final TabState before = tabs.state;
+    final Offset start = tester.getCenter(handle(StoryType.pool));
+    final TestGesture gesture = await hoverTab(
+      tester,
+      StoryType.pool,
+      StoryType.best,
+    );
+    double lastTabY() => tester.getCenter(tab(StoryType.show)).dy;
+    double dividerY() => tester.getCenter(find.byType(Divider)).dy;
+    expect(lastTabY(), greaterThan(dividerY()));
+    expect(tabs.state, before);
+    expect(TabState.fromPreferences(preferences.state), before);
+
+    await gesture.moveTo(start);
+    await tester.pumpAndSettle();
+    expect(lastTabY(), lessThan(dividerY()));
+    await gesture.up();
+    await tester.pumpAndSettle();
+    expect(tabs.state, before);
+    expect(TabState.fromPreferences(preferences.state), before);
+  });
+
+  testWidgets('a drag can return from the preview to sort available tabs', (
+    WidgetTester tester,
+  ) async {
+    await pumpSettings(tester, size: const Size(390, 1024));
+    await openEditor(tester);
+    final Offset target = tester.getCenter(handle(StoryType.pool));
+    final TestGesture gesture = await hoverTab(
+      tester,
+      StoryType.front,
+      StoryType.best,
+    );
+    await gesture.moveTo(target);
+    await tester.pumpAndSettle();
+    await gesture.up();
+    await tester.pumpAndSettle();
+    expect(preferences.state.tabs, StoryType.defaultTabs);
+    expect(preferences.state.availableTabs.take(2), <StoryType>[
+      StoryType.front,
+      StoryType.pool,
+    ]);
+  });
+
+  testWidgets('canceling a drag into a full bar discards the preview', (
+    WidgetTester tester,
+  ) async {
+    await pumpSettings(tester);
+    await openEditor(tester);
+    final TabState before = tabs.state;
+    final TestGesture gesture = await hoverTab(
+      tester,
+      StoryType.front,
+      StoryType.show,
+    );
+    expect(
+      tester.getCenter(tab(StoryType.show)).dy,
+      greaterThan(tester.getCenter(find.byType(Divider)).dy),
+    );
+    await gesture.cancel();
+    await tester.pumpAndSettle();
+    expect(
+      tester.getCenter(tab(StoryType.show)).dy,
+      lessThan(tester.getCenter(find.byType(Divider)).dy),
+    );
+    expect(tabs.state, before);
+    expect(TabState.fromPreferences(preferences.state), before);
   });
 
   testWidgets('a drag from the end scrolls up across the divider', (
@@ -192,15 +301,20 @@ void main() {
     final double top = tester.getTopLeft(find.byType(ReorderableListView)).dy;
     await gesture.moveTo(Offset(start.dx, top + 4));
     await tester.pumpAndSettle();
+    expect(
+      tester.getCenter(tab(StoryType.show)).dy,
+      greaterThan(tester.getCenter(find.byType(Divider)).dy),
+    );
+    expect(preferences.state.tabs, StoryType.defaultTabs);
     await gesture.up();
     await tester.pumpAndSettle();
 
     expect(tabs.state.tabs.first, StoryType.launches);
     expect(tabs.state.tabs, hasLength(5));
-    expect(tabs.state.availableTabs.first, StoryType.top);
+    expect(tabs.state.availableTabs.first, StoryType.show);
   });
 
-  testWidgets('a full bar swaps the target and still allows reordering', (
+  testWidgets('a full bar inserts at the target and moves out the last tab', (
     WidgetTester tester,
   ) async {
     await pumpSettings(tester);
@@ -217,23 +331,23 @@ void main() {
     expect(tabs.state.tabs, <StoryType>[
       StoryType.top,
       StoryType.pool,
+      StoryType.best,
       StoryType.latest,
       StoryType.ask,
-      StoryType.show,
     ]);
-    expect(tabs.state.availableTabs.first, StoryType.best);
+    expect(tabs.state.availableTabs.first, StoryType.show);
 
     await dragTab(tester, StoryType.pool, StoryType.ask);
     expect(preferences.state.tabs, <StoryType>[
       StoryType.top,
+      StoryType.best,
       StoryType.latest,
       StoryType.ask,
       StoryType.pool,
-      StoryType.show,
     ]);
     await tester.pageBack();
     await tester.pumpAndSettle();
-    expect(tab(StoryType.best), findsNothing);
+    expect(tab(StoryType.show), findsNothing);
     expect(
       tester.getCenter(tab(StoryType.pool)).dx,
       greaterThan(tester.getCenter(tab(StoryType.ask)).dx),
@@ -260,7 +374,7 @@ void main() {
     expect(tabs.state.tabs, <StoryType>[StoryType.pool, StoryType.top]);
     await tester.pageBack();
     await tester.pumpAndSettle();
-    expect(tab(StoryType.best), findsNothing);
+    expect(tab(StoryType.show), findsNothing);
     expect(
       tester.getCenter(tab(StoryType.pool)).dx,
       lessThan(tester.getCenter(tab(StoryType.top)).dx),
