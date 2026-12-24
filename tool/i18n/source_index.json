@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "revision": "b47fbc43dbfccd702b6894ce9ab2f5dd2b55db59",
+  "revision": "09d48871756cfdc62f8f0899453ab4586b3eac0d",
   "files": {
     "lib/config/constants.dart": [
       "Added to Pins.",
@@ -50,15 +50,19 @@
       "Cancel",
       "Comment flagged!",
       "Comment vouched!",
+      "Could not confirm the flag on Hacker News.",
       "Do you want to block {author} and hide comments posted by this user?",
       "Do you want to unblock {author} and display comments posted by this user?",
       "Flag this comment posted by {author}?",
       "Flag this comment?",
+      "Flag this story posted by {author}?",
+      "Flag this story?",
       "Link to HN",
       "Link to article",
       "Log in",
       "Removed from favorites.",
       "Share as image",
+      "Story flagged!",
       "Unblock this user?",
       "User blocked!",
       "User unblocked!",
@@ -66,6 +70,7 @@
       "Vouch for this dead comment posted by {author} so that it may be restored?",
       "Yes",
       "You need more than {karma} karma to vouch.",
+      "You need to log in first.",
       "You need to log in to vouch."
     ],
     "lib/extensions/widget_extension.dart": [

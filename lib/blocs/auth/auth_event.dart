@@ -28,9 +28,10 @@ class AuthToggleAgreeToEULA extends AuthEvent {
 }
 
 class AuthFlag extends AuthEvent {
-  AuthFlag({required this.item});
+  AuthFlag({required this.item, this.onResult});
 
   final Item item;
+  final void Function({required bool success})? onResult;
 
   @override
   List<Object?> get props => <Object?>[item];
