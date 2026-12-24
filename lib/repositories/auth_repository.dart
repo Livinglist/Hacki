@@ -198,8 +198,10 @@ class AuthRepository extends PostableRepository with Loggable {
     _sessionRequestedAt = null;
   }
 
-  /// Returns true once Hacker News offers to undo this user's flag on [id].
-  Future<bool> flag({required int id}) async {
+  /// Flags [id] or removes the user's flag when [unflag] is true.
+  ///
+  /// Returns true only when Hacker News confirms the requested state.
+  Future<bool> flag({required int id, bool unflag = false}) async {
     final String? cookie = await sessionCookie();
     if (cookie == null) return false;
 
@@ -244,19 +246,21 @@ class AuthRepository extends PostableRepository with Loggable {
     try {
       final ({String auth, bool flagged})? current = await readFlag();
       if (current == null) return false;
-      if (current.flagged) return true;
+      final bool shouldBeFlagged = !unflag;
+      if (current.flagged == shouldBeFlagged) return true;
 
-      // A redirect alone doesn't prove that Hacker News recorded the flag.
+      // A redirect alone doesn't prove that Hacker News changed the flag.
       final Uri action = Uri.https(authority, 'flag', <String, String>{
         'id': id.toString(),
         'auth': current.auth,
+        if (unflag) 'un': 't',
         'goto': 'item?id=$id',
       });
       await dio.getUri<void>(action, options: options);
-      return (await readFlag())?.flagged ?? false;
+      return (await readFlag())?.flagged == shouldBeFlagged;
     } on DioException catch (e) {
       // The request URL contains the user's authorization token.
-      logError('failed to flag $id: ${e.runtimeType}');
+      logError('failed to update flag on $id: ${e.runtimeType}');
       return false;
     }
   }

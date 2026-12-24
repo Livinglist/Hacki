@@ -197,6 +197,25 @@ void main() {
     expect(find.text('Vouch'), findsNothing);
   });
 
+  testWidgets('offers Unflag in the Flag slot for a flagged item', (
+    WidgetTester tester,
+  ) async {
+    when(() => authBloc.state).thenReturn(
+      const AuthState.init().copyWith(
+        user: const User.emptyWithId('me'),
+        isLoggedIn: true,
+        flaggedItemIds: <int>{_comment.id},
+      ),
+    );
+    MenuAction? result;
+    await openMenu(tester, onResult: (MenuAction? value) => result = value);
+
+    expect(find.text('Flag'), findsNothing);
+    await tester.tap(find.text('Unflag'));
+    await tester.pumpAndSettle();
+    expect(result, MenuAction.flag);
+  });
+
   testWidgets('a dead comment can be vouched for but not voted on', (
     WidgetTester tester,
   ) async {

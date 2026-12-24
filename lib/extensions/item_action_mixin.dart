@@ -168,8 +168,10 @@ mixin ItemActionMixin<T extends StatefulWidget> on State<T> {
     }
   }
 
-  void onFlagTapped(Item item) {
-    if (!context.read<AuthBloc>().state.isLoggedIn) {
+  Future<void> onFlagTapped(Item item) async {
+    final AuthBloc auth = context.read<AuthBloc>();
+    final AuthState account = auth.state;
+    if (!account.isLoggedIn) {
       showSnackBar(
         content: 'You need to log in first.'.i18n,
         persist: false,
@@ -180,7 +182,48 @@ mixin ItemActionMixin<T extends StatefulWidget> on State<T> {
     }
 
     final bool isStory = item is Story;
-    showDialog<bool>(
+    final bool unflag = account.flaggedItemIds.contains(item.id);
+    if (!unflag) {
+      final bool? confirmed = await _confirmFlag(item);
+      if (!mounted ||
+          confirmed != true ||
+          auth.state.username != account.username) {
+        return;
+      }
+    }
+
+    auth.add(
+      AuthFlag(
+        item: item,
+        unflag: unflag,
+        onResult: ({required bool success}) {
+          if (!mounted || auth.state.username != account.username) return;
+          if (success) {
+            showSnackBar(
+              content: switch ((isStory, unflag)) {
+                (true, false) => 'Story flagged!'.i18n,
+                (false, false) => 'Comment flagged!'.i18n,
+                (true, true) => 'Story unflagged!'.i18n,
+                (false, true) => 'Comment unflagged!'.i18n,
+              },
+            );
+            HapticFeedbackUtils.success();
+          } else {
+            showErrorSnackBar(
+              unflag
+                  ? 'Could not confirm flag removal on Hacker News.'.i18n
+                  : 'Could not confirm the flag on Hacker News.'.i18n,
+            );
+            HapticFeedbackUtils.error();
+          }
+        },
+      ),
+    );
+  }
+
+  Future<bool?> _confirmFlag(Item item) {
+    final bool isStory = item is Story;
+    return showDialog<bool>(
       context: context,
       builder: (BuildContext context) {
         return AlertDialog(
@@ -209,31 +252,7 @@ mixin ItemActionMixin<T extends StatefulWidget> on State<T> {
           ],
         );
       },
-    ).then((bool? yesTapped) {
-      if (mounted && (yesTapped ?? false)) {
-        context.read<AuthBloc>().add(
-          AuthFlag(
-            item: item,
-            onResult: ({required bool success}) {
-              if (!mounted) return;
-              if (success) {
-                showSnackBar(
-                  content: isStory
-                      ? 'Story flagged!'.i18n
-                      : 'Comment flagged!'.i18n,
-                );
-                HapticFeedbackUtils.success();
-              } else {
-                showErrorSnackBar(
-                  'Could not confirm the flag on Hacker News.'.i18n,
-                );
-                HapticFeedbackUtils.error();
-              }
-            },
-          ),
-        );
-      }
-    });
+    );
   }
 
   /// Whether [item] is dead and displayed with its text, which makes it
