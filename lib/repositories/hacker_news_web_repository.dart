@@ -102,22 +102,6 @@ class HackerNewsWebRepository with Loggable {
 
   static const String _storiesBaseUrl = 'https://news.ycombinator.com';
 
-  String get _storySelector => _remoteConfigCubit.state.storySelector;
-
-  String get _titlelineSelector => _remoteConfigCubit.state.titlelineSelector;
-
-  String get _subtextSelector => _remoteConfigCubit.state.subtextSelector;
-
-  String get _pointSelector => _remoteConfigCubit.state.pointSelector;
-
-  String get _userSelector => _remoteConfigCubit.state.userSelector;
-
-  String get _ageSelector => _remoteConfigCubit.state.ageSelector;
-
-  String get _cmtCountSelector => _remoteConfigCubit.state.cmtCountSelector;
-
-  String get _moreLinkSelector => _remoteConfigCubit.state.moreLinkSelector;
-
   final Map<StoryType, (int, Uri)> _nextPage = <StoryType, (int, Uri)>{};
   static const List<int> _rateLimitedStatusCode = <int>[
     HttpStatus.forbidden,
@@ -162,10 +146,15 @@ class HackerNewsWebRepository with Loggable {
   ///
   /// A full-text request can time out after the HTML arrives. Even on the
   /// last page, keep its URL until the caller has finished reading the page.
-  void _completeListPage(StoryType type, int page, Document document) {
+  void _completeListPage(
+    StoryType type,
+    int page,
+    Document document,
+    RemoteConfigState config,
+  ) {
     final Element? more =
-        document.querySelector('a.morelink') ??
-        document.querySelector(_moreLinkSelector);
+        document.querySelector(config.moreLinkPrimarySelector) ??
+        document.querySelector(config.moreLinkSelector);
     final Uri? link = Uri.tryParse(more?.attributes['href'] ?? '');
     if (link != null && link.hasQuery) {
       // Keep the list endpoint fixed. HN supplies the full query, including
@@ -183,7 +172,7 @@ class HackerNewsWebRepository with Loggable {
   Future<List<int>> fetchStoryIds(StoryType type) async {
     final Document document = await _fetchDocument(_listUrl(type));
     return document
-        .querySelectorAll(_storySelector)
+        .querySelectorAll(_remoteConfigCubit.state.storySelector)
         .map((Element row) => int.tryParse(row.id))
         .whereType<int>()
         .toList();
@@ -200,24 +189,30 @@ class HackerNewsWebRepository with Loggable {
     final Document? document = await _fetchListPage(type, page);
     final List<Comment> comments = <Comment>[];
     if (document == null) return comments;
-    for (final Element row in document.querySelectorAll('.athing')) {
+    final RemoteConfigState config = _remoteConfigCubit.state;
+    final List<Element> rows = document.querySelectorAll(
+      config.listCommentSelector,
+    );
+    for (final Element row in rows) {
       final int? id = int.tryParse(row.id);
-      final Element? body = row.querySelector('.commtext');
+      final Element? body = row.querySelector(config.listCommentTextSelector);
       if (id == null || body == null) continue;
       final String? parentLink = row
-          .querySelector('.navs > a[href^="item?id="]')
+          .querySelector(config.listCommentParentSelector)
           ?.attributes['href'];
       final String? parentId = Uri.tryParse(
         parentLink ?? '',
       )?.queryParameters['id'];
+      final Element? age = row.querySelector(config.listCommentAgeSelector);
+      final Element? author = row.querySelector(
+        config.listCommentAuthorSelector,
+      );
       comments.add(
         Comment(
           id: id,
           parent: int.tryParse(parentId ?? '') ?? -1,
-          time: _timestamp(row.querySelector('.age')) ?? 0,
-          by:
-              row.querySelector('.comhead a[href^="user?id="]')?.text.trim() ??
-              '',
+          time: _timestamp(age) ?? 0,
+          by: author?.text.trim() ?? '',
           text: HtmlUtils.parseHtml(body.innerHtml),
           score: 0,
           kids: const <int>[],
@@ -229,7 +224,7 @@ class HackerNewsWebRepository with Loggable {
         ),
       );
     }
-    _completeListPage(type, page, document);
+    _completeListPage(type, page, document, config);
     return comments;
   }
 
@@ -251,8 +246,13 @@ class HackerNewsWebRepository with Loggable {
   }) async* {
     final Document? document = await _fetchListPage(storyType, page);
     if (document == null) return;
-    final List<Element> titles = document.querySelectorAll(_storySelector);
-    final List<Element> subtexts = document.querySelectorAll(_subtextSelector);
+    final RemoteConfigState config = _remoteConfigCubit.state;
+    final List<Element> titles = document.querySelectorAll(
+      config.storySelector,
+    );
+    final List<Element> subtexts = document.querySelectorAll(
+      config.subtextSelector,
+    );
     final Set<int> fetchedStoryIds = <int>{};
     for (int i = 0; i < min(titles.length, subtexts.length); i++) {
       final Element titleElement = titles[i];
@@ -263,18 +263,18 @@ class HackerNewsWebRepository with Loggable {
 
       // Fall back to the profile link if a cached selector still uses hnuser.
       final Element? userElement =
-          subtextElement.querySelector(_userSelector) ??
-          subtextElement.querySelector('a[href^="user?id="]');
+          subtextElement.querySelector(config.userSelector) ??
+          subtextElement.querySelector(config.userFallbackSelector);
       final String? user = userElement?.text.trim();
 
       final Element? postDateElement =
-          subtextElement.querySelector(_ageSelector) ??
-          subtextElement.querySelector('.age');
+          subtextElement.querySelector(config.ageSelector) ??
+          subtextElement.querySelector(config.ageFallbackSelector);
 
       final int? timestamp = _timestamp(postDateElement);
 
       final Element? cmtCountElement = subtextElement
-          .querySelectorAll(_cmtCountSelector)
+          .querySelectorAll(config.cmtCountSelector)
           .lastOrNull;
       final String cmtCountStr =
           cmtCountElement?.nodes.firstOrNull?.text
@@ -284,12 +284,14 @@ class HackerNewsWebRepository with Loggable {
       final int cmtCount = int.tryParse(cmtCountStr) ?? 0;
 
       final Element? titlelineElement = titleElement.querySelector(
-        _titlelineSelector,
+        config.titlelineSelector,
       );
       final String title = titlelineElement?.nodes.firstOrNull?.text ?? '';
       final String url = titlelineElement?.attributes['href'] ?? '';
 
-      final Element? ptElement = subtextElement.querySelector(_pointSelector);
+      final Element? ptElement = subtextElement.querySelector(
+        config.pointSelector,
+      );
 
       final String? pointsStr = ptElement?.nodes.firstOrNull?.text;
       final int? points = int.tryParse(pointsStr?.split(' ').firstOrNull ?? '');
@@ -330,15 +332,15 @@ class HackerNewsWebRepository with Loggable {
     }
     // Space out consecutive page requests to avoid rate limiting.
     if (titles.isNotEmpty) await Future<void>.delayed(AppDurations.twoSeconds);
-    _completeListPage(storyType, page, document);
+    _completeListPage(storyType, page, document, config);
   }
 
   static const String _favoritesBaseUrl =
       'https://news.ycombinator.com/favorites?id=';
-  static const String _aThingSelector = '#hnmain .athing';
 
   Future<Iterable<int>> fetchFavorites({required String of}) async {
     final bool isOnWifi = await _isOnWifi;
+    final String favoriteSelector = _remoteConfigCubit.state.favoriteSelector;
     final String username = of;
     final List<int> allIds = <int>[];
     int page = 1;
@@ -357,7 +359,7 @@ class HackerNewsWebRepository with Loggable {
 
         final Document document = parse(response.data);
         final List<Element> elements = document.querySelectorAll(
-          _aThingSelector,
+          favoriteSelector,
         );
         final Iterable<int> parsedIds = elements
             .map((Element e) => int.tryParse(e.id))
@@ -397,27 +399,6 @@ class HackerNewsWebRepository with Loggable {
 
   static const String _itemBaseUrl = 'https://news.ycombinator.com/item?id=';
 
-  String get _athingComtrSelector =>
-      _remoteConfigCubit.state.athingComtrSelector;
-
-  String get _commentTextSelector =>
-      _remoteConfigCubit.state.commentTextSelector;
-
-  String get _commentHeadSelector =>
-      _remoteConfigCubit.state.commentHeadSelector;
-
-  String get _commentAgeSelector => _remoteConfigCubit.state.commentAgeSelector;
-
-  String get _commentIndentSelector =>
-      _remoteConfigCubit.state.commentIndentSelector;
-
-  /// The marker Hacker News prints in the head of a dead comment. It is only
-  /// present on pages requested by a user who turned on showdead.
-  static const String _deadMarker = '[dead]';
-
-  /// The login link of the top bar, which a logged in user does not get.
-  static const String _loginLinkSelector = '.pagetop a[href^="login"]';
-
   /// Fetches the comments of [item] from its Hacker News page.
   ///
   /// When [cookie] holds the session of a user who has showdead turned on in
@@ -433,6 +414,7 @@ class HackerNewsWebRepository with Loggable {
     VoidCallback? onSessionExpired,
   }) async* {
     final bool isOnWifi = await _isOnWifi;
+    final RemoteConfigState config = _remoteConfigCubit.state;
     bool isSessionChecked = cookie == null;
     final int itemId = item.id;
     final int? descendants = item is Story ? item.descendants : null;
@@ -466,13 +448,13 @@ class HackerNewsWebRepository with Loggable {
 
         if (!isSessionChecked) {
           isSessionChecked = true;
-          if (document.querySelector(_loginLinkSelector) != null) {
+          if (document.querySelector(config.loginLinkSelector) != null) {
             onSessionExpired?.call();
           }
         }
 
         final List<Element> elements = document.querySelectorAll(
-          _athingComtrSelector,
+          config.athingComtrSelector,
         );
         return elements;
       } on DioException catch (e) {
@@ -523,7 +505,7 @@ class HackerNewsWebRepository with Loggable {
 
         /// Get comment text.
         final Element? cmtTextElement = element.querySelector(
-          _commentTextSelector,
+          config.commentTextSelector,
         );
         final String parsedText = await compute(
           HtmlUtils.parseHtml,
@@ -532,17 +514,17 @@ class HackerNewsWebRepository with Loggable {
 
         /// Get comment author.
         final Element? cmtHeadElement = element.querySelector(
-          _commentHeadSelector,
+          config.commentHeadSelector,
         );
         final String? cmtAuthor = cmtHeadElement?.text;
-        final bool isDead =
-            (cmtHeadElement?.parent ?? element.querySelector('.comhead'))?.text
-                .contains(_deadMarker) ??
-            false;
+        final Element? header =
+            element.querySelector(config.commentHeaderSelector) ??
+            cmtHeadElement?.parent;
+        final bool isDead = header?.text.contains(config.deadMarker) ?? false;
 
         /// Get comment age.
         final Element? cmtAgeElement = element.querySelector(
-          _commentAgeSelector,
+          config.commentAgeSelector,
         );
         final String? ageString = cmtAgeElement?.attributes['title']
             ?.split(' ')
@@ -556,7 +538,7 @@ class HackerNewsWebRepository with Loggable {
 
         /// Get comment indent.
         final Element? cmtIndentElement = element.querySelector(
-          _commentIndentSelector,
+          config.commentIndentSelector,
         );
         final String? indentString = cmtIndentElement?.attributes['indent'];
         final int indent = indentString == null

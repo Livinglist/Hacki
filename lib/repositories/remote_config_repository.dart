@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
+import 'package:hacki/config/constants.dart';
 
 class RemoteConfigRepository {
   RemoteConfigRepository({Dio? dio}) : _dio = dio ?? Dio();
@@ -12,19 +13,24 @@ class RemoteConfigRepository {
       'https://raw.githubusercontent.com/Livinglist/Hacki/master/assets/';
 
   Future<Map<String, dynamic>> fetchRemoteConfig() async {
+    final String data;
     if (kReleaseMode) {
-      const String fileName = 'remote-config.json';
-      final Response<dynamic> response = await _dio.get('$_path$fileName');
-      final String data = response.data as String? ?? '';
-      final Map<String, dynamic> json =
-          jsonDecode(data) as Map<String, dynamic>;
-      return json;
+      final Response<String> response = await _dio.get<String>(
+        '${_path}remote-config.json',
+        options: Options(
+          responseType: ResponseType.plain,
+          connectTimeout: AppDurations.tenSeconds,
+          receiveTimeout: AppDurations.tenSeconds,
+        ),
+      );
+      data = response.data ?? '';
     } else {
-      const String fileName = 'remote-config-dev.json';
-      final String data = await rootBundle.loadString('assets/$fileName');
-      final Map<String, dynamic> json =
-          jsonDecode(data) as Map<String, dynamic>;
-      return json;
+      data = await rootBundle.loadString('assets/remote-config-dev.json');
     }
+    final Object? json = jsonDecode(data);
+    if (json is! Map<String, dynamic>) {
+      throw const FormatException('Expected a remote config JSON object.');
+    }
+    return json;
   }
 }

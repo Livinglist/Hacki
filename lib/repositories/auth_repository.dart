@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:dio/dio.dart';
 import 'package:hacki/config/constants.dart';
 import 'package:hacki/config/locator.dart';
+import 'package:hacki/cubits/cubits.dart';
 import 'package:hacki/extensions/extensions.dart';
 import 'package:hacki/models/models.dart';
 import 'package:hacki/repositories/post_repository.dart';
@@ -18,11 +19,16 @@ import 'package:html/parser.dart';
 ///
 /// For posting actions such as posting a comment, see [PostRepository].
 class AuthRepository extends PostableRepository with Loggable {
-  AuthRepository({super.dio, PreferenceRepository? preferenceRepository})
-    : _preferenceRepository =
-          preferenceRepository ?? locator.get<PreferenceRepository>();
+  AuthRepository({
+    super.dio,
+    PreferenceRepository? preferenceRepository,
+    RemoteConfigState Function()? remoteConfig,
+  }) : _preferenceRepository =
+           preferenceRepository ?? locator.get<PreferenceRepository>(),
+       _remoteConfig = remoteConfig ?? RemoteConfigState.init;
 
   final PreferenceRepository _preferenceRepository;
+  final RemoteConfigState Function() _remoteConfig;
 
   /// The shortest time between two logins made to get a session. Frequent
   /// logins get an address challenged with a captcha.
@@ -205,6 +211,7 @@ class AuthRepository extends PostableRepository with Loggable {
     final String? cookie = await sessionCookie();
     if (cookie == null) return false;
 
+    final RemoteConfigState config = _remoteConfig();
     final Options options = Options(
       headers: <String, String>{HttpHeaders.cookieHeader: cookie},
       connectTimeout: AppDurations.tenSeconds,
@@ -223,17 +230,21 @@ class AuthRepository extends PostableRepository with Loggable {
         options: options,
       );
       final Document page = parse(response.data ?? '');
-      if (page.querySelector('.pagetop a[href^="login"]') != null) {
+      if (page.querySelector(config.loginLinkSelector) != null) {
         await invalidateSession(cookie);
         return null;
       }
 
-      // The page can also contain flag links for replies.
+      // A broad selector can also match other actions or flags for replies.
       for (final Element link in page.querySelectorAll(
-        'a[href^="flag?"], a[href^="/flag?"]',
+        config.flagLinkSelector,
       )) {
-        final Uri? uri = Uri.tryParse(link.attributes['href']!);
-        if (uri == null || uri.queryParameters['id'] != id.toString()) {
+        final Uri? uri = Uri.tryParse(link.attributes['href'] ?? '');
+        if (uri == null ||
+            uri.hasScheme ||
+            uri.hasAuthority ||
+            (uri.path != 'flag' && uri.path != '/flag') ||
+            uri.queryParameters['id'] != id.toString()) {
           continue;
         }
         final String? auth = uri.queryParameters['auth'];

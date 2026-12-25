@@ -1,6 +1,5 @@
 package com.jiaqifeng.hacki.widget
 
-import android.content.Context
 import android.text.Html
 import android.text.format.DateUtils
 import android.util.Log
@@ -8,6 +7,7 @@ import org.json.JSONArray
 import org.json.JSONException
 import org.json.JSONObject
 import org.jsoup.Jsoup
+import org.jsoup.select.Selector.SelectorParseException
 import java.io.File
 import java.io.IOException
 import java.net.HttpURLConnection
@@ -17,6 +17,7 @@ import java.util.concurrent.Callable
 import java.util.concurrent.Executors
 
 private const val API = "https://hacker-news.firebaseio.com/v0/"
+internal const val DEFAULT_STORY_SELECTOR = "#hnmain tr.athing[id]:not(.comtr)"
 
 internal enum class StorySource(val label: String, val webPath: String? = null) {
     TOP("Top"),
@@ -38,13 +39,21 @@ internal enum class StorySource(val label: String, val webPath: String? = null) 
         get() = if (webPath == null) "$API${name.lowercase()}stories.json"
         else "https://news.ycombinator.com/$webPath"
 
-    fun storyIds(data: String): List<Int> {
+    fun storyIds(data: String, selector: String = DEFAULT_STORY_SELECTOR): List<Int> {
         val ids = if (webPath == null) {
             val array = JSONArray(data)
             List(array.length()) { array.optInt(it) }
         } else {
-            Jsoup.parse(data).select("#hnmain tr.athing[id]:not(.comtr)")
-                .mapNotNull { it.id().toIntOrNull() }
+            val page = Jsoup.parse(data)
+            fun selectIds(query: String) = page.select(query).mapNotNull { it.id().toIntOrNull() }
+
+            // The app and Jsoup can support different CSS selectors.
+            val configured = try {
+                if (selector.isBlank() || selector == DEFAULT_STORY_SELECTOR) emptyList() else selectIds(selector)
+            } catch (_: SelectorParseException) {
+                emptyList()
+            }
+            if (configured.any { it > 0 }) configured else selectIds(DEFAULT_STORY_SELECTOR)
         }
         return ids.filter { it > 0 }.distinct()
     }
@@ -105,10 +114,9 @@ internal data class StorySnapshot(val stories: List<Story>, val fetchedAt: Long)
 
 internal class StoryRepository(
     private val cacheDir: File,
+    private val storySelector: String = DEFAULT_STORY_SELECTOR,
     private val fetch: (String) -> String = ::request,
 ) {
-    constructor(context: Context) : this(context.cacheDir)
-
     fun refresh(source: StorySource, limit: Int): StorySnapshot? {
         val stories = fetchStories(source, limit)
         if (stories.size < limit) {
@@ -152,7 +160,7 @@ internal class StoryRepository(
         File(cacheDir, "stories-${source.name}-$count.json")
 
     private fun fetchStories(source: StorySource, limit: Int): List<Story> {
-        val ids = readData { source.storyIds(fetch(source.url)) } ?: return emptyList()
+        val ids = readData { source.storyIds(fetch(source.url), storySelector) } ?: return emptyList()
         val stories = mutableListOf<Story>()
         val workers = Executors.newFixedThreadPool(minOf(limit, 5))
         try {

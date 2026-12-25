@@ -18,16 +18,25 @@ abstract final class HtmlUtils {
       ?.querySelectorAll(selector)
       .map((dom.Element element) => element.id);
 
-  static Map<String, String>? getHiddenFormValues(dynamic input) {
-    final Iterable<dom.Element>? hiddenInputs = getBody(input)
-        ?.getElementsByTagName('form')
-        .first
-        .querySelectorAll("input[type='hidden']");
-    return <String, String>{
-      if (hiddenInputs != null)
-        for (final dom.Element hiddenInput in hiddenInputs)
-          hiddenInput.attributes['name']!: hiddenInput.attributes['value']!,
-    };
+  static Map<String, String> getHiddenFormValues(
+    Object? input, {
+    required String formSelector,
+    required String hiddenInputSelector,
+  }) {
+    final Map<String, String> values = <String, String>{};
+    if (input == null) return values;
+    final dom.Element? form = getBody(input)?.querySelector(formSelector);
+    if (form == null) return values;
+    for (final dom.Element field in form.querySelectorAll(
+      hiddenInputSelector,
+    )) {
+      final String? name = field.attributes['name'];
+      final String? value = field.attributes['value'];
+      if (name != null && name.isNotEmpty && value != null) {
+        values[name] = value;
+      }
+    }
+    return values;
   }
 
   static final RegExp _codeBlock = RegExp(

@@ -9,10 +9,20 @@ on:
   pull_request:
     paths:
       - ".github/workflows/parser_check.yml"
+      - "assets/remote-config.json"
+      - "assets/remote-config-dev.json"
       - "scripts/**"
+      - "lib/config/hn_selectors.dart"
+      - "lib/cubits/remote_config/**"
+      - "lib/services/story_widget_service.dart"
       - "lib/utils/html_utils.dart"
+      - "android/app/src/main/kotlin/com/jiaqifeng/hacki/widget/StoryRepository.kt"
+      - "ios/StoryWidget/Models/StoryType.swift"
+      - "lib/repositories/auth_repository.dart"
       - "lib/repositories/hacker_news_repository.dart"
       - "lib/repositories/hacker_news_web_repository.dart"
+      - "lib/repositories/post_repository.dart"
+      - "lib/repositories/remote_config_repository.dart"
 
 defaults:
   run:
@@ -28,7 +38,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: dart-lang/setup-dart@v1
       - run: dart pub get --enforce-lockfile
-      - name: Check API and website comment formatting
+      - name: Validate both remote configs and check API and website comment formatting
         run: dart run bin/parser_verifier.dart --fixtures-only
 
   parser_check:
@@ -42,7 +52,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: dart-lang/setup-dart@v1
       - run: dart pub get --enforce-lockfile
-      - name: Check comment formatting and live Hacker News markup
+      - name: Check comment formatting and live Hacker News markup with release selectors
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: dart run bin/parser_verifier.dart

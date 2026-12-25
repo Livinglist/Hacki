@@ -19,11 +19,20 @@ abstract final class StoryWidgetService {
       'light': _palette(mode == ThemeMode.dark ? dark : light),
       'dark': _palette(mode == ThemeMode.light ? light : dark),
     });
+    await _send('updateTheme', theme);
+  }
+
+  /// Widgets parse web feeds while the app is closed. Share the validated
+  /// selector so they can use the same config without fetching it again.
+  static Future<void> updateStorySelector(String selector) =>
+      _send('updateStorySelector', selector);
+
+  static Future<void> _send(String method, String value) async {
     try {
-      await _channel.invokeMethod<void>('updateTheme', theme);
-    } on PlatformException catch (error, stackTrace) {
+      await _channel.invokeMethod<void>(method, value);
+    } on Exception catch (error, stackTrace) {
       locator.get<Logger>().w(
-        'Failed to update the story widget theme.',
+        'Story widget update failed for $method.',
         error: error,
         stackTrace: stackTrace,
       );

@@ -24,6 +24,19 @@ void main() {
 
   tearDown(() => messenger.setMockMethodCallHandler(channel, null));
 
+  test('passes the story selector to the native widgets', () async {
+    const String selector = '#stories .entry';
+    final List<MethodCall> calls = <MethodCall>[];
+    messenger.setMockMethodCallHandler(channel, (MethodCall call) async {
+      calls.add(call);
+      return null;
+    });
+
+    await StoryWidgetService.updateStorySelector(selector);
+    expect(calls.single.method, 'updateStorySelector');
+    expect(calls.single.arguments, selector);
+  });
+
   test(
     'shares the selected font and both story palettes in system mode',
     () async {

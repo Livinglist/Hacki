@@ -72,6 +72,36 @@ class StoryRepositoryTest {
     }
 
     @Test
+    fun usesTheConfiguredSelectorForWebFeedsOnly() {
+        val repository = StoryRepository(cache.root, "article.story") { path ->
+            when (path) {
+                "${website}pool" -> """<article class="story" id="23"></article>"""
+                "${api}topstories.json" -> "[24]"
+                "${api}item/23.json" -> item(23)
+                "${api}item/24.json" -> item(24)
+                else -> error("Unexpected URL: $path")
+            }
+        }
+
+        assertEquals(23, repository.refresh(StorySource.POOL, 1)!!.stories.single().id)
+        assertEquals(24, repository.refresh(StorySource.TOP, 1)!!.stories.single().id)
+    }
+
+    @Test
+    fun usesBuiltInWebSelectorWhenTheOverrideIsUnusable() {
+        val page = """
+            <table id="hnmain">
+                <tr class="athing" id="21"></tr>
+                <tr class="athing comtr" id="20"></tr>
+                <tr class="other" id="invalid"></tr>
+            </table>
+        """.trimIndent()
+        for (selector in listOf("", "tr[", ".missing", ".other")) {
+            assertEquals(selector, listOf(21), StorySource.POOL.storyIds(page, selector))
+        }
+    }
+
+    @Test
     fun preservesFeedOrderAndFetchesOnlyEnoughReplacements() {
         val requests = ConcurrentLinkedQueue<String>()
         val repository = StoryRepository(cache.root) { path ->

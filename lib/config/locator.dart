@@ -30,16 +30,28 @@ Future<void> setUpLocator() async {
   // The proxy has to be in place before anything below makes a request.
   await locator.get<NetworkProxyService>().init();
 
+  RemoteConfigState remoteConfig() => locator.get<RemoteConfigCubit>().state;
+
   locator
     ..registerSingleton<SembastRepository>(SembastRepository())
     ..registerSingleton<RemoteConfigRepository>(RemoteConfigRepository())
-    ..registerSingleton<RemoteConfigCubit>(RemoteConfigCubit())
+    ..registerSingleton<RemoteConfigCubit>(
+      RemoteConfigCubit(
+        updateWidgetSelector: Platform.isIOS || Platform.isAndroid
+            ? StoryWidgetService.updateStorySelector
+            : null,
+      ),
+    )
     ..registerSingleton<HackerNewsRepository>(HackerNewsRepository())
     ..registerSingleton<HackerNewsWebRepository>(HackerNewsWebRepository())
     ..registerSingleton<HistoryRepository>(HistoryRepository())
     ..registerSingleton<SearchRepository>(SearchRepository())
-    ..registerSingleton<AuthRepository>(AuthRepository())
-    ..registerSingleton<PostRepository>(PostRepository())
+    ..registerSingleton<AuthRepository>(
+      AuthRepository(remoteConfig: remoteConfig),
+    )
+    ..registerSingleton<PostRepository>(
+      PostRepository(remoteConfig: remoteConfig),
+    )
     ..registerSingleton<OfflineRepository>(OfflineRepository())
     ..registerSingleton<CollapseStateCacheRepository>(
       CollapseStateCacheRepository(),

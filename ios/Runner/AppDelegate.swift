@@ -45,17 +45,21 @@ import WidgetKit
             binaryMessenger: engineBridge.applicationRegistrar.messenger()
         )
         widgetChannel.setMethodCallHandler { call, result in
-            guard call.method == "updateTheme" else {
+            let key: String
+            switch call.method {
+            case "updateTheme": key = "storyWidgetTheme"
+            case "updateStorySelector": key = "storyWidgetSelector"
+            default:
                 result(FlutterMethodNotImplemented)
                 return
             }
-            guard let theme = call.arguments as? String,
+            guard let value = call.arguments as? String, !value.isEmpty,
                   let defaults = UserDefaults(suiteName: "group.com.jiaqi.hacki") else {
-                result(FlutterError(code: "WIDGET_THEME", message: "Cannot save widget theme", details: nil))
+                result(FlutterError(code: "WIDGET_SETTING", message: "Cannot save widget setting", details: nil))
                 return
             }
-            if defaults.string(forKey: "storyWidgetTheme") != theme {
-                defaults.set(theme, forKey: "storyWidgetTheme")
+            if defaults.string(forKey: key) != value {
+                defaults.set(value, forKey: key)
                 WidgetCenter.shared.reloadTimelines(ofKind: "StoryWidget")
             }
             result(nil)

@@ -34,14 +34,25 @@ class MainActivity : FlutterActivity() {
             "hacki/story_widget",
         ).also { channel ->
             channel.setMethodCallHandler { call, result ->
-                val theme = call.arguments as? String
-                when {
-                    call.method != "updateTheme" -> result.notImplemented()
-                    theme == null -> result.error("WIDGET_THEME", "Missing widget theme", null)
-                    else -> {
-                        StoryWidgetProvider.updateTheme(applicationContext, theme)
-                        result.success(null)
+                val value = call.arguments as? String
+                when (call.method) {
+                    "updateTheme" -> {
+                        if (value == null) {
+                            result.error("WIDGET_THEME", "Missing widget theme", null)
+                        } else {
+                            StoryWidgetProvider.updateTheme(applicationContext, value)
+                            result.success(null)
+                        }
                     }
+                    "updateStorySelector" -> {
+                        if (value.isNullOrBlank()) {
+                            result.error("WIDGET_SELECTOR", "Missing widget story selector", null)
+                        } else {
+                            StoryWidgetProvider.updateStorySelector(applicationContext, value)
+                            result.success(null)
+                        }
+                    }
+                    else -> result.notImplemented()
                 }
             }
         }

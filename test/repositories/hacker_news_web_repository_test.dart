@@ -30,7 +30,9 @@ void main() {
     setUp(() {
       requests = <Uri>[];
       remoteConfigCubit = _MockRemoteConfigCubit();
-      when(() => remoteConfigCubit.state).thenReturn(RemoteConfigState.init());
+      when(
+        () => remoteConfigCubit.state,
+      ).thenReturn(const RemoteConfigState.init());
       hackerNewsRepository = MockHackerNewsRepository();
       httpClient = HttpClient();
       dio = Dio();
@@ -207,6 +209,52 @@ line<p>See <a href="https://example.com/full">example…</a></p></div>
       expect(requests.last.query, 'next=21');
     });
 
+    test('uses configured highlight rows, metadata and More links', () async {
+      when(() => remoteConfigCubit.state).thenReturn(
+        RemoteConfigState(
+          data: <String, dynamic>{
+            'listCommentSelector': '.highlight',
+            'listCommentTextSelector': '.body',
+            'listCommentParentSelector': '.parent',
+            'listCommentAgeSelector': 'time',
+            'listCommentAuthorSelector': '.author',
+            'moreLinkPrimarySelector': '.forward',
+            'moreLinkSelector': '.older',
+          },
+        ),
+      );
+      responseHtml = _page('''
+<tr class="highlight" id="42"><td>
+  <span class="author">alice</span>
+  <time title="2026-11-13T17:55:28"></time>
+  <a class="parent" href="item?id=11">parent</a>
+  <div class="body">Hello</div>
+</td></tr>
+<tr><td>
+  <a class="morelink" href="highlights?next=1">Other</a>
+  <a class="forward" href="highlights?next=2">Next</a>
+</td></tr>
+''');
+      const StoryType type = StoryType.highlights;
+      final List<Comment> comments = await repository.fetchListComments(
+        type,
+        page: 1,
+      );
+      expect(comments.single.id, 42);
+      expect(comments.single.by, 'alice');
+      expect(comments.single.parent, 11);
+      expect(comments.single.time, isPositive);
+      expect(comments.single.text, 'Hello');
+
+      responseHtml = _page('''
+<tr><td><a class="older" href="highlights?next=3">Older</a></td></tr>
+''');
+      await repository.fetchListComments(type, page: 2);
+      expect(requests.last.query, 'next=2');
+      await repository.fetchListComments(type, page: 3);
+      expect(requests.last.query, 'next=3');
+    });
+
     for (final bool hasLegacyClass in <bool>[false, true]) {
       test(
         'parses ${hasLegacyClass ? 'legacy' : 'classless'} author links',
@@ -235,7 +283,7 @@ line<p>See <a href="https://example.com/full">example…</a></p></div>
 
     test('parses classless authors with a cached hnuser selector', () async {
       when(() => remoteConfigCubit.state).thenReturn(
-        const RemoteConfigState(
+        RemoteConfigState(
           data: <String, dynamic>{'userSelector': '.subline > .hnuser'},
         ),
       );
@@ -252,7 +300,7 @@ line<p>See <a href="https://example.com/full">example…</a></p></div>
 
     test('preserves a matching configured author selector', () async {
       when(() => remoteConfigCubit.state).thenReturn(
-        const RemoteConfigState(
+        RemoteConfigState(
           data: <String, dynamic>{'userSelector': '.custom-author'},
         ),
       );
@@ -270,6 +318,30 @@ by <a href="user?id=other">other</a>
           .first;
 
       expect(story.by, 'configured-user');
+    });
+
+    test('uses configured fallback selectors for story metadata', () async {
+      when(() => remoteConfigCubit.state).thenReturn(
+        RemoteConfigState(
+          data: <String, dynamic>{
+            'userFallbackSelector': '.author',
+            'ageFallbackSelector': '.timestamp',
+          },
+        ),
+      );
+      responseHtml = _page(
+        _storyRows(
+          id: 1,
+          authorHtml: '<span class="author">alice</span>',
+        ).replaceFirst('class="age"', 'class="timestamp"'),
+      );
+
+      final Story story = await repository
+          .fetchStoriesStream(StoryType.pool, page: 1)
+          .first;
+
+      expect(story.by, 'alice');
+      expect(story.time, isPositive);
     });
 
     test('reads all author text and trims surrounding whitespace', () async {
@@ -306,7 +378,7 @@ by <a href="user?id=alice">
     });
   });
 
-  group('fetchCommentsStream', () {
+  group('fetchCommentsStream and fetchFavorites', () {
     const MethodChannel connectivityChannel = MethodChannel(
       'dev.fluttercommunity.plus/connectivity',
     );
@@ -326,7 +398,9 @@ by <a href="user?id=alice">
             (MethodCall call) async => <String>['wifi'],
           );
       remoteConfigCubit = _MockRemoteConfigCubit();
-      when(() => remoteConfigCubit.state).thenReturn(RemoteConfigState.init());
+      when(
+        () => remoteConfigCubit.state,
+      ).thenReturn(const RemoteConfigState.init());
       httpClient = HttpClient();
       dio = Dio();
       commentsDio = Dio();
@@ -376,6 +450,75 @@ by <a href="user?id=alice">
       'descendants': descendants,
       'kids': const <int>[2],
     });
+
+    testWidgets('selects configured favorite rows', (
+      WidgetTester tester,
+    ) async {
+      when(() => remoteConfigCubit.state).thenReturn(
+        RemoteConfigState(
+          data: <String, dynamic>{'favoriteSelector': '.starred'},
+        ),
+      );
+      pages[1] = _page('<tr id="42" class="starred"><td>Story</td></tr>');
+      final Future<Iterable<int>> ids = repository.fetchFavorites(of: 'alice');
+      await tester.pump(Duration.zero);
+
+      // Only the first story page has a result. The next story page and
+      // the first comment page each incur another rate-limit delay.
+      pages.clear();
+      await tester.pump(AppDurations.twoSeconds * 3);
+
+      expect(await ids, <int>[42]);
+    });
+
+    test('uses configured login links and dead comment headers', () async {
+      when(() => remoteConfigCubit.state).thenReturn(
+        RemoteConfigState(
+          data: <String, dynamic>{
+            'loginLinkSelector': '.sign-in',
+            'commentHeaderSelector': '.status',
+            'deadMarker': '[removed]',
+          },
+        ),
+      );
+      final String row = _commentRow(id: 2, author: 'alice', text: 'Hello');
+      pages[1] = _page(
+        row.replaceFirst('<br>', '<span class="status">[removed]</span>'),
+        topBar: '<a class="sign-in">Login</a>',
+      );
+      int expired = 0;
+
+      final Comment comment = await repository
+          .fetchCommentsStream(
+            story(descendants: 1),
+            cookie: 'user=session',
+            onSessionExpired: () => expired++,
+          )
+          .first;
+
+      expect(expired, 1);
+      expect(comment.dead, isTrue);
+    });
+
+    test(
+      'checks the author parent when the header no longer matches',
+      () async {
+        pages[1] = _page(
+          _commentRow(
+            id: 2,
+            author: 'alice',
+            text: 'Hello',
+            marks: '[dead]',
+          ).replaceFirst('comhead', 'new-header'),
+        );
+
+        final Comment comment = await repository
+            .fetchCommentsStream(story(descendants: 1), cookie: 'user=session')
+            .first;
+
+        expect(comment.dead, isTrue);
+      },
+    );
 
     test('joins wrapped prose and preserves paragraphs and code', () async {
       pages[1] = _page(
@@ -527,7 +670,7 @@ by <a href="user?id=alice">
 
   group('author selector configuration', () {
     test('the default selector matches classless author links', () {
-      final String selector = RemoteConfigState.init().userSelector;
+      final String selector = const RemoteConfigState.init().userSelector;
 
       expect(
         parse(

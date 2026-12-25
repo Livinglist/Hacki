@@ -20,7 +20,20 @@ enum StoryType {
             ids = try JSONDecoder().decode([Int].self, from: data)
         case .web:
             let page = try SwiftSoup.parse(String(decoding: data, as: UTF8.self))
-            ids = try page.select("#hnmain tr.athing[id]:not(.comtr)").compactMap { Int($0.id()) }
+            func matchingIDs(_ selector: String) throws -> [Int] {
+                try page.select(selector).compactMap { Int($0.id()) }
+            }
+
+            // SwiftSoup may reject a selector supported by the app's HTML parser.
+            let fallback = "#hnmain tr.athing[id]:not(.comtr)"
+            let defaults = UserDefaults(suiteName: "group.com.jiaqi.hacki")
+            if let selector = defaults?.string(forKey: "storyWidgetSelector"),
+               !selector.isEmpty, selector != fallback,
+               let matches = try? matchingIDs(selector), matches.contains(where: { $0 > 0 }) {
+                ids = matches
+            } else {
+                ids = try matchingIDs(fallback)
+            }
         }
         var seen = Set<Int>()
         return ids.filter { $0 > 0 && seen.insert($0).inserted }

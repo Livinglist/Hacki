@@ -13,6 +13,8 @@ import androidx.work.Worker
 import androidx.work.WorkerParameters
 import androidx.work.workDataOf
 
+private const val STORY_SELECTOR_KEY = "storySelector"
+
 internal fun Context.widgetPreferences() = getSharedPreferences("story_widgets", Context.MODE_PRIVATE)
 
 internal fun Context.storySource(id: Int): StorySource {
@@ -71,6 +73,14 @@ class StoryWidgetProvider : AppWidgetProvider() {
             enqueue(context, context.widgetIds(), refresh = false)
         }
 
+        internal fun updateStorySelector(context: Context, selector: String) {
+            val preferences = context.widgetPreferences()
+            if (preferences.getString(STORY_SELECTOR_KEY, DEFAULT_STORY_SELECTOR) == selector) return
+            preferences.edit().putString(STORY_SELECTOR_KEY, selector).apply()
+            val ids = context.widgetIds().filter { context.storySource(it).webPath != null }
+            enqueue(context, ids.toIntArray())
+        }
+
         internal fun enqueue(context: Context, ids: IntArray, refresh: Boolean = true) {
             ids.map { context.storySource(it) }.distinct().forEach { source ->
                 val request = OneTimeWorkRequestBuilder<StoryWidgetWorker>()
@@ -92,7 +102,8 @@ class StoryWidgetWorker(context: Context, parameters: WorkerParameters) : Worker
         val source = StorySource.fromSavedName(inputData.getString("source")) ?: return Result.failure()
         val context = applicationContext
         val manager = AppWidgetManager.getInstance(context)
-        val repository = StoryRepository(context)
+        val selector = context.widgetPreferences().getString(STORY_SELECTOR_KEY, null)
+        val repository = StoryRepository(context.cacheDir, selector ?: DEFAULT_STORY_SELECTOR)
         val widgets = context.widgetIds()
             .filter { context.storySource(it) == source }
             .associateWith { WidgetSize.forWidget(manager.getAppWidgetOptions(it)) }

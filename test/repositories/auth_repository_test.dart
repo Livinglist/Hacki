@@ -5,6 +5,7 @@ import 'dart:typed_data';
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hacki/config/locator.dart';
+import 'package:hacki/cubits/cubits.dart';
 import 'package:hacki/repositories/repositories.dart';
 import 'package:logger/logger.dart';
 import 'package:mocktail/mocktail.dart';
@@ -70,8 +71,12 @@ void main() {
   ({String username, String cookie})? saved;
 
   /// The app after a restart: nothing in memory, the same device storage.
-  AuthRepository relaunch() =>
-      AuthRepository(dio: dio, preferenceRepository: preferenceRepository);
+  AuthRepository relaunch({RemoteConfigState Function()? remoteConfig}) =>
+      AuthRepository(
+        dio: dio,
+        preferenceRepository: preferenceRepository,
+        remoteConfig: remoteConfig,
+      );
 
   setUp(() {
     saved = null;
@@ -120,10 +125,7 @@ void main() {
     });
     adapter = _HackerNewsAdapter();
     dio = Dio()..httpClientAdapter = adapter;
-    repository = AuthRepository(
-      dio: dio,
-      preferenceRepository: preferenceRepository,
-    );
+    repository = relaunch();
   });
 
   tearDown(() async {
@@ -326,6 +328,26 @@ void main() {
       expect(adapter.requests.single.uri.path, '/item');
     });
 
+    test('checks only HN flag links within the configured actions', () async {
+      repository = relaunch(
+        remoteConfig: () => RemoteConfigState(
+          data: <String, dynamic>{'flagLinkSelector': '.actions a'},
+        ),
+      );
+      adapter.itemPages.add('''
+        $flag
+        <div class="actions">
+          <a>missing href</a>
+          <a href="https://example.com/flag?id=42&amp;auth=x">flag</a>
+          <a href="vote?id=42&amp;auth=x">vote</a>
+          $unflag
+        </div>
+      ''');
+
+      expect(await repository.flag(id: 42), isTrue);
+      expect(adapter.requests.single.uri.path, '/item');
+    });
+
     test('unflags the item and checks for its flag link', () async {
       adapter.itemPages.addAll(<String>['$other$unflag', '$other$flag']);
 
@@ -381,6 +403,22 @@ void main() {
       expect(saved, isNull);
       expect(adapter.requests.single.uri.path, '/item');
     });
+
+    test(
+      'detects an expired session using the current login selector',
+      () async {
+        RemoteConfigState config = const RemoteConfigState.init();
+        repository = relaunch(remoteConfig: () => config);
+        config = RemoteConfigState(
+          data: <String, dynamic>{'loginLinkSelector': 'a.sign-in'},
+        );
+        adapter.itemPages.add('<a class="sign-in">login</a>$unflag');
+
+        expect(await repository.flag(id: 42), isFalse);
+        expect(saved, isNull);
+        expect(adapter.requests.single.uri.path, '/item');
+      },
+    );
 
     test('reports a refused flag request', () async {
       adapter.itemPages.add(flag);
