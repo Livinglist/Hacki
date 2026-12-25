@@ -36,6 +36,9 @@ void main() {
         preferenceKey: any(named: 'preferenceKey'),
       ),
     ).thenAnswer((_) async => '');
+    when(
+      repository.initializeTabOrderPreference,
+    ).thenAnswer((_) async => const TabOrderPreference());
     cubit = PreferenceCubit(preferenceRepository: repository);
     await cubit.stream.firstWhere(
       (PreferenceState state) => state.status == Status.success,

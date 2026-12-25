@@ -73,12 +73,18 @@ Future<void> main({bool testing = false}) async {
   await setUpLocator();
 
   // Migrate before any app widget can persist fresh-install defaults.
-  final String initialLanguageCode = await locator
-      .get<PreferenceRepository>()
+  final PreferenceRepository preferences = locator.get<PreferenceRepository>();
+  final String initialLanguageCode = await preferences
       .initializeLanguagePreference(
         preferenceKey: const LanguagePreference().key,
       );
   L10n.languageCode = initialLanguageCode;
+
+  // HomeTabs keeps the selected feed when tabs move. If it starts on Top
+  // and the saved order arrives later, it follows Top to its new position.
+  // Load the order before runApp so index zero opens the user's first feed.
+  final TabOrderPreference initialTabOrder = await preferences
+      .initializeTabOrderPreference();
 
   EquatableConfig.stringify = true;
 
@@ -146,6 +152,7 @@ Future<void> main({bool testing = false}) async {
     HackiApp(
       savedThemeMode: savedThemeMode,
       initialLanguageCode: initialLanguageCode,
+      initialTabOrder: initialTabOrder,
     ),
   );
 
@@ -153,17 +160,13 @@ Future<void> main({bool testing = false}) async {
     final BuildContext? context = navigatorKey.currentContext;
     if (context == null) return;
 
-    unawaited(
-      DialogProxy.showLaunchDialogs(
-        context,
-        preferences: locator.get<PreferenceRepository>(),
-      ),
-    );
+    unawaited(DialogProxy.showLaunchDialogs(context, preferences: preferences));
   });
 }
 
 class HackiApp extends StatelessWidget {
   const HackiApp({
+    required this.initialTabOrder,
     super.key,
     this.savedThemeMode,
     this.initialLanguageCode = '',
@@ -171,6 +174,11 @@ class HackiApp extends StatelessWidget {
 
   final AdaptiveThemeMode? savedThemeMode;
   final String initialLanguageCode;
+
+  /// The saved order of both the home tabs and the available feeds.
+  ///
+  /// [TabCubit] reads both lists from [PreferenceCubit] during construction.
+  final TabOrderPreference initialTabOrder;
 
   @override
   Widget build(BuildContext context) {
@@ -181,8 +189,10 @@ class HackiApp extends StatelessWidget {
         ),
         BlocProvider<PreferenceCubit>(
           lazy: false,
-          create: (BuildContext context) =>
-              PreferenceCubit(initialLanguageCode: initialLanguageCode),
+          create: (BuildContext context) => PreferenceCubit(
+            initialLanguageCode: initialLanguageCode,
+            initialTabOrder: initialTabOrder,
+          ),
         ),
         BlocProvider<FilterCubit>(
           lazy: false,
