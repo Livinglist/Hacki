@@ -141,23 +141,60 @@ class _LinkPreviewState extends State<LinkPreview> {
     }
   }
 
+  Widget _buildImage({required String? imageUri, required String? iconUri}) {
+    final String url = widget.story.url.trim();
+    final String address = url.contains('://') || url.startsWith('//')
+        ? url
+        : '//$url';
+    if (url.isEmpty || Uri.tryParse(address)?.host == 'news.ycombinator.com') {
+      return FadeIn(
+        child: Image.asset(Constants.hackerNewsLogoPath, fit: BoxFit.contain),
+      );
+    }
+
+    const Widget error = FadeIn(child: Icon(Icons.public, size: Dimens.pt20));
+    if (widget.isExpandedTileEnabled) {
+      final String imageUrl = imageUri ?? Constants.favicon(url);
+      return Center(
+        child: CachedNetworkImage(
+          imageUrl: imageUrl,
+          fit: BoxFit.scaleDown,
+          cacheKey: imageUrl,
+          filterQuality: FilterQuality.none,
+          errorWidget: (_, __, ___) => error,
+        ),
+      );
+    }
+
+    Widget favicon() => Center(
+      child: CachedNetworkImage(
+        imageUrl: Constants.favicon(url),
+        fit: BoxFit.scaleDown,
+        cacheKey: iconUri,
+        errorWidget: (_, __, ___) => error,
+      ),
+    );
+    if (imageUri == null || imageUri.isEmpty) return favicon();
+    return CachedNetworkImage(
+      imageUrl: imageUri,
+      fit: BoxFit.scaleDown,
+      cacheKey: imageUri,
+      errorWidget: (_, __, ___) => favicon(),
+    );
+  }
+
   Widget _buildLinkContainer(
     double height, {
     String? title = '',
     String? desc = '',
     String? imageUri = '',
     String? iconUri = '',
-    bool isIcon = false,
   }) {
+    final Widget? image = widget.shouldShowMultimedia
+        ? _buildImage(imageUri: imageUri, iconUri: iconUri)
+        : null;
     if (widget.isExpandedTileEnabled) {
-      if (widget.shouldShowMultimedia) {
-        final String imageUrl =
-            imageUri ??
-            Constants.favicon(
-              widget.story.url.isNotEmpty
-                  ? widget.story.url
-                  : Constants.hackerNewsHomepageLink,
-            );
+      if (image != null) {
         return ImageWrapText(
           key: ValueKey<int>(widget.story.id),
           text: desc ?? '',
@@ -166,19 +203,7 @@ class _LinkPreviewState extends State<LinkPreview> {
           imageWidth: height,
           hasRead: widget.hasRead,
           isImageLeftAligned: widget.isImageLeftAligned,
-          image: Center(
-            child: CachedNetworkImage(
-              imageUrl: imageUrl,
-              fit: BoxFit.scaleDown,
-              cacheKey: imageUrl,
-              filterQuality: FilterQuality.none,
-              errorWidget: (_, __, ___) {
-                return const FadeIn(
-                  child: Icon(Icons.public, size: Dimens.pt20),
-                );
-              },
-            ),
-          ),
+          image: image,
           onTap: widget.onTap,
         );
       } else {
@@ -224,15 +249,11 @@ class _LinkPreviewState extends State<LinkPreview> {
         readableUrl: widget.story.readableUrl,
         title: widget.story.title,
         description: desc ?? title ?? 'no comment yet.'.i18n,
-        imageUri: imageUri,
-        iconUri: iconUri,
-        imagePath: Constants.hackerNewsLogoPath,
+        image: image,
         onTap: widget.onTap,
         hasRead: widget.hasRead,
         bodyTextOverflow: widget.bodyTextOverflow,
         bodyMaxLines: widget.bodyMaxLines,
-        shouldShowMultiMedia: widget.shouldShowMultimedia,
-        isIcon: isIcon,
         bgColor: widget.backgroundColor,
         radius: widget.borderRadius ?? 12,
         shouldShowUrl: widget.shouldShowUrl,
@@ -282,8 +303,8 @@ class _LinkPreviewState extends State<LinkPreview> {
                       'T_T Oops... Unable to parse the '
                               'URL, please try again later.'
                           .i18n,
-            imageUri: widget.shouldShowMultimedia ? info.image : null,
-            iconUri: widget.shouldShowMultimedia ? info.icon : null,
+            imageUri: info.image,
+            iconUri: info.icon,
           );
 
     return AnimatedCrossFade(
