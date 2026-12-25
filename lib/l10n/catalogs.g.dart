@@ -622,6 +622,9 @@ translationCatalogs = <String, Map<String, String>>{
         'Hacki ist völlig kostenlos und quelloffen. Dein Feedback '
         'motiviert mich, es noch besser zu machen.\n\nWenn du auf '
         'JA tippst, öffnet sich die GitHub-Seite von Hacki.',
+    'Hacki now opens the first tab in your saved order.':
+        'Hacki öffnet jetzt den ersten Tab in deiner gespeicherten '
+        'Reihenfolge.',
     'Hacki scans for new replies to your 15 most recent '
             'comments or stories every 5 minutes while the app is '
             'running in the foreground.':
@@ -2308,6 +2311,8 @@ translationCatalogs = <String, Map<String, String>>{
         'Hacki is completely free and open source. Your feedback '
         'keeps me motivated to make it even better.\n\nTapping YES '
         "will take you to Hacki's GitHub page.",
+    'Hacki now opens the first tab in your saved order.':
+        'Hacki now opens the first tab in your saved order.',
     'Hacki scans for new replies to your 15 most recent '
             'comments or stories every 5 minutes while the app is '
             'running in the foreground.':
@@ -3962,6 +3967,9 @@ translationCatalogs = <String, Map<String, String>>{
         'Hacki es completamente gratuito y de código abierto. Tu '
         'opinión me motiva a seguir mejorándolo.\n\nAl tocar SÍ se '
         'abrirá la página de GitHub de Hacki.',
+    'Hacki now opens the first tab in your saved order.':
+        'Hacki ahora abre la primera pestaña según el orden que '
+        'guardaste.',
     'Hacki scans for new replies to your 15 most recent '
             'comments or stories every 5 minutes while the app is '
             'running in the foreground.':
@@ -5726,6 +5734,9 @@ translationCatalogs = <String, Map<String, String>>{
         'Hacki est entièrement gratuit et open source. Vos avis me '
         'motivent à continuer de l’améliorer.\n\nTouchez OUI pour '
         'ouvrir la page GitHub de Hacki.',
+    'Hacki now opens the first tab in your saved order.':
+        'Hacki ouvre désormais le premier onglet selon l’ordre que '
+        'vous avez enregistré.',
     'Hacki scans for new replies to your 15 most recent '
             'comments or stories every 5 minutes while the app is '
             'running in the foreground.':
@@ -7480,6 +7491,8 @@ translationCatalogs = <String, Map<String, String>>{
         'Hacki पूरी तरह मुफ़्त और ओपन सोर्स है। आपकी प्रतिक्रिया '
         'इसे और बेहतर बनाने के लिए मुझे प्रेरित करती है।\n\nहाँ पर '
         'टैप करने से Hacki का GitHub पेज खुलेगा।',
+    'Hacki now opens the first tab in your saved order.':
+        'Hacki खोलने पर अब आपके सहेजे गए क्रम का पहला टैब खुलता है।',
     'Hacki scans for new replies to your 15 most recent '
             'comments or stories every 5 minutes while the app is '
             'running in the foreground.':
@@ -9035,6 +9048,8 @@ translationCatalogs = <String, Map<String, String>>{
             "will take you to Hacki's GitHub page.":
         'Hacki は完全無料のオープンソースアプリです。皆さんのご意見が、改善を続ける励みになります。\n\n'
         '「はい」をタップすると Hacki の GitHub ページが開きます。',
+    'Hacki now opens the first tab in your saved order.':
+        'Hacki の起動時に、保存した順序で先頭にあるタブが開くようになりました。',
     'Hacki scans for new replies to your 15 most recent '
             'comments or stories every 5 minutes while the app is '
             'running in the foreground.':
@@ -10413,6 +10428,8 @@ translationCatalogs = <String, Map<String, String>>{
             "will take you to Hacki's GitHub page.":
         'Hacki는 완전 무료 오픈 소스 앱입니다. 여러분의 의견은 더 나은 앱을 만드는 데 큰 힘이 '
         '됩니다.\n\n예를 탭하면 Hacki의 GitHub 페이지로 이동합니다.',
+    'Hacki now opens the first tab in your saved order.':
+        '이제 Hacki를 실행하면 저장한 탭 순서에 따라 첫 번째 탭이 열립니다.',
     'Hacki scans for new replies to your 15 most recent '
             'comments or stories every 5 minutes while the app is '
             'running in the foreground.':
@@ -11937,6 +11954,9 @@ translationCatalogs = <String, Map<String, String>>{
         'O Hacki é totalmente gratuito e de código aberto. Sua '
         'opinião me motiva a torná-lo ainda melhor.\n\nTocar em '
         'SIM abrirá a página do Hacki no GitHub.',
+    'Hacki now opens the first tab in your saved order.':
+        'Agora o Hacki abre a primeira aba na ordem que você '
+        'salvou.',
     'Hacki scans for new replies to your 15 most recent '
             'comments or stories every 5 minutes while the app is '
             'running in the foreground.':
@@ -13495,6 +13515,8 @@ translationCatalogs = <String, Map<String, String>>{
             "will take you to Hacki's GitHub page.":
         'Hacki 完全免费且开源。你的反馈是我继续改进它的动力。\n\n点击“是”将打开 Hacki 的 GitHub '
         '页面。',
+    'Hacki now opens the first tab in your saved order.':
+        'Hacki 现在会打开你排在首位的标签页。',
     'Hacki scans for new replies to your 15 most recent '
             'comments or stories every 5 minutes while the app is '
             'running in the foreground.':
@@ -14788,6 +14810,8 @@ translationCatalogs = <String, Map<String, String>>{
             "will take you to Hacki's GitHub page.":
         'Hacki 完全免費且開放原始碼。你的回饋是我持續改進它的動力。\n\n點選「是」將會開啟 Hacki 的 '
         'GitHub 頁面。',
+    'Hacki now opens the first tab in your saved order.':
+        'Hacki 現在會開啟你排在第一位的分頁。',
     'Hacki scans for new replies to your 15 most recent '
             'comments or stories every 5 minutes while the app is '
             'running in the foreground.':
