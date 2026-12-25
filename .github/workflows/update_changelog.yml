@@ -3,12 +3,18 @@ name: Update changelog and bump app version
 on:
   release:
     types: [published]
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: Published GitHub release tag (for example, v6.0.0)
+        required: true
+        type: string
 
 permissions:
   contents: read
 
 concurrency:
-  group: changelog-${{ github.event.release.id }}
+  group: changelog-${{ github.event.release.tag_name || inputs.release_tag }}
   cancel-in-progress: false
 
 jobs:
@@ -18,22 +24,36 @@ jobs:
     timeout-minutes: 20
     env:
       BASE_BRANCH: ${{ github.event.repository.default_branch }}
-      RELEASE_TAG: ${{ github.event.release.tag_name }}
-      BRANCH: chore/changelog-${{ github.event.release.id }}
+      RELEASE_TAG: ${{ github.event.release.tag_name || inputs.release_tag }}
     steps:
       - name: Check out the default branch, including the pinned Flutter SDK
         uses: actions/checkout@v7
         with:
           ref: refs/heads/${{ github.event.repository.default_branch }}
-          submodules: true
+          # Flutter reads the SDK version from Git tags in its submodule.
+          fetch-depth: 0
+          submodules: recursive
           persist-credentials: false
 
       - name: Record the published release and prepare the next app version
         id: refresh
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
+          event_file="$GITHUB_EVENT_PATH"
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
+            # Supply the same release payload that a published event provides.
+            tag=$(jq -rn --arg tag "$RELEASE_TAG" '$tag | @uri')
+            event_file="$RUNNER_TEMP/release.json"
+            gh api "repos/$GITHUB_REPOSITORY/releases/tags/$tag" --jq '{release: .}' > "$event_file"
+          fi
+          release_id=$(jq -er --arg tag "$RELEASE_TAG" \
+            '.release | select(.tag_name == $tag) | .id | numbers' "$event_file")
+          echo "release_id=$release_id" >> "$GITHUB_OUTPUT"
+
           count=$(jq length assets/changelog.json)
-          tool/update_changelog.sh
+          GITHUB_EVENT_PATH="$event_file" tool/update_changelog.sh
           if (( $(jq length assets/changelog.json) > count )); then
             echo 'added=true' >> "$GITHUB_OUTPUT"
           fi
@@ -78,6 +98,7 @@ jobs:
         if: steps.refresh.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ secrets.LIVINGLIST_CHANGELOG_TOKEN }}
+          BRANCH: chore/changelog-${{ steps.refresh.outputs.release_id }}
           NEXT_VERSION: ${{ steps.refresh.outputs.next_version }}
           ADDED: ${{ steps.refresh.outputs.added }}
         run: |
