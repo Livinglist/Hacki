@@ -38,6 +38,35 @@ class _StoriesListViewState extends State<StoriesListView>
     refreshController.dispose();
   }
 
+  bool _shouldRebuild(StoriesState previous, StoriesState current) {
+    final StoryType type = widget.storyType;
+    final List<Story>? stories = current.storiesByType[type];
+
+    // StoriesState replaces only the changed feed's list, even on a refresh
+    // that returns the same number of stories.
+    if (!identical(previous.storiesByType[type], stories) ||
+        previous.statusByType[type] != current.statusByType[type] ||
+        previous.currentPageByType[type] != current.currentPageByType[type] ||
+        previous.exhaustedTypes.contains(type) !=
+            current.exhaustedTypes.contains(type) ||
+        previous.isOfflineReading != current.isOfflineReading) {
+      return true;
+    }
+
+    // Read status is shared across feeds. A story read elsewhere can also
+    // appear in this list.
+    final Set<int> before = previous.readStoriesIds;
+    final Set<int> after = current.readStoriesIds;
+    if (stories == null ||
+        identical(before, after) ||
+        (before.isEmpty && after.isEmpty)) {
+      return false;
+    }
+    return stories.any(
+      (Story story) => before.contains(story.id) != after.contains(story.id),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final HideCubit hideCubit = context.watch<HideCubit>();
@@ -84,15 +113,7 @@ class _StoriesListViewState extends State<StoriesListView>
                 ..loadFailed();
             }
           },
-          buildWhen: (StoriesState previous, StoriesState current) =>
-              (current.currentPageByType[storyType] == 1 &&
-                  previous.currentPageByType[storyType] == 1) ||
-              (previous.storiesByType[storyType]?.length !=
-                  current.storiesByType[storyType]?.length) ||
-              (previous.readStoriesIds.length !=
-                  current.readStoriesIds.length) ||
-              (previous.statusByType[widget.storyType] !=
-                  current.statusByType[widget.storyType]),
+          buildWhen: _shouldRebuild,
           builder: (BuildContext context, StoriesState state) {
             if (state.statusByType[storyType] == Status.failure &&
                 (state.storiesByType[storyType]?.isEmpty ?? true)) {
