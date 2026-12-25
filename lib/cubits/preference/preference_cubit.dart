@@ -16,19 +16,20 @@ class PreferenceCubit extends Cubit<PreferenceState> with Loggable {
   PreferenceCubit({
     PreferenceRepository? preferenceRepository,
     String initialLanguageCode = '',
+    TabOrderPreference? initialTabOrder,
   }) : _preferenceRepository =
            preferenceRepository ?? locator.get<PreferenceRepository>(),
        super(
-         PreferenceState.init().copyWithPreference(
-           LanguagePreference(val: initialLanguageCode),
-         ),
+         PreferenceState.init()
+             .copyWithPreference(LanguagePreference(val: initialLanguageCode))
+             .copyWithPreference(initialTabOrder ?? const TabOrderPreference()),
        ) {
-    unawaited(init());
+    unawaited(init(loadTabOrder: initialTabOrder == null));
   }
 
   final PreferenceRepository _preferenceRepository;
 
-  Future<void> init() async {
+  Future<void> init({bool loadTabOrder = true}) async {
     logInfo('initializing preferences.');
     emit(state.copyWith(status: Status.inProgress));
 
@@ -36,6 +37,12 @@ class PreferenceCubit extends Cubit<PreferenceState> with Loggable {
     final String languageCode = await _preferenceRepository
         .initializeLanguagePreference(preferenceKey: language.key);
     emit(state.copyWithPreference(language.copyWith(val: languageCode)));
+
+    if (loadTabOrder) {
+      final TabOrderPreference order = await _preferenceRepository
+          .initializeTabOrderPreference();
+      emit(state.copyWithPreference(order));
+    }
 
     for (final BooleanPreference p
         in Preference.allPreferences.whereType<BooleanPreference>()) {
@@ -66,17 +73,8 @@ class PreferenceCubit extends Cubit<PreferenceState> with Loggable {
 
     for (final StringPreference p
         in Preference.allPreferences.whereType<StringPreference>()) {
-      if (p is LanguagePreference) continue;
+      if (p is LanguagePreference || p is TabOrderPreference) continue;
       final String? value = await initPreference<String>(p);
-      if (p is TabOrderPreference && value == null) {
-        final int? order = await _preferenceRepository.getInt(
-          TabOrderPreference.legacyKey,
-        );
-        if (order != null) {
-          update(TabOrderPreference.fromLegacy(order));
-          continue;
-        }
-      }
       emit(state.copyWithPreference(p.copyWith(val: value)));
     }
 

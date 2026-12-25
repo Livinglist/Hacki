@@ -108,6 +108,27 @@ void main() {
   });
 
   group('tab order', () {
+    test('keeps the preloaded tabs while other settings load', () async {
+      const TabOrderPreference order = TabOrderPreference(
+        val: 'show,top|classic,pool',
+      );
+      final PreferenceCubit preferences = PreferenceCubit(
+        preferenceRepository: PreferenceRepository(),
+        initialTabOrder: order,
+      );
+      addTearDown(preferences.close);
+      final TabCubit tabs = TabCubit(preferenceCubit: preferences);
+      addTearDown(tabs.close);
+
+      expect(tabs.state.tabs, order.tabs);
+      expect(tabs.state.availableTabs, order.availableTabs);
+      final PreferenceState loaded = await preferences.stream.firstWhere(
+        (PreferenceState state) => state.status == Status.success,
+      );
+      expect(loaded.tabs, order.tabs);
+      expect(loaded.availableTabs, order.availableTabs);
+    });
+
     test('migrates the old integer including an omitted leading Top', () async {
       SharedPreferences.setMockInitialValues(<String, Object>{
         'tabOrder': 4321,
@@ -120,6 +141,8 @@ void main() {
         StoryType.latest,
         StoryType.best,
       ]);
+      final SharedPreferences prefs = await SharedPreferences.getInstance();
+      expect(prefs.getString('tabNames'), 'top,show,ask,latest,best');
 
       preferences.update(
         TabOrderPreference.fromTabs(const <StoryType>[StoryType.bestComments]),

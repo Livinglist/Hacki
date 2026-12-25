@@ -58,6 +58,9 @@ void main() {
       SharedPreferences.setMockInitialValues(<String, Object>{
         order.key: order.value,
       });
+      final PreferenceRepository repository = PreferenceRepository();
+      final TabOrderPreference initialTabOrder = await repository
+          .initializeTabOrderPreference();
       final _MockStoriesBloc stories = _MockStoriesBloc();
       final _MockReminderCubit reminder = _MockReminderCubit();
       final _MockSplitViewCubit splitView = _MockSplitViewCubit();
@@ -71,6 +74,17 @@ void main() {
       when(() => hide.state).thenReturn(HideState.init());
       when(() => notifications.state).thenReturn(NotificationState.init());
 
+      void checkSelection() {
+        final TabBarView feeds = tester.widget<TabBarView>(
+          find.byType(TabBarView),
+        );
+        final StoriesListView visibleFeed = tester.widget<StoriesListView>(
+          find.byType(StoriesListView).hitTestable(),
+        );
+        expect(feeds.controller!.index, 0);
+        expect(visibleFeed.storyType, StoryType.show);
+      }
+
       try {
         await tester.pumpWidget(
           MultiBlocProvider(
@@ -78,7 +92,8 @@ void main() {
               BlocProvider<PreferenceCubit>(
                 lazy: false,
                 create: (_) => PreferenceCubit(
-                  preferenceRepository: PreferenceRepository(),
+                  preferenceRepository: repository,
+                  initialTabOrder: initialTabOrder,
                 ),
               ),
               BlocProvider<TabCubit>(
@@ -98,15 +113,11 @@ void main() {
             ),
           ),
         );
+        checkSelection();
         await tester.pump();
-        final TabBarView feeds = tester.widget<TabBarView>(
-          find.byType(TabBarView),
-        );
-        final StoriesListView visibleFeed = tester.widget<StoriesListView>(
-          find.byType(StoriesListView).hitTestable(),
-        );
-        expect(feeds.controller!.index, 0);
-        expect(visibleFeed.storyType, StoryType.show);
+        final BuildContext context = tester.element(find.byType(HomeScreen));
+        expect(context.read<PreferenceCubit>().state.status, Status.success);
+        checkSelection();
       } finally {
         await tester.pumpWidget(const SizedBox.shrink());
         // Let the delayed start of CountdownReminder expire after disposal.

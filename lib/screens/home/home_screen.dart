@@ -103,14 +103,6 @@ class _HomeScreenState extends State<HomeScreen>
 
   @override
   Widget build(BuildContext context) {
-    // Mount the tab controller with the saved order. Otherwise it follows
-    // Top when the initial preferences arrive, as if the user moved a tab.
-    if (context.select(
-      (PreferenceCubit cubit) => cubit.state.status.isLoading,
-    )) {
-      return const Scaffold();
-    }
-
     final BlocBuilder<PreferenceCubit, PreferenceState>
     homeScreen = BlocBuilder<PreferenceCubit, PreferenceState>(
       buildWhen: (PreferenceState previous, PreferenceState current) =>

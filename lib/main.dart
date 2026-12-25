@@ -73,12 +73,16 @@ Future<void> main({bool testing = false}) async {
   await setUpLocator();
 
   // Migrate before any app widget can persist fresh-install defaults.
-  final String initialLanguageCode = await locator
-      .get<PreferenceRepository>()
+  final PreferenceRepository preferences = locator.get<PreferenceRepository>();
+  final String initialLanguageCode = await preferences
       .initializeLanguagePreference(
         preferenceKey: const LanguagePreference().key,
       );
   L10n.languageCode = initialLanguageCode;
+
+  // Home follows a moved feed, so its first frame needs the saved order.
+  final TabOrderPreference initialTabOrder = await preferences
+      .initializeTabOrderPreference();
 
   EquatableConfig.stringify = true;
 
@@ -146,6 +150,7 @@ Future<void> main({bool testing = false}) async {
     HackiApp(
       savedThemeMode: savedThemeMode,
       initialLanguageCode: initialLanguageCode,
+      initialTabOrder: initialTabOrder,
     ),
   );
 
@@ -153,17 +158,13 @@ Future<void> main({bool testing = false}) async {
     final BuildContext? context = navigatorKey.currentContext;
     if (context == null) return;
 
-    unawaited(
-      DialogProxy.showLaunchDialogs(
-        context,
-        preferences: locator.get<PreferenceRepository>(),
-      ),
-    );
+    unawaited(DialogProxy.showLaunchDialogs(context, preferences: preferences));
   });
 }
 
 class HackiApp extends StatelessWidget {
   const HackiApp({
+    required this.initialTabOrder,
     super.key,
     this.savedThemeMode,
     this.initialLanguageCode = '',
@@ -171,6 +172,7 @@ class HackiApp extends StatelessWidget {
 
   final AdaptiveThemeMode? savedThemeMode;
   final String initialLanguageCode;
+  final TabOrderPreference initialTabOrder;
 
   @override
   Widget build(BuildContext context) {
@@ -181,8 +183,10 @@ class HackiApp extends StatelessWidget {
         ),
         BlocProvider<PreferenceCubit>(
           lazy: false,
-          create: (BuildContext context) =>
-              PreferenceCubit(initialLanguageCode: initialLanguageCode),
+          create: (BuildContext context) => PreferenceCubit(
+            initialLanguageCode: initialLanguageCode,
+            initialTabOrder: initialTabOrder,
+          ),
         ),
         BlocProvider<FilterCubit>(
           lazy: false,

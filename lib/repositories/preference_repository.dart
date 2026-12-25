@@ -5,6 +5,7 @@ import 'dart:io';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:hacki/extensions/extensions.dart';
 import 'package:hacki/models/network_proxy.dart';
+import 'package:hacki/models/preference.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:synced_shared_preferences/synced_shared_preferences.dart';
@@ -54,6 +55,30 @@ class PreferenceRepository with Loggable {
     final String initialLanguage = prefs.getKeys().isEmpty ? '' : 'en';
     await prefs.setString(preferenceKey, initialLanguage);
     return initialLanguage;
+  }
+
+  /// Restores the saved tabs, migrating a legacy numeric order only once.
+  Future<TabOrderPreference> initializeTabOrderPreference() async {
+    const TabOrderPreference defaults = TabOrderPreference();
+    final SharedPreferences prefs = await _prefs;
+    final Object? saved = prefs.get(defaults.key);
+    if (saved is String) return TabOrderPreference(val: saved);
+
+    final Object? legacy = prefs.get(TabOrderPreference.legacyKey);
+    if (legacy is! int) return defaults;
+
+    final TabOrderPreference order = TabOrderPreference.fromLegacy(legacy);
+    try {
+      await prefs.setString(order.key, order.val);
+    } on Object catch (error, stackTrace) {
+      // Use the restored tabs even if saving the new format has to wait.
+      logWarning(
+        'Failed to save the tab order',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    return order;
   }
 
   Future<bool> get loggedIn async => await username != null;
