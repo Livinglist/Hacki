@@ -111,6 +111,9 @@ void main() {
   test(
     'only selected story feeds load, using web for Pool even in API mode',
     () async {
+      preferences = preferences.copyWithPreference(
+        HackerNewsDataSourcePreference(val: HackerNewsDataSource.api.index),
+      );
       await initialize();
       expect(bloc.state.dataSource, HackerNewsDataSource.api);
       expect(
@@ -164,7 +167,7 @@ void main() {
         (StoriesState s) => s.statusByType[StoryType.active] == Status.success,
       );
       verify(() => web.fetchStoriesStream(StoryType.pool, page: 1)).called(1);
-      verify(() => api.fetchStoryIds(type: StoryType.top)).called(1);
+      verify(() => web.fetchStoriesStream(StoryType.top, page: 1)).called(1);
       verify(() => web.fetchStoriesStream(StoryType.active, page: 1)).called(1);
     },
   );

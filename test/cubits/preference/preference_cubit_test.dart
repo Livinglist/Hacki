@@ -29,6 +29,16 @@ void main() {
     return cubit;
   }
 
+  test('defaults to Web and keeps a saved API selection', () async {
+    final PreferenceCubit fresh = await loadCubit();
+    expect(fresh.state.dataSource, HackerNewsDataSource.web);
+
+    fresh.update(
+      HackerNewsDataSourcePreference(val: HackerNewsDataSource.api.index),
+    );
+    expect((await loadCubit()).state.dataSource, HackerNewsDataSource.api);
+  });
+
   group('initial language migration', () {
     test('a fresh install stays on System after later launches', () async {
       final PreferenceCubit fresh = await loadCubit();
