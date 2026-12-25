@@ -107,6 +107,59 @@ void main() {
     );
   });
 
+  group('invalid saved preferences', () {
+    test('falls back only for out-of-range options', () async {
+      final Iterable<IntPreference> defaults = Preference.allPreferences
+          .whereType<IntPreference>();
+      for (final int index in <int>[-1, 999]) {
+        SharedPreferences.setMockInitialValues(<String, Object>{
+          for (final IntPreference option in defaults) option.key: index,
+          'tabOrder': 43210,
+          const SkipButtonsPreference().key: false,
+        });
+        final PreferenceState restored = (await loadCubit()).state;
+        expect(
+          <String, int>{
+            for (final IntPreference option
+                in restored.preferences.whereType<IntPreference>())
+              option.key: option.val,
+          },
+          <String, int>{
+            for (final IntPreference option in defaults) option.key: option.val,
+          },
+        );
+        expect(restored.tabs.first, StoryType.show);
+        expect(restored.areSkipButtonsEnabled, isFalse);
+      }
+    });
+
+    test('restores a usable text scale for the settings slider', () async {
+      for (final double scale in <double>[0.8, 1.5, -1, 2, double.nan]) {
+        SharedPreferences.setMockInitialValues(<String, Object>{
+          const TextScaleFactorPreference().key: scale,
+        });
+        final PreferenceState restored = (await loadCubit()).state;
+        expect(
+          restored.textScaleFactor,
+          scale == 0.8 || scale == 1.5 ? scale : 1,
+        );
+      }
+    });
+
+    test(
+      'recovers the legacy order when tab names have the wrong type',
+      () async {
+        SharedPreferences.setMockInitialValues(<String, Object>{
+          'tabNames': 1234,
+          'tabOrder': 43210,
+        });
+        final PreferenceState restored = (await loadCubit()).state;
+        expect(restored.tabs, StoryType.defaultTabs.reversed);
+        expect((await loadCubit()).state.tabs, restored.tabs);
+      },
+    );
+  });
+
   group('tab order', () {
     test('migrates the old integer including an omitted leading Top', () async {
       SharedPreferences.setMockInitialValues(<String, Object>{

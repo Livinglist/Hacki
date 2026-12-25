@@ -179,7 +179,11 @@ abstract final class BooleanPreference extends Preference<bool> {
 }
 
 abstract final class IntPreference extends Preference<int> {
-  const IntPreference({required super.val});
+  // A saved index can outlive the list of choices that produced it.
+  const IntPreference.index(int? index, int count, {required int fallback})
+    : super(
+        val: index != null && index >= 0 && index < count ? index : fallback,
+      );
 }
 
 abstract final class StringPreference extends Preference<String> {
@@ -1046,9 +1050,12 @@ final class HapticFeedbackPreference extends BooleanPreference {
 }
 
 final class FetchModePreference extends IntPreference {
-  FetchModePreference({int? val}) : super(val: val ?? _fetchModeDefaultValue);
-
-  static final int _fetchModeDefaultValue = FetchMode.eager.index;
+  FetchModePreference({int? val})
+    : super.index(
+        val,
+        FetchMode.values.length,
+        fallback: FetchMode.eager.index,
+      );
 
   @override
   FetchModePreference copyWith({required int? val}) {
@@ -1064,9 +1071,11 @@ final class FetchModePreference extends IntPreference {
 
 final class CommentsOrderPreference extends IntPreference {
   CommentsOrderPreference({int? val})
-    : super(val: val ?? _commentsOrderDefaultValue);
-
-  static final int _commentsOrderDefaultValue = CommentsOrder.natural.index;
+    : super.index(
+        val,
+        CommentsOrder.values.length,
+        fallback: CommentsOrder.natural.index,
+      );
 
   @override
   CommentsOrderPreference copyWith({required int? val}) {
@@ -1081,9 +1090,8 @@ final class CommentsOrderPreference extends IntPreference {
 }
 
 final class FontPreference extends IntPreference {
-  FontPreference({int? val}) : super(val: val ?? _fontDefaultValue);
-
-  static final int _fontDefaultValue = Font.robotoSlab.index;
+  FontPreference({int? val})
+    : super.index(val, Font.values.length, fallback: Font.robotoSlab.index);
 
   @override
   FontPreference copyWith({required int? val}) {
@@ -1098,9 +1106,12 @@ final class FontPreference extends IntPreference {
 }
 
 final class FontSizePreference extends IntPreference {
-  FontSizePreference({int? val}) : super(val: val ?? _fontSizeDefaultValue);
-
-  static final int _fontSizeDefaultValue = FontSize.regular.index;
+  FontSizePreference({int? val})
+    : super.index(
+        val,
+        FontSize.values.length,
+        fallback: FontSize.regular.index,
+      );
 
   @override
   FontSizePreference copyWith({required int? val}) {
@@ -1201,10 +1212,11 @@ final class TabOrderPreference extends StringPreference {
 
 final class StoryMarkingModePreference extends IntPreference {
   StoryMarkingModePreference({int? val})
-    : super(val: val ?? _markStoriesAsReadWhenPreferenceDefaultValue);
-
-  static final int _markStoriesAsReadWhenPreferenceDefaultValue =
-      StoryMarkingMode.tap.index;
+    : super.index(
+        val,
+        StoryMarkingMode.values.length,
+        fallback: StoryMarkingMode.tap.index,
+      );
 
   @override
   StoryMarkingModePreference copyWith({required int? val}) {
@@ -1219,11 +1231,12 @@ final class StoryMarkingModePreference extends IntPreference {
 }
 
 final class AppColorPreference extends IntPreference {
-  AppColorPreference({int? val}) : super(val: val ?? _appColorDefaultValue);
-
-  static final int _appColorDefaultValue = materialColors.indexOf(
-    Palette.deepOrange,
-  );
+  AppColorPreference({int? val})
+    : super.index(
+        val,
+        materialColors.length,
+        fallback: materialColors.indexOf(Palette.deepOrange),
+      );
 
   @override
   AppColorPreference copyWith({required int? val}) {
@@ -1239,9 +1252,10 @@ final class AppColorPreference extends IntPreference {
 
 final class TextScaleFactorPreference extends DoublePreference {
   const TextScaleFactorPreference({double? val})
-    : super(val: val ?? _textScaleFactorDefaultValue);
+    : super(val: val != null && val >= minScale && val <= maxScale ? val : 1);
 
-  static const double _textScaleFactorDefaultValue = 1;
+  static const double minScale = 0.8;
+  static const double maxScale = 1.5;
 
   @override
   TextScaleFactorPreference copyWith({required double? val}) {
@@ -1256,9 +1270,12 @@ final class TextScaleFactorPreference extends DoublePreference {
 }
 
 final class DateFormatPreference extends IntPreference {
-  DateFormatPreference({int? val}) : super(val: val ?? _dateFormatDefaultValue);
-
-  static final int _dateFormatDefaultValue = DateDisplayFormat.timeAgo.index;
+  DateFormatPreference({int? val})
+    : super.index(
+        val,
+        DateDisplayFormat.values.length,
+        fallback: DateDisplayFormat.timeAgo.index,
+      );
 
   @override
   DateFormatPreference copyWith({required int? val}) {
@@ -1274,10 +1291,11 @@ final class DateFormatPreference extends IntPreference {
 
 final class HackerNewsDataSourcePreference extends IntPreference {
   HackerNewsDataSourcePreference({int? val})
-    : super(val: val ?? _hackerNewsDataSourceDefaultValue);
-
-  static final int _hackerNewsDataSourceDefaultValue =
-      HackerNewsDataSource.api.index;
+    : super.index(
+        val,
+        HackerNewsDataSource.values.length,
+        fallback: HackerNewsDataSource.api.index,
+      );
 
   @override
   HackerNewsDataSourcePreference copyWith({required int? val}) {
@@ -1293,9 +1311,11 @@ final class HackerNewsDataSourcePreference extends IntPreference {
 
 final class LeadingActionPreference extends IntPreference {
   LeadingActionPreference({int? val})
-    : super(val: val ?? _leadingActionDefaultValue);
-
-  static final int _leadingActionDefaultValue = SlideAction.upvote.index;
+    : super.index(
+        val,
+        SlideAction.values.length,
+        fallback: SlideAction.upvote.index,
+      );
 
   @override
   LeadingActionPreference copyWith({required int? val}) {
@@ -1311,9 +1331,11 @@ final class LeadingActionPreference extends IntPreference {
 
 final class SecondaryActionPreference extends IntPreference {
   SecondaryActionPreference({int? val})
-    : super(val: val ?? _secondaryActionDefaultValue);
-
-  static final int _secondaryActionDefaultValue = SlideAction.reply.index;
+    : super.index(
+        val,
+        SlideAction.values.length,
+        fallback: SlideAction.reply.index,
+      );
 
   @override
   SecondaryActionPreference copyWith({required int? val}) {
@@ -1329,9 +1351,11 @@ final class SecondaryActionPreference extends IntPreference {
 
 final class TrailingActionPreference extends IntPreference {
   TrailingActionPreference({int? val})
-    : super(val: val ?? _trailingActionDefaultValue);
-
-  static final int _trailingActionDefaultValue = SlideAction.timeMachine.index;
+    : super.index(
+        val,
+        SlideAction.values.length,
+        fallback: SlideAction.timeMachine.index,
+      );
 
   @override
   TrailingActionPreference copyWith({required int? val}) {

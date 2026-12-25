@@ -3,8 +3,10 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:hacki/config/locator.dart';
 import 'package:hacki/extensions/extensions.dart';
 import 'package:hacki/models/network_proxy.dart';
+import 'package:logger/logger.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:synced_shared_preferences/synced_shared_preferences.dart';
@@ -39,6 +41,31 @@ class PreferenceRepository with Loggable {
   final Future<SharedPreferences> _prefs;
   final FlutterSecureStorage _secureStorage;
 
+  // A failed store future would otherwise throw once for every setting.
+  bool _settingsUnavailable = false;
+
+  Future<T?> _withSettings<T>(
+    FutureOr<T?> Function(SharedPreferences prefs) action,
+  ) async {
+    if (_settingsUnavailable) return null;
+    SharedPreferences? prefs;
+    try {
+      prefs = await _prefs;
+      return await action(prefs);
+    } on Object catch (error, stackTrace) {
+      _settingsUnavailable = prefs == null;
+      // The background fetcher runs without the app's logger.
+      if (locator.isRegistered<Logger>()) {
+        logWarning(
+          'Could not access app settings',
+          error: error,
+          stackTrace: stackTrace,
+        );
+      }
+      return null;
+    }
+  }
+
   /// Selects the first language without changing an existing saved choice.
   ///
   /// Older versions write the tour marker on the first home screen and may
@@ -47,13 +74,18 @@ class PreferenceRepository with Loggable {
   Future<String> initializeLanguagePreference({
     required String preferenceKey,
   }) async {
-    final SharedPreferences prefs = await _prefs;
-    final String? saved = prefs.getString(preferenceKey);
-    if (saved != null) return saved;
+    String language = '';
+    await _withSettings<void>((SharedPreferences prefs) async {
+      final Object? saved = prefs.get(preferenceKey);
+      if (saved is String) {
+        language = saved;
+        return;
+      }
 
-    final String initialLanguage = prefs.getKeys().isEmpty ? '' : 'en';
-    await prefs.setString(preferenceKey, initialLanguage);
-    return initialLanguage;
+      language = prefs.getKeys().isEmpty ? '' : 'en';
+      await prefs.setString(preferenceKey, language);
+    });
+    return language;
   }
 
   Future<bool> get loggedIn async => await username != null;
@@ -62,30 +94,39 @@ class PreferenceRepository with Loggable {
 
   Future<String?> get password async => _secureStorage.read(key: _passwordKey);
 
-  Future<bool?> getBool(String key) =>
-      _prefs.then((SharedPreferences prefs) => prefs.getBool(key));
+  Future<T?> _read<T>(String key) =>
+      _withSettings<T>((SharedPreferences prefs) {
+        final Object? value = prefs.get(key);
+        return value is T ? value : null;
+      });
 
-  Future<int?> getInt(String key) =>
-      _prefs.then((SharedPreferences prefs) => prefs.getInt(key));
+  Future<List<String>> _readStrings(String key) async {
+    final List<Object?>? values = await _read<List<Object?>>(key);
+    return values?.whereType<String>().toList() ?? <String>[];
+  }
 
-  Future<double?> getDouble(String key) =>
-      _prefs.then((SharedPreferences prefs) => prefs.getDouble(key));
+  Future<bool?> getBool(String key) => _read<bool>(key);
 
-  Future<String?> getString(String key) =>
-      _prefs.then((SharedPreferences prefs) => prefs.getString(key));
+  Future<int?> getInt(String key) => _read<int>(key);
 
-  void setString(String key, String val) =>
-      _prefs.then((SharedPreferences prefs) => prefs.setString(key, val));
+  Future<double?> getDouble(String key) => _read<double>(key);
+
+  Future<String?> getString(String key) => _read<String>(key);
+
+  void setString(String key, String val) => _withSettings<bool>(
+    (SharedPreferences prefs) => prefs.setString(key, val),
+  );
 
   //ignore: avoid_positional_boolean_parameters
   void setBool(String key, bool val) =>
-      _prefs.then((SharedPreferences prefs) => prefs.setBool(key, val));
+      _withSettings<bool>((SharedPreferences prefs) => prefs.setBool(key, val));
 
   void setInt(String key, int val) =>
-      _prefs.then((SharedPreferences prefs) => prefs.setInt(key, val));
+      _withSettings<bool>((SharedPreferences prefs) => prefs.setInt(key, val));
 
-  void setDouble(String key, double val) =>
-      _prefs.then((SharedPreferences prefs) => prefs.setDouble(key, val));
+  void setDouble(String key, double val) => _withSettings<bool>(
+    (SharedPreferences prefs) => prefs.setDouble(key, val),
+  );
 
   /// Records this launch and returns the version whose notes are due, if any.
   Future<String?> recordAppLaunch() async {
@@ -147,11 +188,7 @@ class PreferenceRepository with Loggable {
         return true;
       });
 
-  Future<int?> getDownloadTimestamp() async {
-    return _prefs.then(
-      (SharedPreferences prefs) => prefs.getInt(_downloadTimestampKey),
-    );
-  }
+  Future<int?> getDownloadTimestamp() => getInt(_downloadTimestampKey);
 
   Future<void> setDownloadTimestamp({required int timestamp}) async {
     return _prefs.then((SharedPreferences prefs) async {
@@ -401,10 +438,7 @@ class PreferenceRepository with Loggable {
 
   //#region blocklist
 
-  Future<List<String>> get blocklist async => _prefs.then(
-    (SharedPreferences prefs) =>
-        prefs.getStringList(_blocklistKey) ?? <String>[],
-  );
+  Future<List<String>> get blocklist => _readStrings(_blocklistKey);
 
   Future<void> updateBlocklist(List<String> usernames) async {
     final SharedPreferences prefs = await _prefs;
@@ -415,20 +449,14 @@ class PreferenceRepository with Loggable {
 
   //#region filter
 
-  Future<List<String>> get filterKeywords async => _prefs.then(
-    (SharedPreferences prefs) =>
-        prefs.getStringList(_filterKeywordsKey) ?? <String>[],
-  );
+  Future<List<String>> get filterKeywords => _readStrings(_filterKeywordsKey);
 
   Future<void> updateFilterKeywords(List<String> keywords) async {
     final SharedPreferences prefs = await _prefs;
     await prefs.setStringList(_filterKeywordsKey, keywords);
   }
 
-  Future<List<String>> get filterDomains async => _prefs.then(
-    (SharedPreferences prefs) =>
-        prefs.getStringList(_filterDomainsKey) ?? <String>[],
-  );
+  Future<List<String>> get filterDomains => _readStrings(_filterDomainsKey);
 
   Future<void> updateFilterDomains(List<String> domains) async {
     final SharedPreferences prefs = await _prefs;
@@ -440,18 +468,10 @@ class PreferenceRepository with Loggable {
   //#region pins
 
   Future<List<int>> get pinnedItemsIds async {
-    if (Platform.isIOS) {
-      final List<String>? favList = await _syncedPrefs.getStringList(
-        key: _pinnedItemsIdsKey,
-      );
-      return favList?.map(int.parse).toList() ?? <int>[];
-    } else {
-      return _prefs.then(
-        (SharedPreferences prefs) =>
-            prefs.getStringList(_pinnedItemsIdsKey)?.map(int.parse).toList() ??
-            <int>[],
-      );
-    }
+    final List<String>? ids = Platform.isIOS
+        ? await _syncedPrefs.getStringList(key: _pinnedItemsIdsKey)
+        : await _readStrings(_pinnedItemsIdsKey);
+    return ids?.map(int.tryParse).whereType<int>().toList() ?? <int>[];
   }
 
   Future<void> updatePinnedItemsIds(List<int> ids) async {
@@ -473,11 +493,10 @@ class PreferenceRepository with Loggable {
 
   //#region unread comment ids
 
-  Future<List<int>> get unreadCommentsIds async => _prefs.then(
-    (SharedPreferences prefs) =>
-        prefs.getStringList(_unreadCommentsIdsKey)?.map(int.parse).toList() ??
-        <int>[],
-  );
+  Future<List<int>> get unreadCommentsIds async {
+    final List<String> ids = await _readStrings(_unreadCommentsIdsKey);
+    return ids.map(int.tryParse).whereType<int>().toList();
+  }
 
   Future<void> updateUnreadCommentsIds(List<int> ids) async {
     final SharedPreferences prefs = await _prefs;
@@ -491,14 +510,10 @@ class PreferenceRepository with Loggable {
 
   //#region reminder
 
-  Future<int?> get lastReadStoryId async =>
-      _prefs.then((SharedPreferences prefs) {
-        final String? val = prefs.getString(_lastReadStoryIdKey);
-
-        if (val == null) return null;
-
-        return int.tryParse(val);
-      });
+  Future<int?> get lastReadStoryId async {
+    final String? val = await getString(_lastReadStoryIdKey);
+    return val == null ? null : int.tryParse(val);
+  }
 
   Future<void> updateLastReadStoryId(int? id) async {
     final SharedPreferences prefs = await _prefs;
