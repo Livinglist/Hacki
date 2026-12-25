@@ -109,6 +109,7 @@ void main() {
 
   group('tab order', () {
     test('keeps the preloaded tabs while other settings load', () async {
+      // Leave storage empty so a second read would reset both lists.
       const TabOrderPreference order = TabOrderPreference(
         val: 'show,top|classic,pool',
       );

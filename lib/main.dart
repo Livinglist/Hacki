@@ -80,7 +80,9 @@ Future<void> main({bool testing = false}) async {
       );
   L10n.languageCode = initialLanguageCode;
 
-  // Home follows a moved feed, so its first frame needs the saved order.
+  // HomeTabs keeps the selected feed when tabs move. If it starts on Top
+  // and the saved order arrives later, it follows Top to its new position.
+  // Load the order before runApp so index zero opens the user's first feed.
   final TabOrderPreference initialTabOrder = await preferences
       .initializeTabOrderPreference();
 
@@ -172,6 +174,10 @@ class HackiApp extends StatelessWidget {
 
   final AdaptiveThemeMode? savedThemeMode;
   final String initialLanguageCode;
+
+  /// The saved order of both the home tabs and the available feeds.
+  ///
+  /// [TabCubit] reads both lists from [PreferenceCubit] during construction.
   final TabOrderPreference initialTabOrder;
 
   @override

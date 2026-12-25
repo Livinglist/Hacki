@@ -13,6 +13,11 @@ import 'package:material_ui/material_ui.dart';
 part 'preference_state.dart';
 
 class PreferenceCubit extends Cubit<PreferenceState> with Loggable {
+  /// Creates the initial state and starts loading the remaining preferences.
+  ///
+  /// Pass [initialTabOrder] at app startup so the saved tabs are available
+  /// synchronously. Callers that omit it see the default tabs until [init]
+  /// restores the saved order.
   PreferenceCubit({
     PreferenceRepository? preferenceRepository,
     String initialLanguageCode = '',
@@ -29,6 +34,10 @@ class PreferenceCubit extends Cubit<PreferenceState> with Loggable {
 
   final PreferenceRepository _preferenceRepository;
 
+  /// Loads saved preferences and emits [Status.success] when loading finishes.
+  ///
+  /// Set [loadTabOrder] to false to keep the order supplied at construction.
+  /// This also preserves any tab edits made while other settings load.
   Future<void> init({bool loadTabOrder = true}) async {
     logInfo('initializing preferences.');
     emit(state.copyWith(status: Status.inProgress));
@@ -73,6 +82,8 @@ class PreferenceCubit extends Cubit<PreferenceState> with Loggable {
 
     for (final StringPreference p
         in Preference.allPreferences.whereType<StringPreference>()) {
+      // Language and tabs have their own migration steps. Reading them
+      // again here could overwrite the values chosen at startup.
       if (p is LanguagePreference || p is TabOrderPreference) continue;
       final String? value = await initPreference<String>(p);
       emit(state.copyWithPreference(p.copyWith(val: value)));

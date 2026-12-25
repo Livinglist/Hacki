@@ -57,7 +57,15 @@ class PreferenceRepository with Loggable {
     return initialLanguage;
   }
 
-  /// Restores the saved tabs, migrating a legacy numeric order only once.
+  /// Restores the home and available tab order for the first frame.
+  ///
+  /// A saved `tabNames` string takes precedence over the 3.8.2 `tabOrder`
+  /// integer. Even an empty string selects the defaults, so resetting the
+  /// tabs cannot bring back an older layout on the next launch.
+  ///
+  /// If only the integer is available, [TabOrderPreference.fromLegacy]
+  /// restores the original five feeds in their saved order. If saving the
+  /// names fails, the restored order still applies to this launch.
   Future<TabOrderPreference> initializeTabOrderPreference() async {
     const TabOrderPreference defaults = TabOrderPreference();
     final SharedPreferences prefs = await _prefs;

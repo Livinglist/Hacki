@@ -47,7 +47,8 @@ void main() {
     );
   });
 
-  // Both the 3.8.2 and 6.0 layouts put Show first and Top last.
+  // Both the 3.8.2 and 6.0 layouts put Show first and Top last. Keeping Top
+  // in the list exposes a controller that follows it to its new position.
   for (final MapEntry<String, Object> order in <String, Object>{
     'tabOrder': 43210,
     'tabNames': 'show,top',
@@ -113,6 +114,8 @@ void main() {
             ),
           ),
         );
+        // Check the first frame before another pump can hide a flash of Top
+        // or a blank screen. Finishing startup must keep the same feed open.
         checkSelection();
         await tester.pump();
         final BuildContext context = tester.element(find.byType(HomeScreen));
