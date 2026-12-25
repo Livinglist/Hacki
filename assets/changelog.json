@@ -728,7 +728,7 @@
   },
   {
     "tag": "v6.0.1",
-    "publishedAt": null,
+    "publishedAt": "2026-12-25T10:07:19Z",
     "notes": "## Fixed\n\n- Hacki now opens the first tab in your saved order.\n\n**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v6.0.0...v6.0.1"
   }
 ]
