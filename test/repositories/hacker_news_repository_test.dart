@@ -77,6 +77,52 @@ void main() {
   });
 
   test(
+    'fetchItem joins wrapped prose and preserves paragraphs and code',
+    () async {
+      const int id = 51046169;
+      httpClient.items[id] = _commentJson(id: id)
+        ..['text'] =
+            'I think\nit depends on your usage.\n'
+            '<p>Some \r\n  <i>text</i> &amp; code.\n'
+            '<p><pre><code>first\n  [break]\nlast</code></pre>';
+
+      final Item? item = await repository.fetchItem(id: id);
+
+      expect(
+        item?.text,
+        'I think it depends on your usage.\n\nSome *text* & code.'
+        '\n\n<pre><code>first\n  [break]\nlast</code></pre>',
+      );
+    },
+  );
+
+  test('fresh wrapped prose repairs words joined in an older cache', () async {
+    final Comment cached = Comment.fromJson(
+      _commentJson(id: 1)..['text'] = 'I thinkit depends.',
+    );
+    when(
+      () => sembastRepository.getCachedComment(id: 1),
+    ).thenAnswer((_) async => cached);
+    httpClient.items[1]!['text'] = 'I think\nit depends.';
+
+    final Comment? comment = await repository.fetchComment(id: 1);
+
+    expect(comment?.text, 'I think it depends.');
+  });
+
+  test('keeps the cached body when the API only returns a marker', () async {
+    final Comment cached = Comment.fromJson(_commentJson(id: 1));
+    when(
+      () => sembastRepository.getCachedComment(id: 1),
+    ).thenAnswer((_) async => cached);
+    httpClient.items[1]!['text'] = '[dead]';
+
+    final Comment? comment = await repository.fetchComment(id: 1);
+
+    expect(comment?.text, cached.text);
+  });
+
+  test(
     'fetchAllCommentsRecursivelyStream emits comments in DFS order',
     () async {
       final List<int> ids = await repository

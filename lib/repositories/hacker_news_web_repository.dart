@@ -17,7 +17,6 @@ import 'package:hacki/repositories/hacker_news_repository.dart';
 import 'package:hacki/utils/utils.dart';
 import 'package:html/dom.dart' hide Comment;
 import 'package:html/parser.dart';
-import 'package:html_unescape/html_unescape.dart';
 
 /// Hacker News lists, threads and favorites parsed from the website.
 ///
@@ -219,7 +218,7 @@ class HackerNewsWebRepository with Loggable {
           by:
               row.querySelector('.comhead a[href^="user?id="]')?.text.trim() ??
               '',
-          text: await _parseCommentTextHtml(body.innerHtml),
+          text: HtmlUtils.parseHtml(body.innerHtml),
           score: 0,
           kids: const <int>[],
           dead: false,
@@ -527,7 +526,7 @@ class HackerNewsWebRepository with Loggable {
           _commentTextSelector,
         );
         final String parsedText = await compute(
-          _parseCommentTextHtml,
+          HtmlUtils.parseHtml,
           cmtTextElement?.innerHtml ?? '',
         );
 
@@ -620,32 +619,6 @@ class HackerNewsWebRepository with Loggable {
     final List<ConnectivityResult> status = await Connectivity()
         .checkConnectivity();
     return status.contains(ConnectivityResult.wifi);
-  }
-
-  static Future<String> _parseCommentTextHtml(String text) async {
-    return HtmlUnescape()
-        .convert(text)
-        .replaceAllMapped(
-          RegExp(r'\<div class="reply"\>(.*?)\<\/div\>', dotAll: true),
-          (Match match) => '',
-        )
-        .replaceAllMapped(
-          RegExp(r'\<span class="(.*?)"\>(.*?)\<\/span\>', dotAll: true),
-          (Match match) => '${match[2]}',
-        )
-        .replaceAllMapped(
-          RegExp(r'\<p\>(.*?)\<\/p\>', dotAll: true),
-          (Match match) => '\n\n${match[1]}',
-        )
-        .replaceAllMapped(
-          RegExp(r'\<a href=\"(.*?)\".*?\>.*?\<\/a\>'),
-          (Match match) => match[1] ?? '',
-        )
-        .replaceAllMapped(
-          RegExp(r'\<i\>(.*?)\<\/i\>'),
-          (Match match) => '*${match[1]}*',
-        )
-        .trim();
   }
 
   @override

@@ -1,23 +1,46 @@
 name: Parser Check
 
 on:
-  # Allow manual builds of this workflow.
-  workflow_dispatch: { }
-  # Run this job every hour.
+  workflow_dispatch:
   schedule:
     - cron: "0 * * * *"
+  pull_request:
+    paths:
+      - ".github/workflows/parser_check.yml"
+      - "scripts/**"
+      - "lib/utils/html_utils.dart"
+      - "lib/repositories/hacker_news_repository.dart"
+      - "lib/repositories/hacker_news_web_repository.dart"
+
+defaults:
+  run:
+    working-directory: scripts
 
 jobs:
-  parser_check:
+  regression:
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
-    timeout-minutes: 0.5
     permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dart-lang/setup-dart@v1
+      - run: dart pub get --enforce-lockfile
+      - name: Check API and website comment formatting
+        run: dart run bin/parser_verifier.dart --fixtures-only
+
+  parser_check:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
       issues: write
     steps:
       - uses: actions/checkout@v7
       - uses: dart-lang/setup-dart@v1
-      - name: Verify comment text parser
-        working-directory: ./scripts/bin
-        run: |
-          dart pub get
-          dart parser_verifier.dart -t ${{ secrets.GITHUB_TOKEN }}
+      - run: dart pub get --enforce-lockfile
+      - name: Check comment formatting and live Hacker News markup
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: dart run bin/parser_verifier.dart

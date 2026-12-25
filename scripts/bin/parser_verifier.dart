@@ -5,19 +5,26 @@ import 'package:args/args.dart';
 import 'package:dio/dio.dart';
 import 'package:html/dom.dart' hide Comment;
 import 'package:html/parser.dart';
-import 'package:html_unescape/html_unescape.dart';
 
-final Dio dio = Dio(BaseOptions(validateStatus: (_) => true));
+// Share the app's pure Dart parser without requiring Flutter in this package.
+// ignore: avoid_relative_lib_imports
+import '../../lib/utils/html_utils.dart';
+
+final Dio dio = Dio();
 
 Future<void> main(List<String> arguments) async {
-  /// Get the GitHub token from args for so that we can create issues if
-  /// anything doesn't go as expected.
   final ArgParser parser = ArgParser()
-    ..addFlag('github-token', negatable: false, abbr: 't');
-  final ArgResults argResults = parser.parse(arguments);
-  final String token = argResults.rest.first;
+    ..addFlag('fixtures-only', negatable: false)
+    ..addOption('github-token', abbr: 't');
+  final ArgResults args = parser.parse(arguments);
 
-  /// The expected parser result.
+  _verifyLineBreaks();
+  if (args['fixtures-only'] as bool) return;
+
+  final String? token =
+      args['github-token'] as String? ?? Platform.environment['GITHUB_TOKEN'];
+
+  // The expected text of the first comment in the live thread.
   const String text = '''
 What does it say about the world we live in where blogs do more basic journalism than CNN? All that one would have had to do is read the report actually provided.
 
@@ -25,7 +32,7 @@ I don't think I'm being too extreme when I say that, apart from maybe PBS, there
 
 Again, if the only thing a reporter had to do was read the report to find the facts of the case to verify what is and isn't true, what the fuck is even the point of a news agency?''';
 
-  /// Get HTML of the thread.
+  // Fetch the live thread to detect changes to the Hacker News markup.
   const String itemBaseUrl = 'https://news.ycombinator.com/item?id=';
   const Map<String, String> headers = <String, String>{
     'accept': '*/*',
@@ -40,43 +47,60 @@ Again, if the only thing a reporter had to do was read the report to find the fa
     options: option,
   );
 
-  if (response.statusCode != HttpStatus.ok) {
-    print('Status code: ${response.statusCode}');
-    return;
-  }
-
-  /// Parse the HTML and select all the comment elements.
   final String data = response.data ?? '';
   final Document document = parse(data);
   const String athingComtrSelector =
       '#hnmain > tbody > tr > td > table > tbody > .athing.comtr';
   final List<Element> elements = document.querySelectorAll(athingComtrSelector);
 
-  /// Verify comment text parser using the first comment element.
-  if (elements.isNotEmpty) {
-    final Element e = elements.first;
-    const String commentTextSelector =
-        '''td > table > tbody > tr > td.default > div.comment > div.commtext''';
-    final Element? cmtTextElement = e.querySelector(commentTextSelector);
-    final String parsedText = await parseCommentTextHtml(
-      cmtTextElement?.innerHtml ?? '',
+  if (elements.isEmpty) throw StateError('No comment from Hacker News.');
+  const String commentTextSelector =
+      '''td > table > tbody > tr > td.default > div.comment > div.commtext''';
+  final Element? body = elements.first.querySelector(commentTextSelector);
+  final String parsedText = HtmlUtils.parseHtml(body?.innerHtml ?? '');
+
+  if (parsedText == text) {
+    print('Live comment matched.');
+    return;
+  }
+  if (token != null && token.isNotEmpty) {
+    await createGithubIssue(
+      token: token,
+      expectedText: text,
+      resultText: parsedText,
     );
+  }
+  throw StateError(
+    'Live comment mismatch.\nExpected:\n$text\nActual:\n$parsedText',
+  );
+}
 
-    print('Expected:\n$text\n');
-    print('Actual:\n$parsedText\n');
-
-    if (parsedText != text) {
-      print('Diff detected, creating issue...');
-
-      await createGithubIssue(
-        token: token,
-        expectedText: text,
-        resultText: parsedText,
+void _verifyLineBreaks() {
+  // The API leaves paragraphs open. The thread reader gets the HTML
+  // serialized by the DOM, including closing tags.
+  const String source = '''
+I think
+it depends on your usage.<p>For quick tasks I tend to use ruby quickly - write the code,
+solve the problem, move on.<p><pre><code>first
+  second</code></pre>''';
+  const String expected = 'I think it depends on your usage.\n\n'
+      'For quick tasks I tend to use ruby quickly - write the code, '
+      'solve the problem, move on.\n\n'
+      '<pre><code>first\n  second</code></pre>';
+  final Map<String, String> formats = <String, String>{
+    'API': source,
+    'website': parseFragment(source).outerHtml,
+  };
+  for (final MapEntry<String, String> format in formats.entries) {
+    final String actual = HtmlUtils.parseHtml(format.value);
+    if (actual != expected) {
+      throw StateError(
+        'Line break regression in ${format.key} format for HN 51046169.'
+        '\nExpected:\n$expected\nActual:\n$actual',
       );
     }
-  } else {
-    throw Exception('No comment from Hacker News.');
   }
+  print('Line breaks matched for both API and website formats.');
 }
 
 Future<void> createGithubIssue({
@@ -117,30 +141,4 @@ Future<void> createGithubIssue({
 
     print('Issue created.');
   }
-}
-
-Future<String> parseCommentTextHtml(String text) async {
-  return HtmlUnescape()
-      .convert(text)
-      .replaceAllMapped(
-        RegExp(r'\<div class="reply"\>(.*?)\<\/div\>', dotAll: true),
-        (Match match) => '',
-      )
-      .replaceAllMapped(
-        RegExp(r'\<span class="(.*?)"\>(.*?)\<\/span\>', dotAll: true),
-        (Match match) => '${match[2]}',
-      )
-      .replaceAllMapped(
-        RegExp(r'\<p\>(.*?)\<\/p\>', dotAll: true),
-        (Match match) => '\n\n${match[1]}',
-      )
-      .replaceAllMapped(
-        RegExp(r'\<a href=\"(.*?)\".*?\>.*?\<\/a\>'),
-        (Match match) => match[1] ?? '',
-      )
-      .replaceAllMapped(
-        RegExp(r'\<i\>(.*?)\<\/i\>'),
-        (Match match) => '*${match[1]}*',
-      )
-      .trim();
 }

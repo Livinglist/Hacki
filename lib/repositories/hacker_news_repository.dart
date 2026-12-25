@@ -425,24 +425,26 @@ class HackerNewsRepository with Loggable {
   ) async {
     if (json == null) return null;
     final int? itemId = json.itemId;
+    final String? text = json.text;
 
+    // Older cached text may have joined words across source lines. Prefer
+    // the fresh HTML in that case, while retaining cached text for dead items.
+    final bool hasLineBreaks =
+        text != null &&
+        text.isValidCommentText &&
+        (text.contains('\n') || text.contains('\r'));
     String? cachedText;
-    if (json.isComment && itemId != null) {
+    if (json.isComment && itemId != null && !hasLineBreaks) {
       cachedText = (await locator.get<SembastRepository>().getCachedComment(
         id: itemId,
       ))?.text;
     }
 
-    bool isValid(String? text) {
-      return text != null && text.isValidCommentText;
-    }
-
-    if (isValid(cachedText)) {
+    if (cachedText != null && cachedText.isValidCommentText) {
       json
         ..text = cachedText
         ..isFromCache = true;
     } else {
-      final String? text = json.text;
       if (text == null || text.isEmpty) return json;
       final String parsedText = await compute<String, String>(
         HtmlUtils.parseHtml,
