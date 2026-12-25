@@ -187,7 +187,8 @@ void main() {
     <span class="age" title="2026-11-13T17:55:28"></span>
     <span class="navs"><a href="item?id=11">parent</a></span>
   </span>
-  <div class="commtext c00">First<p>Second</p></div>
+  <div class="commtext c00">First
+line<p>See <a href="https://example.com/full">example…</a></p></div>
 </td></tr>
 <tr><td><a class="morelink" href="highlights?next=21">More</a></td></tr>
 ''');
@@ -198,7 +199,10 @@ void main() {
       expect(comments.single.id, 42);
       expect(comments.single.by, 'alice');
       expect(comments.single.parent, 11);
-      expect(comments.single.text, 'First\n\nSecond');
+      expect(
+        comments.single.text,
+        'First line\n\nSee https://example.com/full',
+      );
       await repository.fetchListComments(StoryType.highlights, page: 2);
       expect(requests.last.query, 'next=21');
     });
@@ -302,7 +306,7 @@ by <a href="user?id=alice">
     });
   });
 
-  group('fetchCommentsStream dead comments', () {
+  group('fetchCommentsStream', () {
     const MethodChannel connectivityChannel = MethodChannel(
       'dev.fluttercommunity.plus/connectivity',
     );
@@ -371,6 +375,29 @@ by <a href="user?id=alice">
       'id': 1,
       'descendants': descendants,
       'kids': const <int>[2],
+    });
+
+    test('joins wrapped prose and preserves paragraphs and code', () async {
+      pages[1] = _page(
+        _commentRow(
+          id: 51046169,
+          author: 'alice',
+          text:
+              'I think\nit depends on your usage.\n'
+              '<p>Some \r\n  <i>text</i> &amp; code.\n'
+              '<p><pre><code>first\n  [break]\nlast</code></pre>',
+        ),
+      );
+
+      final Comment comment = await repository
+          .fetchCommentsStream(story(descendants: 1))
+          .single;
+
+      expect(
+        comment.text,
+        'I think it depends on your usage.\n\nSome *text* & code.'
+        '\n\n<pre><code>first\n  [break]\nlast</code></pre>',
+      );
     });
 
     test('marks dead comments and keeps what their author wrote', () async {

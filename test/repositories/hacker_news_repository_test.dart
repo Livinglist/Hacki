@@ -77,6 +77,26 @@ void main() {
   });
 
   test(
+    'fetchItem joins wrapped prose and preserves paragraphs and code',
+    () async {
+      const int id = 51046169;
+      httpClient.items[id] = _commentJson(id: id)
+        ..['text'] =
+            'I think\nit depends on your usage.\n'
+            '<p>Some \r\n  <i>text</i> &amp; code.\n'
+            '<p><pre><code>first\n  [break]\nlast</code></pre>';
+
+      final Item? item = await repository.fetchItem(id: id);
+
+      expect(
+        item?.text,
+        'I think it depends on your usage.\n\nSome *text* & code.'
+        '\n\n<pre><code>first\n  [break]\nlast</code></pre>',
+      );
+    },
+  );
+
+  test(
     'fetchAllCommentsRecursivelyStream emits comments in DFS order',
     () async {
       final List<int> ids = await repository

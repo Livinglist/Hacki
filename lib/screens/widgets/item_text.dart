@@ -71,132 +71,65 @@ class ItemText extends StatelessWidget {
       }
     }
 
-    if (translated != null || searchQuery.isNotEmpty) {
-      return _LinkRecognizerOwner(
-        builder:
-            (
-              BuildContext context,
-              ValueChanged<TapGestureRecognizer> onRecognizerCreated,
-            ) {
-              final List<LinkifyElement> elements =
-                  translated == null && item is Buildable
-                  ? (item as Buildable).elements
-                  : LinkifierUtils.linkify(translated ?? item.text);
-              final TextSpan span = buildTextSpan(
-                searchQuery.isEmpty
-                    ? elements
-                    : HighlightLinkifier(
-                        highlightedText: searchQuery,
-                      ).parse(elements, LinkifierUtils.linkifyOptions),
-                primaryColor: Theme.of(context).colorScheme.primaryContainer,
-                style: style,
-                linkStyle: linkStyle,
-                onOpen: (LinkableElement link) =>
-                    LinkUtils.launch(link.url, context),
-                useTextSpansForLinks: true,
-                onLinkRecognizerCreated: onRecognizerCreated,
-              );
-              if (!selectable) {
-                return Text.rich(
-                  span,
-                  textScaler: textScaler,
-                  semanticsLabel: span.toPlainText(),
-                );
-              }
-              return SelectableText.rich(
-                span,
-                scrollPhysics: const NeverScrollableScrollPhysics(),
-                selectionColor: Theme.of(
-                  context,
-                ).colorScheme.primaryContainer.withAlpha(180),
-                onTap: onTap,
-                textScaler: textScaler,
-                onSelectionChanged: onSelectionChanged,
-                contextMenuBuilder:
-                    (
-                      BuildContext context,
-                      EditableTextState editableTextState,
-                    ) => contextMenuBuilder(
-                      context,
-                      editableTextState,
-                      item: item,
-                      displayedText: span.toPlainText(),
-                      languageCode: languageCode,
-                    ),
-                semanticsLabel: span.toPlainText(),
-              );
-            },
-      );
-    }
-
-    if (selectable && item is Buildable) {
-      return SelectableText.rich(
-        buildTextSpan(
-          (item as Buildable).elements,
-          primaryColor: Theme.of(context).colorScheme.primaryContainer,
-          style: style,
-          linkStyle: linkStyle,
-          onOpen: (LinkableElement link) => LinkUtils.launch(link.url, context),
-        ),
-        scrollPhysics: const NeverScrollableScrollPhysics(),
-        selectionColor: Theme.of(
-          context,
-        ).colorScheme.primaryContainer.withAlpha(180),
-        onTap: onTap,
-        textScaler: textScaler,
-        onSelectionChanged: onSelectionChanged,
-        contextMenuBuilder:
-            (BuildContext context, EditableTextState editableTextState) =>
-                contextMenuBuilder(context, editableTextState, item: item),
-        semanticsLabel: item.text,
-      );
-    } else {
-      if (item is Buildable) {
-        return InkWell(
-          child: Text.rich(
-            buildTextSpan(
-              (item as Buildable).elements,
+    return _LinkRecognizerOwner(
+      builder:
+          (
+            BuildContext context,
+            ValueChanged<TapGestureRecognizer> onRecognizerCreated,
+          ) {
+            final List<LinkifyElement> elements =
+                translated == null && item is Buildable
+                ? (item as Buildable).elements
+                : LinkifierUtils.linkify(translated ?? item.text);
+            final TextSpan span = buildTextSpan(
+              searchQuery.isEmpty
+                  ? elements
+                  : HighlightLinkifier(
+                      highlightedText: searchQuery,
+                    ).parse(elements, LinkifierUtils.linkifyOptions),
               primaryColor: Theme.of(context).colorScheme.primaryContainer,
               style: style,
               linkStyle: linkStyle,
               onOpen: (LinkableElement link) =>
                   LinkUtils.launch(link.url, context),
-            ),
-            textScaler: textScaler,
-            semanticsLabel: item.text,
-          ),
-        );
-      } else if (selectable) {
-        return InkWell(
-          child: SelectableLinkify(
-            text: item.text,
-            textScaler: textScaler,
-            style: style,
-            linkStyle: linkStyle,
-            onOpen: (LinkableElement link) =>
-                LinkUtils.launch(link.url, context),
-            contextMenuBuilder:
-                (BuildContext context, EditableTextState editableTextState) =>
-                    contextMenuBuilder(context, editableTextState, item: item),
-          ),
-        );
-      } else {
-        return InkWell(
-          child: Linkify(
-            text: item.text,
-            textScaler: textScaler,
-            style: style,
-            linkStyle: linkStyle,
-            onOpen: (LinkableElement link) =>
-                LinkUtils.launch(link.url, context),
-          ),
-        );
-      }
-    }
+              // Let long URLs wrap on the same line as a quote or footnote.
+              useTextSpansForLinks: true,
+              onLinkRecognizerCreated: onRecognizerCreated,
+            );
+            final String displayedText = span.toPlainText();
+            if (!selectable) {
+              return Text.rich(
+                span,
+                textScaler: textScaler,
+                semanticsLabel: displayedText,
+              );
+            }
+            return SelectableText.rich(
+              span,
+              scrollPhysics: const NeverScrollableScrollPhysics(),
+              selectionColor: Theme.of(
+                context,
+              ).colorScheme.primaryContainer.withAlpha(180),
+              onTap: onTap,
+              textScaler: textScaler,
+              onSelectionChanged: onSelectionChanged,
+              contextMenuBuilder:
+                  (BuildContext context, EditableTextState editableTextState) =>
+                      contextMenuBuilder(
+                        context,
+                        editableTextState,
+                        item: item,
+                        displayedText: displayedText,
+                        languageCode: languageCode,
+                      ),
+              semanticsLabel: displayedText,
+            );
+          },
+    );
   }
 }
 
-/// Owns link recognizers for the lifetime of translated or highlighted text.
+/// Owns inline link recognizers for the lifetime of the displayed text.
 class _LinkRecognizerOwner extends StatefulWidget {
   const _LinkRecognizerOwner({required this.builder});
 
