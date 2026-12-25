@@ -1,5 +1,6 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:hacki/config/constants.dart';
 import 'package:hacki/cubits/cubits.dart';
 import 'package:hacki/extensions/extensions.dart';
 import 'package:hacki/models/models.dart';
@@ -76,6 +77,7 @@ class ItemText extends StatelessWidget {
           (
             BuildContext context,
             ValueChanged<TapGestureRecognizer> onRecognizerCreated,
+            LinkCallback onOpen,
           ) {
             final List<LinkifyElement> elements =
                 translated == null && item is Buildable
@@ -90,8 +92,7 @@ class ItemText extends StatelessWidget {
               primaryColor: Theme.of(context).colorScheme.primaryContainer,
               style: style,
               linkStyle: linkStyle,
-              onOpen: (LinkableElement link) =>
-                  LinkUtils.launch(link.url, context),
+              onOpen: onOpen,
               // Let long URLs wrap on the same line as a quote or footnote.
               useTextSpansForLinks: true,
               onLinkRecognizerCreated: onRecognizerCreated,
@@ -129,11 +130,15 @@ class ItemText extends StatelessWidget {
   }
 }
 
-/// Owns inline link recognizers for the lifetime of the displayed text.
+/// Keeps tap throttles across rebuilds that replace the link recognizers.
 class _LinkRecognizerOwner extends StatefulWidget {
   const _LinkRecognizerOwner({required this.builder});
 
-  final Widget Function(BuildContext, ValueChanged<TapGestureRecognizer>)
+  final Widget Function(
+    BuildContext,
+    ValueChanged<TapGestureRecognizer>,
+    LinkCallback,
+  )
   builder;
 
   @override
@@ -142,6 +147,30 @@ class _LinkRecognizerOwner extends StatefulWidget {
 
 class _LinkRecognizerOwnerState extends State<_LinkRecognizerOwner> {
   final List<TapGestureRecognizer> _recognizers = <TapGestureRecognizer>[];
+  final Map<int, Throttle> _throttles = <int, Throttle>{};
+  late final Set<int> _opening = <int>{};
+
+  void _openLink(LinkableElement link) {
+    final int? id = link.url.hackerNewsItemId;
+    if (id == null) {
+      LinkUtils.launch(link.url, context, shouldUseHackiForHnLink: false);
+      return;
+    }
+
+    // A slow fetch can outlast the throttle window.
+    if (_opening.contains(id)) return;
+    _throttles
+        .putIfAbsent(id, () => Throttle(delay: AppDurations.twoSeconds))
+        .run(() async {
+          HapticFeedbackUtils.light();
+          _opening.add(id);
+          try {
+            await LinkUtils.openItem(id, context);
+          } finally {
+            _opening.remove(id);
+          }
+        });
+  }
 
   void _disposeRecognizers() {
     for (final TapGestureRecognizer recognizer in _recognizers) {
@@ -153,11 +182,14 @@ class _LinkRecognizerOwnerState extends State<_LinkRecognizerOwner> {
   @override
   Widget build(BuildContext context) {
     _disposeRecognizers();
-    return widget.builder(context, _recognizers.add);
+    return widget.builder(context, _recognizers.add, _openLink);
   }
 
   @override
   void dispose() {
+    for (final Throttle throttle in _throttles.values) {
+      throttle.dispose();
+    }
     _disposeRecognizers();
     super.dispose();
   }
