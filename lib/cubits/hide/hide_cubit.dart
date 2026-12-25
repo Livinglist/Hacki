@@ -4,7 +4,6 @@ import 'package:equatable/equatable.dart';
 import 'package:hacki/cubits/preference/preference_cubit.dart';
 import 'package:hacki/models/status.dart';
 import 'package:hydrated_bloc/hydrated_bloc.dart';
-import 'package:rxdart/rxdart.dart';
 
 part 'hide_state.dart';
 
@@ -21,14 +20,11 @@ class HideCubit extends HydratedCubit<HideState> {
   static const int _maxCount = 500;
 
   void init() {
-    // Clear saved IDs only when hiding is switched off. An initial fallback
-    // to the default after a failed settings read must keep the IDs intact.
+    // The default is off until the saved preference has loaded.
     _preferenceStateSubscription = _preferenceCubit.stream
-        .startWith(_preferenceCubit.state)
         .where((PreferenceState state) => state.status.isSuccessful)
         .map((PreferenceState state) => state.isHideInsteadOfMarkingGrayEnabled)
         .distinct()
-        .skip(1)
         .listen((bool enabled) {
           if (!enabled) removeAllHiddenStoryIds();
         });

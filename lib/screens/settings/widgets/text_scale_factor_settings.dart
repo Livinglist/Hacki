@@ -32,8 +32,8 @@ class TextScaleFactorSettings extends StatelessWidget {
             ),
             Slider(
               value: state.textScaleFactor,
-              min: TextScaleFactorPreference.minScale,
-              max: TextScaleFactorPreference.maxScale,
+              min: 0.8,
+              max: 1.5,
               divisions: 7,
               label: label,
               onChanged: (double value) => context

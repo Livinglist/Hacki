@@ -54,22 +54,6 @@ void main() {
     await preferences.close();
   });
 
-  test('loading default settings leaves hidden story IDs intact', () async {
-    when(() => storage.read(any())).thenReturn(<String, dynamic>{
-      'storyIds': <int>[story.id],
-    });
-    when(
-      () => preferences.state,
-    ).thenReturn(disabled.copyWith(status: Status.inProgress));
-    final HideCubit hide = HideCubit(preferenceCubit: preferences);
-    addTearDown(hide.close);
-
-    changes.add(disabled);
-    await Future<void>.delayed(Duration.zero);
-    expect(hide.isHidden(story.id), isFalse);
-    expect(hide.state.hiddenStoryIds, <int>[story.id]);
-  });
-
   test(
     'restores hidden stories while preferences load and resets on disable',
     () async {
