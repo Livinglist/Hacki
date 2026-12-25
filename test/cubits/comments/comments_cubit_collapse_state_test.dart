@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:bloc_test/bloc_test.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hacki/config/locator.dart';
 import 'package:hacki/cubits/cubits.dart';
@@ -70,11 +71,16 @@ void main() {
   late PreferenceState preferences;
   late _MockOfflineRepository offlineRepository;
   late MockHackerNewsRepository hackerNewsRepository;
+  late _MockHackerNewsWebRepository webRepository;
   late _MockCollapseStateCacheRepository collapseStateCacheRepository;
   late StreamController<AppLifecycleState> lifecycle;
   late List<CommentsCubit> cubits;
 
-  CommentsCubit buildCubit({Item? item, bool offline = true}) {
+  CommentsCubit buildCubit({
+    Item? item,
+    bool offline = true,
+    CommentsOrder order = CommentsOrder.oldestFirst,
+  }) {
     final _MockFilterCubit filterCubit = _MockFilterCubit();
     when(() => filterCubit.state).thenReturn(FilterState.init());
     final _MockAppLifecycleService appLifecycle = _MockAppLifecycleService();
@@ -86,11 +92,11 @@ void main() {
       isOfflineReading: offline,
       item: item ?? _threadRoot(),
       defaultFetchMode: FetchMode.eager,
-      defaultCommentsOrder: CommentsOrder.oldestFirst,
+      defaultCommentsOrder: order,
       commentCache: CommentCache(),
       offlineRepository: offlineRepository,
       hackerNewsRepository: hackerNewsRepository,
-      hackerNewsWebRepository: _MockHackerNewsWebRepository(),
+      hackerNewsWebRepository: webRepository,
       collapseStateCacheRepository: collapseStateCacheRepository,
       appLifecycleService: appLifecycle,
     );
@@ -106,6 +112,8 @@ void main() {
     await _waitUntilLoaded(cubit);
   }
 
+  setUpAll(() => registerFallbackValue(Story.placeholder()));
+
   setUp(() async {
     locator.registerSingleton<Logger>(MockLogger());
     cubits = <CommentsCubit>[];
@@ -117,6 +125,7 @@ void main() {
     when(() => preferenceCubit.state).thenAnswer((_) => preferences);
     offlineRepository = _MockOfflineRepository();
     hackerNewsRepository = MockHackerNewsRepository();
+    webRepository = _MockHackerNewsWebRepository();
     collapseStateCacheRepository = _MockCollapseStateCacheRepository();
     when(
       () => collapseStateCacheRepository.cachedItemIdToPreviousStates,
@@ -291,6 +300,59 @@ void main() {
   });
 
   for (final bool isStory in <bool>[false, true]) {
+    test('loads and refreshes a short ${isStory ? 'story' : 'comment'} '
+        'thread from the web on Wi-Fi without losing collapse state', () async {
+      const MethodChannel connectivity = MethodChannel(
+        'dev.fluttercommunity.plus/connectivity',
+      );
+      final TestDefaultBinaryMessenger messenger =
+          TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+            ..setMockMethodCallHandler(
+              connectivity,
+              (MethodCall call) async => <String>['wifi'],
+            );
+      addTearDown(() => messenger.setMockMethodCallHandler(connectivity, null));
+
+      final List<Comment> replies = _thread();
+      final List<int> kids = <int>[1, 4];
+      Item root() => isStory
+          ? Story.fromJson(<String, dynamic>{
+              'id': _threadId,
+              'descendants': replies.length,
+              'kids': List<int>.of(kids),
+            })
+          : _comment(_threadId, parent: _storyId, kids: List<int>.of(kids));
+      when(
+        () => hackerNewsRepository.fetchItem(id: _threadId),
+      ).thenAnswer((_) async => root());
+      Stream<Comment> fetchFromWeb() => webRepository.fetchCommentsStream(
+        any(),
+        cookie: any(named: 'cookie'),
+        onSessionExpired: any(named: 'onSessionExpired'),
+      );
+      when(
+        fetchFromWeb,
+      ).thenAnswer((_) => Stream<Comment>.fromIterable(replies));
+      final CommentsCubit cubit = buildCubit(
+        item: root(),
+        offline: false,
+        order: CommentsOrder.natural,
+      );
+      await load(cubit);
+      expect(cubit.state.comments, hasLength(4));
+      cubit.collapse(comment(cubit, 1));
+
+      kids.add(5);
+      replies.add(_comment(5, parent: _threadId));
+      await cubit.refresh(onError: null);
+      await _waitUntilLoaded(cubit);
+
+      verify(fetchFromWeb).called(2);
+      expect(cubit.state.comments, hasLength(5));
+      expect(comment(cubit, 1).isCollapsedByUser, isTrue);
+      expect(comment(cubit, 5).isHiddenByUser, isFalse);
+    });
+
     for (final bool preserveAfterExit in <bool>[false, true]) {
       test('preserves current nested collapse state when reordering '
           '${isStory ? 'a story' : 'a comment thread'} '

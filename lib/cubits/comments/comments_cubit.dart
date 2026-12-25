@@ -3,7 +3,6 @@ import 'dart:math';
 
 import 'package:bloc/bloc.dart';
 import 'package:collection/collection.dart';
-import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter/rendering.dart' show ScrollDirection;
 import 'package:flutter/scheduler.dart';
@@ -172,7 +171,6 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
 
   String get currentTips => Constants.tipAt(_tipIndex);
 
-  static const int _webFetchingCmtCountLowerLimit = 5;
   static DateTime? _hackerNewsWebRetryAfterDateTime;
 
   /// The id of the comment of which the text selection menu is active.
@@ -269,35 +267,10 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
     );
   }
 
-  /// With [canShowDead], the web is preferred even for the short threads the
-  /// API otherwise serves on Wi-Fi, because the API withholds the text of
-  /// dead comments.
-  Future<bool> _shouldFetchFromWeb({required bool canShowDead}) async {
-    final bool isOnWifi = await _isOnWifi;
-    final bool isPastRetryAfterDateTime =
-        _hackerNewsWebRetryAfterDateTime == null ||
-        DateTime.now().isAfter(_hackerNewsWebRetryAfterDateTime!);
-    if (canShowDead) return isPastRetryAfterDateTime;
-
-    if (isOnWifi && isPastRetryAfterDateTime) {
-      return switch (state.item) {
-        Story(descendants: final int descendants)
-            when descendants > _webFetchingCmtCountLowerLimit =>
-          true,
-        Comment(kids: final List<int> kids)
-            when kids.length > _webFetchingCmtCountLowerLimit =>
-          true,
-        _ => false,
-      };
-    } else {
-      return isPastRetryAfterDateTime;
-    }
-  }
-
-  static Future<bool> get _isOnWifi async {
-    final List<ConnectivityResult> status = await Connectivity()
-        .checkConnectivity();
-    return status.contains(ConnectivityResult.wifi);
+  /// A Retry-After response applies across threads until the wait expires.
+  static bool get _canFetchFromWeb {
+    final DateTime? retryAfter = _hackerNewsWebRetryAfterDateTime;
+    return retryAfter == null || DateTime.now().isAfter(retryAfter);
   }
 
   @override
@@ -662,13 +635,10 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
         case FetchMode.eager:
           switch (state.order) {
             case CommentsOrder.natural:
-              final String? session = await _showDeadSession;
-              final bool shouldFetchFromWeb = await _shouldFetchFromWeb(
-                canShowDead: session != null,
-              );
               if (isFetchingFromWebAllowed &&
-                  shouldFetchFromWeb &&
+                  _canFetchFromWeb &&
                   !shouldPrioritizeCache) {
+                final String? session = await _showDeadSession;
                 logInfo('fetching comments of ${item.id} from web.');
                 commentStream = _hackerNewsWebRepository
                     .fetchCommentsStream(
@@ -813,11 +783,8 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
       case FetchMode.eager:
         switch (state.order) {
           case CommentsOrder.natural:
-            final String? session = await _showDeadSession;
-            final bool shouldFetchFromWeb = await _shouldFetchFromWeb(
-              canShowDead: session != null,
-            );
-            if (fetchFromWeb && shouldFetchFromWeb) {
+            if (fetchFromWeb && _canFetchFromWeb) {
+              final String? session = await _showDeadSession;
               logInfo('fetching comments of ${item.id} from web.');
               commentStream = _hackerNewsWebRepository
                   .fetchCommentsStream(

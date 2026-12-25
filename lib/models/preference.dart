@@ -1277,7 +1277,7 @@ final class HackerNewsDataSourcePreference extends IntPreference {
     : super(val: val ?? _hackerNewsDataSourceDefaultValue);
 
   static final int _hackerNewsDataSourceDefaultValue =
-      HackerNewsDataSource.api.index;
+      HackerNewsDataSource.web.index;
 
   @override
   HackerNewsDataSourcePreference copyWith({required int? val}) {
