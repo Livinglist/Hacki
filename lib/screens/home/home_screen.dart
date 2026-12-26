@@ -174,9 +174,10 @@ class _HomeScreenState extends State<HomeScreen>
     final bool splitViewEnabled = context.select(
       (SplitViewCubit cubit) => cubit.state.enabled,
     );
-    return splitViewEnabled
+    final Widget layout = splitViewEnabled
         ? TabletHomeScreen(homeScreen: homeScreen)
-        : MobileHomeScreen(homeScreen: homeScreen).withHorizontalSafeArea();
+        : MobileHomeScreen(homeScreen: homeScreen);
+    return layout.withHorizontalSafeArea();
   }
 
   void onShareExtensionTapped(List<SharedMediaFile>? event) {
