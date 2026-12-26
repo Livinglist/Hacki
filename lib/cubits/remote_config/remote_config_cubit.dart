@@ -1,29 +1,26 @@
 import 'dart:async';
 
-import 'package:equatable/equatable.dart';
-import 'package:hacki/config/hn_selectors.dart';
+import 'package:flutter/foundation.dart';
 import 'package:hacki/config/locator.dart';
+import 'package:hacki/cubits/remote_config/remote_config_state.dart';
 import 'package:hacki/extensions/extensions.dart';
 import 'package:hacki/repositories/remote_config_repository.dart';
+import 'package:hacki/services/story_widget_service.dart';
 import 'package:hydrated_bloc/hydrated_bloc.dart';
 
-part 'remote_config_state.dart';
+export 'remote_config_state.dart';
 
 class RemoteConfigCubit extends HydratedCubit<RemoteConfigState> with Loggable {
-  RemoteConfigCubit({
-    RemoteConfigRepository? remoteConfigRepository,
-    Future<void> Function(String)? updateWidgetSelector,
-  }) : _remoteConfigRepository =
-           remoteConfigRepository ?? locator.get<RemoteConfigRepository>(),
-       super(const RemoteConfigState.init()) {
-    unawaited(_refresh(updateWidgetSelector));
+  RemoteConfigCubit({RemoteConfigRepository? remoteConfigRepository})
+    : _remoteConfigRepository =
+          remoteConfigRepository ?? locator.get<RemoteConfigRepository>(),
+      super(const RemoteConfigState.init()) {
+    unawaited(_refresh());
   }
 
   final RemoteConfigRepository _remoteConfigRepository;
 
-  Future<void> _refresh(
-    Future<void> Function(String)? updateWidgetSelector,
-  ) async {
+  Future<void> _refresh() async {
     final RemoteConfigState config;
     try {
       final Map<String, dynamic> data = await _remoteConfigRepository
@@ -31,7 +28,7 @@ class RemoteConfigCubit extends HydratedCubit<RemoteConfigState> with Loggable {
       if (isClosed) return;
 
       // Only replace the last working config once every key has passed.
-      config = RemoteConfigState(data: data, requireComplete: true);
+      config = RemoteConfigState.fromJson(data);
     } on Object catch (error, stackTrace) {
       if (isClosed) return;
       logWarning(
@@ -42,13 +39,16 @@ class RemoteConfigCubit extends HydratedCubit<RemoteConfigState> with Loggable {
       return;
     }
     emit(config);
-    await updateWidgetSelector?.call(config.widgetStorySelector);
+    if (defaultTargetPlatform == TargetPlatform.android ||
+        defaultTargetPlatform == TargetPlatform.iOS) {
+      await StoryWidgetService.updateStorySelector(config.widgetStorySelector);
+    }
   }
 
   @override
   RemoteConfigState? fromJson(Map<String, dynamic> json) {
     try {
-      return RemoteConfigState(data: json);
+      return RemoteConfigState.fromJson(json, requireComplete: false);
     } on FormatException catch (error) {
       logWarning('Ignoring invalid cached remote config.', error: error);
       return null;

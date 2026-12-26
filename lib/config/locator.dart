@@ -35,13 +35,7 @@ Future<void> setUpLocator() async {
   locator
     ..registerSingleton<SembastRepository>(SembastRepository())
     ..registerSingleton<RemoteConfigRepository>(RemoteConfigRepository())
-    ..registerSingleton<RemoteConfigCubit>(
-      RemoteConfigCubit(
-        updateWidgetSelector: Platform.isIOS || Platform.isAndroid
-            ? StoryWidgetService.updateStorySelector
-            : null,
-      ),
-    )
+    ..registerSingleton<RemoteConfigCubit>(RemoteConfigCubit())
     ..registerSingleton<HackerNewsRepository>(HackerNewsRepository())
     ..registerSingleton<HackerNewsWebRepository>(HackerNewsWebRepository())
     ..registerSingleton<HistoryRepository>(HistoryRepository())

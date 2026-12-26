@@ -211,7 +211,7 @@ line<p>See <a href="https://example.com/full">example…</a></p></div>
 
     test('uses configured highlight rows, metadata and More links', () async {
       when(() => remoteConfigCubit.state).thenReturn(
-        RemoteConfigState(
+        const RemoteConfigState(
           data: <String, dynamic>{
             'listCommentSelector': '.highlight',
             'listCommentTextSelector': '.body',
@@ -283,7 +283,7 @@ line<p>See <a href="https://example.com/full">example…</a></p></div>
 
     test('parses classless authors with a cached hnuser selector', () async {
       when(() => remoteConfigCubit.state).thenReturn(
-        RemoteConfigState(
+        const RemoteConfigState(
           data: <String, dynamic>{'userSelector': '.subline > .hnuser'},
         ),
       );
@@ -300,7 +300,7 @@ line<p>See <a href="https://example.com/full">example…</a></p></div>
 
     test('preserves a matching configured author selector', () async {
       when(() => remoteConfigCubit.state).thenReturn(
-        RemoteConfigState(
+        const RemoteConfigState(
           data: <String, dynamic>{'userSelector': '.custom-author'},
         ),
       );
@@ -322,7 +322,7 @@ by <a href="user?id=other">other</a>
 
     test('uses configured fallback selectors for story metadata', () async {
       when(() => remoteConfigCubit.state).thenReturn(
-        RemoteConfigState(
+        const RemoteConfigState(
           data: <String, dynamic>{
             'userFallbackSelector': '.author',
             'ageFallbackSelector': '.timestamp',
@@ -455,7 +455,7 @@ by <a href="user?id=alice">
       WidgetTester tester,
     ) async {
       when(() => remoteConfigCubit.state).thenReturn(
-        RemoteConfigState(
+        const RemoteConfigState(
           data: <String, dynamic>{'favoriteSelector': '.starred'},
         ),
       );
@@ -473,7 +473,7 @@ by <a href="user?id=alice">
 
     test('uses configured login links and dead comment headers', () async {
       when(() => remoteConfigCubit.state).thenReturn(
-        RemoteConfigState(
+        const RemoteConfigState(
           data: <String, dynamic>{
             'loginLinkSelector': '.sign-in',
             'commentHeaderSelector': '.status',

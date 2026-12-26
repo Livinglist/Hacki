@@ -12,7 +12,6 @@ on:
       - "assets/remote-config.json"
       - "assets/remote-config-dev.json"
       - "scripts/**"
-      - "lib/config/hn_selectors.dart"
       - "lib/cubits/remote_config/**"
       - "lib/services/story_widget_service.dart"
       - "lib/utils/html_utils.dart"

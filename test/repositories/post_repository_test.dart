@@ -59,7 +59,7 @@ void main() {
   tearDown(() => dio.close(force: true));
 
   test('submits with the configured form and input selectors', () async {
-    config = RemoteConfigState(
+    config = const RemoteConfigState(
       data: <String, dynamic>{
         'formSelector': 'form.post',
         'hiddenInputSelector': 'input.token',

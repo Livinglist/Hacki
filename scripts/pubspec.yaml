@@ -6,6 +6,7 @@ environment:
 dependencies:
   args: ^2.5.0
   dio: ^5.0.3
+  equatable: ^3.0.0
   html: ^0.15.8
   html_unescape: ^2.0.0
 

@@ -9,7 +9,7 @@ import 'package:html/parser.dart';
 
 // Share the app's selectors and parser without requiring Flutter.
 // ignore: avoid_relative_lib_imports
-import '../../lib/config/hn_selectors.dart';
+import '../../lib/cubits/remote_config/remote_config_state.dart';
 // ignore: avoid_relative_lib_imports
 import '../../lib/utils/html_utils.dart';
 
@@ -22,7 +22,8 @@ Future<void> main(List<String> arguments) async {
   final ArgResults args = parser.parse(arguments);
 
   _verifyLineBreaks();
-  final HnSelectors selectors = await _loadSelectors('remote-config.json');
+  final RemoteConfigState selectors =
+      await _loadSelectors('remote-config.json');
   if (args['fixtures-only'] as bool) {
     await _loadSelectors('remote-config-dev.json');
     return;
@@ -82,7 +83,7 @@ Again, if the only thing a reporter had to do was read the report to find the fa
   );
 }
 
-Future<HnSelectors> _loadSelectors(String fileName) async {
+Future<RemoteConfigState> _loadSelectors(String fileName) async {
   // Scheduled runs check the config served from master. Pull requests check
   // their own assets offline, before those changes reach the app.
   print('Validating $fileName.');
@@ -93,10 +94,10 @@ Future<HnSelectors> _loadSelectors(String fileName) async {
   if (json is! Map<String, dynamic>) {
     throw FormatException('Expected a JSON object in $fileName.');
   }
-  return HnSelectors.fromJson(json);
+  return RemoteConfigState.fromJson(json);
 }
 
-void _verifyCommentMetadata(Element row, HnSelectors selectors) {
+void _verifyCommentMetadata(Element row, RemoteConfigState selectors) {
   // The known first comment is live. Deleted comments elsewhere in the
   // thread may lack an author.
   if (row.querySelector(selectors.commentHeaderSelector) == null) {
@@ -117,7 +118,7 @@ void _verifyCommentMetadata(Element row, HnSelectors selectors) {
   }
 }
 
-Future<void> _verifyLists(HnSelectors selectors, Options options) async {
+Future<void> _verifyLists(RemoteConfigState selectors, Options options) async {
   Future<Document> fetch(String path) async {
     final Response<String> response = await dio.get<String>(
       'https://news.ycombinator.com/$path',

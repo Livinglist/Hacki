@@ -330,7 +330,7 @@ void main() {
 
     test('checks only HN flag links within the configured actions', () async {
       repository = relaunch(
-        remoteConfig: () => RemoteConfigState(
+        remoteConfig: () => const RemoteConfigState(
           data: <String, dynamic>{'flagLinkSelector': '.actions a'},
         ),
       );
@@ -409,7 +409,7 @@ void main() {
       () async {
         RemoteConfigState config = const RemoteConfigState.init();
         repository = relaunch(remoteConfig: () => config);
-        config = RemoteConfigState(
+        config = const RemoteConfigState(
           data: <String, dynamic>{'loginLinkSelector': 'a.sign-in'},
         );
         adapter.itemPages.add('<a class="sign-in">login</a>$unflag');
