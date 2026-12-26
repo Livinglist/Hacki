@@ -1,0 +1,27 @@
+name: PR 1117 simulator captures
+on:
+  push:
+    branches: ['screenshots/pr-1117']
+    paths:
+      - '.github/workflows/pr1117.yml'
+      - 'integration_test/pr_capture_test.dart'
+      - 'scripts/pr_capture.py'
+permissions:
+  contents: read
+concurrency:
+  group: hacki-pr1117-screenshots
+  cancel-in-progress: false
+jobs:
+  capture:
+    runs-on: xcode-27
+    timeout-minutes: 35
+    steps:
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: '27.2'
+      - name: List supported native devices and runtimes
+        run: |
+          xcodebuild -version
+          xcrun simctl list runtimes
+          xcrun simctl list devicetypes | grep -E 'iPhone (17|18|Duo)|iPad (mini|\()'
+          xcrun simctl help
