@@ -23,7 +23,7 @@ class TabletHomeScreen extends StatelessWidget {
       builder: (BuildContext context, SizingInformation sizeInfo) {
         double homeScreenWidth = 428;
 
-        if (sizeInfo.screenSize.width < homeScreenWidth * 2) {
+        if (sizeInfo.localWidgetSize.width < homeScreenWidth * 2) {
           homeScreenWidth = 345;
         }
 
@@ -35,10 +35,17 @@ class TabletHomeScreen extends StatelessWidget {
             double submissionPanelWidth =
                 state.submissionPanelWidth ?? homeScreenWidth;
 
-            /// Prevent overflow after orientation change.
-            if (submissionPanelWidth > MediaQuery.of(context).size.width) {
+            // Resizing or rotating can leave less space for the saved width.
+            if (submissionPanelWidth > sizeInfo.localWidgetSize.width) {
               submissionPanelWidth =
-                  MediaQuery.of(context).size.width - Dimens.pt64;
+                  sizeInfo.localWidgetSize.width - Dimens.pt64;
+            }
+
+            void resize(DragUpdateDetails details) {
+              final RenderBox box = context.findRenderObject()! as RenderBox;
+              context.read<SplitViewCubit>().updateSubmissionPanelWidth(
+                box.globalToLocal(details.globalPosition).dx,
+              );
             }
 
             return Stack(
@@ -77,13 +84,7 @@ class TabletHomeScreen extends StatelessWidget {
                     bottom: Dimens.zero,
                     width: _dragPanelWidth,
                     child: GestureDetector(
-                      onHorizontalDragUpdate: (DragUpdateDetails details) {
-                        context
-                            .read<SplitViewCubit>()
-                            .updateSubmissionPanelWidth(
-                              details.globalPosition.dx,
-                            );
-                      },
+                      onHorizontalDragUpdate: resize,
                       child: ColoredBox(
                         color: Theme.of(context).colorScheme.primaryContainer,
                         child: const SizedBox.shrink(),
@@ -101,13 +102,7 @@ class TabletHomeScreen extends StatelessWidget {
                     height: _dragDotHeight,
                     width: _dragDotWidth,
                     child: GestureDetector(
-                      onHorizontalDragUpdate: (DragUpdateDetails details) {
-                        context
-                            .read<SplitViewCubit>()
-                            .updateSubmissionPanelWidth(
-                              details.globalPosition.dx,
-                            );
-                      },
+                      onHorizontalDragUpdate: resize,
                       child: Center(
                         child: SizedBox(
                           child: CustomPaint(

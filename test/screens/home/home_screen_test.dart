@@ -187,7 +187,7 @@ void main() {
     }
   }, size: unfolded);
 
-  testHome('keeps the feed clear of either side of a narrow window', (
+  testHome('keeps both layouts clear of the side status bar', (
     WidgetTester tester,
     BuildContext context,
   ) async {
@@ -198,9 +198,15 @@ void main() {
     ]) {
       tester.view.padding = padding;
       await tester.pump();
-      final Rect feed = tester.getRect(find.byType(HomeTabs));
-      expect(feed.left, padding.left);
-      expect(feed.right, sideWindow.width - padding.right);
+      for (final Size size in <Size>[unfolded, sideWindow]) {
+        tester.view.physicalSize = size;
+        await tester.pump();
+        final Rect layout = tester.getRect(
+          find.byType(size == unfolded ? TabletHomeScreen : MobileHomeScreen),
+        );
+        expect(layout.left, padding.left);
+        expect(layout.right, size.width - padding.right);
+      }
     }
   }, size: sideWindow);
 

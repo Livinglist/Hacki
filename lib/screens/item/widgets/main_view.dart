@@ -731,15 +731,19 @@ class _ParentItemSection extends StatelessWidget {
                 children: <Widget>[
                   if (item is Story) ...<Widget>[
                     const SizedBox(width: Dimens.pt12),
-                    Text(
-                      '{score} karma, {count, plural, one{{count} '
-                              'comment} other{{count} comments}}'
-                          .i18nWith(<String, Object>{
-                            'score': item.score,
-                            'count': item.descendants,
-                          }),
-                      style: Theme.of(context).textTheme.labelLarge,
-                      textScaler: MediaQuery.of(context).clampedTextScaler,
+                    Expanded(
+                      child: Text(
+                        '{score} karma, {count, plural, one{{count} '
+                                'comment} other{{count} comments}}'
+                            .i18nWith(<String, Object>{
+                              'score': item.score,
+                              'count': item.descendants,
+                            }),
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: Theme.of(context).textTheme.labelLarge,
+                        textScaler: MediaQuery.of(context).clampedTextScaler,
+                      ),
                     ),
                   ] else ...<Widget>[
                     const SizedBox(width: Dimens.pt4),
@@ -806,7 +810,7 @@ class _ParentItemSection extends StatelessWidget {
                       },
                     ),
                   ],
-                  const Spacer(),
+                  if (item is! Story) const Spacer(),
                   if (!state.isOfflineReading)
                     CustomDropdownMenu<FetchMode>(
                       menuChildren: FetchMode.values,
