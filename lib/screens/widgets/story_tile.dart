@@ -6,6 +6,7 @@ import 'package:hacki/config/constants.dart';
 import 'package:hacki/cubits/cubits.dart';
 import 'package:hacki/extensions/extensions.dart';
 import 'package:hacki/models/models.dart';
+import 'package:hacki/screens/widgets/link_preview/link_preview_row.dart';
 import 'package:hacki/screens/widgets/widgets.dart';
 import 'package:hacki/styles/styles.dart';
 import 'package:hacki/utils/utils.dart';
@@ -354,96 +355,33 @@ class _LinkPreviewPlaceholder extends StatelessWidget {
           highlightColor: Theme.of(
             context,
           ).colorScheme.secondaryContainer.withValues(alpha: 0.8),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: <Widget>[
-              if (shouldShowPreviewImage && isImageLeftAligned)
-                Padding(
-                  padding: const EdgeInsets.only(
-                    right: Dimens.pt5,
-                    bottom: Dimens.pt5,
-                    top: Dimens.pt5,
-                  ),
-                  child: Container(
-                    height: height,
-                    width: height,
+          child: LinkPreviewRow(
+            imageWidth: height,
+            imageHeight: height,
+            isImageLeftAligned: isImageLeftAligned,
+            image: shouldShowPreviewImage
+                ? const ColoredBox(color: Palette.white)
+                : null,
+            body: Padding(
+              padding: const EdgeInsets.only(top: Dimens.pt5),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                spacing: Dimens.pt8,
+                children: <Widget>[
+                  for (int i = 0; i < 4; i++)
+                    Container(
+                      width: double.infinity,
+                      height: Dimens.pt12,
+                      color: Palette.white,
+                    ),
+                  Container(
+                    width: Dimens.pt40,
+                    height: Dimens.pt12,
                     color: Palette.white,
                   ),
-                ),
-              Expanded(
-                flex: 4,
-                child: Padding(
-                  padding: isImageLeftAligned
-                      ? EdgeInsets.only(
-                          left: shouldShowPreviewImage
-                              ? Dimens.pt4
-                              : Dimens.zero,
-                          top: Dimens.pt5,
-                        )
-                      : EdgeInsets.only(
-                          right: shouldShowPreviewImage
-                              ? Dimens.pt4
-                              : Dimens.zero,
-                          top: Dimens.pt5,
-                        ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: <Widget>[
-                      Container(
-                        width: double.infinity,
-                        height: Dimens.pt12,
-                        color: Palette.white,
-                      ),
-                      const Padding(
-                        padding: EdgeInsets.symmetric(vertical: Dimens.pt4),
-                      ),
-                      Container(
-                        width: double.infinity,
-                        height: Dimens.pt12,
-                        color: Palette.white,
-                      ),
-                      const Padding(
-                        padding: EdgeInsets.symmetric(vertical: Dimens.pt4),
-                      ),
-                      Container(
-                        width: double.infinity,
-                        height: Dimens.pt12,
-                        color: Palette.white,
-                      ),
-                      const Padding(
-                        padding: EdgeInsets.symmetric(vertical: Dimens.pt4),
-                      ),
-                      Container(
-                        width: double.infinity,
-                        height: Dimens.pt12,
-                        color: Palette.white,
-                      ),
-                      const Padding(
-                        padding: EdgeInsets.symmetric(vertical: Dimens.pt4),
-                      ),
-                      Container(
-                        width: Dimens.pt40,
-                        height: Dimens.pt12,
-                        color: Palette.white,
-                      ),
-                    ],
-                  ),
-                ),
+                ],
               ),
-              if (shouldShowPreviewImage && !isImageLeftAligned)
-                Padding(
-                  padding: const EdgeInsets.only(
-                    left: Dimens.pt5,
-                    bottom: Dimens.pt5,
-                    top: Dimens.pt5,
-                  ),
-                  child: Container(
-                    height: height,
-                    width: height,
-                    color: Palette.white,
-                  ),
-                ),
-            ],
+            ),
           ),
         ),
       ),

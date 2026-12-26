@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hacki/blocs/blocs.dart';
 import 'package:hacki/cubits/cubits.dart';
+import 'package:hacki/screens/widgets/link_preview/link_preview_row.dart';
 import 'package:hacki/screens/widgets/tap_down_wrapper.dart';
 import 'package:hacki/styles/styles.dart';
 import 'package:hacki/utils/link_utils.dart';
@@ -62,7 +63,6 @@ class LinkView extends StatelessWidget {
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (BuildContext context, BoxConstraints constraints) {
-        final double layoutWidth = constraints.biggest.width;
         final double layoutHeight = constraints.biggest.height;
 
         final TextStyle? style = Theme.of(context).textTheme.bodyMedium;
@@ -73,49 +73,41 @@ class LinkView extends StatelessWidget {
           layoutHeight,
         );
 
-        final List<Widget> children = <Widget>[
-          if (image != null)
-            Padding(
-              padding: isImageLeftAligned
-                  ? const EdgeInsets.only(right: 8, top: 5, bottom: 5)
-                  : const EdgeInsets.only(left: 8, top: 5, bottom: 5),
-              child: TapDownWrapper(
-                onTap: () {
-                  if (url.isNotEmpty) {
-                    LinkUtils.launch(
-                      url,
-                      context,
-                      shouldUseHackiForHnLink: false,
-                      shouldUseReader: context
-                          .read<PreferenceCubit>()
-                          .state
-                          .isReaderEnabled,
-                      isOfflineReading: context
-                          .read<StoriesBloc>()
-                          .state
-                          .isOfflineReading,
-                    );
-                  } else {
-                    onTap();
-                  }
-                },
-                child: Container(
-                  color: Theme.of(context).colorScheme.surfaceContainerLow,
-                  height: layoutHeight,
-                  width: layoutHeight,
-                  child: image,
+        return LinkPreviewRow(
+          imageWidth: layoutHeight,
+          imageHeight: layoutHeight,
+          isImageLeftAligned: isImageLeftAligned,
+          image: image == null
+              ? null
+              : TapDownWrapper(
+                  onTap: () {
+                    if (url.isNotEmpty) {
+                      LinkUtils.launch(
+                        url,
+                        context,
+                        shouldUseHackiForHnLink: false,
+                        shouldUseReader: context
+                            .read<PreferenceCubit>()
+                            .state
+                            .isReaderEnabled,
+                        isOfflineReading: context
+                            .read<StoriesBloc>()
+                            .state
+                            .isOfflineReading,
+                      );
+                    } else {
+                      onTap();
+                    }
+                  },
+                  child: ColoredBox(
+                    color: Theme.of(context).colorScheme.surfaceContainerLow,
+                    child: image,
+                  ),
                 ),
-              ),
-            )
-          else
-            const SizedBox(width: Dimens.zero),
-          TapDownWrapper(
+          body: TapDownWrapper(
             onTap: onTap,
             child: SizedBox(
               height: image != null ? layoutHeight : null,
-              width: image != null
-                  ? layoutWidth - layoutHeight - 8
-                  : layoutWidth,
               child: Text(
                 description,
                 textAlign: TextAlign.left,
@@ -127,10 +119,6 @@ class LinkView extends StatelessWidget {
               ),
             ),
           ),
-        ];
-
-        return Row(
-          children: isImageLeftAligned ? children : children.reversed.toList(),
         );
       },
     );

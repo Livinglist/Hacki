@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hacki/blocs/stories/stories_bloc.dart';
 import 'package:hacki/cubits/cubits.dart';
+import 'package:hacki/screens/widgets/link_preview/link_preview_row.dart';
 import 'package:hacki/screens/widgets/tap_down_wrapper.dart';
 import 'package:hacki/styles/styles.dart';
 import 'package:hacki/utils/link_utils.dart';
@@ -19,7 +20,7 @@ class ImageWrapText extends StatelessWidget {
     super.key,
     this.imageHeight = 200,
     this.imageWidth = 200,
-    this.gap = 8,
+    this.gap = LinkPreviewRow.defaultGap,
     this.style,
   });
 
@@ -65,63 +66,49 @@ class ImageWrapText extends StatelessWidget {
 
         final String firstPart = text.substring(0, splitIndex).trimRight();
         final String secondPart = text.substring(splitIndex).trimLeft();
-        final Widget imageWidget = Padding(
-          padding: const EdgeInsets.only(top: Dimens.pt5),
-          child: TapDownWrapper(
-            onTap: () {
-              if (url.isNotEmpty) {
-                LinkUtils.launch(
-                  url,
-                  context,
-                  shouldUseHackiForHnLink: false,
-                  shouldUseReader: context
-                      .read<PreferenceCubit>()
-                      .state
-                      .isReaderEnabled,
-                  isOfflineReading: context
-                      .read<StoriesBloc>()
-                      .state
-                      .isOfflineReading,
-                );
-              } else {
-                onTap();
-              }
-            },
-            child: Container(
-              color: Theme.of(context).colorScheme.surfaceContainerLow,
-              width: imageWidth,
-              height: imageHeight - 10,
-              child: image,
-            ),
-          ),
-        );
 
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: <Widget>[
-                if (isImageLeftAligned) ...<Widget>[
-                  imageWidget,
-                  SizedBox(width: gap),
-                ],
-                Expanded(
-                  child: TapDownWrapper(
-                    onTap: onTap,
-                    child: Text(
-                      firstPart,
-                      style: effectiveStyle.copyWith(
-                        color: hasRead ? Theme.of(context).readGrey : null,
-                      ),
-                    ),
+            LinkPreviewRow(
+              imageWidth: imageWidth,
+              imageHeight: imageHeight,
+              gap: gap,
+              isImageLeftAligned: isImageLeftAligned,
+              image: TapDownWrapper(
+                onTap: () {
+                  if (url.isNotEmpty) {
+                    LinkUtils.launch(
+                      url,
+                      context,
+                      shouldUseHackiForHnLink: false,
+                      shouldUseReader: context
+                          .read<PreferenceCubit>()
+                          .state
+                          .isReaderEnabled,
+                      isOfflineReading: context
+                          .read<StoriesBloc>()
+                          .state
+                          .isOfflineReading,
+                    );
+                  } else {
+                    onTap();
+                  }
+                },
+                child: ColoredBox(
+                  color: Theme.of(context).colorScheme.surfaceContainerLow,
+                  child: image,
+                ),
+              ),
+              body: TapDownWrapper(
+                onTap: onTap,
+                child: Text(
+                  firstPart,
+                  style: effectiveStyle.copyWith(
+                    color: hasRead ? Theme.of(context).readGrey : null,
                   ),
                 ),
-                if (!isImageLeftAligned) ...<Widget>[
-                  SizedBox(width: gap),
-                  imageWidget,
-                ],
-              ],
+              ),
             ),
             if (secondPart.isNotEmpty) ...<Widget>[
               TapDownWrapper(
