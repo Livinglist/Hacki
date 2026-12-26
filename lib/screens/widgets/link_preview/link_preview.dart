@@ -148,7 +148,7 @@ class _LinkPreviewState extends State<LinkPreview> {
         : '//$url';
     if (url.isEmpty || Uri.tryParse(address)?.host == 'news.ycombinator.com') {
       return FadeIn(
-        child: Image.asset(Constants.hackerNewsLogoPath, fit: BoxFit.contain),
+        child: Image.asset(Constants.hackerNewsLogoPath, fit: BoxFit.fitWidth),
       );
     }
 
