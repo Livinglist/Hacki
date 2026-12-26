@@ -25,9 +25,11 @@ def screen(name):
         sim('io', udid, 'screenshot', png)
     print(name, png.stat().st_size)
 def pose(p):
-    if p=='open': axe('hinge','set','open')
-    if p=='rotate': axe('rotate','left')
-    if p=='portrait': axe('rotate','right')
+    # AXe can time out while iOS is already resizing. The app reports the
+    # actual window size and Split View state after each pose change.
+    if p=='open': axe('hinge','set','open',check=False)
+    if p=='rotate': axe('rotate','left',check=False)
+    if p=='portrait': axe('rotate','right',check=False)
     if p in ('side','swap'):
         axe('split-view', 'left' if p=='side' else 'swap',check=False)
         time.sleep(4)
