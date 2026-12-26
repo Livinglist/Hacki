@@ -730,5 +730,10 @@
     "tag": "v6.0.1",
     "publishedAt": "2026-12-25T10:07:19Z",
     "notes": "## Fixed\n\n- Hacki now opens the first tab in your saved order.\n\n**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v6.0.0...v6.0.1"
+  },
+  {
+    "tag": "v6.0.2",
+    "publishedAt": null,
+    "notes": "## Changed\n\n- Web is now the default data source for stories.\n\n## Fixed\n\n- Comments no longer show extra line breaks or run words together.\n- Repeated quotes no longer disappear.\n- Long links now start on the same line as their quote marker or footnote number.\n\n**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v6.0.1...v6.0.2"
   }
 ]
