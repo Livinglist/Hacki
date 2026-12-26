@@ -248,6 +248,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Comment updated! {face}': 'Kommentar aktualisiert! {face}',
     'Comment vouched!': 'Für Kommentar gebürgt!',
     'Comments from new accounts': 'Kommentare von neuen Konten',
+    'Comments no longer show extra line breaks or run words '
+            'together.':
+        'In Kommentaren gibt es keine überflüssigen Zeilenumbrüche '
+        'mehr und Wörter werden nicht mehr zusammengeschrieben.',
     'Configure an HTTP proxy.': 'Richte einen HTTP-Proxy ein.',
     'Confirm': 'Bestätigen',
     'Connections now go through {address}, except for web '
@@ -789,6 +793,10 @@ translationCatalogs = <String, Map<String, String>>{
         'Im Debugmodus werden hier keine Protokolle angezeigt.\nDu '
         'kannst `LogUtil.logOutput()` ändern, um dies zu '
         'aktivieren.',
+    'Long links now start on the same line as their quote '
+            'marker or footnote number.':
+        'Lange Links beginnen jetzt in derselben Zeile wie das '
+        'Zitatzeichen oder die Fußnotennummer.',
     'Long press and select text in comment to search on HN':
         'Text in einem Kommentar gedrückt halten und auswählen, um '
         'auf HN danach zu suchen',
@@ -980,6 +988,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Removed from Pins.': 'Nicht mehr angeheftet.',
     'Removed from favorites.': 'Aus Favoriten entfernt.',
     'Reorder {action}': '{action} neu anordnen',
+    'Repeated quotes no longer disappear.':
+        'Wiederholte Zitate verschwinden nicht mehr.',
     'Replaced `ListView` with `ListView.builder`.':
         '`ListView` durch `ListView.builder` ersetzt.',
     'Replaced `jobs` tab with `best` tab.':
@@ -1294,6 +1304,8 @@ translationCatalogs = <String, Map<String, String>>{
         'damit er wiederhergestellt werden kann?',
     'Web': 'Web',
     'Web View Bottom Sheet': 'Webansicht am unteren Rand',
+    'Web is now the default data source for stories.':
+        'Web ist jetzt die Standarddatenquelle für Artikel.',
     'Web page not available.': 'Webseite nicht verfügbar.',
     'Welcome to Hacki!': 'Willkommen bei Hacki!',
     "What's Changed": 'Was sich geändert hat',
@@ -1962,6 +1974,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Comment updated! {face}': 'Comment updated! {face}',
     'Comment vouched!': 'Comment vouched!',
     'Comments from new accounts': 'Comments from new accounts',
+    'Comments no longer show extra line breaks or run words '
+            'together.':
+        'Comments no longer show extra line breaks or run words '
+        'together.',
     'Configure an HTTP proxy.': 'Configure an HTTP proxy.',
     'Confirm': 'Confirm',
     'Connections now go through {address}, except for web '
@@ -2463,6 +2479,10 @@ translationCatalogs = <String, Map<String, String>>{
             '`LogUtil.logOutput()` to enable it.':
         "Logs won't show up here in debug mode.\nYou can modify "
         '`LogUtil.logOutput()` to enable it.',
+    'Long links now start on the same line as their quote '
+            'marker or footnote number.':
+        'Long links now start on the same line as their quote '
+        'marker or footnote number.',
     'Long press and select text in comment to search on HN':
         'Long press and select text in comment to search on HN',
     'Long press on any link in comment or story to copy':
@@ -2634,6 +2654,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Removed from Pins.': 'Removed from Pins.',
     'Removed from favorites.': 'Removed from favorites.',
     'Reorder {action}': 'Reorder {action}',
+    'Repeated quotes no longer disappear.':
+        'Repeated quotes no longer disappear.',
     'Replaced `ListView` with `ListView.builder`.':
         'Replaced `ListView` with `ListView.builder`.',
     'Replaced `jobs` tab with `best` tab.':
@@ -2920,6 +2942,8 @@ translationCatalogs = <String, Map<String, String>>{
         'may be restored?',
     'Web': 'Web',
     'Web View Bottom Sheet': 'Web View Bottom Sheet',
+    'Web is now the default data source for stories.':
+        'Web is now the default data source for stories.',
     'Web page not available.': 'Web page not available.',
     'Welcome to Hacki!': 'Welcome to Hacki!',
     "What's Changed": "What's Changed",
@@ -3574,6 +3598,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Comment updated! {face}': '¡Comentario actualizado! {face}',
     'Comment vouched!': '¡Comentario avalado!',
     'Comments from new accounts': 'Comentarios de cuentas nuevas',
+    'Comments no longer show extra line breaks or run words '
+            'together.':
+        'Los comentarios ya no muestran saltos de línea '
+        'innecesarios ni palabras pegadas.',
     'Configure an HTTP proxy.': 'Configura un proxy HTTP.',
     'Confirm': 'Confirmar',
     'Connections now go through {address}, except for web '
@@ -4140,6 +4168,10 @@ translationCatalogs = <String, Map<String, String>>{
             '`LogUtil.logOutput()` to enable it.':
         'Los registros no se muestran aquí en modo de depuración.\n'
         'Puedes modificar `LogUtil.logOutput()` para activarlos.',
+    'Long links now start on the same line as their quote '
+            'marker or footnote number.':
+        'Los enlaces largos ahora empiezan en la misma línea que '
+        'el marcador de cita o el número de la nota al pie.',
     'Long press and select text in comment to search on HN':
         'Mantén pulsado y selecciona texto de un comentario para '
         'buscar en HN',
@@ -4326,6 +4358,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Removed from Pins.': 'Eliminado de Fijados.',
     'Removed from favorites.': 'Eliminado de favoritos.',
     'Reorder {action}': 'Reordenar {action}',
+    'Repeated quotes no longer disappear.':
+        'Las citas repetidas ya no desaparecen.',
     'Replaced `ListView` with `ListView.builder`.':
         'Se sustituyó `ListView` por `ListView.builder`.',
     'Replaced `jobs` tab with `best` tab.':
@@ -4631,6 +4665,9 @@ translationCatalogs = <String, Map<String, String>>{
         'pueda restaurarse?',
     'Web': 'Web',
     'Web View Bottom Sheet': 'Vista web en panel inferior',
+    'Web is now the default data source for stories.':
+        'Web es ahora la fuente de datos predeterminada para las '
+        'historias.',
     'Web page not available.': 'Página web no disponible.',
     'Welcome to Hacki!': '¡Bienvenido a Hacki!',
     "What's Changed": 'Cambios',
@@ -5329,6 +5366,11 @@ translationCatalogs = <String, Map<String, String>>{
     'Comment updated! {face}': 'Commentaire mis à jour ! {face}',
     'Comment vouched!': 'Commentaire cautionné !',
     'Comments from new accounts': 'Commentaires de nouveaux comptes',
+    'Comments no longer show extra line breaks or run words '
+            'together.':
+        'Dans les commentaires, les sauts de ligne superflus ont '
+        'disparu et les mots ne sont plus collés les uns aux '
+        'autres.',
     'Configure an HTTP proxy.': 'Configurez un proxy HTTP.',
     'Confirm': 'Confirmer',
     'Connections now go through {address}, except for web '
@@ -5913,6 +5955,11 @@ translationCatalogs = <String, Map<String, String>>{
         'Les journaux ne s’affichent pas ici en mode débogage.\n'
         'Vous pouvez modifier `LogUtil.logOutput()` pour les '
         'activer.',
+    'Long links now start on the same line as their quote '
+            'marker or footnote number.':
+        'Les liens longs commencent désormais sur la même ligne '
+        'que le marqueur de citation ou le numéro de note de bas '
+        'de page.',
     'Long press and select text in comment to search on HN':
         'Appuyez longuement et sélectionnez du texte dans un '
         'commentaire pour rechercher sur HN',
@@ -6104,6 +6151,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Removed from Pins.': 'Retiré des éléments épinglés.',
     'Removed from favorites.': 'Retiré des favoris.',
     'Reorder {action}': 'Réordonner {action}',
+    'Repeated quotes no longer disappear.':
+        'Les citations répétées ne disparaissent plus.',
     'Replaced `ListView` with `ListView.builder`.':
         'Remplacement de `ListView` par `ListView.builder`.',
     'Replaced `jobs` tab with `best` tab.':
@@ -6414,6 +6463,9 @@ translationCatalogs = <String, Map<String, String>>{
         'afin qu’il puisse être rétabli ?',
     'Web': 'Web',
     'Web View Bottom Sheet': 'Vue web dans un volet inférieur',
+    'Web is now the default data source for stories.':
+        'Le Web est désormais la source de données par défaut pour '
+        'les publications.',
     'Web page not available.': 'Page web indisponible.',
     'Welcome to Hacki!': 'Bienvenue dans Hacki !',
     "What's Changed": 'Modifications',
@@ -7109,6 +7161,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Comment updated! {face}': 'टिप्पणी अपडेट हुई! {face}',
     'Comment vouched!': 'टिप्पणी का समर्थन हो गया!',
     'Comments from new accounts': 'नए खातों की टिप्पणियाँ',
+    'Comments no longer show extra line breaks or run words '
+            'together.':
+        'टिप्पणियों में अब अनावश्यक लाइन ब्रेक नहीं आते और शब्द '
+        'आपस में नहीं जुड़ते।',
     'Configure an HTTP proxy.': 'HTTP प्रॉक्सी सेट करें।',
     'Confirm': 'पुष्टि करें',
     'Connections now go through {address}, except for web '
@@ -7655,6 +7711,10 @@ translationCatalogs = <String, Map<String, String>>{
             '`LogUtil.logOutput()` to enable it.':
         'डीबग मोड में यहाँ लॉग नहीं दिखेंगे।\nइन्हें चालू करने के '
         'लिए `LogUtil.logOutput()` बदल सकते हैं।',
+    'Long links now start on the same line as their quote '
+            'marker or footnote number.':
+        'लंबे लिंक अब उसी पंक्ति में शुरू होते हैं जिसमें उद्धरण '
+        'का चिह्न या फ़ुटनोट का नंबर होता है।',
     'Long press and select text in comment to search on HN':
         'HN पर खोजने के लिए टिप्पणी का टेक्स्ट दबाकर चुनें',
     'Long press on any link in comment or story to copy':
@@ -7837,6 +7897,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Removed from Pins.': 'पिन से हटाया गया।',
     'Removed from favorites.': 'पसंदीदा से हटाया गया।',
     'Reorder {action}': '{action} का क्रम बदलें',
+    'Repeated quotes no longer disappear.':
+        'दोहराए गए उद्धरण अब गायब नहीं होते।',
     'Replaced `ListView` with `ListView.builder`.':
         '`ListView` की जगह `ListView.builder` का इस्तेमाल किया गया।',
     'Replaced `jobs` tab with `best` tab.':
@@ -8135,6 +8197,8 @@ translationCatalogs = <String, Map<String, String>>{
         'बहाल किया जा सके?',
     'Web': 'वेब',
     'Web View Bottom Sheet': 'नीचे खिसकने वाला वेब व्यू',
+    'Web is now the default data source for stories.':
+        'अब लेखों के लिए वेब डिफ़ॉल्ट डेटा स्रोत है।',
     'Web page not available.': 'वेब पेज उपलब्ध नहीं है।',
     'Welcome to Hacki!': 'Hacki में आपका स्वागत है!',
     "What's Changed": 'क्या बदला है',
@@ -8757,6 +8821,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Comment updated! {face}': 'コメントを更新しました！{face}',
     'Comment vouched!': 'コメントを保証しました！',
     'Comments from new accounts': '新規アカウントからのコメント',
+    'Comments no longer show extra line breaks or run words '
+            'together.':
+        'コメントに余分な改行が入ったり、単語同士がくっついたりする問題を修正しました。',
     'Configure an HTTP proxy.': 'HTTP プロキシを設定できます。',
     'Confirm': '確認',
     'Connections now go through {address}, except for web '
@@ -9180,6 +9247,9 @@ translationCatalogs = <String, Map<String, String>>{
             '`LogUtil.logOutput()` to enable it.':
         'デバッグモードではここにログは表示されません。\n`LogUtil.logOutput()` '
         'を変更すると有効にできます。',
+    'Long links now start on the same line as their quote '
+            'marker or footnote number.':
+        '長いリンクも引用記号や脚注番号と同じ行から表示されるようになりました。',
     'Long press and select text in comment to search on HN':
         'コメント内の文字を長押しして選択すると HN で検索できます',
     'Long press on any link in comment or story to copy':
@@ -9333,6 +9403,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Removed from Pins.': 'ピン留めを解除しました。',
     'Removed from favorites.': 'お気に入りから削除しました。',
     'Reorder {action}': '{action}を並べ替え',
+    'Repeated quotes no longer disappear.': '同じ文を複数回引用しても、引用が消えなくなりました。',
     'Replaced `ListView` with `ListView.builder`.':
         '`ListView` を `ListView.builder` に置き換えました。',
     'Replaced `jobs` tab with `best` tab.': '`求人` タブを `ベスト` タブに変更しました。',
@@ -9581,6 +9652,8 @@ translationCatalogs = <String, Map<String, String>>{
         '{author} のこの無効なコメントが復元されるよう保証しますか？',
     'Web': 'Web',
     'Web View Bottom Sheet': 'Web ビューのボトムシート',
+    'Web is now the default data source for stories.':
+        '記事のデフォルトのデータソースが Web になりました。',
     'Web page not available.': 'Web ページを表示できません。',
     'Welcome to Hacki!': 'Hacki へようこそ！',
     "What's Changed": '変更内容',
@@ -10126,6 +10199,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Comment updated! {face}': '댓글을 수정했습니다! {face}',
     'Comment vouched!': '댓글을 보증했습니다!',
     'Comments from new accounts': '신규 회원이 남긴 댓글',
+    'Comments no longer show extra line breaks or run words '
+            'together.':
+        '댓글에 불필요한 줄바꿈이 생기거나 단어 사이의 공백이 사라지던 문제를 수정했습니다.',
     'Configure an HTTP proxy.': 'HTTP 프록시를 설정하세요.',
     'Confirm': '확인',
     'Connections now go through {address}, except for web '
@@ -10562,6 +10638,9 @@ translationCatalogs = <String, Map<String, String>>{
             '`LogUtil.logOutput()` to enable it.':
         '디버그 모드에서는 로그가 여기에 표시되지 않습니다.\n`LogUtil.logOutput()`을 수정하여 '
         '표시할 수 있습니다.',
+    'Long links now start on the same line as their quote '
+            'marker or footnote number.':
+        '이제 긴 링크도 인용 기호나 각주 번호와 같은 줄에서 시작합니다.',
     'Long press and select text in comment to search on HN':
         '댓글을 길게 누른 뒤 텍스트를 선택하여 HN에서 검색하세요',
     'Long press on any link in comment or story to copy':
@@ -10713,6 +10792,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Removed from Pins.': '고정 목록에서 삭제했습니다.',
     'Removed from favorites.': '즐겨찾기에서 삭제했습니다.',
     'Reorder {action}': '{action} 순서 변경',
+    'Repeated quotes no longer disappear.': '같은 내용을 여러 번 인용해도 인용문이 사라지지 않습니다.',
     'Replaced `ListView` with `ListView.builder`.':
         '`ListView`를 `ListView.builder`로 교체했습니다.',
     'Replaced `jobs` tab with `best` tab.': '`채용` 탭을 `최고` 탭으로 교체했습니다.',
@@ -10970,6 +11050,8 @@ translationCatalogs = <String, Map<String, String>>{
         '{author} 님이 작성한 이 비활성 댓글이 복원될 수 있도록 보증할까요?',
     'Web': '웹',
     'Web View Bottom Sheet': '웹 보기 하단 시트',
+    'Web is now the default data source for stories.':
+        '이제 게시글의 기본 데이터 소스는 웹입니다.',
     'Web page not available.': '웹 페이지를 사용할 수 없습니다.',
     'Welcome to Hacki!': 'Hacki에 오신 것을 환영합니다!',
     "What's Changed": '변경 사항',
@@ -11568,6 +11650,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Comment updated! {face}': 'Comentário atualizado! {face}',
     'Comment vouched!': 'Comentário endossado!',
     'Comments from new accounts': 'Comentários de contas novas',
+    'Comments no longer show extra line breaks or run words '
+            'together.':
+        'Os comentários não exibem mais quebras de linha extras '
+        'nem palavras emendadas.',
     'Configure an HTTP proxy.': 'Configure um proxy HTTP.',
     'Confirm': 'Confirmar',
     'Connections now go through {address}, except for web '
@@ -12125,6 +12211,10 @@ translationCatalogs = <String, Map<String, String>>{
             '`LogUtil.logOutput()` to enable it.':
         'Os registros não aparecem aqui no modo de depuração.\n'
         'Você pode modificar `LogUtil.logOutput()` para ativá-los.',
+    'Long links now start on the same line as their quote '
+            'marker or footnote number.':
+        'Links longos agora começam na mesma linha que o marcador '
+        'de citação ou o número da nota de rodapé.',
     'Long press and select text in comment to search on HN':
         'Mantenha pressionado e selecione texto em um comentário '
         'para buscar no HN',
@@ -12309,6 +12399,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Removed from Pins.': 'Removido dos itens fixados.',
     'Removed from favorites.': 'Removido dos favoritos.',
     'Reorder {action}': 'Reordenar {action}',
+    'Repeated quotes no longer disappear.':
+        'Citações repetidas não desaparecem mais.',
     'Replaced `ListView` with `ListView.builder`.':
         'Substituição de `ListView` por `ListView.builder`.',
     'Replaced `jobs` tab with `best` tab.':
@@ -12617,6 +12709,8 @@ translationCatalogs = <String, Map<String, String>>{
         'ele possa ser restaurado?',
     'Web': 'Web',
     'Web View Bottom Sheet': 'Painel inferior de navegação',
+    'Web is now the default data source for stories.':
+        'Agora a Web é a fonte de dados padrão para as publicações.',
     'Web page not available.': 'Página da web indisponível.',
     'Welcome to Hacki!': 'Boas-vindas ao Hacki!',
     "What's Changed": 'Alterações',
@@ -13240,6 +13334,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Comment updated! {face}': '评论已更新！{face}',
     'Comment vouched!': '已为评论担保！',
     'Comments from new accounts': '新用户的评论',
+    'Comments no longer show extra line breaks or run words '
+            'together.':
+        '评论中不再出现多余的换行，单词之间的空格也不会再丢失。',
     'Configure an HTTP proxy.': '可配置 HTTP 代理。',
     'Confirm': '确认',
     'Connections now go through {address}, except for web '
@@ -13639,6 +13736,9 @@ translationCatalogs = <String, Map<String, String>>{
     "Logs won't show up here in debug mode.\nYou can modify "
             '`LogUtil.logOutput()` to enable it.':
         '调试模式下这里不会显示日志。\n可修改 `LogUtil.logOutput()` 来启用。',
+    'Long links now start on the same line as their quote '
+            'marker or footnote number.':
+        '长链接的开头现在与引用标记或脚注编号显示在同一行。',
     'Long press and select text in comment to search on HN':
         '长按并选中评论中的文字可在 HN 上搜索',
     'Long press on any link in comment or story to copy': '长按评论或文章中的任意链接可复制',
@@ -13785,6 +13885,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Removed from Pins.': '已从置顶中移除。',
     'Removed from favorites.': '已取消收藏。',
     'Reorder {action}': '调整{action}的顺序',
+    'Repeated quotes no longer disappear.': '重复引用的内容不再消失。',
     'Replaced `ListView` with `ListView.builder`.':
         '用 `ListView.builder` 替换了 `ListView`。',
     'Replaced `jobs` tab with `best` tab.': '将 `招聘` 标签页替换为 `精选` 标签页。',
@@ -14022,6 +14123,7 @@ translationCatalogs = <String, Map<String, String>>{
         '为 {author} 发布的这条已失效评论担保，以便将其恢复？',
     'Web': '网页',
     'Web View Bottom Sheet': '底部网页面板',
+    'Web is now the default data source for stories.': '文章的默认数据来源现已改为网页。',
     'Web page not available.': '网页不可用。',
     'Welcome to Hacki!': '欢迎使用 Hacki！',
     "What's Changed": '更新内容',
@@ -14535,6 +14637,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Comment updated! {face}': '留言已更新！{face}',
     'Comment vouched!': '已為留言擔保！',
     'Comments from new accounts': '新使用者的留言',
+    'Comments no longer show extra line breaks or run words '
+            'together.':
+        '留言中不再出現多餘的換行，單字之間的空格也不會再消失。',
     'Configure an HTTP proxy.': '可設定 HTTP 代理伺服器。',
     'Confirm': '確認',
     'Connections now go through {address}, except for web '
@@ -14934,6 +15039,9 @@ translationCatalogs = <String, Map<String, String>>{
     "Logs won't show up here in debug mode.\nYou can modify "
             '`LogUtil.logOutput()` to enable it.':
         '偵錯模式下不會在此顯示紀錄。\n你可以修改 `LogUtil.logOutput()` 來啟用。',
+    'Long links now start on the same line as their quote '
+            'marker or footnote number.':
+        '長連結的開頭現在會與引用標記或註腳編號顯示在同一行。',
     'Long press and select text in comment to search on HN':
         '長按並選取留言中的文字，即可在 HN 上搜尋',
     'Long press on any link in comment or story to copy': '長按留言或文章中的任意連結可複製',
@@ -15080,6 +15188,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Removed from Pins.': '已從釘選項目中移除。',
     'Removed from favorites.': '已取消收藏。',
     'Reorder {action}': '調整{action}的順序',
+    'Repeated quotes no longer disappear.': '重複引用的內容不再消失。',
     'Replaced `ListView` with `ListView.builder`.':
         '改用 `ListView.builder` 取代 `ListView`。',
     'Replaced `jobs` tab with `best` tab.': '將 `徵才` 分頁改為 `精選` 分頁。',
@@ -15317,6 +15426,7 @@ translationCatalogs = <String, Map<String, String>>{
         '要為 {author} 發表的這則已失效留言擔保，讓它得以恢復嗎？',
     'Web': '網頁',
     'Web View Bottom Sheet': '底部網頁面板',
+    'Web is now the default data source for stories.': '文章的預設資料來源現已改為網頁。',
     'Web page not available.': '無法顯示網頁。',
     'Welcome to Hacki!': '歡迎使用 Hacki！',
     "What's Changed": '更新內容',
