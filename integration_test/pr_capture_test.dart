@@ -134,9 +134,14 @@ void main() {
         await tester.pump(const Duration(seconds: 1));
         final Iterable<StoryTile> tiles = tester.widgetList<StoryTile>(stories);
         if (tiles.isEmpty) return;
-        final StoryTile story = tiles.firstWhere(
+        final StoryTile fallback = tiles.firstWhere(
           (StoryTile tile) => tile.story.descendants > 0,
           orElse: () => tiles.first,
+        );
+        final StoryTile story = tiles.firstWhere(
+          (StoryTile tile) =>
+              tile.story.title.startsWith('Frontier AI arrives in laptop'),
+          orElse: () => fallback,
         );
         story.onTap();
         await tester.pump();
@@ -146,7 +151,8 @@ void main() {
       switch (device) {
         case 'duo':
           await capture('folded', 'open');
-          await waitFor(() => splitView.state.enabled, seconds: 12);
+          await waitFor(() => window().shortestSide >= 600, seconds: 20);
+          await capture('unfolded-feed');
           await selectStory();
           final Size openSize = window();
           await capture('unfolded', 'rotate');
@@ -158,8 +164,12 @@ void main() {
             () => !splitView.state.enabled && window().width < 600,
             seconds: 30,
           );
-          await capture('side', 'swap');
-          await capture('side-right');
+          await capture('side');
+          if (stories.evaluate().isEmpty && !splitView.state.enabled) {
+            await tester.binding.handlePopRoute();
+            await waitFor(() => stories.evaluate().isNotEmpty, seconds: 12);
+            await capture('side-feed');
+          }
         case 'ipad':
           await selectStory();
           await capture('portrait', 'rotate');

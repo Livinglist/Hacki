@@ -30,8 +30,8 @@ def pose(p):
     if p=='open': axe('hinge','set','open',check=False)
     if p=='rotate': axe('rotate','left',check=False)
     if p=='portrait': axe('rotate','right',check=False)
-    if p in ('side','swap'):
-        axe('split-view', 'left' if p=='side' else 'swap',check=False)
+    if p=='side':
+        axe('split-view', 'left',check=False)
         time.sleep(4)
         axe('split-view','status',check=False)
     time.sleep(2)
@@ -120,5 +120,9 @@ for model,kind in devices:
     for name in expected[kind]:
         info=json.loads((folder/(name+'.json')).read_text())
         assert (folder/(name+'.png')).stat().st_size>0
-        assert info['splitView']==(name in ['portrait','landscape','unfolded','rotated'])
+        if kind=='duo':
+            sizes={'folded': (466,678), 'unfolded': (951,669), 'rotated': (669,951), 'side': (469,669)}
+            assert (info['logicalWidth'],info['logicalHeight'])==sizes[name], info
+        else:
+            assert info['splitView']==(kind=='ipad'), info
 server.server_close()

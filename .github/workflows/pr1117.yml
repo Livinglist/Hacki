@@ -1,4 +1,4 @@
-name: PR 1117 simulator captures
+name: PR 1117 master simulator captures
 on:
   push:
     branches: ['screenshots/pr-1117']
@@ -30,11 +30,17 @@ jobs:
           submodules: recursive
           fetch-depth: 0
           persist-credentials: false
+      - name: Check out master with only the screenshot test added
+        run: |
+          git checkout --detach f7c2aa71c60d576fab71e6fcefb9f9d754fd6f87
+          git restore --source="$GITHUB_SHA" --worktree -- integration_test/pr_capture_test.dart
+          git diff --exit-code HEAD -- lib ios pubspec.yaml pubspec.lock
+          git status --short
       - name: Find existing simulator build
         uses: actions/cache/restore@v5
         id: previous
         with:
-          key: pr1117-simulator-safearea-v3
+          key: pr1117-master-f7c2aa7-v1
           path: build/ios/iphonesimulator/Runner.app
           lookup-only: true
       - name: Install dependencies and build unsigned simulator app
@@ -44,12 +50,12 @@ jobs:
         run: |
           submodules/flutter/bin/flutter config --enable-swift-package-manager
           submodules/flutter/bin/flutter pub get
-          submodules/flutter/bin/flutter build ios --simulator --debug --no-codesign --no-pub --target integration_test/pr_capture_test.dart --dart-define=HACKI_BUILD_BRANCH=iphone-duo-layout
+          submodules/flutter/bin/flutter build ios --simulator --debug --no-codesign --no-pub --target integration_test/pr_capture_test.dart --dart-define=HACKI_BUILD_BRANCH=master
       - name: Share the unsigned app across the simulator jobs
         if: steps.previous.outputs.cache-hit != 'true'
         uses: actions/cache/save@v5
         with:
-          key: pr1117-simulator-safearea-v3
+          key: pr1117-master-f7c2aa7-v1
           path: build/ios/iphonesimulator/Runner.app
   capture:
     runs-on: xcode-27
@@ -58,7 +64,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        model: [iPhone-Duo]
+        model: [iPhone-Duo, iPhone-18-Pro, iPhone-18-Pro-Max, iPad-mini-A20-Pro, iPad-A16]
     steps:
       - uses: actions/checkout@v7
         with:
@@ -69,7 +75,7 @@ jobs:
           xcode-version: '27.2'
       - uses: actions/cache/restore@v5
         with:
-          key: pr1117-simulator-safearea-v3
+          key: pr1117-master-f7c2aa7-v1
           path: build/ios/iphonesimulator/Runner.app
           fail-on-cache-miss: true
       - name: Install simulator control tool
@@ -83,13 +89,13 @@ jobs:
           codesign --force --sign - --timestamp=none Frameworks/FBControlCore.framework Frameworks/FBSimulatorControl.framework axe
           ./axe --version
           pwd >> "$GITHUB_PATH"
-      - name: Capture PR on iOS simulators
+      - name: Capture master on iOS simulators
         env:
           MODEL: ${{ matrix.model }}
         run: python3 -u scripts/pr_capture.py
       - uses: actions/upload-artifact@v6
         if: always()
         with:
-          name: simulator-1117-${{ matrix.model }}
+          name: master-1117-${{ matrix.model }}
           path: build/ios-screens
           retention-days: 7
