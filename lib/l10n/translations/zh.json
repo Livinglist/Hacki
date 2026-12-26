@@ -777,7 +777,7 @@
   "disable {preference}": "关闭“{preference}”",
   "display story's URL in a draggable bottom sheet. (experimental)": "在可拖动的底部面板中显示文章的网址。（实验性功能）",
   "empty": "空",
-  "enable split view on large screen. Relaunch the app to see effect.": "在大屏幕上启用分栏视图。重启应用后生效。",
+  "enable split view on large screens.": "在大屏幕上启用分栏视图。",
   "enable swipe gesture for switching between tabs. If enabled, long press on Story tile to trigger the action menu and double tap to open the URL (if rich tile is disabled).": "启用滑动手势切换标签页。开启后，长按文章卡片可打开操作菜单，双击可打开网址（丰富卡片关闭时）。",
   "enable {preference}": "开启“{preference}”",
   "enter reader mode in Safari directly when it is available.": "在可用时直接进入 Safari 阅读器模式。",

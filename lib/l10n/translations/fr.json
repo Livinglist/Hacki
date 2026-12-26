@@ -777,7 +777,7 @@
   "disable {preference}": "désactiver {preference}",
   "display story's URL in a draggable bottom sheet. (experimental)": "Afficher l’URL d’une publication dans un volet inférieur déplaçable. (Expérimental)",
   "empty": "vide",
-  "enable split view on large screen. Relaunch the app to see effect.": "Activer la vue partagée sur grand écran. Relancez l’application pour appliquer le changement.",
+  "enable split view on large screens.": "Activer la vue partagée sur grand écran.",
   "enable swipe gesture for switching between tabs. If enabled, long press on Story tile to trigger the action menu and double tap to open the URL (if rich tile is disabled).": "Activer le balayage pour changer d’onglet. Si activé, appuyez longuement sur une publication pour ouvrir le menu d’actions et touchez-la deux fois pour ouvrir l’URL (si l’affichage enrichi est désactivé).",
   "enable {preference}": "activer {preference}",
   "enter reader mode in Safari directly when it is available.": "Ouvrir directement le mode lecteur de Safari lorsqu’il est disponible.",

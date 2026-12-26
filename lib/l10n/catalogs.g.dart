@@ -1468,10 +1468,8 @@ translationCatalogs = <String, Map<String, String>>{
         'Die URL des Artikels in einer verschiebbaren Ansicht am '
         'unteren Rand anzeigen. (Experimentell)',
     'empty': 'leer',
-    'enable split view on large screen. Relaunch the app to '
-            'see effect.':
-        'Geteilte Ansicht auf großen Bildschirmen aktivieren. '
-        'Starte die App neu, damit die Änderung wirksam wird.',
+    'enable split view on large screens.':
+        'Geteilte Ansicht auf großen Bildschirmen aktivieren.',
     'enable swipe gesture for switching between tabs. If '
             'enabled, long press on Story tile to trigger the action '
             'menu and double tap to open the URL (if rich tile is '
@@ -3092,10 +3090,8 @@ translationCatalogs = <String, Map<String, String>>{
         "display story's URL in a draggable bottom sheet. "
         '(experimental)',
     'empty': 'empty',
-    'enable split view on large screen. Relaunch the app to '
-            'see effect.':
-        'enable split view on large screen. Relaunch the app to '
-        'see effect.',
+    'enable split view on large screens.':
+        'enable split view on large screens.',
     'enable swipe gesture for switching between tabs. If '
             'enabled, long press on Story tile to trigger the action '
             'menu and double tap to open the URL (if rich tile is '
@@ -4825,10 +4821,8 @@ translationCatalogs = <String, Map<String, String>>{
         'Muestra la URL de una historia en un panel inferior que '
         'se puede arrastrar. (Experimental)',
     'empty': 'vacío',
-    'enable split view on large screen. Relaunch the app to '
-            'see effect.':
-        'Activa la vista dividida en pantallas grandes. Reinicia '
-        'la aplicación para aplicar el cambio.',
+    'enable split view on large screens.':
+        'Activa la vista dividida en pantallas grandes.',
     'enable swipe gesture for switching between tabs. If '
             'enabled, long press on Story tile to trigger the action '
             'menu and double tap to open the URL (if rich tile is '
@@ -6634,10 +6628,8 @@ translationCatalogs = <String, Map<String, String>>{
         'Afficher l’URL d’une publication dans un volet inférieur '
         'déplaçable. (Expérimental)',
     'empty': 'vide',
-    'enable split view on large screen. Relaunch the app to '
-            'see effect.':
-        'Activer la vue partagée sur grand écran. Relancez '
-        'l’application pour appliquer le changement.',
+    'enable split view on large screens.':
+        'Activer la vue partagée sur grand écran.',
     'enable swipe gesture for switching between tabs. If '
             'enabled, long press on Story tile to trigger the action '
             'menu and double tap to open the URL (if rich tile is '
@@ -8352,10 +8344,8 @@ translationCatalogs = <String, Map<String, String>>{
         'लेख का URL नीचे से खिसकाई जा सकने वाली शीट में दिखाएँ। '
         '(प्रयोगात्मक)',
     'empty': 'खाली',
-    'enable split view on large screen. Relaunch the app to '
-            'see effect.':
-        'बड़ी स्क्रीन पर विभाजित दृश्य चालू करें। बदलाव देखने के '
-        'लिए ऐप दोबारा खोलें।',
+    'enable split view on large screens.':
+        'बड़ी स्क्रीन पर विभाजित दृश्य चालू करें।',
     'enable swipe gesture for switching between tabs. If '
             'enabled, long press on Story tile to trigger the action '
             'menu and double tap to open the URL (if rich tile is '
@@ -9781,9 +9771,7 @@ translationCatalogs = <String, Map<String, String>>{
             '(experimental)':
         '記事の URL をドラッグ可能なボトムシートで表示します。（試験的な機能）',
     'empty': '空です',
-    'enable split view on large screen. Relaunch the app to '
-            'see effect.':
-        '大きな画面で分割表示を有効にします。反映するにはアプリを再起動してください。',
+    'enable split view on large screens.': '大きな画面で分割表示を有効にします。',
     'enable swipe gesture for switching between tabs. If '
             'enabled, long press on Story tile to trigger the action '
             'menu and double tap to open the URL (if rich tile is '
@@ -11179,9 +11167,7 @@ translationCatalogs = <String, Map<String, String>>{
             '(experimental)':
         '게시글의 URL을 드래그할 수 있는 하단 시트에서 엽니다. (실험적 기능)',
     'empty': '비어 있음',
-    'enable split view on large screen. Relaunch the app to '
-            'see effect.':
-        '큰 화면에서 분할 보기를 사용합니다. 적용하려면 앱을 다시 실행하세요.',
+    'enable split view on large screens.': '큰 화면에서 분할 보기를 사용합니다.',
     'enable swipe gesture for switching between tabs. If '
             'enabled, long press on Story tile to trigger the action '
             'menu and double tap to open the URL (if rich tile is '
@@ -12872,10 +12858,8 @@ translationCatalogs = <String, Map<String, String>>{
         'mostrar a URL da publicação em um painel inferior '
         'arrastável. (experimental)',
     'empty': 'vazio',
-    'enable split view on large screen. Relaunch the app to '
-            'see effect.':
-        'ativar a visualização dividida em telas grandes. Reinicie '
-        'o aplicativo para aplicar.',
+    'enable split view on large screens.':
+        'ativar a visualização dividida em telas grandes.',
     'enable swipe gesture for switching between tabs. If '
             'enabled, long press on Story tile to trigger the action '
             'menu and double tap to open the URL (if rich tile is '
@@ -14241,9 +14225,7 @@ translationCatalogs = <String, Map<String, String>>{
             '(experimental)':
         '在可拖动的底部面板中显示文章的网址。（实验性功能）',
     'empty': '空',
-    'enable split view on large screen. Relaunch the app to '
-            'see effect.':
-        '在大屏幕上启用分栏视图。重启应用后生效。',
+    'enable split view on large screens.': '在大屏幕上启用分栏视图。',
     'enable swipe gesture for switching between tabs. If '
             'enabled, long press on Story tile to trigger the action '
             'menu and double tap to open the URL (if rich tile is '
@@ -15545,9 +15527,7 @@ translationCatalogs = <String, Map<String, String>>{
             '(experimental)':
         '在可拖曳的底部面板中顯示文章的網址。（實驗性功能）',
     'empty': '空',
-    'enable split view on large screen. Relaunch the app to '
-            'see effect.':
-        '在大螢幕上啟用分割檢視。重新啟動 App 後生效。',
+    'enable split view on large screens.': '在大螢幕上啟用分割檢視。',
     'enable swipe gesture for switching between tabs. If '
             'enabled, long press on Story tile to trigger the action '
             'menu and double tap to open the URL (if rich tile is '

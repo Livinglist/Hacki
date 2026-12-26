@@ -777,7 +777,7 @@
   "disable {preference}": "{preference} 끄기",
   "display story's URL in a draggable bottom sheet. (experimental)": "게시글의 URL을 드래그할 수 있는 하단 시트에서 엽니다. (실험적 기능)",
   "empty": "비어 있음",
-  "enable split view on large screen. Relaunch the app to see effect.": "큰 화면에서 분할 보기를 사용합니다. 적용하려면 앱을 다시 실행하세요.",
+  "enable split view on large screens.": "큰 화면에서 분할 보기를 사용합니다.",
   "enable swipe gesture for switching between tabs. If enabled, long press on Story tile to trigger the action menu and double tap to open the URL (if rich tile is disabled).": "스와이프로 탭을 전환합니다. 켜면 게시글 타일을 길게 눌러 동작 메뉴를 열고, 두 번 탭하여 URL을 엽니다. 두 번 탭은 확장 타일을 끈 경우에 적용됩니다.",
   "enable {preference}": "{preference} 켜기",
   "enter reader mode in Safari directly when it is available.": "가능한 경우 Safari에서 바로 읽기 모드로 엽니다.",

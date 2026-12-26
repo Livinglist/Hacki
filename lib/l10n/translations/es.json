@@ -777,7 +777,7 @@
   "disable {preference}": "desactivar {preference}",
   "display story's URL in a draggable bottom sheet. (experimental)": "Muestra la URL de una historia en un panel inferior que se puede arrastrar. (Experimental)",
   "empty": "vacío",
-  "enable split view on large screen. Relaunch the app to see effect.": "Activa la vista dividida en pantallas grandes. Reinicia la aplicación para aplicar el cambio.",
+  "enable split view on large screens.": "Activa la vista dividida en pantallas grandes.",
   "enable swipe gesture for switching between tabs. If enabled, long press on Story tile to trigger the action menu and double tap to open the URL (if rich tile is disabled).": "Activa el gesto de deslizar para cambiar de pestaña. Si se activa, mantén pulsada una historia para abrir el menú de acciones y tócala dos veces para abrir la URL (si la vista enriquecida está desactivada).",
   "enable {preference}": "activar {preference}",
   "enter reader mode in Safari directly when it is available.": "Abre directamente el modo lector de Safari cuando esté disponible.",

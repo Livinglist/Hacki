@@ -21,7 +21,6 @@ import 'package:hacki/screens/widgets/widgets.dart';
 import 'package:hacki/services/services.dart';
 import 'package:material_ui/material_ui.dart' hide Badge;
 import 'package:receive_sharing_intent/receive_sharing_intent.dart';
-import 'package:responsive_builder/responsive_builder.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -90,6 +89,14 @@ class _HomeScreenState extends State<HomeScreen>
           route,
         );
       });
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    context.read<SplitViewCubit>().updateWindow(
+      supportsSplitView: context.supportsSplitView,
+    );
   }
 
   @override
@@ -164,21 +171,12 @@ class _HomeScreenState extends State<HomeScreen>
       },
     );
 
-    if (context.watch<SplitViewCubit>().state.enabled) {
-      return ScreenTypeLayout.builder(
-        mobile: (BuildContext context) {
-          context.read<SplitViewCubit>().disableSplitView();
-          return MobileHomeScreen(homeScreen: homeScreen);
-        },
-        tablet: (BuildContext context) {
-          context.read<SplitViewCubit>().enableSplitView();
-          return TabletHomeScreen(homeScreen: homeScreen);
-        },
-      );
-    } else {
-      context.read<SplitViewCubit>().disableSplitView();
-      return MobileHomeScreen(homeScreen: homeScreen);
-    }
+    final bool splitViewEnabled = context.select(
+      (SplitViewCubit cubit) => cubit.state.enabled,
+    );
+    return splitViewEnabled
+        ? TabletHomeScreen(homeScreen: homeScreen)
+        : MobileHomeScreen(homeScreen: homeScreen).withHorizontalSafeArea();
   }
 
   void onShareExtensionTapped(List<SharedMediaFile>? event) {

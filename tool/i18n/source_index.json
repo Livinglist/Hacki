@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "revision": "914bfc9f6af4fb9f1b9faf314df58e0c6cdf8c55",
+  "revision": "f7c2aa71c60d576fab71e6fcefb9f9d754fd6f87",
   "files": {
     "lib/config/constants.dart": [
       "Added to Pins.",
@@ -219,7 +219,7 @@
       "Web View Bottom Sheet",
       "disable {preference}",
       "display story's URL in a draggable bottom sheet. (experimental)",
-      "enable split view on large screen. Relaunch the app to see effect.",
+      "enable split view on large screens.",
       "enable swipe gesture for switching between tabs. If enabled, long press on Story tile to trigger the action menu and double tap to open the URL (if rich tile is disabled).",
       "enable {preference}",
       "enter reader mode in Safari directly when it is available.",
