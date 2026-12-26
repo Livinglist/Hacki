@@ -52,6 +52,7 @@ Future<Map<String, dynamic>> host(
 void main() {
   final IntegrationTestWidgetsFlutterBinding binding =
       IntegrationTestWidgetsFlutterBinding.ensureInitialized();
+  binding.framePolicy = LiveTestWidgetsFlutterBindingFramePolicy.fullyLive;
   testWidgets('Capture Hacki on a native iOS simulator', (
     WidgetTester tester,
   ) async {
@@ -100,7 +101,11 @@ void main() {
       final List<String> captured = <String>[];
 
       Future<void> capture(String name, [String? nextPose]) async {
-        await tester.pump(const Duration(seconds: 2));
+        // Advance animations while the link previews load and windows resize.
+        final int frames = name == 'feed' || name == 'folded' ? 45 : 16;
+        for (int i = 0; i < frames; i++) {
+          await tester.pump(const Duration(milliseconds: 200));
+        }
         await tester.pump();
         await tester.pump();
         await host('capture', <String, Object?>{
@@ -149,12 +154,12 @@ void main() {
           await capture('rotated', 'portrait');
           await waitFor(() => window() == openSize, seconds: 12);
           await capture('unfolded-again', 'side');
-          if (await waitFor(
+          await waitFor(
             () => !splitView.state.enabled && window().width < 600,
-            seconds: 12,
-          )) {
-            await capture('side');
-          }
+            seconds: 30,
+          );
+          await capture('side', 'swap');
+          await capture('side-right');
         case 'ipad':
           await selectStory();
           await capture('portrait', 'rotate');

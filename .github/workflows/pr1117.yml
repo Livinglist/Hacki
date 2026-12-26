@@ -34,7 +34,7 @@ jobs:
         uses: actions/cache/restore@v5
         id: previous
         with:
-          key: pr1117-simulator-a0f665e-v2
+          key: pr1117-simulator-safearea-v3
           path: build/ios/iphonesimulator/Runner.app
           lookup-only: true
       - name: Install dependencies and build unsigned simulator app
@@ -49,7 +49,7 @@ jobs:
         if: steps.previous.outputs.cache-hit != 'true'
         uses: actions/cache/save@v5
         with:
-          key: pr1117-simulator-a0f665e-v2
+          key: pr1117-simulator-safearea-v3
           path: build/ios/iphonesimulator/Runner.app
   capture:
     runs-on: xcode-27
@@ -69,7 +69,7 @@ jobs:
           xcode-version: '27.2'
       - uses: actions/cache/restore@v5
         with:
-          key: pr1117-simulator-a0f665e-v2
+          key: pr1117-simulator-safearea-v3
           path: build/ios/iphonesimulator/Runner.app
           fail-on-cache-miss: true
       - name: Install simulator control tool

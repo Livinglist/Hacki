@@ -28,7 +28,10 @@ def pose(p):
     if p=='open': axe('hinge','set','open')
     if p=='rotate': axe('rotate','left')
     if p=='portrait': axe('rotate','right')
-    if p=='side': axe('split-view','left')
+    if p in ('side','swap'):
+        axe('split-view', 'left' if p=='side' else 'swap',check=False)
+        time.sleep(4)
+        axe('split-view','status',check=False)
     time.sleep(2)
     axe('displays', check=False)
 
@@ -111,5 +114,9 @@ for model,kind in devices:
                 sim('shutdown',udid,timeout=180,check=False)
             except sp.TimeoutExpired:
                 print('Simulator shutdown still pending')
-    if not list(folder.glob('*.json')): raise RuntimeError('Missing window metrics')
+    expected = {'duo': ['folded','unfolded','rotated','side'], 'ipad': ['portrait','landscape'], 'phone': ['feed','thread']}
+    for name in expected[kind]:
+        info=json.loads((folder/(name+'.json')).read_text())
+        assert (folder/(name+'.png')).stat().st_size>0
+        assert info['splitView']==(name in ['portrait','landscape','unfolded','rotated'])
 server.server_close()
