@@ -64,7 +64,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        model: [iPhone-Duo, iPhone-18-Pro, iPhone-18-Pro-Max, iPad-mini-A20-Pro, iPad-A16]
+        model: [iPhone-Duo]
     steps:
       - uses: actions/checkout@v7
         with:

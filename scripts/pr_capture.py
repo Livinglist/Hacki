@@ -18,11 +18,17 @@ def axe(*args, **kw):
 def screen(name):
     time.sleep(1)
     png = folder / (name+'.png')
-    try:
-        axe('screenshot','--output',png,timeout=90)
-    except Exception:
-        traceback.print_exc()
-        sim('io', udid, 'screenshot', png)
+    for attempt in range(2):
+        try:
+            axe('screenshot','--output',png,timeout=60)
+            break
+        except (sp.CalledProcessError, sp.TimeoutExpired):
+            time.sleep(3)
+    else:
+        # simctl requires an explicit display on Duo.
+        display = 1 if name in ('folded','startup') else 3
+        args = [f'--display={display}'] if kind=='duo' else []
+        sim('io', udid, 'screenshot', *args, png)
     print(name, png.stat().st_size)
 def pose(p):
     # AXe can time out while iOS is already resizing. The app reports the
