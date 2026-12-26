@@ -733,7 +733,7 @@
   },
   {
     "tag": "v6.0.2",
-    "publishedAt": null,
+    "publishedAt": "2026-12-26T03:42:27Z",
     "notes": "## Changed\n\n- Web is now the default data source for stories.\n\n## Fixed\n\n- Comments no longer show extra line breaks or run words together.\n- Repeated quotes no longer disappear.\n- Long links now start on the same line as their quote marker or footnote number.\n\n**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v6.0.1...v6.0.2"
   }
 ]
