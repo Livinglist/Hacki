@@ -12,7 +12,7 @@ concurrency:
   group: hacki-pr1117-screenshots
   cancel-in-progress: false
 jobs:
-  capture:
+  build:
     runs-on: xcode-27
     timeout-minutes: 35
     steps:
@@ -30,13 +30,48 @@ jobs:
           submodules: recursive
           fetch-depth: 0
           persist-credentials: false
+      - name: Find existing simulator build
+        uses: actions/cache/restore@v5
+        id: previous
+        with:
+          key: pr1117-simulator-a0f665e-v2
+          path: build/ios/iphonesimulator/Runner.app
+          lookup-only: true
       - name: Install dependencies and build unsigned simulator app
+        if: steps.previous.outputs.cache-hit != 'true'
         env:
           COCOAPODS_DISABLE_STATS: 'true'
         run: |
           submodules/flutter/bin/flutter config --enable-swift-package-manager
           submodules/flutter/bin/flutter pub get
           submodules/flutter/bin/flutter build ios --simulator --debug --no-codesign --no-pub --target integration_test/pr_capture_test.dart --dart-define=HACKI_BUILD_BRANCH=iphone-duo-layout
+      - name: Share the unsigned app across the simulator jobs
+        if: steps.previous.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v5
+        with:
+          key: pr1117-simulator-a0f665e-v2
+          path: build/ios/iphonesimulator/Runner.app
+  capture:
+    runs-on: xcode-27
+    needs: build
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        model: [iPhone-Duo, iPhone-18-Pro, iPhone-18-Pro-Max, iPad-mini-A20-Pro, iPad-A16]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: scripts
+          persist-credentials: false
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: '27.2'
+      - uses: actions/cache/restore@v5
+        with:
+          key: pr1117-simulator-a0f665e-v2
+          path: build/ios/iphonesimulator/Runner.app
+          fail-on-cache-miss: true
       - name: Install simulator control tool
         run: |
           mkdir -p "$RUNNER_TEMP/axe"
@@ -49,10 +84,12 @@ jobs:
           ./axe --version
           pwd >> "$GITHUB_PATH"
       - name: Capture PR on iOS simulators
+        env:
+          MODEL: ${{ matrix.model }}
         run: python3 -u scripts/pr_capture.py
       - uses: actions/upload-artifact@v6
         if: always()
         with:
-          name: simulator-1117
+          name: simulator-1117-${{ matrix.model }}
           path: build/ios-screens
           retention-days: 7

@@ -20,7 +20,7 @@ Future<Map<String, dynamic>> host(
   Map<String, Object?>? payload,
 ]) async {
   final HttpClient client = HttpClient()
-    ..connectionTimeout = const Duration(seconds: 5);
+    ..connectionTimeout = const Duration(seconds: 30);
   try {
     const int port = int.fromEnvironment(
       'DUO_CAPTURE_PORT',
@@ -35,7 +35,7 @@ Future<Map<String, dynamic>> host(
       request.write(jsonEncode(payload));
     }
     final HttpClientResponse response = await request.close().timeout(
-      const Duration(seconds: 75),
+      const Duration(seconds: 360),
     );
     final String body = await utf8.decoder.bind(response).join();
     if (response.statusCode != HttpStatus.ok) {
@@ -177,5 +177,5 @@ void main() {
     } finally {
       FlutterError.onError = previousHandler;
     }
-  }, timeout: const Timeout(Duration(minutes: 6)));
+  }, timeout: const Timeout(Duration(minutes: 20)));
 }

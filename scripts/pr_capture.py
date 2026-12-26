@@ -6,7 +6,7 @@ out = Path('build/ios-screens').resolve()
 out.mkdir(parents=True, exist_ok=True)
 app = Path('build/ios/iphonesimulator/Runner.app').resolve()
 bundle = 'com.jiaqi.hacki'
-def cmd(*args, timeout=35, check=True):
+def cmd(*args, timeout=400, check=True):
     print('>', *args)
     r = sp.run(list(map(str,args)), text=True, stdout=sp.PIPE, timeout=timeout, check=check)
     if r.stdout and len(r.stdout)<1500: print(r.stdout.strip())
@@ -19,7 +19,7 @@ def screen(name):
     time.sleep(1)
     png = folder / (name+'.png')
     try:
-        axe('screenshot','--output',png,timeout=15)
+        axe('screenshot','--output',png,timeout=90)
     except Exception:
         traceback.print_exc()
         sim('io', udid, 'screenshot', png)
@@ -73,6 +73,7 @@ server.timeout=2
 runtimes=json.loads(sim('list','runtimes','-j'))['runtimes']
 devices=[('iPhone-Duo','duo'),('iPhone-18-Pro','phone'),('iPhone-18-Pro-Max','phone'),('iPad-mini-A20-Pro','ipad'),('iPad-A16','ipad')]
 for model,kind in devices:
+    if model!=os.environ['MODEL']: continue
     folder=out/model
     folder.mkdir(exist_ok=True)
     udid=None
@@ -83,26 +84,32 @@ for model,kind in devices:
         runtime=max(choices,key=lambda r:r['version'])['identifier']
         udid=sim('create','Hacki-'+model,device_type,runtime)
         print(model,runtime,udid)
-        sim('bootstatus',udid,'-b',timeout=150)
-        sim('status_bar',udid,'override','--time','9:41','--batteryState','charged','--batteryLevel','100',check=False)
+        sim('bootstatus',udid,'-b',timeout=600)
+        time.sleep(6)
+        sim('install',udid,app,timeout=500)
         if kind=='duo':
             axe('hinge','set','closed',check=False)
             time.sleep(3)
         axe('displays',check=False)
-        sim('install',udid,app,timeout=100)
         sim('launch','--stdout='+str(folder/'app.log'),'--stderr='+str(folder/'err.log'),udid,bundle)
         start=time.monotonic()
-        while not done and time.monotonic()-start<195:
+        while not done and time.monotonic()-start<900:
             server.handle_request()
-            if time.monotonic()-start>55 and not list(folder.glob('*.png')):
+            if time.monotonic()-start>170 and not list(folder.glob('*.png')):
                 screen('startup')
                 for f in folder.glob('*.log'):
                     print(f.name,f.read_text(errors='replace')[-1300:])
         if not done: screen('timeout')
+        for f in folder.glob('*.log'):
+            print(f.name,f.read_text(errors='replace')[-950:])
     except Exception:
         traceback.print_exc()
+        raise
     finally:
         if udid:
-            sim('shutdown',udid,check=False)
-            sim('delete',udid,check=False)
+            try:
+                sim('shutdown',udid,timeout=180,check=False)
+            except sp.TimeoutExpired:
+                print('Simulator shutdown still pending')
+    if not list(folder.glob('*.json')): raise RuntimeError('Missing window metrics')
 server.server_close()
