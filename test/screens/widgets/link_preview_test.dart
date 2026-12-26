@@ -72,6 +72,7 @@ void main() {
         ) async {
           await pumpPreview(tester, url: url);
           expect(logo, findsOneWidget);
+          expect(tester.widget<Image>(logo).fit, BoxFit.fitWidth);
           expect(find.byType(CachedNetworkImage), findsNothing);
         });
       }
