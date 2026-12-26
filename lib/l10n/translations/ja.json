@@ -777,7 +777,7 @@
   "disable {preference}": "「{preference}」を無効にする",
   "display story's URL in a draggable bottom sheet. (experimental)": "記事の URL をドラッグ可能なボトムシートで表示します。（試験的な機能）",
   "empty": "空です",
-  "enable split view on large screen. Relaunch the app to see effect.": "大きな画面で分割表示を有効にします。反映するにはアプリを再起動してください。",
+  "enable split view on large screens.": "大きな画面で分割表示を有効にします。",
   "enable swipe gesture for switching between tabs. If enabled, long press on Story tile to trigger the action menu and double tap to open the URL (if rich tile is disabled).": "スワイプ操作でタブを切り替えます。有効にすると、記事タイルの長押しで操作メニューが開き、ダブルタップで URL が開きます（リッチ表示が無効の場合）。",
   "enable {preference}": "「{preference}」を有効にする",
   "enter reader mode in Safari directly when it is available.": "利用可能な場合、Safari のリーダーモードを直接開きます。",

@@ -777,7 +777,7 @@
   "disable {preference}": "{preference} बंद करें",
   "display story's URL in a draggable bottom sheet. (experimental)": "लेख का URL नीचे से खिसकाई जा सकने वाली शीट में दिखाएँ। (प्रयोगात्मक)",
   "empty": "खाली",
-  "enable split view on large screen. Relaunch the app to see effect.": "बड़ी स्क्रीन पर विभाजित दृश्य चालू करें। बदलाव देखने के लिए ऐप दोबारा खोलें।",
+  "enable split view on large screens.": "बड़ी स्क्रीन पर विभाजित दृश्य चालू करें।",
   "enable swipe gesture for switching between tabs. If enabled, long press on Story tile to trigger the action menu and double tap to open the URL (if rich tile is disabled).": "टैब बदलने के लिए स्वाइप चालू करें। चालू होने पर लेख की टाइल दबाकर रखने से कार्रवाई मेन्यू खुलेगा और दो बार टैप करने से URL खुलेगा (यदि विस्तृत टाइल बंद है)।",
   "enable {preference}": "{preference} चालू करें",
   "enter reader mode in Safari directly when it is available.": "उपलब्ध होने पर सीधे Safari के रीडर मोड में जाएँ।",

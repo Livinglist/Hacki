@@ -13,8 +13,14 @@ import 'package:hacki/screens/item/item_screen.dart';
 import 'package:hacki/styles/dimens.dart';
 import 'package:hacki/utils/utils.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:responsive_builder/responsive_builder.dart';
 
 extension ContextExtension on BuildContext {
+  // A landscape phone can be wide enough for two panes but too short.
+  bool get supportsSplitView =>
+      MediaQuery.sizeOf(this).shortestSide >=
+      ResponsiveSizingConfig.instance.breakpoints.tablet;
+
   void onStoryTapped(Story story) {
     final PreferenceState prefState = read<PreferenceCubit>().state;
     final bool shouldUseReader = prefState.isReaderEnabled;
