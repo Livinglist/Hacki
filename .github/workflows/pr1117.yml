@@ -25,3 +25,34 @@ jobs:
           xcrun simctl list runtimes
           xcrun simctl list devicetypes | grep -E 'iPhone (17|18|Duo)|iPad (mini|\()'
           xcrun simctl help
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install dependencies and build unsigned simulator app
+        env:
+          COCOAPODS_DISABLE_STATS: 'true'
+        run: |
+          submodules/flutter/bin/flutter config --enable-swift-package-manager
+          submodules/flutter/bin/flutter pub get
+          submodules/flutter/bin/flutter build ios --simulator --debug --no-codesign --no-pub --target integration_test/pr_capture_test.dart --dart-define=HACKI_BUILD_BRANCH=iphone-duo-layout
+      - name: Install simulator control tool
+        run: |
+          mkdir -p "$RUNNER_TEMP/axe"
+          cd "$RUNNER_TEMP/axe"
+          curl -fLsS --retry 3 https://github.com/cameroncooke/AXe/releases/download/v2.3.0/AXe-macOS-homebrew-v2.3.0.tar.gz -o axe.tar.gz
+          echo '557bdd7b2b97e1f84ec316e45ab5614f00f37b43f20283a23a50173d039d6c8e  axe.tar.gz' | shasum -a 256 -c -
+          tar -xzf axe.tar.gz
+          cd "$(dirname "$(find . -type f -name axe | head -1)")"
+          codesign --force --sign - --timestamp=none Frameworks/FBControlCore.framework Frameworks/FBSimulatorControl.framework axe
+          ./axe --version
+          pwd >> "$GITHUB_PATH"
+      - name: Capture PR on iOS simulators
+        run: python3 -u scripts/pr_capture.py
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: simulator-1117
+          path: build/ios-screens
+          retention-days: 7
