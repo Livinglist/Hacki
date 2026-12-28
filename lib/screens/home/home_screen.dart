@@ -16,6 +16,7 @@ import 'package:hacki/main.dart';
 import 'package:hacki/models/models.dart';
 import 'package:hacki/repositories/repositories.dart';
 import 'package:hacki/screens/home/widgets/widgets.dart';
+import 'package:hacki/screens/item/widgets/login_dialog.dart';
 import 'package:hacki/screens/screens.dart';
 import 'package:hacki/screens/widgets/widgets.dart';
 import 'package:hacki/services/services.dart';
@@ -43,9 +44,31 @@ class _HomeScreenState extends State<HomeScreen>
   late final StreamSubscription<StoriesDownloadStatus>
   downloadStreamSubscription;
 
+  late final StreamSubscription<String> _loginSubscription;
+  bool _promptingForLogin = false;
+
+  Future<void> _promptForLogin(String account) async {
+    if (_promptingForLogin || !mounted) return;
+    final AuthState auth = context.read<AuthBloc>().state;
+    if (!auth.isLoggedIn || auth.username != account) return;
+    _promptingForLogin = true;
+    try {
+      await showDialog<void>(
+        context: context,
+        barrierDismissible: false,
+        builder: (_) => LoginDialog(reauthenticate: account),
+      );
+    } finally {
+      _promptingForLogin = false;
+    }
+  }
+
   @override
   void initState() {
     super.initState();
+    _loginSubscription = context.read<AuthBloc>().loginRequired.listen(
+      _promptForLogin,
+    );
 
     downloadStreamSubscription = context
         .read<StoriesBloc>()
@@ -94,6 +117,7 @@ class _HomeScreenState extends State<HomeScreen>
 
   @override
   void dispose() {
+    _loginSubscription.cancel();
     intentDataStreamSubscription.cancel();
     notificationStreamSubscription.cancel();
     siriSuggestionStreamSubscription.cancel();

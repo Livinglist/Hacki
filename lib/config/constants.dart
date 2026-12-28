@@ -152,12 +152,7 @@ abstract class Constants {
     <String, Object>{'face': sadFace},
   );
   static String get loginErrorMessage =>
-      'Failed to log in {face}, this could happen if '
-              'your account requires a CAPTCHA, please try '
-              'logging in inside a browser to see if this is '
-              'the case, if so, you may try logging in here '
-              'again later after CAPTCHA is no longer needed.'
-          .i18nWith(<String, Object>{'face': sadFace});
+      'Login failed. If you need a CAPTCHA, log in on Hacker News.'.i18n;
 
   static String favicon(String url, {int size = 32}) {
     final Uri uri = Uri.parse(url);

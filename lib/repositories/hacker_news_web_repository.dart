@@ -447,6 +447,7 @@ class HackerNewsWebRepository with Loggable {
             HttpHeaders.cookieHeader: ?cookie,
           },
           persistentConnection: true,
+          followRedirects: cookie == null,
         );
 
         /// Be more conservative while user is on wifi.
@@ -479,7 +480,6 @@ class HackerNewsWebRepository with Loggable {
         final int statusCode = e.response?.statusCode ?? 0;
 
         logError('error($statusCode) fetching comments on page $page: $e');
-        logError('error($statusCode) headers: ${e.response?.headers}');
 
         if (statusCode == HttpStatus.tooManyRequests) {
           final String retryAfter =

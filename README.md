@@ -167,6 +167,11 @@ A [Hacker News](https://news.ycombinator.com/) client built with Flutter.
 </p>
 
 # Login, reply notification, favorites sync and more
+
+If Hacker News asks for a CAPTCHA, go to **Settings → Log In**, accept the agreement and choose **Log in on Hacker News**. Complete the challenge on the Hacker News page inside Hacki. If Hacki asks you to sign in again while voting or replying, use the same account and retry the action after signing in.
+
+Hacki saves your session in secure storage and reuses it across launches. To see the text of dead comments, enable **showdead** in your Hacker News profile and **Settings → Thread → Show Dead Comments** in Hacki. Opening threads only uses an existing session. If you upgraded from a version that saved only your password, signing out and back in will save a session for this feature.
+
 <p align="center">
     <img width="250" src="assets/new_screenshots/hacki_37.png">
     <img width="250" src="assets/new_screenshots/hacki_39.png">

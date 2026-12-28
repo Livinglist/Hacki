@@ -4,13 +4,16 @@ import 'package:hacki/blocs/blocs.dart';
 import 'package:hacki/config/constants.dart';
 import 'package:hacki/extensions/extensions.dart';
 import 'package:hacki/models/status.dart';
+import 'package:hacki/screens/item/widgets/hn_login_screen.dart';
 import 'package:hacki/screens/widgets/widgets.dart';
 import 'package:hacki/styles/styles.dart';
 import 'package:hacki/utils/utils.dart';
 import 'package:material_ui/material_ui.dart';
 
 class LoginDialog extends StatefulWidget {
-  const LoginDialog({super.key});
+  const LoginDialog({this.reauthenticate, super.key});
+
+  final String? reauthenticate;
 
   @override
   State<LoginDialog> createState() => _LoginDialogState();
@@ -21,8 +24,24 @@ class _LoginDialogState extends State<LoginDialog> with ItemActionMixin {
   final TextEditingController passwordController = TextEditingController();
 
   @override
+  void dispose() {
+    usernameController.dispose();
+    passwordController.dispose();
+    super.dispose();
+  }
+
+  Future<void> _webLogin() async {
+    FocusScope.of(context).unfocus();
+    final String? session = await HnLoginScreen.open(context);
+    if (session == null || !mounted) return;
+    context.read<AuthBloc>().add(AuthWebLogin(session));
+  }
+
+  @override
   Widget build(BuildContext context) {
     return BlocConsumer<AuthBloc, AuthState>(
+      listenWhen: (AuthState previous, AuthState current) =>
+          previous.status.isLoading && current.status.isSuccessful,
       listener: (BuildContext context, AuthState state) {
         if (state.isLoggedIn) {
           context.pop();
@@ -34,6 +53,28 @@ class _LoginDialogState extends State<LoginDialog> with ItemActionMixin {
         }
       },
       builder: (BuildContext context, AuthState state) {
+        final String? account = widget.reauthenticate;
+        final Widget webButton = TextButton(
+          onPressed: account != null || state.agreedToEULA ? _webLogin : null,
+          child: Text('Log in on Hacker News'.i18n),
+        );
+        if (account != null && !state.status.isLoading) {
+          return AlertDialog(
+            title: state.status.hasError ? Text(Constants.errorMessage) : null,
+            content: Text(
+              'Log in again as {username}, then retry your action.'.i18nWith(
+                <String, Object>{'username': account},
+              ),
+            ),
+            actions: <Widget>[
+              TextButton(
+                onPressed: () => context.pop(),
+                child: Text('Cancel'.i18n),
+              ),
+              webButton,
+            ],
+          );
+        }
         return SimpleDialog(
           children: <Widget>[
             if (state.status.isLoading)
@@ -135,6 +176,7 @@ class _LoginDialogState extends State<LoginDialog> with ItemActionMixin {
                   ),
                 ],
               ),
+              webButton,
               Padding(
                 padding: const EdgeInsets.only(right: Dimens.pt12),
                 child: OverflowBar(

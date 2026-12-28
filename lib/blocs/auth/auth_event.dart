@@ -20,6 +20,21 @@ class AuthLogin extends AuthEvent {
 
   @override
   List<Object?> get props => <Object?>[username, password];
+
+  @override
+  bool get stringify => false;
+}
+
+class AuthWebLogin extends AuthEvent {
+  AuthWebLogin(this.cookie);
+
+  final String cookie;
+
+  @override
+  List<Object?> get props => <Object?>[cookie];
+
+  @override
+  bool get stringify => false;
 }
 
 class AuthToggleAgreeToEULA extends AuthEvent {

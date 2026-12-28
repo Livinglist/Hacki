@@ -1,12 +1,12 @@
 {
   "version": 2,
-  "revision": "914bfc9f6af4fb9f1b9faf314df58e0c6cdf8c55",
+  "revision": "c9346d9c58853444585f3e0cac79dad3b48039b8",
   "files": {
     "lib/config/constants.dart": [
       "Added to Pins.",
       "Disabling `Mark Read Stories` in settings will clear your existing read history",
       "Download stories in settings to read stories offline",
-      "Failed to log in {face}, this could happen if your account requires a CAPTCHA, please try logging in inside a browser to see if this is the case, if so, you may try logging in here again later after CAPTCHA is no longer needed.",
+      "Login failed. If you need a CAPTCHA, log in on Hacker News.",
       "Long press and select text in comment to search on HN",
       "Long press on any link in comment or story to copy",
       "Long press on story title to copy its article URL",
@@ -381,6 +381,9 @@
       "Forward to next position",
       "No more root level comment below."
     ],
+    "lib/screens/item/widgets/hn_login_screen.dart": [
+      "Something went wrong..."
+    ],
     "lib/screens/item/widgets/in_thread_search_icon_button.dart": [
       "Nothing found...",
       "Search in this thread",
@@ -400,6 +403,8 @@
       "End User Agreement",
       "I agree to ",
       "Log in",
+      "Log in again as {username}, then retry your action.",
+      "Log in on Hacker News",
       "Logged in successfully! {face}",
       "Password",
       "Username"

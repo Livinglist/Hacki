@@ -3,11 +3,13 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hacki/config/locator.dart';
 import 'package:hacki/repositories/repositories.dart';
 import 'package:logger/logger.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../mocks/mocks.dart';
 
@@ -24,6 +26,9 @@ class _HackerNewsAdapter implements HttpClientAdapter {
   final List<_Request> requests = <_Request>[];
   final List<String> itemPages = <String>[];
   int statusCode = HttpStatus.found;
+  String location = 'item?id=42';
+  String news =
+      '<span class="pagetop"><a id="me" href="user?id=alice">alice</a></span>';
   List<String> cookies = <String>[
     'user=alice&0123abcd; Expires=Wed, 15 Dec 2027 00:00:00 GMT; HttpOnly',
   ];
@@ -39,6 +44,9 @@ class _HackerNewsAdapter implements HttpClientAdapter {
     requests.add(
       _Request(options, Uri.splitQueryString(utf8.decode(bytes.toBytes()))),
     );
+    if (options.uri.path == '/news') {
+      return ResponseBody.fromString(news, HttpStatus.ok);
+    }
     if (options.uri.path == '/item') {
       return ResponseBody.fromString(itemPages.removeAt(0), HttpStatus.ok);
     }
@@ -47,7 +55,9 @@ class _HackerNewsAdapter implements HttpClientAdapter {
       statusCode,
       headers: <String, List<String>>{
         if (statusCode == HttpStatus.found) ...<String, List<String>>{
-          HttpHeaders.locationHeader: <String>['news'],
+          HttpHeaders.locationHeader: <String>[
+            if (options.uri.path == '/login') 'news' else location,
+          ],
           HttpHeaders.setCookieHeader: cookies,
         },
       },
@@ -59,6 +69,7 @@ class _HackerNewsAdapter implements HttpClientAdapter {
 }
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
   late MockPreferenceRepository preferenceRepository;
   late _HackerNewsAdapter adapter;
   late Dio dio;
@@ -112,11 +123,15 @@ void main() {
     when(
       () => preferenceRepository.setAuth(
         username: any(named: 'username'),
-        password: any(named: 'password'),
+        cookie: any(named: 'cookie'),
       ),
     ).thenAnswer((Invocation invocation) async {
       username = invocation.namedArguments[#username] as String;
-      password = invocation.namedArguments[#password] as String;
+      password = null;
+      saved = (
+        username: username!,
+        cookie: invocation.namedArguments[#cookie] as String,
+      );
     });
     adapter = _HackerNewsAdapter();
     dio = Dio()..httpClientAdapter = adapter;
@@ -267,20 +282,156 @@ void main() {
       expect(adapter.requests, hasLength(1));
     });
 
-    test('logging in or out removes the saved session', () async {
-      await repository.sessionCookie();
-      expect(saved, isNotNull);
+    test(
+      'logging out clears the session and login saves the new one',
+      () async {
+        await repository.sessionCookie();
+        expect(saved, isNotNull);
 
-      await repository.logout();
-      expect(saved, isNull);
+        await repository.logout();
+        expect(saved, isNull);
 
-      saved = (username: 'bob', cookie: 'user=bob&stale');
-      expect(
-        await repository.login(username: 'bob', password: 'correct horse'),
-        isTrue,
+        saved = (username: 'bob', cookie: 'user=bob&stale');
+        adapter.cookies = <String>['user=bob&fresh; HttpOnly'];
+        expect(
+          await repository.login(username: 'bob', password: 'correct horse'),
+          isTrue,
+        );
+        expect(saved, (username: 'bob', cookie: 'user=bob&fresh'));
+        expect(await repository.savedSessionCookie(), 'user=bob&fresh');
+        expect(await relaunch().sessionCookie(), 'user=bob&fresh');
+        expect(adapter.requests, hasLength(2));
+      },
+    );
+  });
+
+  group('interactive login', () {
+    test('replaces old credentials and clears the session on logout', () async {
+      SharedPreferences.setMockInitialValues(<String, Object>{});
+      FlutterSecureStorage.setMockInitialValues(<String, String>{
+        'username': 'old',
+        'password': 'password',
+      });
+      final AuthRepository first = AuthRepository(
+        dio: dio,
+        preferenceRepository: PreferenceRepository(),
       );
+      expect(await first.loginWithCookie('user=alice&fresh'), 'alice');
+      final PreferenceRepository prefs = PreferenceRepository();
+      expect(await prefs.username, 'alice');
+      expect(await prefs.password, isNull);
+      expect(await prefs.sessionCookie(username: 'old'), isNull);
+      final AuthRepository next = AuthRepository(
+        dio: dio,
+        preferenceRepository: prefs,
+      );
+      expect(await next.savedSessionCookie(), 'user=alice&fresh');
+      await next.logout();
+      expect(await prefs.username, isNull);
+      expect(await prefs.sessionCookie(username: 'alice'), isNull);
+      expect(adapter.requests, hasLength(1));
+    });
+
+    test('browsing while signed out cannot cancel a web login', () async {
+      await repository.logout();
+      final Future<String?> login = repository.loginWithCookie(
+        'user=alice&new',
+      );
+      expect(await repository.savedSessionCookie(), isNull);
+      expect(await login, 'alice');
+      expect(await repository.savedSessionCookie(), 'user=alice&new');
+      expect(adapter.requests.single.uri.path, '/news');
+    });
+
+    test('a CAPTCHA on the item prompts for login without voting', () async {
+      saved = (username: 'alice', cookie: 'user=alice&session');
+      adapter.itemPages.add('<form><input name="captcha"></form>');
+      final Future<String> prompt = repository.loginRequired.first;
+      expect(await repository.upvote(id: 42, upvote: true), isFalse);
+      expect(saved, isNull);
+      expect(await prompt, 'alice');
+      expect(adapter.requests.single.uri.path, '/item');
+    });
+
+    test(
+      'saves only a verified session and reuses it across launches',
+      () async {
+        await repository.logout();
+        expect(await repository.loginWithCookie('user=alice&fresh'), 'alice');
+        expect(username, 'alice');
+        expect(password, isNull);
+        expect(await relaunch().sessionCookie(), 'user=alice&fresh');
+        final _Request request = adapter.requests.single;
+        expect(request.uri.toString(), 'https://news.ycombinator.com/news');
+        expect(request.options.followRedirects, isFalse);
+        expect(
+          request.options.headers[HttpHeaders.cookieHeader],
+          'user=alice&fresh',
+        );
+        expect(request.body, isEmpty);
+      },
+    );
+
+    test('rejects malformed or multiple cookies before sending them', () async {
+      for (final String cookie in <String>[
+        'user=',
+        'other=x',
+        'user=x; a=b',
+        'user=x\r\nheader: value',
+      ]) {
+        expect(await repository.loginWithCookie(cookie), isNull);
+      }
+      expect(adapter.requests, isEmpty);
       expect(saved, isNull);
     });
+
+    test('rejects another account, a logged-out page or a challenge', () async {
+      expect(
+        await repository.loginWithCookie(
+          'user=alice&fresh',
+          expectedUser: 'bob',
+        ),
+        isNull,
+      );
+      adapter.news = '<span class="pagetop"><a href="login">login</a></span>';
+      expect(await repository.loginWithCookie('user=expired'), isNull);
+      adapter.news = 'CAPTCHA';
+      expect(await repository.loginWithCookie('user=bad'), isNull);
+      expect(saved, isNull);
+    });
+
+    test(
+      'a redirect without a user cookie is not a successful login',
+      () async {
+        adapter.cookies.clear();
+        expect(
+          await repository.login(username: 'bob', password: 'pw'),
+          isFalse,
+        );
+        expect(username, 'alice');
+      },
+    );
+
+    test('showdead cannot start a login, even after expiry', () async {
+      expect(await repository.savedSessionCookie(), isNull);
+      saved = (username: 'alice', cookie: 'user=alice&old');
+      expect(await repository.savedSessionCookie(), saved!.cookie);
+      await repository.invalidateSession(saved!.cookie, prompt: false);
+      expect(await repository.savedSessionCookie(), isNull);
+      expect(adapter.requests, isEmpty);
+      verifyNever(() => preferenceRepository.password);
+    });
+
+    test(
+      'an expired passwordless session prompts without a login POST',
+      () async {
+        password = null;
+        final Future<String> prompt = repository.loginRequired.first;
+        expect(await repository.upvote(id: 42, upvote: true), isFalse);
+        expect(await prompt, 'alice');
+        expect(adapter.requests, isEmpty);
+      },
+    );
   });
 
   group('flag', () {
@@ -391,29 +542,81 @@ void main() {
     });
   });
 
-  group('vouch', () {
-    test('posts a vouch for the item straight to Hacker News', () async {
-      expect(await repository.vouch(id: 42), isTrue);
-      expect(adapter.requests.single.uri.path, '/vouch');
-      expect(adapter.requests.single.uri.host, 'news.ycombinator.com');
-      expect(adapter.requests.single.body, <String, String>{
-        'acct': 'alice',
-        'pw': 'hunter2',
-        'id': '42',
-        'how': 'up',
-      });
+  group('item actions', () {
+    setUp(() {
+      password = null;
+      saved = (username: 'alice', cookie: 'user=alice&session');
     });
 
-    test('reports a vouch Hacker News did not accept', () async {
-      adapter.statusCode = HttpStatus.ok;
+    test('votes with the exact item and direction, never a password', () async {
+      for (final String how in <String>['up', 'down', 'un']) {
+        adapter.itemPages.add(
+          '<a href="vote?id=40&amp;how=$how&amp;auth=other">other</a> '
+          '<a href="vote?id=42&amp;how=ignore&amp;auth=wrong">wrong</a> '
+          '<a href="vote?id=42&amp;how=$how&amp;auth=token">vote</a>',
+        );
+        final bool success = how == 'down'
+            ? await repository.downvote(id: 42, downvote: true)
+            : await repository.upvote(id: 42, upvote: how == 'up');
+        expect(success, isTrue);
+        final Uri action = adapter.requests.last.uri;
+        expect(action.path, '/vote');
+        expect(action.queryParameters, <String, String>{
+          'id': '42',
+          'auth': 'token',
+          'how': how,
+          'goto': 'item?id=42',
+        });
+      }
+      expect(adapter.requests, hasLength(6));
+      for (final _Request request in adapter.requests) {
+        expect(request.options.method, 'GET');
+        expect(request.options.followRedirects, isFalse);
+        expect(request.uri.origin, 'https://news.ycombinator.com');
+        expect(
+          request.options.headers[HttpHeaders.cookieHeader],
+          saved!.cookie,
+        );
+        expect(request.body, isEmpty);
+      }
+      verifyNever(() => preferenceRepository.password);
+    });
 
-      expect(await repository.vouch(id: 42), isFalse);
+    test('uses item-specific favorite and vouch links', () async {
+      adapter.itemPages.addAll(<String>[
+        '<a href="/fave?id=42&amp;auth=f">favorite</a>',
+        '<a href="/fave?id=42&amp;auth=f&amp;un=t">unfavorite</a>',
+        '<a href="/vouch?id=42&amp;auth=v">vouch</a>',
+      ]);
+      expect(await repository.favorite(id: 42, favorite: true), isTrue);
+      expect(
+        adapter.requests.last.uri.queryParameters.containsKey('un'),
+        isFalse,
+      );
+      expect(await repository.favorite(id: 42, favorite: false), isTrue);
+      expect(adapter.requests.last.uri.queryParameters['un'], 't');
+      expect(await repository.vouch(id: 42), isTrue);
+      expect(adapter.requests.last.uri.path, '/vouch');
+      expect(adapter.requests.last.uri.queryParameters['auth'], 'v');
+    });
+
+    test('does not mistake a challenge or login redirect for a vote', () async {
+      const String link = '<a href="vote?id=42&amp;how=up&amp;auth=x">up</a>';
+      adapter.itemPages.addAll(<String>[link, link]);
+      adapter.statusCode = HttpStatus.ok;
+      expect(await repository.upvote(id: 42, upvote: true), isFalse);
+      adapter
+        ..statusCode = HttpStatus.found
+        ..location = '/login?goto=news';
+      final Future<String> prompt = repository.loginRequired.first;
+      expect(await repository.upvote(id: 42, upvote: true), isFalse);
+      expect(await prompt, 'alice');
+      expect(saved, isNull);
+      expect(adapter.requests, hasLength(4));
     });
 
     test('does nothing when no one is logged in', () async {
       username = null;
-      password = null;
-
       expect(await repository.vouch(id: 42), isFalse);
       expect(adapter.requests, isEmpty);
     });

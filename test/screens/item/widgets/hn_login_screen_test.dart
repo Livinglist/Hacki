@@ -1,0 +1,211 @@
+import 'package:flutter_inappwebview/flutter_inappwebview.dart'
+    show Cookie, CookieManager, InAppWebViewController, WebUri;
+import 'package:flutter_test/flutter_test.dart';
+import 'package:hacki/screens/item/widgets/hn_login_screen.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:webview_flutter/webview_flutter.dart';
+import 'package:webview_flutter_platform_interface/webview_flutter_platform_interface.dart';
+
+const String _host = 'news.ycombinator.com';
+const String _login = 'https://$_host/login';
+
+class _Cookies extends Fake implements CookieManager {
+  final List<Cookie> jar = <Cookie>[];
+  bool canDelete = true;
+
+  @override
+  Future<List<Cookie>> getCookies({
+    required WebUri url,
+    InAppWebViewController? iosBelow11WebViewController,
+    InAppWebViewController? webViewController,
+  }) async {
+    expectSync(url.toString(), 'https://$_host/');
+    return jar;
+  }
+
+  @override
+  Future<bool> deleteCookie({
+    required WebUri url,
+    required String name,
+    String path = '/',
+    String? domain,
+    InAppWebViewController? iosBelow11WebViewController,
+    InAppWebViewController? webViewController,
+  }) async {
+    expectSync(url.toString(), 'https://$_host/');
+    if (!canDelete) return false;
+    jar.removeWhere(
+      (Cookie cookie) =>
+          cookie.name == name &&
+          cookie.domain == domain &&
+          (cookie.path ?? '/') == path,
+    );
+    return true;
+  }
+}
+
+class _WebViewPlatform extends WebViewPlatform {
+  late _Delegate delegate;
+
+  @override
+  PlatformWebViewController createPlatformWebViewController(
+    PlatformWebViewControllerCreationParams params,
+  ) => _Controller(params);
+
+  @override
+  PlatformNavigationDelegate createPlatformNavigationDelegate(
+    PlatformNavigationDelegateCreationParams params,
+  ) => delegate = _Delegate(params);
+
+  @override
+  PlatformWebViewWidget createPlatformWebViewWidget(
+    PlatformWebViewWidgetCreationParams params,
+  ) => _WebView(params);
+}
+
+class _Controller extends PlatformWebViewController {
+  _Controller(super.params) : super.implementation();
+
+  @override
+  Future<void> loadRequest(LoadRequestParams params) async {
+    expectSync(params.uri.toString(), _login);
+  }
+
+  @override
+  Future<void> setJavaScriptMode(JavaScriptMode javaScriptMode) async {}
+
+  @override
+  Future<void> setPlatformNavigationDelegate(
+    PlatformNavigationDelegate handler,
+  ) async {}
+}
+
+class _WebView extends PlatformWebViewWidget {
+  _WebView(super.params) : super.implementation();
+
+  @override
+  Widget build(BuildContext context) => const SizedBox.expand();
+}
+
+class _Delegate extends PlatformNavigationDelegate {
+  _Delegate(super.params) : super.implementation();
+
+  late NavigationRequestCallback navigate;
+  late PageEventCallback finish;
+
+  @override
+  Future<void> setOnNavigationRequest(
+    NavigationRequestCallback callback,
+  ) async {
+    navigate = callback;
+  }
+
+  @override
+  Future<void> setOnPageStarted(PageEventCallback callback) async {}
+
+  @override
+  Future<void> setOnPageFinished(PageEventCallback callback) async {
+    finish = callback;
+  }
+
+  @override
+  Future<void> setOnWebResourceError(WebResourceErrorCallback callback) async {}
+}
+
+void main() {
+  late _WebViewPlatform platform;
+  late _Cookies cookies;
+  late Future<String?> result;
+
+  setUp(() {
+    platform = _WebViewPlatform();
+    WebViewPlatform.instance = platform;
+    cookies = _Cookies();
+  });
+
+  Future<void> open(WidgetTester tester) async {
+    await tester.pumpWidget(const MaterialApp(home: Scaffold()));
+    result = HnLoginScreen.open(
+      tester.element(find.byType(Scaffold)),
+      cookieManager: cookies,
+    );
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets('only returns a fresh HN session after the challenge', (
+    WidgetTester tester,
+  ) async {
+    final Cookie other = Cookie(name: 'theme', value: 'dark');
+    final Cookie parent = Cookie(
+      name: 'user',
+      value: 'parent',
+      domain: '.ycombinator.com',
+    );
+    cookies.jar.addAll(<Cookie>[
+      other,
+      parent,
+      Cookie(name: 'user', value: 'old', domain: _host),
+    ]);
+    await open(tester);
+    expect(cookies.jar, <Cookie>[other, parent]);
+    platform.delegate.finish(_login);
+    await tester.pumpAndSettle();
+    expect(find.byType(WebViewWidget), findsOneWidget);
+
+    cookies.jar.add(
+      Cookie(name: 'user', value: 'alice&session', isHttpOnly: true),
+    );
+    platform.delegate.finish('https://example.com/');
+    await tester.pumpAndSettle();
+    expect(find.byType(WebViewWidget), findsOneWidget);
+
+    platform.delegate.finish('https://$_host/news');
+    await tester.pumpAndSettle();
+    expect(await result, 'user=alice&session');
+    expect(cookies.jar, <Cookie>[other, parent]);
+  });
+
+  testWidgets('blocks top-level navigation away from HN and clears on cancel', (
+    WidgetTester tester,
+  ) async {
+    await open(tester);
+    for (final String url in <String>[
+      'http://$_host/',
+      'https://$_host:123/',
+      'https://$_host.example.com/',
+      'https://$_host@example.com/',
+      'javascript:void(0)',
+    ]) {
+      expect(
+        await platform.delegate.navigate(
+          NavigationRequest(url: url, isMainFrame: true),
+        ),
+        NavigationDecision.prevent,
+      );
+    }
+    expect(
+      await platform.delegate.navigate(
+        const NavigationRequest(url: _login, isMainFrame: true),
+      ),
+      NavigationDecision.navigate,
+    );
+    cookies.jar.add(Cookie(name: 'user', value: 'alice&session'));
+    await tester.tap(find.byType(CloseButton));
+    await tester.pumpAndSettle();
+    expect(await result, isNull);
+    expect(cookies.jar, isEmpty);
+  });
+
+  testWidgets('refuses to start when a stale session cannot be removed', (
+    WidgetTester tester,
+  ) async {
+    cookies.jar.add(Cookie(name: 'user', value: 'old'));
+    cookies.canDelete = false;
+    await open(tester);
+    expect(find.byType(WebViewWidget), findsNothing);
+    expect(find.text('Something went wrong...'), findsOneWidget);
+    await tester.tap(find.byType(CloseButton));
+    await tester.pumpAndSettle();
+    expect(await result, isNull);
+  });
+}

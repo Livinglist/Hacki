@@ -200,29 +200,16 @@ class PreferenceRepository with Loggable {
 
   Future<void> setAuth({
     required String username,
-    required String password,
+    required String cookie,
   }) async {
-    const AndroidOptions androidOptions = AndroidOptions.defaultOptions;
-    try {
-      await _secureStorage.write(
-        key: _usernameKey,
-        value: username,
-        aOptions: androidOptions,
-      );
-      await _secureStorage.write(
-        key: _passwordKey,
-        value: password,
-        aOptions: androidOptions,
-      );
-    } catch (_) {
-      try {
-        await _secureStorage.deleteAll(aOptions: androidOptions);
-      } catch (e) {
-        logError(e);
-      }
-
-      rethrow;
-    }
+    // Only older installations need a password to obtain their first session.
+    await _secureStorage.delete(key: _passwordKey);
+    await setSessionCookie(username: username, cookie: cookie);
+    await _secureStorage.write(
+      key: _usernameKey,
+      value: username,
+      aOptions: AndroidOptions.defaultOptions,
+    );
   }
 
   Future<void> removeAuth() async {
@@ -231,9 +218,7 @@ class PreferenceRepository with Loggable {
     await removeSessionCookie();
   }
 
-  /// The Hacker News session saved for [username], if there is one. It is
-  /// kept next to the password so that the app does not have to log in again
-  /// on every launch.
+  /// The Hacker News session saved for [username], if any.
   Future<String?> sessionCookie({required String username}) async {
     final String? saved = await _secureStorage.read(key: _sessionKey);
     if (saved == null) return null;

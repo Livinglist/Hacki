@@ -2,121 +2,149 @@ import 'dart:io';
 
 import 'package:dio/dio.dart';
 import 'package:hacki/config/locator.dart';
+import 'package:hacki/extensions/extensions.dart';
 import 'package:hacki/models/post_data.dart';
+import 'package:hacki/repositories/auth_repository.dart';
 import 'package:hacki/repositories/postable_repository.dart';
-import 'package:hacki/repositories/preference_repository.dart';
-import 'package:hacki/utils/utils.dart';
+import 'package:html/dom.dart' show Document, Element;
+import 'package:html/parser.dart';
 
-/// [PostRepository] is for posting contents to Hacker News.
-class PostRepository extends PostableRepository {
-  PostRepository({super.dio, PreferenceRepository? storageRepository})
-    : _preferenceRepository =
-          storageRepository ?? locator.get<PreferenceRepository>();
+/// Replies, submissions and edits made with the user's Hacker News session.
+class PostRepository extends PostableRepository with Loggable {
+  PostRepository({super.dio, AuthRepository? authRepository})
+    : _authRepository = authRepository ?? locator.get<AuthRepository>();
 
-  final PreferenceRepository _preferenceRepository;
+  final AuthRepository _authRepository;
 
-  Future<bool> comment({required int parentId, required String text}) async {
-    final String? username = await _preferenceRepository.username;
-    final String? password = await _preferenceRepository.password;
-    final Uri uri = Uri.https(authority, 'comment');
-
-    if (username == null || password == null) {
-      return false;
-    }
-
-    final PostDataMixin data = CommentPostData(
-      acct: username,
-      pw: password,
-      parent: parentId,
-      text: text,
-    );
-
-    return performDefaultPost(
-      uri,
-      data,
-      validateLocation: (String? location) => location == '/',
+  Future<bool> comment({required int parentId, required String text}) {
+    return _postForm(
+      path: 'item',
+      id: parentId,
+      action: 'comment',
+      data: (Element form) {
+        final String? hmac = _hidden(form, 'hmac');
+        if (hmac == null || _hidden(form, 'parent') != '$parentId') return null;
+        return <String, dynamic>{
+          'parent': parentId,
+          'goto': 'item?id=$parentId',
+          'hmac': hmac,
+          'text': text,
+        };
+      },
+      success: (Uri uri) =>
+          uri.path == '/item' && uri.queryParameters['id'] == '$parentId',
     );
   }
 
-  Future<bool> submit({
-    required String title,
-    String? url,
-    String? text,
-  }) async {
-    final String? username = await _preferenceRepository.username;
-    final String? password = await _preferenceRepository.password;
-
-    if (username == null || password == null) {
-      return false;
-    }
-
-    final Response<List<int>> formResponse = await getFormResponse(
-      username: username,
-      password: password,
+  Future<bool> submit({required String title, String? url, String? text}) {
+    return _postForm(
       path: 'submitlink',
-    );
-    final Map<String, String>? formValues = HtmlUtils.getHiddenFormValues(
-      formResponse.data,
-    );
-
-    if (formValues == null || formValues.isEmpty) {
-      return false;
-    }
-
-    final String? cookie = formResponse.headers.value(
-      HttpHeaders.setCookieHeader,
-    );
-
-    final Uri uri = Uri.https(authority, 'r');
-    final PostDataMixin data = SubmitPostData(
-      fnid: formValues['fnid']!,
-      fnop: formValues['fnop']!,
-      title: title,
-      url: url,
-      text: text,
-    );
-
-    return performDefaultPost(
-      uri,
-      data,
-      cookie: cookie,
-      validateLocation: (String? location) => location == '/newest',
+      action: 'r',
+      data: (Element form) {
+        final String? fnid = _hidden(form, 'fnid');
+        final String? fnop = _hidden(form, 'fnop');
+        if (fnid == null || fnop == null) return null;
+        return SubmitPostData(
+          fnid: fnid,
+          fnop: fnop,
+          title: title,
+          url: url,
+          text: text,
+        ).toJson();
+      },
+      success: (Uri uri) => uri.path == '/newest',
     );
   }
 
-  Future<bool> edit({required int id, String? text}) async {
-    final String? username = await _preferenceRepository.username;
-    final String? password = await _preferenceRepository.password;
-
-    if (username == null || password == null) {
-      return false;
-    }
-
-    final Response<List<int>> formResponse = await getFormResponse(
-      username: username,
-      password: password,
-      id: id,
+  Future<bool> edit({required int id, String? text}) {
+    return _postForm(
       path: 'edit',
+      id: id,
+      action: 'xedit',
+      data: (Element form) {
+        final String? hmac = _hidden(form, 'hmac');
+        if (hmac == null) return null;
+        return EditPostData(hmac: hmac, id: id, text: text).toJson();
+      },
+      success: (Uri uri) => uri.path == '/item',
     );
-    final Map<String, String>? formValues = HtmlUtils.getHiddenFormValues(
-      formResponse.data,
-    );
+  }
 
-    if (formValues == null || formValues.isEmpty) {
+  static String? _hidden(Element form, String name) {
+    final String? value = form
+        .querySelector('input[type="hidden"][name="$name"]')
+        ?.attributes['value'];
+    return value == null || value.isEmpty ? null : value;
+  }
+
+  Future<bool> _postForm({
+    required String path,
+    required String action,
+    required Map<String, dynamic>? Function(Element) data,
+    required bool Function(Uri) success,
+    int? id,
+  }) async {
+    try {
+      final String? cookie = await _authRepository.sessionCookie();
+      if (cookie == null) return false;
+
+      final Options options = sessionOptions(cookie);
+      final Uri page = Uri.https(
+        authority,
+        path,
+        id == null ? null : <String, String>{'id': '$id'},
+      );
+      final Response<String> response = await dio.getUri<String>(
+        page,
+        options: options,
+      );
+      final Document document = parse(response.data ?? '');
+      if (requiresLogin(response, document)) {
+        await _authRepository.invalidateSession(cookie);
+        return false;
+      }
+      if (response.statusCode != HttpStatus.ok) return false;
+
+      // Only send the expected fields to the fixed Hacker News endpoint.
+      final Element? form = document.querySelector(
+        'form[action="$action"], form[action="/$action"]',
+      );
+      if (form == null) return false;
+      final Map<String, dynamic>? fields = data(form);
+      // A logout or account switch can happen while the form is loading.
+      if (fields == null ||
+          await _authRepository.savedSessionCookie() != cookie) {
+        return false;
+      }
+
+      final Uri target = Uri.https(authority, action);
+      final Response<String> result = await dio.postUri<String>(
+        target,
+        options: options.copyWith(
+          contentType: Headers.formUrlEncodedContentType,
+        ),
+        data: fields,
+      );
+      if (requiresLogin(result, parse(result.data ?? ''))) {
+        await _authRepository.invalidateSession(cookie);
+        return false;
+      }
+
+      final String? location = result.headers.value(HttpHeaders.locationHeader);
+      if (result.statusCode != HttpStatus.found || location == null) {
+        return false;
+      }
+      final Uri destination = target.resolve(location);
+      return destination.isScheme('https') &&
+          destination.authority == authority &&
+          success(destination);
+    } on Exception catch (error) {
+      // A request error may include the cookie or the contents of the form.
+      logError('failed to post $action: ${error.runtimeType}');
       return false;
     }
-
-    final String? cookie = formResponse.headers.value(
-      HttpHeaders.setCookieHeader,
-    );
-
-    final Uri uri = Uri.https(authority, 'xedit');
-    final PostDataMixin data = EditPostData(
-      hmac: formValues['hmac']!,
-      id: id,
-      text: text,
-    );
-
-    return performDefaultPost(uri, data, cookie: cookie);
   }
+
+  @override
+  String get logIdentifier => 'PostRepository';
 }

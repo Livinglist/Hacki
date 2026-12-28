@@ -248,19 +248,18 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
 
     try {
       return await (_authRepository ?? locator.get<AuthRepository>())
-          .sessionCookie();
+          .savedSessionCookie();
     } on Object catch (e) {
       logError('failed to get a session for dead comments: ${e.runtimeType}');
       return null;
     }
   }
 
-  /// Has the expired [session] replaced the next time a thread is loaded.
   void _onShowDeadSessionExpired(String session) {
     logInfo('the session for dead comments has expired.');
     unawaited(
       (_authRepository ?? locator.get<AuthRepository>())
-          .invalidateSession(session)
+          .invalidateSession(session, prompt: false)
           .catchError((Object e) {
             logError('failed to drop the expired session: ${e.runtimeType}');
           }),

@@ -79,9 +79,6 @@ void main() {
         () => mockAuthRepository.username,
       ).thenAnswer((_) => Future<String?>.value(username));
       when(
-        () => mockAuthRepository.password,
-      ).thenAnswer((_) => Future<String>.value(password));
-      when(
         () => mockHackerNewsRepository.fetchUser(id: username),
       ).thenAnswer((_) => Future<User>.value(tUser));
       when(
@@ -165,6 +162,63 @@ void main() {
     status: Status.success,
     agreedToEULA: false,
   );
+
+  group('Web login', () {
+    setUp(() {
+      reset(mockAuthRepository);
+      when(() => mockAuthRepository.loggedIn).thenAnswer((_) async => false);
+      when(
+        () => mockHackerNewsRepository.fetchUser(id: id),
+      ).thenAnswer((_) async => tUser);
+    });
+
+    test('credentials never appear in logged events', () {
+      expect(AuthWebLogin('user=secret').toString(), isNot(contains('secret')));
+      expect(
+        AuthLogin(username: id, password: 'secret').toString(),
+        isNot(contains('secret')),
+      );
+    });
+
+    test('loads the verified profile without a password login', () async {
+      when(
+        () => mockAuthRepository.loginWithCookie('user=fresh'),
+      ).thenAnswer((_) async => id);
+      final AuthBloc bloc = buildBloc();
+      addTearDown(bloc.close);
+      await pumpEventQueue();
+      bloc.add(AuthWebLogin('user=fresh'));
+      expect(
+        await bloc.stream.firstWhere((AuthState state) => state.isLoggedIn),
+        loggedInState,
+      );
+      verifyNever(
+        () => mockAuthRepository.login(
+          username: any(named: 'username'),
+          password: any(named: 'password'),
+        ),
+      );
+    });
+
+    test('keeps the current account if reauthentication fails', () async {
+      when(() => mockAuthRepository.loggedIn).thenAnswer((_) async => true);
+      when(() => mockAuthRepository.username).thenAnswer((_) async => id);
+      when(
+        () =>
+            mockAuthRepository.loginWithCookie('user=other', expectedUser: id),
+      ).thenAnswer((_) async => null);
+      final AuthBloc bloc = buildBloc();
+      addTearDown(bloc.close);
+      await bloc.profileReadyStream.first;
+      bloc.add(AuthWebLogin('user=other'));
+      expect(
+        await bloc.stream.firstWhere(
+          (AuthState state) => state.status.hasError,
+        ),
+        loggedInState.copyWith(status: Status.failure),
+      );
+    });
+  });
 
   group('Saved account', () {
     late StreamController<void> retries;

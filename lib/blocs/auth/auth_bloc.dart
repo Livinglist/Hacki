@@ -33,6 +33,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> with Loggable {
     on<AuthInitialize>(onInitialize);
     on<_AuthLoadProfile>(_onLoadProfile, transformer: restartable());
     on<AuthLogin>(onLogin);
+    on<AuthWebLogin>(_onWebLogin);
     on<AuthLogout>(onLogout);
     on<AuthToggleAgreeToEULA>(onToggleAgreeToEULA);
     on<AuthFlag>(onFlag);
@@ -194,7 +195,20 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> with Loggable {
     event.onResult?.call(success: success);
   }
 
+  Stream<String> get loginRequired => _authRepository.loginRequired;
+
+  Future<void> _onWebLogin(AuthWebLogin event, Emitter<AuthState> emit) async {
+    if (state.status.isLoading) return;
+    emit(state.copyWith(status: Status.inProgress));
+    final String? username = await _authRepository.loginWithCookie(
+      event.cookie,
+      expectedUser: state.isLoggedIn ? state.username : null,
+    );
+    await _finishLogin(username, emit);
+  }
+
   Future<void> onLogin(AuthLogin event, Emitter<AuthState> emit) async {
+    if (state.status.isLoading) return;
     emit(state.copyWith(status: Status.inProgress));
 
     final bool successful = await _authRepository.login(
@@ -202,24 +216,35 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> with Loggable {
       password: event.password,
     );
 
-    if (successful) {
-      final User? user = await _hackerNewsRepository.fetchUser(
-        id: event.username,
-      );
-      logInfo('user logged in as ${user?.id}.');
-      final Set<int> flags = await _loadFlags(event.username);
-      emit(
-        state.copyWith(
-          user: user ?? User.emptyWithId(event.username),
-          flaggedItemIds: flags,
-          isLoggedIn: true,
-          isProfilePending: false,
-          status: Status.success,
-        ),
-      );
-    } else {
+    await _finishLogin(successful ? event.username : null, emit);
+  }
+
+  Future<void> _finishLogin(String? username, Emitter<AuthState> emit) async {
+    if (!state.status.isLoading) return;
+    if (username == null) {
       emit(state.copyWith(status: Status.failure));
+      return;
     }
+
+    User? user;
+    bool pending = false;
+    try {
+      user = await _hackerNewsRepository.fetchUser(id: username);
+    } on Exception catch (error) {
+      logInfo('could not load the profile: ${error.runtimeType}');
+      pending = true;
+    }
+    final Set<int> flags = await _loadFlags(username);
+    if (emit.isDone || !state.status.isLoading) return;
+    emit(
+      state.copyWith(
+        user: user ?? User.emptyWithId(username),
+        flaggedItemIds: flags,
+        isLoggedIn: true,
+        isProfilePending: pending,
+        status: Status.success,
+      ),
+    );
   }
 
   Future<void> onLogout(AuthLogout event, Emitter<AuthState> emit) async {
@@ -229,6 +254,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> with Loggable {
     emit(
       state.copyWith(
         user: const User.empty(),
+        status: Status.success,
         flaggedItemIds: const <int>{},
         isLoggedIn: false,
         isProfilePending: false,
