@@ -4,8 +4,9 @@ import 'package:flutter_inappwebview/flutter_inappwebview.dart'
     show Cookie, CookieManager, InAppWebViewController, WebUri;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hacki/config/locator.dart';
 import 'package:hacki/config/paths.dart';
-import 'package:hacki/config/router.dart' show hnLoginRoute;
+import 'package:hacki/config/router.dart' as app;
 import 'package:hacki/screens/hn_login/hn_login_screen.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:webview_flutter/webview_flutter.dart';
@@ -123,19 +124,39 @@ void main() {
   late Future<String?> result;
   late Element dialog;
 
+  setUpAll(() {
+    locator.registerSingleton<RouteObserver<ModalRoute<dynamic>>>(
+      RouteObserver<ModalRoute<dynamic>>(),
+    );
+  });
+
+  tearDownAll(() async {
+    app.router.dispose();
+    await locator.reset();
+  });
+
   setUp(() {
     platform = _WebViewPlatform();
     WebViewPlatform.instance = platform;
     cookies = _Cookies();
   });
 
-  Future<void> open(WidgetTester tester) async {
+  Future<void> open(WidgetTester tester, {bool tablet = false}) async {
+    tester.view
+      ..devicePixelRatio = 1
+      ..physicalSize = tablet ? const Size(820, 1180) : const Size(390, 844);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    addTearDown(tester.view.resetPhysicalSize);
+
+    final GoRoute home = app.router.configuration.routes
+        .whereType<GoRoute>()
+        .singleWhere((GoRoute route) => route.path == Paths.home.landing);
     final GoRouter router = GoRouter(
       routes: <RouteBase>[
         GoRoute(
           path: '/',
           builder: (_, _) => const Scaffold(),
-          routes: <RouteBase>[hnLoginRoute],
+          routes: home.routes,
         ),
       ],
     );
@@ -151,17 +172,59 @@ void main() {
     dialog = tester.element(find.byType(SimpleDialog));
     result = HnLoginScreen.open(dialog, cookieManager: cookies);
     await tester.pumpAndSettle();
-    expect(router.state.uri.path, Paths.hnLogin.landing);
     expect(find.byType(HnLoginScreen), findsOneWidget);
+    if (tablet) {
+      expect(router.state.uri.path, Paths.home.landing);
+      expect(
+        find.ancestor(
+          of: find.byType(HnLoginScreen),
+          matching: find.byType(BottomSheet),
+        ),
+        findsOneWidget,
+      );
+    } else {
+      expect(router.state.uri.path, Paths.hnLogin.landing);
+      expect(find.byType(BottomSheet), findsNothing);
+    }
   }
+
+  testWidgets('tablet login returns the session to the original dialog', (
+    WidgetTester tester,
+  ) async {
+    await open(tester, tablet: true);
+    cookies.jar.add(Cookie(name: 'user', value: 'alice&session'));
+    platform.delegate.finish('https://$_host/news');
+    await tester.pumpAndSettle();
+
+    expect(find.byType(BottomSheet), findsNothing);
+    expect(tester.element(find.byType(SimpleDialog)), same(dialog));
+    expect(await result, 'user=alice&session');
+    expect(cookies.jar, isEmpty);
+  });
+
+  testWidgets('closing the tablet sheet clears cookies and keeps the dialog', (
+    WidgetTester tester,
+  ) async {
+    await open(tester, tablet: true);
+    await tester.tap(find.byType(CloseButton));
+    await tester.pump();
+    cookies.jar.add(Cookie(name: 'user', value: 'alice&session'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(BottomSheet), findsNothing);
+    expect(tester.element(find.byType(SimpleDialog)), same(dialog));
+    expect(await result, isNull);
+    expect(cookies.jar, isEmpty);
+  });
 
   testWidgets('the web view reaches the bottom and keeps the side insets', (
     WidgetTester tester,
   ) async {
-    tester.view
-      ..devicePixelRatio = 1
-      ..padding = const FakeViewPadding(left: 12, right: 12, bottom: 34);
-    addTearDown(tester.view.resetDevicePixelRatio);
+    tester.view.padding = const FakeViewPadding(
+      left: 12,
+      right: 12,
+      bottom: 34,
+    );
     addTearDown(tester.view.resetPadding);
     await open(tester);
 

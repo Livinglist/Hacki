@@ -6,6 +6,7 @@ import 'package:hacki/config/paths.dart';
 import 'package:hacki/extensions/extensions.dart';
 import 'package:hacki/styles/styles.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:responsive_builder/responsive_builder.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
 class HnLoginScreenArgs {
@@ -31,12 +32,26 @@ class HnLoginScreen extends StatefulWidget {
     final HnLoginScreenArgs args = HnLoginScreenArgs._(
       cookieManager ?? CookieManager.instance(),
     );
-    final String? session = await context.push<String>(
-      Paths.hnLogin.landing,
-      extra: args,
+    final DeviceScreenType deviceType = getDeviceType(
+      MediaQuery.sizeOf(context),
     );
-    // GoRouter returns the result when the page pops. Wait for the web view
-    // to leave the tree before clearing its cookie, including on cancellation.
+    final String? session;
+    if (deviceType == DeviceScreenType.tablet ||
+        deviceType == DeviceScreenType.desktop) {
+      session = await showModalBottomSheet<String>(
+        context: context,
+        isScrollControlled: true,
+        showDragHandle: true,
+        builder: (BuildContext context) => SizedBox(
+          height: MediaQuery.sizeOf(context).height - Dimens.pt120,
+          child: HnLoginScreen(args),
+        ),
+      );
+    } else {
+      session = await context.push<String>(Paths.hnLogin.landing, extra: args);
+    }
+    // Both presentations return before the closing animation finishes.
+    // Wait for the web view to leave the tree before clearing its cookie.
     await args._dismissed;
     try {
       await _clearSession(args._cookies);
@@ -159,6 +174,7 @@ class _HnLoginScreenState extends State<HnLoginScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        leading: CloseButton(onPressed: () => context.pop()),
         title: Text(
           HnLoginScreen._home.host,
           style: const TextStyle(fontSize: TextDimens.pt14),
