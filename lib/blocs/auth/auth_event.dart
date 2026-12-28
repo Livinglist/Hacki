@@ -7,6 +7,10 @@ class AuthInitialize extends AuthEvent {
   List<Object?> get props => <Object?>[];
 }
 
+/// Requests the current account's public profile without starting a login.
+///
+/// A new request supersedes a pending lookup, for example when the device
+/// reconnects after an offline launch.
 class AuthLoadProfile extends AuthEvent {
   @override
   List<Object?> get props => <Object?>[];
@@ -25,9 +29,11 @@ class AuthLogin extends AuthEvent {
   bool get stringify => false;
 }
 
+/// Asks [AuthBloc] to verify the session returned by the Hacker News web form.
 class AuthWebLogin extends AuthEvent {
   AuthWebLogin(this.cookie);
 
+  /// The single `user` cookie pair. Keep it out of logs and [AuthState].
   final String cookie;
 
   @override

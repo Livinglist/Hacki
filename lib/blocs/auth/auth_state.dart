@@ -19,6 +19,11 @@ class AuthState extends Equatable {
       agreedToEULA = false;
 
   final User user;
+
+  /// Whether Hacki has restored or signed in to a local account.
+  ///
+  /// The account can be available offline or while Hacker News requires a
+  /// fresh session for a vote or reply.
   final bool isLoggedIn;
 
   /// The saved account is signed in, but its public profile is still offline

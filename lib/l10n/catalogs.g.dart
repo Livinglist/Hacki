@@ -371,6 +371,16 @@ translationCatalogs = <String, Map<String, String>>{
     'Export Favorites': 'Favoriten exportieren',
     'Eye Candy': 'Animationen',
     'FRONT': 'TAGESBESTE',
+    'Failed to log in {face}, this could happen if your '
+            'account requires a CAPTCHA, please try logging in inside '
+            'a browser to see if this is the case, if so, you may try '
+            'logging in here again later after CAPTCHA is no longer '
+            'needed.':
+        'Anmeldung fehlgeschlagen {face}. Möglicherweise erfordert '
+        'dein Konto ein CAPTCHA. Versuche, dich in einem Browser '
+        'anzumelden, um dies zu prüfen. Wenn das der Fall ist, '
+        'kannst du es hier später erneut versuchen, sobald kein '
+        'CAPTCHA mehr nötig ist.',
     'Failed to save image.': 'Bild konnte nicht gespeichert werden.',
     'Fallback for web fetching failure':
         'Alternative für den Fall, dass der Abruf über die Website '
@@ -780,10 +790,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Log out as {username}?': 'Als {username} abmelden?',
     'Logged in successfully! {face}': 'Erfolgreich angemeldet! {face}',
     'Logged out successfully! {face}': 'Erfolgreich abgemeldet! {face}',
-    'Login failed. If you need a CAPTCHA, log in on Hacker '
-            'News.':
-        'Anmeldung fehlgeschlagen. Falls ein CAPTCHA erforderlich '
-        'ist, melde dich bei Hacker News an.',
     'Logs': 'Protokolle',
     'Logs copied.': 'Protokolle kopiert.',
     "Logs won't show up here in debug mode.\nYou can modify "
@@ -2087,6 +2093,16 @@ translationCatalogs = <String, Map<String, String>>{
     'Export Favorites': 'Export Favorites',
     'Eye Candy': 'Eye Candy',
     'FRONT': 'FRONT',
+    'Failed to log in {face}, this could happen if your '
+            'account requires a CAPTCHA, please try logging in inside '
+            'a browser to see if this is the case, if so, you may try '
+            'logging in here again later after CAPTCHA is no longer '
+            'needed.':
+        'Failed to log in {face}, this could happen if your '
+        'account requires a CAPTCHA, please try logging in inside '
+        'a browser to see if this is the case, if so, you may try '
+        'logging in here again later after CAPTCHA is no longer '
+        'needed.',
     'Failed to save image.': 'Failed to save image.',
     'Fallback for web fetching failure': 'Fallback for web fetching failure',
     'Fav a Story': 'Fav a Story',
@@ -2464,10 +2480,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Log out as {username}?': 'Log out as {username}?',
     'Logged in successfully! {face}': 'Logged in successfully! {face}',
     'Logged out successfully! {face}': 'Logged out successfully! {face}',
-    'Login failed. If you need a CAPTCHA, log in on Hacker '
-            'News.':
-        'Login failed. If you need a CAPTCHA, log in on Hacker '
-        'News.',
     'Logs': 'Logs',
     'Logs copied.': 'Logs copied.',
     "Logs won't show up here in debug mode.\nYou can modify "
@@ -3715,6 +3727,15 @@ translationCatalogs = <String, Map<String, String>>{
     'Export Favorites': 'Exportar favoritos',
     'Eye Candy': 'Efectos visuales',
     'FRONT': 'PORTADA',
+    'Failed to log in {face}, this could happen if your '
+            'account requires a CAPTCHA, please try logging in inside '
+            'a browser to see if this is the case, if so, you may try '
+            'logging in here again later after CAPTCHA is no longer '
+            'needed.':
+        'No se pudo iniciar sesión {face}. Puede que tu cuenta '
+        'requiera un CAPTCHA. Prueba a iniciar sesión en un '
+        'navegador para comprobarlo. Puedes volver a intentarlo '
+        'aquí cuando ya no se requiera el CAPTCHA.',
     'Failed to save image.': 'No se pudo guardar la imagen.',
     'Fallback for web fetching failure':
         'Método alternativo cuando falla la carga desde la web',
@@ -4152,10 +4173,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Log out as {username}?': '¿Cerrar la sesión de {username}?',
     'Logged in successfully! {face}': '¡Sesión iniciada correctamente! {face}',
     'Logged out successfully! {face}': '¡Sesión cerrada correctamente! {face}',
-    'Login failed. If you need a CAPTCHA, log in on Hacker '
-            'News.':
-        'No se pudo iniciar sesión. Si se requiere un CAPTCHA, '
-        'inicia sesión en Hacker News.',
     'Logs': 'Registros',
     'Logs copied.': 'Registros copiados.',
     "Logs won't show up here in debug mode.\nYou can modify "
@@ -5487,6 +5504,15 @@ translationCatalogs = <String, Map<String, String>>{
     'Export Favorites': 'Exporter les favoris',
     'Eye Candy': 'Effets visuels',
     'FRONT': 'UNE',
+    'Failed to log in {face}, this could happen if your '
+            'account requires a CAPTCHA, please try logging in inside '
+            'a browser to see if this is the case, if so, you may try '
+            'logging in here again later after CAPTCHA is no longer '
+            'needed.':
+        'Échec de la connexion {face}. Votre compte nécessite '
+        'peut-être un CAPTCHA. Essayez de vous connecter dans un '
+        'navigateur pour le vérifier. Vous pourrez réessayer ici '
+        'lorsque le CAPTCHA ne sera plus nécessaire.',
     'Failed to save image.': 'Impossible d’enregistrer l’image.',
     'Fallback for web fetching failure':
         'Solution de secours en cas d’échec du chargement depuis '
@@ -5936,10 +5962,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Log out as {username}?': 'Déconnecter {username} ?',
     'Logged in successfully! {face}': 'Connexion réussie ! {face}',
     'Logged out successfully! {face}': 'Déconnexion réussie ! {face}',
-    'Login failed. If you need a CAPTCHA, log in on Hacker '
-            'News.':
-        'Échec de la connexion. Si un CAPTCHA est requis, '
-        'connectez-vous sur Hacker News.',
     'Logs': 'Journaux',
     'Logs copied.': 'Journaux copiés.',
     "Logs won't show up here in debug mode.\nYou can modify "
@@ -7273,6 +7295,15 @@ translationCatalogs = <String, Map<String, String>>{
     'Export Favorites': 'पसंदीदा निर्यात करें',
     'Eye Candy': 'एनिमेशन',
     'FRONT': 'मुखपृष्ठ',
+    'Failed to log in {face}, this could happen if your '
+            'account requires a CAPTCHA, please try logging in inside '
+            'a browser to see if this is the case, if so, you may try '
+            'logging in here again later after CAPTCHA is no longer '
+            'needed.':
+        'लॉग इन नहीं हो सका {face}। आपके खाते को CAPTCHA की ज़रूरत '
+        'होने पर ऐसा हो सकता है। जाँचने के लिए ब्राउज़र में लॉग इन '
+        'करें। अगर यही कारण है, तो CAPTCHA की ज़रूरत ख़त्म होने पर '
+        'यहाँ दोबारा कोशिश कर सकते हैं।',
     'Failed to save image.': 'तस्वीर सहेजी नहीं जा सकी।',
     'Fallback for web fetching failure':
         'वेब से डेटा न मिलने पर उसे लोड करने का वैकल्पिक तरीका '
@@ -7692,10 +7723,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Log out as {username}?': '{username} के रूप में लॉग आउट करें?',
     'Logged in successfully! {face}': 'लॉग इन हो गया! {face}',
     'Logged out successfully! {face}': 'लॉग आउट हो गया! {face}',
-    'Login failed. If you need a CAPTCHA, log in on Hacker '
-            'News.':
-        'लॉग इन नहीं हो सका। अगर CAPTCHA ज़रूरी है, तो Hacker News '
-        'पर लॉग इन करें।',
     'Logs': 'लॉग',
     'Logs copied.': 'लॉग कॉपी हो गए।',
     "Logs won't show up here in debug mode.\nYou can modify "
@@ -8912,6 +8939,14 @@ translationCatalogs = <String, Map<String, String>>{
     'Export Favorites': 'お気に入りをエクスポート',
     'Eye Candy': '視覚効果',
     'FRONT': '過去のトップ',
+    'Failed to log in {face}, this could happen if your '
+            'account requires a CAPTCHA, please try logging in inside '
+            'a browser to see if this is the case, if so, you may try '
+            'logging in here again later after CAPTCHA is no longer '
+            'needed.':
+        'ログインできませんでした {face}。アカウントに CAPTCHA '
+        '認証が必要な場合があります。ブラウザでログインしてご確認ください。CAPTCHA '
+        'が不要になったら、後でもう一度こちらでログインをお試しください。',
     'Failed to save image.': '画像を保存できませんでした。',
     'Fallback for web fetching failure': 'Web ページを取得できない場合の代替手段を追加しました。',
     'Fav a Story': '記事をお気に入りに',
@@ -9227,9 +9262,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Log out as {username}?': '{username} からログアウトしますか？',
     'Logged in successfully! {face}': 'ログインしました！{face}',
     'Logged out successfully! {face}': 'ログアウトしました！{face}',
-    'Login failed. If you need a CAPTCHA, log in on Hacker '
-            'News.':
-        'ログインできませんでした。CAPTCHA が必要な場合は、Hacker News でログインしてください。',
     'Logs': 'ログ',
     'Logs copied.': 'ログをコピーしました。',
     "Logs won't show up here in debug mode.\nYou can modify "
@@ -10290,6 +10322,14 @@ translationCatalogs = <String, Map<String, String>>{
     'Export Favorites': '즐겨찾기 내보내기',
     'Eye Candy': '화려한 효과',
     'FRONT': '지난 인기글',
+    'Failed to log in {face}, this could happen if your '
+            'account requires a CAPTCHA, please try logging in inside '
+            'a browser to see if this is the case, if so, you may try '
+            'logging in here again later after CAPTCHA is no longer '
+            'needed.':
+        '로그인하지 못했습니다 {face}. 계정에 CAPTCHA 인증이 필요할 수 있습니다. 브라우저에서 '
+        '로그인하여 확인해 보세요. CAPTCHA 인증이 더 이상 필요하지 않게 되면 나중에 여기에서 다시 '
+        '로그인할 수 있습니다.',
     'Failed to save image.': '이미지를 저장하지 못했습니다.',
     'Fallback for web fetching failure':
         '웹에서 데이터를 불러오지 못할 때 사용할 대체 경로를 추가했습니다.',
@@ -10616,9 +10656,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Log out as {username}?': '{username} 계정에서 로그아웃할까요?',
     'Logged in successfully! {face}': '로그인했습니다! {face}',
     'Logged out successfully! {face}': '로그아웃했습니다! {face}',
-    'Login failed. If you need a CAPTCHA, log in on Hacker '
-            'News.':
-        '로그인에 실패했습니다. CAPTCHA가 필요하면 Hacker News에서 로그인하세요.',
     'Logs': '로그',
     'Logs copied.': '로그를 복사했습니다.',
     "Logs won't show up here in debug mode.\nYou can modify "
@@ -11760,6 +11797,16 @@ translationCatalogs = <String, Map<String, String>>{
     'Export Favorites': 'Exportar favoritos',
     'Eye Candy': 'Efeitos visuais',
     'FRONT': 'CAPA',
+    'Failed to log in {face}, this could happen if your '
+            'account requires a CAPTCHA, please try logging in inside '
+            'a browser to see if this is the case, if so, you may try '
+            'logging in here again later after CAPTCHA is no longer '
+            'needed.':
+        'Não foi possível entrar {face}. Isso pode acontecer se '
+        'sua conta exigir um CAPTCHA. Tente entrar em um navegador '
+        'para verificar. Nesse caso, você poderá tentar entrar '
+        'aqui novamente mais tarde, quando o CAPTCHA não for mais '
+        'necessário.',
     'Failed to save image.': 'Não foi possível salvar a imagem.',
     'Fallback for web fetching failure':
         'Método alternativo quando o carregamento pelo site falha',
@@ -12185,10 +12232,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Log out as {username}?': 'Sair da conta {username}?',
     'Logged in successfully! {face}': 'Você entrou na sua conta! {face}',
     'Logged out successfully! {face}': 'Sessão encerrada! {face}',
-    'Login failed. If you need a CAPTCHA, log in on Hacker '
-            'News.':
-        'Falha ao entrar. Se for necessário resolver um CAPTCHA, '
-        'entre no Hacker News.',
     'Logs': 'Registros',
     'Logs copied.': 'Registros copiados.',
     "Logs won't show up here in debug mode.\nYou can modify "
@@ -13414,6 +13457,13 @@ translationCatalogs = <String, Map<String, String>>{
     'Export Favorites': '导出收藏',
     'Eye Candy': '视觉特效',
     'FRONT': '往日头条',
+    'Failed to log in {face}, this could happen if your '
+            'account requires a CAPTCHA, please try logging in inside '
+            'a browser to see if this is the case, if so, you may try '
+            'logging in here again later after CAPTCHA is no longer '
+            'needed.':
+        '登录失败 '
+        '{face}，你的账号可能需要完成验证码验证。请尝试在浏览器中登录以确认。如果确实需要验证，可在不再需要验证码后，稍晚在这里重试。',
     'Failed to save image.': '图片保存失败。',
     'Fallback for web fetching failure': '新增网页获取失败时的备用方案。',
     'Fav a Story': '收藏文章',
@@ -13711,9 +13761,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Log out as {username}?': '退出 {username} 的登录？',
     'Logged in successfully! {face}': '登录成功！{face}',
     'Logged out successfully! {face}': '已成功退出登录！{face}',
-    'Login failed. If you need a CAPTCHA, log in on Hacker '
-            'News.':
-        '登录失败。如果需要验证码，请在 Hacker News 上登录。',
     'Logs': '日志',
     'Logs copied.': '日志已复制。',
     "Logs won't show up here in debug mode.\nYou can modify "
@@ -14716,6 +14763,13 @@ translationCatalogs = <String, Map<String, String>>{
     'Export Favorites': '匯出收藏',
     'Eye Candy': '視覺特效',
     'FRONT': '往日頭條',
+    'Failed to log in {face}, this could happen if your '
+            'account requires a CAPTCHA, please try logging in inside '
+            'a browser to see if this is the case, if so, you may try '
+            'logging in here again later after CAPTCHA is no longer '
+            'needed.':
+        '登入失敗 '
+        '{face}，你的帳號可能需要完成驗證碼驗證。請嘗試在瀏覽器中登入以確認。如果確實需要驗證，可在不再需要驗證碼後，稍晚在這裡重試。',
     'Failed to save image.': '圖片儲存失敗。',
     'Fallback for web fetching failure': '新增網頁擷取失敗時的備援方案。',
     'Fav a Story': '收藏文章',
@@ -15013,9 +15067,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Log out as {username}?': '要登出 {username} 嗎？',
     'Logged in successfully! {face}': '登入成功！{face}',
     'Logged out successfully! {face}': '已成功登出！{face}',
-    'Login failed. If you need a CAPTCHA, log in on Hacker '
-            'News.':
-        '登入失敗。如果需要驗證碼，請在 Hacker News 上登入。',
     'Logs': '紀錄',
     'Logs copied.': '紀錄已複製。',
     "Logs won't show up here in debug mode.\nYou can modify "

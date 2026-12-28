@@ -105,6 +105,11 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> with Loggable {
     add(AuthLoadProfile());
   }
 
+  /// Loads the public profile for the account active when [event] arrived.
+  ///
+  /// A failed lookup leaves a pending profile available for retry. A successful
+  /// lookup with no public activity completes with just the username. Results
+  /// arriving after logout or a switch to another account are ignored.
   Future<void> onLoadProfile(
     AuthLoadProfile event,
     Emitter<AuthState> emit,
@@ -195,8 +200,15 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> with Loggable {
     event.onResult?.call(success: success);
   }
 
+  /// Usernames for which the UI should offer an interactive login.
+  ///
+  /// The user decides whether to retry the action after signing in.
   Stream<String> get loginRequired => _authRepository.loginRequired;
 
+  /// Verifies the web session before loading the user's profile and flags.
+  ///
+  /// When an action requires a fresh session, only the current account can
+  /// complete the login. A mismatch leaves the existing account selected.
   Future<void> onWebLogin(AuthWebLogin event, Emitter<AuthState> emit) async {
     if (state.status.isLoading) return;
     emit(state.copyWith(status: Status.inProgress));

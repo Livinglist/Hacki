@@ -19,8 +19,8 @@ class AuthRepository extends PostableRepository with Loggable {
 
   final PreferenceRepository _preferenceRepository;
 
-  /// The shortest time between two logins made to get a session. Frequent
-  /// logins get an address challenged with a captcha.
+  /// Minimum interval between attempts to restore a session with a saved
+  /// password. Only a subsequent action can trigger another attempt.
   static const Duration _sessionRetryDelay = Duration(minutes: 5);
 
   // A single cookie pair, with only RFC 6265 cookie octets in its value.
@@ -33,6 +33,7 @@ class AuthRepository extends PostableRepository with Loggable {
   /// Accounts that need to sign in again after an action fails.
   Stream<String> get loginRequired => _loginRequired.stream;
 
+  // Ignore pending lookups that outlive the session they started with.
   int _generation = 0;
   String? _sessionUsername;
   String? _sessionCookie;
@@ -44,6 +45,10 @@ class AuthRepository extends PostableRepository with Loggable {
 
   Future<String?> get username async => _preferenceRepository.username;
 
+  /// Saves the session issued by Hacker News on a successful password login.
+  ///
+  /// A CAPTCHA or a redirect without a user cookie leaves the login incomplete.
+  /// Use the web form and [loginWithCookie] to complete a challenge.
   Future<bool> login({
     required String username,
     required String password,
@@ -62,9 +67,10 @@ class AuthRepository extends PostableRepository with Loggable {
     }
   }
 
-  /// Verifies a web login against the account shown by Hacker News.
+  /// Returns the verified username after saving [cookie], or null on failure.
   ///
-  /// Reauthentication must keep the account that started the action.
+  /// The signed-in header on the Hacker News front page identifies the user.
+  /// Set [expectedUser] to keep the same account during reauthentication.
   Future<String?> loginWithCookie(String cookie, {String? expectedUser}) async {
     if (!_userCookie.hasMatch(cookie)) return null;
     final int generation = _generation;
@@ -119,7 +125,11 @@ class AuthRepository extends PostableRepository with Loggable {
     await _preferenceRepository.removeAuth();
   }
 
-  /// The current session, without starting a login while browsing threads.
+  /// The active account's cached or stored cookie, or null if unavailable.
+  ///
+  /// Use this for optional reads such as Show Dead Comments. It never contacts
+  /// Hacker News or asks the user to log in. A null result allows the caller to
+  /// load the public page anonymously.
   Future<String?> savedSessionCookie() async {
     final int generation = _generation;
     final String? account = await username;
@@ -146,8 +156,12 @@ class AuthRepository extends PostableRepository with Loggable {
     }
   }
 
-  /// Shares one login across simultaneous actions on older installations
-  /// that only saved a password. New sign-ins store just the session.
+  /// Obtains a session for a user action such as voting or replying.
+  ///
+  /// Reuses [savedSessionCookie] first. On older installations, concurrent
+  /// actions can share a single login using a previously stored password.
+  /// Returns null when the action cannot proceed. Listen to [loginRequired]
+  /// for cases where the user can restore access through the web form.
   Future<String?> sessionCookie() async {
     final int generation = _generation;
     final String? cookie = await savedSessionCookie();
@@ -199,7 +213,10 @@ class AuthRepository extends PostableRepository with Loggable {
     return _sessionCookie = cookie;
   }
 
-  /// Discards only the rejected session. Background reads never open a dialog.
+  /// Discards [cookie] only if it still belongs to the current session.
+  ///
+  /// Set [prompt] to false for optional reads so that a rejected session
+  /// does not interrupt browsing with a login dialog.
   Future<void> invalidateSession(String cookie, {bool prompt = true}) async {
     if (_sessionCookie != cookie) return;
     final String? account = _sessionUsername;

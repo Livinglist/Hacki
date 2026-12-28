@@ -1,12 +1,12 @@
 {
   "version": 2,
-  "revision": "c9346d9c58853444585f3e0cac79dad3b48039b8",
+  "revision": "917c2c4610b5c46869c0a4e03a926c65bd85a865",
   "files": {
     "lib/config/constants.dart": [
       "Added to Pins.",
       "Disabling `Mark Read Stories` in settings will clear your existing read history",
       "Download stories in settings to read stories offline",
-      "Login failed. If you need a CAPTCHA, log in on Hacker News.",
+      "Failed to log in {face}, this could happen if your account requires a CAPTCHA, please try logging in inside a browser to see if this is the case, if so, you may try logging in here again later after CAPTCHA is no longer needed.",
       "Long press and select text in comment to search on HN",
       "Long press on any link in comment or story to copy",
       "Long press on story title to copy its article URL",
