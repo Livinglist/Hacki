@@ -31,15 +31,15 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> with Loggable {
            sembastRepository ?? locator.get<SembastRepository>(),
        super(const AuthState.init()) {
     on<AuthInitialize>(onInitialize);
-    on<_AuthLoadProfile>(_onLoadProfile, transformer: restartable());
+    on<AuthLoadProfile>(onLoadProfile, transformer: restartable());
     on<AuthLogin>(onLogin);
-    on<AuthWebLogin>(_onWebLogin);
+    on<AuthWebLogin>(onWebLogin);
     on<AuthLogout>(onLogout);
     on<AuthToggleAgreeToEULA>(onToggleAgreeToEULA);
     on<AuthFlag>(onFlag);
     on<AuthVouch>(onVouch);
     _retrySubscription = (profileRetries ?? _profileRetries()).listen((_) {
-      if (state.isProfilePending) add(_AuthLoadProfile());
+      if (state.isProfilePending) add(AuthLoadProfile());
     });
     add(AuthInitialize());
   }
@@ -102,11 +102,11 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> with Loggable {
         ),
       );
     }
-    add(_AuthLoadProfile());
+    add(AuthLoadProfile());
   }
 
-  Future<void> _onLoadProfile(
-    _AuthLoadProfile event,
+  Future<void> onLoadProfile(
+    AuthLoadProfile event,
     Emitter<AuthState> emit,
   ) async {
     if (!state.isLoggedIn) return;
@@ -197,7 +197,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> with Loggable {
 
   Stream<String> get loginRequired => _authRepository.loginRequired;
 
-  Future<void> _onWebLogin(AuthWebLogin event, Emitter<AuthState> emit) async {
+  Future<void> onWebLogin(AuthWebLogin event, Emitter<AuthState> emit) async {
     if (state.status.isLoading) return;
     emit(state.copyWith(status: Status.inProgress));
     final String? username = await _authRepository.loginWithCookie(

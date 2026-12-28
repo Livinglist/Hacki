@@ -7,7 +7,7 @@ class AuthInitialize extends AuthEvent {
   List<Object?> get props => <Object?>[];
 }
 
-class _AuthLoadProfile extends AuthEvent {
+class AuthLoadProfile extends AuthEvent {
   @override
   List<Object?> get props => <Object?>[];
 }
