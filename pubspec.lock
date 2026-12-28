@@ -447,10 +447,10 @@ packages:
     dependency: "direct main"
     description:
       name: flutter_email_sender
-      sha256: c3c83f4821922479de8bc92aa042b5dc95f28881cfcb5ebbb031b5a35c82ba02
+      sha256: fc81d5f7124f33accc9b370ea6a2c0e64139b41c4c52600b9afa9d13ac6a538d
       url: "https://pub.dev"
     source: hosted
-    version: "11.2.0"
+    version: "11.2.1"
   flutter_email_sender_linux:
     dependency: transitive
     description:
@@ -463,10 +463,10 @@ packages:
     dependency: transitive
     description:
       name: flutter_email_sender_method_channel
-      sha256: ea36ee75f0b3da80b735b18c0fee4665dc858a12309af65cb0fbc69fda7618a0
+      sha256: b6c8dbfd4bda94ffbdf0211aee06509b971d1e31000239d8d9a9684dd5d436a1
       url: "https://pub.dev"
     source: hosted
-    version: "2.0.1"
+    version: "2.0.2"
   flutter_email_sender_platform_interface:
     dependency: transitive
     description:
