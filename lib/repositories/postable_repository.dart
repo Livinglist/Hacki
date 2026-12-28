@@ -1,3 +1,7 @@
+/// @docImport 'package:hacki/repositories/auth_repository.dart';
+/// @docImport 'package:hacki/repositories/post_repository.dart';
+library;
+
 import 'dart:io';
 
 import 'package:dio/dio.dart';
@@ -5,8 +9,10 @@ import 'package:hacki/config/constants.dart';
 import 'package:html/dom.dart' show Document;
 import 'package:material_ui/material_ui.dart';
 
-/// A direct Hacker News client for requests carrying credentials.
+/// The Hacker News client shared by [AuthRepository] and [PostRepository].
 class PostableRepository {
+  // Login and posting requests can carry a password or session cookie.
+  // Send them directly to Hacker News and never through the fallback backend.
   PostableRepository({Dio? dio, this.authority = 'news.ycombinator.com'})
     : dio = dio ?? Dio();
 

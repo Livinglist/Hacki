@@ -9,7 +9,11 @@ import 'package:hacki/repositories/postable_repository.dart';
 import 'package:html/dom.dart' show Document, Element;
 import 'package:html/parser.dart';
 
-/// Replies, submissions and edits made with the user's Hacker News session.
+/// [PostRepository] uses the session from [AuthRepository] to post content
+/// to Hacker News.
+///
+/// Use [comment] to reply to an item, [submit] to post a story, and [edit]
+/// to update an existing item.
 class PostRepository extends PostableRepository with Loggable {
   PostRepository({super.dio, AuthRepository? authRepository})
     : _authRepository = authRepository ?? locator.get<AuthRepository>();

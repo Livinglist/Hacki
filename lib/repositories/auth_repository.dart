@@ -1,3 +1,6 @@
+/// @docImport 'package:hacki/repositories/post_repository.dart';
+library;
+
 import 'dart:async';
 import 'dart:io';
 
@@ -11,7 +14,13 @@ import 'package:hacki/repositories/preference_repository.dart';
 import 'package:html/dom.dart' show Document, Element;
 import 'package:html/parser.dart';
 
-/// Hacker News sessions and actions available on an item's web page.
+/// [AuthRepository] handles [login], [logout], and actions that require a
+/// signed-in user, including [flag], [vouch], [favorite], [upvote], and
+/// [downvote].
+///
+/// Both [login] and [loginWithCookie] save the session for future app launches.
+/// For posting comments, submitting stories, and editing items, see
+/// [PostRepository].
 class AuthRepository extends PostableRepository with Loggable {
   AuthRepository({super.dio, PreferenceRepository? preferenceRepository})
     : _preferenceRepository =
@@ -20,7 +29,8 @@ class AuthRepository extends PostableRepository with Loggable {
   final PreferenceRepository _preferenceRepository;
 
   /// Minimum interval between attempts to restore a session with a saved
-  /// password. Only a subsequent action can trigger another attempt.
+  /// password. Frequent logins can cause Hacker News to request a CAPTCHA.
+  /// Only a subsequent user action can trigger another attempt.
   static const Duration _sessionRetryDelay = Duration(minutes: 5);
 
   // A single cookie pair, with only RFC 6265 cookie octets in its value.
@@ -33,7 +43,8 @@ class AuthRepository extends PostableRepository with Loggable {
   /// Accounts that need to sign in again after an action fails.
   Stream<String> get loginRequired => _loginRequired.stream;
 
-  // Ignore pending lookups that outlive the session they started with.
+  // Ignore pending requests if the user logs out, switches accounts, or
+  // replaces the session before the response arrives.
   int _generation = 0;
   String? _sessionUsername;
   String? _sessionCookie;
@@ -62,6 +73,7 @@ class AuthRepository extends PostableRepository with Loggable {
       if (cookie == null || generation != _generation) return false;
       return await _saveLogin(username, cookie);
     } on DioException catch (e) {
+      // The full error can include the request body with the user's password.
       logError('failed to log in: ${e.runtimeType}');
       return false;
     }
@@ -125,11 +137,13 @@ class AuthRepository extends PostableRepository with Loggable {
     await _preferenceRepository.removeAuth();
   }
 
-  /// The active account's cached or stored cookie, or null if unavailable.
+  /// The active account's saved `Cookie` header value, or null if unavailable.
   ///
-  /// Use this for optional reads such as Show Dead Comments. It never contacts
-  /// Hacker News or asks the user to log in. A null result allows the caller to
-  /// load the public page anonymously.
+  /// Hacker News includes the text of dead comments on the signed-in user's
+  /// thread page when they have enabled `showdead` in their profile.
+  ///
+  /// This lookup never contacts Hacker News or starts a login. Show Dead
+  /// Comments can load the public thread anonymously if no session is saved.
   Future<String?> savedSessionCookie() async {
     final int generation = _generation;
     final String? account = await username;
@@ -156,12 +170,16 @@ class AuthRepository extends PostableRepository with Loggable {
     }
   }
 
-  /// Obtains a session for a user action such as voting or replying.
+  /// The `Cookie` header value for an action such as voting or replying, or
+  /// null if no one is logged in or Hacker News did not grant a session.
   ///
-  /// Reuses [savedSessionCookie] first. On older installations, concurrent
-  /// actions can share a single login using a previously stored password.
-  /// Returns null when the action cannot proceed. Listen to [loginRequired]
-  /// for cases where the user can restore access through the web form.
+  /// Reuses [savedSessionCookie] across launches. If the session is missing
+  /// or was rejected and cleared by [invalidateSession], older installations
+  /// can use a saved password to restore it. Concurrent actions share one
+  /// login attempt, and retries are limited by [_sessionRetryDelay].
+  ///
+  /// Listen to [loginRequired] to offer the web form when the user needs
+  /// to sign in again.
   Future<String?> sessionCookie() async {
     final int generation = _generation;
     final String? cookie = await savedSessionCookie();
@@ -218,10 +236,12 @@ class AuthRepository extends PostableRepository with Loggable {
     return _sessionCookie = cookie;
   }
 
-  /// Discards [cookie] only if it still belongs to the current session.
+  /// Discards a [cookie] rejected by Hacker News only if it still belongs to
+  /// the current session.
   ///
-  /// Set [prompt] to false for optional reads so that a rejected session
-  /// does not interrupt browsing with a login dialog.
+  /// Set [prompt] to false for optional reads so the user can keep browsing
+  /// anonymously. The next action that calls [sessionCookie] can then try to
+  /// restore the session or ask the user to sign in.
   Future<void> invalidateSession(String cookie, {bool prompt = true}) async {
     if (_sessionCookie != cookie) return;
     final String? account = _sessionUsername;
@@ -265,6 +285,10 @@ class AuthRepository extends PostableRepository with Loggable {
     return null;
   }
 
+  /// Clears the in-memory session and retry history.
+  ///
+  /// Pending login results are ignored. The session in secure storage is
+  /// left untouched.
   void _forgetSession() {
     _generation++;
     _pendingSession = null;
@@ -274,9 +298,14 @@ class AuthRepository extends PostableRepository with Loggable {
     _needsWebLogin = false;
   }
 
+  /// Flags [id] or removes the user's flag when [unflag] is true.
+  ///
+  /// Returns true only when Hacker News confirms the requested state.
   Future<bool> flag({required int id, bool unflag = false}) =>
       _itemAction(id, 'flag', undo: unflag);
 
+  /// Vouches for a dead item so that it may be restored. Hacker News only
+  /// accepts vouches from users with enough karma.
   Future<bool> vouch({required int id}) => _itemAction(id, 'vouch');
 
   Future<bool> favorite({required int id, required bool favorite}) =>
@@ -288,7 +317,7 @@ class AuthRepository extends PostableRepository with Loggable {
   Future<bool> downvote({required int id, required bool downvote}) =>
       _itemAction(id, 'vote', how: downvote ? 'down' : 'un');
 
-  /// Uses the action token offered for this item, never a reply's token.
+  /// Uses the action token offered for [id], never a reply's token.
   Future<bool> _itemAction(
     int id,
     String path, {
@@ -315,6 +344,8 @@ class AuthRepository extends PostableRepository with Loggable {
           return null;
         }
 
+        // The same page can contain action links for replies, each with
+        // its own item ID and authorization token.
         for (final Element link in page.querySelectorAll(
           'a[href^="$path?"], a[href^="/$path?"]',
         )) {
@@ -361,6 +392,7 @@ class AuthRepository extends PostableRepository with Loggable {
           location != null &&
           item.resolve(location).removeFragment() == item;
     } on Exception catch (e) {
+      // The request URL contains the user's authorization token.
       logError('failed to update $path on $id: ${e.runtimeType}');
       return false;
     }

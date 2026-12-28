@@ -257,10 +257,12 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
     }
   }
 
+  /// Discards the expired [session] without interrupting the public thread.
+  ///
+  /// Subsequent thread loads stay anonymous until the user signs in or an
+  /// action that requires authentication restores the session.
   void _onShowDeadSessionExpired(String session) {
     logInfo('the session for dead comments has expired.');
-    // The public thread is still usable. Leave reauthentication for the
-    // next action that actually needs the account.
     unawaited(
       (_authRepository ?? locator.get<AuthRepository>())
           .invalidateSession(session, prompt: false)

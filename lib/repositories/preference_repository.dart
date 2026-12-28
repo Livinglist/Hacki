@@ -219,6 +219,10 @@ class PreferenceRepository with Loggable {
   }
 
   /// The Hacker News session saved for [username], if any.
+  ///
+  /// Secure storage keeps the cookie across launches so Hacki can reuse it
+  /// without saving the password on new logins. A cookie saved for another
+  /// account is ignored.
   Future<String?> sessionCookie({required String username}) async {
     final String? saved = await _secureStorage.read(key: _sessionKey);
     if (saved == null) return null;
