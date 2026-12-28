@@ -1,7 +1,12 @@
+import 'dart:async';
+
 import 'package:flutter_inappwebview/flutter_inappwebview.dart'
     show Cookie, CookieManager, InAppWebViewController, WebUri;
 import 'package:flutter_test/flutter_test.dart';
-import 'package:hacki/screens/item/widgets/hn_login_screen.dart';
+import 'package:go_router/go_router.dart';
+import 'package:hacki/config/paths.dart';
+import 'package:hacki/config/router.dart' show hnLoginRoute;
+import 'package:hacki/screens/hn_login/hn_login_screen.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 import 'package:webview_flutter_platform_interface/webview_flutter_platform_interface.dart';
@@ -116,6 +121,7 @@ void main() {
   late _WebViewPlatform platform;
   late _Cookies cookies;
   late Future<String?> result;
+  late Element dialog;
 
   setUp(() {
     platform = _WebViewPlatform();
@@ -124,12 +130,29 @@ void main() {
   });
 
   Future<void> open(WidgetTester tester) async {
-    await tester.pumpWidget(const MaterialApp(home: Scaffold()));
-    result = HnLoginScreen.open(
-      tester.element(find.byType(Scaffold)),
-      cookieManager: cookies,
+    final GoRouter router = GoRouter(
+      routes: <RouteBase>[
+        GoRoute(
+          path: '/',
+          builder: (_, _) => const Scaffold(),
+          routes: <RouteBase>[hnLoginRoute],
+        ),
+      ],
+    );
+    addTearDown(router.dispose);
+    await tester.pumpWidget(MaterialApp.router(routerConfig: router));
+    unawaited(
+      showDialog<void>(
+        context: tester.element(find.byType(Scaffold)),
+        builder: (_) => const SimpleDialog(title: Text('Log in')),
+      ),
     );
     await tester.pumpAndSettle();
+    dialog = tester.element(find.byType(SimpleDialog));
+    result = HnLoginScreen.open(dialog, cookieManager: cookies);
+    await tester.pumpAndSettle();
+    expect(router.state.uri.path, Paths.hnLogin.landing);
+    expect(find.byType(HnLoginScreen), findsOneWidget);
   }
 
   testWidgets('only returns a fresh HN session after the challenge', (
@@ -161,6 +184,7 @@ void main() {
 
     platform.delegate.finish('https://$_host/news');
     await tester.pumpAndSettle();
+    expect(tester.element(find.byType(SimpleDialog)), same(dialog));
     expect(await result, 'user=alice&session');
     expect(cookies.jar, <Cookie>[other, parent]);
   });
@@ -192,6 +216,21 @@ void main() {
     cookies.jar.add(Cookie(name: 'user', value: 'alice&session'));
     await tester.tap(find.byType(CloseButton));
     await tester.pumpAndSettle();
+    expect(tester.element(find.byType(SimpleDialog)), same(dialog));
+    expect(await result, isNull);
+    expect(cookies.jar, isEmpty);
+  });
+
+  testWidgets('system back clears cookies received during dismissal', (
+    WidgetTester tester,
+  ) async {
+    await open(tester);
+    await tester.binding.handlePopRoute();
+    await tester.pump();
+    // The native web view can finish a request during the closing animation.
+    cookies.jar.add(Cookie(name: 'user', value: 'alice&session'));
+    await tester.pumpAndSettle();
+    expect(tester.element(find.byType(SimpleDialog)), same(dialog));
     expect(await result, isNull);
     expect(cookies.jar, isEmpty);
   });

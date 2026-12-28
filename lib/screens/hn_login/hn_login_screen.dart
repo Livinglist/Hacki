@@ -1,16 +1,26 @@
 import 'package:flutter_inappwebview/flutter_inappwebview.dart'
     show Cookie, CookieManager, WebUri;
+import 'package:go_router/go_router.dart';
 import 'package:hacki/config/constants.dart';
+import 'package:hacki/config/paths.dart';
 import 'package:hacki/extensions/extensions.dart';
 import 'package:hacki/styles/styles.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
-/// Lets Hacker News handle the password and any CAPTCHA in its own login form.
-class HnLoginScreen extends StatefulWidget {
-  const HnLoginScreen._(this._cookies);
+class HnLoginScreenArgs {
+  HnLoginScreenArgs._(this._cookies);
 
   final CookieManager _cookies;
+  Future<void>? _dismissed;
+}
+
+/// Lets Hacker News handle the password and any CAPTCHA in its own login form.
+class HnLoginScreen extends StatefulWidget {
+  const HnLoginScreen(this.args, {super.key});
+
+  final HnLoginScreenArgs args;
+  static const String routeName = 'hn-login';
   static final WebUri _home = WebUri(Constants.hackerNewsHomepageLink);
 
   /// Returns a session for Hacki to verify, or null if login was cancelled.
@@ -18,16 +28,18 @@ class HnLoginScreen extends StatefulWidget {
     BuildContext context, {
     CookieManager? cookieManager,
   }) async {
-    final CookieManager cookies = cookieManager ?? CookieManager.instance();
-    final MaterialPageRoute<String> route = MaterialPageRoute<String>(
-      fullscreenDialog: true,
-      builder: (_) => HnLoginScreen._(cookies),
+    final HnLoginScreenArgs args = HnLoginScreenArgs._(
+      cookieManager ?? CookieManager.instance(),
     );
-    await Navigator.of(context).push<String>(route);
-    // Wait for the platform view to close before cleaning up on cancellation.
-    final String? session = await route.completed;
+    final String? session = await context.push<String>(
+      Paths.hnLogin.landing,
+      extra: args,
+    );
+    // GoRouter returns the result when the page pops. Wait for the web view
+    // to leave the tree before clearing its cookie, including on cancellation.
+    await args._dismissed;
     try {
-      await _clearSession(cookies);
+      await _clearSession(args._cookies);
       return session;
     } on Exception {
       if (context.mounted) {
@@ -72,68 +84,74 @@ class HnLoginScreen extends StatefulWidget {
 }
 
 class _HnLoginScreenState extends State<HnLoginScreen> {
-  WebViewController? _controller;
-  bool _failed = false;
+  WebViewController? webViewController;
+  bool hasFailed = false;
 
   @override
   void initState() {
     super.initState();
-    _start();
+    startLogin();
   }
 
-  bool _isHackerNews(String url) {
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    widget.args._dismissed ??= ModalRoute.of<String>(context)?.completed;
+  }
+
+  bool isHackerNews(String url) {
     final Uri? uri = Uri.tryParse(url);
     return uri?.scheme == 'https' && uri?.authority == HnLoginScreen._home.host;
   }
 
-  Future<void> _start() async {
+  Future<void> startLogin() async {
     try {
-      await HnLoginScreen._clearSession(widget._cookies);
+      await HnLoginScreen._clearSession(widget.args._cookies);
       if (!mounted) return;
       final WebViewController controller = WebViewController();
       await controller.setJavaScriptMode(JavaScriptMode.unrestricted);
       await controller.setNavigationDelegate(
         NavigationDelegate(
           onNavigationRequest: (NavigationRequest request) =>
-              !request.isMainFrame || _isHackerNews(request.url)
+              !request.isMainFrame || isHackerNews(request.url)
               ? NavigationDecision.navigate
               : NavigationDecision.prevent,
           onPageStarted: (String url) {
             // Android skips navigation requests for form submissions.
-            if (!_isHackerNews(url)) _fail();
+            if (!isHackerNews(url)) failLogin();
           },
-          onPageFinished: _onPageFinished,
+          onPageFinished: onPageFinished,
           onWebResourceError: (WebResourceError error) {
-            if (error.isForMainFrame ?? false) _fail();
+            if (error.isForMainFrame ?? false) failLogin();
           },
         ),
       );
       if (!mounted) return;
       await controller.loadRequest(HnLoginScreen._home.resolve('login'));
-      if (mounted) setState(() => _controller = controller);
+      if (mounted) setState(() => webViewController = controller);
     } on Exception {
-      _fail();
+      failLogin();
     }
   }
 
-  void _fail() {
-    if (mounted) setState(() => _failed = true);
+  void failLogin() {
+    if (mounted) setState(() => hasFailed = true);
   }
 
-  Future<void> _onPageFinished(String url) async {
-    if (!_isHackerNews(url) || !mounted || _failed) return;
+  Future<void> onPageFinished(String url) async {
+    if (!isHackerNews(url) || !mounted || hasFailed) return;
     try {
       // The login form and CAPTCHA also fire this callback. Wait for the
       // native cookie store so HttpOnly sessions work without page scripts.
-      final Cookie? cookie = await HnLoginScreen._session(widget._cookies);
+      final Cookie? cookie = await HnLoginScreen._session(widget.args._cookies);
       final Object? value = cookie?.value;
       if (value is! String || value.isEmpty) return;
-      if (!mounted || _failed || ModalRoute.isCurrentOf(context) != true) {
+      if (!mounted || hasFailed || ModalRoute.isCurrentOf(context) != true) {
         return;
       }
-      Navigator.of(context).pop('user=$value');
+      context.pop('user=$value');
     } on Exception {
-      _fail();
+      failLogin();
     }
   }
 
@@ -147,11 +165,11 @@ class _HnLoginScreenState extends State<HnLoginScreen> {
         ),
       ),
       body: SafeArea(
-        child: _failed
+        child: hasFailed
             ? Center(child: Text('Something went wrong...'.i18n))
-            : _controller == null
+            : webViewController == null
             ? const Center(child: CircularProgressIndicator())
-            : WebViewWidget(controller: _controller!),
+            : WebViewWidget(controller: webViewController!),
       ),
     );
   }

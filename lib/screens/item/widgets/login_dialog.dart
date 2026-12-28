@@ -4,7 +4,7 @@ import 'package:hacki/blocs/blocs.dart';
 import 'package:hacki/config/constants.dart';
 import 'package:hacki/extensions/extensions.dart';
 import 'package:hacki/models/status.dart';
-import 'package:hacki/screens/item/widgets/hn_login_screen.dart';
+import 'package:hacki/screens/screens.dart';
 import 'package:hacki/screens/widgets/widgets.dart';
 import 'package:hacki/styles/styles.dart';
 import 'package:hacki/utils/utils.dart';
@@ -30,7 +30,7 @@ class _LoginDialogState extends State<LoginDialog> with ItemActionMixin {
     super.dispose();
   }
 
-  Future<void> _webLogin() async {
+  Future<void> webLogin() async {
     FocusScope.of(context).unfocus();
     final String? session = await HnLoginScreen.open(context);
     if (session == null || !mounted) return;
@@ -55,7 +55,7 @@ class _LoginDialogState extends State<LoginDialog> with ItemActionMixin {
       builder: (BuildContext context, AuthState state) {
         final String? account = widget.reauthenticate;
         final Widget webButton = TextButton(
-          onPressed: account != null || state.agreedToEULA ? _webLogin : null,
+          onPressed: account != null || state.agreedToEULA ? webLogin : null,
           child: Text('Log in on Hacker News'.i18n),
         );
         if (account != null && !state.status.isLoading) {

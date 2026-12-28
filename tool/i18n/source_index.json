@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "revision": "917c2c4610b5c46869c0a4e03a926c65bd85a865",
+  "revision": "383942402f1dcb45efc888167e0a8ff8045d6f7a",
   "files": {
     "lib/config/constants.dart": [
       "Added to Pins.",
@@ -346,6 +346,9 @@
       "Newest first",
       "Oldest first"
     ],
+    "lib/screens/hn_login/hn_login_screen.dart": [
+      "Something went wrong..."
+    ],
     "lib/screens/home/home_screen.dart": [
       "{count, plural, one{{count} Pin} other{{count} Pins}}"
     ],
@@ -380,9 +383,6 @@
       "Back to previous position",
       "Forward to next position",
       "No more root level comment below."
-    ],
-    "lib/screens/item/widgets/hn_login_screen.dart": [
-      "Something went wrong..."
     ],
     "lib/screens/item/widgets/in_thread_search_icon_button.dart": [
       "Nothing found...",
