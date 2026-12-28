@@ -200,13 +200,18 @@ class PreferenceRepository with Loggable {
 
   /// Saves the session and, for native logins, the password used to renew it.
   ///
-  /// A web login replaces any previously saved password, even for the same
-  /// account. Secure storage deletes a key when its value is null.
+  /// Web reauthentication for the same [username] updates only the cookie.
+  /// When switching accounts, writing a null [password] to secure storage
+  /// deletes the previous account's password.
   Future<void> setAuth({
     required String username,
     required String cookie,
     String? password,
   }) async {
+    if (password == null && await this.username == username) {
+      return setSessionCookie(username: username, cookie: cookie);
+    }
+
     // Publish the username last so an interrupted account switch cannot pair
     // one user's password with another user's name.
     await _secureStorage.delete(key: _usernameKey);

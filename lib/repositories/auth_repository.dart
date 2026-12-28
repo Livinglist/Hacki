@@ -85,7 +85,8 @@ class AuthRepository extends PostableRepository with Loggable {
   ///
   /// The signed-in header on the Hacker News front page identifies the user.
   /// Set [expectedUser] to keep the same account during reauthentication.
-  /// A successful web login clears any password saved by a native login.
+  /// Web reauthentication preserves a native password saved for that account
+  /// so a later session can still be renewed automatically.
   Future<String?> loginWithCookie(String cookie, {String? expectedUser}) async {
     if (!_userCookie.hasMatch(cookie)) return null;
     final int generation = _generation;
@@ -235,7 +236,7 @@ class AuthRepository extends PostableRepository with Loggable {
       return null;
     }
     // Renew only the cookie. The native password stays in secure storage
-    // until the user signs in again or logs out.
+    // across web reauthentication until the user logs out or switches accounts.
     try {
       await _preferenceRepository.setSessionCookie(
         username: account,
@@ -250,8 +251,8 @@ class AuthRepository extends PostableRepository with Loggable {
 
   /// Tries to renew a rejected [cookie] for the same account.
   ///
-  /// An expired native session can be restored with the saved password.
-  /// Web logins and challenges require the interactive form.
+  /// A saved password can restore an expired session. Accounts without a
+  /// saved password and CAPTCHA challenges require the interactive form.
   Future<String?> renewSession(String cookie) async {
     final String? account = _sessionUsername;
     if (cookie != _sessionCookie || account == null) return null;

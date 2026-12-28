@@ -127,10 +127,15 @@ void main() {
         password: any(named: 'password'),
       ),
     ).thenAnswer((Invocation invocation) async {
-      username = invocation.namedArguments[#username] as String;
-      password = invocation.namedArguments[#password] as String?;
+      final String account = invocation.namedArguments[#username] as String;
+      final String? suppliedPassword =
+          invocation.namedArguments[#password] as String?;
+      if (account != username || suppliedPassword != null) {
+        password = suppliedPassword;
+      }
+      username = account;
       saved = (
-        username: username!,
+        username: account,
         cookie: invocation.namedArguments[#cookie] as String,
       );
     });
@@ -396,11 +401,36 @@ void main() {
       expect(await repository.savedSessionCookie(), 'user=alice&renewed');
     });
 
-    test('web login clears the password even for the same account', () async {
-      expect(await repository.loginWithCookie('user=alice&web'), 'alice');
-      expect(await prefs.password, isNull);
-      expect(await restart().sessionCookie(), 'user=alice&web');
+    test('web reauthentication preserves native session recovery', () async {
+      await prefs.removeSessionCookie();
+      expect(
+        await restart().loginWithCookie(
+          'user=alice&web',
+          expectedUser: 'alice',
+        ),
+        'alice',
+      );
+      expect(await prefs.password, 'pw');
+      final AuthRepository next = restart();
+      expect(await next.sessionCookie(), 'user=alice&web');
       expect(adapter.requests, hasLength(2));
+
+      adapter.cookies = <String>['user=alice&renewed; HttpOnly'];
+      expect(await next.renewSession('user=alice&web'), 'user=alice&renewed');
+      expect(adapter.requests.last.uri.path, '/login');
+      expect(adapter.requests.last.body['pw'], 'pw');
+    });
+
+    test('a mismatched web login leaves saved credentials intact', () async {
+      adapter.news =
+          '<span class="pagetop"><a href="user?id=bob">bob</a></span>';
+      expect(
+        await repository.loginWithCookie('user=bob&web', expectedUser: 'alice'),
+        isNull,
+      );
+      expect(await prefs.username, 'alice');
+      expect(await prefs.password, 'pw');
+      expect(await restart().sessionCookie(), 'user=alice&0123abcd');
     });
 
     test('logout clears the username, password and cookie', () async {
