@@ -165,6 +165,7 @@ class _HnLoginScreenState extends State<HnLoginScreen> {
         ),
       ),
       body: SafeArea(
+        bottom: false,
         child: hasFailed
             ? Center(child: Text('Something went wrong...'.i18n))
             : webViewController == null

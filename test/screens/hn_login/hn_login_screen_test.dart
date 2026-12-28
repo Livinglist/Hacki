@@ -155,6 +155,23 @@ void main() {
     expect(find.byType(HnLoginScreen), findsOneWidget);
   }
 
+  testWidgets('the web view reaches the bottom and keeps the side insets', (
+    WidgetTester tester,
+  ) async {
+    tester.view
+      ..devicePixelRatio = 1
+      ..padding = const FakeViewPadding(left: 12, right: 12, bottom: 34);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    addTearDown(tester.view.resetPadding);
+    await open(tester);
+
+    final Rect screen = tester.getRect(find.byType(Scaffold));
+    final Rect webView = tester.getRect(find.byType(WebViewWidget));
+    expect(webView.bottom, screen.bottom);
+    expect(webView.left, screen.left + 12);
+    expect(webView.right, screen.right - 12);
+  });
+
   testWidgets('only returns a fresh HN session after the challenge', (
     WidgetTester tester,
   ) async {
