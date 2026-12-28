@@ -56,8 +56,10 @@ class AuthRepository extends PostableRepository with Loggable {
 
   Future<String?> get username async => _preferenceRepository.username;
 
-  /// Saves the session issued by Hacker News on a successful password login.
+  /// Saves the session and [password] after a successful native login.
   ///
+  /// Only [sessionCookie] uses the saved password to restore a missing or
+  /// expired session for an authenticated action.
   /// A CAPTCHA or a redirect without a user cookie leaves the login incomplete.
   /// Use the web form and [loginWithCookie] to complete a challenge.
   Future<bool> login({
@@ -71,7 +73,7 @@ class AuthRepository extends PostableRepository with Loggable {
         password: password,
       );
       if (cookie == null || generation != _generation) return false;
-      return await _saveLogin(username, cookie);
+      return await _saveLogin(username, cookie, password: password);
     } on DioException catch (e) {
       // The full error can include the request body with the user's password.
       logError('failed to log in: ${e.runtimeType}');
@@ -83,6 +85,7 @@ class AuthRepository extends PostableRepository with Loggable {
   ///
   /// The signed-in header on the Hacker News front page identifies the user.
   /// Set [expectedUser] to keep the same account during reauthentication.
+  /// A successful web login clears any password saved by a native login.
   Future<String?> loginWithCookie(String cookie, {String? expectedUser}) async {
     if (!_userCookie.hasMatch(cookie)) return null;
     final int generation = _generation;
@@ -115,11 +118,19 @@ class AuthRepository extends PostableRepository with Loggable {
     }
   }
 
-  Future<bool> _saveLogin(String account, String cookie) async {
+  Future<bool> _saveLogin(
+    String account,
+    String cookie, {
+    String? password,
+  }) async {
     _forgetSession();
     final int generation = _generation;
     try {
-      await _preferenceRepository.setAuth(username: account, cookie: cookie);
+      await _preferenceRepository.setAuth(
+        username: account,
+        cookie: cookie,
+        password: password,
+      );
       if (generation != _generation) return false;
       _sessionUsername = account;
       _sessionCookie = cookie;
@@ -174,8 +185,9 @@ class AuthRepository extends PostableRepository with Loggable {
   /// null if no one is logged in or Hacker News did not grant a session.
   ///
   /// Reuses [savedSessionCookie] across launches. If the session is missing
-  /// or was rejected and cleared by [invalidateSession], older installations
-  /// can use a saved password to restore it. Concurrent actions share one
+  /// or was rejected and cleared by [invalidateSession], a native login can
+  /// restore it with the saved password. This also covers upgrades from
+  /// versions that saved only the password. Concurrent actions share one
   /// login attempt, and retries are limited by [_sessionRetryDelay].
   ///
   /// Listen to [loginRequired] to offer the web form when the user needs
@@ -194,17 +206,17 @@ class AuthRepository extends PostableRepository with Loggable {
   }
 
   Future<String?> _restoreSession(String account, int generation) async {
-    final String? password = await _preferenceRepository.password;
-    if (_generation != generation) return null;
     final DateTime? last = _sessionRequestedAt;
-    if (password == null) {
-      _loginRequired.add(account);
-      return null;
-    }
     // During the cooldown, offer the web form again only if Hacker News
-    // answered without a session. A network failure alone needs no prompt.
+    // refused the login or its cookie. A network failure needs no prompt.
     if (last != null && DateTime.now().difference(last) < _sessionRetryDelay) {
       if (_needsWebLogin) _loginRequired.add(account);
+      return null;
+    }
+    final String? password = await _preferenceRepository.password;
+    if (_generation != generation) return null;
+    if (password == null) {
+      _loginRequired.add(account);
       return null;
     }
     _sessionRequestedAt = DateTime.now();
@@ -222,8 +234,8 @@ class AuthRepository extends PostableRepository with Loggable {
       _loginRequired.add(account);
       return null;
     }
-    // Restoring a legacy account keeps its saved password until the user
-    // explicitly signs in again or logs out.
+    // Renew only the cookie. The native password stays in secure storage
+    // until the user signs in again or logs out.
     try {
       await _preferenceRepository.setSessionCookie(
         username: account,
@@ -236,6 +248,19 @@ class AuthRepository extends PostableRepository with Loggable {
     return _sessionCookie = cookie;
   }
 
+  /// Tries to renew a rejected [cookie] for the same account.
+  ///
+  /// An expired native session can be restored with the saved password.
+  /// Web logins and challenges require the interactive form.
+  Future<String?> renewSession(String cookie) async {
+    final String? account = _sessionUsername;
+    if (cookie != _sessionCookie || account == null) return null;
+    await invalidateSession(cookie, prompt: false);
+    if (account != _sessionUsername) return null;
+    final String? renewed = await sessionCookie();
+    return account == _sessionUsername ? renewed : null;
+  }
+
   /// Discards a [cookie] rejected by Hacker News only if it still belongs to
   /// the current session.
   ///
@@ -246,6 +271,7 @@ class AuthRepository extends PostableRepository with Loggable {
     if (_sessionCookie != cookie) return;
     final String? account = _sessionUsername;
     _sessionCookie = null;
+    _needsWebLogin = true;
     _generation++;
     _pendingSession = null;
     try {
@@ -325,25 +351,18 @@ class AuthRepository extends PostableRepository with Loggable {
     String? how,
   }) async {
     try {
-      final String? cookie = await sessionCookie();
-      if (cookie == null) return false;
-
-      final Options options = sessionOptions(cookie);
       final Uri item = Uri.https(authority, 'item', <String, String>{
         'id': id.toString(),
       });
+      final ({Document page, String cookie})? result = await readActionPage(
+        item,
+        this,
+      );
+      if (result == null || result.cookie != _sessionCookie) return false;
+      final String cookie = result.cookie;
+      final Options options = sessionOptions(cookie);
 
-      Future<({String auth, bool undo})?> readAction() async {
-        final Response<String> response = await dio.getUri<String>(
-          item,
-          options: options,
-        );
-        final Document page = parse(response.data ?? '');
-        if (requiresLogin(response, page)) {
-          await invalidateSession(cookie);
-          return null;
-        }
-
+      ({String auth, bool undo})? readAction(Document page) {
         // The same page can contain action links for replies, each with
         // its own item ID and authorization token.
         for (final Element link in page.querySelectorAll(
@@ -362,8 +381,8 @@ class AuthRepository extends PostableRepository with Loggable {
         return null;
       }
 
-      final ({String auth, bool undo})? current = await readAction();
-      if (current == null || cookie != _sessionCookie) return false;
+      final ({String auth, bool undo})? current = readAction(result.page);
+      if (current == null) return false;
       // Hacker News offers the inverse action once a flag or favorite is
       // set. If the link already offers undo, a repeated add is a no-op.
       if (undo != null && current.undo != undo) return true;
@@ -379,12 +398,17 @@ class AuthRepository extends PostableRepository with Loggable {
         action,
         options: options,
       );
-      if (requiresLogin(response, parse(response.data ?? ''))) {
-        await invalidateSession(cookie);
-        return false;
-      }
+      if (await rejectedAction(response, cookie, this)) return false;
       // A redirect alone doesn't prove that Hacker News changed the flag.
-      if (path == 'flag') return (await readAction())?.undo == !current.undo;
+      if (path == 'flag') {
+        final ({Document page, String cookie})? updated = await readActionPage(
+          item,
+          this,
+        );
+        return updated != null &&
+            updated.cookie == cookie &&
+            readAction(updated.page)?.undo == !current.undo;
+      }
       final String? location = response.headers.value(
         HttpHeaders.locationHeader,
       );

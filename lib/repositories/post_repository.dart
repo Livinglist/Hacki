@@ -7,7 +7,6 @@ import 'package:hacki/models/post_data.dart';
 import 'package:hacki/repositories/auth_repository.dart';
 import 'package:hacki/repositories/postable_repository.dart';
 import 'package:html/dom.dart' show Document, Element;
-import 'package:html/parser.dart';
 
 /// [PostRepository] uses the session from [AuthRepository] to post content
 /// to Hacker News.
@@ -89,28 +88,20 @@ class PostRepository extends PostableRepository with Loggable {
     int? id,
   }) async {
     try {
-      final String? cookie = await _authRepository.sessionCookie();
-      if (cookie == null) return false;
-
-      final Options options = sessionOptions(cookie);
       final Uri page = Uri.https(
         authority,
         path,
         id == null ? null : <String, String>{'id': '$id'},
       );
-      final Response<String> response = await dio.getUri<String>(
+      final ({Document page, String cookie})? response = await readActionPage(
         page,
-        options: options,
+        _authRepository,
       );
-      final Document document = parse(response.data ?? '');
-      if (requiresLogin(response, document)) {
-        await _authRepository.invalidateSession(cookie);
-        return false;
-      }
-      if (response.statusCode != HttpStatus.ok) return false;
+      if (response == null) return false;
+      final String cookie = response.cookie;
 
       // Only send the expected fields to the fixed Hacker News endpoint.
-      final Element? form = document.querySelector(
+      final Element? form = response.page.querySelector(
         'form[action="$action"], form[action="/$action"]',
       );
       if (form == null) return false;
@@ -124,17 +115,12 @@ class PostRepository extends PostableRepository with Loggable {
       final Uri target = Uri.https(authority, action);
       final Response<String> result = await dio.postUri<String>(
         target,
-        options: options.copyWith(
-          contentType: Headers.formUrlEncodedContentType,
-        ),
+        options: sessionOptions(
+          cookie,
+        ).copyWith(contentType: Headers.formUrlEncodedContentType),
         data: fields,
       );
-      if (requiresLogin(result, parse(result.data ?? ''))) {
-        // Leave retries to the user. Replaying a POST after signing in
-        // could duplicate a reply or reuse a token from the old session.
-        await _authRepository.invalidateSession(cookie);
-        return false;
-      }
+      if (await rejectedAction(result, cookie, _authRepository)) return false;
 
       final String? location = result.headers.value(HttpHeaders.locationHeader);
       if (result.statusCode != HttpStatus.found || location == null) {

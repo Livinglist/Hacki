@@ -124,10 +124,11 @@ void main() {
       () => preferenceRepository.setAuth(
         username: any(named: 'username'),
         cookie: any(named: 'cookie'),
+        password: any(named: 'password'),
       ),
     ).thenAnswer((Invocation invocation) async {
       username = invocation.namedArguments[#username] as String;
-      password = null;
+      password = invocation.namedArguments[#password] as String?;
       saved = (
         username: username!,
         cookie: invocation.namedArguments[#cookie] as String,
@@ -160,7 +161,7 @@ void main() {
       });
     });
 
-    test('sends the password once for all the threads opened', () async {
+    test('sends the password once for concurrent actions', () async {
       final List<String?> sessions = await Future.wait(<Future<String?>>[
         repository.sessionCookie(),
         repository.sessionCookie(),
@@ -298,11 +299,118 @@ void main() {
           isTrue,
         );
         expect(saved, (username: 'bob', cookie: 'user=bob&fresh'));
+        expect(password, 'correct horse');
+        clearInteractions(preferenceRepository);
         expect(await repository.savedSessionCookie(), 'user=bob&fresh');
         expect(await relaunch().sessionCookie(), 'user=bob&fresh');
+        verifyNever(() => preferenceRepository.password);
         expect(adapter.requests, hasLength(2));
       },
     );
+  });
+
+  group('native login', () {
+    late PreferenceRepository prefs;
+
+    AuthRepository restart() =>
+        AuthRepository(dio: dio, preferenceRepository: PreferenceRepository());
+
+    setUp(() async {
+      SharedPreferences.setMockInitialValues(<String, Object>{});
+      FlutterSecureStorage.setMockInitialValues(<String, String>{});
+      repository = restart();
+      expect(await repository.login(username: 'alice', password: 'pw'), isTrue);
+      prefs = PreferenceRepository();
+    });
+
+    test('saves the password and reuses the cookie after restart', () async {
+      expect(await prefs.username, 'alice');
+      expect(await prefs.password, 'pw');
+      expect(
+        await prefs.sessionCookie(username: 'alice'),
+        'user=alice&0123abcd',
+      );
+      expect(await restart().sessionCookie(), 'user=alice&0123abcd');
+      expect(adapter.requests.single.uri.path, '/login');
+    });
+
+    test('restores a missing cookie with the saved password', () async {
+      await prefs.removeSessionCookie();
+      adapter.cookies = <String>['user=alice&new; HttpOnly'];
+      final AuthRepository next = restart();
+      expect(await next.savedSessionCookie(), isNull);
+      expect(await next.sessionCookie(), 'user=alice&new');
+      expect(adapter.requests, hasLength(2));
+      expect(adapter.requests.last.body['pw'], 'pw');
+      expect(await prefs.sessionCookie(username: 'alice'), 'user=alice&new');
+    });
+
+    test('renews an expired cookie before sending the vote once', () async {
+      adapter.cookies = <String>['user=alice&renewed; HttpOnly'];
+      adapter.itemPages.addAll(<String>[
+        '<span class="pagetop"><a href="login">login</a></span>',
+        '<a href="vote?id=42&amp;how=up&amp;auth=fresh">up</a>',
+      ]);
+      adapter.requests.clear();
+      expect(await restart().upvote(id: 42, upvote: true), isTrue);
+      expect(
+        adapter.requests.map((_Request request) => request.uri.path),
+        <String>['/item', '/login', '/item', '/vote'],
+      );
+      expect(adapter.requests[1].body['pw'], 'pw');
+      expect(adapter.requests.last.uri.queryParameters['auth'], 'fresh');
+      expect(
+        adapter.requests.last.options.headers[HttpHeaders.cookieHeader],
+        'user=alice&renewed',
+      );
+      expect(await prefs.password, 'pw');
+      expect(await restart().sessionCookie(), 'user=alice&renewed');
+    });
+
+    test('a rejected renewal offers web login without a retry loop', () async {
+      adapter.itemPages.add('<input type="password" name="pw">');
+      adapter.statusCode = HttpStatus.ok;
+      final Future<String> prompt = repository.loginRequired.first;
+      expect(await repository.upvote(id: 42, upvote: true), isFalse);
+      expect(await prompt, 'alice');
+      expect(await repository.savedSessionCookie(), isNull);
+      expect(await repository.sessionCookie(), isNull);
+      expect(
+        adapter.requests.map((_Request request) => request.uri.path),
+        <String>['/login', '/item', '/login'],
+      );
+    });
+
+    test('never replays a vote rejected after submission', () async {
+      adapter.itemPages.add(
+        '<a href="vote?id=42&amp;how=up&amp;auth=x">up</a>',
+      );
+      adapter
+        ..location = '/login?goto=item'
+        ..cookies = <String>['user=alice&renewed; HttpOnly'];
+      expect(await repository.upvote(id: 42, upvote: true), isFalse);
+      expect(
+        adapter.requests.map((_Request request) => request.uri.path),
+        <String>['/login', '/item', '/vote', '/login'],
+      );
+      expect(await repository.savedSessionCookie(), 'user=alice&renewed');
+    });
+
+    test('web login clears the password even for the same account', () async {
+      expect(await repository.loginWithCookie('user=alice&web'), 'alice');
+      expect(await prefs.password, isNull);
+      expect(await restart().sessionCookie(), 'user=alice&web');
+      expect(adapter.requests, hasLength(2));
+    });
+
+    test('logout clears the username, password and cookie', () async {
+      await repository.logout();
+      expect(await prefs.username, isNull);
+      expect(await prefs.password, isNull);
+      expect(await prefs.sessionCookie(username: 'alice'), isNull);
+      expect(await restart().sessionCookie(), isNull);
+      expect(adapter.requests, hasLength(1));
+    });
   });
 
   group('interactive login', () {
@@ -351,6 +459,7 @@ void main() {
       expect(saved, isNull);
       expect(await prompt, 'alice');
       expect(adapter.requests.single.uri.path, '/item');
+      verifyNever(() => preferenceRepository.password);
     });
 
     test(
@@ -523,12 +632,14 @@ void main() {
       expect(adapter.requests.single.uri.path, '/item');
     });
 
-    test('invalidates a session that Hacker News rejected', () async {
+    test('a rejected web session requires an interactive login', () async {
+      password = null;
       adapter.itemPages.add(
         '<span class="pagetop"><a href="login?goto=news">login</a></span>',
       );
-
+      final Future<String> prompt = repository.loginRequired.first;
       expect(await repository.flag(id: 42), isFalse);
+      expect(await prompt, 'alice');
       expect(saved, isNull);
       expect(adapter.requests.single.uri.path, '/item');
     });

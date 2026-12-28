@@ -198,18 +198,34 @@ class PreferenceRepository with Loggable {
     });
   }
 
+  /// Saves the session and, for native logins, the password used to renew it.
+  ///
+  /// A web login replaces any previously saved password, even for the same
+  /// account. Secure storage deletes a key when its value is null.
   Future<void> setAuth({
     required String username,
     required String cookie,
+    String? password,
   }) async {
-    // Only older installations need a password to obtain their first session.
-    await _secureStorage.delete(key: _passwordKey);
-    await setSessionCookie(username: username, cookie: cookie);
-    await _secureStorage.write(
-      key: _usernameKey,
-      value: username,
-      aOptions: AndroidOptions.defaultOptions,
-    );
+    // Publish the username last so an interrupted account switch cannot pair
+    // one user's password with another user's name.
+    await _secureStorage.delete(key: _usernameKey);
+    try {
+      await setSessionCookie(username: username, cookie: cookie);
+      await _secureStorage.write(
+        key: _passwordKey,
+        value: password,
+        aOptions: AndroidOptions.defaultOptions,
+      );
+      await _secureStorage.write(
+        key: _usernameKey,
+        value: username,
+        aOptions: AndroidOptions.defaultOptions,
+      );
+    } on Exception {
+      await removeAuth();
+      rethrow;
+    }
   }
 
   Future<void> removeAuth() async {
@@ -221,8 +237,8 @@ class PreferenceRepository with Loggable {
   /// The Hacker News session saved for [username], if any.
   ///
   /// Secure storage keeps the cookie across launches so Hacki can reuse it
-  /// without saving the password on new logins. A cookie saved for another
-  /// account is ignored.
+  /// without reading the password. A cookie saved for another account is
+  /// ignored.
   Future<String?> sessionCookie({required String username}) async {
     final String? saved = await _secureStorage.read(key: _sessionKey);
     if (saved == null) return null;

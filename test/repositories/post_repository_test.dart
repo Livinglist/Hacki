@@ -11,6 +11,7 @@ import '../mocks/mocks.dart';
 
 void main() {
   const String cookie = 'user=alice&session';
+  const String renewedCookie = 'user=alice&renewed';
   const String commentForm = '''
     <form action="comment" method="post">
       <input type="hidden" name="parent" value="42">
@@ -30,7 +31,8 @@ void main() {
     auth = MockAuthRepository();
     when(auth.sessionCookie).thenAnswer((_) async => cookie);
     when(auth.savedSessionCookie).thenAnswer((_) async => cookie);
-    when(() => auth.invalidateSession(cookie)).thenAnswer((_) async {});
+    when(() => auth.renewSession(cookie)).thenAnswer((_) async => null);
+    when(() => auth.invalidateSession(any())).thenAnswer((_) async {});
     form = commentForm;
     redirect = '/item?id=42#43';
     requests = <RequestOptions>[];
@@ -132,26 +134,87 @@ void main() {
     expect(requests.single.method, 'GET');
   });
 
-  test('discards a rejected session even if a reply form exists', () async {
+  test('reloads the reply form with a renewed session and token', () async {
     form = '<span class="pagetop"><a href="login">login</a></span>$form';
+    when(() => auth.renewSession(cookie)).thenAnswer((_) async {
+      form = commentForm.replaceFirst('token', 'fresh');
+      return renewedCookie;
+    });
+    when(auth.savedSessionCookie).thenAnswer((_) async => renewedCookie);
+
+    expect(await repository.comment(parentId: 42, text: 'Draft'), isTrue);
+    expect(requests.map((RequestOptions r) => r.method), <String>[
+      'GET',
+      'GET',
+      'POST',
+    ]);
+    expect(requests[1].uri, requests.first.uri);
+    expect(
+      requests.map((RequestOptions r) => r.headers[HttpHeaders.cookieHeader]),
+      <String>[cookie, renewedCookie, renewedCookie],
+    );
+    expect(requests.last.data, containsPair('hmac', 'fresh'));
+    verify(() => auth.renewSession(cookie)).called(1);
+    verifyNever(() => auth.invalidateSession(any()));
+  });
+
+  test('stops after the renewed session also fails to load the form', () async {
+    form = '<form><input type="password" name="pw"></form>';
+    when(
+      () => auth.renewSession(cookie),
+    ).thenAnswer((_) async => renewedCookie);
+
     expect(await repository.comment(parentId: 42, text: 'Draft'), isFalse);
-    expect(requests, hasLength(1));
+    expect(requests.map((RequestOptions r) => r.method), <String>[
+      'GET',
+      'GET',
+    ]);
+    verify(() => auth.renewSession(cookie)).called(1);
+    verify(() => auth.invalidateSession(renewedCookie)).called(1);
+  });
+
+  test('a CAPTCHA on the login form skips renewal', () async {
+    form =
+        '<form><input name="pw" type="password"><input name="captcha"></form>';
+    expect(await repository.comment(parentId: 42, text: 'Draft'), isFalse);
+    expect(requests.single.method, 'GET');
     verify(() => auth.invalidateSession(cookie)).called(1);
+    verifyNever(() => auth.renewSession(any()));
   });
 
   test('does not post to a login form or an unrelated item', () async {
     form = '<form><input type="password" name="pw"></form>';
     expect(await repository.edit(id: 42, text: 'Draft'), isFalse);
-    verify(() => auth.invalidateSession(cookie)).called(1);
+    verify(() => auth.renewSession(cookie)).called(1);
+    expect(requests.single.method, 'GET');
     form = commentForm;
     expect(await repository.comment(parentId: 1, text: 'Draft'), isFalse);
     expect(requests.map((RequestOptions r) => r.method), everyElement('GET'));
   });
 
-  test('a redirect to login during posting expires the session', () async {
+  test('renews after a login redirect without resending the reply', () async {
     redirect = 'login?goto=item%3Fid%3D42';
+    when(
+      () => auth.renewSession(cookie),
+    ).thenAnswer((_) async => renewedCookie);
     expect(await repository.comment(parentId: 42, text: 'Draft'), isFalse);
+    expect(requests.map((RequestOptions r) => r.method), <String>[
+      'GET',
+      'POST',
+    ]);
+    verify(() => auth.renewSession(cookie)).called(1);
+    verifyNever(() => auth.invalidateSession(any()));
+  });
+
+  test('a CAPTCHA after posting skips renewal and replay', () async {
+    redirect = '/captcha?goto=item%3Fid%3D42';
+    expect(await repository.comment(parentId: 42, text: 'Draft'), isFalse);
+    expect(requests.map((RequestOptions r) => r.method), <String>[
+      'GET',
+      'POST',
+    ]);
     verify(() => auth.invalidateSession(cookie)).called(1);
+    verifyNever(() => auth.renewSession(any()));
   });
 
   test('does not mistake errors or external redirects for a reply', () async {
@@ -160,5 +223,6 @@ void main() {
     redirect = 'https://example.com/item?id=42';
     expect(await repository.comment(parentId: 42, text: 'Draft'), isFalse);
     verifyNever(() => auth.invalidateSession(cookie));
+    verifyNever(() => auth.renewSession(any()));
   });
 }
