@@ -388,7 +388,7 @@
   "Log In": "लॉग इन करें",
   "Log Out": "लॉग आउट करें",
   "Log in": "लॉग इन करें",
-  "Log in again as {username}, then retry your action.": "{username} के रूप में फिर से लॉग इन करें और दोबारा कोशिश करें।",
+  "Log in again as {username}, then retry your action. {face}": "{username} के रूप में फिर से लॉग इन करें और दोबारा कोशिश करें। {face}",
   "Log in for more": "अधिक सुविधाओं के लिए लॉग इन करें",
   "Log in on Hacker News": "Hacker News पर लॉग इन करें",
   "Log in with your Hacker News account to view your past stories and comments and receive in-app notifications when someone replies to them.": "अपने पिछले लेख और टिप्पणियाँ देखने और उनके जवाब आने पर ऐप में सूचना पाने के लिए अपने Hacker News खाते से लॉग इन करें।",

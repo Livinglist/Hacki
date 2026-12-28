@@ -388,7 +388,7 @@
   "Log In": "登入",
   "Log Out": "登出",
   "Log in": "登入",
-  "Log in again as {username}, then retry your action.": "請重新登入 {username} 帳號，然後再試一次。",
+  "Log in again as {username}, then retry your action. {face}": "請重新登入 {username} 帳號，然後再試一次。 {face}",
   "Log in for more": "登入以獲得更多功能",
   "Log in on Hacker News": "在 Hacker News 上登入",
   "Log in with your Hacker News account to view your past stories and comments and receive in-app notifications when someone replies to them.": "使用 Hacker News 帳號登入，即可檢視過去發表的文章和留言，並在有人回覆時接收App 內通知。",

@@ -388,7 +388,7 @@
   "Log In": "Log In",
   "Log Out": "Log Out",
   "Log in": "Log in",
-  "Log in again as {username}, then retry your action.": "Log in again as {username}, then retry your action.",
+  "Log in again as {username}, then retry your action. {face}": "Log in again as {username}, then retry your action. {face}",
   "Log in for more": "Log in for more",
   "Log in on Hacker News": "Log in on Hacker News",
   "Log in with your Hacker News account to view your past stories and comments and receive in-app notifications when someone replies to them.": "Log in with your Hacker News account to view your past stories and comments and receive in-app notifications when someone replies to them.",

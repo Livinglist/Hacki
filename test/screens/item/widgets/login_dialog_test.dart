@@ -127,6 +127,12 @@ void main() {
       state: const AuthState.init().copyWith(isLoggedIn: true),
       reauthenticate: 'alice',
     );
+    expect(
+      find.text(
+        'Log in again as alice, then retry your action. ${Constants.sadFace}',
+      ),
+      findsOneWidget,
+    );
     expect(find.byType(TextField), findsNothing);
     expect(nativeLogin, findsNothing);
     expect(separator, findsNothing);

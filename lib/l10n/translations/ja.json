@@ -388,7 +388,7 @@
   "Log In": "ログイン",
   "Log Out": "ログアウト",
   "Log in": "ログイン",
-  "Log in again as {username}, then retry your action.": "{username} として再度ログインしてから、もう一度お試しください。",
+  "Log in again as {username}, then retry your action. {face}": "{username} として再度ログインしてから、もう一度お試しください。 {face}",
   "Log in for more": "ログインでもっと便利に",
   "Log in on Hacker News": "Hacker News でログイン",
   "Log in with your Hacker News account to view your past stories and comments and receive in-app notifications when someone replies to them.": "Hacker News アカウントでログインすると、過去の記事やコメントを確認でき、返信があるとアプリ内で通知されます。",

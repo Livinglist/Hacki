@@ -94,9 +94,11 @@ class _LoginDialogState extends State<LoginDialog> with ItemActionMixin {
           return AlertDialog(
             title: state.status.hasError ? Text(Constants.errorMessage) : null,
             content: Text(
-              'Log in again as {username}, then retry your action.'.i18nWith(
-                <String, Object>{'username': account},
-              ),
+              'Log in again as {username}, then retry your action. {face}'
+                  .i18nWith(<String, Object>{
+                    'username': account,
+                    'face': Constants.sadFace,
+                  }),
             ),
             actions: <Widget>[
               TextButton(

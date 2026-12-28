@@ -388,7 +388,7 @@
   "Log In": "Iniciar sesión",
   "Log Out": "Cerrar sesión",
   "Log in": "Iniciar sesión",
-  "Log in again as {username}, then retry your action.": "Vuelve a iniciar sesión como {username} e inténtalo de nuevo.",
+  "Log in again as {username}, then retry your action. {face}": "Vuelve a iniciar sesión como {username} e inténtalo de nuevo. {face}",
   "Log in for more": "Inicia sesión para más",
   "Log in on Hacker News": "Iniciar sesión en Hacker News",
   "Log in with your Hacker News account to view your past stories and comments and receive in-app notifications when someone replies to them.": "Inicia sesión con tu cuenta de Hacker News para ver tus historias y comentarios anteriores y recibir notificaciones en la aplicación cuando alguien responda.",

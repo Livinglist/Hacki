@@ -388,7 +388,7 @@
   "Log In": "Se connecter",
   "Log Out": "Se déconnecter",
   "Log in": "Se connecter",
-  "Log in again as {username}, then retry your action.": "Reconnectez-vous en tant que {username}, puis réessayez.",
+  "Log in again as {username}, then retry your action. {face}": "Reconnectez-vous en tant que {username}, puis réessayez. {face}",
   "Log in for more": "Connectez-vous pour en profiter davantage",
   "Log in on Hacker News": "Se connecter sur Hacker News",
   "Log in with your Hacker News account to view your past stories and comments and receive in-app notifications when someone replies to them.": "Connectez-vous avec votre compte Hacker News pour voir vos publications et commentaires précédents et recevoir des notifications dans l’application lorsque quelqu’un y répond.",

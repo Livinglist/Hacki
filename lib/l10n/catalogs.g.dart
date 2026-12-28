@@ -775,9 +775,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Log In': 'Anmelden',
     'Log Out': 'Abmelden',
     'Log in': 'Anmelden',
-    'Log in again as {username}, then retry your action.':
+    'Log in again as {username}, then retry your action. {face}':
         'Melde dich erneut als {username} an und versuche es noch '
-        'einmal.',
+        'einmal. {face}',
     'Log in for more': 'Für mehr Funktionen anmelden',
     'Log in on Hacker News': 'Bei Hacker News anmelden',
     'Log in with your Hacker News account to view your past '
@@ -2469,8 +2469,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Log In': 'Log In',
     'Log Out': 'Log Out',
     'Log in': 'Log in',
-    'Log in again as {username}, then retry your action.':
-        'Log in again as {username}, then retry your action.',
+    'Log in again as {username}, then retry your action. {face}':
+        'Log in again as {username}, then retry your action. {face}',
     'Log in for more': 'Log in for more',
     'Log in on Hacker News': 'Log in on Hacker News',
     'Log in with your Hacker News account to view your past '
@@ -4163,9 +4163,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Log In': 'Iniciar sesión',
     'Log Out': 'Cerrar sesión',
     'Log in': 'Iniciar sesión',
-    'Log in again as {username}, then retry your action.':
+    'Log in again as {username}, then retry your action. {face}':
         'Vuelve a iniciar sesión como {username} e inténtalo de '
-        'nuevo.',
+        'nuevo. {face}',
     'Log in for more': 'Inicia sesión para más',
     'Log in on Hacker News': 'Iniciar sesión en Hacker News',
     'Log in with your Hacker News account to view your past '
@@ -5955,8 +5955,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Log In': 'Se connecter',
     'Log Out': 'Se déconnecter',
     'Log in': 'Se connecter',
-    'Log in again as {username}, then retry your action.':
-        'Reconnectez-vous en tant que {username}, puis réessayez.',
+    'Log in again as {username}, then retry your action. {face}':
+        'Reconnectez-vous en tant que {username}, puis réessayez. '
+        '{face}',
     'Log in for more': 'Connectez-vous pour en profiter davantage',
     'Log in on Hacker News': 'Se connecter sur Hacker News',
     'Log in with your Hacker News account to view your past '
@@ -7719,9 +7720,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Log In': 'लॉग इन करें',
     'Log Out': 'लॉग आउट करें',
     'Log in': 'लॉग इन करें',
-    'Log in again as {username}, then retry your action.':
+    'Log in again as {username}, then retry your action. {face}':
         '{username} के रूप में फिर से लॉग इन करें और दोबारा कोशिश '
-        'करें।',
+        'करें। {face}',
     'Log in for more': 'अधिक सुविधाओं के लिए लॉग इन करें',
     'Log in on Hacker News': 'Hacker News पर लॉग इन करें',
     'Log in with your Hacker News account to view your past '
@@ -9263,8 +9264,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Log In': 'ログイン',
     'Log Out': 'ログアウト',
     'Log in': 'ログイン',
-    'Log in again as {username}, then retry your action.':
-        '{username} として再度ログインしてから、もう一度お試しください。',
+    'Log in again as {username}, then retry your action. {face}':
+        '{username} として再度ログインしてから、もう一度お試しください。 {face}',
     'Log in for more': 'ログインでもっと便利に',
     'Log in on Hacker News': 'Hacker News でログイン',
     'Log in with your Hacker News account to view your past '
@@ -10659,8 +10660,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Log In': '로그인',
     'Log Out': '로그아웃',
     'Log in': '로그인',
-    'Log in again as {username}, then retry your action.':
-        '{username} 계정으로 다시 로그인한 후 다시 시도하세요.',
+    'Log in again as {username}, then retry your action. {face}':
+        '{username} 계정으로 다시 로그인한 후 다시 시도하세요. {face}',
     'Log in for more': '로그인하여 더 이용하기',
     'Log in on Hacker News': 'Hacker News에서 로그인',
     'Log in with your Hacker News account to view your past '
@@ -12236,8 +12237,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Log In': 'Entrar',
     'Log Out': 'Sair',
     'Log in': 'Entrar',
-    'Log in again as {username}, then retry your action.':
-        'Entre novamente como {username} e tente de novo.',
+    'Log in again as {username}, then retry your action. {face}':
+        'Entre novamente como {username} e tente de novo. {face}',
     'Log in for more': 'Entre para acessar mais recursos',
     'Log in on Hacker News': 'Entrar no Hacker News',
     'Log in with your Hacker News account to view your past '
@@ -13770,8 +13771,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Log In': '登录',
     'Log Out': '退出登录',
     'Log in': '登录',
-    'Log in again as {username}, then retry your action.':
-        '请重新登录 {username} 账号，然后重试。',
+    'Log in again as {username}, then retry your action. {face}':
+        '请重新登录 {username} 账号，然后重试。 {face}',
     'Log in for more': '登录以获得更多功能',
     'Log in on Hacker News': '在 Hacker News 上登录',
     'Log in with your Hacker News account to view your past '
@@ -15078,8 +15079,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Log In': '登入',
     'Log Out': '登出',
     'Log in': '登入',
-    'Log in again as {username}, then retry your action.':
-        '請重新登入 {username} 帳號，然後再試一次。',
+    'Log in again as {username}, then retry your action. {face}':
+        '請重新登入 {username} 帳號，然後再試一次。 {face}',
     'Log in for more': '登入以獲得更多功能',
     'Log in on Hacker News': '在 Hacker News 上登入',
     'Log in with your Hacker News account to view your past '
