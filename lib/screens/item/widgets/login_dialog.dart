@@ -30,6 +30,16 @@ class _LoginDialogState extends State<LoginDialog> with ItemActionMixin {
     super.dispose();
   }
 
+  void login() {
+    final String username = usernameController.text;
+    final String password = passwordController.text;
+    if (username.isNotEmpty && password.isNotEmpty) {
+      context.read<AuthBloc>().add(
+        AuthLogin(username: username, password: password),
+      );
+    }
+  }
+
   Future<void> webLogin() async {
     FocusScope.of(context).unfocus();
     final String? session = await HnLoginScreen.open(context);
@@ -54,9 +64,23 @@ class _LoginDialogState extends State<LoginDialog> with ItemActionMixin {
       },
       builder: (BuildContext context, AuthState state) {
         final String? account = widget.reauthenticate;
-        final Widget webButton = TextButton(
+        final ThemeData theme = Theme.of(context);
+        final ButtonStyle loginStyle = ElevatedButton.styleFrom(
+          backgroundColor: theme.colorScheme.primary,
+          foregroundColor: theme.colorScheme.onPrimary,
+          disabledBackgroundColor: Palette.grey,
+          disabledForegroundColor: theme.colorScheme.onPrimary,
+          textStyle: theme.textTheme.labelLarge?.copyWith(
+            fontWeight: FontWeight.bold,
+          ),
+        );
+        final Widget webButton = ElevatedButton(
           onPressed: account != null || state.agreedToEULA ? webLogin : null,
-          child: Text('Log in on Hacker News'.i18n),
+          style: loginStyle,
+          child: Text(
+            'Log in on Hacker News'.i18n,
+            textAlign: TextAlign.center,
+          ),
         );
         if (account != null && !state.status.isLoading) {
           return AlertDialog(
@@ -176,7 +200,6 @@ class _LoginDialogState extends State<LoginDialog> with ItemActionMixin {
                   ),
                 ],
               ),
-              webButton,
               Padding(
                 padding: const EdgeInsets.only(right: Dimens.pt12),
                 child: OverflowBar(
@@ -190,34 +213,30 @@ class _LoginDialogState extends State<LoginDialog> with ItemActionMixin {
                       child: Text('Cancel'.i18n),
                     ),
                     ElevatedButton(
-                      onPressed: () {
-                        if (state.agreedToEULA) {
-                          final String username = usernameController.text;
-                          final String password = passwordController.text;
-                          if (username.isNotEmpty && password.isNotEmpty) {
-                            context.read<AuthBloc>().add(
-                              AuthLogin(username: username, password: password),
-                            );
-                          }
-                        }
-                      },
-                      style: ButtonStyle(
-                        backgroundColor: WidgetStateProperty.all(
-                          state.agreedToEULA
-                              ? Theme.of(context).colorScheme.primary
-                              : Palette.grey,
-                        ),
-                      ),
-                      child: Text(
-                        'Log in'.i18n,
-                        style: TextStyle(
-                          fontWeight: FontWeight.bold,
-                          color: Theme.of(context).colorScheme.onPrimary,
-                        ),
-                      ),
+                      onPressed: state.agreedToEULA ? login : null,
+                      style: loginStyle,
+                      child: Text('Log in'.i18n),
                     ),
                   ],
                 ),
+              ),
+              Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: Dimens.pt18,
+                  vertical: Dimens.pt6,
+                ),
+                child: Row(
+                  spacing: Dimens.pt12,
+                  children: <Widget>[
+                    const Expanded(child: Divider()),
+                    Text('or'.i18n, style: theme.textTheme.bodySmall),
+                    const Expanded(child: Divider()),
+                  ],
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: Dimens.pt12),
+                child: Center(child: webButton),
               ),
             ],
           ],
