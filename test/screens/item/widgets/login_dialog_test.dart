@@ -1,6 +1,9 @@
+import 'dart:async';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hacki/blocs/blocs.dart';
+import 'package:hacki/config/constants.dart';
 import 'package:hacki/models/status.dart';
 import 'package:hacki/screens/item/widgets/login_dialog.dart';
 import 'package:material_ui/material_ui.dart';
@@ -16,7 +19,7 @@ void main() {
   );
   final Finder separator = find.text('or');
 
-  Future<void> pumpDialog(
+  Future<MockAuthBloc> pumpDialog(
     WidgetTester tester, {
     AuthState state = const AuthState.init(),
     String? reauthenticate,
@@ -26,9 +29,19 @@ void main() {
     await tester.pumpWidget(
       BlocProvider<AuthBloc>.value(
         value: auth,
-        child: MaterialApp(home: LoginDialog(reauthenticate: reauthenticate)),
+        child: const MaterialApp(home: Scaffold()),
       ),
     );
+    unawaited(
+      showDialog<void>(
+        context: tester.element(find.byType(Scaffold)),
+        barrierDismissible: false,
+        builder: (_) => LoginDialog(reauthenticate: reauthenticate),
+      ),
+    );
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    return auth;
   }
 
   testWidgets('separates the login buttons with a centered choice', (
@@ -59,12 +72,51 @@ void main() {
     expect(web.style, native.style);
   });
 
-  testWidgets('both login options require accepting the agreement', (
+  for (final String label in <String>['Log in', 'Log in on Hacker News']) {
+    testWidgets('$label reminds the user to accept the agreement', (
+      WidgetTester tester,
+    ) async {
+      final MockAuthBloc auth = await pumpDialog(tester);
+      await tester.enterText(find.byType(TextField).first, 'alice');
+      await tester.enterText(find.byType(TextField).last, 'pw');
+      await tester.tap(find.widgetWithText(ElevatedButton, label));
+      await tester.pumpAndSettle();
+
+      expect(
+        find.descendant(
+          of: find.byType(LoginDialog),
+          matching: find.text(
+            'Please accept the End User Agreement to continue. '
+            '${Constants.happyFace}',
+          ),
+        ),
+        findsOneWidget,
+      );
+      expect(find.byType(SnackBar), findsOneWidget);
+      verifyNever(() => auth.add(AuthLogin(username: 'alice', password: 'pw')));
+
+      await tester.tap(find.byIcon(Icons.check_box_outline_blank));
+      await tester.pumpAndSettle();
+      expect(find.byType(SnackBar), findsNothing);
+      verify(() => auth.add(AuthToggleAgreeToEULA())).called(1);
+    });
+  }
+
+  testWidgets('native login proceeds after accepting the agreement', (
     WidgetTester tester,
   ) async {
-    await pumpDialog(tester);
-    expect(tester.widget<ElevatedButton>(webLogin).enabled, isFalse);
-    expect(tester.widget<ElevatedButton>(nativeLogin).enabled, isFalse);
+    final MockAuthBloc auth = await pumpDialog(
+      tester,
+      state: const AuthState.init().copyWith(agreedToEULA: true),
+    );
+    await tester.enterText(find.byType(TextField).first, 'alice');
+    await tester.enterText(find.byType(TextField).last, 'pw');
+    await tester.tap(nativeLogin);
+    await tester.pump();
+    expect(find.byType(SnackBar), findsNothing);
+    verify(
+      () => auth.add(AuthLogin(username: 'alice', password: 'pw')),
+    ).called(1);
   });
 
   testWidgets('reauthentication offers web login only', (

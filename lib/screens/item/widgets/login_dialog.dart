@@ -49,7 +49,7 @@ class _LoginDialogState extends State<LoginDialog> with ItemActionMixin {
 
   @override
   Widget build(BuildContext context) {
-    return BlocConsumer<AuthBloc, AuthState>(
+    final Widget dialog = BlocConsumer<AuthBloc, AuthState>(
       listenWhen: (AuthState previous, AuthState current) =>
           previous.status.isLoading && current.status.isSuccessful,
       listener: (BuildContext context, AuthState state) {
@@ -64,18 +64,26 @@ class _LoginDialogState extends State<LoginDialog> with ItemActionMixin {
       },
       builder: (BuildContext context, AuthState state) {
         final String? account = widget.reauthenticate;
+        final bool canLogin = account != null || state.agreedToEULA;
         final ThemeData theme = Theme.of(context);
         final ButtonStyle loginStyle = ElevatedButton.styleFrom(
-          backgroundColor: theme.colorScheme.primary,
+          backgroundColor: canLogin ? theme.colorScheme.primary : Palette.grey,
           foregroundColor: theme.colorScheme.onPrimary,
-          disabledBackgroundColor: Palette.grey,
-          disabledForegroundColor: theme.colorScheme.onPrimary,
           textStyle: theme.textTheme.labelLarge?.copyWith(
             fontWeight: FontWeight.bold,
           ),
         );
+
+        void showAgreementReminder() {
+          FocusScope.of(context).unfocus();
+          context.showSnackBar(
+            content: 'Please accept the End User Agreement to continue. {face}'
+                .i18nWith(<String, Object>{'face': Constants.happyFace}),
+          );
+        }
+
         final Widget webButton = ElevatedButton(
-          onPressed: account != null || state.agreedToEULA ? webLogin : null,
+          onPressed: canLogin ? webLogin : showAgreementReminder,
           style: loginStyle,
           child: Text(
             'Log in on Hacker News'.i18n,
@@ -162,8 +170,10 @@ class _LoginDialogState extends State<LoginDialog> with ItemActionMixin {
                           ? Theme.of(context).colorScheme.primary
                           : Palette.grey,
                     ),
-                    onPressed: () =>
-                        context.read<AuthBloc>().add(AuthToggleAgreeToEULA()),
+                    onPressed: () {
+                      context.removeSnackBar();
+                      context.read<AuthBloc>().add(AuthToggleAgreeToEULA());
+                    },
                   ),
                   Expanded(
                     child: Text.rich(
@@ -213,7 +223,7 @@ class _LoginDialogState extends State<LoginDialog> with ItemActionMixin {
                       child: Text('Cancel'.i18n),
                     ),
                     ElevatedButton(
-                      onPressed: state.agreedToEULA ? login : null,
+                      onPressed: canLogin ? login : showAgreementReminder,
                       style: loginStyle,
                       child: Text('Log in'.i18n),
                     ),
@@ -242,6 +252,13 @@ class _LoginDialogState extends State<LoginDialog> with ItemActionMixin {
           ],
         );
       },
+    );
+    if (widget.reauthenticate != null) return dialog;
+
+    // Keep the reminder above the modal barrier and dismiss it with the
+    // dialog. The success message uses the underlying screen's messenger.
+    return ScaffoldMessenger(
+      child: Scaffold(backgroundColor: Colors.transparent, body: dialog),
     );
   }
 }

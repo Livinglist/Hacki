@@ -931,6 +931,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Pins': 'Angeheftet',
     'Play video of Taro beside a laptop':
         'Video von Taro neben einem Laptop abspielen',
+    'Please accept the End User Agreement to continue. {face}':
+        'Bitte akzeptiere die Nutzungsvereinbarung, um '
+        'fortzufahren. {face}',
     'Please describe how to reproduce the bug or what you did '
             'before the bug occurred:':
         'Bitte beschreibe, wie sich der Fehler reproduzieren lässt '
@@ -2606,6 +2609,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Pinned Items on Hacker News': 'Pinned Items on Hacker News',
     'Pins': 'Pins',
     'Play video of Taro beside a laptop': 'Play video of Taro beside a laptop',
+    'Please accept the End User Agreement to continue. {face}':
+        'Please accept the End User Agreement to continue. {face}',
     'Please describe how to reproduce the bug or what you did '
             'before the bug occurred:':
         'Please describe how to reproduce the bug or what you did '
@@ -4310,6 +4315,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Play video of Taro beside a laptop':
         'Reproducir el video de Taro junto a una computadora '
         'portátil',
+    'Please accept the End User Agreement to continue. {face}':
+        'Por favor, acepta el Acuerdo de usuario final para '
+        'continuar. {face}',
     'Please describe how to reproduce the bug or what you did '
             'before the bug occurred:':
         'Describe cómo reproducir el error o qué hiciste antes de '
@@ -6105,6 +6113,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Pins': 'Épinglés',
     'Play video of Taro beside a laptop':
         'Lire la vidéo de Taro à côté d’un ordinateur portable',
+    'Please accept the End User Agreement to continue. {face}':
+        'Veuillez accepter le Contrat d’utilisation pour '
+        'continuer. {face}',
     'Please describe how to reproduce the bug or what you did '
             'before the bug occurred:':
         'Décrivez comment reproduire le problème ou ce que vous '
@@ -7858,6 +7869,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Pins': 'पिन',
     'Play video of Taro beside a laptop':
         'लैपटॉप के पास बैठी Taro का वीडियो चलाएँ',
+    'Please accept the End User Agreement to continue. {face}':
+        'आगे बढ़ने के लिए कृपया अंतिम उपयोगकर्ता अनुबंध स्वीकार '
+        'करें। {face}',
     'Please describe how to reproduce the bug or what you did '
             'before the bug occurred:':
         'कृपया बताएँ कि समस्या दोबारा कैसे आती है या समस्या आने से '
@@ -9375,6 +9389,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Pinned Items on Hacker News': 'Hacker News のピン留め項目',
     'Pins': 'ピン留め',
     'Play video of Taro beside a laptop': 'ノートパソコンのそばにいるTaroの動画を再生',
+    'Please accept the End User Agreement to continue. {face}':
+        '続行するには、エンドユーザー使用許諾契約に同意してください。 {face}',
     'Please describe how to reproduce the bug or what you did '
             'before the bug occurred:':
         '不具合の再現手順、または不具合が発生する前に行った操作をご記入ください：',
@@ -10767,6 +10783,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Pinned Items on Hacker News': 'Hacker News의 고정 항목',
     'Pins': '고정 목록',
     'Play video of Taro beside a laptop': '노트북 옆에 있는 Taro의 동영상 재생',
+    'Please accept the End User Agreement to continue. {face}':
+        '계속하려면 최종 사용자 이용약관에 동의해 주세요. {face}',
     'Please describe how to reproduce the bug or what you did '
             'before the bug occurred:':
         '문제를 재현하는 방법이나 문제가 발생하기 전에 수행한 작업을 설명해 주세요:',
@@ -12368,6 +12386,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Pins': 'Itens fixados',
     'Play video of Taro beside a laptop':
         'Reproduzir o vídeo de Taro ao lado de um notebook',
+    'Please accept the End User Agreement to continue. {face}':
+        'Por favor, aceite o Contrato do usuário final para '
+        'continuar. {face}',
     'Please describe how to reproduce the bug or what you did '
             'before the bug occurred:':
         'Descreva como reproduzir o erro ou o que você fez antes '
@@ -13868,6 +13889,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Pinned Items on Hacker News': 'Hacker News 上的置顶条目',
     'Pins': '置顶',
     'Play video of Taro beside a laptop': '播放 Taro 在笔记本电脑旁的视频',
+    'Please accept the End User Agreement to continue. {face}':
+        '请先同意《最终用户协议》再继续。 {face}',
     'Please describe how to reproduce the bug or what you did '
             'before the bug occurred:':
         '请说明如何重现此问题，或问题发生前你进行了哪些操作：',
@@ -15174,6 +15197,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Pinned Items on Hacker News': 'Hacker News 上的釘選項目',
     'Pins': '釘選',
     'Play video of Taro beside a laptop': '播放 Taro 在筆記型電腦旁的影片',
+    'Please accept the End User Agreement to continue. {face}':
+        '請先同意《使用者協議》再繼續。 {face}',
     'Please describe how to reproduce the bug or what you did '
             'before the bug occurred:':
         '請說明如何重現此問題，或問題發生前你進行了哪些操作：',
