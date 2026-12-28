@@ -34,7 +34,7 @@ A [Hacker News](https://news.ycombinator.com/) client built with Flutter.
 - [x] Open Hacker News link in Hacki via system share dialog
 - [x] [Share story or comment as image](#share-story-or-comment-as-image)
 - [x] [Reply](#reply-to-comment-or-story), vote, filter, block
-- [x] [View and vouch for dead comments](#show-dead-comments)
+- [x] View and vouch for dead comments
 - [x] [Polls](#polls)
 - [x] [True dark mode](#true-dark-mode)
 - [x] [Tablet support](#tablet-support)
@@ -167,29 +167,6 @@ A [Hacker News](https://news.ycombinator.com/) client built with Flutter.
 </p>
 
 # Login, reply notification, favorites sync and more
-
-## Logging in with a CAPTCHA
-
-1. Open **Settings → Log In** and accept the End User Agreement.
-2. Choose **Log in on Hacker News**. Sign in and complete the CAPTCHA on the
-   Hacker News page that opens inside Hacki.
-3. If Hacki prompted you while voting or replying, sign in with the same
-   account. Check whether your action went through before retrying it.
-
-Hacki saves the session in secure storage and reuses it across launches.
-Signing in through your phone's separate browser won't sign you in to Hacki.
-
-## Show Dead Comments
-
-Set **showdead** to **yes** in your Hacker News profile. In Hacki, turn on
-**Settings → Thread → Show Dead Comments**. For threads that still show
-`[dead]`, choose **Eager** under **Default fetch mode** and **Natural** under
-**Default comments order**, then reopen the thread.
-
-Browsing uses an existing session and never starts a login. If you upgraded
-with only a saved password, you can sign out and back in to save a session
-right away. See [how Hacki handles upgrades and login retries](docs/authentication.md).
-
 <p align="center">
     <img width="250" src="assets/new_screenshots/hacki_37.png">
     <img width="250" src="assets/new_screenshots/hacki_39.png">

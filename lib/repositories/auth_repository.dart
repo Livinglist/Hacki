@@ -170,6 +170,7 @@ class AuthRepository extends PostableRepository with Loggable {
     if (generation != _generation) return null;
     return _pendingSession ??= _restoreSession(account, generation)
         .whenComplete(() {
+          // An account switch may already have started another login.
           if (_generation == generation) _pendingSession = null;
         });
   }
@@ -182,6 +183,8 @@ class AuthRepository extends PostableRepository with Loggable {
       _loginRequired.add(account);
       return null;
     }
+    // During the cooldown, offer the web form again only if Hacker News
+    // answered without a session. A network failure alone needs no prompt.
     if (last != null && DateTime.now().difference(last) < _sessionRetryDelay) {
       if (_needsWebLogin) _loginRequired.add(account);
       return null;
@@ -201,6 +204,8 @@ class AuthRepository extends PostableRepository with Loggable {
       _loginRequired.add(account);
       return null;
     }
+    // Restoring a legacy account keeps its saved password until the user
+    // explicitly signs in again or logs out.
     try {
       await _preferenceRepository.setSessionCookie(
         username: account,
@@ -244,6 +249,8 @@ class AuthRepository extends PostableRepository with Loggable {
         contentType: Headers.formUrlEncodedContentType,
         connectTimeout: AppDurations.tenSeconds,
         receiveTimeout: AppDurations.tenSeconds,
+        // The redirect carries Set-Cookie. Following it would hide the
+        // session and force another login before the first action.
         followRedirects: false,
         validateStatus: (int? status) =>
             status == HttpStatus.found || status == HttpStatus.ok,
@@ -326,6 +333,8 @@ class AuthRepository extends PostableRepository with Loggable {
 
       final ({String auth, bool undo})? current = await readAction();
       if (current == null || cookie != _sessionCookie) return false;
+      // Hacker News offers the inverse action once a flag or favorite is
+      // set. If the link already offers undo, a repeated add is a no-op.
       if (undo != null && current.undo != undo) return true;
 
       final Uri action = Uri.https(authority, path, <String, String>{

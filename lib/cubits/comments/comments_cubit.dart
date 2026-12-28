@@ -246,6 +246,8 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
   Future<String?> get _showDeadSession async {
     if (!_preferenceCubit.state.isShowDeadEnabled) return null;
 
+    // A thread refresh can happen without user input. Read only the saved
+    // cookie so browsing never submits an old password or triggers a CAPTCHA.
     try {
       return await (_authRepository ?? locator.get<AuthRepository>())
           .savedSessionCookie();
@@ -257,6 +259,8 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
 
   void _onShowDeadSessionExpired(String session) {
     logInfo('the session for dead comments has expired.');
+    // The public thread is still usable. Leave reauthentication for the
+    // next action that actually needs the account.
     unawaited(
       (_authRepository ?? locator.get<AuthRepository>())
           .invalidateSession(session, prompt: false)

@@ -126,6 +126,8 @@ class PostRepository extends PostableRepository with Loggable {
         data: fields,
       );
       if (requiresLogin(result, parse(result.data ?? ''))) {
+        // Leave retries to the user. Replaying a POST after signing in
+        // could duplicate a reply or reuse a token from the old session.
         await _authRepository.invalidateSession(cookie);
         return false;
       }

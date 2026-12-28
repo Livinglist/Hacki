@@ -123,6 +123,8 @@ class _HnLoginScreenState extends State<HnLoginScreen> {
   Future<void> _onPageFinished(String url) async {
     if (!_isHackerNews(url) || !mounted || _failed) return;
     try {
+      // The login form and CAPTCHA also fire this callback. Wait for the
+      // native cookie store so HttpOnly sessions work without page scripts.
       final Cookie? cookie = await HnLoginScreen._session(widget._cookies);
       final Object? value = cookie?.value;
       if (value is! String || value.isEmpty) return;
