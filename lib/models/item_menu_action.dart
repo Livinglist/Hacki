@@ -16,7 +16,7 @@ enum ItemMenuAction {
   share(icon: FeatherIcons.share),
   flag(icon: Icons.local_police),
 
-  /// Also lets the user withdraw a vouch after the item is restored.
+  /// Only offered on dead items. Shows Unvouch if the user already vouched.
   vouch(icon: Icons.verified_user_outlined),
   block(icon: Icons.visibility_off),
   viewInSeparateThread(icon: Icons.list),

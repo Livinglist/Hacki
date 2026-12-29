@@ -268,7 +268,7 @@ class MorePopupMenu extends StatelessWidget {
                   title: Text('Share'.i18n),
                   onTap: () => context.pop(MenuAction.share),
                 ),
-                if (!item.deleted && (item.dead || vouched))
+                if (item.supportsVouching)
                   ItemMenuAction.vouch: ListTile(
                     leading: Icon(
                       ItemMenuAction.vouch.icon,

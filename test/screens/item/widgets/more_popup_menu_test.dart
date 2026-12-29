@@ -203,31 +203,54 @@ void main() {
     'dead': true,
   });
 
+  for (final String type in <String>['story', 'comment']) {
+    for (final String status in <String>['live', 'dead', 'deleted']) {
+      final Map<String, dynamic> data = <String, dynamic>{
+        'id': 3,
+        'type': type,
+        'by': 'pg',
+        if (type == 'story') 'title': 'A story' else 'text': 'A comment',
+        'dead': status != 'live',
+        'deleted': status == 'deleted',
+      };
+      final Item item = type == 'story'
+          ? Story.fromJson(data)
+          : Comment.fromJson(data);
+      for (final bool vouched in <bool>[false, true]) {
+        final String saved = vouched ? 'with' : 'without';
+        testWidgets('vouch actions on a $status $type $saved a saved vouch', (
+          WidgetTester tester,
+        ) async {
+          when(() => authBloc.state).thenReturn(
+            const AuthState.init().copyWith(
+              user: const User.emptyWithId('me'),
+              isLoggedIn: true,
+              vouchedItemIds: <int>{if (vouched) item.id},
+            ),
+          );
+          MenuAction? result;
+          await openMenu(
+            tester,
+            item: item,
+            onResult: (MenuAction? value) => result = value,
+          );
+
+          if (status != 'dead') {
+            expect(find.byType(MorePopupMenu), findsOneWidget);
+            expect(find.text('Vouch'), findsNothing);
+            expect(find.text('Unvouch'), findsNothing);
+            return;
+          }
+          expect(find.text(vouched ? 'Vouch' : 'Unvouch'), findsNothing);
+          await tester.tap(find.text(vouched ? 'Unvouch' : 'Vouch'));
+          await tester.pumpAndSettle();
+          expect(result, vouched ? MenuAction.unvouch : MenuAction.vouch);
+        });
+      }
+    }
+  }
+
   for (final Comment item in <Comment>[_comment, deadComment]) {
-    testWidgets(
-      'offers Unvouch on a vouched ${item.dead ? 'dead' : 'live'} comment',
-      (WidgetTester tester) async {
-        when(() => authBloc.state).thenReturn(
-          const AuthState.init().copyWith(
-            user: const User.emptyWithId('me'),
-            isLoggedIn: true,
-            vouchedItemIds: <int>{item.id},
-          ),
-        );
-        MenuAction? result;
-        await openMenu(
-          tester,
-          item: item,
-          onResult: (MenuAction? value) => result = value,
-        );
-
-        expect(find.text('Vouch'), findsNothing);
-        await tester.tap(find.text('Unvouch'));
-        await tester.pumpAndSettle();
-        expect(result, MenuAction.unvouch);
-      },
-    );
-
     testWidgets(
       'offers Unflag on a flagged ${item.dead ? 'dead' : 'live'} comment',
       (WidgetTester tester) async {

@@ -50,6 +50,15 @@ void main() {
     'id': 21,
     'by': 'bob',
   });
+  final Story deadStory = Story.fromJson(const <String, dynamic>{
+    'id': 42,
+    'by': 'alice',
+    'dead': true,
+  });
+  final Comment deadComment = Comment.fromJson(const <String, dynamic>{
+    'id': 21,
+    'dead': true,
+  });
   late MockAuthRepository repository;
 
   setUp(() {
@@ -115,6 +124,14 @@ void main() {
     await tester.pumpAndSettle();
   }
 
+  testWidgets('ignores a stale unvouch action on a live comment', (
+    WidgetTester tester,
+  ) async {
+    await tapAction(tester, comment, vouch: true, vouched: true);
+    verifyNever(() => repository.vouch(id: 21, unvouch: true));
+    expect(find.byType(SnackBar), findsNothing);
+  });
+
   testWidgets('unvouch does not require new-vouch karma or confirmation', (
     WidgetTester tester,
   ) async {
@@ -122,7 +139,7 @@ void main() {
     when(
       () => repository.vouch(id: 21, unvouch: true),
     ).thenAnswer((_) => result.future);
-    await tapAction(tester, comment, vouch: true, vouched: true);
+    await tapAction(tester, deadComment, vouch: true, vouched: true);
     verify(() => repository.vouch(id: 21, unvouch: true)).called(1);
     expect(find.byType(AlertDialog), findsNothing);
     expect(find.text('Vouch removed.'), findsNothing);
@@ -137,7 +154,7 @@ void main() {
     when(
       () => repository.vouch(id: 42, unvouch: true),
     ).thenAnswer((_) async => false);
-    await tapAction(tester, story, vouch: true, vouched: true);
+    await tapAction(tester, deadStory, vouch: true, vouched: true);
     expect(find.textContaining('Something went wrong'), findsOneWidget);
     expect(find.text('Vouch removed.'), findsNothing);
     await tester.tap(find.text('Action'));
@@ -148,13 +165,8 @@ void main() {
   testWidgets('adding a vouch still requires karma and confirmation', (
     WidgetTester tester,
   ) async {
-    final Story dead = Story.fromJson(const <String, dynamic>{
-      'id': 42,
-      'by': 'alice',
-      'dead': true,
-    });
     when(() => repository.vouch(id: 42)).thenAnswer((_) async => true);
-    await tapAction(tester, dead, vouch: true, karma: 31);
+    await tapAction(tester, deadStory, vouch: true, karma: 31);
     expect(find.text('Vouch for this story?'), findsOneWidget);
     verifyNever(() => repository.vouch(id: 42));
     await tester.tap(find.text('Yes'));
@@ -166,11 +178,7 @@ void main() {
   testWidgets('users with too little karma cannot add a vouch', (
     WidgetTester tester,
   ) async {
-    final Comment dead = Comment.fromJson(const <String, dynamic>{
-      'id': 21,
-      'dead': true,
-    });
-    await tapAction(tester, dead, vouch: true, karma: 30);
+    await tapAction(tester, deadComment, vouch: true, karma: 30);
     expect(find.text('You need more than 30 karma to vouch.'), findsOneWidget);
     verifyNever(() => repository.vouch(id: 21));
   });

@@ -262,6 +262,7 @@ mixin ItemActionMixin<T extends StatefulWidget> on State<T> {
       (item.isDeadWithText || (item is Story && item.title.trim().isNotEmpty));
 
   Future<void> onVouchTapped(Item item, {bool unvouch = false}) async {
+    if (!item.supportsVouching) return;
     final AuthBloc auth = context.read<AuthBloc>();
     final AuthState account = auth.state;
     if (!account.isLoggedIn) {

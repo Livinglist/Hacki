@@ -622,10 +622,7 @@ void main() {
       ).thenAnswer((_) async => null);
     });
 
-    test('can undo a saved vouch after the comment is restored', () async {
-      final Comment restored = Comment.fromJson(const <String, dynamic>{
-        'id': 42,
-      });
+    test('can undo a saved vouch while the comment is still dead', () async {
       when(
         () => mockAuthRepository.vouch(id: 42),
       ).thenAnswer((_) async => true);
@@ -638,11 +635,35 @@ void main() {
       expect(bloc.state.vouchedItemIds, <int>{42});
       final AuthBloc relaunched = await restore();
       expect(relaunched.state.vouchedItemIds, <int>{42});
-      expect(await vouch(relaunched, item: restored, unvouch: true), isTrue);
+      expect(await vouch(relaunched, unvouch: true), isTrue);
       expect(relaunched.state.vouchedItemIds, isEmpty);
       expect(await PreferenceRepository().vouchedItemIds(id), isEmpty);
-      expect(await vouch(relaunched, item: restored), isFalse);
       verify(() => mockAuthRepository.vouch(id: 42)).called(1);
+      verify(() => mockAuthRepository.vouch(id: 42, unvouch: true)).called(1);
+    });
+
+    test(
+      'rejects both actions on live items even with a saved vouch',
+      () async {
+        final Comment restored = Comment.fromJson(const <String, dynamic>{
+          'id': 42,
+        });
+        final Story live = Story.fromJson(const <String, dynamic>{'id': 21});
+        await PreferenceRepository().updateVouchedItemIds(id, <int>{42});
+        final AuthBloc bloc = await restore();
+
+        expect(await vouch(bloc, item: restored, unvouch: true), isFalse);
+        expect(await vouch(bloc, item: live), isFalse);
+        verifyNever(() => mockAuthRepository.vouch(id: 42, unvouch: true));
+        verifyNever(() => mockAuthRepository.vouch(id: 21));
+      },
+    );
+
+    test('cannot unvouch a dead item without a previous vouch', () async {
+      final AuthBloc bloc = await restore();
+
+      expect(await vouch(bloc, unvouch: true), isFalse);
+      verifyNever(() => mockAuthRepository.vouch(id: 42, unvouch: true));
     });
 
     test('keeps saved vouches when adding or removing one fails', () async {

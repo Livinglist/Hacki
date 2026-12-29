@@ -33,8 +33,8 @@ class AuthState extends Equatable {
   final bool isProfilePending;
   final Set<int> flaggedItemIds;
 
-  /// This account's vouches from successful actions and signed-in threads,
-  /// including items that have since been restored.
+  /// This account's vouches from successful actions and signed-in threads.
+  /// A saved vouch only enables Unvouch while the item is still dead.
   final Set<int> vouchedItemIds;
   final bool agreedToEULA;
   final Status status;

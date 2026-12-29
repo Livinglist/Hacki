@@ -500,7 +500,7 @@ by <a href="user?id=alice">
         id: 2,
         author: 'bob',
         text: 'First',
-        marks: '<a href="vouch?id=2&amp;how=un&amp;auth=u">unvouch</a>',
+        marks: '[dead] <a href="vouch?id=2&amp;how=un&amp;auth=u">unvouch</a>',
       );
       final String second = _commentRow(
         id: 3,
@@ -508,12 +508,14 @@ by <a href="user?id=alice">
         text: 'Second',
         marks: '[dead] <a href="vouch?id=3&amp;auth=v">vouch</a>',
       );
+      // Only the live comment counts toward the story's descendant total.
+      final String live = _commentRow(id: 4, author: 'dan', text: 'Third');
       final List<ThreadVouches> updates = <ThreadVouches>[];
       final StreamSubscription<ThreadVouches> subscription = repository
           .threadVouches
           .listen(updates.add);
       addTearDown(subscription.cancel);
-      pages[1] = _page('$first$second', topBar: _loggedInTopBar);
+      pages[1] = _page('$first$second$live', topBar: _loggedInTopBar);
       await repository.fetchCommentsStream(story(descendants: 1)).drain<void>();
       expect(updates, isEmpty);
 
@@ -522,7 +524,7 @@ by <a href="user?id=alice">
           .drain<void>();
       expect(updates.single.username, 'alice');
       expect(updates.single.vouched, <int, bool>{2: true, 3: false});
-      pages[1] = _page('$first$second', topBar: _loggedOutTopBar);
+      pages[1] = _page('$first$second$live', topBar: _loggedOutTopBar);
       await repository
           .fetchCommentsStream(story(descendants: 1), cookie: 'user=session')
           .drain<void>();

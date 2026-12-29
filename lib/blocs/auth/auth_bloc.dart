@@ -212,12 +212,10 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> with Loggable {
 
   Future<void> onVouch(AuthVouch event, Emitter<AuthState> emit) async {
     final int id = event.item.id;
-    final bool removingSavedVouch =
-        event.unvouch && state.vouchedItemIds.contains(id);
+    // A thread update may have changed the available action since the tap.
     if (!state.isLoggedIn ||
-        id <= 0 ||
-        event.item.deleted ||
-        (!event.item.dead && !removingSavedVouch)) {
+        !event.item.supportsVouching ||
+        event.unvouch != state.vouchedItemIds.contains(id)) {
       event.onResult?.call(success: false);
       return;
     }
