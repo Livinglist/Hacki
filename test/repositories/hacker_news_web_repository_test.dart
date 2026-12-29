@@ -495,6 +495,41 @@ by <a href="user?id=alice">
       },
     );
 
+    test('only signed-in threads report existing vouches', () async {
+      final String first = _commentRow(
+        id: 2,
+        author: 'bob',
+        text: 'First',
+        marks: '<a href="vouch?id=2&amp;how=un&amp;auth=u">unvouch</a>',
+      );
+      final String second = _commentRow(
+        id: 3,
+        author: 'carol',
+        text: 'Second',
+        marks: '[dead] <a href="vouch?id=3&amp;auth=v">vouch</a>',
+      );
+      final List<ThreadVouches> updates = <ThreadVouches>[];
+      final StreamSubscription<ThreadVouches> subscription = repository
+          .threadVouches
+          .listen(updates.add);
+      addTearDown(subscription.cancel);
+      pages[1] = _page('$first$second', topBar: _loggedInTopBar);
+      await repository.fetchCommentsStream(story(descendants: 1)).drain<void>();
+      expect(updates, isEmpty);
+
+      await repository
+          .fetchCommentsStream(story(descendants: 1), cookie: 'user=session')
+          .drain<void>();
+      expect(updates.single.username, 'alice');
+      expect(updates.single.vouched, <int, bool>{2: true, 3: false});
+      pages[1] = _page('$first$second', topBar: _loggedOutTopBar);
+      await repository
+          .fetchCommentsStream(story(descendants: 1), cookie: 'user=session')
+          .drain<void>();
+      expect(updates, hasLength(1));
+      expect(requests, hasLength(3));
+    });
+
     test('a comment that quotes the marker is not dead', () async {
       pages[1] = _page(
         _commentRow(id: 2, author: 'alice', text: 'Why is this [dead]?'),

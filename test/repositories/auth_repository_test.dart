@@ -761,21 +761,110 @@ void main() {
       expect(adapter.requests.last.uri.queryParameters['how'], 'up');
     });
 
-    test('does not send an undo or ambiguous vouch link', () async {
+    test('uses only the undo token for the requested item', () async {
+      adapter.itemPages.add('''
+        <a href="vouch?id=43&amp;how=un&amp;auth=reply">unvouch</a>
+        <a href="/vouch?id=42&amp;how=up&amp;auth=up">vouch</a>
+        <a href="vouch?id=42&amp;how=un&amp;auth=undo">unvouch</a>
+      ''');
+      expect(await repository.vouch(id: 42, unvouch: true), isTrue);
+      expect(adapter.requests, hasLength(2));
+      final _Request request = adapter.requests.last;
+      expect(request.uri.path, '/vouch');
+      expect(request.uri.queryParameters, <String, String>{
+        'id': '42',
+        'how': 'un',
+        'auth': 'undo',
+        'goto': 'item?id=42',
+      });
+      expect(request.options.headers[HttpHeaders.cookieHeader], saved!.cookie);
+      expect(request.options.followRedirects, isFalse);
+      verifyNever(() => preferenceRepository.password);
+    });
+
+    test('uses the explicit direction when the link has no text', () async {
+      for (final String how in <String>['up', 'un']) {
+        adapter.itemPages.add(
+          '<a href="/vouch?id=42&amp;auth=v&amp;how=$how"></a>',
+        );
+        expect(await repository.vouch(id: 42, unvouch: how == 'un'), isTrue);
+        expect(adapter.requests.last.uri.queryParameters['how'], how);
+      }
+    });
+
+    test('preserves an explicit un=t from an unvouch link', () async {
+      adapter.itemPages.add(
+        '<a href="/vouch?id=42&amp;auth=x&amp;un=t">unvouch</a>',
+      );
+      expect(await repository.vouch(id: 42, unvouch: true), isTrue);
+      expect(adapter.requests.last.uri.queryParameters, <String, String>{
+        'id': '42',
+        'auth': 'x',
+        'un': 't',
+        'goto': 'item?id=42',
+      });
+    });
+
+    test('repeating either action never sends the opposite token', () async {
+      adapter.itemPages.addAll(<String>[
+        '<a href="vouch?id=42&amp;how=un&amp;auth=v">unvouch</a>',
+        '<a href="/vouch?id=42&amp;auth=v">unvouch</a>',
+        '<a href="/vouch?id=42&amp;how=up&amp;auth=v">vouch</a>',
+      ]);
+      expect(await repository.vouch(id: 42), isTrue);
+      expect(await repository.vouch(id: 42), isTrue);
+      expect(await repository.vouch(id: 42, unvouch: true), isTrue);
+      expect(adapter.requests.map((_Request r) => r.uri.path), <String>[
+        '/item',
+        '/item',
+        '/item',
+      ]);
+    });
+
+    test('ignores unrelated or ambiguous vouch links', () async {
       for (final String link in <String>[
         '<a href="vouch?id=42&amp;how=un&amp;auth=v">vouch</a>',
         '<a href="vouch?id=42&amp;un=t&amp;auth=v">vouch</a>',
-        '<a href="vouch?id=42&amp;auth=v">unvouch</a>',
+        '<a href="vouch?id=42&amp;how=up&amp;auth=v">unvouch</a>',
+        '<a href="vouch?id=43&amp;how=un&amp;auth=v">unvouch</a>',
+        '<a href="vouch?id=42&amp;how=un">unvouch</a>',
+        '<a href="vouch?id=42&amp;id=12&amp;auth=v">unvouch</a>',
+        '<a href="vouch?id=42&amp;auth=x&amp;auth=y">unvouch</a>',
+        '<a href="vouch?id=42&amp;auth=%FF">unvouch</a>',
+        '''
+        <div class="commtext">
+          <a href="vouch?id=42&amp;auth=x">unvouch</a>
+        </div>
+        ''',
+        '<a href="https://example.org/vouch?id=42&amp;auth=x">unvouch</a>',
         '<a href="vouch?id=42&amp;how=down&amp;auth=v">vouch</a>',
         '<a href="vouch?id=42&amp;how=un&amp;how=up&amp;auth=v">vouch</a>',
       ]) {
         adapter.itemPages.add(link);
         expect(await repository.vouch(id: 42), isFalse, reason: link);
+        adapter.itemPages.add(link);
+        expect(
+          await repository.vouch(id: 42, unvouch: true),
+          isFalse,
+          reason: link,
+        );
       }
       expect(
         adapter.requests.map((_Request r) => r.uri.path),
         everyElement('/item'),
       );
+    });
+
+    test('a login redirect never replays an unvouch', () async {
+      adapter
+        ..itemPages.add(
+          '<a href="/vouch?id=42&amp;how=un&amp;auth=u">unvouch</a>',
+        )
+        ..location = '/login';
+      final Future<String> prompt = repository.loginRequired.first;
+      expect(await repository.vouch(id: 42, unvouch: true), isFalse);
+      expect(await prompt, 'alice');
+      expect(adapter.requests, hasLength(2));
     });
 
     test('does not mistake a challenge or login redirect for a vote', () async {

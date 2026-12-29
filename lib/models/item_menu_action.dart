@@ -16,7 +16,7 @@ enum ItemMenuAction {
   share(icon: FeatherIcons.share),
   flag(icon: Icons.local_police),
 
-  /// Offered for dead items, including those with a flag to remove.
+  /// Also lets the user withdraw a vouch after the item is restored.
   vouch(icon: Icons.verified_user_outlined),
   block(icon: Icons.visibility_off),
   viewInSeparateThread(icon: Icons.list),

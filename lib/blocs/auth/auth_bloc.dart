@@ -18,6 +18,7 @@ part 'auth_state.dart';
 class AuthBloc extends Bloc<AuthEvent, AuthState> with Loggable {
   AuthBloc({
     Stream<void>? profileRetries,
+    Stream<ThreadVouches>? threadVouches,
     AuthRepository? authRepository,
     PreferenceRepository? preferenceRepository,
     HackerNewsRepository? hackerNewsRepository,
@@ -38,6 +39,10 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> with Loggable {
     on<AuthToggleAgreeToEULA>(onToggleAgreeToEULA);
     on<AuthFlag>(onFlag);
     on<AuthVouch>(onVouch);
+    on<AuthThreadVouches>(onThreadVouches);
+    _vouchSubscription = threadVouches?.listen((ThreadVouches thread) {
+      add(AuthThreadVouches(thread));
+    });
     _retrySubscription = (profileRetries ?? _profileRetries()).listen((_) {
       if (state.isProfilePending) add(AuthLoadProfile());
     });
@@ -49,6 +54,10 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> with Loggable {
   final HackerNewsRepository _hackerNewsRepository;
   final SembastRepository _sembastRepository;
   late final StreamSubscription<void> _retrySubscription;
+  late final StreamSubscription<ThreadVouches>? _vouchSubscription;
+
+  // A pending vouch may outlive a logout and login to the same account.
+  int _accountVersion = 0;
 
   static Stream<void> _profileRetries() => StreamGroup.merge(<Stream<void>>[
     // Both platforms send the current status on subscription.
@@ -68,6 +77,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> with Loggable {
 
   @override
   Future<void> close() async {
+    await _vouchSubscription?.cancel();
     await _retrySubscription.cancel();
     await super.close();
   }
@@ -76,12 +86,14 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> with Loggable {
     AuthInitialize event,
     Emitter<AuthState> emit,
   ) async {
+    final int version = _accountVersion;
     final String? username = await _authRepository.loggedIn
         ? await _authRepository.username
         : null;
-    if (isClosed || emit.isDone) return;
+    if (isClosed || emit.isDone || version != _accountVersion) return;
 
     if (username == null) {
+      if (state.isLoggedIn) _accountVersion++;
       logInfo('no previous session found.');
       emit(const AuthState.init().copyWith(agreedToEULA: state.agreedToEULA));
       return;
@@ -91,11 +103,14 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> with Loggable {
     // The request can stall or fail when the app starts offline.
     if (!state.isLoggedIn || state.username != username) {
       final Set<int> flags = await _loadFlags(username);
-      if (isClosed || emit.isDone) return;
+      final Set<int> vouches = await _loadVouches(username);
+      if (isClosed || emit.isDone || version != _accountVersion) return;
+      _accountVersion++;
       emit(
         state.copyWith(
           user: User.emptyWithId(username),
           flaggedItemIds: flags,
+          vouchedItemIds: vouches,
           isLoggedIn: true,
           isProfilePending: true,
           status: Status.success,
@@ -186,18 +201,69 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> with Loggable {
     event.onResult?.call(success: success);
   }
 
-  Future<void> onVouch(AuthVouch event, Emitter<AuthState> emit) async {
-    bool success = false;
+  Future<Set<int>> _loadVouches(String username) async {
+    try {
+      return await _preferenceRepository.vouchedItemIds(username);
+    } on Exception catch (error) {
+      logError('failed to load vouches: ${error.runtimeType}');
+      return const <int>{};
+    }
+  }
 
-    if (state.isLoggedIn) {
-      try {
-        success = await _authRepository.vouch(id: event.item.id);
-      } on Object catch (e) {
-        logError('failed to vouch for ${event.item.id}: ${e.runtimeType}');
-      }
+  Future<void> onVouch(AuthVouch event, Emitter<AuthState> emit) async {
+    final int id = event.item.id;
+    final bool removingSavedVouch =
+        event.unvouch && state.vouchedItemIds.contains(id);
+    if (!state.isLoggedIn ||
+        id <= 0 ||
+        event.item.deleted ||
+        (!event.item.dead && !removingSavedVouch)) {
+      event.onResult?.call(success: false);
+      return;
     }
 
-    event.onResult?.call(success: success);
+    final int version = _accountVersion;
+    bool isCurrent() =>
+        !emit.isDone && state.isLoggedIn && version == _accountVersion;
+    bool success = false;
+    try {
+      success = await _authRepository.vouch(id: id, unvouch: event.unvouch);
+    } on Object catch (error) {
+      logError('failed to update vouch on $id: ${error.runtimeType}');
+    }
+    if (success && isCurrent()) {
+      await _updateVouches(<int, bool>{id: !event.unvouch}, emit);
+    }
+    event.onResult?.call(success: success && isCurrent());
+  }
+
+  Future<void> onThreadVouches(
+    AuthThreadVouches event,
+    Emitter<AuthState> emit,
+  ) async {
+    if (!state.isLoggedIn || state.username != event.thread.username) return;
+    await _updateVouches(event.thread.vouched, emit);
+  }
+
+  Future<void> _updateVouches(
+    Map<int, bool> changes,
+    Emitter<AuthState> emit,
+  ) async {
+    final String username = state.username;
+    final Set<int> ids = <int>{...state.vouchedItemIds};
+    bool changed = false;
+    for (final MapEntry<int, bool> entry in changes.entries) {
+      if (entry.value ? ids.add(entry.key) : ids.remove(entry.key)) {
+        changed = true;
+      }
+    }
+    if (!changed) return;
+    emit(state.copyWith(vouchedItemIds: ids));
+    try {
+      await _preferenceRepository.updateVouchedItemIds(username, ids);
+    } on Exception catch (error) {
+      logError('failed to save vouches: ${error.runtimeType}');
+    }
   }
 
   /// Usernames for which the UI should offer an interactive login.
@@ -205,7 +271,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> with Loggable {
   /// The user decides whether to retry the action after signing in.
   Stream<String> get loginRequired => _authRepository.loginRequired;
 
-  /// Verifies the web session before loading the user's profile and flags.
+  /// Verifies the web session before loading the profile, flags and vouches.
   ///
   /// When an action requires a fresh session, only the current account can
   /// complete the login. A mismatch leaves the existing account selected.
@@ -247,11 +313,17 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> with Loggable {
       pending = true;
     }
     final Set<int> flags = await _loadFlags(username);
+    final bool sameAccount = state.isLoggedIn && state.username == username;
+    final Set<int> vouches = sameAccount
+        ? state.vouchedItemIds
+        : await _loadVouches(username);
     if (emit.isDone || !state.status.isLoading) return;
+    if (!sameAccount) _accountVersion++;
     emit(
       state.copyWith(
         user: user ?? User.emptyWithId(username),
         flaggedItemIds: flags,
+        vouchedItemIds: vouches,
         isLoggedIn: true,
         isProfilePending: pending,
         status: Status.success,
@@ -260,6 +332,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> with Loggable {
   }
 
   Future<void> onLogout(AuthLogout event, Emitter<AuthState> emit) async {
+    _accountVersion++;
     await _authRepository.logout();
     await _preferenceRepository.updateUnreadCommentsIds(<int>[]);
     await _sembastRepository.deleteCachedComments();
@@ -268,6 +341,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> with Loggable {
         user: const User.empty(),
         status: Status.success,
         flaggedItemIds: const <int>{},
+        vouchedItemIds: const <int>{},
         isLoggedIn: false,
         isProfilePending: false,
         agreedToEULA: false,
@@ -283,7 +357,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> with Loggable {
 extension AuthProfileStream on AuthBloc {
   /// Profile and sign-in changes that can trigger account-specific requests.
   ///
-  /// Updating a flag should not reload the user's submissions.
+  /// Updating a flag or vouch should not reload the user's submissions.
   Stream<AuthState> get profileReadyStream => stream
       .where((AuthState state) => !state.isProfilePending)
       .distinct(

@@ -426,20 +426,29 @@ class PreferenceRepository with Loggable {
   //#endregion
 
   static String _getFlagsKey(String username) => 'flags_$username';
+  static String _getVouchesKey(String username) => 'vouches_$username';
 
-  Future<Set<int>> flaggedItemIds(String username) async {
+  Future<Set<int>> flaggedItemIds(String username) =>
+      _itemIds(_getFlagsKey(username));
+
+  Future<void> updateFlaggedItemIds(String username, Set<int> ids) =>
+      _updateItemIds(_getFlagsKey(username), ids);
+
+  Future<Set<int>> vouchedItemIds(String username) =>
+      _itemIds(_getVouchesKey(username));
+
+  Future<void> updateVouchedItemIds(String username, Set<int> ids) =>
+      _updateItemIds(_getVouchesKey(username), ids);
+
+  Future<Set<int>> _itemIds(String key) async {
     final SharedPreferences prefs = await _prefs;
-    final List<String> ids =
-        prefs.getStringList(_getFlagsKey(username)) ?? const <String>[];
+    final List<String> ids = prefs.getStringList(key) ?? const <String>[];
     return ids.map(int.tryParse).whereType<int>().toSet();
   }
 
-  Future<void> updateFlaggedItemIds(String username, Set<int> ids) async {
+  Future<void> _updateItemIds(String key, Set<int> ids) async {
     final SharedPreferences prefs = await _prefs;
-    await prefs.setStringList(
-      _getFlagsKey(username),
-      ids.map((int id) => id.toString()).toList(),
-    );
+    await prefs.setStringList(key, ids.map((int id) => id.toString()).toList());
   }
 
   //#region blocklist

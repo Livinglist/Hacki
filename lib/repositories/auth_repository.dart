@@ -11,8 +11,11 @@ import 'package:hacki/extensions/extensions.dart';
 import 'package:hacki/models/models.dart';
 import 'package:hacki/repositories/postable_repository.dart';
 import 'package:hacki/repositories/preference_repository.dart';
+import 'package:hacki/repositories/vouch_link.dart';
 import 'package:html/dom.dart' show Document, Element;
 import 'package:html/parser.dart';
+
+typedef _ActionLink = ({String auth, bool undo, String? how});
 
 /// [AuthRepository] handles [login], [logout], and actions that require a
 /// signed-in user, including [flag], [vouch], [favorite], [upvote], and
@@ -331,9 +334,11 @@ class AuthRepository extends PostableRepository with Loggable {
   Future<bool> flag({required int id, bool unflag = false}) =>
       _itemAction(id, 'flag', undo: unflag);
 
-  /// Vouches for a dead item so that it may be restored. Hacker News only
-  /// accepts vouches from users with enough karma.
-  Future<bool> vouch({required int id}) => _itemAction(id, 'vouch', how: 'up');
+  /// Vouches for a dead item or withdraws the vouch when [unvouch] is true.
+  ///
+  /// Hacker News only accepts new vouches from users with enough karma.
+  Future<bool> vouch({required int id, bool unvouch = false}) =>
+      _itemAction(id, 'vouch', undo: unvouch);
 
   Future<bool> favorite({required int id, required bool favorite}) =>
       _itemAction(id, 'fave', undo: !favorite);
@@ -363,7 +368,22 @@ class AuthRepository extends PostableRepository with Loggable {
       final String cookie = result.cookie;
       final Options options = sessionOptions(cookie);
 
-      ({String auth, bool undo})? readAction(Document page) {
+      _ActionLink? readAction(Document page) {
+        if (path == 'vouch') {
+          _ActionLink? inverse;
+          for (final VouchLink link in VouchLink.fromPage(page)) {
+            if (link.id != id) continue;
+            final _ActionLink action = (
+              auth: link.auth,
+              undo: link.unvouch,
+              how: link.how,
+            );
+            if (action.undo == undo) return action;
+            inverse = action;
+          }
+          return inverse;
+        }
+
         // The same page can contain action links for replies, each with
         // its own item ID and authorization token.
         for (final Element link in page.querySelectorAll(
@@ -374,39 +394,25 @@ class AuthRepository extends PostableRepository with Loggable {
             continue;
           }
           final Map<String, String> params = uri.queryParameters;
-          if (path == 'vouch') {
-            // Hacki only offers vouch. Never reuse an undo token, even when
-            // the link has no direction and only its label identifies it.
-            final String label = link.text.trim().toLowerCase();
-            final List<String>? directions = uri.queryParametersAll['how'];
-            if (params.containsKey('un') ||
-                label.contains('unvouch') ||
-                (directions == null
-                    ? label != 'vouch'
-                    : directions.length != 1 || directions.single != how)) {
-              continue;
-            }
-          } else if (how != null && params['how'] != how) {
-            continue;
-          }
+          if (how != null && params['how'] != how) continue;
           final String? auth = params['auth'];
           if (auth == null || auth.isEmpty) continue;
-          return (auth: auth, undo: params.containsKey('un'));
+          return (auth: auth, undo: params.containsKey('un'), how: how);
         }
         return null;
       }
 
-      final ({String auth, bool undo})? current = readAction(result.page);
+      final _ActionLink? current = readAction(result.page);
       if (current == null) return false;
-      // Hacker News offers the inverse action once a flag or favorite is
-      // set. If the link already offers undo, a repeated add is a no-op.
+      // An inverse link alone means the requested state is already in
+      // effect. Never send its token to repeat a flag, favorite or vouch.
       if (undo != null && current.undo != undo) return true;
 
       final Uri action = Uri.https(authority, path, <String, String>{
         'id': id.toString(),
         'auth': current.auth,
-        'how': ?how,
-        if (undo ?? false) 'un': 't',
+        'how': ?current.how,
+        if (current.undo && current.how == null) 'un': 't',
         'goto': 'item?id=$id',
       });
       final Response<String> response = await dio.getUri<String>(

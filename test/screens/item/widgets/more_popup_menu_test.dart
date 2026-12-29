@@ -193,6 +193,7 @@ void main() {
 
     expect(find.text('Flag'), findsOneWidget);
     expect(find.text('Vouch'), findsNothing);
+    expect(find.text('Unvouch'), findsNothing);
   });
 
   final Comment deadComment = Comment.fromJson(const <String, dynamic>{
@@ -203,6 +204,30 @@ void main() {
   });
 
   for (final Comment item in <Comment>[_comment, deadComment]) {
+    testWidgets(
+      'offers Unvouch on a vouched ${item.dead ? 'dead' : 'live'} comment',
+      (WidgetTester tester) async {
+        when(() => authBloc.state).thenReturn(
+          const AuthState.init().copyWith(
+            user: const User.emptyWithId('me'),
+            isLoggedIn: true,
+            vouchedItemIds: <int>{item.id},
+          ),
+        );
+        MenuAction? result;
+        await openMenu(
+          tester,
+          item: item,
+          onResult: (MenuAction? value) => result = value,
+        );
+
+        expect(find.text('Vouch'), findsNothing);
+        await tester.tap(find.text('Unvouch'));
+        await tester.pumpAndSettle();
+        expect(result, MenuAction.unvouch);
+      },
+    );
+
     testWidgets(
       'offers Unflag on a flagged ${item.dead ? 'dead' : 'live'} comment',
       (WidgetTester tester) async {
@@ -245,6 +270,7 @@ void main() {
       'Downvote',
       'Flag',
       'Unflag',
+      'Unvouch',
     ]) {
       expect(find.text(label), findsNothing, reason: label);
     }

@@ -8,6 +8,7 @@ class AuthState extends Equatable {
     required this.agreedToEULA,
     this.isProfilePending = false,
     this.flaggedItemIds = const <int>{},
+    this.vouchedItemIds = const <int>{},
   });
 
   const AuthState.init()
@@ -15,6 +16,7 @@ class AuthState extends Equatable {
       isLoggedIn = false,
       isProfilePending = false,
       flaggedItemIds = const <int>{},
+      vouchedItemIds = const <int>{},
       status = Status.success,
       agreedToEULA = false;
 
@@ -30,6 +32,10 @@ class AuthState extends Equatable {
   /// or loading. A successful lookup can also return an empty profile.
   final bool isProfilePending;
   final Set<int> flaggedItemIds;
+
+  /// This account's vouches from successful actions and signed-in threads,
+  /// including items that have since been restored.
+  final Set<int> vouchedItemIds;
   final bool agreedToEULA;
   final Status status;
 
@@ -41,6 +47,7 @@ class AuthState extends Equatable {
     bool? agreedToEULA,
     bool? isProfilePending,
     Set<int>? flaggedItemIds,
+    Set<int>? vouchedItemIds,
     Status? status,
   }) {
     return AuthState(
@@ -49,6 +56,7 @@ class AuthState extends Equatable {
       agreedToEULA: agreedToEULA ?? this.agreedToEULA,
       isProfilePending: isProfilePending ?? this.isProfilePending,
       flaggedItemIds: flaggedItemIds ?? this.flaggedItemIds,
+      vouchedItemIds: vouchedItemIds ?? this.vouchedItemIds,
       status: status ?? this.status,
     );
   }
@@ -61,5 +69,6 @@ class AuthState extends Equatable {
     status,
     isProfilePending,
     flaggedItemIds,
+    vouchedItemIds,
   ];
 }

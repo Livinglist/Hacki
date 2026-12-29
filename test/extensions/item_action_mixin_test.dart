@@ -14,21 +14,31 @@ import 'package:mocktail/mocktail.dart';
 
 import '../mocks/mocks.dart';
 
-class _FlagButton extends StatefulWidget {
-  const _FlagButton(this.item);
+class _ActionButton extends StatefulWidget {
+  const _ActionButton(this.item, this.vouch);
 
   final Item item;
+  final bool vouch;
 
   @override
-  State<_FlagButton> createState() => _FlagButtonState();
+  State<_ActionButton> createState() => _ActionButtonState();
 }
 
-class _FlagButtonState extends State<_FlagButton> with ItemActionMixin {
+class _ActionButtonState extends State<_ActionButton> with ItemActionMixin {
   @override
-  Widget build(BuildContext context) => TextButton(
-    onPressed: () => onFlagTapped(widget.item),
-    child: const Text('Flag'),
-  );
+  Widget build(BuildContext context) {
+    final bool vouched = context
+        .watch<AuthBloc>()
+        .state
+        .vouchedItemIds
+        .contains(widget.item.id);
+    return TextButton(
+      onPressed: widget.vouch
+          ? () => onVouchTapped(widget.item, unvouch: vouched)
+          : () => onFlagTapped(widget.item),
+      child: const Text('Action'),
+    );
+  }
 }
 
 void main() {
@@ -49,11 +59,14 @@ void main() {
 
   tearDown(locator.reset);
 
-  Future<void> tapFlag(
+  Future<void> tapAction(
     WidgetTester tester,
     Item item, {
     bool loggedIn = true,
     bool flagged = false,
+    bool vouch = false,
+    bool vouched = false,
+    int karma = 0,
   }) async {
     when(() => repository.loggedIn).thenAnswer((_) async => loggedIn);
     when(() => repository.username).thenAnswer((_) async => 'me');
@@ -64,14 +77,22 @@ void main() {
     when(
       () => prefs.updateFlaggedItemIds('me', any()),
     ).thenAnswer((_) async {});
+    when(
+      () => prefs.vouchedItemIds('me'),
+    ).thenAnswer((_) async => <int>{if (vouched) item.id});
+    when(
+      () => prefs.updateVouchedItemIds('me', any()),
+    ).thenAnswer((_) async {});
     final MockHackerNewsRepository hn = MockHackerNewsRepository();
-    when(() => hn.fetchUser(id: 'me')).thenAnswer((_) async => null);
+    when(() => hn.fetchUser(id: 'me')).thenAnswer(
+      (_) async => User.fromJson(<String, dynamic>{'id': 'me', 'karma': karma}),
+    );
     final GoRouter router = GoRouter(
       routes: <RouteBase>[
         GoRoute(
           path: '/',
           builder: (BuildContext context, GoRouterState state) =>
-              Scaffold(body: _FlagButton(item)),
+              Scaffold(body: _ActionButton(item, vouch)),
         ),
       ],
     );
@@ -90,16 +111,76 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Flag'));
+    await tester.tap(find.text('Action'));
     await tester.pumpAndSettle();
   }
+
+  testWidgets('unvouch does not require new-vouch karma or confirmation', (
+    WidgetTester tester,
+  ) async {
+    final Completer<bool> result = Completer<bool>();
+    when(
+      () => repository.vouch(id: 21, unvouch: true),
+    ).thenAnswer((_) => result.future);
+    await tapAction(tester, comment, vouch: true, vouched: true);
+    verify(() => repository.vouch(id: 21, unvouch: true)).called(1);
+    expect(find.byType(AlertDialog), findsNothing);
+    expect(find.text('Vouch removed.'), findsNothing);
+    result.complete(true);
+    await tester.pumpAndSettle();
+    expect(find.text('Vouch removed.'), findsOneWidget);
+  });
+
+  testWidgets('failed unvouch keeps the action available to retry', (
+    WidgetTester tester,
+  ) async {
+    when(
+      () => repository.vouch(id: 42, unvouch: true),
+    ).thenAnswer((_) async => false);
+    await tapAction(tester, story, vouch: true, vouched: true);
+    expect(find.textContaining('Something went wrong'), findsOneWidget);
+    expect(find.text('Vouch removed.'), findsNothing);
+    await tester.tap(find.text('Action'));
+    await tester.pumpAndSettle();
+    verify(() => repository.vouch(id: 42, unvouch: true)).called(2);
+  });
+
+  testWidgets('adding a vouch still requires karma and confirmation', (
+    WidgetTester tester,
+  ) async {
+    final Story dead = Story.fromJson(const <String, dynamic>{
+      'id': 42,
+      'by': 'alice',
+      'dead': true,
+    });
+    when(() => repository.vouch(id: 42)).thenAnswer((_) async => true);
+    await tapAction(tester, dead, vouch: true, karma: 31);
+    expect(find.text('Vouch for this story?'), findsOneWidget);
+    verifyNever(() => repository.vouch(id: 42));
+    await tester.tap(find.text('Yes'));
+    await tester.pumpAndSettle();
+    verify(() => repository.vouch(id: 42)).called(1);
+    expect(find.text('Story vouched!'), findsOneWidget);
+  });
+
+  testWidgets('users with too little karma cannot add a vouch', (
+    WidgetTester tester,
+  ) async {
+    final Comment dead = Comment.fromJson(const <String, dynamic>{
+      'id': 21,
+      'dead': true,
+    });
+    await tapAction(tester, dead, vouch: true, karma: 30);
+    expect(find.text('You need more than 30 karma to vouch.'), findsOneWidget);
+    verifyNever(() => repository.vouch(id: 21));
+  });
 
   testWidgets('waits for confirmation before reporting a story flag', (
     WidgetTester tester,
   ) async {
     final Completer<bool> result = Completer<bool>();
     when(() => repository.flag(id: 42)).thenAnswer((_) => result.future);
-    await tapFlag(tester, story);
+    await tapAction(tester, story);
     expect(find.text('Flag this story posted by alice?'), findsOneWidget);
     await tester.tap(find.text('Yes'));
     await tester.pumpAndSettle();
@@ -117,7 +198,7 @@ void main() {
     when(
       () => repository.flag(id: 21, unflag: true),
     ).thenAnswer((_) async => true);
-    await tapFlag(tester, comment, flagged: true);
+    await tapAction(tester, comment, flagged: true);
     expect(find.byType(AlertDialog), findsNothing);
     expect(find.text('Comment unflagged!'), findsOneWidget);
     verify(() => repository.flag(id: 21, unflag: true)).called(1);
@@ -129,7 +210,7 @@ void main() {
     when(
       () => repository.flag(id: 42, unflag: true),
     ).thenAnswer((_) async => false);
-    await tapFlag(tester, story, flagged: true);
+    await tapAction(tester, story, flagged: true);
     expect(find.text('Story unflagged!'), findsNothing);
     expect(
       find.text('Could not confirm flag removal on Hacker News.'),
@@ -143,7 +224,7 @@ void main() {
     when(
       () => repository.flag(id: 21),
     ).thenThrow(const SocketException('offline'));
-    await tapFlag(tester, comment);
+    await tapAction(tester, comment);
     expect(find.text('Flag this comment posted by bob?'), findsOneWidget);
     await tester.tap(find.text('Yes'));
     await tester.pumpAndSettle();
@@ -157,7 +238,7 @@ void main() {
   testWidgets('offers to log in instead of submitting a flag', (
     WidgetTester tester,
   ) async {
-    await tapFlag(tester, story, loggedIn: false);
+    await tapAction(tester, story, loggedIn: false);
     expect(find.byType(AlertDialog), findsNothing);
     expect(find.text('Log in'), findsOneWidget);
     verifyNever(() => repository.flag(id: 42));

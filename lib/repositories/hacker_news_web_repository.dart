@@ -14,9 +14,13 @@ import 'package:hacki/cubits/cubits.dart';
 import 'package:hacki/extensions/extensions.dart';
 import 'package:hacki/models/models.dart';
 import 'package:hacki/repositories/hacker_news_repository.dart';
+import 'package:hacki/repositories/vouch_link.dart';
 import 'package:hacki/utils/utils.dart';
 import 'package:html/dom.dart' hide Comment;
 import 'package:html/parser.dart';
+
+/// Vouch states explicitly shown on a signed-in thread page, by item ID.
+typedef ThreadVouches = ({String username, Map<int, bool> vouched});
 
 /// Hacker News lists, threads and favorites parsed from the website.
 ///
@@ -419,6 +423,26 @@ class HackerNewsWebRepository with Loggable {
   static const String _loginLinkSelector =
       '.pagetop a[href^="login"], .pagetop a[href^="/login"]';
 
+  final StreamController<ThreadVouches> _threadVouches =
+      StreamController<ThreadVouches>.broadcast();
+
+  /// Includes vouches made on the website without fetching extra pages.
+  Stream<ThreadVouches> get threadVouches => _threadVouches.stream;
+
+  void _readVouches(Document page) {
+    final String? username = page.querySelector('.pagetop a#me')?.text.trim();
+    if (username == null || username.isEmpty) return;
+    // The action HN offers tells us the current state. Missing links can
+    // mean the user is no longer eligible, so leave those items alone.
+    final Map<int, bool> vouched = <int, bool>{
+      for (final VouchLink link in VouchLink.fromPage(page))
+        link.id: link.unvouch,
+    };
+    if (vouched.isNotEmpty) {
+      _threadVouches.add((username: username, vouched: vouched));
+    }
+  }
+
   /// Fetches the comments of [item] from its Hacker News page.
   ///
   /// When [cookie] holds the session of a user who has showdead turned on in
@@ -462,9 +486,12 @@ class HackerNewsWebRepository with Loggable {
 
         final Document document = parse(data);
 
-        if (pageCookie != null &&
-            document.querySelector(_loginLinkSelector) != null) {
-          pageCookie = null;
+        if (pageCookie != null) {
+          if (document.querySelector(_loginLinkSelector) != null) {
+            pageCookie = null;
+          } else {
+            _readVouches(document);
+          }
         }
 
         final List<Element> elements = document.querySelectorAll(
