@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:dio/dio.dart';
@@ -34,7 +35,7 @@ class PostRepository extends PostableRepository with Loggable {
           'text': text,
         };
       },
-      success: (Uri uri) =>
+      success: (Uri uri, String _) =>
           uri.path == '/item' && uri.queryParameters['id'] == '$parentId',
     );
   }
@@ -55,7 +56,7 @@ class PostRepository extends PostableRepository with Loggable {
           text: text,
         ).toJson();
       },
-      success: (Uri uri) => uri.path == '/newest',
+      success: (Uri uri, String _) => uri.path == '/newest',
     );
   }
 
@@ -66,10 +67,37 @@ class PostRepository extends PostableRepository with Loggable {
       action: 'xedit',
       data: (Element form) {
         final String? hmac = _hidden(form, 'hmac');
-        if (hmac == null) return null;
+        final String? item = _hidden(form, 'id');
+        if (hmac == null || (item != null && item != '$id')) return null;
         return EditPostData(hmac: hmac, id: id, text: text).toJson();
       },
-      success: (Uri uri) => uri.path == '/item',
+      success: (Uri uri, String cookie) async {
+        // A thread link identifies the edited comment by its fragment.
+        if (uri.path == '/item' && uri.fragment == '$id') {
+          return RegExp(r'^id=[1-9][0-9]*$').hasMatch(uri.query);
+        }
+        if (uri.query != 'id=$id' || uri.hasFragment) return false;
+        if (uri.path == '/item') return true;
+        if (uri.path != '/edit' || text == null) return false;
+
+        // Returning to the form can also mean validation failed. Read back
+        // the saved text in the same session without repeating the POST.
+        final ({Document page, String cookie})? saved = await readActionPage(
+          uri,
+          _authRepository,
+        );
+        if (saved == null ||
+            saved.cookie != cookie ||
+            saved.page.querySelector('.error, [role="alert"]') != null) {
+          return false;
+        }
+        final Element? form = saved.page.querySelector(
+          'form[action="xedit"], form[action="/xedit"]',
+        );
+        if (form == null || _hidden(form, 'id') != '$id') return false;
+        final String? value = form.querySelector('textarea[name="text"]')?.text;
+        return value == text.replaceAll('\r\n', '\n');
+      },
     );
   }
 
@@ -84,7 +112,7 @@ class PostRepository extends PostableRepository with Loggable {
     required String path,
     required String action,
     required Map<String, dynamic>? Function(Element) data,
-    required bool Function(Uri) success,
+    required FutureOr<bool> Function(Uri, String) success,
     int? id,
   }) async {
     try {
@@ -129,7 +157,7 @@ class PostRepository extends PostableRepository with Loggable {
       final Uri destination = target.resolve(location);
       return destination.isScheme('https') &&
           destination.authority == authority &&
-          success(destination);
+          await success(destination, cookie);
     } on Exception catch (error) {
       // A request error may include the cookie or the contents of the form.
       logError('failed to post $action: ${error.runtimeType}');

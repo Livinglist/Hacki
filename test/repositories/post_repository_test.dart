@@ -19,11 +19,19 @@ void main() {
       <input type="hidden" name="hmac" value="token">
     </form>
   ''';
+  const String editForm = '''
+    <form action="/xedit" method="post">
+      <input type="hidden" name="id" value="42">
+      <input type="hidden" name="hmac" value="edit">
+      <textarea name="text">Original</textarea>
+    </form>
+  ''';
   late Dio dio;
   late MockAuthRepository auth;
   late PostRepository repository;
   late List<RequestOptions> requests;
   late String form;
+  String? formAfterPost;
   late String? redirect;
 
   setUp(() {
@@ -34,6 +42,7 @@ void main() {
     when(() => auth.renewSession(cookie)).thenAnswer((_) async => null);
     when(() => auth.invalidateSession(any())).thenAnswer((_) async {});
     form = commentForm;
+    formAfterPost = null;
     redirect = '/item?id=42#43';
     requests = <RequestOptions>[];
     dio = Dio();
@@ -42,6 +51,7 @@ void main() {
         onRequest: (RequestOptions options, RequestInterceptorHandler handler) {
           requests.add(options);
           final bool getForm = options.method == 'GET';
+          if (!getForm) form = formAfterPost ?? form;
           final String? location = getForm ? null : redirect;
           handler.resolve(
             Response<String>(
@@ -91,17 +101,84 @@ void main() {
   });
 
   test('edits without needing a new Set-Cookie header', () async {
-    form = '''
-      <form action="/xedit">
-        <input type="hidden" name="hmac" value="edit">
-      </form>
-    ''';
+    form = editForm;
+    redirect = '/item?id=42';
     expect(await repository.edit(id: 42, text: 'Changed'), isTrue);
     expectForm('edit?id=42', 'xedit', <String, dynamic>{
       'id': 42,
       'hmac': 'edit',
       'text': 'Changed',
     });
+  });
+
+  test('an edit can redirect to the comment within its thread', () async {
+    form = editForm;
+    redirect = 'item?id=12#42';
+    expect(await repository.edit(id: 42, text: 'Changed'), isTrue);
+    expect(requests, hasLength(2));
+  });
+
+  test('a return to the edit form confirms the saved text once', () async {
+    form = editForm;
+    redirect = '/edit?id=42';
+    formAfterPost = editForm.replaceFirst('Original', 'A &amp; B');
+    expect(await repository.edit(id: 42, text: 'A & B'), isTrue);
+    expect(requests.map((RequestOptions r) => r.method), <String>[
+      'GET',
+      'POST',
+      'GET',
+    ]);
+    expect(requests.last.uri, requests.first.uri);
+    expect(requests.last.headers[HttpHeaders.cookieHeader], cookie);
+    expect(requests.last.followRedirects, isFalse);
+  });
+
+  test('an unchanged or invalid edit form does not confirm a save', () async {
+    redirect = 'edit?id=42';
+    final String changed = editForm.replaceFirst('Original', 'Changed');
+    for (final String page in <String>[
+      editForm,
+      '<p class="error">Too long</p>$changed',
+      changed.replaceFirst('value="42"', 'value="43"'),
+      '<form><input type="password" name="pw"></form>',
+    ]) {
+      form = editForm;
+      formAfterPost = page;
+      expect(
+        await repository.edit(id: 42, text: 'Changed'),
+        isFalse,
+        reason: page,
+      );
+      expect(
+        requests.where((RequestOptions r) => r.method == 'POST'),
+        hasLength(1),
+      );
+      requests.clear();
+    }
+  });
+
+  test('rejects unrelated, failed and off-site edit redirects', () async {
+    form = editForm;
+    for (final String location in <String>[
+      '/item?id=12',
+      '/item?id=12#43',
+      '/edit?id=43',
+      '/edit?id=42&error=invalid',
+      '/item?id=42&error=invalid',
+      '/login',
+      '/captcha',
+      '/error',
+      'https://example.com/edit?id=42',
+    ]) {
+      redirect = location;
+      expect(
+        await repository.edit(id: 42, text: 'Changed'),
+        isFalse,
+        reason: location,
+      );
+      expect(requests, hasLength(2));
+      requests.clear();
+    }
   });
 
   test('submits using the session and submission form tokens', () async {
