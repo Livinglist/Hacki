@@ -21,11 +21,6 @@ class MainActivity : FlutterActivity() {
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
 
-        flutterEngine.platformViewsController.registry.registerViewFactory(
-            "hacki/hn-login",
-            HnLoginViewFactory(flutterEngine.dartExecutor.binaryMessenger),
-        )
-
         translationChannel?.setMethodCallHandler(null)
         translationHandler?.close()
         translationHandler = CommentTranslationHandler()

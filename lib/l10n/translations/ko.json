@@ -667,7 +667,6 @@
   "Unflag": "신고 취소",
   "Unpin": "고정 해제",
   "Unvouch": "보증 취소",
-  "Update Android System WebView to log in without affecting your in-app browser session.": "앱 내 브라우저의 세션을 유지한 채 로그인하려면 Android System WebView를 업데이트하세요.",
   "Updated Flutter to 3.50.4.": "Flutter를 3.50.4 버전으로 업데이트했습니다.",
   "Updated colors across onboarding and thread screens": "첫 사용 안내와 스레드 화면의 색상을 변경했습니다.",
   "Updated thread appearance with multi-color indent lines": "스레드에 여러 색상의 들여쓰기 안내선을 적용했습니다.",

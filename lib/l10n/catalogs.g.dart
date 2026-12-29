@@ -1264,10 +1264,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Unflag': 'Meldung zurücknehmen',
     'Unpin': 'Loslösen',
     'Unvouch': 'Bürgschaft zurücknehmen',
-    'Update Android System WebView to log in without affecting '
-            'your in-app browser session.':
-        'Aktualisiere Android System WebView, um dich anzumelden, '
-        'ohne deine Sitzung im In-App-Browser zu beeinträchtigen.',
     'Updated Flutter to 3.50.4.':
         'Flutter wurde auf Version 3.50.4 aktualisiert.',
     'Updated colors across onboarding and thread screens':
@@ -2925,10 +2921,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Unflag': 'Unflag',
     'Unpin': 'Unpin',
     'Unvouch': 'Unvouch',
-    'Update Android System WebView to log in without affecting '
-            'your in-app browser session.':
-        'Update Android System WebView to log in without affecting '
-        'your in-app browser session.',
     'Updated Flutter to 3.50.4.': 'Updated Flutter to 3.50.4.',
     'Updated colors across onboarding and thread screens':
         'Updated colors across onboarding and thread screens',
@@ -4662,10 +4654,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Unflag': 'Retirar denuncia',
     'Unpin': 'Desfijar',
     'Unvouch': 'Retirar aval',
-    'Update Android System WebView to log in without affecting '
-            'your in-app browser session.':
-        'Actualiza Android System WebView para iniciar sesión sin '
-        'afectar a tu sesión en el navegador de la aplicación.',
     'Updated Flutter to 3.50.4.':
         'Se ha actualizado Flutter a la versión 3.50.4.',
     'Updated colors across onboarding and thread screens':
@@ -6479,10 +6467,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Unflag': 'Annuler le signalement',
     'Unpin': 'Désépingler',
     'Unvouch': 'Retirer ma caution',
-    'Update Android System WebView to log in without affecting '
-            'your in-app browser session.':
-        'Mettez à jour Android System WebView pour vous connecter '
-        'sans perturber votre session dans le navigateur intégré.',
     'Updated Flutter to 3.50.4.': 'Flutter passe à la version 3.50.4.',
     'Updated colors across onboarding and thread screens':
         'Mise à jour des couleurs du guide de prise en main et des '
@@ -8232,10 +8216,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Unflag': 'रिपोर्ट वापस लें',
     'Unpin': 'पिन हटाएँ',
     'Unvouch': 'समर्थन वापस लें',
-    'Update Android System WebView to log in without affecting '
-            'your in-app browser session.':
-        'ऐप के ब्राउज़र में अपना सत्र बनाए रखते हुए लॉग इन करने के '
-        'लिए Android System WebView अपडेट करें।',
     'Updated Flutter to 3.50.4.':
         'Flutter को संस्करण 3.50.4 पर अपडेट किया गया है।',
     'Updated colors across onboarding and thread screens':
@@ -9712,10 +9692,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Unflag': '通報を取り消す',
     'Unpin': 'ピン留めを解除',
     'Unvouch': '保証を取り消す',
-    'Update Android System WebView to log in without affecting '
-            'your in-app browser session.':
-        'アプリ内ブラウザのセッションを維持したままログインするには、Android System WebView '
-        'を更新してください。',
     'Updated Flutter to 3.50.4.': 'Flutter を 3.50.4 に更新しました。',
     'Updated colors across onboarding and thread screens':
         '初回利用時のガイドとスレッド画面の配色を更新しました。',
@@ -11125,10 +11101,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Unflag': '신고 취소',
     'Unpin': '고정 해제',
     'Unvouch': '보증 취소',
-    'Update Android System WebView to log in without affecting '
-            'your in-app browser session.':
-        '앱 내 브라우저의 세션을 유지한 채 로그인하려면 Android System WebView를 '
-        '업데이트하세요.',
     'Updated Flutter to 3.50.4.': 'Flutter를 3.50.4 버전으로 업데이트했습니다.',
     'Updated colors across onboarding and thread screens':
         '첫 사용 안내와 스레드 화면의 색상을 변경했습니다.',
@@ -12794,10 +12766,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Unflag': 'Retirar denúncia',
     'Unpin': 'Desafixar',
     'Unvouch': 'Retirar endosso',
-    'Update Android System WebView to log in without affecting '
-            'your in-app browser session.':
-        'Atualize o Android System WebView para entrar sem afetar '
-        'sua sessão no navegador do aplicativo.',
     'Updated Flutter to 3.50.4.':
         'O Flutter foi atualizado para a versão 3.50.4.',
     'Updated colors across onboarding and thread screens':
@@ -14235,9 +14203,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Unflag': '撤销举报',
     'Unpin': '取消置顶',
     'Unvouch': '撤销担保',
-    'Update Android System WebView to log in without affecting '
-            'your in-app browser session.':
-        '请更新 Android System WebView，以便在不影响应用内浏览器登录状态的情况下登录。',
     'Updated Flutter to 3.50.4.': 'Flutter 已更新至 3.50.4。',
     'Updated colors across onboarding and thread screens': '更新了新手引导和讨论串页面的配色。',
     'Updated thread appearance with multi-color indent lines':
@@ -15553,9 +15518,6 @@ translationCatalogs = <String, Map<String, String>>{
     'Unflag': '撤銷檢舉',
     'Unpin': '取消釘選',
     'Unvouch': '撤銷擔保',
-    'Update Android System WebView to log in without affecting '
-            'your in-app browser session.':
-        '請更新 Android System WebView，以便在不影響 App 內建瀏覽器登入狀態的情況下登入。',
     'Updated Flutter to 3.50.4.': 'Flutter 已更新至 3.50.4。',
     'Updated colors across onboarding and thread screens': '更新新手導覽和討論串頁面的配色。',
     'Updated thread appearance with multi-color indent lines':

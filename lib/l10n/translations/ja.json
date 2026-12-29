@@ -667,7 +667,6 @@
   "Unflag": "通報を取り消す",
   "Unpin": "ピン留めを解除",
   "Unvouch": "保証を取り消す",
-  "Update Android System WebView to log in without affecting your in-app browser session.": "アプリ内ブラウザのセッションを維持したままログインするには、Android System WebView を更新してください。",
   "Updated Flutter to 3.50.4.": "Flutter を 3.50.4 に更新しました。",
   "Updated colors across onboarding and thread screens": "初回利用時のガイドとスレッド画面の配色を更新しました。",
   "Updated thread appearance with multi-color indent lines": "スレッドのインデント線を色分けしました。",

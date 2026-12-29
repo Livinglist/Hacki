@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "revision": "65b69c8ac5effe4613852c50449e40f1a6a84651",
+  "revision": "683fd042dd6e5035eed589da5e6c49dbad4557ff",
   "files": {
     "lib/config/constants.dart": [
       "Added to Pins.",
@@ -351,8 +351,7 @@
       "Oldest first"
     ],
     "lib/screens/hn_login/hn_login_screen.dart": [
-      "Something went wrong...",
-      "Update Android System WebView to log in without affecting your in-app browser session."
+      "Something went wrong..."
     ],
     "lib/screens/home/home_screen.dart": [
       "{count, plural, one{{count} Pin} other{{count} Pins}}"

@@ -35,10 +35,6 @@ import WidgetKit
 
     func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
         GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
-        engineBridge.applicationRegistrar.register(
-            HnLoginViewFactory(messenger: engineBridge.applicationRegistrar.messenger()),
-            withId: HnLoginViewFactory.viewType
-        )
         translationBridge = NativeTranslationBridge(
             binaryMessenger: engineBridge.applicationRegistrar.messenger()
         )
