@@ -2,7 +2,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hacki/repositories/preference_repository.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-/// Checks vouch storage across accounts, restarts and malformed entries.
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 

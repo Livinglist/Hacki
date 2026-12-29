@@ -20,9 +20,6 @@ import 'package:html/dom.dart' hide Comment;
 import 'package:html/parser.dart';
 
 /// Vouch states explicitly shown on a signed-in thread page, by item ID.
-///
-/// An unvouch link means the reader has already vouched (`true`). A vouch
-/// link means they haven't (`false`). Omitted items keep their saved state.
 typedef ThreadVouches = ({String username, Map<int, bool> vouched});
 
 /// Hacker News lists, threads and favorites parsed from the website.
@@ -426,14 +423,12 @@ class HackerNewsWebRepository with Loggable {
   static const String _loginLinkSelector =
       '.pagetop a[href^="login"], .pagetop a[href^="/login"]';
 
-  /// Shares account and item states without passing on authorization tokens.
   final StreamController<ThreadVouches> _threadVouches =
       StreamController<ThreadVouches>.broadcast();
 
   /// Includes vouches made on the website without fetching extra pages.
   Stream<ThreadVouches> get threadVouches => _threadVouches.stream;
 
-  /// Publishes vouches only when the page identifies the signed-in reader.
   void _readVouches(Document page) {
     final String? username = page.querySelector('.pagetop a#me')?.text.trim();
     if (username == null || username.isEmpty) return;
@@ -459,13 +454,11 @@ class HackerNewsWebRepository with Loggable {
   /// anonymously without changing the saved session.
   Stream<Comment> fetchCommentsStream(Item item, {String? cookie}) async* {
     final bool isOnWifi = await _isOnWifi;
-    // A signed-out response affects only the remaining pages of this thread.
     String? pageCookie = cookie;
     final int itemId = item.id;
     final int? descendants = item is Story ? item.descendants : null;
     int parentTextCount = 0;
 
-    // Read vouch links before extracting the comment rows from each page.
     Future<Iterable<Element>> fetchElements(int page) async {
       try {
         final Uri url = Uri.parse('$_itemBaseUrl$itemId&p=$page');
@@ -475,7 +468,6 @@ class HackerNewsWebRepository with Loggable {
             HttpHeaders.cookieHeader: ?pageCookie,
           },
           persistentConnection: true,
-          // Never forward a session cookie to a redirect destination.
           followRedirects: pageCookie == null,
         );
 

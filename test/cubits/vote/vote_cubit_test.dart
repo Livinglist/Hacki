@@ -9,9 +9,7 @@ import '../../mocks/mocks.dart';
 
 class _MockAuthBloc extends Mock implements AuthBloc {}
 
-/// Checks that the displayed and stored vote follow the server's result.
 void main() {
-  // Stub the server and local vote separately to catch premature writes.
   late MockAuthRepository repository;
   late MockPreferenceRepository preferences;
   late VoteCubit cubit;

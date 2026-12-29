@@ -32,13 +32,11 @@ class MorePopupMenu extends StatelessWidget {
   final VoidCallback? onReplyTapped;
   final VoidCallback? onViewInSeparateThreadTapped;
 
-  /// Shows the actions available for this item and the active account.
   @override
   Widget build(BuildContext context) {
     final bool flagged = context.select(
       (AuthBloc bloc) => bloc.state.flaggedItemIds.contains(item.id),
     );
-    // Keep Unvouch available on restored items and react to thread updates.
     final bool vouched = context.select(
       (AuthBloc bloc) => bloc.state.vouchedItemIds.contains(item.id),
     );

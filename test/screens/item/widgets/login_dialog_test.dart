@@ -11,9 +11,7 @@ import 'package:mocktail/mocktail.dart';
 
 import '../../golden_test_utils.dart';
 
-/// Checks which login choices are available before and after signing in.
 void main() {
-  // Both login choices should share a button style across the divider.
   final Finder nativeLogin = find.widgetWithText(ElevatedButton, 'Log in');
   final Finder webLogin = find.widgetWithText(
     ElevatedButton,
@@ -21,7 +19,6 @@ void main() {
   );
   final Finder separator = find.text('or');
 
-  // Present a real modal so the test can check reminders above its barrier.
   Future<MockAuthBloc> pumpDialog(
     WidgetTester tester, {
     AuthState state = const AuthState.init(),

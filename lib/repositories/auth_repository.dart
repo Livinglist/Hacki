@@ -15,10 +15,6 @@ import 'package:hacki/repositories/vouch_link.dart';
 import 'package:html/dom.dart' show Document, Element;
 import 'package:html/parser.dart';
 
-/// The token and direction offered by one item action link.
-///
-/// A withdrawal can use `how=un` or the separate `un=t` parameter. Retain
-/// the direction so the request uses the form Hacker News offered.
 typedef _ActionLink = ({String auth, bool undo, String? how});
 
 /// [AuthRepository] handles [login], [logout], and actions that require a
@@ -29,12 +25,10 @@ typedef _ActionLink = ({String auth, bool undo, String? how});
 /// For posting comments, submitting stories, and editing items, see
 /// [PostRepository].
 class AuthRepository extends PostableRepository with Loggable {
-  /// Shares one session across the actions sent through this repository.
   AuthRepository({super.dio, PreferenceRepository? preferenceRepository})
     : _preferenceRepository =
           preferenceRepository ?? locator.get<PreferenceRepository>();
 
-  /// Stores the account and its credentials across launches.
   final PreferenceRepository _preferenceRepository;
 
   /// Minimum interval between attempts to restore a session with a saved
@@ -42,46 +36,27 @@ class AuthRepository extends PostableRepository with Loggable {
   /// Only a subsequent user action can trigger another attempt.
   static const Duration _sessionRetryDelay = Duration(minutes: 5);
 
-  /// Matches a single cookie pair with only RFC 6265 octets in its value.
-  ///
-  /// Hacker News still has to verify which account owns the cookie.
+  // A single cookie pair, with only RFC 6265 cookie octets in its value.
   static final RegExp _userCookie = RegExp(
     r'^user=[\x21\x23-\x2b\x2d-\x3a\x3c-\x5b\x5d-\x7e]+$',
   );
-
-  /// Sends the affected username to the UI without exposing credentials.
   final StreamController<String> _loginRequired =
       StreamController<String>.broadcast();
 
   /// Accounts that need to sign in again after an action fails.
   Stream<String> get loginRequired => _loginRequired.stream;
 
-  /// Changes when the session is cleared or replaced so late responses
-  /// cannot overwrite a newer login.
+  // Ignore pending requests if the user logs out, switches accounts, or
+  // replaces the session before the response arrives.
   int _generation = 0;
-
-  /// The owner of the cached session, retained while renewing its cookie.
   String? _sessionUsername;
-
-  /// The complete `user=...` pair to send on authenticated requests.
   String? _sessionCookie;
-
-  /// When Hacki last tried to log in automatically with a saved password.
-  ///
-  /// The retry delay starts here. It never triggers a scheduled login.
   DateTime? _sessionRequestedAt;
-
-  /// Whether Hacker News rejected the login or session, so the next action
-  /// can offer web login even during the retry delay.
   bool _needsWebLogin = false;
-
-  /// The single login attempt shared by concurrent authenticated actions.
   Future<String?>? _pendingSession;
 
-  /// Whether a local account exists, even if its session needs renewal.
   Future<bool> get loggedIn async => _preferenceRepository.loggedIn;
 
-  /// The saved account name, or null after logout.
   Future<String?> get username async => _preferenceRepository.username;
 
   /// Saves the session and [password] after a successful native login.
@@ -128,7 +103,6 @@ class AuthRepository extends PostableRepository with Loggable {
           requiresLogin(response, page)) {
         return null;
       }
-      // Only the header identifies the reader. Story links name other users.
       final String? account = page
           .querySelector(
             '.pagetop a[href^="user?id="], .pagetop a[href^="/user?id="]',
@@ -148,10 +122,6 @@ class AuthRepository extends PostableRepository with Loggable {
     }
   }
 
-  /// Caches the verified session after the secure storage write succeeds.
-  ///
-  /// Native login supplies [password]. Web login omits it so storage keeps
-  /// any password for the same account and removes one for a previous user.
   Future<bool> _saveLogin(
     String account,
     String cookie, {
@@ -175,10 +145,8 @@ class AuthRepository extends PostableRepository with Loggable {
     }
   }
 
-  /// Checks for a saved account without making a request to Hacker News.
   Future<bool> hasLoggedIn() => _preferenceRepository.loggedIn;
 
-  /// Discards pending logins and removes the saved username and credentials.
   Future<void> logout() async {
     _forgetSession();
     await _preferenceRepository.removeAuth();
@@ -204,7 +172,6 @@ class AuthRepository extends PostableRepository with Loggable {
     }
     _sessionUsername = account;
     if (_sessionCookie != null) return _sessionCookie;
-    // Switching accounts above may have invalidated the initial generation.
     final int current = _generation;
     try {
       final String? saved = await _preferenceRepository.sessionCookie(
@@ -242,10 +209,6 @@ class AuthRepository extends PostableRepository with Loggable {
         });
   }
 
-  /// Tries the saved password on demand, subject to [_sessionRetryDelay].
-  ///
-  /// A missing password or rejected login triggers [loginRequired]. Ignore
-  /// the result if the session changed while waiting for a response.
   Future<String?> _restoreSession(String account, int generation) async {
     final DateTime? last = _sessionRequestedAt;
     // During the cooldown, offer the web form again only if Hacker News
@@ -325,9 +288,6 @@ class AuthRepository extends PostableRepository with Loggable {
     }
   }
 
-  /// Submits credentials and extracts the user cookie from the redirect.
-  ///
-  /// A login page or CAPTCHA returned in place of a redirect yields null.
   Future<String?> _requestSession({
     required String username,
     required String password,
@@ -349,7 +309,6 @@ class AuthRepository extends PostableRepository with Loggable {
     if (response.statusCode != HttpStatus.found) return null;
     for (final String value
         in response.headers[HttpHeaders.setCookieHeader] ?? const <String>[]) {
-      // Cookie attributes such as Expires belong only in the response.
       final String pair = value.split(';').first;
       if (_userCookie.hasMatch(pair)) return pair;
     }
@@ -381,22 +340,16 @@ class AuthRepository extends PostableRepository with Loggable {
   Future<bool> vouch({required int id, bool unvouch = false}) =>
       _itemAction(id, 'vouch', undo: unvouch);
 
-  /// Adds [id] to favorites or removes it when [favorite] is false.
   Future<bool> favorite({required int id, required bool favorite}) =>
       _itemAction(id, 'fave', undo: !favorite);
 
-  /// Upvotes [id] or withdraws the vote when [upvote] is false.
   Future<bool> upvote({required int id, required bool upvote}) =>
       _itemAction(id, 'vote', how: upvote ? 'up' : 'un');
 
-  /// Downvotes [id] or withdraws the vote when [downvote] is false.
   Future<bool> downvote({required int id, required bool downvote}) =>
       _itemAction(id, 'vote', how: downvote ? 'down' : 'un');
 
   /// Uses the action token offered for [id], never a reply's token.
-  ///
-  /// Votes must match [how] exactly. For flags, favorites and vouches, [undo]
-  /// tells us whether the offered link would make or reverse the change.
   Future<bool> _itemAction(
     int id,
     String path, {
@@ -415,10 +368,8 @@ class AuthRepository extends PostableRepository with Loggable {
       final String cookie = result.cookie;
       final Options options = sessionOptions(cookie);
 
-      // Reuse the same item and direction checks when verifying a flag.
       _ActionLink? readAction(Document page) {
         if (path == 'vouch') {
-          // Keep the opposite link only as evidence of the current state.
           _ActionLink? inverse;
           for (final VouchLink link in VouchLink.fromPage(page)) {
             if (link.id != id) continue;

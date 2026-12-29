@@ -15,11 +15,7 @@ import 'package:hacki/services/app_lifecycle_service.dart';
 part 'auth_event.dart';
 part 'auth_state.dart';
 
-/// Tracks the local account, its public profile and its item actions.
 class AuthBloc extends Bloc<AuthEvent, AuthState> with Loggable {
-  /// Restores the saved account and listens for profile retries and vouches.
-  ///
-  /// Without [threadVouches], only local actions update the saved vouches.
   AuthBloc({
     Stream<void>? profileRetries,
     Stream<ThreadVouches>? threadVouches,
@@ -53,32 +49,16 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> with Loggable {
     add(AuthInitialize());
   }
 
-  /// Manages credentials and sends authenticated item actions to Hacker News.
   final AuthRepository _authRepository;
-
-  /// Stores flags and vouches separately for each username.
   final PreferenceRepository _preferenceRepository;
-
-  /// Loads public profile details independently of the login session.
   final HackerNewsRepository _hackerNewsRepository;
-
-  /// Holds cached comments that must be cleared on logout.
   final SembastRepository _sembastRepository;
-
-  /// Retries a pending public profile lookup without refreshing the session.
   late final StreamSubscription<void> _retrySubscription;
-
-  /// Listens for vouch changes inferred from signed-in thread pages.
-  ///
-  /// [onThreadVouches] updates the active account's item menus using pages
-  /// Hacki already fetched. [close] cancels the listener.
   late final StreamSubscription<ThreadVouches>? _vouchSubscription;
 
-  /// Identifies the current login even if the user logs out and back in
-  /// with the same username while a vouch is pending.
+  // A pending vouch may outlive a logout and login to the same account.
   int _accountVersion = 0;
 
-  /// Signals when connectivity returns or the app resumes after launch.
   static Stream<void> _profileRetries() => StreamGroup.merge(<Stream<void>>[
     // Both platforms send the current status on subscription.
     // AuthInitialize already starts the first profile request.
@@ -95,7 +75,6 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> with Loggable {
     ),
   ]);
 
-  /// Stops both listeners before they can send events to a closed bloc.
   @override
   Future<void> close() async {
     await _vouchSubscription?.cancel();
@@ -103,9 +82,6 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> with Loggable {
     await super.close();
   }
 
-  /// Restores the account and item menus from storage without logging in.
-  ///
-  /// A login or logout during the read takes precedence over the saved state.
   Future<void> onInitialize(
     AuthInitialize event,
     Emitter<AuthState> emit,
@@ -174,7 +150,6 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> with Loggable {
     );
   }
 
-  /// Toggles acceptance of the user agreement in the login dialog.
   Future<void> onToggleAgreeToEULA(
     AuthToggleAgreeToEULA event,
     Emitter<AuthState> emit,
@@ -182,7 +157,6 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> with Loggable {
     emit(state.copyWith(agreedToEULA: !state.agreedToEULA));
   }
 
-  /// Restores flags for [username] without blocking login on a read error.
   Future<Set<int>> _loadFlags(String username) async {
     try {
       return await _preferenceRepository.flaggedItemIds(username);
@@ -192,9 +166,6 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> with Loggable {
     }
   }
 
-  /// Updates the account's flags once Hacker News confirms the change.
-  ///
-  /// The user can still withdraw a saved flag after the item dies.
   Future<void> onFlag(AuthFlag event, Emitter<AuthState> emit) async {
     bool success = false;
 
@@ -230,7 +201,6 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> with Loggable {
     event.onResult?.call(success: success);
   }
 
-  /// Restores vouches for [username], falling back to an empty set on error.
   Future<Set<int>> _loadVouches(String username) async {
     try {
       return await _preferenceRepository.vouchedItemIds(username);
@@ -240,10 +210,8 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> with Loggable {
     }
   }
 
-  /// Applies a vouch or withdrawal only while the same account stays active.
   Future<void> onVouch(AuthVouch event, Emitter<AuthState> emit) async {
     final int id = event.item.id;
-    // A vouch can be withdrawn even after it helped restore the item.
     final bool removingSavedVouch =
         event.unvouch && state.vouchedItemIds.contains(id);
     if (!state.isLoggedIn ||
@@ -255,8 +223,6 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> with Loggable {
     }
 
     final int version = _accountVersion;
-
-    // The user can log out during either the request or the preference write.
     bool isCurrent() =>
         !emit.isDone && state.isLoggedIn && version == _accountVersion;
     bool success = false;
@@ -271,7 +237,6 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> with Loggable {
     event.onResult?.call(success: success && isCurrent());
   }
 
-  /// Merges the page's vouch states only if its reader is still signed in.
   Future<void> onThreadVouches(
     AuthThreadVouches event,
     Emitter<AuthState> emit,
@@ -280,10 +245,6 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> with Loggable {
     await _updateVouches(event.thread.vouched, emit);
   }
 
-  /// Adds or removes only the IDs explicitly listed in [changes].
-  ///
-  /// A missing link says nothing about the user's vouch. Keep other IDs
-  /// intact and skip the preference write if the menu state hasn't changed.
   Future<void> _updateVouches(
     Map<int, bool> changes,
     Emitter<AuthState> emit,
@@ -324,7 +285,6 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> with Loggable {
     await _finishLogin(username, emit);
   }
 
-  /// Signs in with the native form unless another login is in progress.
   Future<void> onLogin(AuthLogin event, Emitter<AuthState> emit) async {
     if (state.status.isLoading) return;
     emit(state.copyWith(status: Status.inProgress));
@@ -337,10 +297,6 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> with Loggable {
     await _finishLogin(successful ? event.username : null, emit);
   }
 
-  /// Completes either login flow with the verified [username].
-  ///
-  /// A null username signals login failure. A failed public profile lookup
-  /// leaves the account signed in so [onLoadProfile] can retry later.
   Future<void> _finishLogin(String? username, Emitter<AuthState> emit) async {
     if (!state.status.isLoading) return;
     if (username == null) {
@@ -357,7 +313,6 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> with Loggable {
       pending = true;
     }
     final Set<int> flags = await _loadFlags(username);
-    // Reauthentication can finish before the latest vouches reach storage.
     final bool sameAccount = state.isLoggedIn && state.username == username;
     final Set<int> vouches = sameAccount
         ? state.vouchedItemIds
@@ -376,9 +331,6 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> with Loggable {
     );
   }
 
-  /// Clears credentials, cached comments and the active account's UI state.
-  ///
-  /// Saved flags and vouches remain available for the next login.
   Future<void> onLogout(AuthLogout event, Emitter<AuthState> emit) async {
     _accountVersion++;
     await _authRepository.logout();
@@ -402,7 +354,6 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> with Loggable {
   String get logIdentifier => 'AuthBloc';
 }
 
-/// Provides profile updates to consumers that can skip item menu changes.
 extension AuthProfileStream on AuthBloc {
   /// Profile and sign-in changes that can trigger account-specific requests.
   ///

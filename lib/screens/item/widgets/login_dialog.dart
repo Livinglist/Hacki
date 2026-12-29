@@ -10,14 +10,9 @@ import 'package:hacki/styles/styles.dart';
 import 'package:hacki/utils/utils.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Offers two ways to sign in and uses the web form for session renewal.
 class LoginDialog extends StatefulWidget {
-  /// Shows only the web option when [reauthenticate] names an active account.
   const LoginDialog({this.reauthenticate, super.key});
 
-  /// The account shown in the renewal prompt, or null for a new login.
-  ///
-  /// [AuthBloc] checks the web session against the active account.
   final String? reauthenticate;
 
   @override
@@ -25,13 +20,9 @@ class LoginDialog extends StatefulWidget {
 }
 
 class _LoginDialogState extends State<LoginDialog> with ItemActionMixin {
-  /// Keeps the typed username if the user cancels the web form.
   final TextEditingController usernameController = TextEditingController();
-
-  /// Holds the native password until this dialog closes.
   final TextEditingController passwordController = TextEditingController();
 
-  /// Releases the native form fields when the whole dialog closes.
   @override
   void dispose() {
     usernameController.dispose();
@@ -39,7 +30,6 @@ class _LoginDialogState extends State<LoginDialog> with ItemActionMixin {
     super.dispose();
   }
 
-  /// Submits a password login only when both form fields have a value.
   void login() {
     final String username = usernameController.text;
     final String password = passwordController.text;
@@ -50,9 +40,6 @@ class _LoginDialogState extends State<LoginDialog> with ItemActionMixin {
     }
   }
 
-  /// Opens the Hacker News form and sends its cookie to [AuthBloc] to verify.
-  ///
-  /// Cancelling the form leaves this dialog and its fields intact.
   Future<void> webLogin() async {
     FocusScope.of(context).unfocus();
     final String? session = await HnLoginScreen.open(context);
@@ -60,12 +47,9 @@ class _LoginDialogState extends State<LoginDialog> with ItemActionMixin {
     context.read<AuthBloc>().add(AuthWebLogin(session));
   }
 
-  /// Presents the agreement and login choices or a same-account retry prompt.
   @override
   Widget build(BuildContext context) {
     final Widget dialog = BlocConsumer<AuthBloc, AuthState>(
-      // The account stays signed in during renewal. Ignore unrelated updates
-      // to its profile or flags while waiting for the login to succeed.
       listenWhen: (AuthState previous, AuthState current) =>
           previous.status.isLoading && current.status.isSuccessful,
       listener: (BuildContext context, AuthState state) {
@@ -80,10 +64,8 @@ class _LoginDialogState extends State<LoginDialog> with ItemActionMixin {
       },
       builder: (BuildContext context, AuthState state) {
         final String? account = widget.reauthenticate;
-        // Only the initial login asks the user to accept the agreement.
         final bool canLogin = account != null || state.agreedToEULA;
         final ThemeData theme = Theme.of(context);
-        // Both ways to sign in share the same agreement state.
         final ButtonStyle loginStyle = ElevatedButton.styleFrom(
           backgroundColor: canLogin ? theme.colorScheme.primary : Palette.grey,
           foregroundColor: theme.colorScheme.onPrimary,
@@ -92,7 +74,6 @@ class _LoginDialogState extends State<LoginDialog> with ItemActionMixin {
           ),
         );
 
-        // Both grey buttons stay tappable to explain how to proceed.
         void showAgreementReminder() {
           FocusScope.of(context).unfocus();
           context.showSnackBar(
@@ -101,7 +82,6 @@ class _LoginDialogState extends State<LoginDialog> with ItemActionMixin {
           );
         }
 
-        // Reuse the same button in the initial dialog and the retry prompt.
         final Widget webButton = ElevatedButton(
           onPressed: canLogin ? webLogin : showAgreementReminder,
           style: loginStyle,

@@ -12,9 +12,8 @@ import 'package:logger/logger.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
-/// Exercises normal HN session verification without saving real credentials.
+// Exercise normal HN session verification without persisting real credentials.
 class _DiscardingPreferences extends Fake implements PreferenceRepository {
-  /// Checks that web login passes no password and discards the session.
   @override
   Future<void> setAuth({
     required String username,
@@ -25,7 +24,6 @@ class _DiscardingPreferences extends Fake implements PreferenceRepository {
   }
 }
 
-/// Verifies an interactive login and cookie cleanup on a phone or tablet.
 void main() {
   final IntegrationTestWidgetsFlutterBinding binding =
       IntegrationTestWidgetsFlutterBinding.ensureInitialized();
@@ -37,7 +35,6 @@ void main() {
     (WidgetTester tester) async {
       final WebUri home = WebUri(Constants.hackerNewsHomepageLink);
       final CookieManager browser = CookieManager.instance();
-      // Inspect only cookie presence so failures never print a live session.
       Future<bool> hasSession() async =>
           await browser.getCookie(url: home, name: 'user') != null;
       if (await hasSession()) {
@@ -60,8 +57,6 @@ void main() {
       addTearDown(router.dispose);
       locator.registerSingleton<Logger>(Logger(level: Level.off));
       addTearDown(locator.unregister<Logger>);
-      // Allow real taps and keyboard input for this test, then restore the
-      // binding so subsequent tests keep their usual input and frame timing.
       final LiveTestWidgetsFlutterBindingFramePolicy policy =
           binding.framePolicy;
       final bool propagate = binding.shouldPropagateDevicePointerEvents;

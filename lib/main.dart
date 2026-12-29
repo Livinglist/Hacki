@@ -181,8 +181,6 @@ class HackiApp extends StatelessWidget {
   /// [TabCubit] reads both lists from [PreferenceCubit] during construction.
   final TabOrderPreference initialTabOrder;
 
-  /// Starts [AuthBloc] with the app so it can receive vouch updates from
-  /// the first thread the user opens.
   @override
   Widget build(BuildContext context) {
     return MultiBlocProvider(
@@ -215,7 +213,6 @@ class HackiApp extends StatelessWidget {
         BlocProvider<AuthBloc>(
           lazy: false,
           create: (BuildContext context) => AuthBloc(
-            // Reuse signed-in thread reads to pick up vouches made on HN.
             threadVouches: locator.get<HackerNewsWebRepository>().threadVouches,
           ),
         ),

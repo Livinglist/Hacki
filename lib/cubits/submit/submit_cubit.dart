@@ -25,20 +25,13 @@ class SubmitCubit extends Cubit<SubmitState> {
     emit(state.copyWith(text: text));
   }
 
-  /// Submits the current story and keeps its fields available for a retry.
-  ///
-  /// A missing or empty title leaves the state unchanged. A rejected request
-  /// or an exception reports [Status.failure] while the cubit is open.
   Future<void> submit() async {
-    // Validate the title before the screen starts showing progress.
     final String? title = state.title;
     if (title == null || title.isEmpty) return;
 
     emit(state.copyWith(status: Status.inProgress));
 
     try {
-      // A login challenge can complete the request with a false result.
-      // Only a confirmed submission should dismiss the editor.
       final bool successful = await _postRepository.submit(
         title: title,
         url: state.url,

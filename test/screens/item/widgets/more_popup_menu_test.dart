@@ -28,7 +28,6 @@ final Comment _comment = Comment.fromJson(const <String, dynamic>{
   'text': 'A comment',
 });
 
-/// Checks available menu choices and the action returned on dismissal.
 void main() {
   late MockHackerNewsRepository hackerNewsRepository;
   late _MockPreferenceCubit preferenceCubit;

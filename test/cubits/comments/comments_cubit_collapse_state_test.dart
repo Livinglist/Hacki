@@ -64,7 +64,6 @@ Future<void> _waitUntilLoaded(CommentsCubit cubit) async {
       .timeout(const Duration(seconds: 5));
 }
 
-/// Checks which collapsed threads survive reloads and changes of data source.
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -326,7 +325,6 @@ void main() {
       when(
         () => hackerNewsRepository.fetchItem(id: _threadId),
       ).thenAnswer((_) async => root());
-      // Match both anonymous and signed-in reads of the same thread.
       Stream<Comment> fetchFromWeb() => webRepository.fetchCommentsStream(
         any(),
         cookie: any(named: 'cookie'),

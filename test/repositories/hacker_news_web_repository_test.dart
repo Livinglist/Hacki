@@ -16,7 +16,6 @@ import '../mocks/mocks.dart';
 
 class _MockRemoteConfigCubit extends Mock implements RemoteConfigCubit {}
 
-/// Checks how Hacker News pages become stories, comments and account updates.
 void main() {
   group('Hacker News lists', () {
     late _MockRemoteConfigCubit remoteConfigCubit;
@@ -509,7 +508,6 @@ by <a href="user?id=alice">
         text: 'Second',
         marks: '[dead] <a href="vouch?id=3&amp;auth=v">vouch</a>',
       );
-      // Observe the same page with and without a cookie on the request.
       final List<ThreadVouches> updates = <ThreadVouches>[];
       final StreamSubscription<ThreadVouches> subscription = repository
           .threadVouches
