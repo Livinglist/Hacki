@@ -665,6 +665,7 @@
   "Unfavorite": "取消收藏",
   "Unflag": "撤销举报",
   "Unpin": "取消置顶",
+  "Update Android System WebView to log in without affecting your in-app browser session.": "请更新 Android System WebView，以便在不影响应用内浏览器登录状态的情况下登录。",
   "Updated Flutter to 3.50.4.": "Flutter 已更新至 3.50.4。",
   "Updated colors across onboarding and thread screens": "更新了新手引导和讨论串页面的配色。",
   "Updated thread appearance with multi-color indent lines": "讨论串现在使用多种颜色的缩进线。",

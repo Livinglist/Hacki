@@ -665,6 +665,7 @@
   "Unfavorite": "Retirer des favoris",
   "Unflag": "Annuler le signalement",
   "Unpin": "Désépingler",
+  "Update Android System WebView to log in without affecting your in-app browser session.": "Mettez à jour Android System WebView pour vous connecter sans perturber votre session dans le navigateur intégré.",
   "Updated Flutter to 3.50.4.": "Flutter passe à la version 3.50.4.",
   "Updated colors across onboarding and thread screens": "Mise à jour des couleurs du guide de prise en main et des fils",
   "Updated thread appearance with multi-color indent lines": "Les fils affichent désormais des lignes de retrait de plusieurs couleurs",
