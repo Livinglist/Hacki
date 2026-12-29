@@ -11,7 +11,6 @@ import 'package:hacki/extensions/extensions.dart';
 import 'package:hacki/models/models.dart';
 import 'package:hacki/repositories/postable_repository.dart';
 import 'package:hacki/repositories/preference_repository.dart';
-import 'package:hacki/repositories/vouch_link.dart';
 import 'package:html/dom.dart' show Document, Element;
 import 'package:html/parser.dart';
 
