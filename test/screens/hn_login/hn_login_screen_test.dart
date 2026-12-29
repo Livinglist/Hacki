@@ -12,13 +12,21 @@ import 'package:material_ui/material_ui.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 import 'package:webview_flutter_platform_interface/webview_flutter_platform_interface.dart';
 
+/// The only host allowed to navigate the top-level login page.
 const String _host = 'news.ycombinator.com';
+
+/// The initial request after the old session has been cleared.
 const String _login = 'https://$_host/login';
 
+/// Models the cookie store shared by the web form and the article browser.
 class _Cookies extends Fake implements CookieManager {
+  /// Includes unrelated cookies that login must leave alone.
   final List<Cookie> jar = <Cookie>[];
+
+  /// Set to false to simulate a store that cannot remove an old session.
   bool canDelete = true;
 
+  /// Checks the lookup URL and leaves domain and path filtering to Hacki.
   @override
   Future<List<Cookie>> getCookies({
     required WebUri url,
@@ -29,6 +37,7 @@ class _Cookies extends Fake implements CookieManager {
     return jar;
   }
 
+  /// Removes only the requested name, domain and path combination.
   @override
   Future<bool> deleteCookie({
     required WebUri url,
@@ -50,19 +59,24 @@ class _Cookies extends Fake implements CookieManager {
   }
 }
 
+/// Runs the login widget with simulated platform events and no network.
 class _WebViewPlatform extends WebViewPlatform {
+  /// The callbacks registered by the most recent login attempt.
   late _Delegate delegate;
 
+  /// Intercepts the initial request before it can reach Hacker News.
   @override
   PlatformWebViewController createPlatformWebViewController(
     PlatformWebViewControllerCreationParams params,
   ) => _Controller(params);
 
+  /// Exposes the current attempt's callbacks to the test.
   @override
   PlatformNavigationDelegate createPlatformNavigationDelegate(
     PlatformNavigationDelegateCreationParams params,
   ) => delegate = _Delegate(params);
 
+  /// Supplies a layout placeholder on hosts without a native web view.
   @override
   PlatformWebViewWidget createPlatformWebViewWidget(
     PlatformWebViewWidgetCreationParams params,
@@ -70,16 +84,20 @@ class _WebViewPlatform extends WebViewPlatform {
 }
 
 class _Controller extends PlatformWebViewController {
+  /// Accepts the creation parameters passed by the real login widget.
   _Controller(super.params) : super.implementation();
 
+  /// Verifies the form URL without submitting credentials.
   @override
   Future<void> loadRequest(LoadRequestParams params) async {
     expectSync(params.uri.toString(), _login);
   }
 
+  /// Accepts script configuration without executing page scripts.
   @override
   Future<void> setJavaScriptMode(JavaScriptMode javaScriptMode) async {}
 
+  /// Leaves event delivery to the delegate captured by the fake platform.
   @override
   Future<void> setPlatformNavigationDelegate(
     PlatformNavigationDelegate handler,
@@ -87,18 +105,25 @@ class _Controller extends PlatformWebViewController {
 }
 
 class _WebView extends PlatformWebViewWidget {
+  /// Stands in for the platform view inside the real route or sheet.
   _WebView(super.params) : super.implementation();
 
+  /// Fills the available space so tests can measure the bottom inset.
   @override
   Widget build(BuildContext context) => const SizedBox.expand();
 }
 
 class _Delegate extends PlatformNavigationDelegate {
+  /// Holds callbacks for a single simulated browser.
   _Delegate(super.params) : super.implementation();
 
+  /// Asks Hacki whether to allow a frame or top-level navigation.
   late NavigationRequestCallback navigate;
+
+  /// Simulates a page completion after a test updates the cookie store.
   late PageEventCallback finish;
 
+  /// Captures the navigation policy so tests can try different origins.
   @override
   Future<void> setOnNavigationRequest(
     NavigationRequestCallback callback,
@@ -106,21 +131,27 @@ class _Delegate extends PlatformNavigationDelegate {
     navigate = callback;
   }
 
+  /// Ignores page starts because tests drive completion directly.
   @override
   Future<void> setOnPageStarted(PageEventCallback callback) async {}
 
+  /// Retains the callback so a test can fire it even after cancellation.
   @override
   Future<void> setOnPageFinished(PageEventCallback callback) async {
     finish = callback;
   }
 
+  /// Accepts the error handler without simulating resource failures.
   @override
   Future<void> setOnWebResourceError(WebResourceErrorCallback callback) async {}
 }
 
+/// Checks phone and tablet login with controlled navigation and cookies.
 void main() {
+  // Each test starts with a fresh web view and cookie store.
   late _WebViewPlatform platform;
   late _Cookies cookies;
+  // Keep the pending result and original dialog to check dismissal order.
   late Future<String?> result;
   late Element dialog;
 
@@ -141,6 +172,7 @@ void main() {
     cookies = _Cookies();
   });
 
+  // Reuse the app's routes and verify which presentation covers the dialog.
   Future<void> open(WidgetTester tester, {bool tablet = false}) async {
     tester.view
       ..devicePixelRatio = 1

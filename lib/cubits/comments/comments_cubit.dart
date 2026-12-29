@@ -240,9 +240,11 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
 
   bool get hasNewComment => state.comments.any((Comment c) => c.isNew);
 
-  /// The session to request the thread's pages with, or null to request them
-  /// anonymously. Hacker News includes dead comments, with their text, only in
-  /// pages requested by a logged in user who turned on showdead.
+  /// The saved cookie for Show Dead Comments, or null for a public thread.
+  ///
+  /// Hacker News includes the text of dead comments only for signed-in users
+  /// who enabled `showdead` in their profile. If Hacki's setting is off or
+  /// the cookie is unavailable, the thread loads anonymously.
   Future<String?> get _showDeadSession async {
     if (!_preferenceCubit.state.isShowDeadEnabled) return null;
 
@@ -525,6 +527,10 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
     return toBuildable(fetched);
   }
 
+  /// Loads the initial thread from the cache, the API or the website.
+  ///
+  /// When [isFetchingFromWebAllowed] permits a website read, Show Dead
+  /// Comments can use an existing session without starting a login.
   Future<void> init({
     bool shouldOnlyShowTargetComment = false,
     bool shouldUseCommentCacheInMemory = false,
@@ -705,6 +711,10 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
           ..onError((_) => emit(state.copyWith(status: CommentsStatus.error)));
   }
 
+  /// Reloads the thread while preserving collapsed comments.
+  ///
+  /// A web refresh uses the cookie available at refresh time. A signed-out
+  /// page leaves the account and its saved session intact.
   Future<void> refresh({
     required AppExceptionHandler? onError,
     bool fetchFromWeb = true,

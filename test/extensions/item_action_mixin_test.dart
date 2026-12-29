@@ -14,17 +14,24 @@ import 'package:mocktail/mocktail.dart';
 
 import '../mocks/mocks.dart';
 
+/// Exercises the real item action callbacks without building a whole thread.
 class _ActionButton extends StatefulWidget {
+  /// Selects which action to exercise on [item].
   const _ActionButton(this.item, this.vouch);
 
+  /// A story or comment whose status controls action eligibility.
   final Item item;
+
+  /// Whether a tap exercises the vouch flow instead of flagging.
   final bool vouch;
 
+  /// Gives the mixin a mounted context for confirmation and feedback.
   @override
   State<_ActionButton> createState() => _ActionButtonState();
 }
 
 class _ActionButtonState extends State<_ActionButton> with ItemActionMixin {
+  /// Chooses the same vouch direction as the menu for the active account.
   @override
   Widget build(BuildContext context) {
     final bool vouched = context
@@ -41,6 +48,7 @@ class _ActionButtonState extends State<_ActionButton> with ItemActionMixin {
   }
 }
 
+/// Checks eligibility, confirmation and feedback for flags and vouches.
 void main() {
   final Story story = Story.fromJson(const <String, dynamic>{
     'id': 42,
@@ -59,6 +67,7 @@ void main() {
 
   tearDown(locator.reset);
 
+  // Restore the requested account state before tapping the action.
   Future<void> tapAction(
     WidgetTester tester,
     Item item, {

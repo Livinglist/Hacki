@@ -17,6 +17,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../mocks/mocks.dart';
 
+/// Supplies the home screen's login prompt stream without loading an account.
 class _MockAuthBloc extends MockBloc<AuthEvent, AuthState>
     implements AuthBloc {}
 
@@ -36,6 +37,7 @@ class _MockHideCubit extends MockCubit<HideState> implements HideCubit {}
 class _MockNotificationCubit extends MockCubit<NotificationState>
     implements NotificationCubit {}
 
+/// Exercises the home tabs with stored preferences and no pending login.
 void main() {
   setUp(() {
     locator

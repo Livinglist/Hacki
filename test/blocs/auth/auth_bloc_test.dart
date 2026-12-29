@@ -14,6 +14,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../mocks/mocks.dart';
 
+/// Checks which profile and item updates belong to the active account.
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -449,6 +450,7 @@ void main() {
     }
   });
 
+  // Wait for a fresh bloc to restore saved item IDs and finish its lookup.
   Future<AuthBloc> restore() async {
     final AuthBloc bloc = buildBloc(
       preferenceRepository: PreferenceRepository(),
@@ -600,6 +602,7 @@ void main() {
       'dead': true,
     });
 
+    // Observe the result the UI receives, including rejected or stale actions.
     Future<bool> vouch(AuthBloc bloc, {Item? item, bool unvouch = false}) {
       final Completer<bool> result = Completer<bool>();
       bloc.add(

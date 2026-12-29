@@ -47,6 +47,10 @@ class VoteCubit extends Cubit<VoteState> {
     emit(state.copyWith(vote: parsedVote));
   }
 
+  /// Upvotes the item or cancels an existing upvote.
+  ///
+  /// With [cancelIfVoted] set to false, an existing upvote counts as success
+  /// without sending another request.
   Future<bool> upvote({bool cancelIfVoted = true}) async {
     if (!_authBloc.state.isLoggedIn) {
       HapticFeedbackUtils.error();
@@ -70,6 +74,10 @@ class VoteCubit extends Cubit<VoteState> {
     return _submitVote(Vote.up);
   }
 
+  /// Downvotes the item or cancels an existing downvote.
+  ///
+  /// Both actions require at least [_karmaThreshold] karma. The caller can
+  /// check [VoteState.status] for the result.
   Future<void> downvote() async {
     if (!_authBloc.state.isLoggedIn) {
       emit(state.copyWith(status: VoteStatus.failureNotLoggedIn));
@@ -90,7 +98,13 @@ class VoteCubit extends Cubit<VoteState> {
     await _submitVote(Vote.down);
   }
 
+  /// Sends [vote] or its cancellation and saves the change on success.
+  ///
+  /// Returns true only if the cubit can still report success to the account
+  /// that started the request. A rejected request leaves the saved vote intact.
   Future<bool> _submitVote(Vote vote) async {
+    // Keep the local change tied to this account even if the user switches
+    // accounts while the request is in flight.
     final String username = _authBloc.state.username;
     final int id = state.item.id;
     final bool cancel = state.vote == vote;

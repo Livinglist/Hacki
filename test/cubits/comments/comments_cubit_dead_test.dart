@@ -41,12 +41,14 @@ Comment _comment(
   'dead': dead,
 });
 
+/// Covers dead comment visibility and the optional use of a saved session.
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   late PreferenceState preferences;
   late MockHackerNewsRepository repository;
   late CommentsCubit cubit;
+  // Track cookie reads separately from thread requests to detect a login.
   late MockAuthRepository auth;
   late _Web web;
 
@@ -140,6 +142,7 @@ void main() {
         () => repository.fetchItem(id: alive.id),
       ).thenAnswer((_) async => alive);
       when(auth.savedSessionCookie).thenAnswer((_) async => session);
+      // Match the saved cookie exactly, including an anonymous read.
       Stream<Comment> request() =>
           web.fetchCommentsStream(any(), cookie: session);
       when(request).thenAnswer((_) => const Stream<Comment>.empty());

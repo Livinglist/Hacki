@@ -35,7 +35,7 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen>
     with RouteAware, ItemActionMixin, Loggable {
-  // Keep the selected page when switching between mobile and split layouts.
+  /// Keeps the selected page when switching between mobile and split layouts.
   final GlobalKey<State<HomeTabs>> tabsKey = GlobalKey<State<HomeTabs>>();
   late final StreamSubscription<List<SharedMediaFile>>
   intentDataStreamSubscription;
@@ -44,11 +44,18 @@ class _HomeScreenState extends State<HomeScreen>
   late final StreamSubscription<StoriesDownloadStatus>
   downloadStreamSubscription;
 
+  /// Listens for actions that require the user to sign in again.
   late final StreamSubscription<String> loginSubscription;
+
+  /// Whether a prompt is open, including while its web form covers it.
   bool promptingForLogin = false;
 
+  /// Offers web login if [account] is still active and no prompt is open.
+  ///
+  /// The user can retry the failed action after signing in.
   Future<void> promptForLogin(String account) async {
     if (promptingForLogin || !mounted) return;
+    // A request can finish after the user logs out or switches accounts.
     final AuthState auth = context.read<AuthBloc>().state;
     if (!auth.isLoggedIn || auth.username != account) return;
     promptingForLogin = true;
@@ -63,6 +70,7 @@ class _HomeScreenState extends State<HomeScreen>
     }
   }
 
+  /// Listens for sign-in requests once per home screen, across tab changes.
   @override
   void initState() {
     super.initState();
@@ -115,6 +123,7 @@ class _HomeScreenState extends State<HomeScreen>
       });
   }
 
+  /// Stops incoming prompts and other home events when the screen goes away.
   @override
   void dispose() {
     loginSubscription.cancel();
@@ -125,6 +134,7 @@ class _HomeScreenState extends State<HomeScreen>
     super.dispose();
   }
 
+  /// Shares the same tab selection between phone and split-view layouts.
   @override
   Widget build(BuildContext context) {
     final BlocBuilder<PreferenceCubit, PreferenceState>

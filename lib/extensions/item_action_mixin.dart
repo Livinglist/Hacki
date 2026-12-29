@@ -52,6 +52,8 @@ mixin ItemActionMixin<T extends StatefulWidget> on State<T> {
     return Future<void>.value();
   }
 
+  /// Handles the menu selection only if the widget that opened the sheet
+  /// is still mounted when it closes.
   void onMoreTapped(
     Item item,
     Rect? rect, {
@@ -103,6 +105,7 @@ mixin ItemActionMixin<T extends StatefulWidget> on State<T> {
             onFlagTapped(item);
           case MenuAction.vouch:
           case MenuAction.unvouch:
+            // Preserve the choice even if a thread update changed the menu.
             onVouchTapped(item, unvouch: action == MenuAction.unvouch);
           case MenuAction.block:
             onBlockTapped(item, isBlocked: isBlocked);
@@ -261,8 +264,13 @@ mixin ItemActionMixin<T extends StatefulWidget> on State<T> {
       context.read<PreferenceCubit>().state.isShowDeadEnabled &&
       (item.isDeadWithText || (item is Story && item.title.trim().isNotEmpty));
 
+  /// Checks karma and asks for confirmation before adding a new vouch.
+  ///
+  /// Set [unvouch] to withdraw a saved vouch without those checks. Only show
+  /// the result to the account that initiated the action.
   Future<void> onVouchTapped(Item item, {bool unvouch = false}) async {
     final AuthBloc auth = context.read<AuthBloc>();
+    // Keep the original account across the dialog and the server request.
     final AuthState account = auth.state;
     if (!account.isLoggedIn) {
       showSnackBar(
@@ -321,6 +329,9 @@ mixin ItemActionMixin<T extends StatefulWidget> on State<T> {
     );
   }
 
+  /// Asks whether to help restore the story or comment.
+  ///
+  /// Dismissal without choosing a button returns null.
   Future<bool?> _confirmVouch(Item item) {
     final bool isStory = item is Story;
     return showDialog<bool>(

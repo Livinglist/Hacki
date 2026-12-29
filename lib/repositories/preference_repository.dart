@@ -20,9 +20,15 @@ class PreferenceRepository with Loggable {
        _prefs = prefs ?? SharedPreferences.getInstance(),
        _secureStorage = secureStorage ?? const FlutterSecureStorage();
 
+  /// Identifies the active account after its credentials have been saved.
   static const String _usernameKey = 'username';
+
+  /// Holds the password from native login, if the user supplied one.
   static const String _passwordKey = 'password';
+
+  /// Stores the cookie with its owner's username to prevent cross-account use.
   static const String _sessionKey = 'session';
+
   static const String _blocklistKey = 'blocklist';
   static const String _filterKeywordsKey = 'filterKeywords';
   static const String _filterDomainsKey = 'filterDomains';
@@ -89,10 +95,13 @@ class PreferenceRepository with Loggable {
     return order;
   }
 
+  /// Whether this device remembers an account, even without a saved cookie.
   Future<bool> get loggedIn async => await username != null;
 
+  /// The active account in secure storage, or null while signed out.
   Future<String?> get username async => _secureStorage.read(key: _usernameKey);
 
+  /// The native login password available for session renewal, if any.
   Future<String?> get password async => _secureStorage.read(key: _passwordKey);
 
   Future<bool?> getBool(String key) =>
@@ -233,6 +242,7 @@ class PreferenceRepository with Loggable {
     }
   }
 
+  /// Clears the account and credentials while retaining per-user preferences.
   Future<void> removeAuth() async {
     await _secureStorage.delete(key: _usernameKey);
     await _secureStorage.delete(key: _passwordKey);
@@ -242,8 +252,8 @@ class PreferenceRepository with Loggable {
   /// The Hacker News session saved for [username], if any.
   ///
   /// Secure storage keeps the cookie across launches so Hacki can reuse it
-  /// without reading the password. A cookie saved for another account is
-  /// ignored.
+  /// without reading the password. Returns null for invalid JSON, a missing
+  /// or empty cookie, or a session belonging to another account.
   Future<String?> sessionCookie({required String username}) async {
     final String? saved = await _secureStorage.read(key: _sessionKey);
     if (saved == null) return null;
@@ -260,6 +270,7 @@ class PreferenceRepository with Loggable {
     return null;
   }
 
+  /// Replaces the cookie for [username] without touching the saved password.
   Future<void> setSessionCookie({
     required String username,
     required String cookie,
@@ -269,6 +280,7 @@ class PreferenceRepository with Loggable {
     aOptions: AndroidOptions.defaultOptions,
   );
 
+  /// Drops a rejected session while keeping the account available for login.
   Future<void> removeSessionCookie() => _secureStorage.delete(key: _sessionKey);
 
   //#region fav
@@ -426,26 +438,36 @@ class PreferenceRepository with Loggable {
   //#endregion
 
   static String _getFlagsKey(String username) => 'flags_$username';
+
+  /// The account-specific key for vouches, which survive logout like flags.
   static String _getVouchesKey(String username) => 'vouches_$username';
 
+  /// Items [username] has flagged through Hacki on this device.
   Future<Set<int>> flaggedItemIds(String username) =>
       _itemIds(_getFlagsKey(username));
 
+  /// Replaces the saved flags for [username] with [ids] after a flag or undo.
   Future<void> updateFlaggedItemIds(String username, Set<int> ids) =>
       _updateItemIds(_getFlagsKey(username), ids);
 
+  /// Vouches for [username] recorded in Hacki or found on signed-in threads.
+  ///
+  /// A restored item can still offer the option to undo a vouch.
   Future<Set<int>> vouchedItemIds(String username) =>
       _itemIds(_getVouchesKey(username));
 
+  /// Replaces the saved vouches for [username] with the complete set of [ids].
   Future<void> updateVouchedItemIds(String username, Set<int> ids) =>
       _updateItemIds(_getVouchesKey(username), ids);
 
+  /// The distinct item IDs under [key], ignoring entries that fail to parse.
   Future<Set<int>> _itemIds(String key) async {
     final SharedPreferences prefs = await _prefs;
     final List<String> ids = prefs.getStringList(key) ?? const <String>[];
     return ids.map(int.tryParse).whereType<int>().toSet();
   }
 
+  /// Stores [ids] as strings to preserve the existing flag list format.
   Future<void> _updateItemIds(String key, Set<int> ids) async {
     final SharedPreferences prefs = await _prefs;
     await prefs.setStringList(key, ids.map((int id) => id.toString()).toList());

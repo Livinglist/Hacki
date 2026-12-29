@@ -9,9 +9,12 @@ import 'package:mocktail/mocktail.dart';
 
 import '../mocks/mocks.dart';
 
+/// Exercises form reads, session recovery and confirmation of each write.
 void main() {
+  // Different values make a retry with the old session observable.
   const String cookie = 'user=alice&session';
   const String renewedCookie = 'user=alice&renewed';
+  // Minimal forms isolate the hidden fields required for each action.
   const String commentForm = '''
     <form action="comment" method="post">
       <input type="hidden" name="parent" value="42">
@@ -29,9 +32,12 @@ void main() {
   late Dio dio;
   late MockAuthRepository auth;
   late PostRepository repository;
+  // Retain the request order to detect duplicate writes after a challenge.
   late List<RequestOptions> requests;
+  // A redirect back to the editor lets the test serve a different saved form.
   late String form;
   String? formAfterPost;
+  // A null destination simulates a response without a success redirect.
   late String? redirect;
 
   setUp(() {
@@ -75,6 +81,7 @@ void main() {
     await locator.reset();
   });
 
+  // Check that the form read and the only write use the same HN session.
   void expectForm(String page, String action, Map<String, dynamic> fields) {
     expect(requests, hasLength(2));
     for (final RequestOptions request in requests) {

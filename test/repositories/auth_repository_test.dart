@@ -26,13 +26,20 @@ class _HackerNewsAdapter implements HttpClientAdapter {
   final List<_Request> requests = <_Request>[];
   final List<String> itemPages = <String>[];
   int statusCode = HttpStatus.found;
+
+  /// The redirect after an item action. Login always redirects to news.
   String location = 'item?id=42';
+
+  /// The front page used to verify which account owns a web session.
   String news =
       '<span class="pagetop"><a id="me" href="user?id=alice">alice</a></span>';
   List<String> cookies = <String>[
     'user=alice&0123abcd; Expires=Wed, 15 Dec 2027 00:00:00 GMT; HttpOnly',
   ];
 
+  /// Records each request and serves item pages in the order supplied.
+  ///
+  /// Separate responses let tests check which steps repeat after renewal.
   @override
   Future<ResponseBody> fetch(
     RequestOptions options,
@@ -68,6 +75,7 @@ class _HackerNewsAdapter implements HttpClientAdapter {
   void close({bool force = false}) {}
 }
 
+/// Checks session persistence and authenticated actions with simulated HTTP.
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   late MockPreferenceRepository preferenceRepository;
@@ -317,6 +325,7 @@ void main() {
   group('native login', () {
     late PreferenceRepository prefs;
 
+    // Recreate both repositories to exercise the secure storage format.
     AuthRepository restart() =>
         AuthRepository(dio: dio, preferenceRepository: PreferenceRepository());
 

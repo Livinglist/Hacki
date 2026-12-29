@@ -108,6 +108,8 @@ Future<void> applyIosLaunchDeepLink() async {
   router.go(location);
 }
 
+/// Hacki's navigation routes, including the phone login page opened by
+/// [HnLoginScreen.open] with the current login attempt's arguments.
 final GoRouter router = GoRouter(
   navigatorKey: navigatorKey,
   observers: <NavigatorObserver>[
@@ -159,6 +161,8 @@ final GoRouter router = GoRouter(
         GoRoute(
           path: HnLoginScreen.routeName,
           pageBuilder: (_, GoRouterState state) {
+            // A deep link cannot supply the state HnLoginScreen.open needs
+            // to clean up the session after dismissal.
             final Object? args = state.extra;
             if (args is! HnLoginScreenArgs) {
               throw GoError(

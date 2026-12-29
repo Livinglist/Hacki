@@ -6,6 +6,7 @@ import 'package:mocktail/mocktail.dart';
 
 class _MockPostRepository extends Mock implements PostRepository {}
 
+/// Checks that a rejected story stays editable until a retry succeeds.
 void main() {
   test('keeps a rejected submission for retry until accepted', () async {
     final _MockPostRepository repository = _MockPostRepository();

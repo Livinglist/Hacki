@@ -5,18 +5,25 @@ import 'package:html/dom.dart' show Document, Element;
 /// Only the item ID and current vouch state may be saved. The token belongs
 /// to the session that fetched this page.
 class VouchLink {
+  /// Keeps the action token with the validated item and direction.
   const VouchLink._(this.id, this.auth, this.how);
 
+  /// The story or comment this link acts on, which can be a nested reply.
   final int id;
+
+  /// The authorization token for this link in the current session.
   final String auth;
 
   /// The direction to send, or null for links that use `un=t` instead.
   final String? how;
 
+  /// Whether the link withdraws a vouch the reader has already made.
   bool get unvouch => how != 'up';
 
-  // A link pasted into a comment or story cannot describe the reader's
-  // vouch state or supply an action token.
+  /// Whether [link] is part of a story or comment supplied by a user.
+  ///
+  /// A pasted link cannot describe the reader's vouch state or supply an
+  /// action token.
   static bool _inPost(Element link) {
     for (Element? node = link.parent; node != null; node = node.parent) {
       if (node.classes.contains('commtext') ||
@@ -28,12 +35,17 @@ class VouchLink {
     return false;
   }
 
+  /// The vouch and unvouch actions with an unambiguous direction on [page].
+  ///
+  /// Skips malformed links, repeated parameters and labels that conflict
+  /// with the requested action.
   static Iterable<VouchLink> fromPage(Document page) sync* {
     for (final Element link in page.querySelectorAll(
       'a[href^="vouch?"], a[href^="/vouch?"]',
     )) {
       final Uri? uri = Uri.tryParse(link.attributes['href']!);
       if (uri == null || _inPost(link)) continue;
+      // Preserve duplicate values so we can reject conflicting parameters.
       final Map<String, List<String>> params;
       try {
         params = uri.queryParametersAll;

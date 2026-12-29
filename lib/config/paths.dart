@@ -3,7 +3,10 @@ import 'package:hacki/screens/screens.dart';
 abstract final class Paths {
   static const LogsPaths logs = LogsPaths._();
   static const HomePaths home = HomePaths._();
+
+  /// The full-screen login route used by [HnLoginScreen.open] on phones.
   static const HnLoginPaths hnLogin = HnLoginPaths._();
+
   static const ItemPaths item = ItemPaths._();
   static const SharePaths share = SharePaths._();
   static const QrCodePaths qrCode = QrCodePaths._();
@@ -19,9 +22,12 @@ class HomePaths with RootPaths {
   String get landing => rootPath('');
 }
 
+/// Paths for presenting the Hacker News form through the app router.
 class HnLoginPaths with RootPaths {
+  /// Exposes the login path through [Paths.hnLogin].
   const HnLoginPaths._();
 
+  /// The absolute path for a login attempt with [HnLoginScreenArgs].
   String get landing => rootPath(HnLoginScreen.routeName);
 }
 
