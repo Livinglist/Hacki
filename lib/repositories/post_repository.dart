@@ -96,10 +96,16 @@ class PostRepository extends PostableRepository with Loggable {
         );
         if (form == null || _hidden(form, 'id') != '$id') return false;
         final String? value = form.querySelector('textarea[name="text"]')?.text;
-        return value == text.replaceAll('\r\n', '\n');
+        if (value == null) return false;
+        final String submitted = _normalizedEditText(text);
+        return submitted.isNotEmpty && _normalizedEditText(value) == submitted;
       },
     );
   }
+
+  // Preserve indentation and internal spacing when comparing the saved edit.
+  static String _normalizedEditText(String text) =>
+      text.replaceAll('\r\n', '\n').replaceAll('\r', '\n').trimRight();
 
   static String? _hidden(Element form, String name) {
     final String? value = form

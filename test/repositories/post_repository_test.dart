@@ -133,6 +133,49 @@ void main() {
     expect(requests.last.followRedirects, isFalse);
   });
 
+  test(
+    'compares line endings and trailing whitespace without changing the POST',
+    () async {
+      const String submitted = '  first\r\nsecond\rthird\nlast \t\r\n';
+      form = editForm;
+      redirect = '/edit?id=42';
+      formAfterPost = editForm.replaceFirst(
+        'Original',
+        '  first\nsecond\nthird&#13;last\n\n',
+      );
+
+      expect(await repository.edit(id: 42, text: submitted), isTrue);
+      final RequestOptions post = requests.singleWhere(
+        (RequestOptions request) => request.method == 'POST',
+      );
+      expect(post.data, containsPair('text', submitted));
+    },
+  );
+
+  test('keeps leading and internal whitespace significant in edits', () async {
+    redirect = '/edit?id=42';
+    for (final String saved in <String>[
+      'first  line\n  second',
+      '  first line\n  second',
+      '  first  line\nsecond',
+    ]) {
+      form = editForm;
+      formAfterPost = editForm.replaceFirst('Original', saved);
+      expect(
+        await repository.edit(id: 42, text: '  first  line\n  second\n'),
+        isFalse,
+        reason: saved,
+      );
+    }
+  });
+
+  test('a blank form cannot confirm a whitespace-only edit', () async {
+    form = editForm;
+    redirect = '/edit?id=42';
+    formAfterPost = editForm.replaceFirst('Original', '');
+    expect(await repository.edit(id: 42, text: '  \r\n'), isFalse);
+  });
+
   test('an unchanged or invalid edit form does not confirm a save', () async {
     redirect = 'edit?id=42';
     final String changed = editForm.replaceFirst('Original', 'Changed');
