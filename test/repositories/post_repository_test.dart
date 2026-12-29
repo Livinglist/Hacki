@@ -242,6 +242,16 @@ void main() {
     });
   });
 
+  test('a signed-out submission page never receives the draft', () async {
+    // Captured from https://news.ycombinator.com/submitlink without cookies.
+    form = await File(
+      'test/fixtures/hn/signed_out_submitlink.html',
+    ).readAsString();
+    expect(await repository.submit(title: 'Draft'), isFalse);
+    expect(requests.single.method, 'GET');
+    verify(() => auth.renewSession(cookie)).called(1);
+  });
+
   test('makes no requests without a session', () async {
     when(auth.sessionCookie).thenAnswer((_) async => null);
     expect(await repository.comment(parentId: 42, text: 'Draft'), isFalse);

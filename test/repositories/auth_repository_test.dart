@@ -351,13 +351,14 @@ void main() {
     });
 
     test('renews an expired cookie before sending the vote once', () async {
+      adapter.location = 'item?id=8863';
       adapter.cookies = <String>['user=alice&renewed; HttpOnly'];
       adapter.itemPages.addAll(<String>[
-        '<span class="pagetop"><a href="login">login</a></span>',
-        '<a href="vote?id=42&amp;how=up&amp;auth=fresh">up</a>',
+        await File('test/fixtures/hn/signed_out_item.html').readAsString(),
+        '<a href="vote?id=8863&amp;how=up&amp;auth=fresh">up</a>',
       ]);
       adapter.requests.clear();
-      expect(await restart().upvote(id: 42, upvote: true), isTrue);
+      expect(await restart().upvote(id: 8863, upvote: true), isTrue);
       expect(
         adapter.requests.map((_Request request) => request.uri.path),
         <String>['/item', '/login', '/item', '/vote'],
