@@ -14,6 +14,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../mocks/mocks.dart';
 
+class _MockWebRepository extends Mock implements HackerNewsWebRepository {}
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -42,7 +44,7 @@ void main() {
 
   AuthBloc buildBloc({
     Stream<void> profileRetries = const Stream<void>.empty(),
-    Stream<ThreadVouches>? threadVouches,
+    Stream<ThreadVouches>? threadVouches = const Stream<ThreadVouches>.empty(),
     PreferenceRepository? preferenceRepository,
   }) => AuthBloc(
     profileRetries: profileRetries,
@@ -75,12 +77,28 @@ void main() {
       addTearDown(bloc.close);
       expect(bloc.state, equals(const AuthState.init()));
     });
+
+    test('listens to the registered web repository by default', () async {
+      final _MockWebRepository web = _MockWebRepository();
+      final StreamController<ThreadVouches> threads =
+          StreamController<ThreadVouches>();
+      addTearDown(threads.close);
+      when(() => web.threadVouches).thenAnswer((_) => threads.stream);
+      locator.registerSingleton<HackerNewsWebRepository>(web);
+      addTearDown(locator.unregister<HackerNewsWebRepository>);
+
+      final AuthBloc bloc = buildBloc(threadVouches: null);
+      expect(threads.hasListener, isTrue);
+      await bloc.close();
+      expect(threads.hasListener, isFalse);
+    });
   });
 
   group('AuthAppStarted', () {
     const String username = 'username';
     const String password = 'password';
     setUp(() {
+      reset(mockAuthRepository);
       when(
         () => mockAuthRepository.username,
       ).thenAnswer((_) => Future<String?>.value(username));
@@ -99,7 +117,7 @@ void main() {
         const AuthState.init().copyWith(status: Status.success),
       ],
       verify: (_) {
-        verify(() => mockAuthRepository.loggedIn).called(2);
+        verify(() => mockAuthRepository.loggedIn).called(1);
         verifyNever(() => mockAuthRepository.username);
         verifyNever(() => mockHackerNewsRepository.fetchUser(id: username));
       },

@@ -40,9 +40,9 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> with Loggable {
     on<AuthFlag>(onFlag);
     on<AuthVouch>(onVouch);
     on<AuthThreadVouches>(onThreadVouches);
-    _vouchSubscription = threadVouches?.listen((ThreadVouches thread) {
-      add(AuthThreadVouches(thread));
-    });
+    _vouchSubscription =
+        (threadVouches ?? locator.get<HackerNewsWebRepository>().threadVouches)
+            .listen((ThreadVouches thread) => add(AuthThreadVouches(thread)));
     _retrySubscription = (profileRetries ?? _profileRetries()).listen((_) {
       if (state.isProfilePending) add(AuthLoadProfile());
     });
@@ -54,7 +54,9 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> with Loggable {
   final HackerNewsRepository _hackerNewsRepository;
   final SembastRepository _sembastRepository;
   late final StreamSubscription<void> _retrySubscription;
-  late final StreamSubscription<ThreadVouches>? _vouchSubscription;
+
+  /// Keeps vouch menus in sync with signed-in threads Hacki already loaded.
+  late final StreamSubscription<ThreadVouches> _vouchSubscription;
 
   // A pending vouch may outlive a logout and login to the same account.
   int _accountVersion = 0;
@@ -77,7 +79,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> with Loggable {
 
   @override
   Future<void> close() async {
-    await _vouchSubscription?.cancel();
+    await _vouchSubscription.cancel();
     await _retrySubscription.cancel();
     await super.close();
   }

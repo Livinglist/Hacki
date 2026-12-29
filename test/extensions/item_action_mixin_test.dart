@@ -8,6 +8,7 @@ import 'package:hacki/blocs/blocs.dart';
 import 'package:hacki/config/locator.dart';
 import 'package:hacki/extensions/extensions.dart';
 import 'package:hacki/models/models.dart';
+import 'package:hacki/repositories/hacker_news_web_repository.dart';
 import 'package:logger/logger.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
@@ -111,6 +112,7 @@ void main() {
         lazy: false,
         create: (_) => AuthBloc(
           profileRetries: const Stream<void>.empty(),
+          threadVouches: const Stream<ThreadVouches>.empty(),
           authRepository: repository,
           preferenceRepository: prefs,
           hackerNewsRepository: hn,

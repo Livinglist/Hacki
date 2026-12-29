@@ -20,7 +20,6 @@ import 'package:hacki/cubits/cubits.dart';
 import 'package:hacki/l10n/l10n.dart';
 import 'package:hacki/models/preference.dart';
 import 'package:hacki/models/status.dart';
-import 'package:hacki/repositories/hacker_news_web_repository.dart';
 import 'package:hacki/repositories/preference_repository.dart';
 import 'package:hacki/screens/widgets/widgets.dart';
 import 'package:hacki/services/dialog_proxy.dart';
@@ -212,9 +211,7 @@ class HackiApp extends StatelessWidget {
         ),
         BlocProvider<AuthBloc>(
           lazy: false,
-          create: (BuildContext context) => AuthBloc(
-            threadVouches: locator.get<HackerNewsWebRepository>().threadVouches,
-          ),
+          create: (BuildContext context) => AuthBloc(),
         ),
         BlocProvider<HistoryCubit>(
           lazy: false,
