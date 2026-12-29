@@ -246,8 +246,8 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
   Future<String?> get _showDeadSession async {
     if (!_preferenceCubit.state.isShowDeadEnabled) return null;
 
-    // A thread refresh can happen without user input. Read only the saved
-    // cookie so browsing never submits an old password or triggers a CAPTCHA.
+    // A thread can refresh in the background. Leave session renewal and
+    // invalidation to actions that require a signed-in user.
     try {
       return await (_authRepository ?? locator.get<AuthRepository>())
           .savedSessionCookie();
@@ -255,21 +255,6 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
       logError('failed to get a session for dead comments: ${e.runtimeType}');
       return null;
     }
-  }
-
-  /// Discards the expired [session] without interrupting the public thread.
-  ///
-  /// Subsequent thread loads stay anonymous until the user signs in or an
-  /// action that requires authentication restores the session.
-  void _onShowDeadSessionExpired(String session) {
-    logInfo('the session for dead comments has expired.');
-    unawaited(
-      (_authRepository ?? locator.get<AuthRepository>())
-          .invalidateSession(session, prompt: false)
-          .catchError((Object e) {
-            logError('failed to drop the expired session: ${e.runtimeType}');
-          }),
-    );
   }
 
   /// A Retry-After response applies across threads until the wait expires.
@@ -646,13 +631,7 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
                 final String? session = await _showDeadSession;
                 logInfo('fetching comments of ${item.id} from web.');
                 commentStream = _hackerNewsWebRepository
-                    .fetchCommentsStream(
-                      updatedItem,
-                      cookie: session,
-                      onSessionExpired: session == null
-                          ? null
-                          : () => _onShowDeadSessionExpired(session),
-                    )
+                    .fetchCommentsStream(updatedItem, cookie: session)
                     .handleError((dynamic e) {
                       _streamSubscription?.cancel();
 
@@ -792,13 +771,7 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
               final String? session = await _showDeadSession;
               logInfo('fetching comments of ${item.id} from web.');
               commentStream = _hackerNewsWebRepository
-                  .fetchCommentsStream(
-                    updatedItem,
-                    cookie: session,
-                    onSessionExpired: session == null
-                        ? null
-                        : () => _onShowDeadSessionExpired(session),
-                  )
+                  .fetchCommentsStream(updatedItem, cookie: session)
                   .handleError((dynamic e) {
                     logError(e);
 

@@ -140,18 +140,15 @@ void main() {
         () => repository.fetchItem(id: alive.id),
       ).thenAnswer((_) async => alive);
       when(auth.savedSessionCookie).thenAnswer((_) async => session);
-      Stream<Comment> request() => web.fetchCommentsStream(
-        any(),
-        cookie: session,
-        onSessionExpired: any(named: 'onSessionExpired'),
-      );
+      Stream<Comment> request() =>
+          web.fetchCommentsStream(any(), cookie: session);
       when(request).thenAnswer((_) => const Stream<Comment>.empty());
 
       await cubit.refresh(onError: null);
-      verify(auth.savedSessionCookie).called(1);
-      verifyNever(auth.sessionCookie);
-      verify(request).called(1);
       await pumpEventQueue();
+      verify(auth.savedSessionCookie).called(1);
+      verifyNoMoreInteractions(auth);
+      verify(request).called(1);
     });
   }
 

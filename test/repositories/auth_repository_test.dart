@@ -551,7 +551,7 @@ void main() {
       },
     );
 
-    test('showdead cannot start a login, even after expiry', () async {
+    test('reading a discarded session never triggers login', () async {
       expect(await repository.savedSessionCookie(), isNull);
       saved = (username: 'alice', cookie: 'user=alice&old');
       expect(await repository.savedSessionCookie(), saved!.cookie);

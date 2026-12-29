@@ -265,9 +265,9 @@ class AuthRepository extends PostableRepository with Loggable {
   /// Discards a [cookie] rejected by Hacker News only if it still belongs to
   /// the current session.
   ///
-  /// Set [prompt] to false for optional reads so the user can keep browsing
-  /// anonymously. The next action that calls [sessionCookie] can then try to
-  /// restore the session or ask the user to sign in.
+  /// [renewSession] sets [prompt] to false to try the saved password before
+  /// asking the user to sign in. Optional thread reads never invalidate a
+  /// session.
   Future<void> invalidateSession(String cookie, {bool prompt = true}) async {
     if (_sessionCookie != cookie) return;
     final String? account = _sessionUsername;

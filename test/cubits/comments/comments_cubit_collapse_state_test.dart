@@ -328,7 +328,6 @@ void main() {
       Stream<Comment> fetchFromWeb() => webRepository.fetchCommentsStream(
         any(),
         cookie: any(named: 'cookie'),
-        onSessionExpired: any(named: 'onSessionExpired'),
       );
       when(
         fetchFromWeb,

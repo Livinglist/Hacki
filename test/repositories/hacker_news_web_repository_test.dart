@@ -451,7 +451,7 @@ by <a href="user?id=alice">
           marks: '[dead]',
         );
         final String first = _commentRow(id: 3, author: 'alice', text: 'First');
-        pages[1] = _page('$dead$first');
+        pages[1] = _page('$dead$first', topBar: _loggedInTopBar);
         pages[2] = _page(_commentRow(id: 4, author: 'carol', text: 'Second'));
 
         final List<Comment> comments = await repository
@@ -460,54 +460,38 @@ by <a href="user?id=alice">
 
         expect(comments.map((Comment comment) => comment.id), <int>[2, 3, 4]);
         expect(requests, hasLength(2));
+        expect(requests.last.headers[HttpHeaders.cookieHeader], 'user=session');
       },
     );
 
-    test('reports a session that Hacker News no longer accepts', () async {
-      final String row = _commentRow(id: 2, author: 'alice', text: 'Alive');
-      pages[1] = _page(row, topBar: _loggedOutTopBar);
-      pages[2] = _page(
-        _commentRow(id: 3, author: 'carol', text: 'More'),
-        topBar: _loggedOutTopBar,
-      );
-      int expired = 0;
-
-      final List<Comment> comments = await repository
-          .fetchCommentsStream(
-            story(descendants: 2),
-            cookie: 'user=session',
-            onSessionExpired: () => expired++,
-          )
-          .toList();
-
-      expect(comments.map((Comment comment) => comment.id), <int>[2, 3]);
-      expect(expired, 1);
-    });
-
     test(
-      'an accepted session or an anonymous request reports nothing',
+      'a signed-out page loads the rest of the thread anonymously',
       () async {
         final String row = _commentRow(id: 2, author: 'alice', text: 'Alive');
-        int expired = 0;
-
-        pages[1] = _page(row, topBar: _loggedInTopBar);
-        await repository
-            .fetchCommentsStream(
-              story(descendants: 1),
-              cookie: 'user=session',
-              onSessionExpired: () => expired++,
-            )
-            .toList();
-
         pages[1] = _page(row, topBar: _loggedOutTopBar);
-        await repository
-            .fetchCommentsStream(
-              story(descendants: 1),
-              onSessionExpired: () => expired++,
-            )
+        pages[2] = _page(
+          _commentRow(id: 3, author: 'carol', text: 'More'),
+          topBar: _loggedOutTopBar,
+        );
+        final List<Comment> comments = await repository
+            .fetchCommentsStream(story(descendants: 2), cookie: 'user=session')
             .toList();
 
-        expect(expired, 0);
+        expect(comments.map((Comment comment) => comment.id), <int>[2, 3]);
+        expect(requests, hasLength(2));
+        expect(
+          requests.first.headers[HttpHeaders.cookieHeader],
+          'user=session',
+        );
+        expect(
+          requests.last.headers.containsKey(HttpHeaders.cookieHeader),
+          isFalse,
+        );
+
+        await repository
+            .fetchCommentsStream(story(descendants: 1), cookie: 'user=session')
+            .toList();
+        expect(requests.last.headers[HttpHeaders.cookieHeader], 'user=session');
       },
     );
 

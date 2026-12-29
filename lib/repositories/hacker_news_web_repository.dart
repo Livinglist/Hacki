@@ -416,7 +416,8 @@ class HackerNewsWebRepository with Loggable {
   static const String _deadMarker = '[dead]';
 
   /// The login link of the top bar, which a logged in user does not get.
-  static const String _loginLinkSelector = '.pagetop a[href^="login"]';
+  static const String _loginLinkSelector =
+      '.pagetop a[href^="login"], .pagetop a[href^="/login"]';
 
   /// Fetches the comments of [item] from its Hacker News page.
   ///
@@ -425,15 +426,11 @@ class HackerNewsWebRepository with Loggable {
   /// text and they are yielded with [Comment.dead] set. A request carrying
   /// [cookie] is never cached and never leaves for the fallback backend.
   ///
-  /// [onSessionExpired] is called, at most once, when Hacker News answers a
-  /// request carrying [cookie] with the page it shows to logged out visitors.
-  Stream<Comment> fetchCommentsStream(
-    Item item, {
-    String? cookie,
-    VoidCallback? onSessionExpired,
-  }) async* {
+  /// If Hacker News returns a signed-out page, the rest of this thread loads
+  /// anonymously without changing the saved session.
+  Stream<Comment> fetchCommentsStream(Item item, {String? cookie}) async* {
     final bool isOnWifi = await _isOnWifi;
-    bool isSessionChecked = cookie == null;
+    String? pageCookie = cookie;
     final int itemId = item.id;
     final int? descendants = item is Story ? item.descendants : null;
     int parentTextCount = 0;
@@ -444,10 +441,10 @@ class HackerNewsWebRepository with Loggable {
         final Options option = Options(
           headers: <String, String>{
             ..._headers,
-            HttpHeaders.cookieHeader: ?cookie,
+            HttpHeaders.cookieHeader: ?pageCookie,
           },
           persistentConnection: true,
-          followRedirects: cookie == null,
+          followRedirects: pageCookie == null,
         );
 
         /// Be more conservative while user is on wifi.
@@ -465,11 +462,9 @@ class HackerNewsWebRepository with Loggable {
 
         final Document document = parse(data);
 
-        if (!isSessionChecked) {
-          isSessionChecked = true;
-          if (document.querySelector(_loginLinkSelector) != null) {
-            onSessionExpired?.call();
-          }
+        if (pageCookie != null &&
+            document.querySelector(_loginLinkSelector) != null) {
+          pageCookie = null;
         }
 
         final List<Element> elements = document.querySelectorAll(
