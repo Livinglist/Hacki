@@ -723,11 +723,10 @@ void main() {
       verifyNever(() => preferenceRepository.password);
     });
 
-    test('uses item-specific favorite and vouch links', () async {
+    test('uses item-specific favorite links', () async {
       adapter.itemPages.addAll(<String>[
         '<a href="/fave?id=42&amp;auth=f">favorite</a>',
         '<a href="/fave?id=42&amp;auth=f&amp;un=t">unfavorite</a>',
-        '<a href="/vouch?id=42&amp;auth=v">vouch</a>',
       ]);
       expect(await repository.favorite(id: 42, favorite: true), isTrue);
       expect(
@@ -736,9 +735,47 @@ void main() {
       );
       expect(await repository.favorite(id: 42, favorite: false), isTrue);
       expect(adapter.requests.last.uri.queryParameters['un'], 't');
+    });
+
+    test('vouches with the up token for the requested item only', () async {
+      adapter.itemPages.add('''
+        <a href="vouch?id=43&amp;how=up&amp;auth=reply">vouch</a>
+        <a href="vouch?id=42&amp;how=un&amp;auth=undo">unvouch</a>
+        <a href="/vouch?id=42&amp;how=up&amp;auth=v">vouch</a>
+      ''');
       expect(await repository.vouch(id: 42), isTrue);
-      expect(adapter.requests.last.uri.path, '/vouch');
-      expect(adapter.requests.last.uri.queryParameters['auth'], 'v');
+      expect(adapter.requests, hasLength(2));
+      final Uri action = adapter.requests.last.uri;
+      expect(action.path, '/vouch');
+      expect(action.queryParameters, <String, String>{
+        'id': '42',
+        'how': 'up',
+        'auth': 'v',
+        'goto': 'item?id=42',
+      });
+    });
+
+    test('a plain vouch link still sends how=up', () async {
+      adapter.itemPages.add('<a href="/vouch?id=42&amp;auth=v">vouch</a>');
+      expect(await repository.vouch(id: 42), isTrue);
+      expect(adapter.requests.last.uri.queryParameters['how'], 'up');
+    });
+
+    test('does not send an undo or ambiguous vouch link', () async {
+      for (final String link in <String>[
+        '<a href="vouch?id=42&amp;how=un&amp;auth=v">vouch</a>',
+        '<a href="vouch?id=42&amp;un=t&amp;auth=v">vouch</a>',
+        '<a href="vouch?id=42&amp;auth=v">unvouch</a>',
+        '<a href="vouch?id=42&amp;how=down&amp;auth=v">vouch</a>',
+        '<a href="vouch?id=42&amp;how=un&amp;how=up&amp;auth=v">vouch</a>',
+      ]) {
+        adapter.itemPages.add(link);
+        expect(await repository.vouch(id: 42), isFalse, reason: link);
+      }
+      expect(
+        adapter.requests.map((_Request r) => r.uri.path),
+        everyElement('/item'),
+      );
     });
 
     test('does not mistake a challenge or login redirect for a vote', () async {

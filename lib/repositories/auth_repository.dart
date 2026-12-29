@@ -333,7 +333,7 @@ class AuthRepository extends PostableRepository with Loggable {
 
   /// Vouches for a dead item so that it may be restored. Hacker News only
   /// accepts vouches from users with enough karma.
-  Future<bool> vouch({required int id}) => _itemAction(id, 'vouch');
+  Future<bool> vouch({required int id}) => _itemAction(id, 'vouch', how: 'up');
 
   Future<bool> favorite({required int id, required bool favorite}) =>
       _itemAction(id, 'fave', undo: !favorite);
@@ -374,7 +374,21 @@ class AuthRepository extends PostableRepository with Loggable {
             continue;
           }
           final Map<String, String> params = uri.queryParameters;
-          if (how != null && params['how'] != how) continue;
+          if (path == 'vouch') {
+            // Hacki only offers vouch. Never reuse an undo token, even when
+            // the link has no direction and only its label identifies it.
+            final String label = link.text.trim().toLowerCase();
+            final List<String>? directions = uri.queryParametersAll['how'];
+            if (params.containsKey('un') ||
+                label.contains('unvouch') ||
+                (directions == null
+                    ? label != 'vouch'
+                    : directions.length != 1 || directions.single != how)) {
+              continue;
+            }
+          } else if (how != null && params['how'] != how) {
+            continue;
+          }
           final String? auth = params['auth'];
           if (auth == null || auth.isEmpty) continue;
           return (auth: auth, undo: params.containsKey('un'));
