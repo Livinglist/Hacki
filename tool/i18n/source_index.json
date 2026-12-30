@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "revision": "683fd042dd6e5035eed589da5e6c49dbad4557ff",
+  "revision": "bac4ad3d65dc3419e2c24152e92be441bf9b5606",
   "files": {
     "lib/config/constants.dart": [
       "Added to Pins.",
@@ -411,7 +411,6 @@
       "Log in on Hacker News",
       "Logged in successfully! {face}",
       "Password",
-      "Please accept the End User Agreement to continue. {face}",
       "Username",
       "or"
     ],

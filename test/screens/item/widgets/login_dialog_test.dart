@@ -1,11 +1,13 @@
 import 'dart:async';
 
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hacki/blocs/blocs.dart';
 import 'package:hacki/config/constants.dart';
 import 'package:hacki/models/status.dart';
 import 'package:hacki/screens/item/widgets/login_dialog.dart';
+import 'package:hacki/utils/haptic_feedback_utils.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 
@@ -18,6 +20,8 @@ void main() {
     'Log in on Hacker News',
   );
   final Finder separator = find.text('or');
+
+  setUpAll(() => registerFallbackValue(AuthInitialize()));
 
   Future<MockAuthBloc> pumpDialog(
     WidgetTester tester, {
@@ -73,31 +77,72 @@ void main() {
   });
 
   for (final String label in <String>['Log in', 'Log in on Hacker News']) {
-    testWidgets('$label reminds the user to accept the agreement', (
+    testWidgets('$label shakes the unchecked agreement and gives feedback', (
       WidgetTester tester,
     ) async {
       final MockAuthBloc auth = await pumpDialog(tester);
       await tester.enterText(find.byType(TextField).first, 'alice');
       await tester.enterText(find.byType(TextField).last, 'pw');
-      await tester.tap(find.widgetWithText(ElevatedButton, label));
       await tester.pumpAndSettle();
 
-      expect(
-        find.descendant(
-          of: find.byType(LoginDialog),
-          matching: find.text(
-            'Please accept the End User Agreement to continue. '
-            '${Constants.happyFace}',
-          ),
-        ),
-        findsOneWidget,
+      final Finder checkbox = find.byIcon(Icons.check_box_outline_blank);
+      final Finder agreement = find.text('End User Agreement');
+      final Offset boxOrigin = tester.getCenter(checkbox);
+      final Offset linkOrigin = tester.getCenter(agreement);
+      final ModalRoute<dynamic>? dialog = ModalRoute.of(
+        tester.element(checkbox),
       );
-      expect(find.byType(SnackBar), findsOneWidget);
-      verifyNever(() => auth.add(AuthLogin(username: 'alice', password: 'pw')));
+      final bool wasEnabled = HapticFeedbackUtils.enabled;
+      addTearDown(() => HapticFeedbackUtils.enabled = wasEnabled);
+      final List<Object?> haptics = <Object?>[];
+      addTearDown(() {
+        tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+          SystemChannels.platform,
+          null,
+        );
+      });
+      tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        SystemChannels.platform,
+        (MethodCall call) async {
+          if (call.method == 'HapticFeedback.vibrate') {
+            haptics.add(call.arguments);
+          }
+          return null;
+        },
+      );
 
-      await tester.tap(find.byIcon(Icons.check_box_outline_blank));
+      for (final bool enabled in <bool>[true, false]) {
+        HapticFeedbackUtils.enabled = enabled;
+        haptics.clear();
+        await tester.tap(find.widgetWithText(ElevatedButton, label));
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 35));
+
+        final Offset movement = tester.getCenter(checkbox) - boxOrigin;
+        expect(movement.dx.abs(), greaterThan(0.1));
+        expect(movement.dy, closeTo(0, 0.01));
+        expect(
+          tester.getCenter(agreement) - linkOrigin,
+          offsetMoreOrLessEquals(movement),
+        );
+        await tester.pump(const Duration(milliseconds: 65));
+        final double nextDx = tester.getCenter(checkbox).dx - boxOrigin.dx;
+        expect(nextDx.sign, -movement.dx.sign);
+        expect(find.byType(SnackBar), findsNothing);
+
+        await tester.pumpAndSettle();
+        expect(tester.getCenter(checkbox), offsetMoreOrLessEquals(boxOrigin));
+        expect(tester.getCenter(agreement), offsetMoreOrLessEquals(linkOrigin));
+        expect(haptics, <String>[
+          if (enabled) 'HapticFeedbackType.errorNotification',
+        ]);
+        expect(find.byType(SnackBar), findsNothing);
+        expect(dialog?.isCurrent, isTrue);
+        verifyNever(() => auth.add(any()));
+      }
+
+      await tester.tap(checkbox);
       await tester.pumpAndSettle();
-      expect(find.byType(SnackBar), findsNothing);
       verify(() => auth.add(AuthToggleAgreeToEULA())).called(1);
     });
   }

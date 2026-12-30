@@ -1,3 +1,5 @@
+import 'dart:math' show pi, sin;
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hacki/blocs/blocs.dart';
@@ -19,15 +21,36 @@ class LoginDialog extends StatefulWidget {
   State<LoginDialog> createState() => _LoginDialogState();
 }
 
-class _LoginDialogState extends State<LoginDialog> with ItemActionMixin {
+class _LoginDialogState extends State<LoginDialog>
+    with SingleTickerProviderStateMixin, ItemActionMixin {
   final TextEditingController usernameController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
 
+  /// Drives the checkbox and its label together for either login button.
+  late final AnimationController agreementShake;
+
+  @override
+  void initState() {
+    super.initState();
+    agreementShake = AnimationController(
+      vsync: this,
+      duration: AppDurations.ms400,
+    );
+  }
+
   @override
   void dispose() {
+    agreementShake.dispose();
     usernameController.dispose();
     passwordController.dispose();
     super.dispose();
+  }
+
+  /// Restarts the reminder on each tap while the agreement is unchecked.
+  void shakeAgreement() {
+    FocusScope.of(context).unfocus();
+    HapticFeedbackUtils.error();
+    agreementShake.forward(from: 0);
   }
 
   void login() {
@@ -49,7 +72,7 @@ class _LoginDialogState extends State<LoginDialog> with ItemActionMixin {
 
   @override
   Widget build(BuildContext context) {
-    final Widget dialog = BlocConsumer<AuthBloc, AuthState>(
+    return BlocConsumer<AuthBloc, AuthState>(
       listenWhen: (AuthState previous, AuthState current) =>
           previous.status.isLoading && current.status.isSuccessful,
       listener: (BuildContext context, AuthState state) {
@@ -74,16 +97,8 @@ class _LoginDialogState extends State<LoginDialog> with ItemActionMixin {
           ),
         );
 
-        void showAgreementReminder() {
-          FocusScope.of(context).unfocus();
-          context.showSnackBar(
-            content: 'Please accept the End User Agreement to continue. {face}'
-                .i18nWith(<String, Object>{'face': Constants.happyFace}),
-          );
-        }
-
         final Widget webButton = ElevatedButton(
-          onPressed: canLogin ? webLogin : showAgreementReminder,
+          onPressed: canLogin ? webLogin : shakeAgreement,
           style: loginStyle,
           child: Text(
             'Log in on Hacker News'.i18n,
@@ -159,58 +174,72 @@ class _LoginDialogState extends State<LoginDialog> with ItemActionMixin {
                     ),
                   ),
                 ),
-              Row(
-                mainAxisSize: MainAxisSize.min,
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: <Widget>[
-                  IconButton(
-                    icon: Icon(
-                      state.agreedToEULA
-                          ? Icons.check_box
-                          : Icons.check_box_outline_blank,
-                      color: state.agreedToEULA
-                          ? Theme.of(context).colorScheme.primary
-                          : Palette.grey,
+              AnimatedBuilder(
+                animation: agreementShake,
+                builder: (BuildContext context, Widget? child) {
+                  // Let each of the three shakes travel a little less.
+                  final double t = agreementShake.value;
+                  final double dx = Dimens.pt8 * (1 - t) * sin(6 * pi * t);
+                  return Transform.translate(
+                    offset: Offset(dx, 0),
+                    child: child,
+                  );
+                },
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: <Widget>[
+                    IconButton(
+                      icon: Icon(
+                        state.agreedToEULA
+                            ? Icons.check_box
+                            : Icons.check_box_outline_blank,
+                        color: state.agreedToEULA
+                            ? Theme.of(context).colorScheme.primary
+                            : Palette.grey,
+                      ),
+                      onPressed: () {
+                        agreementShake.reset();
+                        context.read<AuthBloc>().add(AuthToggleAgreeToEULA());
+                      },
                     ),
-                    onPressed: () {
-                      context.removeSnackBar();
-                      context.read<AuthBloc>().add(AuthToggleAgreeToEULA());
-                    },
-                  ),
-                  Expanded(
-                    child: Text.rich(
-                      TextSpan(
-                        children: <InlineSpan>[
-                          TextSpan(
-                            text: 'I agree to '.i18n,
-                            style: const TextStyle(fontWeight: FontWeight.w500),
-                          ),
-                          WidgetSpan(
-                            child: Transform.translate(
-                              offset: const Offset(0, 1),
-                              child: TapDownWrapper(
-                                onTap: () => LinkUtils.launch(
-                                  Constants.endUserAgreementLink,
-                                  context,
-                                ),
-                                child: Text(
-                                  'End User Agreement'.i18n,
-                                  style: TextStyle(
-                                    color: Theme.of(
-                                      context,
-                                    ).colorScheme.primary,
-                                    decoration: TextDecoration.underline,
-                                    fontWeight: FontWeight.w600,
+                    Expanded(
+                      child: Text.rich(
+                        TextSpan(
+                          children: <InlineSpan>[
+                            TextSpan(
+                              text: 'I agree to '.i18n,
+                              style: const TextStyle(
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
+                            WidgetSpan(
+                              child: Transform.translate(
+                                offset: const Offset(0, 1),
+                                child: TapDownWrapper(
+                                  onTap: () => LinkUtils.launch(
+                                    Constants.endUserAgreementLink,
+                                    context,
+                                  ),
+                                  child: Text(
+                                    'End User Agreement'.i18n,
+                                    style: TextStyle(
+                                      color: Theme.of(
+                                        context,
+                                      ).colorScheme.primary,
+                                      decoration: TextDecoration.underline,
+                                      fontWeight: FontWeight.w600,
+                                    ),
                                   ),
                                 ),
                               ),
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
               Padding(
                 padding: const EdgeInsets.only(right: Dimens.pt12),
@@ -225,7 +254,7 @@ class _LoginDialogState extends State<LoginDialog> with ItemActionMixin {
                       child: Text('Cancel'.i18n),
                     ),
                     ElevatedButton(
-                      onPressed: canLogin ? login : showAgreementReminder,
+                      onPressed: canLogin ? login : shakeAgreement,
                       style: loginStyle,
                       child: Text('Log in'.i18n),
                     ),
@@ -254,13 +283,6 @@ class _LoginDialogState extends State<LoginDialog> with ItemActionMixin {
           ],
         );
       },
-    );
-    if (widget.reauthenticate != null) return dialog;
-
-    // Keep the reminder above the modal barrier and dismiss it with the
-    // dialog. The success message uses the underlying screen's messenger.
-    return ScaffoldMessenger(
-      child: Scaffold(backgroundColor: Colors.transparent, body: dialog),
     );
   }
 }
