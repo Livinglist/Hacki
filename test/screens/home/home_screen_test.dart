@@ -17,6 +17,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../mocks/mocks.dart';
 
+class _MockAuthBloc extends MockBloc<AuthEvent, AuthState>
+    implements AuthBloc {}
+
 class _MockStoriesBloc extends MockBloc<StoriesEvent, StoriesState>
     implements StoriesBloc {}
 
@@ -62,6 +65,10 @@ void main() {
       final PreferenceRepository repository = PreferenceRepository();
       final TabOrderPreference initialTabOrder = await repository
           .initializeTabOrderPreference();
+      final _MockAuthBloc auth = _MockAuthBloc();
+      when(
+        () => auth.loginRequired,
+      ).thenAnswer((_) => const Stream<String>.empty());
       final _MockStoriesBloc stories = _MockStoriesBloc();
       final _MockReminderCubit reminder = _MockReminderCubit();
       final _MockSplitViewCubit splitView = _MockSplitViewCubit();
@@ -102,6 +109,7 @@ void main() {
                 create: (BuildContext context) =>
                     TabCubit(preferenceCubit: context.read<PreferenceCubit>()),
               ),
+              BlocProvider<AuthBloc>.value(value: auth),
               BlocProvider<StoriesBloc>.value(value: stories),
               BlocProvider<ReminderCubit>.value(value: reminder),
               BlocProvider<SplitViewCubit>.value(value: splitView),

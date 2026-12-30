@@ -198,29 +198,37 @@ class PreferenceRepository with Loggable {
     });
   }
 
+  /// Saves the session and, for native logins, the password used to renew it.
+  ///
+  /// Web reauthentication for the same [username] updates only the cookie.
+  /// When switching accounts, writing a null [password] to secure storage
+  /// deletes the previous account's password.
   Future<void> setAuth({
     required String username,
-    required String password,
+    required String cookie,
+    String? password,
   }) async {
-    const AndroidOptions androidOptions = AndroidOptions.defaultOptions;
+    if (password == null && await this.username == username) {
+      return setSessionCookie(username: username, cookie: cookie);
+    }
+
+    // Publish the username last so an interrupted account switch cannot pair
+    // one user's password with another user's name.
+    await _secureStorage.delete(key: _usernameKey);
     try {
-      await _secureStorage.write(
-        key: _usernameKey,
-        value: username,
-        aOptions: androidOptions,
-      );
+      await setSessionCookie(username: username, cookie: cookie);
       await _secureStorage.write(
         key: _passwordKey,
         value: password,
-        aOptions: androidOptions,
+        aOptions: AndroidOptions.defaultOptions,
       );
-    } catch (_) {
-      try {
-        await _secureStorage.deleteAll(aOptions: androidOptions);
-      } catch (e) {
-        logError(e);
-      }
-
+      await _secureStorage.write(
+        key: _usernameKey,
+        value: username,
+        aOptions: AndroidOptions.defaultOptions,
+      );
+    } on Exception {
+      await removeAuth();
       rethrow;
     }
   }
@@ -231,9 +239,11 @@ class PreferenceRepository with Loggable {
     await removeSessionCookie();
   }
 
-  /// The Hacker News session saved for [username], if there is one. It is
-  /// kept next to the password so that the app does not have to log in again
-  /// on every launch.
+  /// The Hacker News session saved for [username], if any.
+  ///
+  /// Secure storage keeps the cookie across launches so Hacki can reuse it
+  /// without reading the password. A cookie saved for another account is
+  /// ignored.
   Future<String?> sessionCookie({required String username}) async {
     final String? saved = await _secureStorage.read(key: _sessionKey);
     if (saved == null) return null;
@@ -416,20 +426,29 @@ class PreferenceRepository with Loggable {
   //#endregion
 
   static String _getFlagsKey(String username) => 'flags_$username';
+  static String _getVouchesKey(String username) => 'vouches_$username';
 
-  Future<Set<int>> flaggedItemIds(String username) async {
+  Future<Set<int>> flaggedItemIds(String username) =>
+      _itemIds(_getFlagsKey(username));
+
+  Future<void> updateFlaggedItemIds(String username, Set<int> ids) =>
+      _updateItemIds(_getFlagsKey(username), ids);
+
+  Future<Set<int>> vouchedItemIds(String username) =>
+      _itemIds(_getVouchesKey(username));
+
+  Future<void> updateVouchedItemIds(String username, Set<int> ids) =>
+      _updateItemIds(_getVouchesKey(username), ids);
+
+  Future<Set<int>> _itemIds(String key) async {
     final SharedPreferences prefs = await _prefs;
-    final List<String> ids =
-        prefs.getStringList(_getFlagsKey(username)) ?? const <String>[];
+    final List<String> ids = prefs.getStringList(key) ?? const <String>[];
     return ids.map(int.tryParse).whereType<int>().toSet();
   }
 
-  Future<void> updateFlaggedItemIds(String username, Set<int> ids) async {
+  Future<void> _updateItemIds(String key, Set<int> ids) async {
     final SharedPreferences prefs = await _prefs;
-    await prefs.setStringList(
-      _getFlagsKey(username),
-      ids.map((int id) => id.toString()).toList(),
-    );
+    await prefs.setStringList(key, ids.map((int id) => id.toString()).toList());
   }
 
   //#region blocklist

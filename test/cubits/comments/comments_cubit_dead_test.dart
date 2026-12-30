@@ -47,6 +47,8 @@ void main() {
   late PreferenceState preferences;
   late MockHackerNewsRepository repository;
   late CommentsCubit cubit;
+  late MockAuthRepository auth;
+  late _Web web;
 
   final Comment alive = _comment(1, text: 'A live comment about Rust');
   final Comment deadByOp = _comment(
@@ -80,6 +82,8 @@ void main() {
   setUp(() {
     locator.registerSingleton<Logger>(MockLogger());
     repository = MockHackerNewsRepository();
+    auth = MockAuthRepository();
+    web = _Web();
     showDead(enabled: true);
     final _Preferences preferenceCubit = _Preferences();
     when(() => preferenceCubit.state).thenAnswer((_) => preferences);
@@ -109,7 +113,8 @@ void main() {
       commentCache: CommentCache(),
       offlineRepository: _Offline(),
       hackerNewsRepository: repository,
-      hackerNewsWebRepository: _Web(),
+      hackerNewsWebRepository: web,
+      authRepository: auth,
       collapseStateCacheRepository: _Collapse(),
       appLifecycleService: lifecycle,
     );
@@ -125,6 +130,27 @@ void main() {
     await cubit.close();
     await locator.reset();
   });
+
+  setUpAll(() => registerFallbackValue(alive));
+
+  for (final String? session in <String?>[null, 'user=me&session']) {
+    test('showdead refresh only reads a saved session ($session)', () async {
+      cubit.emit(cubit.state.copyWith(item: alive, isOfflineReading: false));
+      when(
+        () => repository.fetchItem(id: alive.id),
+      ).thenAnswer((_) async => alive);
+      when(auth.savedSessionCookie).thenAnswer((_) async => session);
+      Stream<Comment> request() =>
+          web.fetchCommentsStream(any(), cookie: session);
+      when(request).thenAnswer((_) => const Stream<Comment>.empty());
+
+      await cubit.refresh(onError: null);
+      await pumpEventQueue();
+      verify(auth.savedSessionCookie).called(1);
+      verifyNoMoreInteractions(auth);
+      verify(request).called(1);
+    });
+  }
 
   group('dead comment in a separate thread', () {
     late Comment fetched;

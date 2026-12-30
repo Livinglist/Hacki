@@ -16,6 +16,7 @@ import 'package:hacki/main.dart';
 import 'package:hacki/models/models.dart';
 import 'package:hacki/repositories/repositories.dart';
 import 'package:hacki/screens/home/widgets/widgets.dart';
+import 'package:hacki/screens/item/widgets/login_dialog.dart';
 import 'package:hacki/screens/screens.dart';
 import 'package:hacki/screens/widgets/widgets.dart';
 import 'package:hacki/services/services.dart';
@@ -35,7 +36,7 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen>
     with RouteAware, ItemActionMixin, Loggable {
   // Keep the selected page when switching between mobile and split layouts.
-  final GlobalKey<State<HomeTabs>> _tabsKey = GlobalKey<State<HomeTabs>>();
+  final GlobalKey<State<HomeTabs>> tabsKey = GlobalKey<State<HomeTabs>>();
   late final StreamSubscription<List<SharedMediaFile>>
   intentDataStreamSubscription;
   late final StreamSubscription<String?> notificationStreamSubscription;
@@ -43,9 +44,31 @@ class _HomeScreenState extends State<HomeScreen>
   late final StreamSubscription<StoriesDownloadStatus>
   downloadStreamSubscription;
 
+  late final StreamSubscription<String> loginSubscription;
+  bool promptingForLogin = false;
+
+  Future<void> promptForLogin(String account) async {
+    if (promptingForLogin || !mounted) return;
+    final AuthState auth = context.read<AuthBloc>().state;
+    if (!auth.isLoggedIn || auth.username != account) return;
+    promptingForLogin = true;
+    try {
+      await showDialog<void>(
+        context: context,
+        barrierDismissible: false,
+        builder: (_) => LoginDialog(reauthenticate: account),
+      );
+    } finally {
+      promptingForLogin = false;
+    }
+  }
+
   @override
   void initState() {
     super.initState();
+    loginSubscription = context.read<AuthBloc>().loginRequired.listen(
+      promptForLogin,
+    );
 
     downloadStreamSubscription = context
         .read<StoriesBloc>()
@@ -94,6 +117,7 @@ class _HomeScreenState extends State<HomeScreen>
 
   @override
   void dispose() {
+    loginSubscription.cancel();
     intentDataStreamSubscription.cancel();
     notificationStreamSubscription.cancel();
     siriSuggestionStreamSubscription.cancel();
@@ -139,7 +163,7 @@ class _HomeScreenState extends State<HomeScreen>
           (TabCubit cubit) => cubit.state.tabs,
         );
         return HomeTabs(
-          key: _tabsKey,
+          key: tabsKey,
           tabs: tabs,
           isHackerNewsThemeEnabled: preferenceState.isHackerNewsThemeEnabled,
           isSwipeGestureEnabled: preferenceState.isSwipeGestureEnabled,

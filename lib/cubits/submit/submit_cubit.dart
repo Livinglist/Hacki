@@ -25,18 +25,24 @@ class SubmitCubit extends Cubit<SubmitState> {
     emit(state.copyWith(text: text));
   }
 
-  void submit() {
+  Future<void> submit() async {
+    final String? title = state.title;
+    if (title == null || title.isEmpty) return;
+
     emit(state.copyWith(status: Status.inProgress));
 
-    if (state.title?.isNotEmpty ?? false) {
-      _postRepository
-          .submit(title: state.title!, url: state.url, text: state.text)
-          .then((bool successful) {
-            emit(state.copyWith(status: Status.success));
-          })
-          .onError((Object? error, StackTrace stackTrace) {
-            emit(state.copyWith(status: Status.failure));
-          });
+    try {
+      final bool successful = await _postRepository.submit(
+        title: title,
+        url: state.url,
+        text: state.text,
+      );
+      if (isClosed) return;
+      emit(
+        state.copyWith(status: successful ? Status.success : Status.failure),
+      );
+    } on Exception {
+      if (!isClosed) emit(state.copyWith(status: Status.failure));
     }
   }
 }

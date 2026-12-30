@@ -451,7 +451,7 @@ by <a href="user?id=alice">
           marks: '[dead]',
         );
         final String first = _commentRow(id: 3, author: 'alice', text: 'First');
-        pages[1] = _page('$dead$first');
+        pages[1] = _page('$dead$first', topBar: _loggedInTopBar);
         pages[2] = _page(_commentRow(id: 4, author: 'carol', text: 'Second'));
 
         final List<Comment> comments = await repository
@@ -460,56 +460,77 @@ by <a href="user?id=alice">
 
         expect(comments.map((Comment comment) => comment.id), <int>[2, 3, 4]);
         expect(requests, hasLength(2));
+        expect(requests.last.headers[HttpHeaders.cookieHeader], 'user=session');
       },
     );
-
-    test('reports a session that Hacker News no longer accepts', () async {
-      final String row = _commentRow(id: 2, author: 'alice', text: 'Alive');
-      pages[1] = _page(row, topBar: _loggedOutTopBar);
-      pages[2] = _page(
-        _commentRow(id: 3, author: 'carol', text: 'More'),
-        topBar: _loggedOutTopBar,
-      );
-      int expired = 0;
-
-      final List<Comment> comments = await repository
-          .fetchCommentsStream(
-            story(descendants: 2),
-            cookie: 'user=session',
-            onSessionExpired: () => expired++,
-          )
-          .toList();
-
-      expect(comments.map((Comment comment) => comment.id), <int>[2, 3]);
-      expect(expired, 1);
-    });
 
     test(
-      'an accepted session or an anonymous request reports nothing',
+      'a signed-out page loads the rest of the thread anonymously',
       () async {
         final String row = _commentRow(id: 2, author: 'alice', text: 'Alive');
-        int expired = 0;
-
-        pages[1] = _page(row, topBar: _loggedInTopBar);
-        await repository
-            .fetchCommentsStream(
-              story(descendants: 1),
-              cookie: 'user=session',
-              onSessionExpired: () => expired++,
-            )
-            .toList();
-
         pages[1] = _page(row, topBar: _loggedOutTopBar);
-        await repository
-            .fetchCommentsStream(
-              story(descendants: 1),
-              onSessionExpired: () => expired++,
-            )
+        pages[2] = _page(
+          _commentRow(id: 3, author: 'carol', text: 'More'),
+          topBar: _loggedOutTopBar,
+        );
+        final List<Comment> comments = await repository
+            .fetchCommentsStream(story(descendants: 2), cookie: 'user=session')
             .toList();
 
-        expect(expired, 0);
+        expect(comments.map((Comment comment) => comment.id), <int>[2, 3]);
+        expect(requests, hasLength(2));
+        expect(
+          requests.first.headers[HttpHeaders.cookieHeader],
+          'user=session',
+        );
+        expect(
+          requests.last.headers.containsKey(HttpHeaders.cookieHeader),
+          isFalse,
+        );
+
+        await repository
+            .fetchCommentsStream(story(descendants: 1), cookie: 'user=session')
+            .toList();
+        expect(requests.last.headers[HttpHeaders.cookieHeader], 'user=session');
       },
     );
+
+    test('only signed-in threads report existing vouches', () async {
+      final String first = _commentRow(
+        id: 2,
+        author: 'bob',
+        text: 'First',
+        marks: '[dead] <a href="vouch?id=2&amp;how=un&amp;auth=u">unvouch</a>',
+      );
+      final String second = _commentRow(
+        id: 3,
+        author: 'carol',
+        text: 'Second',
+        marks: '[dead] <a href="vouch?id=3&amp;auth=v">vouch</a>',
+      );
+      // Only the live comment counts toward the story's descendant total.
+      final String live = _commentRow(id: 4, author: 'dan', text: 'Third');
+      final List<ThreadVouches> updates = <ThreadVouches>[];
+      final StreamSubscription<ThreadVouches> subscription = repository
+          .threadVouches
+          .listen(updates.add);
+      addTearDown(subscription.cancel);
+      pages[1] = _page('$first$second$live', topBar: _loggedInTopBar);
+      await repository.fetchCommentsStream(story(descendants: 1)).drain<void>();
+      expect(updates, isEmpty);
+
+      await repository
+          .fetchCommentsStream(story(descendants: 1), cookie: 'user=session')
+          .drain<void>();
+      expect(updates.single.username, 'alice');
+      expect(updates.single.vouched, <int, bool>{2: true, 3: false});
+      pages[1] = _page('$first$second$live', topBar: _loggedOutTopBar);
+      await repository
+          .fetchCommentsStream(story(descendants: 1), cookie: 'user=session')
+          .drain<void>();
+      expect(updates, hasLength(1));
+      expect(requests, hasLength(3));
+    });
 
     test('a comment that quotes the marker is not dead', () async {
       pages[1] = _page(

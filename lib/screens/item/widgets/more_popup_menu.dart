@@ -37,6 +37,9 @@ class MorePopupMenu extends StatelessWidget {
     final bool flagged = context.select(
       (AuthBloc bloc) => bloc.state.flaggedItemIds.contains(item.id),
     );
+    final bool vouched = context.select(
+      (AuthBloc bloc) => bloc.state.vouchedItemIds.contains(item.id),
+    );
     return BlocProvider<VoteCubit>(
       create: (BuildContext context) =>
           VoteCubit(item: item, authBloc: context.read<AuthBloc>()),
@@ -265,11 +268,18 @@ class MorePopupMenu extends StatelessWidget {
                   title: Text('Share'.i18n),
                   onTap: () => context.pop(MenuAction.share),
                 ),
-                if (item.dead)
+                if (item.supportsVouching)
                   ItemMenuAction.vouch: ListTile(
-                    leading: Icon(ItemMenuAction.vouch.icon),
-                    title: Text('Vouch'.i18n),
-                    onTap: () => context.pop(MenuAction.vouch),
+                    leading: Icon(
+                      ItemMenuAction.vouch.icon,
+                      color: vouched
+                          ? Theme.of(context).colorScheme.primary
+                          : null,
+                    ),
+                    title: Text(vouched ? 'Unvouch'.i18n : 'Vouch'.i18n),
+                    onTap: () => context.pop(
+                      vouched ? MenuAction.unvouch : MenuAction.vouch,
+                    ),
                   ),
                 if (!item.dead || flagged)
                   ItemMenuAction.flag: ListTile(

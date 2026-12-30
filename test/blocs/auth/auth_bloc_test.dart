@@ -6,12 +6,15 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hacki/blocs/blocs.dart';
 import 'package:hacki/config/locator.dart';
 import 'package:hacki/models/models.dart';
+import 'package:hacki/repositories/hacker_news_web_repository.dart';
 import 'package:hacki/repositories/preference_repository.dart';
 import 'package:logger/logger.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../mocks/mocks.dart';
+
+class _MockWebRepository extends Mock implements HackerNewsWebRepository {}
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -41,9 +44,11 @@ void main() {
 
   AuthBloc buildBloc({
     Stream<void> profileRetries = const Stream<void>.empty(),
+    Stream<ThreadVouches>? threadVouches = const Stream<ThreadVouches>.empty(),
     PreferenceRepository? preferenceRepository,
   }) => AuthBloc(
     profileRetries: profileRetries,
+    threadVouches: threadVouches,
     authRepository: mockAuthRepository,
     preferenceRepository: preferenceRepository ?? mockPreferenceRepository,
     hackerNewsRepository: mockHackerNewsRepository,
@@ -54,6 +59,9 @@ void main() {
     reset(mockPreferenceRepository);
     when(
       () => mockPreferenceRepository.flaggedItemIds(any()),
+    ).thenAnswer((_) async => <int>{});
+    when(
+      () => mockPreferenceRepository.vouchedItemIds(any()),
     ).thenAnswer((_) async => <int>{});
   });
 
@@ -69,18 +77,31 @@ void main() {
       addTearDown(bloc.close);
       expect(bloc.state, equals(const AuthState.init()));
     });
+
+    test('listens to the registered web repository by default', () async {
+      final _MockWebRepository web = _MockWebRepository();
+      final StreamController<ThreadVouches> threads =
+          StreamController<ThreadVouches>();
+      addTearDown(threads.close);
+      when(() => web.threadVouches).thenAnswer((_) => threads.stream);
+      locator.registerSingleton<HackerNewsWebRepository>(web);
+      addTearDown(locator.unregister<HackerNewsWebRepository>);
+
+      final AuthBloc bloc = buildBloc(threadVouches: null);
+      expect(threads.hasListener, isTrue);
+      await bloc.close();
+      expect(threads.hasListener, isFalse);
+    });
   });
 
   group('AuthAppStarted', () {
     const String username = 'username';
     const String password = 'password';
     setUp(() {
+      reset(mockAuthRepository);
       when(
         () => mockAuthRepository.username,
       ).thenAnswer((_) => Future<String?>.value(username));
-      when(
-        () => mockAuthRepository.password,
-      ).thenAnswer((_) => Future<String>.value(password));
       when(
         () => mockHackerNewsRepository.fetchUser(id: username),
       ).thenAnswer((_) => Future<User>.value(tUser));
@@ -96,7 +117,7 @@ void main() {
         const AuthState.init().copyWith(status: Status.success),
       ],
       verify: (_) {
-        verify(() => mockAuthRepository.loggedIn).called(2);
+        verify(() => mockAuthRepository.loggedIn).called(1);
         verifyNever(() => mockAuthRepository.username);
         verifyNever(() => mockHackerNewsRepository.fetchUser(id: username));
       },
@@ -165,6 +186,63 @@ void main() {
     status: Status.success,
     agreedToEULA: false,
   );
+
+  group('Web login', () {
+    setUp(() {
+      reset(mockAuthRepository);
+      when(() => mockAuthRepository.loggedIn).thenAnswer((_) async => false);
+      when(
+        () => mockHackerNewsRepository.fetchUser(id: id),
+      ).thenAnswer((_) async => tUser);
+    });
+
+    test('credentials never appear in logged events', () {
+      expect(AuthWebLogin('user=secret').toString(), isNot(contains('secret')));
+      expect(
+        AuthLogin(username: id, password: 'secret').toString(),
+        isNot(contains('secret')),
+      );
+    });
+
+    test('loads the verified profile without a password login', () async {
+      when(
+        () => mockAuthRepository.loginWithCookie('user=fresh'),
+      ).thenAnswer((_) async => id);
+      final AuthBloc bloc = buildBloc();
+      addTearDown(bloc.close);
+      await pumpEventQueue();
+      bloc.add(AuthWebLogin('user=fresh'));
+      expect(
+        await bloc.stream.firstWhere((AuthState state) => state.isLoggedIn),
+        loggedInState,
+      );
+      verifyNever(
+        () => mockAuthRepository.login(
+          username: any(named: 'username'),
+          password: any(named: 'password'),
+        ),
+      );
+    });
+
+    test('keeps the current account if reauthentication fails', () async {
+      when(() => mockAuthRepository.loggedIn).thenAnswer((_) async => true);
+      when(() => mockAuthRepository.username).thenAnswer((_) async => id);
+      when(
+        () =>
+            mockAuthRepository.loginWithCookie('user=other', expectedUser: id),
+      ).thenAnswer((_) async => null);
+      final AuthBloc bloc = buildBloc();
+      addTearDown(bloc.close);
+      await bloc.profileReadyStream.first;
+      bloc.add(AuthWebLogin('user=other'));
+      expect(
+        await bloc.stream.firstWhere(
+          (AuthState state) => state.status.hasError,
+        ),
+        loggedInState.copyWith(status: Status.failure),
+      );
+    });
+  });
 
   group('Saved account', () {
     late StreamController<void> retries;
@@ -389,6 +467,15 @@ void main() {
     }
   });
 
+  Future<AuthBloc> restore() async {
+    final AuthBloc bloc = buildBloc(
+      preferenceRepository: PreferenceRepository(),
+    );
+    addTearDown(bloc.close);
+    await bloc.profileReadyStream.first;
+    return bloc;
+  }
+
   group('AuthFlag', () {
     final Story story = Story.fromJson(const <String, dynamic>{'id': 42});
     final Comment comment = Comment.fromJson(const <String, dynamic>{'id': 21});
@@ -402,15 +489,6 @@ void main() {
         () => mockHackerNewsRepository.fetchUser(id: any(named: 'id')),
       ).thenAnswer((_) async => null);
     });
-
-    Future<AuthBloc> restore() async {
-      final AuthBloc bloc = buildBloc(
-        preferenceRepository: PreferenceRepository(),
-      );
-      addTearDown(bloc.close);
-      await bloc.profileReadyStream.first;
-      return bloc;
-    }
 
     Future<bool> flag(AuthBloc bloc, Item item, {bool unflag = false}) {
       final Completer<bool> result = Completer<bool>();
@@ -540,11 +618,12 @@ void main() {
       'dead': true,
     });
 
-    Future<bool> vouch(AuthBloc bloc) {
+    Future<bool> vouch(AuthBloc bloc, {Item? item, bool unvouch = false}) {
       final Completer<bool> result = Completer<bool>();
       bloc.add(
         AuthVouch(
-          item: deadComment,
+          item: item ?? deadComment,
+          unvouch: unvouch,
           onResult: ({required bool success}) => result.complete(success),
         ),
       );
@@ -552,31 +631,131 @@ void main() {
     }
 
     setUp(() {
+      SharedPreferences.setMockInitialValues(<String, Object>{});
       reset(mockAuthRepository);
+      when(() => mockAuthRepository.loggedIn).thenAnswer((_) async => true);
+      when(() => mockAuthRepository.username).thenAnswer((_) async => id);
       when(
-        () => mockAuthRepository.username,
-      ).thenAnswer((_) async => 'username');
-      when(
-        () => mockHackerNewsRepository.fetchUser(id: 'username'),
-      ).thenAnswer((_) async => tUser);
+        () => mockHackerNewsRepository.fetchUser(id: any(named: 'id')),
+      ).thenAnswer((_) async => null);
     });
 
-    test('reports what Hacker News answered', () async {
-      when(() => mockAuthRepository.loggedIn).thenAnswer((_) async => true);
+    test('can undo a saved vouch while the comment is still dead', () async {
       when(
         () => mockAuthRepository.vouch(id: 42),
       ).thenAnswer((_) async => true);
-      final AuthBloc bloc = buildBloc();
-      addTearDown(bloc.close);
-      await bloc.stream.firstWhere((AuthState state) => state.isLoggedIn);
+      when(
+        () => mockAuthRepository.vouch(id: 42, unvouch: true),
+      ).thenAnswer((_) async => true);
+      final AuthBloc bloc = await restore();
 
       expect(await vouch(bloc), isTrue);
+      expect(bloc.state.vouchedItemIds, <int>{42});
+      final AuthBloc relaunched = await restore();
+      expect(relaunched.state.vouchedItemIds, <int>{42});
+      expect(await vouch(relaunched, unvouch: true), isTrue);
+      expect(relaunched.state.vouchedItemIds, isEmpty);
+      expect(await PreferenceRepository().vouchedItemIds(id), isEmpty);
+      verify(() => mockAuthRepository.vouch(id: 42)).called(1);
+      verify(() => mockAuthRepository.vouch(id: 42, unvouch: true)).called(1);
+    });
 
+    test(
+      'rejects both actions on live items even with a saved vouch',
+      () async {
+        final Comment restored = Comment.fromJson(const <String, dynamic>{
+          'id': 42,
+        });
+        final Story live = Story.fromJson(const <String, dynamic>{'id': 21});
+        await PreferenceRepository().updateVouchedItemIds(id, <int>{42});
+        final AuthBloc bloc = await restore();
+
+        expect(await vouch(bloc, item: restored, unvouch: true), isFalse);
+        expect(await vouch(bloc, item: live), isFalse);
+        verifyNever(() => mockAuthRepository.vouch(id: 42, unvouch: true));
+        verifyNever(() => mockAuthRepository.vouch(id: 21));
+      },
+    );
+
+    test('cannot unvouch a dead item without a previous vouch', () async {
+      final AuthBloc bloc = await restore();
+
+      expect(await vouch(bloc, unvouch: true), isFalse);
+      verifyNever(() => mockAuthRepository.vouch(id: 42, unvouch: true));
+    });
+
+    test('keeps saved vouches when adding or removing one fails', () async {
+      final PreferenceRepository prefs = PreferenceRepository();
+      await prefs.updateVouchedItemIds(id, <int>{42});
+      final AuthBloc bloc = await restore();
+      when(
+        () => mockAuthRepository.vouch(id: 42, unvouch: true),
+      ).thenThrow(const SocketException('offline'));
+      when(
+        () => mockAuthRepository.vouch(id: 21),
+      ).thenAnswer((_) async => false);
+      final Comment other = Comment.fromJson(const <String, dynamic>{
+        'id': 21,
+        'dead': true,
+      });
+      expect(await vouch(bloc, unvouch: true), isFalse);
+      expect(await vouch(bloc, item: other), isFalse);
+      expect(bloc.state.vouchedItemIds, <int>{42});
+      expect(await prefs.vouchedItemIds(id), <int>{42});
+    });
+
+    test('ignores a late vouch after logout and a web login', () async {
+      final Completer<bool> pending = Completer<bool>();
       when(
         () => mockAuthRepository.vouch(id: 42),
-      ).thenAnswer((_) async => false);
-      expect(await vouch(bloc), isFalse);
-      verify(() => mockAuthRepository.vouch(id: 42)).called(2);
+      ).thenAnswer((_) => pending.future);
+      when(mockAuthRepository.logout).thenAnswer((_) async {});
+      when(mockSembastRepository.deleteCachedComments).thenAnswer((_) async {});
+      when(
+        () => mockAuthRepository.loginWithCookie('user=other'),
+      ).thenAnswer((_) async => 'other');
+      final PreferenceRepository prefs = PreferenceRepository();
+      await prefs.updateVouchedItemIds(id, <int>{21});
+      await prefs.updateVouchedItemIds('other', <int>{12});
+      final AuthBloc bloc = await restore();
+      final Future<bool> result = vouch(bloc);
+      await pumpEventQueue();
+      expect(bloc.state.vouchedItemIds, <int>{21});
+      bloc.add(AuthLogout());
+      expect((await bloc.stream.first).vouchedItemIds, isEmpty);
+      bloc.add(AuthWebLogin('user=other'));
+      await bloc.stream.firstWhere((AuthState state) => state.isLoggedIn);
+      pending.complete(true);
+      expect(await result, isFalse);
+      expect(bloc.state.vouchedItemIds, <int>{12});
+      expect(await prefs.vouchedItemIds(id), <int>{21});
+      expect(await prefs.vouchedItemIds('other'), <int>{12});
+    });
+
+    test('merges only explicit vouches from the active account', () async {
+      final StreamController<ThreadVouches> threads =
+          StreamController<ThreadVouches>();
+      addTearDown(threads.close);
+      final PreferenceRepository prefs = PreferenceRepository();
+      await prefs.updateVouchedItemIds(id, <int>{21, 42});
+      final AuthBloc bloc = buildBloc(
+        threadVouches: threads.stream,
+        preferenceRepository: prefs,
+      );
+      final Future<List<AuthState>> profiles = bloc.profileReadyStream.toList();
+      await bloc.profileReadyStream.first;
+      threads
+        ..add((username: 'other', vouched: <int, bool>{21: false}))
+        ..add((username: id, vouched: <int, bool>{42: false, 12: true}));
+      await pumpEventQueue();
+      expect(bloc.state.vouchedItemIds, <int>{21, 12});
+      expect(await prefs.vouchedItemIds(id), <int>{21, 12});
+      expect(await prefs.vouchedItemIds('other'), isEmpty);
+      verifyNever(mockAuthRepository.sessionCookie);
+      verifyNever(() => mockAuthRepository.vouch(id: any(named: 'id')));
+      await bloc.close();
+      expect(threads.hasListener, isFalse);
+      expect(await profiles, hasLength(1));
     });
 
     test('fails without asking Hacker News when logged out', () async {
@@ -588,16 +767,15 @@ void main() {
       verifyNever(() => mockAuthRepository.vouch(id: any(named: 'id')));
     });
 
-    test('a failed request is reported, not thrown', () async {
-      when(() => mockAuthRepository.loggedIn).thenAnswer((_) async => true);
-      when(
-        () => mockAuthRepository.vouch(id: 42),
-      ).thenThrow(const SocketException('offline'));
-      final AuthBloc bloc = buildBloc();
-      addTearDown(bloc.close);
-      await bloc.stream.firstWhere((AuthState state) => state.isLoggedIn);
-
-      expect(await vouch(bloc), isFalse);
+    test('does not vouch for deleted comments', () async {
+      final Comment deleted = Comment.fromJson(const <String, dynamic>{
+        'id': 42,
+        'deleted': true,
+        'dead': true,
+      });
+      final AuthBloc bloc = await restore();
+      expect(await vouch(bloc, item: deleted), isFalse);
+      verifyNever(() => mockAuthRepository.vouch(id: 42));
     });
   });
 }

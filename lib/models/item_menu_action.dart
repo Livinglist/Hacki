@@ -16,7 +16,7 @@ enum ItemMenuAction {
   share(icon: FeatherIcons.share),
   flag(icon: Icons.local_police),
 
-  /// Offered for dead items, including those with a flag to remove.
+  /// Only offered on dead items. Shows Unvouch if the user already vouched.
   vouch(icon: Icons.verified_user_outlined),
   block(icon: Icons.visibility_off),
   viewInSeparateThread(icon: Icons.list),

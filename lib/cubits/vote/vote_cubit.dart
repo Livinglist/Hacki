@@ -66,46 +66,8 @@ class VoteCubit extends Cubit<VoteState> {
       return false;
     }
 
-    if (state.vote == null || state.vote == Vote.down) {
-      final bool success = await _authRepository.upvote(
-        id: state.item.id,
-        upvote: true,
-      );
-
-      if (success) {
-        HapticFeedbackUtils.success();
-        emit(state.copyWith(vote: Vote.up, status: VoteStatus.submitted));
-
-        unawaited(
-          _preferenceRepository.addVote(
-            username: _authBloc.state.username,
-            id: state.item.id,
-            vote: true,
-          ),
-        );
-
-        return true;
-      } else {
-        HapticFeedbackUtils.error();
-
-        emit(state.copyWith(status: VoteStatus.failure));
-
-        return false;
-      }
-    } else if (cancelIfVoted) {
-      await _authRepository.upvote(id: state.item.id, upvote: false);
-      await _preferenceRepository.removeVote(
-        username: _authBloc.state.username,
-        id: state.item.id,
-      );
-
-      HapticFeedbackUtils.success();
-      emit(state.copyWithVoteRemoved(status: VoteStatus.canceled));
-
-      return true;
-    }
-
-    return true;
+    if (state.vote == Vote.up && !cancelIfVoted) return true;
+    return _submitVote(Vote.up);
   }
 
   Future<void> downvote() async {
@@ -119,36 +81,46 @@ class VoteCubit extends Cubit<VoteState> {
       return;
     }
 
-    if (_authBloc.state.user.karma >= _karmaThreshold) {
-      if (state.vote == null || state.vote == Vote.up) {
-        final bool success = await _authRepository.downvote(
-          id: state.item.id,
-          downvote: true,
-        );
-
-        if (success) {
-          await _preferenceRepository.addVote(
-            username: _authBloc.state.username,
-            id: state.item.id,
-            vote: false,
-          );
-
-          HapticFeedbackUtils.success();
-          emit(state.copyWith(vote: Vote.down, status: VoteStatus.submitted));
-        }
-      } else {
-        await _authRepository.downvote(id: state.item.id, downvote: false);
-        await _preferenceRepository.removeVote(
-          username: _authBloc.state.username,
-          id: state.item.id,
-        );
-
-        HapticFeedbackUtils.success();
-        emit(state.copyWithVoteRemoved(status: VoteStatus.canceled));
-      }
-    } else {
+    if (_authBloc.state.user.karma < _karmaThreshold) {
       HapticFeedbackUtils.error();
       emit(state.copyWith(status: VoteStatus.failureKarmaBelowThreshold));
+      return;
     }
+
+    await _submitVote(Vote.down);
+  }
+
+  Future<bool> _submitVote(Vote vote) async {
+    final String username = _authBloc.state.username;
+    final int id = state.item.id;
+    final bool cancel = state.vote == vote;
+    final bool success = switch (vote) {
+      Vote.up => await _authRepository.upvote(id: id, upvote: !cancel),
+      Vote.down => await _authRepository.downvote(id: id, downvote: !cancel),
+    };
+    if (!success) {
+      if (isClosed) return false;
+      HapticFeedbackUtils.error();
+      emit(state.copyWith(status: VoteStatus.failure));
+      return false;
+    }
+
+    if (cancel) {
+      await _preferenceRepository.removeVote(username: username, id: id);
+    } else {
+      await _preferenceRepository.addVote(
+        username: username,
+        id: id,
+        vote: vote == Vote.up,
+      );
+    }
+    if (isClosed || username != _authBloc.state.username) return false;
+    emit(
+      cancel
+          ? state.copyWithVoteRemoved(status: VoteStatus.canceled)
+          : state.copyWith(vote: vote, status: VoteStatus.submitted),
+    );
+    HapticFeedbackUtils.success();
+    return true;
   }
 }

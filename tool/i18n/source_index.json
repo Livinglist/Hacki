@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "revision": "914bfc9f6af4fb9f1b9faf314df58e0c6cdf8c55",
+  "revision": "bac4ad3d65dc3419e2c24152e92be441bf9b5606",
   "files": {
     "lib/config/constants.dart": [
       "Added to Pins.",
@@ -66,11 +66,15 @@
       "Share as image",
       "Story flagged!",
       "Story unflagged!",
+      "Story vouched!",
       "Unblock this user?",
       "User blocked!",
       "User unblocked!",
       "Vouch for this comment?",
       "Vouch for this dead comment posted by {author} so that it may be restored?",
+      "Vouch for this dead story posted by {author} so that it may be restored?",
+      "Vouch for this story?",
+      "Vouch removed.",
       "Yes",
       "You need more than {karma} karma to vouch.",
       "You need to log in first.",
@@ -346,6 +350,9 @@
       "Newest first",
       "Oldest first"
     ],
+    "lib/screens/hn_login/hn_login_screen.dart": [
+      "Something went wrong..."
+    ],
     "lib/screens/home/home_screen.dart": [
       "{count, plural, one{{count} Pin} other{{count} Pins}}"
     ],
@@ -400,9 +407,12 @@
       "End User Agreement",
       "I agree to ",
       "Log in",
+      "Log in again as {username}, then retry your action. {face}",
+      "Log in on Hacker News",
       "Logged in successfully! {face}",
       "Password",
-      "Username"
+      "Username",
+      "or"
     ],
     "lib/screens/item/widgets/main_view.dart": [
       "About {username}",
@@ -437,6 +447,7 @@
       "Unblock",
       "Unfavorite",
       "Unflag",
+      "Unvouch",
       "Upvote",
       "Upvoted",
       "View in browser",

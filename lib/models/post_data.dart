@@ -15,68 +15,6 @@ class LoginPostData with PostDataMixin {
   }
 }
 
-class CommentPostData with PostDataMixin {
-  CommentPostData({
-    required this.acct,
-    required this.pw,
-    required this.text,
-    required this.parent,
-  });
-
-  final String acct;
-  final String pw;
-  final String text;
-  final int parent;
-
-  @override
-  Map<String, dynamic> toJson() {
-    return <String, dynamic>{
-      'acct': acct,
-      'pw': pw,
-      'text': text,
-      'parent': parent,
-    };
-  }
-}
-
-class FavoritePostData with PostDataMixin {
-  FavoritePostData({
-    required this.acct,
-    required this.pw,
-    required this.id,
-    this.un,
-  });
-
-  final String acct;
-  final String pw;
-  final int id;
-  final String? un;
-
-  @override
-  Map<String, dynamic> toJson() {
-    return <String, dynamic>{'acct': acct, 'pw': pw, 'id': id, 'un': un};
-  }
-}
-
-class VotePostData with PostDataMixin {
-  VotePostData({
-    required this.acct,
-    required this.pw,
-    required this.id,
-    required this.how,
-  });
-
-  final String acct;
-  final String pw;
-  final int id;
-  final String how;
-
-  @override
-  Map<String, dynamic> toJson() {
-    return <String, dynamic>{'acct': acct, 'pw': pw, 'id': id, 'how': how};
-  }
-}
-
 class SubmitPostData with PostDataMixin {
   SubmitPostData({
     required this.fnid,
@@ -117,18 +55,5 @@ class EditPostData with PostDataMixin {
   @override
   Map<String, dynamic> toJson() {
     return <String, dynamic>{'hmac': hmac, 'id': id, 'text': text};
-  }
-}
-
-class FormPostData with PostDataMixin {
-  FormPostData({required this.acct, required this.pw, this.id});
-
-  final String acct;
-  final String pw;
-  final int? id;
-
-  @override
-  Map<String, dynamic> toJson() {
-    return <String, dynamic>{'acct': acct, 'pw': pw, 'id': id};
   }
 }
