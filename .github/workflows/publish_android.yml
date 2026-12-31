@@ -37,7 +37,20 @@ concurrency:
   queue: max
 
 jobs:
+  start_deployment:
+    if: github.repository == 'Livinglist/Hacki'
+    permissions:
+      deployments: write
+    uses: ./.github/workflows/start_deployment.yml
+    with:
+      environment: google-play-internal-testing
+      # PR comments run on master but publish the captured PR commit.
+      build_ref: ${{ inputs.build_ref || github.sha }}
+
   build:
+    needs: start_deployment
+    # Keep APK builds independent of deployment reporting and store access.
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     env:
       # PR builds use the source branch alongside the captured commit SHA;
@@ -141,12 +154,15 @@ jobs:
 
   publish:
     needs: build
-    if: github.repository == 'Livinglist/Hacki'
+    if: ${{ !cancelled() && needs.build.result == 'success' && github.repository == 'Livinglist/Hacki' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions: {}
     # Only this fresh runner gets the Play credential. Never check out PR code here.
-    environment: google-play
+    # Keep environment protections without creating a second deployment.
+    environment:
+      name: google-play
+      deployment: false
     steps:
       - name: Download signed AAB
         uses: actions/download-artifact@v8
@@ -162,3 +178,14 @@ jobs:
           releaseFiles: bundle/app-play-release.aab
           tracks: internal
           status: completed
+
+  report_deployment:
+    needs: [start_deployment, build, publish]
+    if: always() && needs.start_deployment.outputs.deployment_id != ''
+    permissions:
+      deployments: write
+    uses: ./.github/workflows/report_deployment.yml
+    with:
+      deployment_id: ${{ needs.start_deployment.outputs.deployment_id }}
+      # A failed build skips the upload. Report the original failure.
+      result: ${{ needs.build.result == 'success' && needs.publish.result || needs.build.result }}

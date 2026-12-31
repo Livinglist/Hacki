@@ -1,0 +1,50 @@
+name: Report deployment
+
+on:
+  workflow_call:
+    inputs:
+      deployment_id:
+        required: true
+        type: string
+      result:
+        description: The outcome of the build and store upload.
+        required: true
+        type: string
+
+permissions:
+  deployments: write
+
+jobs:
+  report:
+    # A newer PR build can cancel one platform while the other keeps running.
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Report deployment result
+        if: always()
+        uses: actions/github-script@v9
+        env:
+          DEPLOYMENT_ID: ${{ inputs.deployment_id }}
+          RESULT: ${{ inputs.result }}
+        with:
+          # Retry status updates on the existing ID without creating a new deployment.
+          retries: 2
+          script: |
+            const { DEPLOYMENT_ID, RESULT } = process.env;
+            // GitHub has no cancelled or skipped deployment state.
+            const [state, description] = {
+              success: ['success', 'Upload completed'],
+              failure: ['failure', 'Build or upload failed'],
+              cancelled: ['inactive', 'Build cancelled'],
+              skipped: ['inactive', 'Build skipped'],
+            }[RESULT];
+            await github.rest.repos.createDeploymentStatus({
+              ...context.repo,
+              deployment_id: Number(DEPLOYMENT_ID),
+              state,
+              description,
+              log_url: `${context.serverUrl}/${process.env.GITHUB_REPOSITORY}/actions/runs/${context.runId}`,
+              // Other branches can be testing the same platform concurrently.
+              auto_inactive: false,
+            });

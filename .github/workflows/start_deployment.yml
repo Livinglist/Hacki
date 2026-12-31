@@ -1,0 +1,66 @@
+name: Start deployment
+
+# All publishing triggers use the same deployment API and environment names.
+# This job never checks out the build or receives signing credentials.
+on:
+  workflow_call:
+    inputs:
+      environment:
+        required: true
+        type: string
+      build_ref:
+        description: The exact commit checked out by the publishing job.
+        required: true
+        type: string
+    outputs:
+      deployment_id:
+        description: The ID to update when this particular upload finishes.
+        value: ${{ jobs.start.outputs.deployment_id }}
+
+permissions:
+  deployments: write
+
+jobs:
+  start:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      deployment_id: ${{ steps.deployment.outputs.id }}
+    steps:
+      - name: Record the build commit
+        id: deployment
+        uses: actions/github-script@v9
+        env:
+          BUILD_REF: ${{ inputs.build_ref }}
+          ENVIRONMENT: ${{ inputs.environment }}
+        with:
+          script: |
+            const { BUILD_REF, ENVIRONMENT } = process.env;
+            const source = context.eventName === 'issue_comment'
+              ? `PR #${context.issue.number}`
+              : context.eventName === 'workflow_dispatch' ? 'Manual build' : 'Push';
+            try {
+              // Never merge or wait on unrelated checks while recording a build.
+              const { data } = await github.rest.repos.createDeployment({
+                ...context.repo,
+                ref: BUILD_REF,
+                auto_merge: false,
+                required_contexts: [],
+                environment: ENVIRONMENT,
+                production_environment: false,
+                description: `${source} to ${ENVIRONMENT}`,
+              });
+              if (!data.id) throw new Error('GitHub returned no deployment ID.');
+              // Keep the ID even if posting the initial status fails. Concurrent
+              // builds of the same SHA must update their own deployment.
+              core.setOutput('id', data.id);
+              await github.rest.repos.createDeploymentStatus({
+                ...context.repo,
+                deployment_id: data.id,
+                state: 'in_progress',
+                log_url: `${context.serverUrl}/${process.env.GITHUB_REPOSITORY}/actions/runs/${context.runId}`,
+              });
+            } catch (error) {
+              // A reporting outage should not block the signed build.
+              core.warning(`Could not start tracking ${ENVIRONMENT}: ${error.message}`);
+            }
