@@ -309,7 +309,7 @@ void main() {
       findsNothing,
     );
     expect(tester.takeException(), isNull);
-  });
+  }, tags: 'android-flavor');
 
   testWidgets('System default omits the hint for a non-English device', (
     WidgetTester tester,
@@ -377,7 +377,7 @@ void main() {
       lessThanOrEqualTo(tester.getTopLeft(automatic).dy),
     );
     expect(tester.takeException(), isNull);
-  });
+  }, tags: 'android-flavor');
 
   testWidgets('iOS keeps comment translation in the Runner scheme', (
     WidgetTester tester,

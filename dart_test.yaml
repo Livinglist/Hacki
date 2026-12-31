@@ -1,0 +1,3 @@
+tags:
+  # Android CI reruns these tests with the Play flavor.
+  android-flavor:

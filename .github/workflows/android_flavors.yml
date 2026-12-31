@@ -13,8 +13,7 @@ on:
       - 'lib/screens/settings/settings_screen.dart'
       - 'lib/services/native_translation_service.dart'
       - 'test/screens/settings/settings_language_test.dart'
-      - 'test/screens/item/widgets/translation_icon_button_test.dart'
-      - 'test/screens/widgets/translated_text_test.dart'
+      - 'dart_test.yaml'
       - 'pubspec.yaml'
       - 'pubspec.lock'
       - 'submodules/flutter'
@@ -48,14 +47,12 @@ jobs:
       # F-Droid requires the checked-in lockfile to resolve without changes.
       - run: submodules/flutter/bin/flutter pub get --enforce-lockfile
 
-      # Commit Guard runs the default Flutter suite. Exercise the same UI
-      # with Play's comment translation controls enabled.
-      - name: Check Play settings and thread controls
+      # Commit Guard runs the full default suite. Only rerun settings tests
+      # whose expectations change when Play enables comment translation.
+      - name: Check Play translation settings
         run: |
-          submodules/flutter/bin/flutter test --flavor play \
-            test/screens/settings/settings_language_test.dart \
-            test/screens/item/widgets/translation_icon_button_test.dart \
-            test/screens/widgets/translated_text_test.dart
+          submodules/flutter/bin/flutter test --flavor play --tags android-flavor \
+            test/screens/settings/settings_language_test.dart
 
       # Keep this command in sync with Hacki's arm64 build in fdroiddata.
       # https://gitlab.com/fdroid/fdroiddata/-/blob/master/metadata/com.jiaqifeng.hacki.yml
