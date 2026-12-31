@@ -5,10 +5,30 @@ run without a Hacki server. Screens send events to BLoCs or call Cubit methods,
 then rebuild from the state they emit. Repositories turn HTML, JSON and stored
 records into shared [item models](../lib/models/item/).
 
-[![Hacki startup, screen and state scopes, device storage, and the repositories that call each remote service](architecture.svg)](architecture.svg)
+```mermaid
+flowchart LR
+    ui["HackiApp<br/>GoRouter<br/>Screens"] -->|Events| state["BLoCs<br/>and Cubits"]
+    state -->|State| ui
+    state --> native["Platform services"] --> os["iOS and Android<br/>Translation, lifecycle"]
+    state --> local["Local repositories"] --> stores[("Hive, Sembast,<br/>preferences and<br/>secure storage")]
+    state --> api["HackerNewsRepository"] --> fb["HN Firebase API"]
+    state --> web["HackerNewsWebRepository"]
+    web -.-> go["Optional Go service<br/>Anonymous retries<br/>SQLite cache"]
+    web -->|HTML| hn["HN website"]
+    state --> auth["AuthRepository<br/>PostRepository"] -->|Forms| hn
+    state --> search["SearchRepository"] --> algolia["Algolia"]
+    classDef device fill:#eaf8f4,stroke:#408c80,color:#152c42
+    classDef remote fill:#fff4e9,stroke:#cd773d,color:#152c42
+    class os,stores device
+    class fb,hn,go,algolia remote
+```
 
-The arrows show calls and state updates. The dashed arrow marks the optional
-retry for anonymous HTML requests. Select the diagram to view it at full size.
+<details>
+<summary>View the static diagram without Mermaid</summary>
+
+![Hacki startup, state management, storage and remote services](architecture.svg)
+
+</details>
 
 [Startup and navigation](#startup-and-navigation) ·
 [Feeds](#loading-a-feed) · [Threads and search](#threads-and-search) ·
