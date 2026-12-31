@@ -1,4 +1,4 @@
-name: Android flavors
+name: Check (Android)
 
 # Verify both Android builds without publishing either APK. The separate
 # publish_android.yml workflow signs releases and uploads the Play bundle.
@@ -17,7 +17,7 @@ on:
       - 'pubspec.yaml'
       - 'pubspec.lock'
       - 'submodules/flutter'
-      - '.github/workflows/android_flavors.yml'
+      - '.github/workflows/check_android.yml'
       - '.github/workflows/publish_android.yml'
 
 permissions:
@@ -29,7 +29,8 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  check:
+  flavors:
+    name: F-Droid and Play builds
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
@@ -45,11 +46,12 @@ jobs:
           java-version: '21'
 
       # F-Droid requires the checked-in lockfile to resolve without changes.
-      - run: submodules/flutter/bin/flutter pub get --enforce-lockfile
+      - name: Resolve dependencies from the lockfile
+        run: submodules/flutter/bin/flutter pub get --enforce-lockfile
 
       # Commit Guard runs the full default suite. Only rerun settings tests
       # whose expectations change when Play enables comment translation.
-      - name: Check Play translation settings
+      - name: Run translation UI tests with the Play flavor
         run: |
           submodules/flutter/bin/flutter test --flavor play --tags android-flavor \
             test/screens/settings/settings_language_test.dart
@@ -75,5 +77,5 @@ jobs:
 
       # Widget tests don't compile the Kotlin bridge. A debug APK checks it
       # against ML Kit without giving the PR access to the release keystore.
-      - name: Compile the Play translation handler without release credentials
+      - name: Build the Play debug APK
         run: submodules/flutter/bin/flutter build apk --flavor play --debug

@@ -41,7 +41,7 @@ jobs:
             ios_translation:
               - 'ios/Runner/NativeTranslationBridge.swift'
               - '.github/workflows/commit_check.yml'
-            ios_scheme:
+            default_flavor:
               - 'pubspec.yaml'
 
       - name: Flutter doctor
@@ -53,8 +53,8 @@ jobs:
         run: submodules/flutter/bin/flutter pub get
 
       # The default Flutter flavor also selects the iOS scheme.
-      - name: Check the default iOS build configuration
-        if: github.event_name == 'workflow_dispatch' || steps.changes.outputs.ios_scheme == 'true'
+      - name: Check the default flavor resolves on iOS
+        if: github.event_name == 'workflow_dispatch' || steps.changes.outputs.default_flavor == 'true'
         run: submodules/flutter/bin/flutter build ios --config-only --no-codesign --no-pub
 
       # Check Apple's Translation API against real simulator SDK/Flutter headers without signing.
