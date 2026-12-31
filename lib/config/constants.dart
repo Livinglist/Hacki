@@ -69,6 +69,8 @@ abstract class Constants {
     'Long press on story title to copy its article URL'.i18n,
     'Long press on any link in comment or story to copy'.i18n,
     'Long press and select text in comment to search on HN'.i18n,
+    'Tap a comment in Time Machine to jump to it in the thread'.i18n,
+    'Customize slide actions in Settings → Thread'.i18n,
     'Text preview on collapsed comment can be turned off '
             'in settings'
         .i18n,

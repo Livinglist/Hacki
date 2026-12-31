@@ -1,9 +1,10 @@
 {
   "version": 2,
-  "revision": "f7c2aa71c60d576fab71e6fcefb9f9d754fd6f87",
+  "revision": "eb4f1824e39669bf27a96de1b20d49c5d7d1c200",
   "files": {
     "lib/config/constants.dart": [
       "Added to Pins.",
+      "Customize slide actions in Settings → Thread",
       "Disabling `Mark Read Stories` in settings will clear your existing read history",
       "Download stories in settings to read stories offline",
       "Failed to log in {face}, this could happen if your account requires a CAPTCHA, please try logging in inside a browser to see if this is the case, if so, you may try logging in here again later after CAPTCHA is no longer needed.",
@@ -17,6 +18,7 @@
       "Something went wrong...{face}",
       "Swipe right on a comment and tap the dots icon to search for the poster within the thread or across HN",
       "Swipe right on story title to vote or share",
+      "Tap a comment in Time Machine to jump to it in the thread",
       "Text preview on collapsed comment can be turned off in settings",
       "Turn on True Dark Mode in settings to use black background",
       "Use lazy fetching to fetch only the root level comments",

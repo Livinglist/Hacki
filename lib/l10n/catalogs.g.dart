@@ -277,6 +277,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Current tabs': 'Aktuelle Tabs',
     'Customization of tab bar.': 'Die Tableiste lässt sich anpassen.',
     'Customize item actions': 'Beitragsaktionen anpassen',
+    'Customize slide actions in Settings → Thread':
+        'Passe die Wischaktionen unter Einstellungen → Thread an',
     'Customize swipe actions and swap the left and right '
             'sides. Preview, hide or reorder menu actions.':
         'Passe die Wischaktionen an und vertausche die linke und '
@@ -1172,6 +1174,9 @@ translationCatalogs = <String, Map<String, String>>{
         'Eine kurze Tour machen, um die Funktionen von Hacki '
         'kennenzulernen?',
     'Tap Anywhere to Collapse': 'Zum Einklappen überall tippen',
+    'Tap a comment in Time Machine to jump to it in the thread':
+        'Tippe in der Zeitmaschine auf einen Kommentar, um direkt '
+        'zu ihm im Thread zu springen',
     'Tap anywhere inside to dismiss':
         'Zum Schließen auf eine beliebige Stelle im Inneren tippen',
     'Tap anywhere on a comment to collapse it. Long press any '
@@ -2042,6 +2047,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Current tabs': 'Current tabs',
     'Customization of tab bar.': 'Customization of tab bar.',
     'Customize item actions': 'Customize item actions',
+    'Customize slide actions in Settings → Thread':
+        'Customize slide actions in Settings → Thread',
     'Customize swipe actions and swap the left and right '
             'sides. Preview, hide or reorder menu actions.':
         'Customize swipe actions and swap the left and right '
@@ -2863,6 +2870,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Take a quick tour to see what Hacki can do?':
         'Take a quick tour to see what Hacki can do?',
     'Tap Anywhere to Collapse': 'Tap Anywhere to Collapse',
+    'Tap a comment in Time Machine to jump to it in the thread':
+        'Tap a comment in Time Machine to jump to it in the thread',
     'Tap anywhere inside to dismiss': 'Tap anywhere inside to dismiss',
     'Tap anywhere on a comment to collapse it. Long press any '
             'link to copy it.':
@@ -3705,6 +3714,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Current tabs': 'Pestañas actuales',
     'Customization of tab bar.': 'Personalización de la barra de pestañas.',
     'Customize item actions': 'Personalizar acciones de elementos',
+    'Customize slide actions in Settings → Thread':
+        'Personaliza las acciones al deslizar en Ajustes → Hilo',
     'Customize swipe actions and swap the left and right '
             'sides. Preview, hide or reorder menu actions.':
         'Personaliza las acciones al deslizar e intercambia las de '
@@ -4615,6 +4626,9 @@ translationCatalogs = <String, Map<String, String>>{
         '¿Quieres hacer un recorrido rápido para ver lo que Hacki '
         'puede hacer?',
     'Tap Anywhere to Collapse': 'Tocar en cualquier lugar para contraer',
+    'Tap a comment in Time Machine to jump to it in the thread':
+        'Toca un comentario en la Máquina del tiempo para ir '
+        'directamente a él en el hilo',
     'Tap anywhere inside to dismiss':
         'Toca en cualquier lugar del panel para cerrarlo',
     'Tap anywhere on a comment to collapse it. Long press any '
@@ -5513,6 +5527,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Current tabs': 'Onglets actuels',
     'Customization of tab bar.': 'Personnalisation de la barre d’onglets.',
     'Customize item actions': 'Personnaliser les actions des éléments',
+    'Customize slide actions in Settings → Thread':
+        'Personnalisez les actions de balayage dans Paramètres → '
+        'Fil',
     'Customize swipe actions and swap the left and right '
             'sides. Preview, hide or reorder menu actions.':
         'Personnalisez les actions de balayage et inversez les '
@@ -6453,6 +6470,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Take a quick tour to see what Hacki can do?':
         'Voulez-vous faire une visite rapide pour découvrir Hacki ?',
     'Tap Anywhere to Collapse': 'Toucher n’importe où pour replier',
+    'Tap a comment in Time Machine to jump to it in the thread':
+        'Touchez un commentaire dans la Machine à remonter le '
+        'temps pour le retrouver dans le fil',
     'Tap anywhere inside to dismiss':
         'Touchez n’importe où dans le volet pour le fermer',
     'Tap anywhere on a comment to collapse it. Long press any '
@@ -7348,6 +7368,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Customization of tab bar.':
         'टैब बार को अपनी पसंद के मुताबिक बदल सकते हैं।',
     'Customize item actions': 'पोस्ट की कार्रवाइयाँ बदलें',
+    'Customize slide actions in Settings → Thread':
+        'सेटिंग्स → चर्चा में स्वाइप की कार्रवाइयाँ अपनी पसंद के '
+        'हिसाब से बदलें',
     'Customize swipe actions and swap the left and right '
             'sides. Preview, hide or reorder menu actions.':
         'स्वाइप की कार्रवाइयाँ अपनी पसंद के हिसाब से बदलें और बाएँ '
@@ -8228,6 +8251,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Take a quick tour to see what Hacki can do?':
         'Hacki की सुविधाओं का छोटा परिचय देखना चाहेंगे?',
     'Tap Anywhere to Collapse': 'कहीं भी टैप करके समेटें',
+    'Tap a comment in Time Machine to jump to it in the thread':
+        'टाइम मशीन में किसी टिप्पणी पर टैप करें और चर्चा में सीधे '
+        'उस पर पहुँचें',
     'Tap anywhere inside to dismiss': 'बंद करने के लिए अंदर कहीं भी टैप करें',
     'Tap anywhere on a comment to collapse it. Long press any '
             'link to copy it.':
@@ -9041,6 +9067,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Current tabs': '現在のタブ',
     'Customization of tab bar.': 'タブバーをカスタマイズできるようになりました。',
     'Customize item actions': '項目の操作をカスタマイズ',
+    'Customize slide actions in Settings → Thread':
+        '設定 → スレッドでスワイプ操作をカスタマイズできます',
     'Customize swipe actions and swap the left and right '
             'sides. Preview, hide or reorder menu actions.':
         'スワイプ操作をカスタマイズして、左右の機能を入れ替えられます。メニューの操作項目をプレビューしたり、非表示にしたり、並べ替えたりすることもできます。',
@@ -9746,6 +9774,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Tab order': 'タブの順序',
     'Take a quick tour to see what Hacki can do?': '簡単なツアーで Hacki の機能を見てみませんか？',
     'Tap Anywhere to Collapse': 'どこでもタップして折りたたむ',
+    'Tap a comment in Time Machine to jump to it in the thread':
+        'タイムマシンでコメントをタップすると、スレッド内のそのコメントに移動します',
     'Tap anywhere inside to dismiss': '内側のどこかをタップして閉じる',
     'Tap anywhere on a comment to collapse it. Long press any '
             'link to copy it.':
@@ -10451,6 +10481,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Current tabs': '현재 탭',
     'Customization of tab bar.': '탭 표시줄을 원하는 대로 설정할 수 있습니다.',
     'Customize item actions': '항목 동작 맞춤 설정',
+    'Customize slide actions in Settings → Thread':
+        '설정 → 스레드에서 스와이프 동작을 원하는 대로 바꿀 수 있습니다',
     'Customize swipe actions and swap the left and right '
             'sides. Preview, hide or reorder menu actions.':
         '스와이프 동작을 맞춤 설정하고 왼쪽과 오른쪽 동작을 서로 바꾸세요. 메뉴 동작을 미리 보거나 숨기고 '
@@ -11171,6 +11203,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Take a quick tour to see what Hacki can do?':
         '간단한 안내를 통해 Hacki의 기능을 알아볼까요?',
     'Tap Anywhere to Collapse': '어디든 탭하여 접기',
+    'Tap a comment in Time Machine to jump to it in the thread':
+        '타임머신에서 댓글을 탭하면 스레드의 해당 댓글로 바로 이동합니다',
     'Tap anywhere inside to dismiss': '안쪽의 아무 곳이나 탭하여 닫기',
     'Tap anywhere on a comment to collapse it. Long press any '
             'link to copy it.':
@@ -11939,6 +11973,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Current tabs': 'Abas atuais',
     'Customization of tab bar.': 'Personalização da barra de abas.',
     'Customize item actions': 'Personalizar ações dos itens',
+    'Customize slide actions in Settings → Thread':
+        'Personalize as ações ao deslizar em Configurações → '
+        'Discussão',
     'Customize swipe actions and swap the left and right '
             'sides. Preview, hide or reorder menu actions.':
         'Personalize as ações ao deslizar e troque os lados '
@@ -12838,6 +12875,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Take a quick tour to see what Hacki can do?':
         'Fazer um tour rápido para conhecer os recursos do Hacki?',
     'Tap Anywhere to Collapse': 'Tocar em qualquer lugar para recolher',
+    'Tap a comment in Time Machine to jump to it in the thread':
+        'Toque em um comentário na Máquina do tempo para ir direto '
+        'a ele na discussão',
     'Tap anywhere inside to dismiss':
         'Toque em qualquer lugar dentro para fechar',
     'Tap anywhere on a comment to collapse it. Long press any '
@@ -13655,6 +13695,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Current tabs': '当前标签页',
     'Customization of tab bar.': '可自定义标签栏。',
     'Customize item actions': '自定义条目操作',
+    'Customize slide actions in Settings → Thread': '在设置 → 讨论串中自定义滑动操作',
     'Customize swipe actions and swap the left and right '
             'sides. Preview, hide or reorder menu actions.':
         '可自定义滑动操作，互换左滑和右滑的功能。还可预览、隐藏菜单操作或调整其顺序。',
@@ -14326,6 +14367,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Tab order': '标签页顺序',
     'Take a quick tour to see what Hacki can do?': '快速了解 Hacki 的功能？',
     'Tap Anywhere to Collapse': '点击任意位置折叠',
+    'Tap a comment in Time Machine to jump to it in the thread':
+        '点击时光机中的评论，即可跳转到讨论串中的对应位置',
     'Tap anywhere inside to dismiss': '点击内部任意位置关闭',
     'Tap anywhere on a comment to collapse it. Long press any '
             'link to copy it.':
@@ -14987,6 +15030,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Current tabs': '目前的分頁',
     'Customization of tab bar.': '可自訂分頁列。',
     'Customize item actions': '自訂項目操作',
+    'Customize slide actions in Settings → Thread': '在設定 → 討論串中自訂滑動操作',
     'Customize swipe actions and swap the left and right '
             'sides. Preview, hide or reorder menu actions.':
         '可自訂滑動操作，對調左右滑動的功能。也能預覽、隱藏選單操作或調整其順序。',
@@ -15658,6 +15702,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Tab order': '分頁順序',
     'Take a quick tour to see what Hacki can do?': '要快速了解 Hacki 的功能嗎？',
     'Tap Anywhere to Collapse': '點選任意位置即可收合',
+    'Tap a comment in Time Machine to jump to it in the thread':
+        '點選時光機中的留言，即可跳到討論串中的對應位置',
     'Tap anywhere inside to dismiss': '點選內部任意位置即可關閉',
     'Tap anywhere on a comment to collapse it. Long press any '
             'link to copy it.':

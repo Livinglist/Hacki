@@ -42,13 +42,22 @@ void main() {
     expect(find.text(cat), findsOneWidget);
   });
 
-  testWidgets('ordinary tips keep the existing footer', (
+  testWidgets('thread tips explain Time Machine and slide actions', (
     WidgetTester tester,
   ) async {
-    final String tip = Constants.tipAt(0);
-    await pumpFooter(tester, tip);
-    expect(find.text(tip), findsOneWidget);
-    expect(find.text(cat), findsNothing);
-    expect(find.text(Constants.catGalleryTip), findsNothing);
+    final List<String> tips = List<String>.generate(
+      Constants.tipCount,
+      Constants.tipAt,
+    );
+    for (final String tip in const <String>[
+      'Tap a comment in Time Machine to jump to it in the thread',
+      'Customize slide actions in Settings → Thread',
+    ]) {
+      expect(tips, contains(tip));
+      await pumpFooter(tester, tip);
+      expect(find.text(tip), findsOneWidget);
+      expect(find.text(cat), findsNothing);
+      expect(find.text(Constants.catGalleryTip), findsNothing);
+    }
   });
 }
