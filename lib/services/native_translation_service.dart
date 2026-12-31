@@ -35,6 +35,12 @@ class NativeTranslationService
        _channel = channel,
        _cacheRepository = cacheRepository ?? TranslationCacheRepository();
 
+  /// Whether this build includes the native translation channel.
+  ///
+  /// F-Droid omits ML Kit entirely, even when a restored backup contains a
+  /// translation language. Other builds check device support in [isAvailable].
+  static const bool isIncluded = appFlavor != 'fdroid';
+
   static final NativeTranslationService instance = NativeTranslationService();
 
   final int cacheCapacity;

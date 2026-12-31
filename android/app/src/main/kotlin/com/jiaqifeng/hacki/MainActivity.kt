@@ -9,25 +9,20 @@ import com.jiaqifeng.hacki.widget.StoryWidgetProvider
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
+import java.io.Closeable
 import java.io.File
 import java.io.FileOutputStream
 
 class MainActivity : FlutterActivity() {
     private val CHANNEL = "image_saver"
     private var widgetChannel: MethodChannel? = null
-    private var translationChannel: MethodChannel? = null
-    private var translationHandler: CommentTranslationHandler? = null
+    private var translation: Closeable? = null
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
 
-        translationChannel?.setMethodCallHandler(null)
-        translationHandler?.close()
-        translationHandler = CommentTranslationHandler()
-        translationChannel = MethodChannel(
-            flutterEngine.dartExecutor.binaryMessenger,
-            "hacki/translation",
-        ).also { it.setMethodCallHandler(translationHandler) }
+        translation?.close()
+        translation = flutterEngine.dartExecutor.binaryMessenger.registerCommentTranslation()
 
         widgetChannel = MethodChannel(
             flutterEngine.dartExecutor.binaryMessenger,
@@ -60,12 +55,10 @@ class MainActivity : FlutterActivity() {
     }
 
     override fun cleanUpFlutterEngine(flutterEngine: FlutterEngine) {
-        translationChannel?.setMethodCallHandler(null)
-        translationChannel = null
+        translation?.close()
+        translation = null
         widgetChannel?.setMethodCallHandler(null)
         widgetChannel = null
-        translationHandler?.close()
-        translationHandler = null
         super.cleanUpFlutterEngine(flutterEngine)
     }
 

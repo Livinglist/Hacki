@@ -23,7 +23,7 @@ A [Hacker News](https://news.ycombinator.com/) client built with Flutter.
 - [x] [Favorites sync](#login-reply-notification-favorites-sync-and-more)
 - [x] [Hacker News Search](#hacker-news-search)
 - [x] [In-thread search](#in-thread-local-and-global-search)
-- [x] On-device translation
+- [x] On-device comment translation on iOS and Google Play
 - [x] [Ancestor lookup](#ancestor-lookup) so you don't have to scroll back up to regain context
 - [x] [In-thread notification for new comments](#new-comments-notification-and-lookup) since your last visit
 - [x] [In-app notification for new replies](#login-reply-notification-favorites-sync-and-more) to your comments or stories
@@ -42,6 +42,23 @@ A [Hacker News](https://news.ycombinator.com/) client built with Flutter.
 - [x] Optional [self-hosted Go fallback API](server/README.md) with persistent
   30-minute SQLite caching when Hacker News rate limits HTML requests
 - [x] And more...
+
+## Android builds
+
+Choose `--flavor play` or `--flavor fdroid` when building or running Hacki on
+Android. Both use `com.jiaqifeng.hacki`. The Play build includes Google ML Kit.
+The F-Droid build omits ML Kit and the comment translation controls. App
+language settings work in both builds.
+
+```sh
+submodules/flutter/bin/flutter run --flavor play
+submodules/flutter/bin/flutter build apk --flavor fdroid --release --split-per-abi
+```
+
+The [F-Droid build recipe](https://gitlab.com/fdroid/fdroiddata/-/blob/master/metadata/com.jiaqifeng.hacki.yml)
+needs `--flavor fdroid` on each APK build command. Keep its per-ABI
+`--target-platform` argument and select `build/app/outputs/flutter-apk/app-*-fdroid-release.apk`.
+F-Droid signs the resulting unsigned APKs.
 
 ## Home page and story tile customization
 <p align="center">

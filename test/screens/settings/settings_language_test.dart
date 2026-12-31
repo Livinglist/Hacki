@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:bloc_test/bloc_test.dart';
+import 'package:flutter/services.dart' show appFlavor;
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -286,7 +287,7 @@ void main() {
         of: find.byType(TranslationLanguageSettings),
         matching: find.text('Translation Language'.i18n),
       ),
-      findsOneWidget,
+      appFlavor == 'fdroid' ? findsNothing : findsOneWidget,
     );
 
     await selectLanguage(tester, '日本語');
@@ -337,11 +338,20 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('Translation section groups controls directly below Language', (
+  testWidgets('only builds with translation show controls below Language', (
     WidgetTester tester,
   ) async {
+    // A backup can restore a target language even in the F-Droid build.
+    preferences.update(const TranslationLanguagePreference(val: 'fr'));
     await pumpSettings(tester);
     final Finder translation = find.byType(TranslationSettings);
+    if (appFlavor == 'fdroid') {
+      expect(find.byType(LanguageSettings), findsOneWidget);
+      expect(translation, findsNothing);
+      expect(find.byType(TranslationLanguageSettings), findsNothing);
+      expect(find.text('Show Translations Automatically'), findsNothing);
+      return;
+    }
     await tester.ensureVisible(translation);
     await tester.pumpAndSettle();
     expect(

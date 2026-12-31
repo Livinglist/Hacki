@@ -1,0 +1,53 @@
+name: Android flavors
+
+on:
+  workflow_dispatch: {}
+  pull_request:
+    paths:
+      - 'android/**'
+      - 'components/**/android/**'
+      - 'lib/screens/item/item_screen.dart'
+      - 'lib/screens/settings/settings_screen.dart'
+      - 'lib/services/native_translation_service.dart'
+      - 'test/screens/settings/settings_language_test.dart'
+      - 'test/screens/item/widgets/translation_icon_button_test.dart'
+      - 'test/screens/widgets/translated_text_test.dart'
+      - 'pubspec.yaml'
+      - 'pubspec.lock'
+      - 'submodules/flutter'
+      - '.github/workflows/android_flavors.yml'
+      - '.github/workflows/publish_android.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+          persist-credentials: false
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: submodules/flutter/bin/flutter pub get
+      - name: Check the F-Droid settings and thread controls
+        run: |
+          submodules/flutter/bin/flutter test --flavor fdroid \
+            test/screens/settings/settings_language_test.dart \
+            test/screens/item/widgets/translation_icon_button_test.dart \
+            test/screens/widgets/translated_text_test.dart
+      - name: Build the unsigned F-Droid APK and enforce the dependency check
+        run: |
+          submodules/flutter/bin/flutter build apk --flavor fdroid --release --split-per-abi --target-platform=android-arm64
+          test -s build/app/outputs/flutter-apk/app-arm64-v8a-fdroid-release.apk
+      - name: Compile the Play translation handler without release credentials
+        run: submodules/flutter/bin/flutter build apk --flavor play --debug

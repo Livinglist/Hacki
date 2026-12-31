@@ -48,6 +48,13 @@ void main() {
     await tester.pump();
   }
 
+  testWidgets('a thread without a translation provider hides the action', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(const MaterialApp(home: TranslationIconButton()));
+    expect(find.byIcon(Icons.translate), findsNothing);
+  });
+
   testWidgets('Off hides the action; the configured target shows it', (
     WidgetTester tester,
   ) async {

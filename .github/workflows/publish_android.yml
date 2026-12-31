@@ -47,7 +47,7 @@ jobs:
       # text at 50% opacity, no background, no layout changes or gesture capture,
       # even when it overlaps app views. "master" suppresses the watermark.
       # Local Flutter builds accept the same metadata, for example:
-      # submodules/flutter/bin/flutter run --dart-define=HACKI_BUILD_BRANCH=feat/my-change
+      # submodules/flutter/bin/flutter run --flavor play --dart-define=HACKI_BUILD_BRANCH=feat/my-change
       # Use --dart-define=HACKI_BUILD_BRANCH=master for a local unwatermarked build.
       HACKI_BUILD_BRANCH: ${{ inputs.build_branch || (github.ref_type == 'branch' && github.ref_name) || 'unknown' }}
 
@@ -86,7 +86,7 @@ jobs:
 
       - name: Build signed release APK
         run: |
-          submodules/flutter/bin/flutter build apk --release --split-per-abi \
+          submodules/flutter/bin/flutter build apk --flavor play --release --split-per-abi \
             --dart-define="HACKI_BUILD_BRANCH=$HACKI_BUILD_BRANCH" \
             --dart-define="HACKI_BACKEND_URL=$HACKI_BACKEND_URL" \
             --dart-define="HACKI_BACKEND_API_KEY=$HACKI_BACKEND_API_KEY"
@@ -99,7 +99,8 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: signed-release-apk
-          path: build/app/outputs/flutter-apk/*.apk
+          path: build/app/outputs/flutter-apk/app-*-play-release.apk
+          if-no-files-found: error
           retention-days: 30
 
       - name: Build signed release app bundle
@@ -108,7 +109,7 @@ jobs:
           # seconds since 2025-01-01 UTC for the AAB only, leaving APK codes alone.
           version_code=$(( $(date +%s) - $(date -u -d 2025-01-01 +%s) ))
           echo "Google Play version code: $version_code"
-          submodules/flutter/bin/flutter build appbundle --release \
+          submodules/flutter/bin/flutter build appbundle --flavor play --release \
             --build-number="$version_code" \
             --dart-define="HACKI_BUILD_BRANCH=$HACKI_BUILD_BRANCH" \
             --dart-define="HACKI_BACKEND_URL=$HACKI_BACKEND_URL" \
@@ -121,7 +122,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: signed-release-aab
-          path: build/app/outputs/bundle/release/app-release.aab
+          path: build/app/outputs/bundle/playRelease/app-play-release.aab
           if-no-files-found: error
           retention-days: 30
 
@@ -145,6 +146,6 @@ jobs:
         with:
           serviceAccountJsonPlainText: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT_JSON }}
           packageName: com.jiaqifeng.hacki
-          releaseFiles: bundle/app-release.aab
+          releaseFiles: bundle/app-play-release.aab
           tracks: internal
           status: completed
