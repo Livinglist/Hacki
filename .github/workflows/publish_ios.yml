@@ -82,6 +82,8 @@ jobs:
       - name: Build & Publish to TestFlight with Fastlane
         id: publish
         env:
+          # Xcode can take longer than Fastlane's default 3 seconds to read build settings.
+          FASTLANE_XCODEBUILD_SETTINGS_TIMEOUT: '30'
           APP_STORE_CONNECT_API_KEY_KEY: ${{ secrets.APP_STORE_CONNECT_API_KEY_KEY }}
           MATCH_PASSWORD: ${{ secrets.MATCH_PASSWORD }}
           SSH_AUTH_SOCK: /tmp/ssh_agent.sock
