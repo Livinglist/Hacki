@@ -551,7 +551,7 @@ Use the same API key as the server and the public HTTPS base URL when building
 the app:
 
 ```sh
-flutter build apk --release \
+flutter build apk --flavor play --release \
   --dart-define=HACKI_BACKEND_URL=https://hacki-api.example.com \
   --dart-define=HACKI_BACKEND_API_KEY="$HACKI_API_KEY"
 

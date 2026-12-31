@@ -6,10 +6,22 @@ import com.google.mlkit.nl.translate.TranslateLanguage
 import com.google.mlkit.nl.translate.Translation
 import com.google.mlkit.nl.translate.Translator
 import com.google.mlkit.nl.translate.TranslatorOptions
+import io.flutter.plugin.common.BinaryMessenger
 import io.flutter.plugin.common.MethodCall
 import io.flutter.plugin.common.MethodChannel
 import java.io.Closeable
 import java.util.Locale
+
+/** Keeps the channel and its active ML Kit requests scoped to one Flutter engine. */
+internal fun BinaryMessenger.registerCommentTranslation(): Closeable {
+    val handler = CommentTranslationHandler()
+    val channel = MethodChannel(this, "hacki/translation")
+    channel.setMethodCallHandler(handler)
+    return Closeable {
+        channel.setMethodCallHandler(null)
+        handler.close()
+    }
+}
 
 /** Translates English comment prose on device, downloading models when needed. */
 internal class CommentTranslationHandler : MethodChannel.MethodCallHandler, Closeable {

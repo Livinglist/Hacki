@@ -116,20 +116,20 @@ abstract class Constants {
   static const String catGalleryTip =
       'Long press to see the cutest cat in the world';
   static const String galleryVideo = '$_videoPath/tile_13.mp4';
-  static const String galleryVideoPreview = '$_imagePath/tile_13.bin';
+  static const String galleryVideoPreview = '$_imagePath/tile_13.webp';
   static const List<String> galleryTiles = <String>[
-    '$_imagePath/tile_01.bin',
-    '$_imagePath/tile_02.bin',
-    '$_imagePath/tile_03.bin',
-    '$_imagePath/tile_04.bin',
-    '$_imagePath/tile_05.bin',
-    '$_imagePath/tile_06.bin',
-    '$_imagePath/tile_07.bin',
-    '$_imagePath/tile_08.bin',
-    '$_imagePath/tile_09.bin',
-    '$_imagePath/tile_10.bin',
-    '$_imagePath/tile_11.bin',
-    '$_imagePath/tile_12.bin',
+    '$_imagePath/tile_01.webp',
+    '$_imagePath/tile_02.webp',
+    '$_imagePath/tile_03.webp',
+    '$_imagePath/tile_04.webp',
+    '$_imagePath/tile_05.webp',
+    '$_imagePath/tile_06.webp',
+    '$_imagePath/tile_07.webp',
+    '$_imagePath/tile_08.webp',
+    '$_imagePath/tile_09.webp',
+    '$_imagePath/tile_10.webp',
+    '$_imagePath/tile_11.webp',
+    '$_imagePath/tile_12.webp',
   ];
 
   // Keep these random About phrases in their original languages.

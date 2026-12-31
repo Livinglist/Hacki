@@ -110,6 +110,9 @@ dev_dependencies:
   webview_flutter_platform_interface: ^2.15.1
 
 flutter:
+  # F-Droid builds without --flavor. Flutter also uses this name to select
+  # the existing Runner scheme on iOS.
+  default-flavor: runner
   uses-material-design: true
   generate: true
 

@@ -67,9 +67,24 @@ android {
         }
     }
 
+    flavorDimensions 'distribution'
+    productFlavors {
+        play {
+            dimension 'distribution'
+            signingConfig signingConfigs.release
+            proguardFile 'src/play/proguard-rules.pro'
+        }
+        runner {
+            dimension 'distribution'
+            // Only the publishing workflow opts in. F-Droid signs its own APKs.
+            if (keystoreProperties['signRunner'] == 'true') {
+                signingConfig signingConfigs.release
+            }
+        }
+    }
+
     buildTypes {
         release {
-            signingConfig signingConfigs.release
             minifyEnabled true
             shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
@@ -83,12 +98,23 @@ flutter {
 
 dependencies {
     implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk8:2.1.20"
-    implementation 'com.google.mlkit:translate:17.0.3'
+    playImplementation 'com.google.mlkit:translate:17.0.3'
     implementation 'androidx.work:work-runtime:2.11.2'
     implementation 'org.jsoup:jsoup:1.24.1'
     testImplementation 'junit:junit:4.13.2'
     testImplementation 'org.json:json:20240303'
     coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.5'
+}
+
+// Catch plugins that bring Play services or ML Kit back transitively.
+configurations.matching {
+    it.name.startsWith('runner') && it.name.endsWith('RuntimeClasspath')
+}.configureEach {
+    resolutionStrategy.eachDependency { dependency ->
+        if (dependency.requested.group in ['com.google.mlkit', 'com.google.android.gms']) {
+            throw new GradleException("F-Droid cannot include ${dependency.requested}")
+        }
+    }
 }
 
 // --- AGP 9 + Flutter build-dir bridge --------------------------------------
@@ -99,7 +125,7 @@ dependencies {
 // the R8 task resolves those same files against the module's *default*
 // projectDir/build (android/app/build/intermediates/...) and fails because
 // nothing wrote them there. Copy them into place just before R8 runs.
-tasks.matching { it.name == "minifyReleaseWithR8" }.configureEach { r8Task ->
+tasks.matching { it.name ==~ /minify.*ReleaseWithR8/ }.configureEach { r8Task ->
     r8Task.doFirst {
         def defaultsDir = "intermediates/default_proguard_files/global"
         copy {
@@ -115,7 +141,10 @@ android.applicationVariants.all { variant ->
     variant.outputs.each { output ->
         def abiVersionCode = project.ext.abiCodes.get(output.getFilter(OutputFile.ABI))
         if (abiVersionCode != null) {
-            output.versionCodeOverride = variant.versionCode * 10 + abiVersionCode
+            // F-Droid applies its ABI suffix to the raw pubspec build number.
+            // Play APKs already use the variant code with Flutter's ABI offset.
+            def baseCode = variant.flavorName == 'runner' ? flutterVersionCode.toInteger() : variant.versionCode
+            output.versionCodeOverride = baseCode * 10 + abiVersionCode
         }
     }
 }
