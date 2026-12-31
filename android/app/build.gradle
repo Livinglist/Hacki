@@ -74,8 +74,8 @@ android {
             signingConfig signingConfigs.release
             proguardFile 'src/play/proguard-rules.pro'
         }
-        fdroid {
-            // F-Droid signs the unsigned release APK with its own key.
+        // The default in pubspec.yaml. F-Droid signs this APK with its own key.
+        runner {
             dimension 'distribution'
         }
     }
@@ -105,7 +105,7 @@ dependencies {
 
 // Catch plugins that bring Play services or ML Kit back transitively.
 configurations.matching {
-    it.name.startsWith('fdroid') && it.name.endsWith('RuntimeClasspath')
+    it.name.startsWith('runner') && it.name.endsWith('RuntimeClasspath')
 }.configureEach {
     resolutionStrategy.eachDependency { dependency ->
         if (dependency.requested.group in ['com.google.mlkit', 'com.google.android.gms']) {
@@ -138,7 +138,10 @@ android.applicationVariants.all { variant ->
     variant.outputs.each { output ->
         def abiVersionCode = project.ext.abiCodes.get(output.getFilter(OutputFile.ABI))
         if (abiVersionCode != null) {
-            output.versionCodeOverride = variant.versionCode * 10 + abiVersionCode
+            // F-Droid applies its ABI suffix to the raw pubspec build number.
+            // Play APKs already use the variant code with Flutter's ABI offset.
+            def baseCode = variant.flavorName == 'runner' ? flutterVersionCode.toInteger() : variant.versionCode
+            output.versionCodeOverride = baseCode * 10 + abiVersionCode
         }
     }
 }

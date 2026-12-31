@@ -45,20 +45,17 @@ A [Hacker News](https://news.ycombinator.com/) client built with Flutter.
 
 ## Android builds
 
-Choose `--flavor play` or `--flavor fdroid` when building or running Hacki on
-Android. Both use `com.jiaqifeng.hacki`. The Play build includes Google ML Kit.
-The F-Droid build omits ML Kit and the comment translation controls. App
-language settings work in both builds.
+The default Android build matches the [F-Droid build recipe](https://gitlab.com/fdroid/fdroiddata/-/blob/master/metadata/com.jiaqifeng.hacki.yml).
+It omits ML Kit and the comment translation controls. Use `--flavor play` for
+Google Play builds with on-device comment translation. Both builds use
+`com.jiaqifeng.hacki` and support app language selection.
 
 ```sh
+submodules/flutter/bin/flutter build apk --release --split-per-abi
 submodules/flutter/bin/flutter run --flavor play
-submodules/flutter/bin/flutter build apk --flavor fdroid --release --split-per-abi
 ```
 
-The [F-Droid build recipe](https://gitlab.com/fdroid/fdroiddata/-/blob/master/metadata/com.jiaqifeng.hacki.yml)
-needs `--flavor fdroid` on each APK build command. Keep its per-ABI
-`--target-platform` argument and select `build/app/outputs/flutter-apk/app-*-fdroid-release.apk`.
-F-Droid signs the resulting unsigned APKs.
+F-Droid builds each ABI separately and signs the resulting unsigned APKs.
 
 ## Home page and story tile customization
 <p align="center">

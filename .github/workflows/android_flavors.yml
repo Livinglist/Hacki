@@ -40,16 +40,22 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - run: submodules/flutter/bin/flutter pub get
-      - name: Check the F-Droid settings and thread controls
+      - run: submodules/flutter/bin/flutter pub get --enforce-lockfile
+      - name: Check Play settings and thread controls
         run: |
-          submodules/flutter/bin/flutter test --flavor fdroid \
+          submodules/flutter/bin/flutter test --flavor play \
             test/screens/settings/settings_language_test.dart \
             test/screens/item/widgets/translation_icon_button_test.dart \
             test/screens/widgets/translated_text_test.dart
-      - name: Build the unsigned F-Droid APK and enforce the dependency check
+      - name: Verify the existing F-Droid arm64 recipe
         run: |
-          submodules/flutter/bin/flutter build apk --flavor fdroid --release --split-per-abi --target-platform=android-arm64
-          test -s build/app/outputs/flutter-apk/app-arm64-v8a-fdroid-release.apk
+          # F-Droid passes no flavor and expects one APK with its ABI version code.
+          submodules/flutter/bin/flutter build apk --release --split-per-abi --target-platform=android-arm64
+          apks=(build/app/outputs/flutter-apk/app-*.apk)
+          test "${#apks[@]}" -eq 1
+          test "${apks[0]}" = build/app/outputs/flutter-apk/app-arm64-v8a-runner-release.apk
+          version=$(sed -n 's/^version: .*+//p' pubspec.yaml)
+          actual=$("$ANDROID_HOME/cmdline-tools/latest/bin/apkanalyzer" manifest version-code "${apks[0]}")
+          test "$actual" = "$((version * 10 + 3))"
       - name: Compile the Play translation handler without release credentials
         run: submodules/flutter/bin/flutter build apk --flavor play --debug

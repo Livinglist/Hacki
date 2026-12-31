@@ -37,9 +37,10 @@ class NativeTranslationService
 
   /// Whether this build includes the native translation channel.
   ///
-  /// F-Droid omits ML Kit entirely, even when a restored backup contains a
-  /// translation language. Other builds check device support in [isAvailable].
-  static const bool isIncluded = appFlavor != 'fdroid';
+  /// Only the Play flavor bundles ML Kit on Android. The default Runner
+  /// scheme on iOS uses Apple's translation framework.
+  static bool get isIncluded =>
+      defaultTargetPlatform != TargetPlatform.android || appFlavor == 'play';
 
   static final NativeTranslationService instance = NativeTranslationService();
 

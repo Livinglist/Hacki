@@ -287,7 +287,7 @@ void main() {
         of: find.byType(TranslationLanguageSettings),
         matching: find.text('Translation Language'.i18n),
       ),
-      appFlavor == 'fdroid' ? findsNothing : findsOneWidget,
+      appFlavor == 'play' ? findsOneWidget : findsNothing,
     );
 
     await selectLanguage(tester, '日本語');
@@ -345,7 +345,7 @@ void main() {
     preferences.update(const TranslationLanguagePreference(val: 'fr'));
     await pumpSettings(tester);
     final Finder translation = find.byType(TranslationSettings);
-    if (appFlavor == 'fdroid') {
+    if (appFlavor != 'play') {
       expect(find.byType(LanguageSettings), findsOneWidget);
       expect(translation, findsNothing);
       expect(find.byType(TranslationLanguageSettings), findsNothing);
@@ -378,6 +378,14 @@ void main() {
     );
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('iOS keeps comment translation in the Runner scheme', (
+    WidgetTester tester,
+  ) async {
+    await pumpSettings(tester);
+    expect(find.byType(TranslationSettings), findsOneWidget);
+    expect(find.byType(TranslationLanguageSettings), findsOneWidget);
+  }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
 
   testWidgets('Filter Domains is directly above Filter Keywords', (
     WidgetTester tester,
