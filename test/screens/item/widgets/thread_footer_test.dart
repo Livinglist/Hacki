@@ -42,18 +42,22 @@ void main() {
     expect(find.text(cat), findsOneWidget);
   });
 
-  testWidgets('the Time Machine tip appears as an ordinary thread tip', (
+  testWidgets('thread tips explain Time Machine and slide actions', (
     WidgetTester tester,
   ) async {
-    const String tip =
-        'Tap a comment in Time Machine to jump to it in the thread';
-    expect(
-      List<String>.generate(Constants.tipCount, Constants.tipAt),
-      contains(tip),
+    final List<String> tips = List<String>.generate(
+      Constants.tipCount,
+      Constants.tipAt,
     );
-    await pumpFooter(tester, tip);
-    expect(find.text(tip), findsOneWidget);
-    expect(find.text(cat), findsNothing);
-    expect(find.text(Constants.catGalleryTip), findsNothing);
+    for (final String tip in const <String>[
+      'Tap a comment in Time Machine to jump to it in the thread',
+      'Customize slide actions in Settings → Thread',
+    ]) {
+      expect(tips, contains(tip));
+      await pumpFooter(tester, tip);
+      expect(find.text(tip), findsOneWidget);
+      expect(find.text(cat), findsNothing);
+      expect(find.text(Constants.catGalleryTip), findsNothing);
+    }
   });
 }

@@ -1,9 +1,10 @@
 {
   "version": 2,
-  "revision": "5f413e846ee600399e48c45ccb07654a946f091b",
+  "revision": "eb4f1824e39669bf27a96de1b20d49c5d7d1c200",
   "files": {
     "lib/config/constants.dart": [
       "Added to Pins.",
+      "Customize slide actions in Settings → Thread",
       "Disabling `Mark Read Stories` in settings will clear your existing read history",
       "Download stories in settings to read stories offline",
       "Failed to log in {face}, this could happen if your account requires a CAPTCHA, please try logging in inside a browser to see if this is the case, if so, you may try logging in here again later after CAPTCHA is no longer needed.",

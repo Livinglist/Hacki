@@ -273,6 +273,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Current tabs': 'Aktuelle Tabs',
     'Customization of tab bar.': 'Die Tableiste lässt sich anpassen.',
     'Customize item actions': 'Beitragsaktionen anpassen',
+    'Customize slide actions in Settings → Thread':
+        'Passe die Wischaktionen unter Einstellungen → Thread an',
     'Customize swipe actions and swap the left and right '
             'sides. Preview, hide or reorder menu actions.':
         'Passe die Wischaktionen an und vertausche die linke und '
@@ -2010,6 +2012,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Current tabs': 'Current tabs',
     'Customization of tab bar.': 'Customization of tab bar.',
     'Customize item actions': 'Customize item actions',
+    'Customize slide actions in Settings → Thread':
+        'Customize slide actions in Settings → Thread',
     'Customize swipe actions and swap the left and right '
             'sides. Preview, hide or reorder menu actions.':
         'Customize swipe actions and swap the left and right '
@@ -3647,6 +3651,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Current tabs': 'Pestañas actuales',
     'Customization of tab bar.': 'Personalización de la barra de pestañas.',
     'Customize item actions': 'Personalizar acciones de elementos',
+    'Customize slide actions in Settings → Thread':
+        'Personaliza las acciones al deslizar en Ajustes → Hilo',
     'Customize swipe actions and swap the left and right '
             'sides. Preview, hide or reorder menu actions.':
         'Personaliza las acciones al deslizar e intercambia las de '
@@ -5429,6 +5435,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Current tabs': 'Onglets actuels',
     'Customization of tab bar.': 'Personnalisation de la barre d’onglets.',
     'Customize item actions': 'Personnaliser les actions des éléments',
+    'Customize slide actions in Settings → Thread':
+        'Personnalisez les actions de balayage dans Paramètres → '
+        'Fil',
     'Customize swipe actions and swap the left and right '
             'sides. Preview, hide or reorder menu actions.':
         'Personnalisez les actions de balayage et inversez les '
@@ -7236,6 +7245,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Customization of tab bar.':
         'टैब बार को अपनी पसंद के मुताबिक बदल सकते हैं।',
     'Customize item actions': 'पोस्ट की कार्रवाइयाँ बदलें',
+    'Customize slide actions in Settings → Thread':
+        'सेटिंग्स → चर्चा में स्वाइप की कार्रवाइयाँ अपनी पसंद के '
+        'हिसाब से बदलें',
     'Customize swipe actions and swap the left and right '
             'sides. Preview, hide or reorder menu actions.':
         'स्वाइप की कार्रवाइयाँ अपनी पसंद के हिसाब से बदलें और बाएँ '
@@ -8904,6 +8916,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Current tabs': '現在のタブ',
     'Customization of tab bar.': 'タブバーをカスタマイズできるようになりました。',
     'Customize item actions': '項目の操作をカスタマイズ',
+    'Customize slide actions in Settings → Thread':
+        '設定 → スレッドでスワイプ操作をカスタマイズできます',
     'Customize swipe actions and swap the left and right '
             'sides. Preview, hide or reorder menu actions.':
         'スワイプ操作をカスタマイズして、左右の機能を入れ替えられます。メニューの操作項目をプレビューしたり、非表示にしたり、並べ替えたりすることもできます。',
@@ -10293,6 +10307,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Current tabs': '현재 탭',
     'Customization of tab bar.': '탭 표시줄을 원하는 대로 설정할 수 있습니다.',
     'Customize item actions': '항목 동작 맞춤 설정',
+    'Customize slide actions in Settings → Thread':
+        '설정 → 스레드에서 스와이프 동작을 원하는 대로 바꿀 수 있습니다',
     'Customize swipe actions and swap the left and right '
             'sides. Preview, hide or reorder menu actions.':
         '스와이프 동작을 맞춤 설정하고 왼쪽과 오른쪽 동작을 서로 바꾸세요. 메뉴 동작을 미리 보거나 숨기고 '
@@ -11758,6 +11774,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Current tabs': 'Abas atuais',
     'Customization of tab bar.': 'Personalização da barra de abas.',
     'Customize item actions': 'Personalizar ações dos itens',
+    'Customize slide actions in Settings → Thread':
+        'Personalize as ações ao deslizar em Configurações → '
+        'Discussão',
     'Customize swipe actions and swap the left and right '
             'sides. Preview, hide or reorder menu actions.':
         'Personalize as ações ao deslizar e troque os lados '
@@ -13448,6 +13467,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Current tabs': '当前标签页',
     'Customization of tab bar.': '可自定义标签栏。',
     'Customize item actions': '自定义条目操作',
+    'Customize slide actions in Settings → Thread': '在设置 → 讨论串中自定义滑动操作',
     'Customize swipe actions and swap the left and right '
             'sides. Preview, hide or reorder menu actions.':
         '可自定义滑动操作，互换左滑和右滑的功能。还可预览、隐藏菜单操作或调整其顺序。',
@@ -14761,6 +14781,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Current tabs': '目前的分頁',
     'Customization of tab bar.': '可自訂分頁列。',
     'Customize item actions': '自訂項目操作',
+    'Customize slide actions in Settings → Thread': '在設定 → 討論串中自訂滑動操作',
     'Customize swipe actions and swap the left and right '
             'sides. Preview, hide or reorder menu actions.':
         '可自訂滑動操作，對調左右滑動的功能。也能預覽、隱藏選單操作或調整其順序。',
