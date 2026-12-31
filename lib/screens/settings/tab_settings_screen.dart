@@ -175,6 +175,7 @@ class _TabSettingsScreenState extends State<TabSettingsScreen> {
                   ],
                 ),
               ),
+              footer: const SizedBox(height: Dimens.pt100),
               itemCount: rows.length,
               itemBuilder: (BuildContext context, int index) {
                 final StoryType? tab = rows[index];
