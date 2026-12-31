@@ -225,6 +225,10 @@ translationCatalogs = <String, Map<String, String>>{
         'Wähle aus 17 Listen von Hacker News bis zu fünf Tabs für '
         'die Startseite aus, darunter Highlights, Top-Kommentare '
         'und Jobs.',
+    'Choose “Log in on Hacker News” to complete a CAPTCHA '
+            'without leaving Hacki.':
+        'Wähle „Bei Hacker News anmelden“, um ein CAPTCHA zu '
+        'lösen, ohne Hacki zu verlassen.',
     'Clear': 'Leeren',
     'Clear Cache': 'Cache leeren',
     'Clear Favorites': 'Favoriten löschen',
@@ -629,6 +633,11 @@ translationCatalogs = <String, Map<String, String>>{
     'Hacki now opens the first tab in your saved order.':
         'Hacki öffnet jetzt den ersten Tab in deiner gespeicherten '
         'Reihenfolge.',
+    'Hacki reuses your Hacker News session when you vote, '
+            'reply, or submit a story.':
+        'Wenn du abstimmst, antwortest oder einen Artikel '
+        'einreichst, verwendet Hacki deine bestehende Hacker '
+        'News-Sitzung.',
     'Hacki scans for new replies to your 15 most recent '
             'comments or stories every 5 minutes while the app is '
             'running in the foreground.':
@@ -875,6 +884,13 @@ translationCatalogs = <String, Map<String, String>>{
         'Jetzt lassen sich auch Webseiten offline lesen.',
     'Okay': 'Okay',
     'Oldest first': 'Älteste zuerst',
+    'On iPhone Duo, Split View adapts as you fold or unfold '
+            'the device. Hacki remembers your selected story when you '
+            'return to Split View.':
+        'Auf dem iPhone Duo passt sich die geteilte Ansicht beim '
+        'Auf- und Zuklappen an. Wenn du zur geteilten Ansicht '
+        'zurückkehrst, zeigt Hacki wieder den ausgewählten Artikel '
+        'an.',
     'Open any Hacker News links in Hacki via the system share '
             'menu':
         'Hacker News-Links über das Teilen-Menü des Systems in '
@@ -884,6 +900,11 @@ translationCatalogs = <String, Map<String, String>>{
         'Du bleibst angemeldet, wenn du Hacki offline öffnest. '
         'Ausgeblendete Artikel bleiben auch nach dem Aktualisieren '
         'ausgeblendet.',
+    'Opening a thread with Show Dead Comments enabled no '
+            'longer triggers a login or clears your saved session.':
+        'Wenn „Gesperrte Kommentare anzeigen“ aktiviert ist, löst '
+        'das Öffnen eines Threads keine erneute Anmeldung mehr aus '
+        'und löscht auch nicht deine gespeicherte Sitzung.',
     'Optimized URL preview parsing':
         'Verarbeitung von URLs für die Linkvorschau optimiert',
     'Option to disable highlighted new comments (new comments '
@@ -1215,6 +1236,12 @@ translationCatalogs = <String, Map<String, String>>{
         'den Einstellungen ausschalten',
     'Text rendering improvements.': 'Textdarstellung verbessert.',
     'Text scale factor: {label}': 'Textskalierung: {label}',
+    'The F-Droid build runs without Google Play services. '
+            'Comment translation is available only in the Google Play '
+            'version.':
+        'Die F-Droid-Version kommt ohne Google Play-Dienste aus. '
+        'Die Kommentarübersetzung ist nur in der Google '
+        'Play-Version verfügbar.',
     'The newest Ask HN (text) posts': 'Die neuesten Textbeiträge aus Ask HN',
     'The newest Show HN posts': 'Die neuesten Beiträge aus Show HN',
     'The newest submissions': 'Die neuesten Beiträge',
@@ -1371,6 +1398,10 @@ translationCatalogs = <String, Map<String, String>>{
             'the comment.':
         'Tippe oben auf eine Kommentarkachel, um den Kommentar '
         'einzuklappen.',
+    'You can now undo a vouch while a story or comment is '
+            'still dead.':
+        'Du kannst deine Bürgschaft jetzt zurücknehmen, solange '
+        'der Artikel oder Kommentar noch gesperrt ist.',
     'You can now view and participate in polls.':
         'Du kannst jetzt Umfragen ansehen und daran teilnehmen.',
     'You can select text in the comment before tapping on '
@@ -1963,6 +1994,10 @@ translationCatalogs = <String, Map<String, String>>{
             'including Highlights, Best Comments and Hiring.':
         'Choose up to five home tabs from 17 Hacker News lists, '
         'including Highlights, Best Comments and Hiring.',
+    'Choose “Log in on Hacker News” to complete a CAPTCHA '
+            'without leaving Hacki.':
+        'Choose “Log in on Hacker News” to complete a CAPTCHA '
+        'without leaving Hacki.',
     'Clear': 'Clear',
     'Clear Cache': 'Clear Cache',
     'Clear Favorites': 'Clear Favorites',
@@ -2339,6 +2374,10 @@ translationCatalogs = <String, Map<String, String>>{
         "will take you to Hacki's GitHub page.",
     'Hacki now opens the first tab in your saved order.':
         'Hacki now opens the first tab in your saved order.',
+    'Hacki reuses your Hacker News session when you vote, '
+            'reply, or submit a story.':
+        'Hacki reuses your Hacker News session when you vote, '
+        'reply, or submit a story.',
     'Hacki scans for new replies to your 15 most recent '
             'comments or stories every 5 minutes while the app is '
             'running in the foreground.':
@@ -2561,6 +2600,12 @@ translationCatalogs = <String, Map<String, String>>{
         'Offline mode now can include web pages.',
     'Okay': 'Okay',
     'Oldest first': 'Oldest first',
+    'On iPhone Duo, Split View adapts as you fold or unfold '
+            'the device. Hacki remembers your selected story when you '
+            'return to Split View.':
+        'On iPhone Duo, Split View adapts as you fold or unfold '
+        'the device. Hacki remembers your selected story when you '
+        'return to Split View.',
     'Open any Hacker News links in Hacki via the system share '
             'menu':
         'Open any Hacker News links in Hacki via the system share '
@@ -2569,6 +2614,10 @@ translationCatalogs = <String, Map<String, String>>{
             'stories stay hidden after a refresh.':
         'Opening Hacki offline no longer signs you out. Hidden '
         'stories stay hidden after a refresh.',
+    'Opening a thread with Show Dead Comments enabled no '
+            'longer triggers a login or clears your saved session.':
+        'Opening a thread with Show Dead Comments enabled no '
+        'longer triggers a login or clears your saved session.',
     'Optimized URL preview parsing': 'Optimized URL preview parsing',
     'Option to disable highlighted new comments (new comments '
             'snack bar will still be displayed)':
@@ -2869,6 +2918,12 @@ translationCatalogs = <String, Map<String, String>>{
         'settings',
     'Text rendering improvements.': 'Text rendering improvements.',
     'Text scale factor: {label}': 'Text scale factor: {label}',
+    'The F-Droid build runs without Google Play services. '
+            'Comment translation is available only in the Google Play '
+            'version.':
+        'The F-Droid build runs without Google Play services. '
+        'Comment translation is available only in the Google Play '
+        'version.',
     'The newest Ask HN (text) posts': 'The newest Ask HN (text) posts',
     'The newest Show HN posts': 'The newest Show HN posts',
     'The newest submissions': 'The newest submissions',
@@ -3014,6 +3069,10 @@ translationCatalogs = <String, Map<String, String>>{
             'the comment.':
         'You can now tap on the top of comment tile to collapse '
         'the comment.',
+    'You can now undo a vouch while a story or comment is '
+            'still dead.':
+        'You can now undo a vouch while a story or comment is '
+        'still dead.',
     'You can now view and participate in polls.':
         'You can now view and participate in polls.',
     'You can select text in the comment before tapping on '
@@ -3594,6 +3653,10 @@ translationCatalogs = <String, Map<String, String>>{
         'Elige hasta cinco pestañas de inicio entre 17 listas de '
         'Hacker News, como Destacados, Mejores comentarios y '
         'Empleo.',
+    'Choose “Log in on Hacker News” to complete a CAPTCHA '
+            'without leaving Hacki.':
+        'Elige «Iniciar sesión en Hacker News» para resolver un '
+        'CAPTCHA sin salir de Hacki.',
     'Clear': 'Borrar',
     'Clear Cache': 'Borrar caché',
     'Clear Favorites': 'Borrar favoritos',
@@ -4017,6 +4080,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Hacki now opens the first tab in your saved order.':
         'Hacki ahora abre la primera pestaña según el orden que '
         'guardaste.',
+    'Hacki reuses your Hacker News session when you vote, '
+            'reply, or submit a story.':
+        'Hacki reutiliza tu sesión de Hacker News cuando votas, '
+        'respondes o envías una historia.',
     'Hacki scans for new replies to your 15 most recent '
             'comments or stories every 5 minutes while the app is '
             'running in the foreground.':
@@ -4266,6 +4333,12 @@ translationCatalogs = <String, Map<String, String>>{
         'El modo sin conexión ahora puede incluir páginas web.',
     'Okay': 'Aceptar',
     'Oldest first': 'Más antiguos primero',
+    'On iPhone Duo, Split View adapts as you fold or unfold '
+            'the device. Hacki remembers your selected story when you '
+            'return to Split View.':
+        'En el iPhone Duo, la vista dividida se adapta al plegar o '
+        'desplegar el dispositivo. Al volver a la vista dividida, '
+        'Hacki recuerda qué historia habías seleccionado.',
     'Open any Hacker News links in Hacki via the system share '
             'menu':
         'Abre cualquier enlace de Hacker News en Hacki desde el '
@@ -4275,6 +4348,11 @@ translationCatalogs = <String, Map<String, String>>{
         'Tu sesión sigue abierta aunque abras Hacki sin conexión. '
         'Las historias ocultas siguen ocultas al actualizar la '
         'lista.',
+    'Opening a thread with Show Dead Comments enabled no '
+            'longer triggers a login or clears your saved session.':
+        'Con «Mostrar comentarios inactivos» activado, abrir un '
+        'hilo ya no inicia una nueva sesión ni borra la sesión '
+        'guardada.',
     'Optimized URL preview parsing':
         'Se optimizó el análisis de las vistas previas de URL',
     'Option to disable highlighted new comments (new comments '
@@ -4595,6 +4673,12 @@ translationCatalogs = <String, Map<String, String>>{
         'comentarios contraídos',
     'Text rendering improvements.': 'Mejoras en la visualización del texto.',
     'Text scale factor: {label}': 'Escala del texto: {label}',
+    'The F-Droid build runs without Google Play services. '
+            'Comment translation is available only in the Google Play '
+            'version.':
+        'La versión de F-Droid funciona sin los servicios de '
+        'Google Play. La traducción de comentarios solo está '
+        'disponible en la versión de Google Play.',
     'The newest Ask HN (text) posts':
         'Las publicaciones de texto más recientes de Ask HN',
     'The newest Show HN posts': 'Las publicaciones más recientes de Show HN',
@@ -4747,6 +4831,10 @@ translationCatalogs = <String, Map<String, String>>{
             'the comment.':
         'Toca la parte superior de la tarjeta de un comentario '
         'para contraerlo.',
+    'You can now undo a vouch while a story or comment is '
+            'still dead.':
+        'Ahora puedes retirar tu aval mientras la historia o el '
+        'comentario sigan inactivos.',
     'You can now view and participate in polls.':
         'Ahora puedes consultar encuestas y participar en ellas.',
     'You can select text in the comment before tapping on '
@@ -5372,6 +5460,10 @@ translationCatalogs = <String, Map<String, String>>{
         'Choisissez jusqu’à cinq onglets d’accueil parmi 17 listes '
         'de Hacker News, dont Sélection, Top commentaires et '
         'Emplois.',
+    'Choose “Log in on Hacker News” to complete a CAPTCHA '
+            'without leaving Hacki.':
+        'Choisissez « Se connecter sur Hacker News » pour résoudre '
+        'un CAPTCHA sans quitter Hacki.',
     'Clear': 'Effacer',
     'Clear Cache': 'Vider le cache',
     'Clear Favorites': 'Effacer les favoris',
@@ -5808,6 +5900,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Hacki now opens the first tab in your saved order.':
         'Hacki ouvre désormais le premier onglet selon l’ordre que '
         'vous avez enregistré.',
+    'Hacki reuses your Hacker News session when you vote, '
+            'reply, or submit a story.':
+        'Hacki réutilise votre session Hacker News lorsque vous '
+        'votez, répondez ou envoyez une publication.',
     'Hacki scans for new replies to your 15 most recent '
             'comments or stories every 5 minutes while the app is '
             'running in the foreground.':
@@ -6068,6 +6164,13 @@ translationCatalogs = <String, Map<String, String>>{
         'Le mode hors ligne peut désormais inclure les pages web.',
     'Okay': 'OK',
     'Oldest first': 'Plus anciens d’abord',
+    'On iPhone Duo, Split View adapts as you fold or unfold '
+            'the device. Hacki remembers your selected story when you '
+            'return to Split View.':
+        'Sur l’iPhone Duo, la vue partagée s’adapte lorsque vous '
+        'pliez ou dépliez l’appareil. Quand vous revenez à la vue '
+        'partagée, Hacki retrouve la publication que vous aviez '
+        'sélectionnée.',
     'Open any Hacker News links in Hacki via the system share '
             'menu':
         'Ouvrez les liens Hacker News dans Hacki depuis le menu de '
@@ -6077,6 +6180,12 @@ translationCatalogs = <String, Map<String, String>>{
         'Votre session reste ouverte quand vous lancez Hacki hors '
         'ligne. Les publications masquées le restent après '
         'actualisation.',
+    'Opening a thread with Show Dead Comments enabled no '
+            'longer triggers a login or clears your saved session.':
+        'Lorsque l’option « Afficher les commentaires désactivés » '
+        'est activée, l’ouverture d’un fil ne déclenche plus de '
+        'nouvelle connexion et n’efface plus votre session '
+        'enregistrée.',
     'Optimized URL preview parsing':
         'Optimisation de l’analyse des aperçus d’URL',
     'Option to disable highlighted new comments (new comments '
@@ -6402,6 +6511,12 @@ translationCatalogs = <String, Map<String, String>>{
         'dans les paramètres',
     'Text rendering improvements.': 'Amélioration du rendu du texte.',
     'Text scale factor: {label}': 'Échelle du texte : {label}',
+    'The F-Droid build runs without Google Play services. '
+            'Comment translation is available only in the Google Play '
+            'version.':
+        'La version F-Droid fonctionne sans les services Google '
+        'Play. La traduction des commentaires est disponible '
+        'uniquement dans la version Google Play.',
     'The newest Ask HN (text) posts':
         'Les publications textuelles les plus récentes d’Ask HN',
     'The newest Show HN posts': 'Les publications les plus récentes de Show HN',
@@ -6559,6 +6674,10 @@ translationCatalogs = <String, Map<String, String>>{
             'the comment.':
         'Touchez le haut de la carte d’un commentaire pour le '
         'replier.',
+    'You can now undo a vouch while a story or comment is '
+            'still dead.':
+        'Vous pouvez désormais retirer votre caution tant que la '
+        'publication ou le commentaire reste désactivé.',
     'You can now view and participate in polls.':
         'Vous pouvez désormais consulter les sondages et y '
         'participer.',
@@ -7178,6 +7297,10 @@ translationCatalogs = <String, Map<String, String>>{
         'होम स्क्रीन के लिए Hacker News की 17 सूचियों में से '
         'अधिकतम पाँच टैब चुनें। इनमें खास टिप्पणियाँ, शीर्ष '
         'टिप्पणियाँ और नौकरियाँ शामिल हैं।',
+    'Choose “Log in on Hacker News” to complete a CAPTCHA '
+            'without leaving Hacki.':
+        'Hacki से बाहर निकले बिना CAPTCHA हल करने के लिए “Hacker '
+        'News पर लॉग इन करें” चुनें।',
     'Clear': 'साफ़ करें',
     'Clear Cache': 'कैश साफ़ करें',
     'Clear Favorites': 'पसंदीदा हटाएँ',
@@ -7588,6 +7711,10 @@ translationCatalogs = <String, Map<String, String>>{
         'टैप करने से Hacki का GitHub पेज खुलेगा।',
     'Hacki now opens the first tab in your saved order.':
         'Hacki खोलने पर अब आपके सहेजे गए क्रम का पहला टैब खुलता है।',
+    'Hacki reuses your Hacker News session when you vote, '
+            'reply, or submit a story.':
+        'जब आप वोट देते हैं, जवाब देते हैं या कोई लेख भेजते हैं, '
+        'तो Hacki आपके मौजूदा Hacker News सत्र का इस्तेमाल करता है।',
     'Hacki scans for new replies to your 15 most recent '
             'comments or stories every 5 minutes while the app is '
             'running in the foreground.':
@@ -7828,6 +7955,12 @@ translationCatalogs = <String, Map<String, String>>{
         'ऑफ़लाइन मोड में अब वेब पेज भी शामिल कर सकते हैं।',
     'Okay': 'ठीक है',
     'Oldest first': 'सबसे पुरानी पहले',
+    'On iPhone Duo, Split View adapts as you fold or unfold '
+            'the device. Hacki remembers your selected story when you '
+            'return to Split View.':
+        'iPhone Duo को मोड़ने या खोलने पर विभाजित दृश्य अपने आप ढल '
+        'जाता है। विभाजित दृश्य में लौटने पर Hacki को याद रहता है '
+        'कि आपने कौन-सा लेख चुना था।',
     'Open any Hacker News links in Hacki via the system share '
             'menu':
         'सिस्टम के साझा करें मेन्यू से Hacker News के लिंक Hacki '
@@ -7836,6 +7969,11 @@ translationCatalogs = <String, Map<String, String>>{
             'stories stay hidden after a refresh.':
         'ऑफ़लाइन Hacki खोलने पर अब आप लॉग आउट नहीं होते। रीफ़्रेश '
         'करने के बाद भी छिपाए गए लेख छिपे रहते हैं।',
+    'Opening a thread with Show Dead Comments enabled no '
+            'longer triggers a login or clears your saved session.':
+        '“निष्क्रिय टिप्पणियाँ दिखाएँ” चालू होने पर अब चर्चा खोलने '
+        'से न तो दोबारा लॉग इन होता है और न ही आपका सहेजा गया सत्र '
+        'मिटता है।',
     'Optimized URL preview parsing':
         'URL के पूर्वावलोकन की पार्सिंग बेहतर बनाई गई।',
     'Option to disable highlighted new comments (new comments '
@@ -8148,6 +8286,12 @@ translationCatalogs = <String, Map<String, String>>{
         'कर सकते हैं',
     'Text rendering improvements.': 'टेक्स्ट दिखाने का तरीका बेहतर बनाया गया।',
     'Text scale factor: {label}': 'टेक्स्ट का आकार: {label}',
+    'The F-Droid build runs without Google Play services. '
+            'Comment translation is available only in the Google Play '
+            'version.':
+        'F-Droid संस्करण Google Play सेवाओं के बिना चलता है। '
+        'टिप्पणियों का अनुवाद केवल Google Play संस्करण में उपलब्ध '
+        'है।',
     'The newest Ask HN (text) posts': 'Ask HN की सबसे नई टेक्स्ट पोस्ट',
     'The newest Show HN posts': 'Show HN की सबसे नई पोस्ट',
     'The newest submissions': 'सबसे नई पोस्ट',
@@ -8299,6 +8443,10 @@ translationCatalogs = <String, Map<String, String>>{
             'the comment.':
         'टिप्पणी समेटने के लिए अब उसकी टाइल के ऊपरी हिस्से पर टैप '
         'करें।',
+    'You can now undo a vouch while a story or comment is '
+            'still dead.':
+        'अब आप किसी लेख या टिप्पणी के निष्क्रिय रहने तक अपना '
+        'समर्थन वापस ले सकते हैं।',
     'You can now view and participate in polls.':
         'अब आप पोल देख सकते हैं और उनमें वोट दे सकते हैं।',
     'You can select text in the comment before tapping on '
@@ -8851,6 +8999,9 @@ translationCatalogs = <String, Map<String, String>>{
             'including Highlights, Best Comments and Hiring.':
         '「注目コメント」「人気コメント」「求人」など、Hacker News の 17 種類のリストから最大 5 '
         'つをホームのタブに設定できます。',
+    'Choose “Log in on Hacker News” to complete a CAPTCHA '
+            'without leaving Hacki.':
+        '「Hacker News でログイン」を選ぶと、Hacki を離れずに CAPTCHA 認証を完了できます。',
     'Clear': 'クリア',
     'Clear Cache': 'キャッシュを削除',
     'Clear Favorites': 'お気に入りをすべて削除',
@@ -9166,6 +9317,9 @@ translationCatalogs = <String, Map<String, String>>{
         '「はい」をタップすると Hacki の GitHub ページが開きます。',
     'Hacki now opens the first tab in your saved order.':
         'Hacki の起動時に、保存した順序で先頭にあるタブが開くようになりました。',
+    'Hacki reuses your Hacker News session when you vote, '
+            'reply, or submit a story.':
+        '投票、返信、記事の投稿には、既存の Hacker News のログインセッションを使用します。',
     'Hacki scans for new replies to your 15 most recent '
             'comments or stories every 5 minutes while the app is '
             'running in the foreground.':
@@ -9363,6 +9517,11 @@ translationCatalogs = <String, Map<String, String>>{
         'オフラインモードで Web ページも保存できるようになりました。',
     'Okay': 'OK',
     'Oldest first': '古い順',
+    'On iPhone Duo, Split View adapts as you fold or unfold '
+            'the device. Hacki remembers your selected story when you '
+            'return to Split View.':
+        'iPhone Duo '
+        'を折りたたんだり開いたりすると、分割表示が自動で切り替わります。分割表示に戻ると、選択していた記事が再び表示されます。',
     'Open any Hacker News links in Hacki via the system share '
             'menu':
         'システムの共有メニューから Hacker News のリンクを Hacki で開けます',
@@ -9370,6 +9529,9 @@ translationCatalogs = <String, Map<String, String>>{
             'stories stay hidden after a refresh.':
         'オフラインで Hacki '
         'を開いてもログイン状態が維持されます。非表示にした記事が更新後に再び表示される問題も修正しました。',
+    'Opening a thread with Show Dead Comments enabled no '
+            'longer triggers a login or clears your saved session.':
+        '「無効なコメントを表示」がオンのときにスレッドを開いても、再ログインが行われたり、保存済みのセッションが削除されたりしなくなりました。',
     'Optimized URL preview parsing': 'URL プレビューの解析を最適化しました。',
     'Option to disable highlighted new comments (new comments '
             'snack bar will still be displayed)':
@@ -9626,6 +9788,11 @@ translationCatalogs = <String, Map<String, String>>{
         '折りたたんだコメントの文字プレビューは設定で無効にできます',
     'Text rendering improvements.': 'テキストの描画を改善しました。',
     'Text scale factor: {label}': '文字の拡大率：{label}',
+    'The F-Droid build runs without Google Play services. '
+            'Comment translation is available only in the Google Play '
+            'version.':
+        'F-Droid 版は Google Play 開発者サービスなしで動作します。コメントの翻訳は Google '
+        'Play 版でのみ利用できます。',
     'The newest Ask HN (text) posts': 'Ask HN の新着投稿（テキスト）',
     'The newest Show HN posts': 'Show HN の新着投稿',
     'The newest submissions': '最新の投稿',
@@ -9753,6 +9920,9 @@ translationCatalogs = <String, Map<String, String>>{
     'You can now tap on the top of comment tile to collapse '
             'the comment.':
         'コメントタイルの上部をタップしてコメントを折りたためます。',
+    'You can now undo a vouch while a story or comment is '
+            'still dead.':
+        '記事やコメントがまだ無効な間は、保証を取り消せるようになりました。',
     'You can now view and participate in polls.': 'アンケートの閲覧と投票ができるようになりました。',
     'You can select text in the comment before tapping on '
             'Share button and the text will be highlighted in the '
@@ -10236,6 +10406,10 @@ translationCatalogs = <String, Map<String, String>>{
             'including Highlights, Best Comments and Hiring.':
         '주목할 댓글, 인기 댓글, 채용 등 Hacker News 목록 17개 중 최대 다섯 개를 골라 홈 '
         '탭으로 설정하세요.',
+    'Choose “Log in on Hacker News” to complete a CAPTCHA '
+            'without leaving Hacki.':
+        '‘Hacker News에서 로그인’을 선택하면 Hacki를 벗어나지 않고 CAPTCHA 인증을 완료할 '
+        '수 있습니다.',
     'Clear': '지우기',
     'Clear Cache': '캐시 지우기',
     'Clear Favorites': '즐겨찾기 비우기',
@@ -10563,6 +10737,10 @@ translationCatalogs = <String, Map<String, String>>{
         '됩니다.\n\n예를 탭하면 Hacki의 GitHub 페이지로 이동합니다.',
     'Hacki now opens the first tab in your saved order.':
         '이제 Hacki를 실행하면 저장한 탭 순서에 따라 첫 번째 탭이 열립니다.',
+    'Hacki reuses your Hacker News session when you vote, '
+            'reply, or submit a story.':
+        '투표하거나 답글을 달거나 게시글을 올릴 때 Hacki는 기존 Hacker News 로그인 세션을 '
+        '사용합니다.',
     'Hacki scans for new replies to your 15 most recent '
             'comments or stories every 5 minutes while the app is '
             'running in the foreground.':
@@ -10761,12 +10939,21 @@ translationCatalogs = <String, Map<String, String>>{
     'Offline mode now can include web pages.': '오프라인 모드에 웹 페이지도 포함할 수 있습니다.',
     'Okay': '확인',
     'Oldest first': '오래된순',
+    'On iPhone Duo, Split View adapts as you fold or unfold '
+            'the device. Hacki remembers your selected story when you '
+            'return to Split View.':
+        'iPhone Duo를 접거나 펼치면 분할 보기가 자동으로 조정됩니다. 분할 보기로 돌아오면 Hacki가 '
+        '이전에 선택한 게시글을 다시 표시합니다.',
     'Open any Hacker News links in Hacki via the system share '
             'menu':
         '시스템 공유 메뉴를 통해 Hacker News 링크를 Hacki에서 여세요',
     'Opening Hacki offline no longer signs you out. Hidden '
             'stories stay hidden after a refresh.':
         '오프라인에서 Hacki를 열어도 로그인이 유지됩니다. 숨긴 게시글은 새로고침 후에도 계속 숨겨집니다.',
+    'Opening a thread with Show Dead Comments enabled no '
+            'longer triggers a login or clears your saved session.':
+        '‘비활성 댓글 표시’를 켠 상태에서 스레드를 열어도 더 이상 다시 로그인하거나 저장된 세션을 삭제하지 '
+        '않습니다.',
     'Optimized URL preview parsing': 'URL 미리 보기 분석을 최적화했습니다.',
     'Option to disable highlighted new comments (new comments '
             'snack bar will still be displayed)':
@@ -11030,6 +11217,11 @@ translationCatalogs = <String, Map<String, String>>{
         '설정에서 접힌 댓글의 텍스트 미리 보기를 끌 수 있습니다',
     'Text rendering improvements.': '텍스트 렌더링을 개선했습니다.',
     'Text scale factor: {label}': '텍스트 배율: {label}',
+    'The F-Droid build runs without Google Play services. '
+            'Comment translation is available only in the Google Play '
+            'version.':
+        'F-Droid 버전은 Google Play 서비스 없이 작동합니다. 댓글 번역은 Google Play '
+        '버전에서만 사용할 수 있습니다.',
     'The newest Ask HN (text) posts': '최신 Ask HN 게시글(텍스트)',
     'The newest Show HN posts': '최신 Show HN 게시글',
     'The newest submissions': '최신 게시글',
@@ -11160,6 +11352,9 @@ translationCatalogs = <String, Map<String, String>>{
     'You can now tap on the top of comment tile to collapse '
             'the comment.':
         '댓글 타일 상단을 탭하면 댓글이 접힙니다.',
+    'You can now undo a vouch while a story or comment is '
+            'still dead.':
+        '이제 게시글이나 댓글이 비활성 상태인 동안에는 보증을 취소할 수 있습니다.',
     'You can now view and participate in polls.': '설문을 보고 투표에 참여할 수 있습니다.',
     'You can select text in the comment before tapping on '
             'Share button and the text will be highlighted in the '
@@ -11692,6 +11887,10 @@ translationCatalogs = <String, Map<String, String>>{
         'Escolha até cinco abas para a tela inicial entre 17 '
         'listas do Hacker News, incluindo Destaques, Melhores '
         'comentários e Vagas.',
+    'Choose “Log in on Hacker News” to complete a CAPTCHA '
+            'without leaving Hacki.':
+        'Escolha “Entrar no Hacker News” para resolver um CAPTCHA '
+        'sem sair do Hacki.',
     'Clear': 'Limpar',
     'Clear Cache': 'Limpar cache',
     'Clear Favorites': 'Limpar favoritos',
@@ -12108,6 +12307,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Hacki now opens the first tab in your saved order.':
         'Agora o Hacki abre a primeira aba na ordem que você '
         'salvou.',
+    'Hacki reuses your Hacker News session when you vote, '
+            'reply, or submit a story.':
+        'O Hacki reutiliza sua sessão do Hacker News quando você '
+        'vota, responde ou envia uma publicação.',
     'Hacki scans for new replies to your 15 most recent '
             'comments or stories every 5 minutes while the app is '
             'running in the foreground.':
@@ -12355,6 +12558,13 @@ translationCatalogs = <String, Map<String, String>>{
         'O modo offline agora pode incluir páginas da web.',
     'Okay': 'OK',
     'Oldest first': 'Mais antigos primeiro',
+    'On iPhone Duo, Split View adapts as you fold or unfold '
+            'the device. Hacki remembers your selected story when you '
+            'return to Split View.':
+        'No iPhone Duo, a visualização dividida se ajusta quando '
+        'você dobra ou desdobra o aparelho. Ao voltar à '
+        'visualização dividida, o Hacki lembra qual publicação '
+        'você selecionou.',
     'Open any Hacker News links in Hacki via the system share '
             'menu':
         'Abra links do Hacker News no Hacki pelo menu de '
@@ -12364,6 +12574,11 @@ translationCatalogs = <String, Map<String, String>>{
         'Abrir o Hacki sem conexão não encerra mais sua sessão. As '
         'publicações ocultas continuam ocultas após atualizar a '
         'lista.',
+    'Opening a thread with Show Dead Comments enabled no '
+            'longer triggers a login or clears your saved session.':
+        'Com a opção “Mostrar comentários removidos” ativada, '
+        'abrir uma discussão não inicia mais um novo login nem '
+        'apaga sua sessão salva.',
     'Optimized URL preview parsing': 'Otimizada a análise das prévias de URLs',
     'Option to disable highlighted new comments (new comments '
             'snack bar will still be displayed)':
@@ -12684,6 +12899,12 @@ translationCatalogs = <String, Map<String, String>>{
         'desativada nas configurações',
     'Text rendering improvements.': 'Melhorias na exibição do texto.',
     'Text scale factor: {label}': 'Escala do texto: {label}',
+    'The F-Droid build runs without Google Play services. '
+            'Comment translation is available only in the Google Play '
+            'version.':
+        'A versão do F-Droid funciona sem os serviços do Google '
+        'Play. A tradução de comentários só está disponível na '
+        'versão do Google Play.',
     'The newest Ask HN (text) posts':
         'As publicações de texto mais recentes do Ask HN',
     'The newest Show HN posts': 'As publicações mais recentes do Show HN',
@@ -12838,6 +13059,10 @@ translationCatalogs = <String, Map<String, String>>{
             'the comment.':
         'Toque na parte superior do cartão de um comentário para '
         'recolhê-lo.',
+    'You can now undo a vouch while a story or comment is '
+            'still dead.':
+        'Agora você pode retirar seu endosso enquanto a publicação '
+        'ou o comentário ainda estiver removido.',
     'You can now view and participate in polls.':
         'Agora você pode consultar enquetes e participar delas.',
     'You can select text in the comment before tapping on '
@@ -13390,6 +13615,9 @@ translationCatalogs = <String, Map<String, String>>{
             'including Highlights, Best Comments and Hiring.':
         '可从 17 个 Hacker News 列表中选择最多 5 '
         '个作为首页标签页，包括“精彩评论”“热门评论”和“招聘”。',
+    'Choose “Log in on Hacker News” to complete a CAPTCHA '
+            'without leaving Hacki.':
+        '选择“在 Hacker News 上登录”，无需离开 Hacki 即可完成 CAPTCHA 人机验证。',
     'Clear': '清除',
     'Clear Cache': '清除缓存',
     'Clear Favorites': '清空收藏',
@@ -13688,6 +13916,9 @@ translationCatalogs = <String, Map<String, String>>{
         '页面。',
     'Hacki now opens the first tab in your saved order.':
         'Hacki 现在会打开你排在首位的标签页。',
+    'Hacki reuses your Hacker News session when you vote, '
+            'reply, or submit a story.':
+        '投票、回复或提交文章时，Hacki 会沿用你现有的 Hacker News 登录会话。',
     'Hacki scans for new replies to your 15 most recent '
             'comments or stories every 5 minutes while the app is '
             'running in the foreground.':
@@ -13874,12 +14105,20 @@ translationCatalogs = <String, Map<String, String>>{
     'Offline mode now can include web pages.': '离线模式现在也可保存网页。',
     'Okay': '好的',
     'Oldest first': '最早优先',
+    'On iPhone Duo, Split View adapts as you fold or unfold '
+            'the device. Hacki remembers your selected story when you '
+            'return to Split View.':
+        '在 iPhone Duo 上，折叠或展开设备时，分栏视图会自动调整。回到分栏视图时，Hacki '
+        '会记住你之前选中的文章。',
     'Open any Hacker News links in Hacki via the system share '
             'menu':
         '通过系统分享菜单，可在 Hacki 中打开任何 Hacker News 链接',
     'Opening Hacki offline no longer signs you out. Hidden '
             'stories stay hidden after a refresh.':
         '离线打开 Hacki 时会保持登录状态。刷新后，已隐藏的文章仍会保持隐藏。',
+    'Opening a thread with Show Dead Comments enabled no '
+            'longer triggers a login or clears your saved session.':
+        '开启“显示已失效的评论”后，打开讨论串不再触发重新登录，也不会清除已保存的会话。',
     'Optimized URL preview parsing': '优化了网址预览的解析。',
     'Option to disable highlighted new comments (new comments '
             'snack bar will still be displayed)':
@@ -14125,6 +14364,10 @@ translationCatalogs = <String, Map<String, String>>{
         '可以在设置中关闭已折叠评论的文字预览',
     'Text rendering improvements.': '改进了文字渲染。',
     'Text scale factor: {label}': '文字缩放比例：{label}',
+    'The F-Droid build runs without Google Play services. '
+            'Comment translation is available only in the Google Play '
+            'version.':
+        'F-Droid 版无需 Google Play 服务即可运行。仅 Google Play 版支持评论翻译。',
     'The newest Ask HN (text) posts': '最新的 Ask HN 文字投稿',
     'The newest Show HN posts': '最新的 Show HN 投稿',
     'The newest submissions': '最新投稿',
@@ -14248,6 +14491,9 @@ translationCatalogs = <String, Map<String, String>>{
     'You can now tap on the top of comment tile to collapse '
             'the comment.':
         '点击评论卡片顶部即可折叠评论。',
+    'You can now undo a vouch while a story or comment is '
+            'still dead.':
+        '只要文章或评论仍处于失效状态，你就可以撤销担保。',
     'You can now view and participate in polls.': '现在可以查看并参与投票。',
     'You can select text in the comment before tapping on '
             'Share button and the text will be highlighted in the '
@@ -14701,6 +14947,9 @@ translationCatalogs = <String, Map<String, String>>{
             'including Highlights, Best Comments and Hiring.':
         '可從 17 個 Hacker News 清單中選擇最多 5 '
         '個作為首頁分頁，包括「精彩留言」、「熱門留言」和「徵才」。',
+    'Choose “Log in on Hacker News” to complete a CAPTCHA '
+            'without leaving Hacki.':
+        '選擇「在 Hacker News 上登入」，不必離開 Hacki 即可完成 CAPTCHA 人機驗證。',
     'Clear': '清除',
     'Clear Cache': '清除快取',
     'Clear Favorites': '清空收藏',
@@ -14999,6 +15248,9 @@ translationCatalogs = <String, Map<String, String>>{
         'GitHub 頁面。',
     'Hacki now opens the first tab in your saved order.':
         'Hacki 現在會開啟你排在第一位的分頁。',
+    'Hacki reuses your Hacker News session when you vote, '
+            'reply, or submit a story.':
+        '投票、回覆或送出文章時，Hacki 會沿用你目前的 Hacker News 登入工作階段。',
     'Hacki scans for new replies to your 15 most recent '
             'comments or stories every 5 minutes while the app is '
             'running in the foreground.':
@@ -15185,12 +15437,20 @@ translationCatalogs = <String, Map<String, String>>{
     'Offline mode now can include web pages.': '離線模式現在也可儲存網頁。',
     'Okay': '好的',
     'Oldest first': '最早優先',
+    'On iPhone Duo, Split View adapts as you fold or unfold '
+            'the device. Hacki remembers your selected story when you '
+            'return to Split View.':
+        '在 iPhone Duo 上，摺疊或展開裝置時，分割檢視會自動調整。回到分割檢視時，Hacki '
+        '會記得你先前選取的文章。',
     'Open any Hacker News links in Hacki via the system share '
             'menu':
         '透過系統分享選單，可在 Hacki 中開啟任何 Hacker News 連結',
     'Opening Hacki offline no longer signs you out. Hidden '
             'stories stay hidden after a refresh.':
         '離線開啟 Hacki 時會保持登入狀態。重新整理後，已隱藏的文章仍會保持隱藏。',
+    'Opening a thread with Show Dead Comments enabled no '
+            'longer triggers a login or clears your saved session.':
+        '開啟「顯示已失效的留言」後，開啟討論串時不再觸發重新登入，也不會清除已儲存的工作階段。',
     'Optimized URL preview parsing': '最佳化網址預覽的解析。',
     'Option to disable highlighted new comments (new comments '
             'snack bar will still be displayed)':
@@ -15436,6 +15696,10 @@ translationCatalogs = <String, Map<String, String>>{
         '可以在設定中關閉已收合留言的文字預覽',
     'Text rendering improvements.': '改善文字顯示效果。',
     'Text scale factor: {label}': '文字縮放比例：{label}',
+    'The F-Droid build runs without Google Play services. '
+            'Comment translation is available only in the Google Play '
+            'version.':
+        'F-Droid 版不需要 Google Play 服務即可執行。只有 Google Play 版支援留言翻譯。',
     'The newest Ask HN (text) posts': '最新的 Ask HN 文字投稿',
     'The newest Show HN posts': '最新的 Show HN 投稿',
     'The newest submissions': '最新投稿',
@@ -15559,6 +15823,9 @@ translationCatalogs = <String, Map<String, String>>{
     'You can now tap on the top of comment tile to collapse '
             'the comment.':
         '點選留言卡片頂端即可收合留言。',
+    'You can now undo a vouch while a story or comment is '
+            'still dead.':
+        '只要文章或留言仍處於失效狀態，你就可以撤銷擔保。',
     'You can now view and participate in polls.': '現在可以檢視並參與投票。',
     'You can select text in the comment before tapping on '
             'Share button and the text will be highlighted in the '
