@@ -3,12 +3,9 @@ import 'dart:io';
 import 'package:collection/collection.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_material_color_picker/flutter_material_color_picker.dart';
-import 'package:hacki/config/router.dart';
 import 'package:hacki/l10n/l10n.dart';
 import 'package:hacki/models/models.dart';
 import 'package:hacki/styles/palette.dart';
-import 'package:material_ui/material_ui.dart';
-import 'package:responsive_builder/responsive_builder.dart';
 
 extension PreferenceDependenciesExtension on Set<Preference<dynamic>> {
   bool satisfy(Iterable<Preference<dynamic>> preferences) {
@@ -336,31 +333,7 @@ final class SplitViewPreference extends BooleanPreference {
   String get title => 'Split View'.i18n;
 
   @override
-  String get subtitle =>
-      'enable split view on large screen. Relaunch the app '
-              'to see effect.'
-          .i18n;
-
-  static bool? _cachedDisplayableResult;
-
-  @override
-  bool get isDisplayable {
-    if (_cachedDisplayableResult == null) {
-      final BuildContext? context = navigatorKey.currentContext;
-      if (context != null) {
-        final Size size = MediaQuery.of(context).size;
-        final DeviceScreenType deviceType = getDeviceType(size);
-        if (deviceType == DeviceScreenType.mobile) {
-          _cachedDisplayableResult = false;
-          return false;
-        }
-      }
-      _cachedDisplayableResult = true;
-      return true;
-    }
-
-    return _cachedDisplayableResult!;
-  }
+  String get subtitle => 'enable split view on large screens.'.i18n;
 }
 
 final class EyeCandyPreference extends BooleanPreference {

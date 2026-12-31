@@ -103,7 +103,7 @@ class ItemScreen extends StatefulWidget {
         parentComments: args.targetComments ?? <Comment>[],
         shouldMarkNewComment: args.shouldMarkNewComment,
         showBackButton: showBackButton,
-      ),
+      ).withHorizontalSafeArea(),
     );
   }
 
