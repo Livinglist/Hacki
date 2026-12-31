@@ -6,6 +6,7 @@ import 'package:hacki/models/models.dart';
 import 'package:hacki/repositories/preference_repository.dart';
 import 'package:hacki/screens/settings/tab_settings_screen.dart';
 import 'package:hacki/screens/settings/widgets/tab_bar_settings.dart';
+import 'package:hacki/styles/styles.dart';
 import 'package:hacki/utils/haptic_feedback_utils.dart';
 import 'package:logger/logger.dart';
 import 'package:material_ui/material_ui.dart';
@@ -294,12 +295,16 @@ void main() {
     await openEditor(tester);
     await tester.scrollUntilVisible(tab(StoryType.launches), 250);
     await tester.pumpAndSettle();
+    final Rect viewport = tester.getRect(find.byType(ReorderableListView));
+    expect(
+      viewport.bottom - tester.getBottomLeft(tab(StoryType.launches)).dy,
+      Dimens.pt100,
+    );
     final Offset start = tester.getCenter(handle(StoryType.launches));
     final TestGesture gesture = await tester.startGesture(start);
     await gesture.moveBy(const Offset(0, -24));
     await tester.pump();
-    final double top = tester.getTopLeft(find.byType(ReorderableListView)).dy;
-    await gesture.moveTo(Offset(start.dx, top + 4));
+    await gesture.moveTo(Offset(start.dx, viewport.top + 4));
     await tester.pumpAndSettle();
     expect(
       tester.getCenter(tab(StoryType.show)).dy,

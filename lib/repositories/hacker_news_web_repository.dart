@@ -18,6 +18,9 @@ import 'package:hacki/utils/utils.dart';
 import 'package:html/dom.dart' hide Comment;
 import 'package:html/parser.dart';
 
+/// Vouch states explicitly shown on a signed-in thread page, by item ID.
+typedef ThreadVouches = ({String username, Map<int, bool> vouched});
+
 /// Hacker News lists, threads and favorites parsed from the website.
 ///
 /// Each list tracks its own More link. Fetch pages in sequence, starting
@@ -416,7 +419,28 @@ class HackerNewsWebRepository with Loggable {
   static const String _deadMarker = '[dead]';
 
   /// The login link of the top bar, which a logged in user does not get.
-  static const String _loginLinkSelector = '.pagetop a[href^="login"]';
+  static const String _loginLinkSelector =
+      '.pagetop a[href^="login"], .pagetop a[href^="/login"]';
+
+  final StreamController<ThreadVouches> _threadVouches =
+      StreamController<ThreadVouches>.broadcast();
+
+  /// Includes vouches made on the website without fetching extra pages.
+  Stream<ThreadVouches> get threadVouches => _threadVouches.stream;
+
+  void _readVouches(Document page) {
+    final String? username = page.querySelector('.pagetop a#me')?.text.trim();
+    if (username == null || username.isEmpty) return;
+    // The action HN offers tells us the current state. Missing links can
+    // mean the user is no longer eligible, so leave those items alone.
+    final Map<int, bool> vouched = <int, bool>{
+      for (final VouchLink link in VouchLink.fromPage(page))
+        link.id: link.unvouch,
+    };
+    if (vouched.isNotEmpty) {
+      _threadVouches.add((username: username, vouched: vouched));
+    }
+  }
 
   /// Fetches the comments of [item] from its Hacker News page.
   ///
@@ -425,15 +449,11 @@ class HackerNewsWebRepository with Loggable {
   /// text and they are yielded with [Comment.dead] set. A request carrying
   /// [cookie] is never cached and never leaves for the fallback backend.
   ///
-  /// [onSessionExpired] is called, at most once, when Hacker News answers a
-  /// request carrying [cookie] with the page it shows to logged out visitors.
-  Stream<Comment> fetchCommentsStream(
-    Item item, {
-    String? cookie,
-    VoidCallback? onSessionExpired,
-  }) async* {
+  /// If Hacker News returns a signed-out page, the rest of this thread loads
+  /// anonymously without changing the saved session.
+  Stream<Comment> fetchCommentsStream(Item item, {String? cookie}) async* {
     final bool isOnWifi = await _isOnWifi;
-    bool isSessionChecked = cookie == null;
+    String? pageCookie = cookie;
     final int itemId = item.id;
     final int? descendants = item is Story ? item.descendants : null;
     int parentTextCount = 0;
@@ -444,9 +464,10 @@ class HackerNewsWebRepository with Loggable {
         final Options option = Options(
           headers: <String, String>{
             ..._headers,
-            HttpHeaders.cookieHeader: ?cookie,
+            HttpHeaders.cookieHeader: ?pageCookie,
           },
           persistentConnection: true,
+          followRedirects: pageCookie == null,
         );
 
         /// Be more conservative while user is on wifi.
@@ -464,10 +485,11 @@ class HackerNewsWebRepository with Loggable {
 
         final Document document = parse(data);
 
-        if (!isSessionChecked) {
-          isSessionChecked = true;
+        if (pageCookie != null) {
           if (document.querySelector(_loginLinkSelector) != null) {
-            onSessionExpired?.call();
+            pageCookie = null;
+          } else {
+            _readVouches(document);
           }
         }
 
@@ -479,7 +501,6 @@ class HackerNewsWebRepository with Loggable {
         final int statusCode = e.response?.statusCode ?? 0;
 
         logError('error($statusCode) fetching comments on page $page: $e');
-        logError('error($statusCode) headers: ${e.response?.headers}');
 
         if (statusCode == HttpStatus.tooManyRequests) {
           final String retryAfter =

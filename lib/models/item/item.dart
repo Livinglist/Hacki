@@ -89,6 +89,11 @@ class Item extends Equatable {
   final List<int> kids;
   final List<int> parts;
 
+  /// Whether this item can be vouched for or have a vouch withdrawn.
+  ///
+  /// Both actions stop being available when the item is restored.
+  bool get supportsVouching => id > 0 && dead && !deleted;
+
   /// Whether this is a dead item that still carries what its author wrote.
   ///
   /// The API replaces the text of a dead item with `[dead]`. The original text

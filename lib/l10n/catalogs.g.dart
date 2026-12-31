@@ -775,7 +775,11 @@ translationCatalogs = <String, Map<String, String>>{
     'Log In': 'Anmelden',
     'Log Out': 'Abmelden',
     'Log in': 'Anmelden',
+    'Log in again as {username}, then retry your action. {face}':
+        'Melde dich erneut als {username} an und versuche es noch '
+        'einmal. {face}',
     'Log in for more': 'Für mehr Funktionen anmelden',
+    'Log in on Hacker News': 'Bei Hacker News anmelden',
     'Log in with your Hacker News account to view your past '
             'stories and comments and receive in-app notifications '
             'when someone replies to them.':
@@ -1097,6 +1101,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Story': 'Artikel',
     'Story flagged!': 'Artikel gemeldet!',
     'Story unflagged!': 'Meldung des Artikels zurückgenommen!',
+    'Story vouched!': 'Für Artikel gebürgt!',
     'Submissions from new accounts': 'Beiträge von neuen Konten',
     'Submit': 'Veröffentlichen',
     'Submit?': 'Veröffentlichen?',
@@ -1255,6 +1260,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Unfavorite': 'Aus Favoriten entfernen',
     'Unflag': 'Meldung zurücknehmen',
     'Unpin': 'Loslösen',
+    'Unvouch': 'Bürgschaft zurücknehmen',
     'Updated Flutter to 3.50.4.':
         'Flutter wurde auf Version 3.50.4 aktualisiert.',
     'Updated colors across onboarding and thread screens':
@@ -1302,6 +1308,12 @@ translationCatalogs = <String, Map<String, String>>{
             'may be restored?':
         'Für diesen gesperrten Kommentar von {author} bürgen, '
         'damit er wiederhergestellt werden kann?',
+    'Vouch for this dead story posted by {author} so that it '
+            'may be restored?':
+        'Für diesen gesperrten Artikel von {author} bürgen, damit '
+        'er wiederhergestellt werden kann?',
+    'Vouch for this story?': 'Für diesen Artikel bürgen?',
+    'Vouch removed.': 'Bürgschaft zurückgenommen.',
     'Web': 'Web',
     'Web View Bottom Sheet': 'Webansicht am unteren Rand',
     'Web is now the default data source for stories.':
@@ -2460,7 +2472,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Log In': 'Log In',
     'Log Out': 'Log Out',
     'Log in': 'Log in',
+    'Log in again as {username}, then retry your action. {face}':
+        'Log in again as {username}, then retry your action. {face}',
     'Log in for more': 'Log in for more',
+    'Log in on Hacker News': 'Log in on Hacker News',
     'Log in with your Hacker News account to view your past '
             'stories and comments and receive in-app notifications '
             'when someone replies to them.':
@@ -2756,6 +2771,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Story': 'Story',
     'Story flagged!': 'Story flagged!',
     'Story unflagged!': 'Story unflagged!',
+    'Story vouched!': 'Story vouched!',
     'Submissions from new accounts': 'Submissions from new accounts',
     'Submit': 'Submit',
     'Submit?': 'Submit?',
@@ -2897,6 +2913,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Unfavorite': 'Unfavorite',
     'Unflag': 'Unflag',
     'Unpin': 'Unpin',
+    'Unvouch': 'Unvouch',
     'Updated Flutter to 3.50.4.': 'Updated Flutter to 3.50.4.',
     'Updated colors across onboarding and thread screens':
         'Updated colors across onboarding and thread screens',
@@ -2938,6 +2955,12 @@ translationCatalogs = <String, Map<String, String>>{
             'may be restored?':
         'Vouch for this dead comment posted by {author} so that it '
         'may be restored?',
+    'Vouch for this dead story posted by {author} so that it '
+            'may be restored?':
+        'Vouch for this dead story posted by {author} so that it '
+        'may be restored?',
+    'Vouch for this story?': 'Vouch for this story?',
+    'Vouch removed.': 'Vouch removed.',
     'Web': 'Web',
     'Web View Bottom Sheet': 'Web View Bottom Sheet',
     'Web is now the default data source for stories.':
@@ -4147,7 +4170,11 @@ translationCatalogs = <String, Map<String, String>>{
     'Log In': 'Iniciar sesión',
     'Log Out': 'Cerrar sesión',
     'Log in': 'Iniciar sesión',
+    'Log in again as {username}, then retry your action. {face}':
+        'Vuelve a iniciar sesión como {username} e inténtalo de '
+        'nuevo. {face}',
     'Log in for more': 'Inicia sesión para más',
+    'Log in on Hacker News': 'Iniciar sesión en Hacker News',
     'Log in with your Hacker News account to view your past '
             'stories and comments and receive in-app notifications '
             'when someone replies to them.':
@@ -4463,6 +4490,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Story': 'Historia',
     'Story flagged!': '¡Historia denunciada!',
     'Story unflagged!': '¡Se retiró la denuncia de la historia!',
+    'Story vouched!': '¡Historia avalada!',
     'Submissions from new accounts': 'Publicaciones de cuentas nuevas',
     'Submit': 'Enviar',
     'Submit?': '¿Enviar?',
@@ -4613,6 +4641,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Unfavorite': 'Quitar de favoritos',
     'Unflag': 'Retirar denuncia',
     'Unpin': 'Desfijar',
+    'Unvouch': 'Retirar aval',
     'Updated Flutter to 3.50.4.':
         'Se ha actualizado Flutter a la versión 3.50.4.',
     'Updated colors across onboarding and thread screens':
@@ -4659,6 +4688,12 @@ translationCatalogs = <String, Map<String, String>>{
             'may be restored?':
         '¿Avalar este comentario inactivo de {author} para que '
         'pueda restaurarse?',
+    'Vouch for this dead story posted by {author} so that it '
+            'may be restored?':
+        '¿Avalar esta historia inactiva de {author} para que pueda '
+        'restaurarse?',
+    'Vouch for this story?': '¿Avalar esta historia?',
+    'Vouch removed.': 'Se retiró el aval.',
     'Web': 'Web',
     'Web View Bottom Sheet': 'Vista web en panel inferior',
     'Web is now the default data source for stories.':
@@ -5930,7 +5965,11 @@ translationCatalogs = <String, Map<String, String>>{
     'Log In': 'Se connecter',
     'Log Out': 'Se déconnecter',
     'Log in': 'Se connecter',
+    'Log in again as {username}, then retry your action. {face}':
+        'Reconnectez-vous en tant que {username}, puis réessayez. '
+        '{face}',
     'Log in for more': 'Connectez-vous pour en profiter davantage',
+    'Log in on Hacker News': 'Se connecter sur Hacker News',
     'Log in with your Hacker News account to view your past '
             'stories and comments and receive in-app notifications '
             'when someone replies to them.':
@@ -6258,6 +6297,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Story': 'Publication',
     'Story flagged!': 'Publication signalée !',
     'Story unflagged!': 'Signalement de la publication annulé !',
+    'Story vouched!': 'Publication cautionnée !',
     'Submissions from new accounts': 'Publications de nouveaux comptes',
     'Submit': 'Envoyer',
     'Submit?': 'Envoyer ?',
@@ -6409,6 +6449,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Unfavorite': 'Retirer des favoris',
     'Unflag': 'Annuler le signalement',
     'Unpin': 'Désépingler',
+    'Unvouch': 'Retirer ma caution',
     'Updated Flutter to 3.50.4.': 'Flutter passe à la version 3.50.4.',
     'Updated colors across onboarding and thread screens':
         'Mise à jour des couleurs du guide de prise en main et des '
@@ -6455,6 +6496,12 @@ translationCatalogs = <String, Map<String, String>>{
             'may be restored?':
         'Cautionner ce commentaire désactivé publié par {author} '
         'afin qu’il puisse être rétabli ?',
+    'Vouch for this dead story posted by {author} so that it '
+            'may be restored?':
+        'Cautionner cette publication désactivée publiée par '
+        '{author} afin qu’elle puisse être rétablie ?',
+    'Vouch for this story?': 'Cautionner cette publication ?',
+    'Vouch removed.': 'Caution retirée.',
     'Web': 'Web',
     'Web View Bottom Sheet': 'Vue web dans un volet inférieur',
     'Web is now the default data source for stories.':
@@ -7686,7 +7733,11 @@ translationCatalogs = <String, Map<String, String>>{
     'Log In': 'लॉग इन करें',
     'Log Out': 'लॉग आउट करें',
     'Log in': 'लॉग इन करें',
+    'Log in again as {username}, then retry your action. {face}':
+        '{username} के रूप में फिर से लॉग इन करें और दोबारा कोशिश '
+        'करें। {face}',
     'Log in for more': 'अधिक सुविधाओं के लिए लॉग इन करें',
+    'Log in on Hacker News': 'Hacker News पर लॉग इन करें',
     'Log in with your Hacker News account to view your past '
             'stories and comments and receive in-app notifications '
             'when someone replies to them.':
@@ -7992,6 +8043,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Story': 'लेख',
     'Story flagged!': 'लेख की रिपोर्ट कर दी गई!',
     'Story unflagged!': 'लेख की रिपोर्ट वापस ले ली गई!',
+    'Story vouched!': 'लेख का समर्थन हो गया!',
     'Submissions from new accounts': 'नए खातों की पोस्ट',
     'Submit': 'भेजें',
     'Submit?': 'भेजें?',
@@ -8141,6 +8193,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Unfavorite': 'पसंदीदा से हटाएँ',
     'Unflag': 'रिपोर्ट वापस लें',
     'Unpin': 'पिन हटाएँ',
+    'Unvouch': 'समर्थन वापस लें',
     'Updated Flutter to 3.50.4.':
         'Flutter को संस्करण 3.50.4 पर अपडेट किया गया है।',
     'Updated colors across onboarding and thread screens':
@@ -8187,6 +8240,12 @@ translationCatalogs = <String, Map<String, String>>{
             'may be restored?':
         '{author} की इस निष्क्रिय टिप्पणी का समर्थन करें ताकि इसे '
         'बहाल किया जा सके?',
+    'Vouch for this dead story posted by {author} so that it '
+            'may be restored?':
+        '{author} के इस निष्क्रिय लेख का समर्थन करें ताकि इसे बहाल '
+        'किया जा सके?',
+    'Vouch for this story?': 'इस लेख का समर्थन करें?',
+    'Vouch removed.': 'समर्थन वापस ले लिया गया।',
     'Web': 'वेब',
     'Web View Bottom Sheet': 'नीचे खिसकने वाला वेब व्यू',
     'Web is now the default data source for stories.':
@@ -9221,7 +9280,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Log In': 'ログイン',
     'Log Out': 'ログアウト',
     'Log in': 'ログイン',
+    'Log in again as {username}, then retry your action. {face}':
+        '{username} として再度ログインしてから、もう一度お試しください。 {face}',
     'Log in for more': 'ログインでもっと便利に',
+    'Log in on Hacker News': 'Hacker News でログイン',
     'Log in with your Hacker News account to view your past '
             'stories and comments and receive in-app notifications '
             'when someone replies to them.':
@@ -9487,6 +9549,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Story': '記事',
     'Story flagged!': '記事を通報しました！',
     'Story unflagged!': '記事の通報を取り消しました！',
+    'Story vouched!': '記事を保証しました！',
     'Submissions from new accounts': '新規アカウントからの投稿',
     'Submit': '投稿',
     'Submit?': '投稿しますか？',
@@ -9602,6 +9665,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Unfavorite': 'お気に入りから削除',
     'Unflag': '通報を取り消す',
     'Unpin': 'ピン留めを解除',
+    'Unvouch': '保証を取り消す',
     'Updated Flutter to 3.50.4.': 'Flutter を 3.50.4 に更新しました。',
     'Updated colors across onboarding and thread screens':
         '初回利用時のガイドとスレッド画面の配色を更新しました。',
@@ -9640,6 +9704,11 @@ translationCatalogs = <String, Map<String, String>>{
     'Vouch for this dead comment posted by {author} so that it '
             'may be restored?':
         '{author} のこの無効なコメントが復元されるよう保証しますか？',
+    'Vouch for this dead story posted by {author} so that it '
+            'may be restored?':
+        '{author} が投稿したこの無効な記事が復元されるよう保証しますか？',
+    'Vouch for this story?': 'この記事を保証しますか？',
+    'Vouch removed.': '保証を取り消しました。',
     'Web': 'Web',
     'Web View Bottom Sheet': 'Web ビューのボトムシート',
     'Web is now the default data source for stories.':
@@ -10610,7 +10679,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Log In': '로그인',
     'Log Out': '로그아웃',
     'Log in': '로그인',
+    'Log in again as {username}, then retry your action. {face}':
+        '{username} 계정으로 다시 로그인한 후 다시 시도하세요. {face}',
     'Log in for more': '로그인하여 더 이용하기',
+    'Log in on Hacker News': 'Hacker News에서 로그인',
     'Log in with your Hacker News account to view your past '
             'stories and comments and receive in-app notifications '
             'when someone replies to them.':
@@ -10874,6 +10946,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Story': '게시글',
     'Story flagged!': '게시글을 신고했습니다!',
     'Story unflagged!': '게시글 신고를 취소했습니다!',
+    'Story vouched!': '게시글을 보증했습니다!',
     'Submissions from new accounts': '신규 회원이 올린 글',
     'Submit': '등록',
     'Submit?': '등록할까요?',
@@ -10997,6 +11070,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Unfavorite': '즐겨찾기 해제',
     'Unflag': '신고 취소',
     'Unpin': '고정 해제',
+    'Unvouch': '보증 취소',
     'Updated Flutter to 3.50.4.': 'Flutter를 3.50.4 버전으로 업데이트했습니다.',
     'Updated colors across onboarding and thread screens':
         '첫 사용 안내와 스레드 화면의 색상을 변경했습니다.',
@@ -11036,6 +11110,11 @@ translationCatalogs = <String, Map<String, String>>{
     'Vouch for this dead comment posted by {author} so that it '
             'may be restored?':
         '{author} 님이 작성한 이 비활성 댓글이 복원될 수 있도록 보증할까요?',
+    'Vouch for this dead story posted by {author} so that it '
+            'may be restored?':
+        '{author} 님이 작성한 이 비활성 게시글이 복원될 수 있도록 보증할까요?',
+    'Vouch for this story?': '이 게시글을 보증할까요?',
+    'Vouch removed.': '보증을 취소했습니다.',
     'Web': '웹',
     'Web View Bottom Sheet': '웹 보기 하단 시트',
     'Web is now the default data source for stories.':
@@ -12180,7 +12259,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Log In': 'Entrar',
     'Log Out': 'Sair',
     'Log in': 'Entrar',
+    'Log in again as {username}, then retry your action. {face}':
+        'Entre novamente como {username} e tente de novo. {face}',
     'Log in for more': 'Entre para acessar mais recursos',
+    'Log in on Hacker News': 'Entrar no Hacker News',
     'Log in with your Hacker News account to view your past '
             'stories and comments and receive in-app notifications '
             'when someone replies to them.':
@@ -12494,6 +12576,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Story': 'Publicação',
     'Story flagged!': 'Publicação denunciada!',
     'Story unflagged!': 'Denúncia da publicação retirada!',
+    'Story vouched!': 'Publicação endossada!',
     'Submissions from new accounts': 'Publicações de contas novas',
     'Submit': 'Publicar',
     'Submit?': 'Publicar?',
@@ -12647,6 +12730,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Unfavorite': 'Remover dos favoritos',
     'Unflag': 'Retirar denúncia',
     'Unpin': 'Desafixar',
+    'Unvouch': 'Retirar endosso',
     'Updated Flutter to 3.50.4.':
         'O Flutter foi atualizado para a versão 3.50.4.',
     'Updated colors across onboarding and thread screens':
@@ -12693,6 +12777,12 @@ translationCatalogs = <String, Map<String, String>>{
             'may be restored?':
         'Endossar este comentário removido de {author} para que '
         'ele possa ser restaurado?',
+    'Vouch for this dead story posted by {author} so that it '
+            'may be restored?':
+        'Endossar esta publicação removida de {author} para que '
+        'ela possa ser restaurada?',
+    'Vouch for this story?': 'Endossar esta publicação?',
+    'Vouch removed.': 'Endosso retirado.',
     'Web': 'Web',
     'Web View Bottom Sheet': 'Painel inferior de navegação',
     'Web is now the default data source for stories.':
@@ -13706,7 +13796,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Log In': '登录',
     'Log Out': '退出登录',
     'Log in': '登录',
+    'Log in again as {username}, then retry your action. {face}':
+        '请重新登录 {username} 账号，然后重试。 {face}',
     'Log in for more': '登录以获得更多功能',
+    'Log in on Hacker News': '在 Hacker News 上登录',
     'Log in with your Hacker News account to view your past '
             'stories and comments and receive in-app notifications '
             'when someone replies to them.':
@@ -13960,6 +14053,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Story': '文章',
     'Story flagged!': '文章已举报！',
     'Story unflagged!': '已撤销对文章的举报！',
+    'Story vouched!': '已为文章担保！',
     'Submissions from new accounts': '新用户的投稿',
     'Submit': '提交',
     'Submit?': '提交？',
@@ -14069,6 +14163,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Unfavorite': '取消收藏',
     'Unflag': '撤销举报',
     'Unpin': '取消置顶',
+    'Unvouch': '撤销担保',
     'Updated Flutter to 3.50.4.': 'Flutter 已更新至 3.50.4。',
     'Updated colors across onboarding and thread screens': '更新了新手引导和讨论串页面的配色。',
     'Updated thread appearance with multi-color indent lines':
@@ -14105,6 +14200,11 @@ translationCatalogs = <String, Map<String, String>>{
     'Vouch for this dead comment posted by {author} so that it '
             'may be restored?':
         '为 {author} 发布的这条已失效评论担保，以便将其恢复？',
+    'Vouch for this dead story posted by {author} so that it '
+            'may be restored?':
+        '为 {author} 发布的这篇已失效文章担保，以便将其恢复？',
+    'Vouch for this story?': '为这篇文章担保？',
+    'Vouch removed.': '已撤销担保。',
     'Web': '网页',
     'Web View Bottom Sheet': '底部网页面板',
     'Web is now the default data source for stories.': '文章的默认数据来源现已改为网页。',
@@ -15007,7 +15107,10 @@ translationCatalogs = <String, Map<String, String>>{
     'Log In': '登入',
     'Log Out': '登出',
     'Log in': '登入',
+    'Log in again as {username}, then retry your action. {face}':
+        '請重新登入 {username} 帳號，然後再試一次。 {face}',
     'Log in for more': '登入以獲得更多功能',
+    'Log in on Hacker News': '在 Hacker News 上登入',
     'Log in with your Hacker News account to view your past '
             'stories and comments and receive in-app notifications '
             'when someone replies to them.':
@@ -15261,6 +15364,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Story': '文章',
     'Story flagged!': '文章已檢舉！',
     'Story unflagged!': '已撤銷對文章的檢舉！',
+    'Story vouched!': '已為文章擔保！',
     'Submissions from new accounts': '新使用者的投稿',
     'Submit': '送出',
     'Submit?': '送出？',
@@ -15370,6 +15474,7 @@ translationCatalogs = <String, Map<String, String>>{
     'Unfavorite': '取消收藏',
     'Unflag': '撤銷檢舉',
     'Unpin': '取消釘選',
+    'Unvouch': '撤銷擔保',
     'Updated Flutter to 3.50.4.': 'Flutter 已更新至 3.50.4。',
     'Updated colors across onboarding and thread screens': '更新新手導覽和討論串頁面的配色。',
     'Updated thread appearance with multi-color indent lines':
@@ -15406,6 +15511,11 @@ translationCatalogs = <String, Map<String, String>>{
     'Vouch for this dead comment posted by {author} so that it '
             'may be restored?':
         '要為 {author} 發表的這則已失效留言擔保，讓它得以恢復嗎？',
+    'Vouch for this dead story posted by {author} so that it '
+            'may be restored?':
+        '要為 {author} 發表的這篇已失效文章擔保，讓它得以恢復嗎？',
+    'Vouch for this story?': '要為這篇文章擔保嗎？',
+    'Vouch removed.': '已撤銷擔保。',
     'Web': '網頁',
     'Web View Bottom Sheet': '底部網頁面板',
     'Web is now the default data source for stories.': '文章的預設資料來源現已改為網頁。',

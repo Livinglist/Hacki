@@ -24,3 +24,4 @@ export 'status.dart';
 export 'story_marking_mode.dart';
 export 'story_type.dart';
 export 'user.dart';
+export 'vouch_link.dart';
