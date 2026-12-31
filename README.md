@@ -4,7 +4,7 @@
 
 <h1 align="center">Hacki for Hacker News</h1>
 
-A [Hacker News](https://news.ycombinator.com/) client built with Flutter.
+A [Hacker News](https://news.ycombinator.com/) client built with Flutter. [App architecture](docs/architecture.md)
 
 [![App Store](https://img.shields.io/itunes/v/1602043763?label=App%20Store&logo=appstore)](https://apps.apple.com/us/app/hacki/id1602043763?platform=iphone)
 [![Google Play](https://img.shields.io/endpoint?color=green&logo=googleplay&logoColor=green&url=https%3A%2F%2Fplay.cuzi.workers.dev%2Fplay%3Fi%3Dcom.jiaqifeng.hacki%26gl%3DUS%26hl%3Den%26l%3DGoogle%2520Play%26m%3D%24version)](https://play.google.com/store/apps/details?id=com.jiaqifeng.hacki&hl=en_US&gl=US&pli=1)

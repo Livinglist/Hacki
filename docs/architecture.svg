@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="810" viewBox="0 0 1000 810"
+     role="img" aria-labelledby="title description">
+  <title id="title">Hacki app architecture</title>
+  <desc id="description">
+    Startup wires the Flutter UI and shared dependencies. Screens send actions to
+    BLoCs and Cubits and rebuild from their state. They use platform services,
+    local stores and repositories for Firebase, Algolia and the Hacker News
+    website. Only eligible anonymous HTML reads can retry through the Go server.
+  </desc>
+  <defs>
+    <style>
+      text { font: 16px Arial, sans-serif; fill: #384c61 }
+      .title { font-size: 26px; font-weight: bold; fill: #152c42 }
+      .heading { font-size: 19px; font-weight: bold; fill: #152c42 }
+      .name { font-size: 17px; font-weight: bold; fill: #152c42 }
+      .label { font-size: 14px; font-weight: bold; letter-spacing: 1.4px; fill: #52657a }
+      .note { font-size: 15px; fill: #52657a }
+      .app { fill: #eef5fc; stroke: #95b4d4 }
+      .device { fill: #eaf8f4; stroke: #81bcb2 }
+      .remote { fill: #fff4e9; stroke: #eda774 }
+      .edge { fill: none; stroke: #46627b; stroke-width: 2; marker-end: url(#arrow) }
+      .divider { stroke: #b5d9d3 }
+    </style>
+    <marker id="arrow" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto">
+      <path d="M0 0 L6 3 L0 6 Z" fill="#46627b"/>
+    </marker>
+  </defs>
+
+  <rect width="1000" height="810" rx="12" fill="#fff"/>
+  <rect x="28" y="25" width="6" height="27" rx="2" fill="#f60"/>
+  <text x="48" y="48" class="title">Hacki app architecture</text>
+  <text x="972" y="46" text-anchor="end" class="label">FLUTTER  /  iOS + ANDROID</text>
+
+  <!-- Startup, presentation and state -->
+  <g transform="translate(28 76)">
+    <rect width="280" height="104" rx="10" class="app"/>
+    <text x="18" y="30" class="heading">Startup</text>
+    <text x="18" y="58">main() → setUpLocator()</text>
+    <text x="18" y="82">GetIt singletons · preferences</text>
+  </g>
+  <path class="edge" d="M308 128 H356"/>
+  <g transform="translate(358 76)">
+    <rect width="614" height="104" rx="10" class="app"/>
+    <text x="20" y="30" class="heading">HackiApp · MaterialApp.router</text>
+    <text x="20" y="58">GoRouter opens screens and resolves item links.</text>
+    <text x="20" y="82">Home · Thread · Search · Profile · Settings</text>
+  </g>
+  <path class="edge" d="M492 180 V234"/>
+  <text x="504" y="213" class="note">events and calls</text>
+  <path class="edge" d="M770 236 V182"/>
+  <text x="782" y="213" class="note">new state</text>
+
+  <g transform="translate(358 236)">
+    <rect width="614" height="112" rx="10" class="app"/>
+    <text x="20" y="32" class="heading">BLoCs and Cubits</text>
+    <text x="20" y="61">App scope · StoriesBloc, AuthBloc, PreferenceCubit, SearchCubit</text>
+    <text x="20" y="87">Thread scope · CommentsCubit, TranslationCubit</text>
+  </g>
+  <path class="edge" d="M358 292 H310"/>
+  <g transform="translate(28 236)">
+    <rect width="280" height="112" rx="10" class="device"/>
+    <text x="18" y="32" class="heading">Platform services</text>
+    <text x="18" y="61">Native translation · lifecycle</text>
+    <text x="18" y="87">Network proxy · WebViews</text>
+  </g>
+
+  <!-- The state layer calls both local and remote repositories. -->
+  <path class="edge" d="M522 348 V376 H168 V404"/>
+  <path class="edge" d="M522 376 V404"/>
+  <rect x="28" y="406" width="280" height="376" rx="10" class="device"/>
+  <g transform="translate(46 406)">
+    <text y="32" class="label">ON-DEVICE DATA</text>
+    <text y="68" class="name">Shared preferences</text>
+    <text y="91">Settings, favorites, pins</text>
+    <path class="divider" d="M0 108 H244"/>
+    <text y="134" class="name">Secure storage</text>
+    <text y="157">Account and session</text>
+    <path class="divider" d="M0 174 H244"/>
+    <text y="200" class="name">Hive</text>
+    <text y="223">Offline reading and history</text>
+    <path class="divider" d="M0 240 H244"/>
+    <text y="266" class="name">Sembast</text>
+    <text y="289">Replies and cached items</text>
+    <path class="divider" d="M0 306 H244"/>
+    <text y="332" class="name">Hydrated storage</text>
+    <text y="355">Selected Cubit states</text>
+  </g>
+
+  <rect x="358" y="406" width="328" height="376" rx="10" class="app"/>
+  <g transform="translate(376 406)">
+    <text y="32" class="label">NETWORK REPOSITORIES</text>
+    <text y="68" class="name">HackerNewsRepository</text>
+    <text y="91">FirebaseClient · JSON</text>
+    <text y="145" class="name">SearchRepository</text>
+    <text y="168">Search queries and filters</text>
+    <text y="222" class="name">AuthRepository · PostRepository</text>
+    <text y="245">Sessions, votes, replies and edits</text>
+    <text y="299" class="name">HackerNewsWebRepository</text>
+    <text y="322">Dio · HTML parsing</text>
+  </g>
+
+  <text x="736" y="438" class="label">REMOTE SERVICES</text>
+  <path class="edge" d="M686 480 H734"/>
+  <path class="edge" d="M686 557 H734"/>
+  <path class="edge" d="M686 634 H734"/>
+  <path class="edge" d="M686 705 H734"/>
+  <g transform="translate(736 450)">
+    <rect width="236" height="60" rx="9" class="remote"/>
+    <text x="14" y="25" class="name">HN Firebase API</text>
+    <text x="14" y="47">IDs, items and users</text>
+    <rect y="77" width="236" height="60" rx="9" class="remote"/>
+    <text x="14" y="102" class="name">Algolia</text>
+    <text x="14" y="124">Hacker News search</text>
+    <rect y="154" width="236" height="119" rx="9" class="remote"/>
+    <text x="14" y="183" class="name">Hacker News website</text>
+    <text x="14" y="206">Forms and action links</text>
+    <path d="M14 224 H222" stroke="#efc6a8"/>
+    <text x="14" y="256">Lists and threads</text>
+    <rect y="289" width="236" height="43" rx="9" class="remote"/>
+    <text x="14" y="316" class="name">Go fallback · SQLite</text>
+  </g>
+  <path class="edge" d="M640 706 V760 H734" stroke-dasharray="6 5"/>
+  <text x="376" y="765" class="note">Optional anonymous HTML retry</text>
+</svg>
