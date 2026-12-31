@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "revision": "f7c2aa71c60d576fab71e6fcefb9f9d754fd6f87",
+  "revision": "5f413e846ee600399e48c45ccb07654a946f091b",
   "files": {
     "lib/config/constants.dart": [
       "Added to Pins.",
@@ -17,6 +17,7 @@
       "Something went wrong...{face}",
       "Swipe right on a comment and tap the dots icon to search for the poster within the thread or across HN",
       "Swipe right on story title to vote or share",
+      "Tap a comment in Time Machine to jump to it in the thread",
       "Text preview on collapsed comment can be turned off in settings",
       "Turn on True Dark Mode in settings to use black background",
       "Use lazy fetching to fetch only the root level comments",

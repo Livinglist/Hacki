@@ -42,10 +42,15 @@ void main() {
     expect(find.text(cat), findsOneWidget);
   });
 
-  testWidgets('ordinary tips keep the existing footer', (
+  testWidgets('the Time Machine tip appears as an ordinary thread tip', (
     WidgetTester tester,
   ) async {
-    final String tip = Constants.tipAt(0);
+    const String tip =
+        'Tap a comment in Time Machine to jump to it in the thread';
+    expect(
+      List<String>.generate(Constants.tipCount, Constants.tipAt),
+      contains(tip),
+    );
     await pumpFooter(tester, tip);
     expect(find.text(tip), findsOneWidget);
     expect(find.text(cat), findsNothing);

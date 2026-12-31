@@ -1151,6 +1151,9 @@ translationCatalogs = <String, Map<String, String>>{
         'Eine kurze Tour machen, um die Funktionen von Hacki '
         'kennenzulernen?',
     'Tap Anywhere to Collapse': 'Zum Einklappen überall tippen',
+    'Tap a comment in Time Machine to jump to it in the thread':
+        'Tippe in der Zeitmaschine auf einen Kommentar, um direkt '
+        'zu ihm im Thread zu springen',
     'Tap anywhere inside to dismiss':
         'Zum Schließen auf eine beliebige Stelle im Inneren tippen',
     'Tap anywhere on a comment to collapse it. Long press any '
@@ -2814,6 +2817,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Take a quick tour to see what Hacki can do?':
         'Take a quick tour to see what Hacki can do?',
     'Tap Anywhere to Collapse': 'Tap Anywhere to Collapse',
+    'Tap a comment in Time Machine to jump to it in the thread':
+        'Tap a comment in Time Machine to jump to it in the thread',
     'Tap anywhere inside to dismiss': 'Tap anywhere inside to dismiss',
     'Tap anywhere on a comment to collapse it. Long press any '
             'link to copy it.':
@@ -4537,6 +4542,9 @@ translationCatalogs = <String, Map<String, String>>{
         '¿Quieres hacer un recorrido rápido para ver lo que Hacki '
         'puede hacer?',
     'Tap Anywhere to Collapse': 'Tocar en cualquier lugar para contraer',
+    'Tap a comment in Time Machine to jump to it in the thread':
+        'Toca un comentario en la Máquina del tiempo para ir '
+        'directamente a él en el hilo',
     'Tap anywhere inside to dismiss':
         'Toca en cualquier lugar del panel para cerrarlo',
     'Tap anywhere on a comment to collapse it. Long press any '
@@ -6344,6 +6352,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Take a quick tour to see what Hacki can do?':
         'Voulez-vous faire une visite rapide pour découvrir Hacki ?',
     'Tap Anywhere to Collapse': 'Toucher n’importe où pour replier',
+    'Tap a comment in Time Machine to jump to it in the thread':
+        'Touchez un commentaire dans la Machine à remonter le '
+        'temps pour le retrouver dans le fil',
     'Tap anywhere inside to dismiss':
         'Touchez n’importe où dans le volet pour le fermer',
     'Tap anywhere on a comment to collapse it. Long press any '
@@ -8090,6 +8101,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Take a quick tour to see what Hacki can do?':
         'Hacki की सुविधाओं का छोटा परिचय देखना चाहेंगे?',
     'Tap Anywhere to Collapse': 'कहीं भी टैप करके समेटें',
+    'Tap a comment in Time Machine to jump to it in the thread':
+        'टाइम मशीन में किसी टिप्पणी पर टैप करें और चर्चा में सीधे '
+        'उस पर पहुँचें',
     'Tap anywhere inside to dismiss': 'बंद करने के लिए अंदर कहीं भी टैप करें',
     'Tap anywhere on a comment to collapse it. Long press any '
             'link to copy it.':
@@ -9584,6 +9598,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Tab order': 'タブの順序',
     'Take a quick tour to see what Hacki can do?': '簡単なツアーで Hacki の機能を見てみませんか？',
     'Tap Anywhere to Collapse': 'どこでもタップして折りたたむ',
+    'Tap a comment in Time Machine to jump to it in the thread':
+        'タイムマシンでコメントをタップすると、スレッド内のそのコメントに移動します',
     'Tap anywhere inside to dismiss': '内側のどこかをタップして閉じる',
     'Tap anywhere on a comment to collapse it. Long press any '
             'link to copy it.':
@@ -10984,6 +11000,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Take a quick tour to see what Hacki can do?':
         '간단한 안내를 통해 Hacki의 기능을 알아볼까요?',
     'Tap Anywhere to Collapse': '어디든 탭하여 접기',
+    'Tap a comment in Time Machine to jump to it in the thread':
+        '타임머신에서 댓글을 탭하면 스레드의 해당 댓글로 바로 이동합니다',
     'Tap anywhere inside to dismiss': '안쪽의 아무 곳이나 탭하여 닫기',
     'Tap anywhere on a comment to collapse it. Long press any '
             'link to copy it.':
@@ -12623,6 +12641,9 @@ translationCatalogs = <String, Map<String, String>>{
     'Take a quick tour to see what Hacki can do?':
         'Fazer um tour rápido para conhecer os recursos do Hacki?',
     'Tap Anywhere to Collapse': 'Tocar em qualquer lugar para recolher',
+    'Tap a comment in Time Machine to jump to it in the thread':
+        'Toque em um comentário na Máquina do tempo para ir direto '
+        'a ele na discussão',
     'Tap anywhere inside to dismiss':
         'Toque em qualquer lugar dentro para fechar',
     'Tap anywhere on a comment to collapse it. Long press any '
@@ -14087,6 +14108,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Tab order': '标签页顺序',
     'Take a quick tour to see what Hacki can do?': '快速了解 Hacki 的功能？',
     'Tap Anywhere to Collapse': '点击任意位置折叠',
+    'Tap a comment in Time Machine to jump to it in the thread':
+        '点击时光机中的评论，即可跳转到讨论串中的对应位置',
     'Tap anywhere inside to dismiss': '点击内部任意位置关闭',
     'Tap anywhere on a comment to collapse it. Long press any '
             'link to copy it.':
@@ -15398,6 +15421,8 @@ translationCatalogs = <String, Map<String, String>>{
     'Tab order': '分頁順序',
     'Take a quick tour to see what Hacki can do?': '要快速了解 Hacki 的功能嗎？',
     'Tap Anywhere to Collapse': '點選任意位置即可收合',
+    'Tap a comment in Time Machine to jump to it in the thread':
+        '點選時光機中的留言，即可跳到討論串中的對應位置',
     'Tap anywhere inside to dismiss': '點選內部任意位置即可關閉',
     'Tap anywhere on a comment to collapse it. Long press any '
             'link to copy it.':
