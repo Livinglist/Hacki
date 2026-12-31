@@ -1,8 +1,8 @@
 name: Publish (Android)
 
-# Save signed per-ABI APKs and the AAB, then publish the bundle to Google Play
-# internal testing. The same applies to /build-android and /build on authorized
-# same-repository PRs (see build_pr.yml).
+# Save signed per-ABI APKs with and without Google Play services. Only the Play
+# bundle goes to Google Play internal testing. The same applies to /build-android
+# and /build on authorized same-repository PRs (see build_pr.yml).
 on:
   # Allow manual builds of this workflow.
   workflow_dispatch: { }
@@ -75,6 +75,8 @@ jobs:
         run: |
           echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 --decode > android/app/keystore.jks
 
+      # Sign both sets of downloadable APKs. F-Droid builds independently
+      # without this file and supplies its own signature.
       - name: Create key.properties
         run: |
           cat <<EOF > android/key.properties
@@ -82,24 +84,35 @@ jobs:
           keyPassword=${{ secrets.KEY_PASSWORD }}
           keyAlias=${{ secrets.KEY_ALIAS }}
           storeFile=keystore.jks
+          signRunner=true
           EOF
 
-      - name: Build signed release APK
+      - name: Build signed release APKs with and without Play services
         run: |
-          submodules/flutter/bin/flutter build apk --flavor play --release --split-per-abi \
-            --dart-define="HACKI_BUILD_BRANCH=$HACKI_BUILD_BRANCH" \
-            --dart-define="HACKI_BACKEND_URL=$HACKI_BACKEND_URL" \
-            --dart-define="HACKI_BACKEND_API_KEY=$HACKI_BACKEND_API_KEY"
+          for flavor in play runner; do
+            submodules/flutter/bin/flutter build apk --flavor "$flavor" --release --split-per-abi \
+              --dart-define="HACKI_BUILD_BRANCH=$HACKI_BUILD_BRANCH" \
+              --dart-define="HACKI_BACKEND_URL=$HACKI_BACKEND_URL" \
+              --dart-define="HACKI_BACKEND_API_KEY=$HACKI_BACKEND_API_KEY"
+          done
         env:
           GRADLE_OPTS: "-Dorg.gradle.jvmargs=-Xmx4g -XX:MaxMetaspaceSize=512m"
           HACKI_BACKEND_URL: ${{ vars.HACKI_BACKEND_URL }}
           HACKI_BACKEND_API_KEY: ${{ secrets.HACKI_BACKEND_API_KEY }}
 
-      - name: Upload signed APK
+      - name: Upload signed Play APKs
         uses: actions/upload-artifact@v7
         with:
           name: signed-release-apk
           path: build/app/outputs/flutter-apk/app-*-play-release.apk
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Upload signed APKs without Play services
+        uses: actions/upload-artifact@v7
+        with:
+          name: signed-release-apk-no-play-services
+          path: build/app/outputs/flutter-apk/app-*-runner-release.apk
           if-no-files-found: error
           retention-days: 30
 

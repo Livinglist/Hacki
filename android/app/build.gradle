@@ -74,9 +74,12 @@ android {
             signingConfig signingConfigs.release
             proguardFile 'src/play/proguard-rules.pro'
         }
-        // The default in pubspec.yaml. F-Droid signs this APK with its own key.
         runner {
             dimension 'distribution'
+            // Only the publishing workflow opts in. F-Droid signs its own APKs.
+            if (keystoreProperties['signRunner'] == 'true') {
+                signingConfig signingConfigs.release
+            }
         }
     }
 
