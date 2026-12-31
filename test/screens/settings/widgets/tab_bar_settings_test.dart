@@ -298,7 +298,7 @@ void main() {
     final Rect viewport = tester.getRect(find.byType(ReorderableListView));
     expect(
       viewport.bottom - tester.getBottomLeft(tab(StoryType.launches)).dy,
-      Dimens.pt200,
+      Dimens.pt100,
     );
     final Offset start = tester.getCenter(handle(StoryType.launches));
     final TestGesture gesture = await tester.startGesture(start);
