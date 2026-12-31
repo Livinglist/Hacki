@@ -195,6 +195,22 @@ void main() {
     expect(preferences.state.storyMarkingMode, StoryMarkingMode.tap);
   }
 
+  testWidgets('Split View follows the window while settings stay open', (
+    WidgetTester tester,
+  ) async {
+    await pumpSettings(tester);
+    final Finder toggle = find.byKey(
+      ValueKey<String>(const SplitViewPreference().key),
+    );
+    expect(toggle, findsOneWidget);
+    tester.view.physicalSize = const Size(466, 678);
+    await tester.pumpAndSettle();
+    expect(toggle, findsNothing);
+    tester.view.physicalSize = const Size(951, 669);
+    await tester.pumpAndSettle();
+    expect(toggle, findsOneWidget);
+  });
+
   testWidgets(
     'account details appear when the profile loads and follow the app language',
     (WidgetTester tester) async {

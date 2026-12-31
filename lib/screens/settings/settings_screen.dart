@@ -354,7 +354,8 @@ class _SettingsViewState extends State<SettingsView>
                       ),
                     ),
                   )
-                else
+                else if (preference is! SplitViewPreference ||
+                    context.supportsSplitView)
                   InkWell(
                     onTap:
                         preference.dependencies.satisfy(
