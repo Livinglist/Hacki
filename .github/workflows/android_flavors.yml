@@ -1,8 +1,11 @@
 name: Android flavors
 
+# Verify both Android builds without publishing either APK. The separate
+# publish_android.yml workflow signs releases and uploads the Play bundle.
 on:
   workflow_dispatch: {}
   pull_request:
+    # Run when a PR can affect Android packaging or the translation controls.
     paths:
       - 'android/**'
       - 'components/**/android/**'
@@ -21,6 +24,7 @@ on:
 permissions:
   contents: read
 
+# A new commit supersedes the previous build for the same PR.
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
@@ -40,22 +44,39 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
+
+      # F-Droid requires the checked-in lockfile to resolve without changes.
       - run: submodules/flutter/bin/flutter pub get --enforce-lockfile
+
+      # Commit Guard runs the default Flutter suite. Exercise the same UI
+      # with Play's comment translation controls enabled.
       - name: Check Play settings and thread controls
         run: |
           submodules/flutter/bin/flutter test --flavor play \
             test/screens/settings/settings_language_test.dart \
             test/screens/item/widgets/translation_icon_button_test.dart \
             test/screens/widgets/translated_text_test.dart
+
+      # Keep this command in sync with Hacki's arm64 build in fdroiddata.
+      # https://gitlab.com/fdroid/fdroiddata/-/blob/master/metadata/com.jiaqifeng.hacki.yml
       - name: Verify the existing F-Droid arm64 recipe
         run: |
-          # F-Droid passes no flavor and expects one APK with its ABI version code.
+          # F-Droid omits --flavor, so pubspec.yaml must select runner by default.
+          # Gradle rejects ML Kit and Play services in runner's runtime dependencies.
           submodules/flutter/bin/flutter build apk --release --split-per-abi --target-platform=android-arm64
+
+          # F-Droid's output glob must match exactly one APK for the requested ABI.
           apks=(build/app/outputs/flutter-apk/app-*.apk)
           test "${#apks[@]}" -eq 1
           test "${apks[0]}" = build/app/outputs/flutter-apk/app-arm64-v8a-runner-release.apk
+
+          # Check the packaged manifest against F-Droid's version code formula.
+          # The last digit identifies the ABI (1 for x86_64, 2 for arm, 3 for arm64).
           version=$(sed -n 's/^version: .*+//p' pubspec.yaml)
           actual=$("$ANDROID_HOME/cmdline-tools/latest/bin/apkanalyzer" manifest version-code "${apks[0]}")
           test "$actual" = "$((version * 10 + 3))"
+
+      # Widget tests don't compile the Kotlin bridge. A debug APK checks it
+      # against ML Kit without giving the PR access to the release keystore.
       - name: Compile the Play translation handler without release credentials
         run: submodules/flutter/bin/flutter build apk --flavor play --debug
