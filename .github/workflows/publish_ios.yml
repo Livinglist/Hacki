@@ -33,7 +33,19 @@ permissions:
   contents: read
 
 jobs:
+  start_deployment:
+    permissions:
+      deployments: write
+    uses: ./.github/workflows/start_deployment.yml
+    with:
+      environment: testflight
+      # PR comments run on master but publish the captured PR commit.
+      build_ref: ${{ inputs.build_ref || github.sha }}
+
   build_and_publish:
+    needs: start_deployment
+    # A failure to report the deployment must not prevent an upload.
+    if: ${{ !cancelled() }}
     runs-on: xcode-27
     timeout-minutes: 90
     concurrency:
@@ -107,3 +119,13 @@ jobs:
           IOS_BUILD_NUMBER: ${{ steps.publish.outputs.build_number }}
         run: |
           printf 'iOS build number: %s\n' "$IOS_BUILD_NUMBER"
+
+  report_deployment:
+    needs: [start_deployment, build_and_publish]
+    if: always() && needs.start_deployment.outputs.deployment_id != ''
+    permissions:
+      deployments: write
+    uses: ./.github/workflows/report_deployment.yml
+    with:
+      deployment_id: ${{ needs.start_deployment.outputs.deployment_id }}
+      result: ${{ needs.build_and_publish.result }}

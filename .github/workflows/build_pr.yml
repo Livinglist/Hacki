@@ -44,15 +44,11 @@ jobs:
       contents: read
       # Only the trusted authorization job can post the run confirmation.
       pull-requests: write
-      # Keep deployment writes out of the jobs that check out PR code.
-      deployments: write
     outputs:
       sha: ${{ steps.request.outputs.sha }}
       branch: ${{ steps.request.outputs.branch }}
       ios: ${{ steps.request.outputs.ios }}
       android: ${{ steps.request.outputs.android }}
-      ios_deployment_id: ${{ steps.request.outputs.ios_deployment_id }}
-      android_deployment_id: ${{ steps.request.outputs.android_deployment_id }}
     steps:
       # This script comes from the default-branch workflow; do not check out
       # or execute PR code before authorizing access to signing secrets.
@@ -95,11 +91,10 @@ jobs:
               return;
             }
 
-            const platforms = [
-              { key: 'ios', name: 'iOS', environment: 'TestFlight' },
-              { key: 'android', name: 'Android', environment: 'Google Play internal testing' },
-            ].filter(({ key }) => targets[key]);
-            const labels = platforms.map(({ name, environment }) => `${name}/${environment}`);
+            const labels = [
+              targets.ios && 'iOS/TestFlight',
+              targets.android && 'Android/Google Play internal testing',
+            ].filter(Boolean);
             await github.rest.issues.createComment({
               ...context.repo,
               issue_number: context.issue.number,
@@ -123,35 +118,6 @@ jobs:
               .addRaw(`Command: ${command}\n\nCommit: ${pr.head.sha}\n`)
               .write();
 
-            // issue_comment runs on master. Record the exact commit we build,
-            // even if the PR advances or its checks are still running.
-            for (const { key, environment } of platforms) {
-              try {
-                const { data } = await github.rest.repos.createDeployment({
-                  ...context.repo,
-                  ref: pr.head.sha,
-                  auto_merge: false,
-                  required_contexts: [],
-                  environment,
-                  production_environment: false,
-                  description: `PR #${context.issue.number} to ${environment}`,
-                });
-                if (!data.id) throw new Error('GitHub returned no deployment ID.');
-                // Keep the ID even if the first status update fails. A second
-                // request can target the same commit while this build runs.
-                core.setOutput(`${key}_deployment_id`, data.id);
-                await github.rest.repos.createDeploymentStatus({
-                  ...context.repo,
-                  deployment_id: data.id,
-                  state: 'in_progress',
-                  log_url: process.env.RUN_URL,
-                });
-              } catch (error) {
-                // A reporting outage should not block either signed build.
-                core.warning(`Could not start tracking ${environment}: ${error.message}`);
-              }
-            }
-
   ios:
     needs: authorize
     if: needs.authorize.outputs.ios == 'true'
@@ -162,6 +128,11 @@ jobs:
     concurrency:
       group: build-pr-${{ github.event.issue.number }}-ios
       cancel-in-progress: true
+    # The called workflows grant deployment writes only to the reporting
+    # jobs. The jobs that check out the PR keep read-only repository access.
+    permissions: &publish_permissions
+      contents: read
+      deployments: write
     uses: ./.github/workflows/publish_ios.yml
     with:
       build_ref: ${{ needs.authorize.outputs.sha }}
@@ -175,57 +146,9 @@ jobs:
     concurrency:
       group: build-pr-${{ github.event.issue.number }}-android
       cancel-in-progress: true
+    permissions: *publish_permissions
     uses: ./.github/workflows/publish_android.yml
     with:
       build_ref: ${{ needs.authorize.outputs.sha }}
       build_branch: ${{ needs.authorize.outputs.branch }}
     secrets: inherit
-
-  # Finish each platform as soon as its publish workflow returns, including
-  # when a newer request cancels just one platform of a /build run.
-  report_ios:
-    needs: [authorize, ios]
-    if: always() && needs.authorize.outputs.ios_deployment_id != ''
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    permissions:
-      deployments: write
-    env:
-      DEPLOYMENT_ID: ${{ needs.authorize.outputs.ios_deployment_id }}
-      RESULT: ${{ needs.ios.result }}
-    steps: &report_deployment
-      - name: Report deployment result
-        uses: actions/github-script@v9
-        with:
-          # Retry status updates on the existing ID without creating a new deployment.
-          retries: 2
-          script: |
-            const { DEPLOYMENT_ID, RESULT, RUN_URL } = process.env;
-            // GitHub has no cancelled or skipped deployment state.
-            const [state, description] = {
-              success: ['success', 'Upload completed'],
-              failure: ['failure', 'Build or upload failed'],
-              cancelled: ['inactive', 'Build cancelled'],
-              skipped: ['inactive', 'Build skipped'],
-            }[RESULT];
-            await github.rest.repos.createDeploymentStatus({
-              ...context.repo,
-              deployment_id: Number(DEPLOYMENT_ID),
-              state,
-              description,
-              log_url: RUN_URL,
-              // Other PRs can be testing the same platform concurrently.
-              auto_inactive: false,
-            });
-
-  report_android:
-    needs: [authorize, android]
-    if: always() && needs.authorize.outputs.android_deployment_id != ''
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    permissions:
-      deployments: write
-    env:
-      DEPLOYMENT_ID: ${{ needs.authorize.outputs.android_deployment_id }}
-      RESULT: ${{ needs.android.result }}
-    steps: *report_deployment
