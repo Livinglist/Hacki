@@ -301,9 +301,7 @@ ${info.toJson()}
 
     late final bool shouldRetry;
     InfoBase? info;
-    String description = sanitizeText(
-      (res?[2] as String?) ?? story.text,
-    ).removeAllEmojis().trim();
+    String description = sanitizeText((res?[2] as String?) ?? story.text);
 
     // If description is empty, use one of the comments under the story.
     if (res == null || description.isEmpty) {
