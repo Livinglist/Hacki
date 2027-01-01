@@ -7,14 +7,38 @@ class BuildBranchWatermark extends StatelessWidget {
     required this.child,
     super.key,
     this.branchName = AppEnvironment.buildBranch,
+    this.commitSha = AppEnvironment.buildSha,
   });
 
   final Widget child;
   final String branchName;
 
+  /// The watermark shows the first seven characters after the branch name.
+  final String commitSha;
+
   @override
   Widget build(BuildContext context) {
     if (branchName == 'master') return child;
+
+    final String shortSha = commitSha.length > 7
+        ? commitSha.substring(0, 7)
+        : commitSha;
+
+    Text label(String text) => Text(
+      text,
+      maxLines: 1,
+      overflow: TextOverflow.ellipsis,
+      textDirection: TextDirection.ltr,
+      textScaler: TextScaler.noScaling,
+      style: TextStyle(
+        inherit: false,
+        color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.5),
+        fontFamily: 'UbuntuMono',
+        fontSize: TextDimens.pt10,
+        fontWeight: FontWeight.w600,
+        height: 1.2,
+      ),
+    );
 
     return Stack(
       fit: StackFit.expand,
@@ -31,22 +55,19 @@ class BuildBranchWatermark extends StatelessWidget {
                 alignment: Alignment.topLeft,
                 child: Padding(
                   padding: const EdgeInsets.symmetric(horizontal: Dimens.pt8),
-                  child: Text(
-                    branchName.isEmpty ? 'unknown' : branchName,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
+                  // Keep the hash visible even on long branches.
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
                     textDirection: TextDirection.ltr,
-                    textScaler: TextScaler.noScaling,
-                    style: TextStyle(
-                      inherit: false,
-                      color: Theme.of(
-                        context,
-                      ).colorScheme.onSurface.withValues(alpha: 0.5),
-                      fontFamily: 'UbuntuMono',
-                      fontSize: TextDimens.pt10,
-                      fontWeight: FontWeight.w600,
-                      height: 1.2,
-                    ),
+                    spacing: Dimens.pt5,
+                    children: <Widget>[
+                      Flexible(
+                        child: label(
+                          branchName.isEmpty ? 'unknown' : branchName,
+                        ),
+                      ),
+                      if (shortSha.isNotEmpty) label('($shortSha)'),
+                    ],
                   ),
                 ),
               ),

@@ -6,6 +6,9 @@ abstract final class AppEnvironment {
     defaultValue: 'unknown',
   );
 
+  /// The commit selected for a PR build or a manual branch build.
+  static const String buildSha = String.fromEnvironment('HACKI_BUILD_SHA');
+
   /// Public HTTPS base URL of the optional Hacker News fallback backend.
   static const String backendUrl = String.fromEnvironment('HACKI_BACKEND_URL');
 
