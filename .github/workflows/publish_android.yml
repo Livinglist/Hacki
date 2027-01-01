@@ -16,6 +16,10 @@ on:
         description: PR head branch name used for the in-app build watermark.
         required: true
         type: string
+    outputs:
+      description:
+        description: Google Play result for the PR build confirmation.
+        value: ${{ jobs.report_deployment.outputs.description }}
   push:
     branches:
       - master
@@ -52,6 +56,9 @@ jobs:
     # Keep APK builds independent of deployment reporting and store access.
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      version_code: ${{ steps.bundle.outputs.version_code }}
     env:
       # PR builds use the source branch alongside the captured commit SHA;
       # push/manual builds use the selected branch. Tags, detached builds, and
@@ -78,6 +85,10 @@ jobs:
           submodules: recursive
           fetch-depth: 0
           persist-credentials: false
+      # The Play bundle gets a separate version code from the downloadable APKs.
+      - name: Read app version from the checked-out commit
+        id: version
+        run: awk -F'[ +]+' '/^version:/ { print "version=" $2; exit }' pubspec.yaml >> "$GITHUB_OUTPUT"
       - run: submodules/flutter/bin/flutter doctor
       - run: submodules/flutter/bin/flutter pub get
       - run: submodules/flutter/bin/dart format --set-exit-if-changed lib test integration_test
@@ -130,11 +141,13 @@ jobs:
           retention-days: 30
 
       - name: Build signed release app bundle
+        id: bundle
         run: |
           # Run numbers overlap between workflows and repeat on reruns. Count
           # seconds since 2025-01-01 UTC for the AAB only, leaving APK codes alone.
           version_code=$(( $(date +%s) - $(date -u -d 2025-01-01 +%s) ))
           echo "Google Play version code: $version_code"
+          echo "version_code=$version_code" >> "$GITHUB_OUTPUT"
           submodules/flutter/bin/flutter build appbundle --flavor play --release \
             --build-number="$version_code" \
             --dart-define="HACKI_BUILD_BRANCH=$HACKI_BUILD_BRANCH" \
@@ -181,11 +194,14 @@ jobs:
 
   report_deployment:
     needs: [start_deployment, build, publish]
-    if: always() && needs.start_deployment.outputs.deployment_id != ''
+    if: always() && github.repository == 'Livinglist/Hacki'
     permissions:
       deployments: write
     uses: ./.github/workflows/report_deployment.yml
     with:
       deployment_id: ${{ needs.start_deployment.outputs.deployment_id }}
+      platform: android
+      version: ${{ needs.build.outputs.version }}
+      build_number: ${{ needs.build.outputs.version_code }}
       # A failed build skips the upload. Report the original failure.
       result: ${{ needs.build.result == 'success' && needs.publish.result || needs.build.result }}

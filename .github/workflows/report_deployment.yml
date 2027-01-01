@@ -4,12 +4,28 @@ on:
   workflow_call:
     inputs:
       deployment_id:
+        description: Empty if GitHub could not start deployment tracking.
+        required: true
+        type: string
+      platform:
+        required: true
+        type: string
+      version:
+        description: App version from the commit being built.
+        required: true
+        type: string
+      build_number:
+        description: TestFlight build number or Play version code, if assigned.
         required: true
         type: string
       result:
         description: The outcome of the build and store upload.
         required: true
         type: string
+    outputs:
+      description:
+        description: The same result shown in the deployment and Actions summary.
+        value: ${{ jobs.report.outputs.description }}
 
 permissions:
   deployments: write
@@ -20,25 +36,52 @@ jobs:
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    outputs:
+      description: ${{ steps.status.outputs.description }}
     steps:
       - name: Report deployment result
+        id: status
         if: always()
         uses: actions/github-script@v9
         env:
           DEPLOYMENT_ID: ${{ inputs.deployment_id }}
+          PLATFORM: ${{ inputs.platform }}
+          APP_VERSION: ${{ inputs.version }}
+          BUILD_NUMBER: ${{ inputs.build_number }}
           RESULT: ${{ inputs.result }}
         with:
           # Retry status updates on the existing ID without creating a new deployment.
           retries: 2
           script: |
-            const { DEPLOYMENT_ID, RESULT } = process.env;
+            const { DEPLOYMENT_ID, PLATFORM, APP_VERSION, BUILD_NUMBER, RESULT } = process.env;
+            const [store, label] = {
+              ios: ['TestFlight', 'Build'],
+              android: ['Google Play internal testing', 'Version code'],
+            }[PLATFORM];
             // GitHub has no cancelled or skipped deployment state.
-            const [state, description] = {
-              success: ['success', 'Upload completed'],
-              failure: ['failure', 'Build or upload failed'],
-              cancelled: ['inactive', 'Build cancelled'],
-              skipped: ['inactive', 'Build skipped'],
+            const [state, icon, message] = {
+              success: ['success', '✅', 'Upload completed'],
+              failure: ['failure', '❌', 'Build or upload failed'],
+              cancelled: ['inactive', '🚫', 'Build cancelled'],
+              skipped: ['inactive', '⏭️', 'Build skipped'],
             }[RESULT];
+
+            // Build outputs can come from PR code or be empty after an early failure.
+            // Only publish bounded numeric values in the status and Markdown.
+            const version = /^\d{1,8}\.\d{1,8}\.\d{1,8}$/.test(APP_VERSION) ? `v${APP_VERSION}` : '';
+            const number = /^\d{1,18}$/.test(BUILD_NUMBER) ? `${label} ${BUILD_NUMBER}` : '';
+            const build = version && number ? `${version} (${number})` : version || number;
+            const description = build ? `${icon} ${build} — ${message}` : `${icon} ${message}`;
+
+            // Keep the PR result and run summary available even if tracking failed.
+            core.setOutput('description', description);
+            try {
+              await core.summary.addHeading(store).addRaw(description).write();
+            } catch (error) {
+              core.warning(`Could not write the ${store} summary: ${error.message}`);
+            }
+            if (!DEPLOYMENT_ID) return;
+
             await github.rest.repos.createDeploymentStatus({
               ...context.repo,
               deployment_id: Number(DEPLOYMENT_ID),
