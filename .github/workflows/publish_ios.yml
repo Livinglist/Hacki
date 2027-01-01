@@ -112,7 +112,7 @@ jobs:
           SSH_AUTH_SOCK: /tmp/ssh_agent.sock
           HACKI_BACKEND_URL: ${{ vars.HACKI_BACKEND_URL }}
           HACKI_BACKEND_API_KEY: ${{ secrets.HACKI_BACKEND_API_KEY }}
-          # The beta lane reads this environment value and passes it to Flutter,
+          # The beta lane passes the watermark values to Flutter,
           # independently of backend configuration. PR builds supply the source
           # branch beside the captured SHA; push/manual builds use the selected
           # branch. Tags, detached builds, and missing metadata use "unknown".
@@ -122,6 +122,11 @@ jobs:
           # Local Flutter builds can pass --dart-define=HACKI_BUILD_BRANCH=feat/my-change;
           # use --dart-define=HACKI_BUILD_BRANCH=master to suppress it locally.
           HACKI_BUILD_BRANCH: ${{ inputs.build_branch || (github.ref_type == 'branch' && github.ref_name) || 'unknown' }}
+          # PR comments run on the default branch, so use the captured PR head.
+          # Manual branch builds check out the commit selected at dispatch.
+          HACKI_BUILD_SHA: >-
+            ${{ inputs.build_ref ||
+                (github.event_name == 'workflow_dispatch' && github.ref_type == 'branch' && github.sha) || '' }}
         run: cd ios && bundle exec fastlane beta
 
       - name: Print iOS build number
