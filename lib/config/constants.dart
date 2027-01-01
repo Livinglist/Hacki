@@ -147,6 +147,7 @@ abstract class Constants {
     'Enjoy it while it lasts',
     'There is no fear in love',
     'Life is too short, carpe diem',
+    "DON'T PANIC",
     catGalleryTip,
   ].randomlyPicked!;
 
