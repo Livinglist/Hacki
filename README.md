@@ -249,8 +249,7 @@ A [Hacker News](https://news.ycombinator.com/) client built with Flutter.
 
 The default Android build matches the [F-Droid build recipe](https://gitlab.com/fdroid/fdroiddata/-/blob/master/metadata/com.jiaqifeng.hacki.yml).
 It omits ML Kit and the comment translation controls. Use `--flavor play` for
-Google Play builds with on-device comment translation. Both builds use
-`com.jiaqifeng.hacki` and support app language selection.
+Google Play builds with on-device comment translation.
 
 ```sh
 submodules/flutter/bin/flutter build apk --release --split-per-abi
