@@ -6,11 +6,13 @@ import 'package:material_ui/material_ui.dart';
 void main() {
   const Key contentKey = Key('content');
   const Key tapTargetKey = Key('tap-target');
+  const String prSha = 'a1b2c3d456789012345678901234567890123456';
   int taps = 0;
 
   Future<void> pumpWatermark(
     WidgetTester tester, {
     required String branchName,
+    String commitSha = '',
     Size size = const Size(390, 844),
     TextDirection direction = TextDirection.ltr,
     bool useSafeArea = false,
@@ -29,7 +31,11 @@ void main() {
         theme: ThemeData(brightness: brightness),
         builder: (BuildContext context, Widget? child) => Directionality(
           textDirection: direction,
-          child: BuildBranchWatermark(branchName: branchName, child: child!),
+          child: BuildBranchWatermark(
+            branchName: branchName,
+            commitSha: commitSha,
+            child: child!,
+          ),
         ),
         home: Scaffold(
           body: GestureDetector(
@@ -46,29 +52,35 @@ void main() {
   }
 
   testWidgets('master has no watermark', (WidgetTester tester) async {
-    await pumpWatermark(tester, branchName: 'master');
+    await pumpWatermark(tester, branchName: 'master', commitSha: prSha);
     expect(find.text('master'), findsNothing);
+    expect(find.text('(a1b2c3d)'), findsNothing);
     expect(find.byKey(contentKey), findsOneWidget);
     await tester.tapAt(const Offset(30, 60));
     expect(taps, 1);
   });
 
   for (final TextDirection direction in TextDirection.values) {
-    testWidgets('branch name stays at the safe top left in $direction', (
+    testWidgets('short hash follows the branch in $direction', (
       WidgetTester tester,
     ) async {
       await pumpWatermark(
         tester,
-        branchName: 'feat/pr-mobile-build-commands',
+        branchName: 'feat/pr-build',
+        commitSha: prSha,
         direction: direction,
       );
-      final Finder label = find.text('feat/pr-mobile-build-commands');
+      final Finder label = find.text('feat/pr-build');
       final Rect bounds = tester.getRect(label);
+      final Rect hash = tester.getRect(find.text('(a1b2c3d)'));
       expect(bounds.left, inInclusiveRange(12, 30));
       expect(bounds.top, inInclusiveRange(44, 60));
-      expect(bounds.right, lessThan(390));
+      expect(hash.left, greaterThan(bounds.right));
+      expect(hash.top, bounds.top);
+      expect(hash.right, lessThan(390));
       await tester.tapAt(bounds.center);
-      expect(taps, 1, reason: 'The watermark must not intercept app gestures.');
+      await tester.tapAt(hash.center);
+      expect(taps, 2, reason: 'The watermark must not intercept app gestures.');
       expect(tester.takeException(), isNull);
     });
   }
@@ -106,16 +118,19 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('long names fit small screens without changing layout', (
+  testWidgets('long names leave the short hash visible on small screens', (
     WidgetTester tester,
   ) async {
     final String branchName = List<String>.filled(30, 'feature/').join();
     await pumpWatermark(
       tester,
       branchName: branchName,
+      commitSha: prSha,
       size: const Size(240, 480),
     );
-    expect(tester.getRect(find.text(branchName)).right, lessThanOrEqualTo(240));
+    final Rect hash = tester.getRect(find.text('(a1b2c3d)'));
+    expect(tester.getRect(find.text(branchName)).right, lessThan(hash.left));
+    expect(hash.right, lessThanOrEqualTo(240));
     expect(tester.getSize(find.byKey(contentKey)), const Size(240, 480));
     expect(tester.takeException(), isNull);
   });
@@ -125,6 +140,7 @@ void main() {
   ) async {
     await pumpWatermark(tester, branchName: '');
     expect(find.text('unknown'), findsOneWidget);
+    expect(find.byType(Text), findsOneWidget);
   });
 
   testWidgets('watermark preserves app bounds and safe-area insets', (
@@ -167,14 +183,14 @@ void main() {
     });
   }
 
-  testWidgets('default watermark uses compile-time branch metadata', (
+  testWidgets('default watermark uses compile-time build metadata', (
     WidgetTester tester,
   ) async {
     await tester.pumpWidget(
       const MaterialApp(home: BuildBranchWatermark(child: SizedBox.expand())),
     );
     if (AppEnvironment.buildBranch == 'master') {
-      expect(find.text('master'), findsNothing);
+      expect(find.byType(Text), findsNothing);
     } else {
       expect(
         find.text(
@@ -184,6 +200,13 @@ void main() {
         ),
         findsOneWidget,
       );
+      const String sha = String.fromEnvironment('HACKI_BUILD_SHA');
+      if (sha.isEmpty) {
+        expect(find.byType(Text), findsOneWidget);
+      } else {
+        final String prefix = sha.split('').take(7).join();
+        expect(find.text('($prefix)'), findsOneWidget);
+      }
     }
   });
 }
