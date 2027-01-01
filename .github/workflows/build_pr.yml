@@ -14,8 +14,9 @@ run-name: "Build PR #${{ github.event.issue.number }} (${{ github.event.comment.
 # Ordinary issues and commands embedded in other text are ignored.
 #
 # Accepted requests receive a confirmation with selected platforms, commit SHA,
-# and this workflow's run link. Follow it for upload progress, logs, and signed
-# Android APK/AAB artifacts. Each platform reports its own deployment on the PR.
+# and this workflow's run link. The same comment shows the store build numbers
+# and upload results once all requested platforms finish. Follow the run link
+# for progress, logs, and signed Android APK/AAB artifacts.
 # A failed authorization job explains any rejection.
 # Existing push and manual builds remain available in the platform workflows.
 #
@@ -42,13 +43,15 @@ jobs:
     timeout-minutes: 5
     permissions:
       contents: read
-      # Only the trusted authorization job can post the run confirmation.
+      # Only the trusted jobs that create and update the confirmation can write to the PR.
       pull-requests: write
     outputs:
       sha: ${{ steps.request.outputs.sha }}
       branch: ${{ steps.request.outputs.branch }}
       ios: ${{ steps.request.outputs.ios }}
       android: ${{ steps.request.outputs.android }}
+      comment_id: ${{ steps.request.outputs.comment_id }}
+      confirmation: ${{ steps.request.outputs.confirmation }}
     steps:
       # This script comes from the default-branch workflow; do not check out
       # or execute PR code before authorizing access to signing secrets.
@@ -95,7 +98,7 @@ jobs:
               targets.ios && 'iOS/TestFlight',
               targets.android && 'Android/Google Play internal testing',
             ].filter(Boolean);
-            await github.rest.issues.createComment({
+            const { data: comment } = await github.rest.issues.createComment({
               ...context.repo,
               issue_number: context.issue.number,
               body: [
@@ -107,6 +110,9 @@ jobs:
               ].join('\n'),
             });
 
+            // Rebuild the same comment from its original text on job retries.
+            core.setOutput('comment_id', String(comment.id));
+            core.setOutput('confirmation', comment.body);
             // Capture the immutable SHA once so /build uses the same commit
             // for both platforms even if the PR branch advances afterward.
             core.setOutput('sha', pr.head.sha);
@@ -152,3 +158,38 @@ jobs:
       build_ref: ${{ needs.authorize.outputs.sha }}
       build_branch: ${{ needs.authorize.outputs.branch }}
     secrets: inherit
+
+  update_confirmation:
+    # One writer per request keeps the two platforms from overwriting each other.
+    # A single-platform command skips the other job, and either upload can fail.
+    needs: [authorize, ios, android]
+    if: >-
+      always() && needs.authorize.result == 'success' &&
+      needs.authorize.outputs.comment_id != '' && needs.authorize.outputs.confirmation != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pull-requests: write
+    steps:
+      - name: Add upload results to the build confirmation
+        if: always()
+        uses: actions/github-script@v9
+        env:
+          COMMENT_ID: ${{ needs.authorize.outputs.comment_id }}
+          CONFIRMATION: ${{ needs.authorize.outputs.confirmation }}
+          # A superseded build can be cancelled before its report job runs.
+          IOS: ${{ needs.authorize.outputs.ios == 'true' && (needs.ios.outputs.description || needs.ios.result) || '' }}
+          ANDROID: ${{ needs.authorize.outputs.android == 'true' && (needs.android.outputs.description || needs.android.result) || '' }}
+        with:
+          retries: 2
+          script: |
+            const { COMMENT_ID, CONFIRMATION, IOS, ANDROID } = process.env;
+            const results = [
+              IOS && `- **TestFlight** — ${IOS}`,
+              ANDROID && `- **Google Play internal testing** — ${ANDROID}`,
+            ].filter(Boolean);
+            await github.rest.issues.updateComment({
+              ...context.repo,
+              comment_id: Number(COMMENT_ID),
+              body: [CONFIRMATION, '', ...results].join('\n'),
+            });
