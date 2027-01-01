@@ -18,7 +18,7 @@ dependencies:
   collection: ^1.19.1
   connectivity_plus: ^7.3.2
   device_info_plus: ^13.3.0
-  dio: ^5.11.1
+  dio: ^5.12.0
   dio_smart_retry: ^7.0.1
   dynamic_color: ^2.1.0
   equatable: ^3.0.0
