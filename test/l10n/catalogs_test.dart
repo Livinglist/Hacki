@@ -4,9 +4,23 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hacki/l10n/l10n.dart';
 import 'package:hacki/l10n/message_formatter.dart';
+import 'package:hacki/models/changelog_entry.dart';
 
 void main() {
   final Map<String, String> english = _catalog('en');
+
+  test('catalogs include published and upcoming notes for both platforms', () {
+    final String history = File(ChangelogEntry.assetPath).readAsStringSync();
+    for (final ChangelogEntry entry in ChangelogEntry.parse(history)) {
+      for (final ChangelogLine line in entry.noteLines(
+        includeAndroid: true,
+        includeIos: true,
+      )) {
+        if (line.text.isEmpty) continue;
+        expect(english, contains(line.text), reason: entry.tag);
+      }
+    }
+  });
 
   test('every catalog is advertised as a supported language', () {
     final Set<String> files = Directory('lib/l10n/translations')

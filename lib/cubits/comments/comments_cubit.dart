@@ -3,7 +3,6 @@ import 'dart:math';
 
 import 'package:bloc/bloc.dart';
 import 'package:collection/collection.dart';
-import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter/rendering.dart' show ScrollDirection;
 import 'package:flutter/scheduler.dart';
@@ -45,6 +44,7 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
     OfflineRepository? offlineRepository,
     HackerNewsRepository? hackerNewsRepository,
     HackerNewsWebRepository? hackerNewsWebRepository,
+    AuthRepository? authRepository,
     CollapseStateCacheRepository? collapseStateCacheRepository,
     AppLifecycleService? appLifecycleService,
     TranslationCubit? translationCubit,
@@ -60,6 +60,7 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
            hackerNewsRepository ?? locator.get<HackerNewsRepository>(),
        _hackerNewsWebRepository =
            hackerNewsWebRepository ?? locator.get<HackerNewsWebRepository>(),
+       _authRepository = authRepository,
        _collapseStateCacheRepository =
            collapseStateCacheRepository ??
            locator.get<CollapseStateCacheRepository>(),
@@ -141,6 +142,9 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
   final OfflineRepository _offlineRepository;
   final HackerNewsRepository _hackerNewsRepository;
   final HackerNewsWebRepository _hackerNewsWebRepository;
+
+  /// Resolved lazily, it is only needed when dead comments are to be shown.
+  final AuthRepository? _authRepository;
   final CollapseStateCacheRepository _collapseStateCacheRepository;
   final AppLifecycleService _appLifecycleService;
   late final StreamSubscription<AppLifecycleState> _appStateSubscription;
@@ -163,11 +167,10 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
   final Map<int, StreamSubscription<Comment>> _streamSubscriptions =
       <int, StreamSubscription<Comment>>{};
 
-  final int _tipIndex = Random().nextInt(12);
+  final int _tipIndex = Random().nextInt(Constants.tipCount);
 
   String get currentTips => Constants.tipAt(_tipIndex);
 
-  static const int _webFetchingCmtCountLowerLimit = 5;
   static DateTime? _hackerNewsWebRetryAfterDateTime;
 
   /// The id of the comment of which the text selection menu is active.
@@ -237,30 +240,27 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
 
   bool get hasNewComment => state.comments.any((Comment c) => c.isNew);
 
-  Future<bool> get _shouldFetchFromWeb async {
-    final bool isOnWifi = await _isOnWifi;
-    final bool isPastRetryAfterDateTime =
-        _hackerNewsWebRetryAfterDateTime == null ||
-        DateTime.now().isAfter(_hackerNewsWebRetryAfterDateTime!);
-    if (isOnWifi && isPastRetryAfterDateTime) {
-      return switch (state.item) {
-        Story(descendants: final int descendants)
-            when descendants > _webFetchingCmtCountLowerLimit =>
-          true,
-        Comment(kids: final List<int> kids)
-            when kids.length > _webFetchingCmtCountLowerLimit =>
-          true,
-        _ => false,
-      };
-    } else {
-      return isPastRetryAfterDateTime;
+  /// The session to request the thread's pages with, or null to request them
+  /// anonymously. Hacker News includes dead comments, with their text, only in
+  /// pages requested by a logged in user who turned on showdead.
+  Future<String?> get _showDeadSession async {
+    if (!_preferenceCubit.state.isShowDeadEnabled) return null;
+
+    // A thread can refresh in the background. Leave session renewal and
+    // invalidation to actions that require a signed-in user.
+    try {
+      return await (_authRepository ?? locator.get<AuthRepository>())
+          .savedSessionCookie();
+    } on Object catch (e) {
+      logError('failed to get a session for dead comments: ${e.runtimeType}');
+      return null;
     }
   }
 
-  static Future<bool> get _isOnWifi async {
-    final List<ConnectivityResult> status = await Connectivity()
-        .checkConnectivity();
-    return status.contains(ConnectivityResult.wifi);
+  /// A Retry-After response applies across threads until the wait expires.
+  static bool get _canFetchFromWeb {
+    final DateTime? retryAfter = _hackerNewsWebRetryAfterDateTime;
+    return retryAfter == null || DateTime.now().isAfter(retryAfter);
   }
 
   @override
@@ -364,10 +364,16 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
       _translationCubit.state.enabled &&
       _translationCubit.state.targetLanguage != null;
 
+  /// A dead comment is only translated when it is displayed, which takes its
+  /// text and the Show Dead Comments setting.
+  bool _isDeadConcealed(Item item) =>
+      item.dead &&
+      !(item.isDeadWithText && _preferenceCubit.state.isShowDeadEnabled);
+
   bool _isTranslationEligible(Item item) =>
       (item is! Comment || !item.isPending) &&
       !item.deleted &&
-      !item.dead &&
+      !_isDeadConcealed(item) &&
       item.text.trim().isNotEmpty &&
       item.text.isValidCommentText &&
       !(_blocklistCubit?.state.blocklist.contains(item.by) ?? false);
@@ -504,6 +510,21 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
     }
   }
 
+  Future<Item?> _fetchRootItem(Item item) async {
+    final Item? fetched = await _hackerNewsRepository.fetchItem(id: item.id);
+    // The API supplies the parent and reply IDs but can replace the body
+    // shown on the web with `[dead]` when opening a separate thread.
+    if (fetched is Comment &&
+        fetched.dead &&
+        !fetched.deleted &&
+        !fetched.isDeadWithText &&
+        item.isDeadWithText &&
+        _preferenceCubit.state.isShowDeadEnabled) {
+      return _buildCommentWithText(fetched, item.text);
+    }
+    return toBuildable(fetched);
+  }
+
   Future<void> init({
     bool shouldOnlyShowTargetComment = false,
     bool shouldUseCommentCacheInMemory = false,
@@ -559,11 +580,7 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
 
     final Item updatedItem = state.isOfflineReading
         ? item
-        : await _hackerNewsRepository
-                  .fetchItem(id: item.id)
-                  .then(toBuildable)
-                  .onError((_, __) => item) ??
-              item;
+        : await _fetchRootItem(item).onError((_, __) => item) ?? item;
     if (isClosed || state.item.id != item.id) return;
 
     if (updatedItem is Comment || updatedItem.text != item.text) {
@@ -608,13 +625,13 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
         case FetchMode.eager:
           switch (state.order) {
             case CommentsOrder.natural:
-              final bool shouldFetchFromWeb = await _shouldFetchFromWeb;
               if (isFetchingFromWebAllowed &&
-                  shouldFetchFromWeb &&
+                  _canFetchFromWeb &&
                   !shouldPrioritizeCache) {
+                final String? session = await _showDeadSession;
                 logInfo('fetching comments of ${item.id} from web.');
                 commentStream = _hackerNewsWebRepository
-                    .fetchCommentsStream(updatedItem)
+                    .fetchCommentsStream(updatedItem, cookie: session)
                     .handleError((dynamic e) {
                       _streamSubscription?.cancel();
 
@@ -705,9 +722,7 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
     emit(state.copyWith(status: CommentsStatus.inProgress));
 
     final Item item = state.item;
-    final Item updatedItem =
-        await _hackerNewsRepository.fetchItem(id: item.id).then(toBuildable) ??
-        item;
+    final Item updatedItem = await _fetchRootItem(item) ?? item;
     if (isClosed || state.item.id != item.id) return;
 
     if (updatedItem is Comment || updatedItem.text != item.text) {
@@ -752,11 +767,11 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
       case FetchMode.eager:
         switch (state.order) {
           case CommentsOrder.natural:
-            final bool shouldFetchFromWeb = await _shouldFetchFromWeb;
-            if (fetchFromWeb && shouldFetchFromWeb) {
+            if (fetchFromWeb && _canFetchFromWeb) {
+              final String? session = await _showDeadSession;
               logInfo('fetching comments of ${item.id} from web.');
               commentStream = _hackerNewsWebRepository
-                  .fetchCommentsStream(updatedItem)
+                  .fetchCommentsStream(updatedItem, cookie: session)
                   .handleError((dynamic e) {
                     logError(e);
 
@@ -1176,17 +1191,11 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
     );
   }
 
-  /// Shows the new text of a comment the user has just edited.
-  Future<void> updateCommentText({
-    required int id,
-    required String text,
-  }) async {
-    final Comment? comment = state.item is Comment && state.item.id == id
-        ? state.item as Comment
-        : state.comments.firstWhereOrNull((Comment c) => c.id == id);
-    if (comment == null) return;
-
-    final BuildableComment? updatedComment = await toBuildableComment(
+  Future<BuildableComment?> _buildCommentWithText(
+    Comment comment,
+    String text,
+  ) {
+    return toBuildableComment(
       Comment(
         id: comment.id,
         time: comment.time,
@@ -1201,6 +1210,22 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
         level: comment.level,
         isFromCache: comment.isFromCache,
       ),
+    );
+  }
+
+  /// Shows the new text of a comment the user has just edited.
+  Future<void> updateCommentText({
+    required int id,
+    required String text,
+  }) async {
+    final Comment? comment = state.item is Comment && state.item.id == id
+        ? state.item as Comment
+        : state.comments.firstWhereOrNull((Comment c) => c.id == id);
+    if (comment == null) return;
+
+    final BuildableComment? updatedComment = await _buildCommentWithText(
+      comment,
+      text,
     );
     if (updatedComment == null || isClosed) return;
 
@@ -2189,6 +2214,7 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
     String query, {
     String author = '',
     bool isNewSelected = false,
+    bool isDeadSelected = false,
   }) {
     if (!isClosed && !_isTranslationClosing) {
       _rebuildSearchResults(
@@ -2196,6 +2222,7 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
           inThreadSearchQuery: query,
           inThreadSearchAuthor: author,
           isNewInSearchSelected: isNewSelected,
+          isDeadInSearchSelected: isDeadSelected,
         ),
       );
     }
@@ -2214,12 +2241,23 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
     }
   }
 
+  /// The dead filter is only offered, and so only applies, while dead
+  /// comments are shown.
+  bool _isDeadFilterOn(CommentsState search) =>
+      search.isDeadInSearchSelected && _preferenceCubit.state.isShowDeadEnabled;
+
   bool _matchesSearch(Comment comment, CommentsState search) {
     if (search.isNewInSearchSelected && !comment.isNew) return false;
+    final bool isDeadFilterOn = _isDeadFilterOn(search);
+    if (isDeadFilterOn && !comment.dead) return false;
     final String author = search.inThreadSearchAuthor;
     if (author.isNotEmpty && comment.by != author) return false;
     final String query = search.inThreadSearchQuery.toLowerCase();
-    if (query.isEmpty) return author.isNotEmpty || search.isNewInSearchSelected;
+    if (query.isEmpty) {
+      return author.isNotEmpty ||
+          search.isNewInSearchSelected ||
+          isDeadFilterOn;
+    }
     if (author.isEmpty && comment.by.toLowerCase().contains(query)) return true;
     final String text =
         _translationCubit?.state.translationFor(
@@ -2235,7 +2273,8 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
     final bool active =
         search.inThreadSearchQuery.isNotEmpty ||
         search.inThreadSearchAuthor.isNotEmpty ||
-        search.isNewInSearchSelected;
+        search.isNewInSearchSelected ||
+        _isDeadFilterOn(search);
     _searchOrder = active ? <int, int>{} : null;
     if (active) {
       for (final (int index, Comment comment) in search.comments.indexed) {
@@ -2334,6 +2373,7 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
         inThreadSearchQuery: '',
         inThreadSearchAuthor: '',
         isNewInSearchSelected: false,
+        isDeadInSearchSelected: false,
         inThreadSearchStatus: Status.idle,
       ),
     );

@@ -13,7 +13,7 @@ A [Hacker News](https://news.ycombinator.com/) client built with Flutter.
 [![GitHub](https://img.shields.io/github/stars/livinglist/hacki)](https://github.com/Livinglist/Hacki)
 
 [![Publish (iOS)](https://github.com/Livinglist/Hacki/actions/workflows/publish_ios.yml/badge.svg?branch=master)](https://github.com/Livinglist/Hacki/actions/workflows/publish_ios.yml)
-[![Build Android APK](https://github.com/Livinglist/Hacki/actions/workflows/build_android_apk.yml/badge.svg?branch=master)](https://github.com/Livinglist/Hacki/actions/workflows/build_android_apk.yml)
+[![Publish (Android)](https://github.com/Livinglist/Hacki/actions/workflows/publish_android.yml/badge.svg?branch=master)](https://github.com/Livinglist/Hacki/actions/workflows/publish_android.yml)
 [![Parser Check](https://github.com/Livinglist/Hacki/actions/workflows/parser_check.yml/badge.svg?branch=master)](https://github.com/Livinglist/Hacki/actions/workflows/parser_check.yml)
 
 [<img src="assets/images/app_store_badge.png" height="50">](https://apps.apple.com/us/app/hacki/id1602043763?platform=iphone) [<img src="assets/images/google_play_badge.png" height="50">](https://play.google.com/store/apps/details?id=com.jiaqifeng.hacki&hl=en_US&gl=US) [<img src="assets/images/f_droid_badge.png" height="50">](https://f-droid.org/en/packages/com.jiaqifeng.hacki/)
@@ -23,16 +23,18 @@ A [Hacker News](https://news.ycombinator.com/) client built with Flutter.
 - [x] [Favorites sync](#login-reply-notification-favorites-sync-and-more)
 - [x] [Hacker News Search](#hacker-news-search)
 - [x] [In-thread search](#in-thread-local-and-global-search)
+- [x] On-device comment translation on iOS and Google Play
 - [x] [Ancestor lookup](#ancestor-lookup) so you don't have to scroll back up to regain context
 - [x] [In-thread notification for new comments](#new-comments-notification-and-lookup) since your last visit
 - [x] [In-app notification for new replies](#login-reply-notification-favorites-sync-and-more) to your comments or stories
 - [x] [Offline mode](#settings)
 - [x] Synced settings across devices (iOS only)
-- [x] Home Screen and Lock Screen widgets (iOS only)
+- [x] [Home Screen widgets](#home-screen-widgets) (Android and iOS) and Lock Screen widgets (iOS only)
 - [x] [Favorites import and export](#settings)
 - [x] Open Hacker News link in Hacki via system share dialog
 - [x] [Share story or comment as image](#share-story-or-comment-as-image)
 - [x] [Reply](#reply-to-comment-or-story), vote, filter, block
+- [x] View and vouch for dead comments
 - [x] [Polls](#polls)
 - [x] [True dark mode](#true-dark-mode)
 - [x] [Tablet support](#tablet-support)
@@ -242,3 +244,17 @@ A [Hacker News](https://news.ycombinator.com/) client built with Flutter.
    <img width="400" alt="ipad-03" src="assets/screenshots/selected/hacki_tablet_03.png"> 
    <img width="400" alt="ipad-04" src="assets/screenshots/selected/hacki_tablet_04.png"> 
 </p>
+
+## Android builds
+
+The default Android build matches the [F-Droid build recipe](https://gitlab.com/fdroid/fdroiddata/-/blob/master/metadata/com.jiaqifeng.hacki.yml).
+It omits ML Kit and the comment translation controls. Use `--flavor play` for
+Google Play builds with on-device comment translation. Both builds use
+`com.jiaqifeng.hacki` and support app language selection.
+
+```sh
+submodules/flutter/bin/flutter build apk --release --split-per-abi
+submodules/flutter/bin/flutter run --flavor play
+```
+
+F-Droid builds each ABI separately and signs the resulting unsigned APKs.

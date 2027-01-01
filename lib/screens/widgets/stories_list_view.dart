@@ -38,8 +38,38 @@ class _StoriesListViewState extends State<StoriesListView>
     refreshController.dispose();
   }
 
+  bool _shouldRebuild(StoriesState previous, StoriesState current) {
+    final StoryType type = widget.storyType;
+    final List<Story>? stories = current.storiesByType[type];
+
+    // StoriesState replaces only the changed feed's list, even on a refresh
+    // that returns the same number of stories.
+    if (!identical(previous.storiesByType[type], stories) ||
+        previous.statusByType[type] != current.statusByType[type] ||
+        previous.currentPageByType[type] != current.currentPageByType[type] ||
+        previous.exhaustedTypes.contains(type) !=
+            current.exhaustedTypes.contains(type) ||
+        previous.isOfflineReading != current.isOfflineReading) {
+      return true;
+    }
+
+    // Read status is shared across feeds. A story read elsewhere can also
+    // appear in this list.
+    final Set<int> before = previous.readStoriesIds;
+    final Set<int> after = current.readStoriesIds;
+    if (stories == null ||
+        identical(before, after) ||
+        (before.isEmpty && after.isEmpty)) {
+      return false;
+    }
+    return stories.any(
+      (Story story) => before.contains(story.id) != after.contains(story.id),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    final HideCubit hideCubit = context.watch<HideCubit>();
     final StoryType storyType = widget.storyType;
     final Widget header = widget.header;
     final ValueChanged<Story> onStoryTapped = widget.onStoryTapped;
@@ -47,6 +77,8 @@ class _StoriesListViewState extends State<StoriesListView>
     return BlocBuilder<PreferenceCubit, PreferenceState>(
       buildWhen: (PreferenceState previous, PreferenceState current) =>
           (
+            previous.isHideInsteadOfMarkingGrayEnabled,
+            previous.isMarkReadStoriesEnabled,
             previous.isRichStoryTileEnabled,
             previous.isMetadataEnabled,
             previous.isManualPaginationEnabled,
@@ -54,6 +86,8 @@ class _StoriesListViewState extends State<StoriesListView>
             previous.isPreviewImageLeftAligned,
           ) !=
           (
+            current.isHideInsteadOfMarkingGrayEnabled,
+            current.isMarkReadStoriesEnabled,
             current.isRichStoryTileEnabled,
             current.isMetadataEnabled,
             current.isManualPaginationEnabled,
@@ -67,21 +101,32 @@ class _StoriesListViewState extends State<StoriesListView>
               current.statusByType[storyType],
           listener: (BuildContext context, StoriesState state) {
             if (state.statusByType[storyType] == Status.success) {
+              refreshController.refreshCompleted(resetFooterState: true);
+              if (state.exhaustedTypes.contains(storyType)) {
+                refreshController.loadNoData();
+              } else {
+                refreshController.loadComplete();
+              }
+            } else if (state.statusByType[storyType] == Status.failure) {
               refreshController
-                ..refreshCompleted(resetFooterState: true)
-                ..loadComplete();
+                ..refreshFailed()
+                ..loadFailed();
             }
           },
-          buildWhen: (StoriesState previous, StoriesState current) =>
-              (current.currentPageByType[storyType] == 1 &&
-                  previous.currentPageByType[storyType] == 1) ||
-              (previous.storiesByType[storyType]!.length !=
-                  current.storiesByType[storyType]!.length) ||
-              (previous.readStoriesIds.length !=
-                  current.readStoriesIds.length) ||
-              (previous.statusByType[widget.storyType] !=
-                  current.statusByType[widget.storyType]),
+          buildWhen: _shouldRebuild,
           builder: (BuildContext context, StoriesState state) {
+            if (state.statusByType[storyType] == Status.failure &&
+                (state.storiesByType[storyType]?.isEmpty ?? true)) {
+              return Center(
+                child: TextButton.icon(
+                  icon: const Icon(Icons.refresh),
+                  label: Text('Retry'.i18n),
+                  onPressed: () => context.read<StoriesBloc>().add(
+                    StoriesRefresh(type: storyType),
+                  ),
+                ),
+              );
+            }
             return ItemsListView<Story>(
               shouldShowDivider: preferenceState.isDividerEnabled,
               shouldShowOfflineBanner: true,
@@ -101,7 +146,7 @@ class _StoriesListViewState extends State<StoriesListView>
               isPreviewImageLeftAligned:
                   preferenceState.isPreviewImageLeftAligned,
               refreshController: refreshController,
-              items: state.storiesByType[storyType]!,
+              items: state.storiesByType[storyType] ?? const <Story>[],
               onRefresh: () {
                 HapticFeedbackUtils.light();
 
@@ -118,7 +163,9 @@ class _StoriesListViewState extends State<StoriesListView>
                 context.read<PinCubit>().refresh();
               },
               onLoadMore: () {
-                if (preferenceState.isManualPaginationEnabled) {
+                if (state.exhaustedTypes.contains(storyType)) {
+                  refreshController.loadNoData();
+                } else if (preferenceState.isManualPaginationEnabled) {
                   refreshController
                     ..refreshCompleted(resetFooterState: true)
                     ..loadComplete();
@@ -141,7 +188,9 @@ class _StoriesListViewState extends State<StoriesListView>
               loadStyle: LoadStyle.HideAlways,
               footer:
                   preferenceState.isManualPaginationEnabled &&
-                      state.statusByType[widget.storyType] == Status.success
+                      !state.exhaustedTypes.contains(storyType) &&
+                      (state.statusByType[storyType] == Status.success ||
+                          state.statusByType[storyType] == Status.failure)
                   ? Center(
                       child: Padding(
                         padding: const EdgeInsets.only(
@@ -174,10 +223,7 @@ class _StoriesListViewState extends State<StoriesListView>
                   : const SizedBox.shrink(),
               onMoreTapped: onMoreTapped,
               itemBuilder: (Widget child, Story story) {
-                if (story.hidden) {
-                  return const SizedBox.shrink();
-                } else if (preferenceState.isHideInsteadOfMarkingGrayEnabled &&
-                    context.read<HideCubit>().isHidden(story.id)) {
+                if (story.hidden || hideCubit.isHidden(story.id)) {
                   return const SizedBox.shrink();
                 }
                 return Slidable(
@@ -258,7 +304,8 @@ class _StoriesListViewState extends State<StoriesListView>
                       CustomSlidableAction(
                         onPressed: (_) => mark(story),
                         backgroundColor:
-                            preferenceState.isMarkReadStoriesEnabled
+                            preferenceState.isHideInsteadOfMarkingGrayEnabled ||
+                                preferenceState.isMarkReadStoriesEnabled
                             ? Theme.of(context).colorScheme.primaryContainer
                             : Palette.grey,
                         foregroundColor: Theme.of(

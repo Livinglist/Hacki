@@ -85,6 +85,14 @@ extension ContextMenuBuilder on Widget {
 }
 
 extension WidgetModifier on Widget {
+  // The status bar can occupy either side of an iPhone Duo window.
+  Widget withHorizontalSafeArea() => Builder(
+    builder: (BuildContext context) => ColoredBox(
+      color: Theme.of(context).scaffoldBackgroundColor,
+      child: SafeArea(top: false, bottom: false, child: this),
+    ),
+  );
+
   Widget padded([
     EdgeInsetsGeometry value = const EdgeInsets.all(Dimens.pt12),
   ]) {

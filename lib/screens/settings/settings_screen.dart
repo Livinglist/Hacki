@@ -72,6 +72,7 @@ class _SettingsViewState extends State<SettingsView>
       builder: (BuildContext context, PreferenceState preferenceState) {
         final AuthState authState = context.watch<AuthBloc>().state;
         final bool isLoggedIn = authState.isLoggedIn;
+        final User user = authState.user;
         // DropdownMenu caches its selected text. Refresh that state when the
         // resolved locale changes, while retaining each saved selection.
         final Locale locale = Localizations.localeOf(context);
@@ -100,7 +101,11 @@ class _SettingsViewState extends State<SettingsView>
                   ),
                   title: Text(isLoggedIn ? 'Log Out'.i18n : 'Log In'.i18n),
                   subtitle: isLoggedIn
-                      ? Text(context.read<AuthBloc>().state.username)
+                      ? Text(
+                          user.created > 0
+                              ? '${user.id}, ${user.description}'
+                              : user.id,
+                        )
                       : null,
                   onTap: () {
                     if (isLoggedIn) {
@@ -265,6 +270,7 @@ class _SettingsViewState extends State<SettingsView>
               ),
               const SizedBox(height: Dimens.pt12),
               const TabBarSettings(),
+              const SizedBox(height: Dimens.pt8),
               const TextScaleFactorSettings(),
               const Divider(),
               AnimatedSize(
@@ -348,7 +354,8 @@ class _SettingsViewState extends State<SettingsView>
                       ),
                     ),
                   )
-                else
+                else if (preference is! SplitViewPreference ||
+                    context.supportsSplitView)
                   InkWell(
                     onTap:
                         preference.dependencies.satisfy(
@@ -455,7 +462,8 @@ class _SettingsViewState extends State<SettingsView>
                 onTap: showThemeSettingDialog,
               ),
               const LanguageSettings(),
-              const TranslationSettings(),
+              if (NativeTranslationService.isIncluded)
+                const TranslationSettings(),
               const Divider(),
               ListTile(
                 title: Text('Filter Domains'.i18n),
@@ -491,6 +499,15 @@ class _SettingsViewState extends State<SettingsView>
                   title: Text('Logs'.i18n),
                   onTap: () {
                     context.go(Paths.logs.landing);
+                  },
+                ),
+                ListTile(
+                  title: Text('Reset Changelog Dialog'.i18n),
+                  onTap: () async {
+                    HapticFeedbackUtils.light();
+                    await locator
+                        .get<PreferenceRepository>()
+                        .resetChangelogDialog();
                   },
                 ),
                 ListTile(
@@ -538,10 +555,13 @@ class _SettingsViewState extends State<SettingsView>
                 },
               ),
               ListTile(
-                title: Text('About'.i18n),
-                subtitle: Text(Constants.magicWord),
+                title: Text('Changelog'.i18n),
+                onTap: () => context.push(Paths.changelog.landing),
+              ),
+              AboutHackiListTile(
+                subtitle: Constants.magicWord,
                 onTap: showAboutHackiDialog,
-                onLongPress: () {
+                onToggleDevMode: () {
                   context.go(HomeScreen.routeName);
                   final DevMode updatedDevMode = DevMode(
                     val: !preferenceState.isDevModeEnabled,

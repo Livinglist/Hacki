@@ -1,12 +1,18 @@
+import 'dart:async';
+
 import 'package:bloc_test/bloc_test.dart';
+import 'package:flutter/services.dart' show appFlavor;
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 import 'package:hacki/blocs/blocs.dart';
 import 'package:hacki/config/locator.dart';
+import 'package:hacki/config/paths.dart';
 import 'package:hacki/cubits/cubits.dart';
 import 'package:hacki/l10n/l10n.dart';
 import 'package:hacki/models/models.dart';
 import 'package:hacki/repositories/preference_repository.dart';
+import 'package:hacki/screens/changelog/changelog_screen.dart';
 import 'package:hacki/screens/settings/settings_screen.dart';
 import 'package:hacki/screens/settings/widgets/language_settings.dart';
 import 'package:hacki/screens/settings/widgets/widgets.dart';
@@ -15,6 +21,7 @@ import 'package:hacki/utils/haptic_feedback_utils.dart';
 import 'package:logger/logger.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../mocks/mocks.dart';
@@ -65,7 +72,9 @@ void main() {
     proxy = _MockNetworkProxyCubit();
     when(() => auth.state).thenReturn(const AuthState.init());
     when(() => stories.state).thenReturn(const StoriesState.init());
-    when(() => tabs.state).thenReturn(const TabState(tabs: StoryType.values));
+    when(
+      () => tabs.state,
+    ).thenReturn(TabState.fromPreferences(preferences.state));
     when(() => proxy.state).thenReturn(
       const NetworkProxyState(
         proxy: NetworkProxy.none(),
@@ -85,12 +94,26 @@ void main() {
     await locator.reset();
   });
 
-  Future<void> pumpSettings(WidgetTester tester) async {
+  Future<GoRouter> pumpSettings(WidgetTester tester) async {
     tester.view
       ..physicalSize = const Size(800, 1200)
       ..devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
+    final GoRouter router = GoRouter(
+      initialLocation: Paths.item.settings,
+      routes: <RouteBase>[
+        GoRoute(
+          path: Paths.item.settings,
+          builder: (_, _) => const SettingsScreen(),
+        ),
+        GoRoute(
+          path: Paths.changelog.landing,
+          builder: (_, _) => const ChangelogScreen(),
+        ),
+      ],
+    );
+    addTearDown(router.dispose);
     await tester.pumpWidget(
       MultiBlocProvider(
         providers: <BlocProvider<dynamic>>[
@@ -103,7 +126,8 @@ void main() {
         child: BlocBuilder<PreferenceCubit, PreferenceState>(
           builder: (BuildContext context, PreferenceState state) {
             L10n.languageCode = state.languageCode;
-            return MaterialApp(
+            return MaterialApp.router(
+              routerConfig: router,
               locale: L10n.localeForLanguageCode(state.languageCode),
               supportedLocales: L10n.supportedLocales,
               localeListResolutionCallback: L10n.localeListResolutionCallback,
@@ -116,13 +140,13 @@ void main() {
               ),
               builder: (BuildContext context, Widget? child) =>
                   LocaleListener(child: child!),
-              home: const SettingsScreen(),
             );
           },
         ),
       ),
     );
     await tester.pumpAndSettle();
+    return router;
   }
 
   Future<void> selectLanguage(WidgetTester tester, String label) async {
@@ -172,6 +196,74 @@ void main() {
     expect(preferences.state.storyMarkingMode, StoryMarkingMode.tap);
   }
 
+  testWidgets('Split View follows the window while settings stay open', (
+    WidgetTester tester,
+  ) async {
+    await pumpSettings(tester);
+    final Finder toggle = find.byKey(
+      ValueKey<String>(const SplitViewPreference().key),
+    );
+    expect(toggle, findsOneWidget);
+    tester.view.physicalSize = const Size(466, 678);
+    await tester.pumpAndSettle();
+    expect(toggle, findsNothing);
+    tester.view.physicalSize = const Size(951, 669);
+    await tester.pumpAndSettle();
+    expect(toggle, findsOneWidget);
+  });
+
+  testWidgets(
+    'account details appear when the profile loads and follow the app language',
+    (WidgetTester tester) async {
+      final StreamController<AuthState> states = StreamController<AuthState>();
+      addTearDown(states.close);
+      const AuthState pending = AuthState(
+        user: User.emptyWithId('alice'),
+        isLoggedIn: true,
+        isProfilePending: true,
+        status: Status.success,
+        agreedToEULA: false,
+      );
+      whenListen(auth, states.stream, initialState: pending);
+      await pumpSettings(tester);
+      expect(find.text('alice'), findsOneWidget);
+
+      final User user = User(
+        id: 'alice',
+        karma: 42,
+        created: DateTime(2020, 1, 2).millisecondsSinceEpoch ~/ 1000,
+        about: '',
+        delay: 0,
+      );
+      states.add(pending.copyWith(user: user, isProfilePending: false));
+      await tester.pumpAndSettle();
+      expect(
+        find.text('alice, 42 karma, created on Jan 2, 2020'),
+        findsOneWidget,
+      );
+
+      await selectLanguage(tester, 'Español');
+      expect(find.text('alice, ${user.description}'), findsOneWidget);
+      expect(find.textContaining('42 de karma'), findsOneWidget);
+    },
+  );
+
+  testWidgets('story downloads require at least one active story list', (
+    WidgetTester tester,
+  ) async {
+    preferences.update(
+      TabOrderPreference.fromTabs(const <StoryType>[StoryType.highlights]),
+    );
+    await pumpSettings(tester);
+    expect(find.text('Download Stories'), findsNothing);
+
+    preferences.update(
+      TabOrderPreference.fromTabs(const <StoryType>[StoryType.pool]),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Download Stories'), findsOneWidget);
+  });
+
   testWidgets('Language is directly below Theme', (WidgetTester tester) async {
     await pumpSettings(tester);
     await tester.ensureVisible(find.byType(LanguageSettings));
@@ -211,7 +303,7 @@ void main() {
         of: find.byType(TranslationLanguageSettings),
         matching: find.text('Translation Language'.i18n),
       ),
-      findsOneWidget,
+      appFlavor == 'play' ? findsOneWidget : findsNothing,
     );
 
     await selectLanguage(tester, '日本語');
@@ -233,7 +325,7 @@ void main() {
       findsNothing,
     );
     expect(tester.takeException(), isNull);
-  });
+  }, tags: 'android-flavor');
 
   testWidgets('System default omits the hint for a non-English device', (
     WidgetTester tester,
@@ -262,11 +354,20 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('Translation section groups controls directly below Language', (
+  testWidgets('only builds with translation show controls below Language', (
     WidgetTester tester,
   ) async {
+    // A backup can restore a target language even in the F-Droid build.
+    preferences.update(const TranslationLanguagePreference(val: 'fr'));
     await pumpSettings(tester);
     final Finder translation = find.byType(TranslationSettings);
+    if (appFlavor != 'play') {
+      expect(find.byType(LanguageSettings), findsOneWidget);
+      expect(translation, findsNothing);
+      expect(find.byType(TranslationLanguageSettings), findsNothing);
+      expect(find.text('Show Translations Automatically'), findsNothing);
+      return;
+    }
     await tester.ensureVisible(translation);
     await tester.pumpAndSettle();
     expect(
@@ -292,7 +393,15 @@ void main() {
       lessThanOrEqualTo(tester.getTopLeft(automatic).dy),
     );
     expect(tester.takeException(), isNull);
-  });
+  }, tags: 'android-flavor');
+
+  testWidgets('iOS keeps comment translation in the Runner scheme', (
+    WidgetTester tester,
+  ) async {
+    await pumpSettings(tester);
+    expect(find.byType(TranslationSettings), findsOneWidget);
+    expect(find.byType(TranslationLanguageSettings), findsOneWidget);
+  }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
 
   testWidgets('Filter Domains is directly above Filter Keywords', (
     WidgetTester tester,
@@ -306,6 +415,79 @@ void main() {
       tester.getBottomLeft(domains).dy,
       closeTo(tester.getTopLeft(keywords).dy, 0.01),
     );
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('only developers can reset the changelog dialog for one launch', (
+    WidgetTester tester,
+  ) async {
+    PackageInfo.setMockInitialValues(
+      appName: 'Hacki',
+      packageName: 'com.jiaqifeng.hacki',
+      version: '6.0.0',
+      buildNumber: '600',
+      buildSignature: '',
+    );
+    final PreferenceRepository repository = PreferenceRepository();
+    locator.registerSingleton<PreferenceRepository>(repository);
+    repository.markTourAsCompleted();
+    expect(await repository.recordAppLaunch(), '6.0.0');
+    expect(await repository.recordAppLaunch(), isNull);
+
+    await pumpSettings(tester);
+    final Finder reset = find.widgetWithText(
+      ListTile,
+      'Reset Changelog Dialog',
+    );
+    expect(reset, findsNothing);
+
+    preferences.update(const DevMode(val: true));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(reset);
+    await tester.pumpAndSettle();
+    final Finder discovery = find.widgetWithText(
+      ListTile,
+      'Reset Feature Discovery',
+    );
+    expect(
+      tester.getBottomLeft(reset).dy,
+      closeTo(tester.getTopLeft(discovery).dy, 0.01),
+    );
+
+    await tester.tap(reset);
+    await tester.pumpAndSettle();
+    expect(await repository.hasSeenTour, isTrue);
+    expect(await repository.recordAppLaunch(), '6.0.0');
+    expect(await repository.recordAppLaunch(), isNull);
+  });
+
+  testWidgets('Changelog opens from the tile directly above About', (
+    WidgetTester tester,
+  ) async {
+    final GoRouter router = await pumpSettings(tester);
+    final State<StatefulWidget> originalSettings = tester.state(
+      find.byType(SettingsView),
+    );
+    final Finder changelog = find.widgetWithText(ListTile, 'Changelog');
+    final Finder about = find.byType(AboutHackiListTile);
+    await tester.ensureVisible(changelog);
+    await tester.pumpAndSettle();
+    expect(
+      tester.getBottomLeft(changelog).dy,
+      closeTo(tester.getTopLeft(about).dy, 0.01),
+    );
+
+    await tester.tap(changelog);
+    await tester.pumpAndSettle();
+    expect(router.state.uri.path, '/changelog');
+    expect(find.byType(ChangelogScreen), findsOneWidget);
+    expect(find.widgetWithText(AppBar, 'Changelog'), findsOneWidget);
+
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    expect(router.state.uri.path, Paths.item.settings);
+    expect(tester.state(find.byType(SettingsView)), same(originalSettings));
+    expect(changelog.hitTestable(), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 

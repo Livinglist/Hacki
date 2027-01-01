@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:equatable/equatable.dart';
 import 'package:hacki/cubits/preference/preference_cubit.dart';
+import 'package:hacki/models/status.dart';
 import 'package:hydrated_bloc/hydrated_bloc.dart';
 
 part 'hide_state.dart';
@@ -19,21 +20,13 @@ class HideCubit extends HydratedCubit<HideState> {
   static const int _maxCount = 500;
 
   void init() {
+    // The default is off until the saved preference has loaded.
     _preferenceStateSubscription = _preferenceCubit.stream
-        .distinct(
-          (PreferenceState previous, PreferenceState current) =>
-              previous.isHideInsteadOfMarkingGrayEnabled ==
-              current.isHideInsteadOfMarkingGrayEnabled,
-        )
-        .map(
-          (PreferenceState prefState) =>
-              prefState.isHideInsteadOfMarkingGrayEnabled,
-        )
-        .listen((bool isHideInsteadOfMarkingGrayEnabled) {
-          if (!isHideInsteadOfMarkingGrayEnabled) {
-            clear();
-            emit(HideState.init());
-          }
+        .where((PreferenceState state) => state.status.isSuccessful)
+        .map((PreferenceState state) => state.isHideInsteadOfMarkingGrayEnabled)
+        .distinct()
+        .listen((bool enabled) {
+          if (!enabled) removeAllHiddenStoryIds();
         });
   }
 

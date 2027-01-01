@@ -1,5 +1,6 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:hacki/config/constants.dart';
 import 'package:hacki/cubits/cubits.dart';
 import 'package:hacki/extensions/extensions.dart';
 import 'package:hacki/models/models.dart';
@@ -76,136 +77,73 @@ class ItemText extends StatelessWidget {
       }
     }
 
-    if (translated != null || searchQuery.isNotEmpty) {
-      return _LinkRecognizerOwner(
-        builder:
-            (
-              BuildContext context,
-              ValueChanged<TapGestureRecognizer> onRecognizerCreated,
-            ) {
-              final List<LinkifyElement> elements =
-                  translated == null && item is Buildable
-                  ? (item as Buildable).elements
-                  : LinkifierUtils.linkify(translated ?? item.text);
-              final TextSpan span = buildTextSpan(
-                searchQuery.isEmpty
-                    ? elements
-                    : HighlightLinkifier(
-                        highlightedText: searchQuery,
-                      ).parse(elements, LinkifierUtils.linkifyOptions),
-                primaryColor: Theme.of(context).colorScheme.primaryContainer,
-                style: style,
-                linkStyle: linkStyle,
-                onOpen: (LinkableElement link) =>
-                    LinkUtils.launch(link.url, context),
-                useTextSpansForLinks: true,
-                onLinkRecognizerCreated: onRecognizerCreated,
-              );
-              if (!selectable) {
-                return Text.rich(
-                  span,
-                  textScaler: textScaler,
-                  semanticsLabel: span.toPlainText(),
-                );
-              }
-              return SelectableText.rich(
-                span,
-                scrollPhysics: const NeverScrollableScrollPhysics(),
-                selectionColor: Theme.of(
-                  context,
-                ).colorScheme.primaryContainer.withAlpha(180),
-                onTap: onTap,
-                textScaler: textScaler,
-                onSelectionChanged: onSelectionChanged,
-                contextMenuBuilder:
-                    (
-                      BuildContext context,
-                      EditableTextState editableTextState,
-                    ) => contextMenuBuilder(
-                      context,
-                      editableTextState,
-                      item: item,
-                      displayedText: span.toPlainText(),
-                      languageCode: languageCode,
-                    ),
-                semanticsLabel: span.toPlainText(),
-              );
-            },
-      );
-    }
-
-    if (selectable && item is Buildable) {
-      return SelectableText.rich(
-        buildTextSpan(
-          (item as Buildable).elements,
-          primaryColor: Theme.of(context).colorScheme.primaryContainer,
-          style: style,
-          linkStyle: linkStyle,
-          onOpen: (LinkableElement link) => LinkUtils.launch(link.url, context),
-        ),
-        scrollPhysics: const NeverScrollableScrollPhysics(),
-        selectionColor: Theme.of(
-          context,
-        ).colorScheme.primaryContainer.withAlpha(180),
-        onTap: onTap,
-        textScaler: textScaler,
-        onSelectionChanged: onSelectionChanged,
-        contextMenuBuilder:
-            (BuildContext context, EditableTextState editableTextState) =>
-                contextMenuBuilder(context, editableTextState, item: item),
-        semanticsLabel: item.text,
-      );
-    } else {
-      if (item is Buildable) {
-        return InkWell(
-          child: Text.rich(
-            buildTextSpan(
-              (item as Buildable).elements,
+    return _LinkRecognizerOwner(
+      builder:
+          (
+            BuildContext context,
+            ValueChanged<TapGestureRecognizer> onRecognizerCreated,
+            LinkCallback onOpen,
+          ) {
+            final List<LinkifyElement> elements =
+                translated == null && item is Buildable
+                ? (item as Buildable).elements
+                : LinkifierUtils.linkify(translated ?? item.text);
+            final TextSpan span = buildTextSpan(
+              searchQuery.isEmpty
+                  ? elements
+                  : HighlightLinkifier(
+                      highlightedText: searchQuery,
+                    ).parse(elements, LinkifierUtils.linkifyOptions),
               primaryColor: Theme.of(context).colorScheme.primaryContainer,
               style: style,
               linkStyle: linkStyle,
-              onOpen: (LinkableElement link) =>
-                  LinkUtils.launch(link.url, context),
-            ),
-            textScaler: textScaler,
-            semanticsLabel: item.text,
-          ),
-        );
-      } else if (selectable) {
-        return InkWell(
-          child: SelectableLinkify(
-            text: item.text,
-            textScaler: textScaler,
-            style: style,
-            linkStyle: linkStyle,
-            onOpen: (LinkableElement link) =>
-                LinkUtils.launch(link.url, context),
-            contextMenuBuilder:
-                (BuildContext context, EditableTextState editableTextState) =>
-                    contextMenuBuilder(context, editableTextState, item: item),
-          ),
-        );
-      } else {
-        return InkWell(
-          child: Linkify(
-            text: item.text,
-            textScaler: textScaler,
-            style: style,
-            linkStyle: linkStyle,
-            onOpen: (LinkableElement link) =>
-                LinkUtils.launch(link.url, context),
-          ),
-        );
-      }
-    }
+              onOpen: onOpen,
+              // Let long URLs wrap on the same line as a quote or footnote.
+              useTextSpansForLinks: true,
+              onLinkRecognizerCreated: onRecognizerCreated,
+            );
+            final String displayedText = span.toPlainText();
+            if (!selectable) {
+              return Text.rich(
+                span,
+                textScaler: textScaler,
+                semanticsLabel: displayedText,
+              );
+            }
+            return SelectableText.rich(
+              span,
+              scrollPhysics: const NeverScrollableScrollPhysics(),
+              selectionColor: Theme.of(
+                context,
+              ).colorScheme.primaryContainer.withAlpha(180),
+              onTap: onTap,
+              textScaler: textScaler,
+              onSelectionChanged: onSelectionChanged,
+              contextMenuBuilder:
+                  (BuildContext context, EditableTextState editableTextState) =>
+                      contextMenuBuilder(
+                        context,
+                        editableTextState,
+                        item: item,
+                        displayedText: displayedText,
+                        languageCode: languageCode,
+                      ),
+              semanticsLabel: displayedText,
+            );
+          },
+    );
   }
 }
 
-/// Owns link recognizers for the lifetime of translated or highlighted text.
+/// Keeps tap throttles across rebuilds that replace the link recognizers.
 class _LinkRecognizerOwner extends StatefulWidget {
   const _LinkRecognizerOwner({required this.builder});
 
-  final Widget Function(BuildContext, ValueChanged<TapGestureRecognizer>)
+  final Widget Function(
+    BuildContext,
+    ValueChanged<TapGestureRecognizer>,
+    LinkCallback,
+  )
   builder;
 
   @override
@@ -214,6 +152,30 @@ class _LinkRecognizerOwner extends StatefulWidget {
 
 class _LinkRecognizerOwnerState extends State<_LinkRecognizerOwner> {
   final List<TapGestureRecognizer> _recognizers = <TapGestureRecognizer>[];
+  final Map<int, Throttle> _throttles = <int, Throttle>{};
+  late final Set<int> _opening = <int>{};
+
+  void _openLink(LinkableElement link) {
+    final int? id = link.url.hackerNewsItemId;
+    if (id == null) {
+      LinkUtils.launch(link.url, context, shouldUseHackiForHnLink: false);
+      return;
+    }
+
+    // A slow fetch can outlast the throttle window.
+    if (_opening.contains(id)) return;
+    _throttles
+        .putIfAbsent(id, () => Throttle(delay: AppDurations.twoSeconds))
+        .run(() async {
+          HapticFeedbackUtils.light();
+          _opening.add(id);
+          try {
+            await LinkUtils.openItem(id, context);
+          } finally {
+            _opening.remove(id);
+          }
+        });
+  }
 
   void _disposeRecognizers() {
     for (final TapGestureRecognizer recognizer in _recognizers) {
@@ -225,11 +187,14 @@ class _LinkRecognizerOwnerState extends State<_LinkRecognizerOwner> {
   @override
   Widget build(BuildContext context) {
     _disposeRecognizers();
-    return widget.builder(context, _recognizers.add);
+    return widget.builder(context, _recognizers.add, _openLink);
   }
 
   @override
   void dispose() {
+    for (final Throttle throttle in _throttles.values) {
+      throttle.dispose();
+    }
     _disposeRecognizers();
     super.dispose();
   }

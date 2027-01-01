@@ -6,26 +6,12 @@ abstract class StoriesEvent extends Equatable {
 }
 
 class LoadStories extends StoriesEvent {
-  LoadStories({
-    required this.type,
-    this.isRefreshing = false,
-    this.shouldUseApi = false,
-  });
+  LoadStories({required this.type});
 
   final StoryType type;
-  final bool isRefreshing;
-  final bool shouldUseApi;
-
-  LoadStories copyWith({required bool shouldUseApi}) {
-    return LoadStories(
-      type: type,
-      isRefreshing: isRefreshing,
-      shouldUseApi: shouldUseApi,
-    );
-  }
 
   @override
-  List<Object?> get props => <Object?>[type, isRefreshing, shouldUseApi];
+  List<Object?> get props => <Object?>[type];
 }
 
 class StoriesInitialize extends StoriesEvent {
@@ -52,10 +38,6 @@ class StoriesLoadMore extends StoriesEvent {
   final StoryType type;
 
   final bool shouldUseApi;
-
-  StoriesLoadMore copyWith({required bool shouldUseApi}) {
-    return StoriesLoadMore(type: type, shouldUseApi: shouldUseApi);
-  }
 
   @override
   List<Object?> get props => <Object?>[type, shouldUseApi];
@@ -122,8 +104,16 @@ class StoryLoaded extends StoriesEvent {
   List<Object?> get props => <Object?>[story, type];
 }
 
+enum StoryPageResult { success, exhausted, failure, retryWithApi }
+
 class StoryLoadingCompleted extends StoryLoaded {
-  StoryLoadingCompleted({required super.type}) : super(story: Story.empty());
+  StoryLoadingCompleted({required super.type, required this.result})
+    : super(story: Story.empty());
+
+  final StoryPageResult result;
+
+  @override
+  List<Object?> get props => <Object?>[type, result];
 }
 
 class StoryRead extends StoriesEvent {

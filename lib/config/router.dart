@@ -152,6 +152,27 @@ final GoRouter router = GoRouter(
           pageBuilder: (_, __) => const MaterialPage<void>(child: LogsScreen()),
         ),
         GoRoute(
+          path: ChangelogScreen.routeName,
+          pageBuilder: (_, _) =>
+              const MaterialPage<void>(child: ChangelogScreen()),
+        ),
+        GoRoute(
+          path: HnLoginScreen.routeName,
+          pageBuilder: (_, GoRouterState state) {
+            final Object? args = state.extra;
+            if (args is! HnLoginScreenArgs) {
+              throw GoError(
+                'Open the Hacker News login from the login dialog.',
+              );
+            }
+            return MaterialPage<String>(
+              key: state.pageKey,
+              fullscreenDialog: true,
+              child: HnLoginScreen(args),
+            );
+          },
+        ),
+        GoRoute(
           path: WebViewScreen.routeName,
           pageBuilder: (_, GoRouterState state) {
             final String? link = state.extra as String?;

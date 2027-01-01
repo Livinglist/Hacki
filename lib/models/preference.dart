@@ -3,12 +3,9 @@ import 'dart:io';
 import 'package:collection/collection.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_material_color_picker/flutter_material_color_picker.dart';
-import 'package:hacki/config/router.dart';
 import 'package:hacki/l10n/l10n.dart';
 import 'package:hacki/models/models.dart';
 import 'package:hacki/styles/palette.dart';
-import 'package:material_ui/material_ui.dart';
-import 'package:responsive_builder/responsive_builder.dart';
 
 extension PreferenceDependenciesExtension on Set<Preference<dynamic>> {
   bool satisfy(Iterable<Preference<dynamic>> preferences) {
@@ -43,7 +40,7 @@ abstract final class Preference<T> extends Equatable with SettingsDisplayable {
         CommentsOrderPreference(),
         FontPreference(),
         FontSizePreference(),
-        TabOrderPreference(),
+        const TabOrderPreference(),
         StoryMarkingModePreference(),
         AppColorPreference(),
         DateFormatPreference(),
@@ -84,6 +81,7 @@ abstract final class Preference<T> extends Equatable with SettingsDisplayable {
         const DividerPlaceholder(label: 'Thread'),
         const CompactCollapsedTile(),
         const HighlightNewComments(),
+        const ShowDeadPreference(),
         const PersistCollapseStateAcrossSessions(),
         const PreserveCollapseStateAfterScreenExit(),
         const ReaderModePreference(),
@@ -335,31 +333,7 @@ final class SplitViewPreference extends BooleanPreference {
   String get title => 'Split View'.i18n;
 
   @override
-  String get subtitle =>
-      'enable split view on large screen. Relaunch the app '
-              'to see effect.'
-          .i18n;
-
-  static bool? _cachedDisplayableResult;
-
-  @override
-  bool get isDisplayable {
-    if (_cachedDisplayableResult == null) {
-      final BuildContext? context = navigatorKey.currentContext;
-      if (context != null) {
-        final Size size = MediaQuery.of(context).size;
-        final DeviceScreenType deviceType = getDeviceType(size);
-        if (deviceType == DeviceScreenType.mobile) {
-          _cachedDisplayableResult = false;
-          return false;
-        }
-      }
-      _cachedDisplayableResult = true;
-      return true;
-    }
-
-    return _cachedDisplayableResult!;
-  }
+  String get subtitle => 'enable split view on large screens.'.i18n;
 }
 
 final class EyeCandyPreference extends BooleanPreference {
@@ -891,6 +865,33 @@ final class HighlightNewComments extends BooleanPreference {
   String get subtitle => 'highlight new comments since your last visit.'.i18n;
 }
 
+/// Whether or not to show dead comments, like showdead on Hacker News.
+///
+/// Hacker News only publishes the text of dead comments on its website, to
+/// logged in users who turned on showdead in their profile there.
+final class ShowDeadPreference extends BooleanPreference {
+  const ShowDeadPreference({bool? val}) : super(val: val ?? _defaultValue);
+
+  static const bool _defaultValue = false;
+
+  @override
+  ShowDeadPreference copyWith({required bool? val}) {
+    return ShowDeadPreference(val: val);
+  }
+
+  @override
+  String get key => 'showDead';
+
+  @override
+  String get title => 'Show Dead Comments'.i18n;
+
+  @override
+  String get subtitle =>
+      'show dead comments when logged in with showdead turned on in '
+              'your HN profile.'
+          .i18n;
+}
+
 /// Whether or not to use Custom Tabs for launching URLs.
 /// If false, default browser will be used.
 ///
@@ -1086,20 +1087,86 @@ final class FontSizePreference extends IntPreference {
   String get title => 'Default font size'.i18n;
 }
 
-final class TabOrderPreference extends IntPreference {
-  TabOrderPreference({int? val}) : super(val: val ?? _tabOrderDefaultValue);
+/// The current and available tab orders stored as [StoryType] names.
+///
+/// Each section uses comma-separated names. A `|` separates the sections
+/// so a move takes one write. Older values omit the second section.
+/// Names keep selections stable across locale changes and enum insertions.
+/// Renaming an enum value requires migrating its saved name.
+final class TabOrderPreference extends StringPreference {
+  const TabOrderPreference({String? val}) : super(val: val ?? '');
 
-  static final int _tabOrderDefaultValue = StoryType.convertToSettingsValue(
-    StoryType.values,
-  );
+  factory TabOrderPreference.fromTabs(
+    Iterable<StoryType> tabs, {
+    Iterable<StoryType>? availableTabs,
+  }) {
+    String names(Iterable<StoryType> section) =>
+        section.map((StoryType tab) => tab.name).join(',');
+
+    return TabOrderPreference(
+      val: <String>[
+        names(tabs),
+        if (availableTabs != null) names(availableTabs),
+      ].join('|'),
+    );
+  }
+
+  /// Decodes an older tab order using the indices in [StoryType.defaultTabs].
+  ///
+  /// A leading zero disappeared when the order was stored as an integer.
+  /// For example, `4321` represents `04321`, with Top still in the first slot.
+  factory TabOrderPreference.fromLegacy(int order) {
+    const List<StoryType> defaults = StoryType.defaultTabs;
+    final String digits = order.toString().padLeft(defaults.length, '0');
+    final List<StoryType> tabs = <StoryType>[];
+    for (final String digit in digits.split('')) {
+      final int? index = int.tryParse(digit);
+      if (index == null || index >= defaults.length) {
+        return const TabOrderPreference();
+      }
+      tabs.add(defaults[index]);
+    }
+    return TabOrderPreference.fromTabs(tabs);
+  }
+
+  static const String legacyKey = 'tabOrder';
+  static final Map<String, StoryType> _tabsByName = StoryType.values
+      .asNameMap();
+
+  /// The one to five home tabs in the user's chosen order.
+  ///
+  /// A shorter list is intentional. Only an empty or malformed preference
+  /// needs default tabs to replace missing, duplicate or retired names.
+  List<StoryType> get tabs {
+    if (val.isEmpty) return StoryType.defaultTabs;
+    final List<String> names = val.split('|').first.split(',');
+    final Set<StoryType> selected = <StoryType>{
+      for (final String name in names) ?_tabsByName[name],
+    };
+    if (selected.length != names.length) {
+      selected.addAll(StoryType.defaultTabs);
+    }
+    return selected.take(StoryType.defaultTabs.length).toList(growable: false);
+  }
+
+  /// The remaining tabs in saved order, followed by any newly added feeds.
+  List<StoryType> get availableTabs {
+    final List<String> sections = val.split('|');
+    final Set<StoryType> available = <StoryType>{
+      if (sections.length > 1)
+        for (final String name in sections[1].split(',')) ?_tabsByName[name],
+      ...StoryType.values,
+    }..removeAll(tabs);
+    return available.toList(growable: false);
+  }
 
   @override
-  TabOrderPreference copyWith({required int? val}) {
+  TabOrderPreference copyWith({required String? val}) {
     return TabOrderPreference(val: val);
   }
 
   @override
-  String get key => 'tabOrder';
+  String get key => 'tabNames';
 
   @override
   String get title => 'Tab order'.i18n;
@@ -1183,7 +1250,7 @@ final class HackerNewsDataSourcePreference extends IntPreference {
     : super(val: val ?? _hackerNewsDataSourceDefaultValue);
 
   static final int _hackerNewsDataSourceDefaultValue =
-      HackerNewsDataSource.api.index;
+      HackerNewsDataSource.web.index;
 
   @override
   HackerNewsDataSourcePreference copyWith({required int? val}) {

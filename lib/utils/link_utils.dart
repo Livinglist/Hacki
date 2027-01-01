@@ -21,6 +21,15 @@ abstract final class LinkUtils {
     launchUrl(uri, mode: LaunchMode.externalApplication);
   }
 
+  static Future<void> openItem(int id, BuildContext context) async {
+    final Item? item = await locator.get<HackerNewsRepository>().fetchItem(
+      id: id,
+    );
+    if (item != null && context.mounted) {
+      await router.push(Paths.item.landing, extra: ItemScreenArgs(item: item));
+    }
+  }
+
   static void launch(
     String link,
     BuildContext context, {
@@ -40,16 +49,10 @@ abstract final class LinkUtils {
       return;
     }
 
-    if (shouldUseHackiForHnLink && link.isStoryLink) {
-      final int? id = link.itemId;
+    if (shouldUseHackiForHnLink) {
+      final int? id = link.hackerNewsItemId;
       if (id != null) {
-        locator.get<HackerNewsRepository>().fetchItem(id: id).then((
-          Item? item,
-        ) {
-          if (item != null) {
-            router.push(Paths.item.landing, extra: ItemScreenArgs(item: item));
-          }
-        });
+        openItem(id, context);
         return;
       }
     }

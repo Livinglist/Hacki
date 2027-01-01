@@ -19,9 +19,12 @@ import 'package:hacki/config/router.dart';
 import 'package:hacki/cubits/cubits.dart';
 import 'package:hacki/l10n/l10n.dart';
 import 'package:hacki/models/preference.dart';
+import 'package:hacki/models/status.dart';
 import 'package:hacki/repositories/preference_repository.dart';
 import 'package:hacki/screens/widgets/widgets.dart';
+import 'package:hacki/services/dialog_proxy.dart';
 import 'package:hacki/services/fetcher.dart';
+import 'package:hacki/services/story_widget_service.dart';
 import 'package:hacki/styles/styles.dart';
 import 'package:hacki/utils/utils.dart';
 import 'package:hive/hive.dart';
@@ -70,12 +73,18 @@ Future<void> main({bool testing = false}) async {
   await setUpLocator();
 
   // Migrate before any app widget can persist fresh-install defaults.
-  final String initialLanguageCode = await locator
-      .get<PreferenceRepository>()
+  final PreferenceRepository preferences = locator.get<PreferenceRepository>();
+  final String initialLanguageCode = await preferences
       .initializeLanguagePreference(
         preferenceKey: const LanguagePreference().key,
       );
   L10n.languageCode = initialLanguageCode;
+
+  // HomeTabs keeps the selected feed when tabs move. If it starts on Top
+  // and the saved order arrives later, it follows Top to its new position.
+  // Load the order before runApp so index zero opens the user's first feed.
+  final TabOrderPreference initialTabOrder = await preferences
+      .initializeTabOrderPreference();
 
   EquatableConfig.stringify = true;
 
@@ -143,12 +152,21 @@ Future<void> main({bool testing = false}) async {
     HackiApp(
       savedThemeMode: savedThemeMode,
       initialLanguageCode: initialLanguageCode,
+      initialTabOrder: initialTabOrder,
     ),
   );
+
+  WidgetsBinding.instance.addPostFrameCallback((_) {
+    final BuildContext? context = navigatorKey.currentContext;
+    if (context == null) return;
+
+    unawaited(DialogProxy.showLaunchDialogs(context, preferences: preferences));
+  });
 }
 
 class HackiApp extends StatelessWidget {
   const HackiApp({
+    required this.initialTabOrder,
     super.key,
     this.savedThemeMode,
     this.initialLanguageCode = '',
@@ -156,6 +174,11 @@ class HackiApp extends StatelessWidget {
 
   final AdaptiveThemeMode? savedThemeMode;
   final String initialLanguageCode;
+
+  /// The saved order of both the home tabs and the available feeds.
+  ///
+  /// [TabCubit] reads both lists from [PreferenceCubit] during construction.
+  final TabOrderPreference initialTabOrder;
 
   @override
   Widget build(BuildContext context) {
@@ -166,8 +189,10 @@ class HackiApp extends StatelessWidget {
         ),
         BlocProvider<PreferenceCubit>(
           lazy: false,
-          create: (BuildContext context) =>
-              PreferenceCubit(initialLanguageCode: initialLanguageCode),
+          create: (BuildContext context) => PreferenceCubit(
+            initialLanguageCode: initialLanguageCode,
+            initialTabOrder: initialTabOrder,
+          ),
         ),
         BlocProvider<FilterCubit>(
           lazy: false,
@@ -268,6 +293,7 @@ class HackiApp extends StatelessWidget {
           HapticFeedbackUtils.enabled = state.isHapticFeedbackEnabled;
         },
         buildWhen: (PreferenceState previous, PreferenceState current) =>
+            previous.status != current.status ||
             previous.languageCode != current.languageCode ||
             previous.appColor != current.appColor ||
             previous.font != current.font ||
@@ -298,110 +324,115 @@ class HackiApp extends StatelessWidget {
             ),
             initial: savedThemeMode ?? AdaptiveThemeMode.system,
             builder: (ThemeData theme, ThemeData darkTheme) {
-              return FutureBuilder<AdaptiveThemeMode?>(
-                future: AdaptiveTheme.getThemeMode(),
-                builder:
-                    (
-                      BuildContext context,
-                      AsyncSnapshot<AdaptiveThemeMode?> snapshot,
-                    ) {
-                      final AdaptiveThemeMode? mode = snapshot.data;
-                      ThemeUtils.updateStatusBarSetting(
-                        SchedulerBinding
-                            .instance
-                            .platformDispatcher
-                            .platformBrightness,
-                        mode,
-                      );
-                      final bool isDarkModeEnabled = () {
-                        if (mode == null) {
-                          return View.of(
-                                context,
-                              ).platformDispatcher.platformBrightness ==
-                              Brightness.dark;
-                        } else {
-                          return mode == AdaptiveThemeMode.dark ||
-                              (mode == AdaptiveThemeMode.system &&
-                                  View.of(
-                                        context,
-                                      ).platformDispatcher.platformBrightness ==
-                                      Brightness.dark);
-                        }
-                      }();
-                      return DynamicColorBuilder(
-                        builder:
-                            (
-                              ColorScheme? lightDynamic,
-                              ColorScheme? darkDynamic,
-                            ) {
-                              final ColorScheme fallbackColorScheme =
-                                  ColorScheme.fromSeed(
-                                    brightness: isDarkModeEnabled
-                                        ? Brightness.dark
-                                        : Brightness.light,
+              return Builder(
+                builder: (BuildContext context) {
+                  final AdaptiveThemeMode mode = AdaptiveTheme.of(context).mode;
+                  ThemeUtils.updateStatusBarSetting(
+                    SchedulerBinding
+                        .instance
+                        .platformDispatcher
+                        .platformBrightness,
+                    mode,
+                  );
+                  final ThemeMode themeMode = state.isHackerNewsThemeEnabled
+                      ? ThemeMode.system
+                      : switch (mode) {
+                          AdaptiveThemeMode.light => ThemeMode.light,
+                          AdaptiveThemeMode.dark => ThemeMode.dark,
+                          AdaptiveThemeMode.system => ThemeMode.system,
+                        };
+                  return DynamicColorBuilder(
+                    builder:
+                        (ColorScheme? lightDynamic, ColorScheme? darkDynamic) {
+                          ThemeData buildTheme(
+                            Brightness brightness,
+                            ColorScheme? dynamicScheme,
+                          ) {
+                            final bool dark = brightness == Brightness.dark;
+                            if (state.isHackerNewsThemeEnabled) {
+                              return dark
+                                  ? HackerNewsDarkTheme.theme
+                                  : HackerNewsTheme.theme;
+                            }
+                            final ColorScheme scheme =
+                                state.isDynamicColorEnabled &&
+                                    dynamicScheme != null
+                                ? dynamicScheme
+                                : ColorScheme.fromSeed(
+                                    brightness: brightness,
                                     seedColor: state.appColor,
                                     dynamicSchemeVariant:
                                         DynamicSchemeVariant.fidelity,
                                   );
-                              final ColorScheme colorScheme =
-                                  state.isDynamicColorEnabled
-                                  ? ((isDarkModeEnabled
-                                            ? darkDynamic
-                                            : lightDynamic) ??
-                                        fallbackColorScheme)
-                                  : fallbackColorScheme;
-                              return FeatureDiscovery(
-                                child: MediaQuery(
-                                  data: state.textScaleFactor == 1
-                                      ? MediaQuery.of(context)
-                                      : MediaQuery.of(context).copyWith(
-                                          textScaler: TextScaler.linear(
-                                            state.textScaleFactor,
+                            return AppTheme.theme(
+                              scheme,
+                              state.font,
+                              isDarkModeEnabled: dark,
+                              isTrueDarkModeEnabled:
+                                  state.isTrueDarkModeEnabled,
+                            );
+                          }
+
+                          final ThemeData light = buildTheme(
+                            Brightness.light,
+                            lightDynamic,
+                          );
+                          final ThemeData dark = buildTheme(
+                            Brightness.dark,
+                            darkDynamic,
+                          );
+                          if ((Platform.isIOS || Platform.isAndroid) &&
+                              state.status == Status.success) {
+                            unawaited(
+                              StoryWidgetService.updateTheme(
+                                light: light,
+                                dark: dark,
+                                mode: themeMode,
+                              ),
+                            );
+                          }
+                          return FeatureDiscovery(
+                            child: MediaQuery(
+                              data: state.textScaleFactor == 1
+                                  ? MediaQuery.of(context)
+                                  : MediaQuery.of(context).copyWith(
+                                      textScaler: TextScaler.linear(
+                                        state.textScaleFactor,
+                                      ),
+                                    ),
+                              child: MaterialApp.router(
+                                title: 'Hacki',
+                                locale: L10n.localeForLanguageCode(
+                                  state.languageCode,
+                                ),
+                                supportedLocales: L10n.supportedLocales,
+                                localeListResolutionCallback:
+                                    L10n.localeListResolutionCallback,
+                                localizationsDelegates:
+                                    L10n.localizationsDelegates,
+                                debugShowCheckedModeBanner: false,
+                                themeMode: themeMode,
+                                theme: light,
+                                darkTheme: dark,
+                                routerConfig: router,
+                                builder:
+                                    (BuildContext context, Widget? child) =>
+                                        LocaleListener(
+                                          child: BuildBranchWatermark(
+                                            child: state.isDevModeEnabled
+                                                ? _buildDevOverlay(
+                                                    context,
+                                                    child!,
+                                                  )
+                                                : child!,
                                           ),
                                         ),
-                                  child: MaterialApp.router(
-                                    title: 'Hacki',
-                                    locale: L10n.localeForLanguageCode(
-                                      state.languageCode,
-                                    ),
-                                    supportedLocales: L10n.supportedLocales,
-                                    localeListResolutionCallback:
-                                        L10n.localeListResolutionCallback,
-                                    localizationsDelegates:
-                                        L10n.localizationsDelegates,
-                                    debugShowCheckedModeBanner: false,
-                                    darkTheme: state.isHackerNewsThemeEnabled
-                                        ? HackerNewsDarkTheme.theme
-                                        : null,
-                                    theme: state.isHackerNewsThemeEnabled
-                                        ? HackerNewsTheme.theme
-                                        : AppTheme.theme(
-                                            colorScheme,
-                                            state.font,
-                                            isDarkModeEnabled:
-                                                isDarkModeEnabled,
-                                            isTrueDarkModeEnabled:
-                                                state.isTrueDarkModeEnabled,
-                                          ),
-                                    routerConfig: router,
-                                    builder:
-                                        (BuildContext context, Widget? child) =>
-                                            LocaleListener(
-                                              child: BuildBranchWatermark(
-                                                child: state.isDevModeEnabled
-                                                    ? _buildDevOverlay(
-                                                        context,
-                                                        child!,
-                                                      )
-                                                    : child!,
-                                              ),
-                                            ),
-                                  ),
-                                ),
-                              );
-                            },
-                      );
-                    },
+                              ),
+                            ),
+                          );
+                        },
+                  );
+                },
               );
             },
           );

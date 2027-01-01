@@ -13,31 +13,29 @@ class SplitViewCubit extends HydratedCubit<SplitViewState> with Loggable {
   SplitViewCubit({required PreferenceCubit preferenceCubit})
     : _preferenceCubit = preferenceCubit,
       super(const SplitViewState.init()) {
-    init();
+    _preferenceStateSubscription = _preferenceCubit.stream
+        .map((PreferenceState prefState) => prefState.isSplitViewEnabled)
+        .distinct()
+        .listen(_updateEnabled);
   }
 
   final PreferenceCubit _preferenceCubit;
   late final StreamSubscription<bool> _preferenceStateSubscription;
+  bool _supportsSplitView = false;
 
-  void init() {
-    _preferenceStateSubscription = _preferenceCubit.stream
-        .distinct(
-          (PreferenceState previous, PreferenceState current) =>
-              previous.isSplitViewEnabled == current.isSplitViewEnabled,
-        )
-        .map((PreferenceState prefState) => prefState.isSplitViewEnabled)
-        .listen((bool isSplitViewEnabled) {
-          isSplitViewEnabled ? enableSplitView() : disableSplitView();
-        });
+  void updateWindow({required bool supportsSplitView}) {
+    _supportsSplitView = supportsSplitView;
+    _updateEnabled(_preferenceCubit.state.isSplitViewEnabled);
+  }
+
+  void _updateEnabled(bool preferred) {
+    final bool enabled = _supportsSplitView && preferred;
+    if (state.enabled != enabled) emit(state.copyWith(enabled: enabled));
   }
 
   void updateItemScreenArgs(ItemScreenArgs args) {
     emit(state.copyWith(itemScreenArgs: args));
   }
-
-  void enableSplitView() => emit(state.copyWith(enabled: true));
-
-  void disableSplitView() => emit(state.copyWith(enabled: false));
 
   void zoom() => emit(
     state.copyWith(

@@ -47,85 +47,79 @@ class ItemMenuSettingsScreen extends StatelessWidget {
           ),
         ],
       ),
-      body: SafeArea(
-        child: BlocBuilder<PreferenceCubit, PreferenceState>(
-          builder: (BuildContext context, PreferenceState state) {
-            final List<ItemMenuAction> actions = state.itemMenuActions;
-            return ReorderableListView.builder(
-              buildDefaultDragHandles: false,
-              footer: Padding(
-                padding: const EdgeInsets.all(Dimens.pt16),
-                child: Center(
-                  child: ElevatedButton(
-                    onPressed: () => _showPreview(context),
-                    child: Text('Preview'.i18n),
-                  ),
+      body: BlocBuilder<PreferenceCubit, PreferenceState>(
+        builder: (BuildContext context, PreferenceState state) {
+          final List<ItemMenuAction> actions = state.itemMenuActions;
+          return ReorderableListView.builder(
+            buildDefaultDragHandles: false,
+            footer: Padding(
+              padding: const EdgeInsets.all(Dimens.pt16),
+              child: Center(
+                child: ElevatedButton(
+                  onPressed: () => _showPreview(context),
+                  child: Text('Preview'.i18n),
                 ),
               ),
-              itemCount: actions.length,
-              onReorderStart: (_) => HapticFeedbackUtils.light(),
-              onReorderItem: (int oldIndex, int newIndex) {
-                final List<ItemMenuAction> reordered = List<ItemMenuAction>.of(
-                  actions,
-                );
-                reordered.insert(newIndex, reordered.removeAt(oldIndex));
-                context.read<PreferenceCubit>().updateItemMenuActions(
-                  reordered,
-                );
-              },
-              itemBuilder: (BuildContext context, int index) {
-                final ItemMenuAction action = actions[index];
-                // A long press anywhere on the row starts dragging it.
-                return ReorderableDelayedDragStartListener(
-                  key: ValueKey<ItemMenuAction>(action),
-                  index: index,
-                  child: ListTile(
-                    contentPadding: const EdgeInsets.symmetric(
-                      horizontal: Dimens.pt16,
-                    ),
-                    leading: Icon(action.icon),
-                    title: Text(action.description),
-                    trailing: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: <Widget>[
-                        Semantics(
-                          label: action.description,
-                          child: Switch(
-                            activeThumbColor: Theme.of(
-                              context,
-                            ).colorScheme.primary,
-                            value: state.enabledItemMenuActions.contains(
-                              action,
-                            ),
-                            onChanged: (bool enabled) {
-                              context
-                                  .read<PreferenceCubit>()
-                                  .setItemMenuActionEnabled(
-                                    action,
-                                    enabled: enabled,
-                                  );
-                            },
-                          ),
-                        ),
-                        Semantics(
-                          label: 'Reorder {action}'.i18nWith(<String, Object>{
-                            'action': action.description,
-                          }),
-                          child: Container(
-                            width: Dimens.pt48,
-                            height: Dimens.pt48,
-                            alignment: AlignmentDirectional.centerEnd,
-                            child: const Icon(Icons.drag_handle),
-                          ),
-                        ),
-                      ],
-                    ),
+            ),
+            itemCount: actions.length,
+            onReorderStart: (_) => HapticFeedbackUtils.light(),
+            onReorderItem: (int oldIndex, int newIndex) {
+              final List<ItemMenuAction> reordered = List<ItemMenuAction>.of(
+                actions,
+              );
+              reordered.insert(newIndex, reordered.removeAt(oldIndex));
+              context.read<PreferenceCubit>().updateItemMenuActions(reordered);
+            },
+            itemBuilder: (BuildContext context, int index) {
+              final ItemMenuAction action = actions[index];
+              // A long press anywhere on the row starts dragging it.
+              return ReorderableDelayedDragStartListener(
+                key: ValueKey<ItemMenuAction>(action),
+                index: index,
+                child: ListTile(
+                  contentPadding: const EdgeInsets.symmetric(
+                    horizontal: Dimens.pt16,
                   ),
-                );
-              },
-            );
-          },
-        ),
+                  leading: Icon(action.icon),
+                  title: Text(action.description),
+                  trailing: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: <Widget>[
+                      Semantics(
+                        label: action.description,
+                        child: Switch(
+                          activeThumbColor: Theme.of(
+                            context,
+                          ).colorScheme.primary,
+                          value: state.enabledItemMenuActions.contains(action),
+                          onChanged: (bool enabled) {
+                            context
+                                .read<PreferenceCubit>()
+                                .setItemMenuActionEnabled(
+                                  action,
+                                  enabled: enabled,
+                                );
+                          },
+                        ),
+                      ),
+                      Semantics(
+                        label: 'Reorder {action}'.i18nWith(<String, Object>{
+                          'action': action.description,
+                        }),
+                        child: Container(
+                          width: Dimens.pt48,
+                          height: Dimens.pt48,
+                          alignment: AlignmentDirectional.centerEnd,
+                          child: const Icon(Icons.drag_handle),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              );
+            },
+          );
+        },
       ),
     );
   }

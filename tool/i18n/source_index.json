@@ -1,9 +1,10 @@
 {
   "version": 2,
-  "revision": "5eaa5b7e8c8779a9902444a4a78f92776e0c780c",
+  "revision": "eb4f1824e39669bf27a96de1b20d49c5d7d1c200",
   "files": {
     "lib/config/constants.dart": [
       "Added to Pins.",
+      "Customize slide actions in Settings → Thread",
       "Disabling `Mark Read Stories` in settings will clear your existing read history",
       "Download stories in settings to read stories offline",
       "Failed to log in {face}, this could happen if your account requires a CAPTCHA, please try logging in inside a browser to see if this is the case, if so, you may try logging in here again later after CAPTCHA is no longer needed.",
@@ -17,6 +18,7 @@
       "Something went wrong...{face}",
       "Swipe right on a comment and tap the dots icon to search for the poster within the thread or across HN",
       "Swipe right on story title to vote or share",
+      "Tap a comment in Time Machine to jump to it in the thread",
       "Text preview on collapsed comment can be turned off in settings",
       "Turn on True Dark Mode in settings to use black background",
       "Use lazy fetching to fetch only the root level comments",
@@ -49,18 +51,36 @@
       "Block this user?",
       "Cancel",
       "Comment flagged!",
+      "Comment unflagged!",
+      "Comment vouched!",
+      "Could not confirm flag removal on Hacker News.",
+      "Could not confirm the flag on Hacker News.",
       "Do you want to block {author} and hide comments posted by this user?",
       "Do you want to unblock {author} and display comments posted by this user?",
       "Flag this comment posted by {author}?",
       "Flag this comment?",
+      "Flag this story posted by {author}?",
+      "Flag this story?",
       "Link to HN",
       "Link to article",
+      "Log in",
       "Removed from favorites.",
       "Share as image",
+      "Story flagged!",
+      "Story unflagged!",
+      "Story vouched!",
       "Unblock this user?",
       "User blocked!",
       "User unblocked!",
-      "Yes"
+      "Vouch for this comment?",
+      "Vouch for this dead comment posted by {author} so that it may be restored?",
+      "Vouch for this dead story posted by {author} so that it may be restored?",
+      "Vouch for this story?",
+      "Vouch removed.",
+      "Yes",
+      "You need more than {karma} karma to vouch.",
+      "You need to log in first.",
+      "You need to log in to vouch."
     ],
     "lib/extensions/widget_extension.dart": [
       "Search HN",
@@ -138,7 +158,8 @@
       "Upvote",
       "View in browser",
       "View in separate thread",
-      "View profile"
+      "View profile",
+      "Vouch"
     ],
     "lib/models/max_offline_stories_count.dart": [
       "All"
@@ -181,6 +202,7 @@
       "Rich Story Tile",
       "Safari Reader",
       "Secondary slide action",
+      "Show Dead Comments",
       "Show Favicon",
       "Show Metadata",
       "Show Preview Image",
@@ -203,7 +225,7 @@
       "Web View Bottom Sheet",
       "disable {preference}",
       "display story's URL in a draggable bottom sheet. (experimental)",
-      "enable split view on large screen. Relaunch the app to see effect.",
+      "enable split view on large screens.",
       "enable swipe gesture for switching between tabs. If enabled, long press on Story tile to trigger the action menu and double tap to open the URL (if rich tile is disabled).",
       "enable {preference}",
       "enter reader mode in Safari directly when it is available.",
@@ -218,6 +240,7 @@
       "preserve collapse state of comments upon leaving a thread.",
       "real dark.",
       "show URL on story tile.",
+      "show dead comments when logged in with showdead turned on in your HN profile.",
       "show divider between story tiles.",
       "show favicon on simple story tile.",
       "show floating buttons on the thread screen to go back or forward between the positions you jumped from.",
@@ -255,11 +278,40 @@
       "tapping"
     ],
     "lib/models/story_type.dart": [
+      "ACTIVE",
       "ASK",
+      "Ask HN (text) posts with at least a few points",
       "BEST",
+      "BEST COMMENTS",
+      "CLASSIC",
+      "Comments from new accounts",
+      "Current front page submissions",
+      "FRONT",
+      "Front page submissions for a given day (e.g. 2016-06-20)",
+      "Frontpage as voted by ancient accounts",
+      "HIGHLIGHTS",
+      "HIRING",
+      "Highest-voted recent comments",
+      "Highest-voted recent links",
+      "LAUNCHES",
+      "Launches of YC startups",
+      "Links selected for a second chance at the front page",
+      "Monthly \"Who Is Hiring\" threads",
+      "Most active current discussions",
       "NEW",
+      "NEW ASK",
+      "NEW SHOW",
+      "NOOB COMMENTS",
+      "NOOB STORIES",
+      "POOL",
+      "Particularly good comments from over the years",
       "SHOW",
-      "TOP"
+      "Show HN posts with at least a few points",
+      "Submissions from new accounts",
+      "TOP",
+      "The newest Ask HN (text) posts",
+      "The newest Show HN posts",
+      "The newest submissions"
     ],
     "lib/models/user.dart": [
       "{karma} karma, created on {date}"
@@ -268,12 +320,48 @@
       "Download timed out.",
       "Web page not available."
     ],
+    "lib/screens/cat_gallery/cat_gallery_screen.dart": [
+      "Cat curled up asleep on a black backpack",
+      "Cat lying belly up on a black backpack",
+      "Cat resting on a brown bag",
+      "Cat sitting on a yellow bag in a cubby",
+      "February 11, 2022",
+      "In memory of Taro",
+      "October 2020 – November 2026",
+      "Taro and a dog curled up asleep, back to back",
+      "Taro and a dog napping together on a pet bed",
+      "Taro asleep on a fluffy gray blanket",
+      "Taro curled up on an orange plaid blanket",
+      "Taro kept me company while I worked on Hacki.",
+      "Taro looking at the camera with a white dog behind her",
+      "Taro on a green sofa with a brown dog behind her",
+      "Taro sharing a cushion with a cream-colored dog",
+      "Taro sleeping on her back beside a gray blanket"
+    ],
+    "lib/screens/cat_gallery/gallery_video.dart": [
+      "Pause video",
+      "Play video of Taro beside a laptop",
+      "Retry"
+    ],
+    "lib/screens/changelog/changelog_notes.dart": [
+      "No release notes were published.",
+      "by {author} in {pullRequest}"
+    ],
+    "lib/screens/changelog/changelog_screen.dart": [
+      "Changelog",
+      "Newest first",
+      "Oldest first"
+    ],
+    "lib/screens/hn_login/hn_login_screen.dart": [
+      "Something went wrong..."
+    ],
     "lib/screens/home/home_screen.dart": [
-      "No",
-      "Take a quick tour to see what Hacki can do?",
-      "Welcome to Hacki!",
-      "Yes",
       "{count, plural, one{{count} Pin} other{{count} Pins}}"
+    ],
+    "lib/screens/home/widgets/hn_list_view.dart": [
+      "Load Page {page}",
+      "Nothing found...",
+      "Retry"
     ],
     "lib/screens/home/widgets/pinned_stories.dart": [
       "Unpin"
@@ -309,6 +397,7 @@
       "by OP",
       "by me",
       "clear",
+      "dead",
       "new",
       "{count, plural, one{{count} result} other{{count} results}}"
     ],
@@ -320,21 +409,22 @@
       "End User Agreement",
       "I agree to ",
       "Log in",
+      "Log in again as {username}, then retry your action. {face}",
+      "Log in on Hacker News",
       "Logged in successfully! {face}",
       "Password",
-      "Username"
+      "Username",
+      "or"
     ],
     "lib/screens/item/widgets/main_view.dart": [
       "About {username}",
       "Added to favorites.",
-      "Hacki turns {years} today!",
       "Link copied.",
       "Log in",
       "Nothing yet",
       "Okay",
       "Posted by {author} {time}, {title}. {text}",
       "Removed from favorites.",
-      "Time for bed",
       "View Parent",
       "View Root",
       "View all comments",
@@ -358,10 +448,13 @@
       "Share",
       "Unblock",
       "Unfavorite",
+      "Unflag",
+      "Unvouch",
       "Upvote",
       "Upvoted",
       "View in browser",
       "View in separate thread",
+      "Vouch",
       "empty"
     ],
     "lib/screens/item/widgets/pin_icon_button.dart": [
@@ -387,6 +480,10 @@
     ],
     "lib/screens/item/widgets/settings_button.dart": [
       "Go to settings"
+    ],
+    "lib/screens/item/widgets/thread_footer.dart": [
+      "Hacki turns {years} today!",
+      "Time for bed"
     ],
     "lib/screens/item/widgets/time_machine_dialog.dart": [
       "Ancestors:"
@@ -507,12 +604,12 @@
       "Reset item actions"
     ],
     "lib/screens/settings/settings_screen.dart": [
-      "About",
       "Accent Color",
       "Add keyword",
       "All favorites have been removed.",
       "Cache cleared!",
       "Cancel",
+      "Changelog",
       "Clear Cache",
       "Clear Favorites",
       "Clear all cached images, stories and comments.",
@@ -555,6 +652,7 @@
       "Rate Hacki : )",
       "Remove all favorites?",
       "Report issue",
+      "Reset Changelog Dialog",
       "Reset Feature Discovery",
       "Reset Feedback Request",
       "Reset Tips",
@@ -571,6 +669,20 @@
       "You are a dev now.",
       "You don't have any favorite item.",
       "Your existing settings will be wiped out."
+    ],
+    "lib/screens/settings/tab_settings_screen.dart": [
+      "Available tabs",
+      "Cancel",
+      "Current tabs",
+      "Drag tabs across the divider to keep 1 to 5 tabs.",
+      "Move {tab} to current tabs",
+      "Reorder {action}",
+      "Reset tabs",
+      "Restore default tabs?",
+      "Tab Settings"
+    ],
+    "lib/screens/settings/widgets/about_hacki_list_tile.dart": [
+      "About"
     ],
     "lib/screens/settings/widgets/enter_offline_mode_list_tile.dart": [
       "Offline Mode",
@@ -677,6 +789,7 @@
     "lib/screens/widgets/comment_tile.dart": [
       "At level {level}.",
       "OP",
+      "dead",
       "{newCount, plural, =0 {collapsed ({hiddenCount})} other {collapsed ({hiddenCount} + {newCount} new)}}"
     ],
     "lib/screens/widgets/countdown_reminder.dart": [
@@ -721,11 +834,17 @@
       "by {author} {time}",
       "deleted"
     ],
+    "lib/screens/widgets/release_notes_dialog.dart": [
+      "Changelog",
+      "Okay",
+      "What’s new in Hacki {version}"
+    ],
     "lib/screens/widgets/stories_list_view.dart": [
       "Load Page {page}",
       "More",
       "Pin",
-      "Read story marking is disabled."
+      "Read story marking is disabled.",
+      "Retry"
     ],
     "lib/screens/widgets/tips/item_screen_tips.dart": [
       "Dismiss",
@@ -745,6 +864,8 @@
       "Download completed",
       "No",
       "Noooice!",
+      "Take a quick tour to see what Hacki can do?",
+      "Welcome to Hacki!",
       "Yes"
     ],
     "lib/services/fetcher.dart": [

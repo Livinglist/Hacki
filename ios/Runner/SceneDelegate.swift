@@ -1,6 +1,13 @@
 import Flutter
 import UIKit
 
+final class HackiViewController: FlutterViewController {
+    // Lock only the Flutter UI so full-screen Safari can rotate independently.
+    override var supportedInterfaceOrientations: UIInterfaceOrientationMask {
+        UIDevice.current.userInterfaceIdiom == .phone ? .portrait : super.supportedInterfaceOrientations
+    }
+}
+
 enum PendingDeepLink {
     static var urlString: String?
 

@@ -1,9 +1,12 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:hacki/extensions/extensions.dart';
 import 'package:hacki/models/network_proxy.dart';
+import 'package:hacki/models/preference.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:synced_shared_preferences/synced_shared_preferences.dart';
 
@@ -19,6 +22,7 @@ class PreferenceRepository with Loggable {
 
   static const String _usernameKey = 'username';
   static const String _passwordKey = 'password';
+  static const String _sessionKey = 'session';
   static const String _blocklistKey = 'blocklist';
   static const String _filterKeywordsKey = 'filterKeywords';
   static const String _filterDomainsKey = 'filterDomains';
@@ -26,6 +30,7 @@ class PreferenceRepository with Loggable {
   static const String _unreadCommentsIdsKey = 'unreadCommentsIds';
   static const String _lastReadStoryIdKey = 'lastReadStoryId';
   static const String _downloadTimestampKey = 'downloadTimestamp';
+  static const String _openedVersionsKey = 'openedVersions';
   static const String _tourKey = 'tour';
   static const String _proxyEnabledKey = 'proxyEnabled';
   static const String _proxyHostKey = 'proxyHost';
@@ -50,6 +55,38 @@ class PreferenceRepository with Loggable {
     final String initialLanguage = prefs.getKeys().isEmpty ? '' : 'en';
     await prefs.setString(preferenceKey, initialLanguage);
     return initialLanguage;
+  }
+
+  /// Restores the home and available tab order for the first frame.
+  ///
+  /// A saved `tabNames` string takes precedence over the 3.8.2 `tabOrder`
+  /// integer. Even an empty string selects the defaults, so resetting the
+  /// tabs cannot bring back an older layout on the next launch.
+  ///
+  /// If only the integer is available, [TabOrderPreference.fromLegacy]
+  /// restores the original five feeds in their saved order. If saving the
+  /// names fails, the restored order still applies to this launch.
+  Future<TabOrderPreference> initializeTabOrderPreference() async {
+    const TabOrderPreference defaults = TabOrderPreference();
+    final SharedPreferences prefs = await _prefs;
+    final Object? saved = prefs.get(defaults.key);
+    if (saved is String) return TabOrderPreference(val: saved);
+
+    final Object? legacy = prefs.get(TabOrderPreference.legacyKey);
+    if (legacy is! int) return defaults;
+
+    final TabOrderPreference order = TabOrderPreference.fromLegacy(legacy);
+    try {
+      await prefs.setString(order.key, order.val);
+    } on Object catch (error, stackTrace) {
+      // Use the restored tabs even if saving the new format has to wait.
+      logWarning(
+        'Failed to save the tab order',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    return order;
   }
 
   Future<bool> get loggedIn async => await username != null;
@@ -82,6 +119,51 @@ class PreferenceRepository with Loggable {
 
   void setDouble(String key, double val) =>
       _prefs.then((SharedPreferences prefs) => prefs.setDouble(key, val));
+
+  /// Records this launch and returns the version whose notes are due, if any.
+  Future<String?> recordAppLaunch() async {
+    try {
+      final String version = (await PackageInfo.fromPlatform()).version;
+      if (version.isEmpty) return null;
+
+      final SharedPreferences prefs = await _prefs;
+      final List<String>? opened = prefs.getStringList(_openedVersionsKey);
+      if (opened?.contains(version) ?? false) return null;
+
+      // Resetting the dialog may leave an empty list on a returning install.
+      // Older installs recorded the tour prompt, even if the user declined it.
+      final bool returning = opened != null || prefs.containsKey(_tourKey);
+      await prefs.setStringList(_openedVersionsKey, <String>[
+        ...?opened,
+        version,
+      ]);
+      return returning ? version : null;
+    } on Object catch (error, stackTrace) {
+      logError(
+        'Failed to record app launch',
+        error: error,
+        stackTrace: stackTrace,
+      );
+      return null;
+    }
+  }
+
+  Future<void> resetChangelogDialog() async {
+    try {
+      final String version = (await PackageInfo.fromPlatform()).version;
+      final SharedPreferences prefs = await _prefs;
+      final List<String>? opened = prefs.getStringList(_openedVersionsKey);
+      if (opened != null && opened.remove(version)) {
+        await prefs.setStringList(_openedVersionsKey, opened);
+      }
+    } on Object catch (error, stackTrace) {
+      logError(
+        'Failed to reset the changelog dialog',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+  }
 
   Future<bool?> get hasSeenTour => getBool(_tourKey);
 
@@ -116,29 +198,37 @@ class PreferenceRepository with Loggable {
     });
   }
 
+  /// Saves the session and, for native logins, the password used to renew it.
+  ///
+  /// Web reauthentication for the same [username] updates only the cookie.
+  /// When switching accounts, writing a null [password] to secure storage
+  /// deletes the previous account's password.
   Future<void> setAuth({
     required String username,
-    required String password,
+    required String cookie,
+    String? password,
   }) async {
-    const AndroidOptions androidOptions = AndroidOptions.defaultOptions;
+    if (password == null && await this.username == username) {
+      return setSessionCookie(username: username, cookie: cookie);
+    }
+
+    // Publish the username last so an interrupted account switch cannot pair
+    // one user's password with another user's name.
+    await _secureStorage.delete(key: _usernameKey);
     try {
-      await _secureStorage.write(
-        key: _usernameKey,
-        value: username,
-        aOptions: androidOptions,
-      );
+      await setSessionCookie(username: username, cookie: cookie);
       await _secureStorage.write(
         key: _passwordKey,
         value: password,
-        aOptions: androidOptions,
+        aOptions: AndroidOptions.defaultOptions,
       );
-    } catch (_) {
-      try {
-        await _secureStorage.deleteAll(aOptions: androidOptions);
-      } catch (e) {
-        logError(e);
-      }
-
+      await _secureStorage.write(
+        key: _usernameKey,
+        value: username,
+        aOptions: AndroidOptions.defaultOptions,
+      );
+    } on Exception {
+      await removeAuth();
       rethrow;
     }
   }
@@ -146,7 +236,40 @@ class PreferenceRepository with Loggable {
   Future<void> removeAuth() async {
     await _secureStorage.delete(key: _usernameKey);
     await _secureStorage.delete(key: _passwordKey);
+    await removeSessionCookie();
   }
+
+  /// The Hacker News session saved for [username], if any.
+  ///
+  /// Secure storage keeps the cookie across launches so Hacki can reuse it
+  /// without reading the password. A cookie saved for another account is
+  /// ignored.
+  Future<String?> sessionCookie({required String username}) async {
+    final String? saved = await _secureStorage.read(key: _sessionKey);
+    if (saved == null) return null;
+
+    try {
+      final Object? session = jsonDecode(saved);
+      if (session is Map<String, dynamic> && session['username'] == username) {
+        final Object? cookie = session['cookie'];
+        if (cookie is String && cookie.isNotEmpty) return cookie;
+      }
+    } on FormatException {
+      // Treated as no session.
+    }
+    return null;
+  }
+
+  Future<void> setSessionCookie({
+    required String username,
+    required String cookie,
+  }) => _secureStorage.write(
+    key: _sessionKey,
+    value: jsonEncode(<String, String>{'username': username, 'cookie': cookie}),
+    aOptions: AndroidOptions.defaultOptions,
+  );
+
+  Future<void> removeSessionCookie() => _secureStorage.delete(key: _sessionKey);
 
   //#region fav
 
@@ -301,6 +424,32 @@ class PreferenceRepository with Loggable {
   String _getVoteKey(String username, int id) => 'vote_$username-$id';
 
   //#endregion
+
+  static String _getFlagsKey(String username) => 'flags_$username';
+  static String _getVouchesKey(String username) => 'vouches_$username';
+
+  Future<Set<int>> flaggedItemIds(String username) =>
+      _itemIds(_getFlagsKey(username));
+
+  Future<void> updateFlaggedItemIds(String username, Set<int> ids) =>
+      _updateItemIds(_getFlagsKey(username), ids);
+
+  Future<Set<int>> vouchedItemIds(String username) =>
+      _itemIds(_getVouchesKey(username));
+
+  Future<void> updateVouchedItemIds(String username, Set<int> ids) =>
+      _updateItemIds(_getVouchesKey(username), ids);
+
+  Future<Set<int>> _itemIds(String key) async {
+    final SharedPreferences prefs = await _prefs;
+    final List<String> ids = prefs.getStringList(key) ?? const <String>[];
+    return ids.map(int.tryParse).whereType<int>().toSet();
+  }
+
+  Future<void> _updateItemIds(String key, Set<int> ids) async {
+    final SharedPreferences prefs = await _prefs;
+    await prefs.setStringList(key, ids.map((int id) => id.toString()).toList());
+  }
 
   //#region blocklist
 

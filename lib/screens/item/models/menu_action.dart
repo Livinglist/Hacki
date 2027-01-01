@@ -1,1 +1,11 @@
-enum MenuAction { upvote, downvote, fav, share, block, flag, cancel }
+enum MenuAction {
+  upvote,
+  downvote,
+  fav,
+  share,
+  block,
+  flag,
+  vouch,
+  unvouch,
+  cancel,
+}

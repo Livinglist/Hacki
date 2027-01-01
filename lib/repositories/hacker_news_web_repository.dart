@@ -17,9 +17,14 @@ import 'package:hacki/repositories/hacker_news_repository.dart';
 import 'package:hacki/utils/utils.dart';
 import 'package:html/dom.dart' hide Comment;
 import 'package:html/parser.dart';
-import 'package:html_unescape/html_unescape.dart';
 
-/// For fetching anything that cannot be fetched through Hacker News API.
+/// Vouch states explicitly shown on a signed-in thread page, by item ID.
+typedef ThreadVouches = ({String username, Map<int, bool> vouched});
+
+/// Hacker News lists, threads and favorites parsed from the website.
+///
+/// Each list tracks its own More link. Fetch pages in sequence, starting
+/// at page one, and use [hasNextPage] to decide whether to request another.
 class HackerNewsWebRepository with Loggable {
   HackerNewsWebRepository({
     RemoteConfigCubit? remoteConfigCubit,
@@ -116,188 +121,219 @@ class HackerNewsWebRepository with Loggable {
 
   String get _moreLinkSelector => _remoteConfigCubit.state.moreLinkSelector;
 
-  static final Map<int, int> _next = <int, int>{};
+  final Map<StoryType, (int, Uri)> _nextPage = <StoryType, (int, Uri)>{};
   static const List<int> _rateLimitedStatusCode = <int>[
     HttpStatus.forbidden,
     HttpStatus.serviceUnavailable,
     HttpStatus.tooManyRequests,
   ];
 
+  /// Whether the last successfully processed page for [type] had a More link.
+  bool hasNextPage(StoryType type) => _nextPage.containsKey(type);
+
+  Uri _listUrl(StoryType type) =>
+      Uri.parse('$_storiesBaseUrl/${type.webPathParam}');
+
+  Future<Document> _fetchDocument(Uri url) async {
+    try {
+      final Response<String> response = await _dio.getUri<String>(
+        url,
+        options: Options(headers: _headers, persistentConnection: true),
+      );
+      return parse(response.data ?? '');
+    } on DioException catch (e) {
+      logError('error fetching $url: $e');
+      if (_rateLimitedStatusCode.contains(e.response?.statusCode)) {
+        throw RateLimitedWithFallbackException(e.response?.statusCode);
+      }
+      rethrow;
+    }
+  }
+
+  /// Starts a list at page one or follows its last More link.
+  ///
+  /// Page one always refreshes the list. Later pages must match the saved
+  /// link, which remains valid for retries until processing succeeds.
+  Future<Document?> _fetchListPage(StoryType type, int page) async {
+    if (page == 1) return _fetchDocument(_listUrl(type));
+    final (int, Uri)? next = _nextPage[type];
+    if (next == null || next.$1 != page) return null;
+    return _fetchDocument(next.$2);
+  }
+
+  /// Advances the list only after all rows have been processed.
+  ///
+  /// A full-text request can time out after the HTML arrives. Even on the
+  /// last page, keep its URL until the caller has finished reading the page.
+  void _completeListPage(StoryType type, int page, Document document) {
+    final Element? more =
+        document.querySelector('a.morelink') ??
+        document.querySelector(_moreLinkSelector);
+    final Uri? link = Uri.tryParse(more?.attributes['href'] ?? '');
+    if (link != null && link.hasQuery) {
+      // Keep the list endpoint fixed. HN supplies the full query, including
+      // the date for Front or the user and next item ID for Who Is Hiring.
+      _nextPage[type] = (page + 1, _listUrl(type).replace(query: link.query));
+    } else {
+      _nextPage.remove(type);
+    }
+  }
+
+  /// Fetches first-page story IDs for an offline download.
+  ///
+  /// Bypasses the tab's More link so a download can run while the reader
+  /// browses later pages of the same list.
+  Future<List<int>> fetchStoryIds(StoryType type) async {
+    final Document document = await _fetchDocument(_listUrl(type));
+    return document
+        .querySelectorAll(_storySelector)
+        .map((Element row) => int.tryParse(row.id))
+        .whereType<int>()
+        .toList();
+  }
+
+  /// Fetches one page of comments from across multiple discussion threads.
+  ///
+  /// Each row appears at level zero. The parent link identifies its place
+  /// in the original thread when present. Missing parent IDs use `-1`.
+  Future<List<Comment>> fetchListComments(
+    StoryType type, {
+    required int page,
+  }) async {
+    final Document? document = await _fetchListPage(type, page);
+    final List<Comment> comments = <Comment>[];
+    if (document == null) return comments;
+    for (final Element row in document.querySelectorAll('.athing')) {
+      final int? id = int.tryParse(row.id);
+      final Element? body = row.querySelector('.commtext');
+      if (id == null || body == null) continue;
+      final String? parentLink = row
+          .querySelector('.navs > a[href^="item?id="]')
+          ?.attributes['href'];
+      final String? parentId = Uri.tryParse(
+        parentLink ?? '',
+      )?.queryParameters['id'];
+      comments.add(
+        Comment(
+          id: id,
+          parent: int.tryParse(parentId ?? '') ?? -1,
+          time: _timestamp(row.querySelector('.age')) ?? 0,
+          by:
+              row.querySelector('.comhead a[href^="user?id="]')?.text.trim() ??
+              '',
+          text: HtmlUtils.parseHtml(body.innerHtml),
+          score: 0,
+          kids: const <int>[],
+          dead: false,
+          deleted: false,
+          hidden: false,
+          level: 0,
+          isFromCache: false,
+        ),
+      );
+    }
+    _completeListPage(type, page, document);
+    return comments;
+  }
+
+  static int? _timestamp(Element? age) {
+    final String? date = age?.attributes['title']?.split(' ').first;
+    return DateTime.tryParse(
+      date ?? '',
+    )?.copyWith(isUtc: true).millisecondsSinceEpoch;
+  }
+
+  /// Yields the distinct stories on one [page] in website order.
+  ///
+  /// Web-only lists yield the summaries available in the HTML. For lists
+  /// with an API endpoint, a text post or incomplete row can trigger a
+  /// separate request for the full story.
   Stream<Story> fetchStoriesStream(
     StoryType storyType, {
     required int page,
   }) async* {
-    Future<Iterable<(Element, Element)>> fetchElements(int page) async {
-      try {
-        final String urlStr = switch (storyType) {
-          StoryType.top => '$_storiesBaseUrl?p=$page',
-          StoryType.best || StoryType.ask || StoryType.show =>
-            '$_storiesBaseUrl/${storyType.webPathParam}?p=$page',
-          StoryType.latest =>
-            '$_storiesBaseUrl/${storyType.webPathParam}?next=${_next[page]}',
-        };
-
-        final Uri url = Uri.parse(urlStr);
-        final Options option = Options(
-          headers: _headers,
-          persistentConnection: true,
-        );
-
-        /// Be more conservative while user is on wifi.
-        final Response<String> response = await _dio.getUri<String>(
-          url,
-          options: option,
-        );
-
-        final String data = response.data ?? '';
-        final Document document = parse(data);
-        final List<Element> elements = document.querySelectorAll(
-          _storySelector,
-        );
-        final List<Element> subtextElements = document.querySelectorAll(
-          _subtextSelector,
-        );
-
-        if (storyType == StoryType.latest) {
-          /// Get the next id for latest stories.
-          final Element? moreLinkElement = document.querySelector(
-            _moreLinkSelector,
-          );
-
-          /// Example: "newest?next=41240344&n=31"
-          final String? href = moreLinkElement?.attributes['href'];
-          final String? nextIdStr = href
-              ?.split('&n')
-              .firstOrNull
-              ?.split('=')
-              .lastOrNull;
-          final int? nextId = int.tryParse(nextIdStr ?? '');
-
-          if (nextId != null) {
-            _next[page + 1] = nextId;
-          }
-        }
-
-        return List<(Element, Element)>.generate(
-          min(elements.length, subtextElements.length),
-          (int index) =>
-              (elements.elementAt(index), subtextElements.elementAt(index)),
-        );
-      } on DioException catch (e) {
-        logError('error fetching stories on page $page: $e');
-
-        if (_rateLimitedStatusCode.contains(e.response?.statusCode)) {
-          throw RateLimitedWithFallbackException(e.response?.statusCode);
-        }
-
-        rethrow;
-      }
-    }
-
+    final Document? document = await _fetchListPage(storyType, page);
+    if (document == null) return;
+    final List<Element> titles = document.querySelectorAll(_storySelector);
+    final List<Element> subtexts = document.querySelectorAll(_subtextSelector);
     final Set<int> fetchedStoryIds = <int>{};
-    final Iterable<(Element, Element)> elements = await fetchElements(page);
+    for (int i = 0; i < min(titles.length, subtexts.length); i++) {
+      final Element titleElement = titles[i];
+      final Element subtextElement = subtexts[i];
 
-    while (elements.isNotEmpty) {
-      for (final (Element, Element) element in elements) {
-        final Element titleElement = element.$1;
-        final Element subtextElement = element.$2;
+      final int? id = int.tryParse(titleElement.id);
+      if (id == null || !fetchedStoryIds.add(id)) continue;
 
-        /// Get id.
-        final String? idStr = titleElement.attributes['id'];
-        final int? id = int.tryParse(idStr ?? '');
+      // Fall back to the profile link if a cached selector still uses hnuser.
+      final Element? userElement =
+          subtextElement.querySelector(_userSelector) ??
+          subtextElement.querySelector('a[href^="user?id="]');
+      final String? user = userElement?.text.trim();
 
-        /// Get user.
-        // Fall back to the profile link if a cached selector still uses hnuser.
-        final Element? userElement =
-            subtextElement.querySelector(_userSelector) ??
-            subtextElement.querySelector('a[href^="user?id="]');
-        final String? user = userElement?.text.trim();
+      final Element? postDateElement =
+          subtextElement.querySelector(_ageSelector) ??
+          subtextElement.querySelector('.age');
 
-        /// Get post date.
-        final Element? postDateElement =
-            subtextElement.querySelector(_ageSelector) ??
-            subtextElement.querySelector('.age');
+      final int? timestamp = _timestamp(postDateElement);
 
-        final String? dateStr = postDateElement?.attributes['title']
-            ?.split(' ')
-            .firstOrNull;
-        final int? timestamp = dateStr == null
-            ? null
-            : DateTime.parse(
-                dateStr,
-              ).copyWith(isUtc: true).millisecondsSinceEpoch;
+      final Element? cmtCountElement = subtextElement
+          .querySelectorAll(_cmtCountSelector)
+          .lastOrNull;
+      final String cmtCountStr =
+          cmtCountElement?.nodes.firstOrNull?.text
+              ?.split('\u{00A0}')
+              .firstOrNull ??
+          '';
+      final int cmtCount = int.tryParse(cmtCountStr) ?? 0;
 
-        /// Get descendants.
-        final Element? cmtCountElement = subtextElement
-            .querySelectorAll(_cmtCountSelector)
-            .lastOrNull;
-        final String cmtCountStr =
-            cmtCountElement?.nodes.firstOrNull?.text
-                ?.split('\u{00A0}')
-                .firstOrNull ??
-            '';
-        final int cmtCount = int.tryParse(cmtCountStr) ?? 0;
+      final Element? titlelineElement = titleElement.querySelector(
+        _titlelineSelector,
+      );
+      final String title = titlelineElement?.nodes.firstOrNull?.text ?? '';
+      final String url = titlelineElement?.attributes['href'] ?? '';
 
-        /// Get title;
-        final Element? titlelineElement = titleElement.querySelector(
-          _titlelineSelector,
-        );
-        final String title = titlelineElement?.nodes.firstOrNull?.text ?? '';
-        final String url = titlelineElement?.attributes['href'] ?? '';
+      final Element? ptElement = subtextElement.querySelector(_pointSelector);
 
-        /// Get points.
-        final Element? ptElement = subtextElement.querySelector(_pointSelector);
+      final String? pointsStr = ptElement?.nodes.firstOrNull?.text;
+      final int? points = int.tryParse(pointsStr?.split(' ').firstOrNull ?? '');
 
-        /// Example: "80 points"
-        final String? pointsStr = ptElement?.nodes.firstOrNull?.text;
-        final int? points = int.tryParse(
-          pointsStr?.split(' ').firstOrNull ?? '',
-        );
+      Story story = Story(
+        id: id,
+        time: timestamp ?? 0,
+        score: points ?? 0,
+        by: user ?? '',
+        text: '',
+        kids: const <int>[],
+        hidden: false,
+        descendants: cmtCount,
+        title: title,
+        type: 'story',
+        url: storyType == StoryType.ask || url.startsWith('item?id=')
+            ? '$_itemBaseUrl$id'
+            : url,
+        parts: const <int>[],
+      );
 
-        if (id == null) continue;
-
-        Story story = Story(
-          id: id,
-          time: timestamp ?? 0,
-          score: points ?? 0,
-          by: user ?? '',
-          text: '',
-          kids: const <int>[],
-          hidden: false,
-          descendants: cmtCount,
-          title: title,
-          type: 'story',
-          url: storyType == StoryType.ask ? '$_itemBaseUrl$id' : url,
-          parts: const <int>[],
-        );
-
-        /// If it is a story about launching or from ask section, then
-        /// we need to fetch it from API since the html doesn't contain
-        /// too much info.
-        if (timestamp == null ||
-            url.isEmpty ||
-            url.contains('item?id=') ||
-            title.contains('Launch HN:') ||
-            title.contains('Ask HN:')) {
-          final Story? fallbackStory = await _hackerNewsRepository
-              .fetchStory(id: id)
-              .timeout(AppDurations.fiveSeconds);
-          if (fallbackStory != null) {
-            story = fallbackStory;
-          }
+      // Web-only feeds load the full text when the thread opens.
+      if (!storyType.isWebOnly &&
+          (timestamp == null ||
+              url.isEmpty ||
+              url.contains('item?id=') ||
+              title.contains('Launch HN:') ||
+              title.contains('Ask HN:'))) {
+        final Story? fallbackStory = await _hackerNewsRepository
+            .fetchStory(id: id)
+            .timeout(AppDurations.fiveSeconds);
+        if (fallbackStory != null) {
+          story = fallbackStory;
         }
-
-        /// Duplicate story means we are done fetching all the stories.
-        if (fetchedStoryIds.contains(story.id)) return;
-
-        fetchedStoryIds.add(story.id);
-        yield story;
       }
 
-      /// Due to rate limiting, we have a short break here.
-      await Future<void>.delayed(AppDurations.twoSeconds);
-      return;
+      yield story;
     }
+    // Space out consecutive page requests to avoid rate limiting.
+    if (titles.isNotEmpty) await Future<void>.delayed(AppDurations.twoSeconds);
+    _completeListPage(storyType, page, document);
   }
 
   static const String _favoritesBaseUrl =
@@ -378,8 +414,46 @@ class HackerNewsWebRepository with Loggable {
   String get _commentIndentSelector =>
       _remoteConfigCubit.state.commentIndentSelector;
 
-  Stream<Comment> fetchCommentsStream(Item item) async* {
+  /// The marker Hacker News prints in the head of a dead comment. It is only
+  /// present on pages requested by a user who turned on showdead.
+  static const String _deadMarker = '[dead]';
+
+  /// The login link of the top bar, which a logged in user does not get.
+  static const String _loginLinkSelector =
+      '.pagetop a[href^="login"], .pagetop a[href^="/login"]';
+
+  final StreamController<ThreadVouches> _threadVouches =
+      StreamController<ThreadVouches>.broadcast();
+
+  /// Includes vouches made on the website without fetching extra pages.
+  Stream<ThreadVouches> get threadVouches => _threadVouches.stream;
+
+  void _readVouches(Document page) {
+    final String? username = page.querySelector('.pagetop a#me')?.text.trim();
+    if (username == null || username.isEmpty) return;
+    // The action HN offers tells us the current state. Missing links can
+    // mean the user is no longer eligible, so leave those items alone.
+    final Map<int, bool> vouched = <int, bool>{
+      for (final VouchLink link in VouchLink.fromPage(page))
+        link.id: link.unvouch,
+    };
+    if (vouched.isNotEmpty) {
+      _threadVouches.add((username: username, vouched: vouched));
+    }
+  }
+
+  /// Fetches the comments of [item] from its Hacker News page.
+  ///
+  /// When [cookie] holds the session of a user who has showdead turned on in
+  /// their Hacker News profile, the page includes dead comments with their
+  /// text and they are yielded with [Comment.dead] set. A request carrying
+  /// [cookie] is never cached and never leaves for the fallback backend.
+  ///
+  /// If Hacker News returns a signed-out page, the rest of this thread loads
+  /// anonymously without changing the saved session.
+  Stream<Comment> fetchCommentsStream(Item item, {String? cookie}) async* {
     final bool isOnWifi = await _isOnWifi;
+    String? pageCookie = cookie;
     final int itemId = item.id;
     final int? descendants = item is Story ? item.descendants : null;
     int parentTextCount = 0;
@@ -388,8 +462,12 @@ class HackerNewsWebRepository with Loggable {
       try {
         final Uri url = Uri.parse('$_itemBaseUrl$itemId&p=$page');
         final Options option = Options(
-          headers: _headers,
+          headers: <String, String>{
+            ..._headers,
+            HttpHeaders.cookieHeader: ?pageCookie,
+          },
           persistentConnection: true,
+          followRedirects: pageCookie == null,
         );
 
         /// Be more conservative while user is on wifi.
@@ -406,6 +484,15 @@ class HackerNewsWebRepository with Loggable {
         }
 
         final Document document = parse(data);
+
+        if (pageCookie != null) {
+          if (document.querySelector(_loginLinkSelector) != null) {
+            pageCookie = null;
+          } else {
+            _readVouches(document);
+          }
+        }
+
         final List<Element> elements = document.querySelectorAll(
           _athingComtrSelector,
         );
@@ -414,7 +501,6 @@ class HackerNewsWebRepository with Loggable {
         final int statusCode = e.response?.statusCode ?? 0;
 
         logError('error($statusCode) fetching comments on page $page: $e');
-        logError('error($statusCode) headers: ${e.response?.headers}');
 
         if (statusCode == HttpStatus.tooManyRequests) {
           final String retryAfter =
@@ -439,6 +525,9 @@ class HackerNewsWebRepository with Loggable {
     if (descendants == 0 && item.kids.isEmpty) return;
 
     final Set<int> fetchedCommentIds = <int>{};
+
+    /// Dead comments are not part of a story's comment count.
+    int liveCommentCount = 0;
     int page = 1;
     Iterable<Element> elements = await fetchElements(page);
     final Map<int, int> indentToParentId = <int, int>{};
@@ -458,7 +547,7 @@ class HackerNewsWebRepository with Loggable {
           _commentTextSelector,
         );
         final String parsedText = await compute(
-          _parseCommentTextHtml,
+          HtmlUtils.parseHtml,
           cmtTextElement?.innerHtml ?? '',
         );
 
@@ -467,6 +556,10 @@ class HackerNewsWebRepository with Loggable {
           _commentHeadSelector,
         );
         final String? cmtAuthor = cmtHeadElement?.text;
+        final bool isDead =
+            (cmtHeadElement?.parent ?? element.querySelector('.comhead'))?.text
+                .contains(_deadMarker) ??
+            false;
 
         /// Get comment age.
         final Element? cmtAgeElement = element.querySelector(
@@ -502,7 +595,7 @@ class HackerNewsWebRepository with Loggable {
           by: cmtAuthor ?? '',
           text: parsedText,
           kids: const <int>[],
-          dead: false,
+          dead: isDead,
           deleted: false,
           hidden: false,
           level: indent,
@@ -518,6 +611,7 @@ class HackerNewsWebRepository with Loggable {
         if (fetchedCommentIds.contains(cmt.id)) return;
 
         fetchedCommentIds.add(cmt.id);
+        if (!isDead) liveCommentCount++;
         yield cmt;
       }
 
@@ -530,7 +624,7 @@ class HackerNewsWebRepository with Loggable {
         throw ParsingException(itemId: itemId);
       }
 
-      if (descendants != null && fetchedCommentIds.length >= descendants) {
+      if (descendants != null && liveCommentCount >= descendants) {
         return;
       }
 
@@ -546,32 +640,6 @@ class HackerNewsWebRepository with Loggable {
     final List<ConnectivityResult> status = await Connectivity()
         .checkConnectivity();
     return status.contains(ConnectivityResult.wifi);
-  }
-
-  static Future<String> _parseCommentTextHtml(String text) async {
-    return HtmlUnescape()
-        .convert(text)
-        .replaceAllMapped(
-          RegExp(r'\<div class="reply"\>(.*?)\<\/div\>', dotAll: true),
-          (Match match) => '',
-        )
-        .replaceAllMapped(
-          RegExp(r'\<span class="(.*?)"\>(.*?)\<\/span\>', dotAll: true),
-          (Match match) => '${match[2]}',
-        )
-        .replaceAllMapped(
-          RegExp(r'\<p\>(.*?)\<\/p\>', dotAll: true),
-          (Match match) => '\n\n${match[1]}',
-        )
-        .replaceAllMapped(
-          RegExp(r'\<a href=\"(.*?)\".*?\>.*?\<\/a\>'),
-          (Match match) => match[1] ?? '',
-        )
-        .replaceAllMapped(
-          RegExp(r'\<i\>(.*?)\<\/i\>'),
-          (Match match) => '*${match[1]}*',
-        )
-        .trim();
   }
 
   @override

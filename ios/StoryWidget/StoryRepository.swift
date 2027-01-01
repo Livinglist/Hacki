@@ -10,7 +10,7 @@ public class StoryRepository {
     
     // MARK: - Story related.
     
-    public func fetchAllStories(from storyType: StoryType, onStoryFetched: @escaping (Story) -> Void) async -> Void {
+    func fetchAllStories(from storyType: StoryType, onStoryFetched: @escaping (Story) -> Void) async -> Void {
         let storyIds = await fetchStoryIds(from: storyType)
         for id in storyIds {
             let story = await self.fetchStory(id)
@@ -20,20 +20,37 @@ public class StoryRepository {
         }
     }
     
-    public func fetchStoryIds(from storyType: StoryType) async -> [Int] {
-        let response =  await AF.request("\(self.baseUrl)\(storyType.rawValue)stories.json").serializingString().response
-        guard response.data != nil else { return [Int]() }
-        let storyIds = try? JSONDecoder().decode([Int].self, from: response.data!)
-        return storyIds ?? [Int]()
+    func fetchStoryIds(from type: StoryType) async -> [Int] {
+        let response = await AF.request(
+            type.url,
+            requestModifier: { $0.timeoutInterval = 5 }
+        ).validate().serializingData().response
+        guard let data = response.value else { return [] }
+        return (try? type.storyIDs(from: data)) ?? []
     }
-    
-    public func fetchStoryIds(from storyType: String) async -> [Int] {
-        let response =  await AF.request("\(self.baseUrl)\(storyType)stories.json").serializingString().response
-        guard response.data != nil else { return [Int]() }
-        let storyIds = try? JSONDecoder().decode([Int].self, from: response.data!)
-        return storyIds ?? [Int]()
+
+    func fetchStories(from type: StoryType, limit: Int) async -> [Story] {
+        let ids = await fetchStoryIds(from: type)
+        var stories: [Story] = []
+        // Allow one more batch for missing or deleted items without scanning the entire feed.
+        for offset in [0, limit] {
+            let batch = ids.dropFirst(offset).prefix(limit - stories.count)
+            guard !batch.isEmpty else { break }
+            let fetched = await withTaskGroup(of: (Int, Story?).self) { group in
+                for id in batch {
+                    group.addTask { (id, await self.fetchStory(id)) }
+                }
+                var byID: [Int: Story] = [:]
+                for await (id, story) in group where story?.title.isNotNullOrEmpty == true {
+                    byID[id] = story
+                }
+                return batch.compactMap { byID[$0] }
+            }
+            stories.append(contentsOf: fetched)
+        }
+        return stories
     }
-    
+
     public func fetchStories(ids: [Int], onStoryFetched: @escaping (Story) -> Void) async -> Void {
         for id in ids {
             let story = await fetchStory(id)
@@ -44,7 +61,10 @@ public class StoryRepository {
     }
     
     public func fetchStory(_ id: Int) async -> Story?{
-        let response = await AF.request("\(self.baseUrl)item/\(id).json").serializingString().response
+        let response = await AF.request(
+            "\(baseUrl)item/\(id).json",
+            requestModifier: { $0.timeoutInterval = 5 }
+        ).serializingString().response
         if let data = response.data,
            var story = try? JSONDecoder().decode(Story.self, from: data) {
             let formattedText = story.text.htmlStripped

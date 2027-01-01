@@ -348,6 +348,36 @@ class LinkableSpan extends WidgetSpan {
        );
 }
 
+void _copyLink(String url) {
+  if (url.isEmpty) return;
+  Clipboard.setData(ClipboardData(text: url)).whenComplete(() {
+    HapticFeedbackUtils.selection();
+    navigatorKey.currentContext?.showSnackBar(content: 'Link copied.'.i18n);
+  });
+}
+
+/// A [TextSpan] takes one recognizer. Let taps compete with long presses
+/// so copying a link never opens it or collapses the comment.
+class _LinkTapGestureRecognizer extends TapGestureRecognizer {
+  _LinkTapGestureRecognizer(String url) {
+    _longPress.onLongPress = () => _copyLink(url);
+  }
+
+  final LongPressGestureRecognizer _longPress = LongPressGestureRecognizer();
+
+  @override
+  void addAllowedPointer(PointerDownEvent event) {
+    super.addAllowedPointer(event);
+    _longPress.addPointer(event);
+  }
+
+  @override
+  void dispose() {
+    _longPress.dispose();
+    super.dispose();
+  }
+}
+
 /// Raw TextSpan builder for more control on the RichText.
 ///
 /// When using text spans for links, the caller owns the recognizers reported
@@ -368,7 +398,8 @@ TextSpan buildTextSpan(
         if (useTextSpansForLinks) {
           final TapGestureRecognizer? recognizer = onOpen == null
               ? null
-              : (TapGestureRecognizer()..onTap = () => onOpen(element));
+              : (_LinkTapGestureRecognizer(element.url)
+                  ..onTap = () => onOpen(element));
           if (recognizer != null) onLinkRecognizerCreated?.call(recognizer);
           return TextSpan(
             text: element.text,
@@ -391,17 +422,7 @@ TextSpan buildTextSpan(
           return WidgetSpan(
             child: InkWell(
               enableFeedback: false,
-              onLongPress: () {
-                final String url = element.url;
-                if (url.isNotEmpty) {
-                  Clipboard.setData(ClipboardData(text: url)).whenComplete(() {
-                    HapticFeedbackUtils.selection();
-                    navigatorKey.currentContext?.showSnackBar(
-                      content: 'Link copied.'.i18n,
-                    );
-                  });
-                }
-              },
+              onLongPress: () => _copyLink(element.url),
               onTap: () {
                 onOpen?.call(element);
               },

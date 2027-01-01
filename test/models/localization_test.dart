@@ -79,6 +79,24 @@ void main() {
     );
   });
 
+  test('feed descriptions keep the Ask HN and Show HN names', () {
+    for (final String language in L10n.languageNames.keys) {
+      L10n.languageCode = language;
+      expect(StoryType.ask.description, contains('Ask HN'), reason: language);
+      expect(StoryType.show.description, contains('Show HN'), reason: language);
+      expect(
+        StoryType.askNew.description,
+        contains('Ask HN'),
+        reason: language,
+      );
+      expect(
+        StoryType.showNew.description,
+        contains('Show HN'),
+        reason: language,
+      );
+    }
+  });
+
   test('existing enum and preference objects use the current language', () {
     const ItemMenuAction action = ItemMenuAction.reply;
     const SkipButtonsPreference preference = SkipButtonsPreference();

@@ -188,6 +188,123 @@ void main() {
     expect(find.text('View in separate thread'), findsNothing);
   });
 
+  testWidgets('offers Flag on a live comment', (WidgetTester tester) async {
+    await openMenu(tester);
+
+    expect(find.text('Flag'), findsOneWidget);
+    expect(find.text('Vouch'), findsNothing);
+    expect(find.text('Unvouch'), findsNothing);
+  });
+
+  final Comment deadComment = Comment.fromJson(const <String, dynamic>{
+    'id': 2,
+    'by': 'pg',
+    'text': 'A dead comment',
+    'dead': true,
+  });
+
+  for (final String type in <String>['story', 'comment']) {
+    for (final String status in <String>['live', 'dead', 'deleted']) {
+      final Map<String, dynamic> data = <String, dynamic>{
+        'id': 3,
+        'type': type,
+        'by': 'pg',
+        if (type == 'story') 'title': 'A story' else 'text': 'A comment',
+        'dead': status != 'live',
+        'deleted': status == 'deleted',
+      };
+      final Item item = type == 'story'
+          ? Story.fromJson(data)
+          : Comment.fromJson(data);
+      for (final bool vouched in <bool>[false, true]) {
+        final String saved = vouched ? 'with' : 'without';
+        testWidgets('vouch actions on a $status $type $saved a saved vouch', (
+          WidgetTester tester,
+        ) async {
+          when(() => authBloc.state).thenReturn(
+            const AuthState.init().copyWith(
+              user: const User.emptyWithId('me'),
+              isLoggedIn: true,
+              vouchedItemIds: <int>{if (vouched) item.id},
+            ),
+          );
+          MenuAction? result;
+          await openMenu(
+            tester,
+            item: item,
+            onResult: (MenuAction? value) => result = value,
+          );
+
+          if (status != 'dead') {
+            expect(find.byType(MorePopupMenu), findsOneWidget);
+            expect(find.text('Vouch'), findsNothing);
+            expect(find.text('Unvouch'), findsNothing);
+            return;
+          }
+          expect(find.text(vouched ? 'Vouch' : 'Unvouch'), findsNothing);
+          await tester.tap(find.text(vouched ? 'Unvouch' : 'Vouch'));
+          await tester.pumpAndSettle();
+          expect(result, vouched ? MenuAction.unvouch : MenuAction.vouch);
+        });
+      }
+    }
+  }
+
+  for (final Comment item in <Comment>[_comment, deadComment]) {
+    testWidgets(
+      'offers Unflag on a flagged ${item.dead ? 'dead' : 'live'} comment',
+      (WidgetTester tester) async {
+        when(() => authBloc.state).thenReturn(
+          const AuthState.init().copyWith(
+            user: const User.emptyWithId('me'),
+            isLoggedIn: true,
+            flaggedItemIds: <int>{item.id},
+          ),
+        );
+        MenuAction? result;
+        await openMenu(
+          tester,
+          item: item,
+          onResult: (MenuAction? value) => result = value,
+        );
+
+        expect(find.text('Flag'), findsNothing);
+        expect(find.text('Vouch'), item.dead ? findsOneWidget : findsNothing);
+        await tester.tap(find.text('Unflag'));
+        await tester.pumpAndSettle();
+        expect(result, MenuAction.flag);
+      },
+    );
+  }
+
+  testWidgets('a dead comment can be vouched for but not voted on', (
+    WidgetTester tester,
+  ) async {
+    MenuAction? result;
+    await openMenu(
+      tester,
+      item: deadComment,
+      onResult: (MenuAction? value) => result = value,
+    );
+
+    for (final String label in <String>[
+      'Reply',
+      'Upvote',
+      'Downvote',
+      'Flag',
+      'Unflag',
+      'Unvouch',
+    ]) {
+      expect(find.text(label), findsNothing, reason: label);
+    }
+    expect(find.text('Share'), findsOneWidget);
+    expect(find.text('Block'), findsOneWidget);
+
+    await tester.tap(find.text('Vouch'));
+    await tester.pumpAndSettle();
+    expect(result, MenuAction.vouch);
+  });
+
   testWidgets('Cancel remains available when every action is disabled', (
     WidgetTester tester,
   ) async {

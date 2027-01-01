@@ -17,6 +17,9 @@ import 'package:share_plus/share_plus.dart';
 
 @optionalTypeArgs
 mixin ItemActionMixin<T extends StatefulWidget> on State<T> {
+  /// Hacker News only lets users with more karma than this vouch.
+  static const int _vouchKarmaThreshold = 30;
+
   void showSnackBar({
     required String content,
     VoidCallback? action,
@@ -58,7 +61,7 @@ mixin ItemActionMixin<T extends StatefulWidget> on State<T> {
   }) {
     HapticFeedbackUtils.light();
 
-    if (item.dead || item.deleted) {
+    if (item.deleted || (item.dead && !_isDeadShown(item))) {
       return;
     }
 
@@ -86,7 +89,7 @@ mixin ItemActionMixin<T extends StatefulWidget> on State<T> {
         );
       },
     ).then((MenuAction? action) {
-      if (action != null) {
+      if (mounted && action != null) {
         switch (action) {
           case MenuAction.upvote:
             break;
@@ -98,6 +101,9 @@ mixin ItemActionMixin<T extends StatefulWidget> on State<T> {
             onShareTapped(item, rect, parent: parent);
           case MenuAction.flag:
             onFlagTapped(item);
+          case MenuAction.vouch:
+          case MenuAction.unvouch:
+            onVouchTapped(item, unvouch: action == MenuAction.unvouch);
           case MenuAction.block:
             onBlockTapped(item, isBlocked: isBlocked);
           case MenuAction.cancel:
@@ -163,16 +169,76 @@ mixin ItemActionMixin<T extends StatefulWidget> on State<T> {
     }
   }
 
-  void onFlagTapped(Item item) {
-    showDialog<bool>(
+  Future<void> onFlagTapped(Item item) async {
+    final AuthBloc auth = context.read<AuthBloc>();
+    final AuthState account = auth.state;
+    if (!account.isLoggedIn) {
+      showSnackBar(
+        content: 'You need to log in first.'.i18n,
+        persist: false,
+        action: onLoginTapped,
+        label: 'Log in'.i18n,
+      );
+      return;
+    }
+
+    final bool isStory = item is Story;
+    final bool unflag = account.flaggedItemIds.contains(item.id);
+    if (!unflag) {
+      final bool? confirmed = await _confirmFlag(item);
+      if (!mounted ||
+          confirmed != true ||
+          auth.state.username != account.username) {
+        return;
+      }
+    }
+
+    auth.add(
+      AuthFlag(
+        item: item,
+        unflag: unflag,
+        onResult: ({required bool success}) {
+          if (!mounted || auth.state.username != account.username) return;
+          if (success) {
+            showSnackBar(
+              content: switch ((isStory, unflag)) {
+                (true, false) => 'Story flagged!'.i18n,
+                (false, false) => 'Comment flagged!'.i18n,
+                (true, true) => 'Story unflagged!'.i18n,
+                (false, true) => 'Comment unflagged!'.i18n,
+              },
+            );
+            HapticFeedbackUtils.success();
+          } else {
+            showErrorSnackBar(
+              unflag
+                  ? 'Could not confirm flag removal on Hacker News.'.i18n
+                  : 'Could not confirm the flag on Hacker News.'.i18n,
+            );
+            HapticFeedbackUtils.error();
+          }
+        },
+      ),
+    );
+  }
+
+  Future<bool?> _confirmFlag(Item item) {
+    final bool isStory = item is Story;
+    return showDialog<bool>(
       context: context,
       builder: (BuildContext context) {
         return AlertDialog(
-          title: Text('Flag this comment?'.i18n),
+          title: Text(
+            isStory ? 'Flag this story?'.i18n : 'Flag this comment?'.i18n,
+          ),
           content: Text(
-            'Flag this comment posted by {author}?'.i18nWith(<String, Object>{
-              'author': item.by,
-            }),
+            isStory
+                ? 'Flag this story posted by {author}?'.i18nWith(
+                    <String, Object>{'author': item.by},
+                  )
+                : 'Flag this comment posted by {author}?'.i18nWith(
+                    <String, Object>{'author': item.by},
+                  ),
             style: const TextStyle(color: Palette.grey),
           ),
           actions: <Widget>[
@@ -187,13 +253,109 @@ mixin ItemActionMixin<T extends StatefulWidget> on State<T> {
           ],
         );
       },
-    ).then((bool? yesTapped) {
-      if (mounted && (yesTapped ?? false)) {
-        context.read<AuthBloc>().add(AuthFlag(item: item));
-        showSnackBar(content: 'Comment flagged!'.i18n);
-        HapticFeedbackUtils.success();
+    );
+  }
+
+  /// A visible link story can have a title without any body text.
+  bool _isDeadShown(Item item) =>
+      context.read<PreferenceCubit>().state.isShowDeadEnabled &&
+      (item.isDeadWithText || (item is Story && item.title.trim().isNotEmpty));
+
+  Future<void> onVouchTapped(Item item, {bool unvouch = false}) async {
+    if (!item.supportsVouching) return;
+    final AuthBloc auth = context.read<AuthBloc>();
+    final AuthState account = auth.state;
+    if (!account.isLoggedIn) {
+      showSnackBar(
+        content: 'You need to log in to vouch.'.i18n,
+        persist: false,
+        action: onLoginTapped,
+        label: 'Log in'.i18n,
+      );
+      return;
+    }
+
+    // A thread refresh can change the menu while the sheet is closing.
+    if (account.vouchedItemIds.contains(item.id) != unvouch) return;
+
+    // Withdrawing a vouch should still work if the user's karma has fallen
+    // or the profile hasn't finished loading.
+    if (!unvouch) {
+      if (account.user.karma <= _vouchKarmaThreshold) {
+        HapticFeedbackUtils.error();
+        showSnackBar(
+          content: 'You need more than {karma} karma to vouch.'.i18nWith(
+            <String, Object>{'karma': _vouchKarmaThreshold},
+          ),
+        );
+        return;
       }
-    });
+      final bool? confirmed = await _confirmVouch(item);
+      if (!mounted ||
+          confirmed != true ||
+          auth.state.username != account.username) {
+        return;
+      }
+    }
+
+    auth.add(
+      AuthVouch(
+        item: item,
+        unvouch: unvouch,
+        onResult: ({required bool success}) {
+          if (!mounted || auth.state.username != account.username) return;
+          if (success) {
+            showSnackBar(
+              content: switch ((unvouch, item is Story)) {
+                (true, _) => 'Vouch removed.'.i18n,
+                (false, true) => 'Story vouched!'.i18n,
+                (false, false) => 'Comment vouched!'.i18n,
+              },
+            );
+            HapticFeedbackUtils.success();
+          } else {
+            showErrorSnackBar();
+            HapticFeedbackUtils.error();
+          }
+        },
+      ),
+    );
+  }
+
+  Future<bool?> _confirmVouch(Item item) {
+    final bool isStory = item is Story;
+    return showDialog<bool>(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: Text(
+            isStory
+                ? 'Vouch for this story?'.i18n
+                : 'Vouch for this comment?'.i18n,
+          ),
+          content: Text(
+            isStory
+                ? 'Vouch for this dead story posted by {author} so that it '
+                          'may be restored?'
+                      .i18nWith(<String, Object>{'author': item.by})
+                : 'Vouch for this dead comment posted by {author} so that it '
+                          'may be restored?'
+                      .i18nWith(<String, Object>{'author': item.by}),
+            style: const TextStyle(color: Palette.grey),
+          ),
+          actions: <Widget>[
+            TextButton(
+              onPressed: () => context.pop(false),
+              child: Text('Cancel'.i18n),
+            ),
+            TextButton(
+              onPressed: () => context.pop(true),
+              child: Text('Yes'.i18n),
+            ),
+          ],
+        );
+      },
+    );
   }
 
   void onBlockTapped(Item item, {required bool isBlocked}) {

@@ -1,56 +1,28 @@
-import AppIntents
-import SwiftData
+import Foundation
+import SwiftSoup
 
-public enum StoryType: String, Equatable, CaseIterable, AppEnum, Codable {
-    case top = "top"
-    case best = "best"
-    case new = "new"
-    case ask = "ask"
-    case show = "show"
-    case jobs = "job"
-    
-    public var icon: String {
+/// A widget feed backed by the Firebase API or a Hacker News list page.
+enum StoryType {
+    case api(String)
+    case web(String)
+
+    var url: String {
         switch self {
-        case .top:
-            return "flame"
-        case .best:
-            return "medal"
-        case .new:
-            return "rectangle.dashed"
-        case .ask:
-            return "questionmark.bubble"
-        case .show:
-            return "sparkles.tv"
-        case .jobs:
-            return "briefcase"
+        case .api(let endpoint): return "https://hacker-news.firebaseio.com/v0/\(endpoint).json"
+        case .web(let path): return "https://news.ycombinator.com/\(path)"
         }
     }
-    
-    public var label: String {
+
+    func storyIDs(from data: Data) throws -> [Int] {
+        let ids: [Int]
         switch self {
-        case .jobs:
-            return "jobs"
-        default:
-            return self.rawValue
+        case .api:
+            ids = try JSONDecoder().decode([Int].self, from: data)
+        case .web:
+            let page = try SwiftSoup.parse(String(decoding: data, as: UTF8.self))
+            ids = try page.select("#hnmain tr.athing[id]:not(.comtr)").compactMap { Int($0.id()) }
         }
+        var seen = Set<Int>()
+        return ids.filter { $0 > 0 && seen.insert($0).inserted }
     }
-    
-    public var isDownloadable: Bool {
-        switch self {
-        case .top, .ask, .best:
-            return true
-        default:
-            return false
-        }
-    }
-    
-    public static var typeDisplayRepresentation: TypeDisplayRepresentation = "Story Type"
-    public static var caseDisplayRepresentations: [StoryType : DisplayRepresentation] = [
-        .top: "Top",
-        .best: "Best",
-        .new: "New",
-        .ask: "Ask HN",
-        .show: "Show HN",
-        .jobs: "YC Jobs"
-    ]
 }

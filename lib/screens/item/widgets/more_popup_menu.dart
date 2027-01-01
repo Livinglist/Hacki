@@ -34,6 +34,12 @@ class MorePopupMenu extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final bool flagged = context.select(
+      (AuthBloc bloc) => bloc.state.flaggedItemIds.contains(item.id),
+    );
+    final bool vouched = context.select(
+      (AuthBloc bloc) => bloc.state.vouchedItemIds.contains(item.id),
+    );
     return BlocProvider<VoteCubit>(
       create: (BuildContext context) =>
           VoteCubit(item: item, authBloc: context.read<AuthBloc>()),
@@ -189,7 +195,7 @@ class MorePopupMenu extends StatelessWidget {
                     title: Text('Search in thread'.i18n),
                     onTap: onSearchInThreadTapped,
                   ),
-                if (onReplyTapped != null)
+                if (onReplyTapped != null && !item.dead)
                   ItemMenuAction.reply: ListTile(
                     leading: const Icon(Icons.message),
                     title: Text('Reply'.i18n),
@@ -198,45 +204,50 @@ class MorePopupMenu extends StatelessWidget {
                       onReplyTapped?.call();
                     },
                   ),
-                ItemMenuAction.upvote: ListTile(
-                  leading: Icon(
-                    upvoted
-                        ? Icons.thumb_up_rounded
-                        : Icons.thumb_up_off_alt_outlined,
-                    color: upvoted
-                        ? Theme.of(context).colorScheme.primary
+                // A dead item cannot receive votes or new flags.
+                if (!item.dead)
+                  ItemMenuAction.upvote: ListTile(
+                    leading: Icon(
+                      upvoted
+                          ? Icons.thumb_up_rounded
+                          : Icons.thumb_up_off_alt_outlined,
+                      color: upvoted
+                          ? Theme.of(context).colorScheme.primary
+                          : null,
+                    ),
+                    title: Text(
+                      upvoted ? 'Upvoted'.i18n : 'Upvote'.i18n,
+                      style: upvoted
+                          ? TextStyle(
+                              color: Theme.of(context).colorScheme.primary,
+                            )
+                          : null,
+                    ),
+                    subtitle: item is Story
+                        ? Text(item.score.toString())
                         : null,
+                    onTap: context.read<VoteCubit>().upvote,
                   ),
-                  title: Text(
-                    upvoted ? 'Upvoted'.i18n : 'Upvote'.i18n,
-                    style: upvoted
-                        ? TextStyle(
-                            color: Theme.of(context).colorScheme.primary,
-                          )
-                        : null,
+                if (!item.dead)
+                  ItemMenuAction.downvote: ListTile(
+                    leading: Icon(
+                      downvoted
+                          ? Icons.thumb_down_rounded
+                          : Icons.thumb_down_off_alt_outlined,
+                      color: downvoted
+                          ? Theme.of(context).colorScheme.primary
+                          : null,
+                    ),
+                    title: Text(
+                      downvoted ? 'Downvoted'.i18n : 'Downvote'.i18n,
+                      style: downvoted
+                          ? TextStyle(
+                              color: Theme.of(context).colorScheme.primary,
+                            )
+                          : null,
+                    ),
+                    onTap: context.read<VoteCubit>().downvote,
                   ),
-                  subtitle: item is Story ? Text(item.score.toString()) : null,
-                  onTap: context.read<VoteCubit>().upvote,
-                ),
-                ItemMenuAction.downvote: ListTile(
-                  leading: Icon(
-                    downvoted
-                        ? Icons.thumb_down_rounded
-                        : Icons.thumb_down_off_alt_outlined,
-                    color: downvoted
-                        ? Theme.of(context).colorScheme.primary
-                        : null,
-                  ),
-                  title: Text(
-                    downvoted ? 'Downvoted'.i18n : 'Downvote'.i18n,
-                    style: downvoted
-                        ? TextStyle(
-                            color: Theme.of(context).colorScheme.primary,
-                          )
-                        : null,
-                  ),
-                  onTap: context.read<VoteCubit>().downvote,
-                ),
                 ItemMenuAction.favorite: BlocBuilder<FavCubit, FavState>(
                   builder: (BuildContext context, FavState state) {
                     final bool isFav = state.favIds.contains(item.id);
@@ -257,11 +268,30 @@ class MorePopupMenu extends StatelessWidget {
                   title: Text('Share'.i18n),
                   onTap: () => context.pop(MenuAction.share),
                 ),
-                ItemMenuAction.flag: ListTile(
-                  leading: const Icon(Icons.local_police),
-                  title: Text('Flag'.i18n),
-                  onTap: () => context.pop(MenuAction.flag),
-                ),
+                if (item.supportsVouching)
+                  ItemMenuAction.vouch: ListTile(
+                    leading: Icon(
+                      ItemMenuAction.vouch.icon,
+                      color: vouched
+                          ? Theme.of(context).colorScheme.primary
+                          : null,
+                    ),
+                    title: Text(vouched ? 'Unvouch'.i18n : 'Vouch'.i18n),
+                    onTap: () => context.pop(
+                      vouched ? MenuAction.unvouch : MenuAction.vouch,
+                    ),
+                  ),
+                if (!item.dead || flagged)
+                  ItemMenuAction.flag: ListTile(
+                    leading: Icon(
+                      ItemMenuAction.flag.icon,
+                      color: flagged
+                          ? Theme.of(context).colorScheme.primary
+                          : null,
+                    ),
+                    title: Text(flagged ? 'Unflag'.i18n : 'Flag'.i18n),
+                    onTap: () => context.pop(MenuAction.flag),
+                  ),
                 ItemMenuAction.block: ListTile(
                   leading: Icon(
                     isBlocked ? Icons.visibility : Icons.visibility_off,

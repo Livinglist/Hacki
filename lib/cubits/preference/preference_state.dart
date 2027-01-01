@@ -130,6 +130,8 @@ class PreferenceState extends Equatable {
 
   bool get shouldHighlightNewComments => _isOn<HighlightNewComments>();
 
+  bool get isShowDeadEnabled => _isOn<ShowDeadPreference>();
+
   bool get shouldPreserveCollapseStateAfterScreenExit =>
       _isOn<PreserveCollapseStateAfterScreenExit>();
 
@@ -162,24 +164,11 @@ class PreferenceState extends Equatable {
     );
   }
 
-  List<StoryType> get tabs {
-    final String result = preferences
-        .singleWhereType<TabOrderPreference>()
-        .val
-        .toString();
-    final List<int> tabIndexes = List<int>.generate(
-      result.length,
-      (int index) => result.codeUnitAt(index) - 48,
-    );
-    final List<StoryType> tabs = tabIndexes
-        .map((int index) => StoryType.values.elementAt(index))
-        .toList();
+  List<StoryType> get tabs =>
+      preferences.singleWhereType<TabOrderPreference>().tabs;
 
-    if (tabs.length < StoryType.values.length) {
-      tabs.insert(0, StoryType.values.first);
-    }
-    return tabs;
-  }
+  List<StoryType> get availableTabs =>
+      preferences.singleWhereType<TabOrderPreference>().availableTabs;
 
   StoryMarkingMode get storyMarkingMode => StoryMarkingMode.values.elementAt(
     preferences.singleWhereType<StoryMarkingModePreference>().val,

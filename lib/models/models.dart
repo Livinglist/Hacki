@@ -1,4 +1,5 @@
 export 'app_exception.dart';
+export 'changelog_entry.dart';
 export 'comments_order.dart';
 export 'date_display_format.dart';
 export 'discoverable_feature.dart';
@@ -23,3 +24,4 @@ export 'status.dart';
 export 'story_marking_mode.dart';
 export 'story_type.dart';
 export 'user.dart';
+export 'vouch_link.dart';

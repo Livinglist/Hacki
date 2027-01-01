@@ -37,11 +37,8 @@ final class RemoteConfigState extends Equatable {
   String get cmtCountSelector =>
       getString(key: 'cmtCountSelector', fallback: '''.subline > a''');
 
-  String get moreLinkSelector => getString(
-    key: 'moreLinkSelector',
-    fallback:
-        ''''#hnmain > tbody > tr:nth-child(3) > td > table > tbody > tr > td.title > a''',
-  );
+  String get moreLinkSelector =>
+      getString(key: 'moreLinkSelector', fallback: 'a.morelink');
 
   String get athingComtrSelector => getString(
     key: 'athingComtrSelector',

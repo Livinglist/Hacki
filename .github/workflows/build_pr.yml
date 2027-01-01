@@ -3,7 +3,7 @@ run-name: "Build PR #${{ github.event.issue.number }} (${{ github.event.comment.
 
 # Request a build with one exact command in a new PR Conversation comment:
 #   /build-ios     - Publish (iOS), including the signed TestFlight upload.
-#   /build-android - Signed Android APKs and AAB, saved as workflow artifacts.
+#   /build-android - Publish (Android), including Google Play internal testing.
 #   /build         - Both platforms against the same captured PR head commit.
 # The commenter needs write, maintain, or admin access. The PR must be open and
 # its branch must belong to this repository; fork PRs cannot use signed builds.
@@ -14,8 +14,9 @@ run-name: "Build PR #${{ github.event.issue.number }} (${{ github.event.comment.
 # Ordinary issues and commands embedded in other text are ignored.
 #
 # Accepted requests receive a confirmation with selected platforms, commit SHA,
-# and this workflow's run link. Follow it for progress, logs, and Android
-# artifacts. A failed authorization job explains why a request was rejected.
+# and this workflow's run link. Follow it for upload progress, logs, and signed
+# Android APK/AAB artifacts. Each platform reports its own deployment on the PR.
+# A failed authorization job explains any rejection.
 # Existing push and manual builds remain available in the platform workflows.
 #
 # GitHub listens for issue_comment workflows only on the default branch, so
@@ -26,6 +27,9 @@ on:
 
 permissions:
   contents: read
+
+env:
+  RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
 
 jobs:
   authorize:
@@ -87,20 +91,19 @@ jobs:
               return;
             }
 
-            const platforms = [
+            const labels = [
               targets.ios && 'iOS/TestFlight',
-              targets.android && 'Android APK/AAB',
-            ].filter(Boolean).join(' and ');
-            const runUrl = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+              targets.android && 'Android/Google Play internal testing',
+            ].filter(Boolean);
             await github.rest.issues.createComment({
               ...context.repo,
               issue_number: context.issue.number,
               body: [
-                `Build request accepted: \`${command}\` for **${platforms}**.`,
+                `Build request accepted: \`${command}\` for **${labels.join(' and ')}**.`,
                 '',
                 `Commit: \`${pr.head.sha}\``,
                 '',
-                `[View the GitHub Actions run](${runUrl})`,
+                `[View the GitHub Actions run](${process.env.RUN_URL})`,
               ].join('\n'),
             });
 
@@ -125,6 +128,11 @@ jobs:
     concurrency:
       group: build-pr-${{ github.event.issue.number }}-ios
       cancel-in-progress: true
+    # The called workflows grant deployment writes only to the reporting
+    # jobs. The jobs that check out the PR keep read-only repository access.
+    permissions: &publish_permissions
+      contents: read
+      deployments: write
     uses: ./.github/workflows/publish_ios.yml
     with:
       build_ref: ${{ needs.authorize.outputs.sha }}
@@ -138,7 +146,8 @@ jobs:
     concurrency:
       group: build-pr-${{ github.event.issue.number }}-android
       cancel-in-progress: true
-    uses: ./.github/workflows/build_android_apk.yml
+    permissions: *publish_permissions
+    uses: ./.github/workflows/publish_android.yml
     with:
       build_ref: ${{ needs.authorize.outputs.sha }}
       build_branch: ${{ needs.authorize.outputs.branch }}

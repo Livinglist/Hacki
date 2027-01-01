@@ -92,7 +92,8 @@ class _InThreadSearchViewState extends State<_InThreadSearchView> {
     Future<void>.delayed(AppDurations.ms300, () {
       if (!mounted) return;
       if (textEditingController.text.isEmpty &&
-          !widget.commentsCubit.state.isNewInSearchSelected) {
+          !widget.commentsCubit.state.isNewInSearchSelected &&
+          !widget.commentsCubit.state.isDeadInSearchSelected) {
         focusNode.requestFocus();
       }
 
@@ -133,9 +134,14 @@ class _InThreadSearchViewState extends State<_InThreadSearchView> {
             previous.inThreadSearchQuery != current.inThreadSearchQuery ||
             previous.inThreadSearchAuthor != current.inThreadSearchAuthor ||
             previous.inThreadSearchStatus != current.inThreadSearchStatus ||
-            previous.isNewInSearchSelected != current.isNewInSearchSelected,
+            previous.isNewInSearchSelected != current.isNewInSearchSelected ||
+            previous.isDeadInSearchSelected != current.isDeadInSearchSelected,
         builder: (BuildContext context, CommentsState state) {
           final AuthState authState = context.read<AuthBloc>().state;
+          final bool isShowDeadEnabled = context
+              .read<PreferenceCubit>()
+              .state
+              .isShowDeadEnabled;
           return Scaffold(
             resizeToAvoidBottomInset: true,
             appBar: AppBar(
@@ -170,6 +176,7 @@ class _InThreadSearchViewState extends State<_InThreadSearchView> {
                             text,
                             author: state.inThreadSearchAuthor,
                             isNewSelected: state.isNewInSearchSelected,
+                            isDeadSelected: state.isDeadInSearchSelected,
                           ),
                         ),
                       ),
@@ -201,11 +208,13 @@ class _InThreadSearchViewState extends State<_InThreadSearchView> {
                             state.inThreadSearchQuery,
                             author: state.item.by,
                             isNewSelected: state.isNewInSearchSelected,
+                            isDeadSelected: state.isDeadInSearchSelected,
                           );
                         } else {
                           widget.commentsCubit.search(
                             state.inThreadSearchQuery,
                             isNewSelected: state.isNewInSearchSelected,
+                            isDeadSelected: state.isDeadInSearchSelected,
                           );
                         }
                       },
@@ -222,11 +231,13 @@ class _InThreadSearchViewState extends State<_InThreadSearchView> {
                               state.inThreadSearchQuery,
                               author: authState.username,
                               isNewSelected: state.isNewInSearchSelected,
+                              isDeadSelected: state.isDeadInSearchSelected,
                             );
                           } else {
                             widget.commentsCubit.search(
                               state.inThreadSearchQuery,
                               isNewSelected: state.isNewInSearchSelected,
+                              isDeadSelected: state.isDeadInSearchSelected,
                             );
                           }
                         },
@@ -243,14 +254,31 @@ class _InThreadSearchViewState extends State<_InThreadSearchView> {
                               state.inThreadSearchQuery,
                               author: state.inThreadSearchAuthor,
                               isNewSelected: value,
+                              isDeadSelected: state.isDeadInSearchSelected,
                             );
                           } else {
                             widget.commentsCubit.search(
                               state.inThreadSearchQuery,
                               author: state.inThreadSearchAuthor,
                               isNewSelected: value,
+                              isDeadSelected: state.isDeadInSearchSelected,
                             );
                           }
+                        },
+                      ),
+                    ],
+                    if (isShowDeadEnabled) ...<Widget>[
+                      const SizedBox(width: Dimens.pt12),
+                      CustomChip(
+                        selected: state.isDeadInSearchSelected,
+                        label: 'dead'.i18n,
+                        onSelected: (bool value) {
+                          widget.commentsCubit.search(
+                            state.inThreadSearchQuery,
+                            author: state.inThreadSearchAuthor,
+                            isNewSelected: state.isNewInSearchSelected,
+                            isDeadSelected: value,
+                          );
                         },
                       ),
                     ],
@@ -266,6 +294,7 @@ class _InThreadSearchViewState extends State<_InThreadSearchView> {
                             '',
                             author: state.inThreadSearchAuthor,
                             isNewSelected: state.isNewInSearchSelected,
+                            isDeadSelected: state.isDeadInSearchSelected,
                           );
                         }
                         focusNode.requestFocus();

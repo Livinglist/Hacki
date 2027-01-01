@@ -10,13 +10,17 @@ extension StringExtension on String {
     return int.tryParse(match);
   }
 
-  bool get isStoryLink => contains('news.ycombinator.com/item');
-
-  String removeAllEmojis() {
-    final RegExp regex = RegExp(
-      r'(\u00a9|\u00ae|[\u2000-\u3300]|\ud83c[\ud000-\udfff]|\ud83d[\ud000-\udfff]|\ud83e[\ud000-\udfff])',
-    );
-    return replaceAllMapped(regex, (_) => '');
+  /// The item ID of a Hacker News story or comment URL.
+  int? get hackerNewsItemId {
+    final Uri? uri = Uri.tryParse(this);
+    if (uri == null ||
+        (uri.scheme != 'https' && uri.scheme != 'http') ||
+        uri.host != 'news.ycombinator.com' ||
+        uri.path != '/item') {
+      return null;
+    }
+    final int? id = int.tryParse(uri.queryParameters['id'] ?? '', radix: 10);
+    return id != null && id > 0 ? id : null;
   }
 }
 

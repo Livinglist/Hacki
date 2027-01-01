@@ -35,6 +35,13 @@ class NativeTranslationService
        _channel = channel,
        _cacheRepository = cacheRepository ?? TranslationCacheRepository();
 
+  /// Whether this build includes the native translation channel.
+  ///
+  /// Only the Play flavor bundles ML Kit on Android. The default Runner
+  /// scheme on iOS uses Apple's translation framework.
+  static bool get isIncluded =>
+      defaultTargetPlatform != TargetPlatform.android || appFlavor == 'play';
+
   static final NativeTranslationService instance = NativeTranslationService();
 
   final int cacheCapacity;

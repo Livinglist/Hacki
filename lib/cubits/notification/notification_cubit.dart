@@ -29,7 +29,8 @@ class NotificationCubit extends Cubit<NotificationState> with Loggable {
        _sembastRepository =
            sembastRepository ?? locator.get<SembastRepository>(),
        super(NotificationState.init()) {
-    _authBloc.stream.map((AuthState event) => event.username).distinct().listen(
+    final Stream<AuthState> readyAuthChanges = _authBloc.profileReadyStream;
+    readyAuthChanges.map((AuthState event) => event.username).distinct().listen(
       (String username) {
         if (username.isNotEmpty) {
           // Get the user setting.

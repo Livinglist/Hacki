@@ -44,6 +44,7 @@ void main() {
   setUp(() {
     locator.registerSingleton<Logger>(MockLogger());
     preferences = _MockPreferenceCubit();
+    when(() => preferences.state).thenReturn(PreferenceState.init());
     filters = _MockFilterCubit();
     hidden = _MockHideCubit();
     final _MockHistoryRepository history = _MockHistoryRepository();

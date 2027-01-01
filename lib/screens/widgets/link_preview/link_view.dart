@@ -1,10 +1,7 @@
 import 'dart:math';
 
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_fadein/flutter_fadein.dart';
 import 'package:hacki/blocs/blocs.dart';
-import 'package:hacki/config/constants.dart';
 import 'package:hacki/cubits/cubits.dart';
 import 'package:hacki/screens/widgets/tap_down_wrapper.dart';
 import 'package:hacki/styles/styles.dart';
@@ -25,34 +22,21 @@ class LinkView extends StatelessWidget {
     required this.bodyMaxLines,
     required this.isImageLeftAligned,
     super.key,
-    this.imageUri,
-    this.iconUri,
-    this.imagePath,
-    this.shouldShowMultiMedia = true,
+    this.image,
     this.bodyTextOverflow,
-    this.isIcon = false,
     this.hasRead = false,
     this.bgColor,
     this.radius = 0,
-  }) : shouldShowUrl = shouldShowUrl && url.isNotEmpty,
-       assert(
-         !shouldShowMultiMedia ||
-             (shouldShowMultiMedia && (imageUri != null || imagePath != null)),
-         'imageUri or imagePath cannot be null when showMultiMedia is true',
-       );
+  }) : shouldShowUrl = shouldShowUrl && url.isNotEmpty;
 
   final String metadata;
   final String url;
   final String readableUrl;
   final String title;
   final String description;
-  final String? imageUri;
-  final String? iconUri;
-  final String? imagePath;
-  final bool shouldShowMultiMedia;
+  final Widget? image;
   final bool shouldShowUrl;
   final bool hasRead;
-  final bool isIcon;
   final bool isImageLeftAligned;
   final VoidCallback onTap;
   final TextOverflow? bodyTextOverflow;
@@ -90,7 +74,7 @@ class LinkView extends StatelessWidget {
         );
 
         final List<Widget> children = <Widget>[
-          if (shouldShowMultiMedia)
+          if (image != null)
             Padding(
               padding: isImageLeftAligned
                   ? const EdgeInsets.only(right: 8, top: 5, bottom: 5)
@@ -119,69 +103,7 @@ class LinkView extends StatelessWidget {
                   color: Theme.of(context).colorScheme.surfaceContainerLow,
                   height: layoutHeight,
                   width: layoutHeight,
-                  child: imageUri == null && url.isEmpty
-                      ? FadeIn(
-                          child: Center(
-                            child: _HackerNewsImage(height: layoutHeight),
-                          ),
-                        )
-                      : () {
-                          if (imageUri?.isNotEmpty ?? false) {
-                            return CachedNetworkImage(
-                              imageUrl: imageUri!,
-                              fit: isIcon ? BoxFit.scaleDown : BoxFit.scaleDown,
-                              cacheKey: imageUri,
-                              errorWidget: (_, __, ___) {
-                                if (url.isEmpty) {
-                                  return FadeIn(
-                                    child: Center(
-                                      child: _HackerNewsImage(
-                                        height: layoutHeight,
-                                      ),
-                                    ),
-                                  );
-                                }
-                                return Center(
-                                  child: CachedNetworkImage(
-                                    imageUrl: Constants.favicon(url),
-                                    fit: BoxFit.scaleDown,
-                                    cacheKey: iconUri,
-                                    errorWidget: (_, __, ___) {
-                                      return const FadeIn(
-                                        child: Icon(
-                                          Icons.public,
-                                          size: Dimens.pt20,
-                                        ),
-                                      );
-                                    },
-                                  ),
-                                );
-                              },
-                            );
-                          } else if (url.isNotEmpty) {
-                            return Center(
-                              child: CachedNetworkImage(
-                                imageUrl: Constants.favicon(url),
-                                fit: BoxFit.scaleDown,
-                                cacheKey: iconUri,
-                                errorWidget: (_, __, ___) {
-                                  return const FadeIn(
-                                    child: Icon(
-                                      Icons.public,
-                                      size: Dimens.pt20,
-                                    ),
-                                  );
-                                },
-                              ),
-                            );
-                          } else {
-                            return FadeIn(
-                              child: Center(
-                                child: _HackerNewsImage(height: layoutHeight),
-                              ),
-                            );
-                          }
-                        }(),
+                  child: image,
                 ),
               ),
             )
@@ -190,8 +112,8 @@ class LinkView extends StatelessWidget {
           TapDownWrapper(
             onTap: onTap,
             child: SizedBox(
-              height: shouldShowMultiMedia ? layoutHeight : null,
-              width: shouldShowMultiMedia
+              height: image != null ? layoutHeight : null,
+              width: image != null
                   ? layoutWidth - layoutHeight - 8
                   : layoutWidth,
               child: Text(
@@ -211,24 +133,6 @@ class LinkView extends StatelessWidget {
           children: isImageLeftAligned ? children : children.reversed.toList(),
         );
       },
-    );
-  }
-}
-
-class _HackerNewsImage extends StatelessWidget {
-  const _HackerNewsImage({required this.height});
-
-  final double height;
-
-  @override
-  Widget build(BuildContext context) {
-    return FadeIn(
-      child: Image.asset(
-        Constants.hackerNewsLogoPath,
-        height: height,
-        width: height,
-        fit: BoxFit.fitWidth,
-      ),
     );
   }
 }

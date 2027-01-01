@@ -2,69 +2,67 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hacki/cubits/cubits.dart';
 import 'package:hacki/l10n/l10n.dart';
 import 'package:hacki/models/models.dart';
+import 'package:hacki/screens/settings/tab_settings_screen.dart';
 import 'package:hacki/styles/styles.dart';
 import 'package:hacki/utils/utils.dart';
 import 'package:material_ui/material_ui.dart';
 
-class TabBarSettings extends StatefulWidget {
+/// Shows the current home tabs in order and opens [TabSettingsScreen].
+class TabBarSettings extends StatelessWidget {
   const TabBarSettings({super.key});
 
-  @override
-  State<TabBarSettings> createState() => _TabBarSettingsState();
-}
-
-class _TabBarSettingsState extends State<TabBarSettings> {
-  static const double height = 60;
-  static const double width = 300;
+  void _openSettings(BuildContext context) {
+    HapticFeedbackUtils.selection();
+    final TabCubit tabs = context.read<TabCubit>();
+    Navigator.of(context).push<void>(
+      MaterialPageRoute<void>(
+        builder: (_) => BlocProvider<TabCubit>.value(
+          value: tabs,
+          child: const TabSettingsScreen(),
+        ),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: <Widget>[
-        Row(
+    final ThemeData theme = Theme.of(context);
+    final ColorScheme colors = theme.colorScheme;
+    final List<StoryType> tabs = context.select(
+      (TabCubit cubit) => cubit.state.tabs,
+    );
+    return ListTile(
+      title: Text('Default tab bar'.i18n),
+      onTap: () => _openSettings(context),
+      trailing: const Icon(Icons.chevron_right),
+      subtitle: Padding(
+        padding: const EdgeInsets.only(top: Dimens.pt6),
+        // Keep all selected tabs visible when translated labels need more room.
+        child: Wrap(
+          spacing: Dimens.pt4,
+          runSpacing: Dimens.pt4,
           children: <Widget>[
-            const SizedBox(width: Dimens.pt16),
-            Text('Default tab bar'.i18n),
-            const Spacer(),
-          ],
-        ),
-        BlocBuilder<TabCubit, TabState>(
-          builder: (BuildContext context, TabState state) {
-            return Center(
-              child: SizedBox(
-                height: height,
-                width: width,
-                child: ReorderableListView(
-                  scrollDirection: Axis.horizontal,
-                  physics: const NeverScrollableScrollPhysics(),
-                  onReorderItem: context.read<TabCubit>().update,
-                  onReorderStart: (_) => HapticFeedbackUtils.light(),
-                  children: <Widget>[
-                    for (final StoryType tab in state.tabs)
-                      InkWell(
-                        key: ValueKey<StoryType>(tab),
-                        child: SizedBox(
-                          width: 60,
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: <Widget>[
-                              Text(tab.label),
-                              const Icon(
-                                Icons.drag_handle_outlined,
-                                color: Palette.grey,
-                                size: TextDimens.pt14,
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                  ],
+            for (final StoryType tab in tabs)
+              Container(
+                key: ValueKey<StoryType>(tab),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: Dimens.pt8,
+                  vertical: Dimens.pt4,
+                ),
+                decoration: ShapeDecoration(
+                  color: colors.secondaryContainer,
+                  shape: const StadiumBorder(),
+                ),
+                child: Text(
+                  tab.label,
+                  style: theme.textTheme.labelSmall?.copyWith(
+                    color: colors.onSecondaryContainer,
+                  ),
                 ),
               ),
-            );
-          },
+          ],
         ),
-      ],
+      ),
     );
   }
 }

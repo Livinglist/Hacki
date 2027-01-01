@@ -3,18 +3,26 @@ import 'package:hacki/screens/screens.dart';
 abstract final class Paths {
   static const LogsPaths logs = LogsPaths._();
   static const HomePaths home = HomePaths._();
+  static const HnLoginPaths hnLogin = HnLoginPaths._();
   static const ItemPaths item = ItemPaths._();
   static const SharePaths share = SharePaths._();
   static const QrCodePaths qrCode = QrCodePaths._();
   static const WebViewPaths webView = WebViewPaths._();
   static const SettingsPaths settings = SettingsPaths._();
   static const PinsPaths pins = PinsPaths._();
+  static const ChangelogPaths changelog = ChangelogPaths._();
 }
 
 class HomePaths with RootPaths {
   const HomePaths._();
 
   String get landing => rootPath('');
+}
+
+class HnLoginPaths with RootPaths {
+  const HnLoginPaths._();
+
+  String get landing => rootPath(HnLoginScreen.routeName);
 }
 
 class ItemPaths with RootPaths {
@@ -39,6 +47,12 @@ class SettingsPaths with RootPaths {
   const SettingsPaths._();
 
   String get landing => rootPath(SettingsScreen.routeName);
+}
+
+class ChangelogPaths with RootPaths {
+  const ChangelogPaths._();
+
+  String get landing => rootPath(ChangelogScreen.routeName);
 }
 
 class SharePaths with RootPaths {

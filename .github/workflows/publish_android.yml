@@ -1,0 +1,191 @@
+name: Publish (Android)
+
+# Save signed per-ABI APKs with and without Google Play services. Only the Play
+# bundle goes to Google Play internal testing. The same applies to /build-android
+# and /build on authorized same-repository PRs (see build_pr.yml).
+on:
+  # Allow manual builds of this workflow.
+  workflow_dispatch: { }
+  workflow_call:
+    inputs:
+      build_ref:
+        description: Immutable PR head commit selected by the comment workflow.
+        required: true
+        type: string
+      build_branch:
+        description: PR head branch name used for the in-app build watermark.
+        required: true
+        type: string
+  push:
+    branches:
+      - master
+    # Only build when any of these directories has been modified.
+    paths:
+      - lib/**
+      - pubspec.lock
+      - pubspec.yaml
+      - submodules/**
+      - android/**
+      - .github/workflows/publish_android.yml
+
+permissions:
+  contents: read
+
+# Keep version codes and Play uploads in order across all three triggers.
+concurrency:
+  group: google-play-internal
+  queue: max
+
+jobs:
+  start_deployment:
+    if: github.repository == 'Livinglist/Hacki'
+    permissions:
+      deployments: write
+    uses: ./.github/workflows/start_deployment.yml
+    with:
+      environment: google-play-internal-testing
+      # PR comments run on master but publish the captured PR commit.
+      build_ref: ${{ inputs.build_ref || github.sha }}
+
+  build:
+    needs: start_deployment
+    # Keep APK builds independent of deployment reporting and store access.
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    env:
+      # PR builds use the source branch alongside the captured commit SHA;
+      # push/manual builds use the selected branch. Tags, detached builds, and
+      # builds without branch metadata use "unknown".
+      # Every branch except exactly "master" appears as a top-left watermark:
+      # text at 50% opacity, no background, no layout changes or gesture capture,
+      # even when it overlaps app views. "master" suppresses the watermark.
+      # Local Flutter builds accept the same metadata, for example:
+      # submodules/flutter/bin/flutter run --flavor play --dart-define=HACKI_BUILD_BRANCH=feat/my-change
+      # Use --dart-define=HACKI_BUILD_BRANCH=master for a local unwatermarked build.
+      HACKI_BUILD_BRANCH: ${{ inputs.build_branch || (github.ref_type == 'branch' && github.ref_name) || 'unknown' }}
+
+    steps:
+      - name: Set up Java
+        uses: actions/setup-java@v6
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Check out from git
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.build_ref || github.sha }}
+          submodules: recursive
+          fetch-depth: 0
+          persist-credentials: false
+      - run: submodules/flutter/bin/flutter doctor
+      - run: submodules/flutter/bin/flutter pub get
+      - run: submodules/flutter/bin/dart format --set-exit-if-changed lib test integration_test
+      - run: submodules/flutter/bin/flutter analyze lib test integration_test
+      - run: submodules/flutter/bin/flutter test
+
+      - name: Decode keystore
+        run: |
+          echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 --decode > android/app/keystore.jks
+
+      # Sign both sets of downloadable APKs. F-Droid builds independently
+      # without this file and supplies its own signature.
+      - name: Create key.properties
+        run: |
+          cat <<EOF > android/key.properties
+          storePassword=${{ secrets.STORE_PASSWORD }}
+          keyPassword=${{ secrets.KEY_PASSWORD }}
+          keyAlias=${{ secrets.KEY_ALIAS }}
+          storeFile=keystore.jks
+          signRunner=true
+          EOF
+
+      - name: Build signed release APKs with and without Play services
+        run: |
+          for flavor in play runner; do
+            submodules/flutter/bin/flutter build apk --flavor "$flavor" --release --split-per-abi \
+              --dart-define="HACKI_BUILD_BRANCH=$HACKI_BUILD_BRANCH" \
+              --dart-define="HACKI_BACKEND_URL=$HACKI_BACKEND_URL" \
+              --dart-define="HACKI_BACKEND_API_KEY=$HACKI_BACKEND_API_KEY"
+          done
+        env:
+          GRADLE_OPTS: "-Dorg.gradle.jvmargs=-Xmx4g -XX:MaxMetaspaceSize=512m"
+          HACKI_BACKEND_URL: ${{ vars.HACKI_BACKEND_URL }}
+          HACKI_BACKEND_API_KEY: ${{ secrets.HACKI_BACKEND_API_KEY }}
+
+      - name: Upload signed Play APKs
+        uses: actions/upload-artifact@v7
+        with:
+          name: signed-release-apk
+          path: build/app/outputs/flutter-apk/app-*-play-release.apk
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Upload signed APKs without Play services
+        uses: actions/upload-artifact@v7
+        with:
+          name: signed-release-apk-no-play-services
+          path: build/app/outputs/flutter-apk/app-*-runner-release.apk
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Build signed release app bundle
+        run: |
+          # Run numbers overlap between workflows and repeat on reruns. Count
+          # seconds since 2025-01-01 UTC for the AAB only, leaving APK codes alone.
+          version_code=$(( $(date +%s) - $(date -u -d 2025-01-01 +%s) ))
+          echo "Google Play version code: $version_code"
+          submodules/flutter/bin/flutter build appbundle --flavor play --release \
+            --build-number="$version_code" \
+            --dart-define="HACKI_BUILD_BRANCH=$HACKI_BUILD_BRANCH" \
+            --dart-define="HACKI_BACKEND_URL=$HACKI_BACKEND_URL" \
+            --dart-define="HACKI_BACKEND_API_KEY=$HACKI_BACKEND_API_KEY"
+        env:
+          HACKI_BACKEND_URL: ${{ vars.HACKI_BACKEND_URL }}
+          HACKI_BACKEND_API_KEY: ${{ secrets.HACKI_BACKEND_API_KEY }}
+
+      - name: Upload signed AAB
+        uses: actions/upload-artifact@v7
+        with:
+          name: signed-release-aab
+          path: build/app/outputs/bundle/playRelease/app-play-release.aab
+          if-no-files-found: error
+          retention-days: 30
+
+  publish:
+    needs: build
+    if: ${{ !cancelled() && needs.build.result == 'success' && github.repository == 'Livinglist/Hacki' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions: {}
+    # Only this fresh runner gets the Play credential. Never check out PR code here.
+    # Keep environment protections without creating a second deployment.
+    environment:
+      name: google-play
+      deployment: false
+    steps:
+      - name: Download signed AAB
+        uses: actions/download-artifact@v8
+        with:
+          name: signed-release-aab
+          path: bundle
+
+      - name: Publish to Google Play internal testing
+        uses: r0adkll/upload-google-play@e738b9dd8f2476ea806d921b64aacd24f34515a5 # v1.1.5
+        with:
+          serviceAccountJsonPlainText: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT_JSON }}
+          packageName: com.jiaqifeng.hacki
+          releaseFiles: bundle/app-play-release.aab
+          tracks: internal
+          status: completed
+
+  report_deployment:
+    needs: [start_deployment, build, publish]
+    if: always() && needs.start_deployment.outputs.deployment_id != ''
+    permissions:
+      deployments: write
+    uses: ./.github/workflows/report_deployment.yml
+    with:
+      deployment_id: ${{ needs.start_deployment.outputs.deployment_id }}
+      # A failed build skips the upload. Report the original failure.
+      result: ${{ needs.build.result == 'success' && needs.publish.result || needs.build.result }}

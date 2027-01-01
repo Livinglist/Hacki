@@ -16,13 +16,12 @@ import 'package:hacki/main.dart';
 import 'package:hacki/models/models.dart';
 import 'package:hacki/repositories/repositories.dart';
 import 'package:hacki/screens/home/widgets/widgets.dart';
+import 'package:hacki/screens/item/widgets/login_dialog.dart';
 import 'package:hacki/screens/screens.dart';
 import 'package:hacki/screens/widgets/widgets.dart';
 import 'package:hacki/services/services.dart';
-import 'package:hacki/styles/styles.dart';
 import 'package:material_ui/material_ui.dart' hide Badge;
 import 'package:receive_sharing_intent/receive_sharing_intent.dart';
-import 'package:responsive_builder/responsive_builder.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -34,8 +33,9 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen>
-    with SingleTickerProviderStateMixin, RouteAware, ItemActionMixin, Loggable {
-  late final TabController tabController;
+    with RouteAware, ItemActionMixin, Loggable {
+  // Keep the selected page when switching between mobile and split layouts.
+  final GlobalKey<State<HomeTabs>> tabsKey = GlobalKey<State<HomeTabs>>();
   late final StreamSubscription<List<SharedMediaFile>>
   intentDataStreamSubscription;
   late final StreamSubscription<String?> notificationStreamSubscription;
@@ -43,11 +43,31 @@ class _HomeScreenState extends State<HomeScreen>
   late final StreamSubscription<StoriesDownloadStatus>
   downloadStreamSubscription;
 
-  static final int tabLength = StoryType.values.length + 1;
+  late final StreamSubscription<String> loginSubscription;
+  bool promptingForLogin = false;
+
+  Future<void> promptForLogin(String account) async {
+    if (promptingForLogin || !mounted) return;
+    final AuthState auth = context.read<AuthBloc>().state;
+    if (!auth.isLoggedIn || auth.username != account) return;
+    promptingForLogin = true;
+    try {
+      await showDialog<void>(
+        context: context,
+        barrierDismissible: false,
+        builder: (_) => LoginDialog(reauthenticate: account),
+      );
+    } finally {
+      promptingForLogin = false;
+    }
+  }
 
   @override
   void initState() {
     super.initState();
+    loginSubscription = context.read<AuthBloc>().loginRequired.listen(
+      promptForLogin,
+    );
 
     downloadStreamSubscription = context
         .read<StoriesBloc>()
@@ -82,7 +102,6 @@ class _HomeScreenState extends State<HomeScreen>
 
     SchedulerBinding.instance
       ..addPostFrameCallback((_) => unawaited(applyIosLaunchDeepLink()))
-      ..addPostFrameCallback((_) => showFeatureDiscoveryDialog())
       ..addPostFrameCallback((_) {
         final ModalRoute<dynamic>? route = ModalRoute.of(context);
 
@@ -93,29 +112,19 @@ class _HomeScreenState extends State<HomeScreen>
           route,
         );
       });
+  }
 
-    tabController = TabController(length: tabLength, vsync: this);
-
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      final ReviewRequestCubit reviewRequestCubit = context
-          .read<ReviewRequestCubit>();
-      if (!reviewRequestCubit.state.hasShown &&
-          reviewRequestCubit.feelingLucky) {
-        reviewRequestCubit.markAsShown();
-        showModalBottomSheet<bool>(
-          context: context,
-          isDismissible: false,
-          builder: (BuildContext context) {
-            return const ReviewRequestBottomSheet();
-          },
-        );
-      }
-    });
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    context.read<SplitViewCubit>().updateWindow(
+      supportsSplitView: context.supportsSplitView,
+    );
   }
 
   @override
   void dispose() {
-    tabController.dispose();
+    loginSubscription.cancel();
     intentDataStreamSubscription.cancel();
     notificationStreamSubscription.cancel();
     siriSuggestionStreamSubscription.cancel();
@@ -138,129 +147,61 @@ class _HomeScreenState extends State<HomeScreen>
       builder: (BuildContext context, PreferenceState preferenceState) {
         final PinState pinState = context.watch<PinCubit>().state;
         final bool hasPins = pinState.pinnedItems.isNotEmpty;
-        return DefaultTabController(
-          length: tabLength,
-          child: Scaffold(
-            resizeToAvoidBottomInset: false,
-            appBar: PreferredSize(
-              preferredSize: const Size(Dimens.zero, Dimens.pt40),
-              child: OptionalWrapper(
-                enabled: preferenceState.isHackerNewsThemeEnabled,
-                wrapper: (Widget c) =>
-                    ColoredBox(color: HackerNewsTheme.hnOrange, child: c),
-                child: Column(
-                  children: <Widget>[
-                    SizedBox(
-                      height: MediaQuery.of(context).padding.top - Dimens.pt8,
-                    ),
-                    CustomTabBar(tabController: tabController),
-                  ],
+        final Widget header = AnimatedSize(
+          duration: AppDurations.ms300,
+          child: hasPins
+              ? ListTile(
+                  leading: const Icon(Icons.push_pin),
+                  title: Text(
+                    '{count, plural, one{{count} '
+                            'Pin} other{{count} Pins}}'
+                        .i18nWith(<String, Object>{
+                          'count': pinState.pinnedItems.length,
+                        }),
+                  ),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () {
+                    context.go(Paths.pins.landing);
+                  },
+                )
+              : const SizedBox.shrink(),
+        );
+        final List<StoryType> tabs = context.select(
+          (TabCubit cubit) => cubit.state.tabs,
+        );
+        return HomeTabs(
+          key: tabsKey,
+          tabs: tabs,
+          isHackerNewsThemeEnabled: preferenceState.isHackerNewsThemeEnabled,
+          isSwipeGestureEnabled: preferenceState.isSwipeGestureEnabled,
+          profile: const ProfileScreen(),
+          pages: <Widget>[
+            for (final StoryType type in tabs)
+              if (!type.isStoryList)
+                HnListView(
+                  key: ValueKey<StoryType>(type),
+                  type: type,
+                  header: header,
+                )
+              else
+                StoriesListView(
+                  key: ValueKey<StoryType>(type),
+                  storyType: type,
+                  header: header,
+                  onStoryTapped: context.onStoryTapped,
                 ),
-              ),
-            ),
-            body: BlocBuilder<TabCubit, TabState>(
-              builder: (BuildContext context, TabState state) {
-                return TabBarView(
-                  physics: preferenceState.isSwipeGestureEnabled
-                      ? const PageScrollPhysics()
-                      : const NeverScrollableScrollPhysics(),
-                  controller: tabController,
-                  children: <Widget>[
-                    for (final StoryType type in state.tabs)
-                      StoriesListView(
-                        key: ValueKey<StoryType>(type),
-                        storyType: type,
-                        header: AnimatedSize(
-                          duration: AppDurations.ms300,
-                          child: hasPins
-                              ? ListTile(
-                                  leading: const Icon(Icons.push_pin),
-                                  title: Text(
-                                    '{count, plural, one{{count} '
-                                            'Pin} other{{count} Pins}}'
-                                        .i18nWith(<String, Object>{
-                                          'count': pinState.pinnedItems.length,
-                                        }),
-                                  ),
-                                  trailing: const Icon(Icons.chevron_right),
-                                  onTap: () {
-                                    context.go(Paths.pins.landing);
-                                  },
-                                )
-                              : const SizedBox.shrink(),
-                        ),
-                        onStoryTapped: context.onStoryTapped,
-                      ),
-                    const ProfileScreen(),
-                  ],
-                );
-              },
-            ),
-          ),
+          ],
         );
       },
     );
 
-    if (context.watch<SplitViewCubit>().state.enabled) {
-      return ScreenTypeLayout.builder(
-        mobile: (BuildContext context) {
-          context.read<SplitViewCubit>().disableSplitView();
-          return MobileHomeScreen(homeScreen: homeScreen);
-        },
-        tablet: (BuildContext context) {
-          context.read<SplitViewCubit>().enableSplitView();
-          return TabletHomeScreen(homeScreen: homeScreen);
-        },
-      );
-    } else {
-      context.read<SplitViewCubit>().disableSplitView();
-      return MobileHomeScreen(homeScreen: homeScreen);
-    }
-  }
-
-  Future<void> showFeatureDiscoveryDialog() async {
-    final PreferenceRepository repo = locator.get<PreferenceRepository>();
-    final bool hasSeen = await repo.hasSeenTour ?? false;
-    if (!hasSeen) {
-      repo.markTourAsCompleted();
-      await FeatureDiscovery.clearPreferences(
-        // ignore: use_build_context_synchronously
-        context,
-        DiscoverableFeature.values.map((DiscoverableFeature e) => e.featureId),
-      );
-      await showDialog<void>(
-        // ignore: use_build_context_synchronously
-        context: context,
-        barrierDismissible: false,
-        builder: (BuildContext context) => AlertDialog(
-          title: Text('Welcome to Hacki!'.i18n),
-          content: Text('Take a quick tour to see what Hacki can do?'.i18n),
-          actions: <Widget>[
-            TextButton(
-              onPressed: () {
-                context.pop();
-              },
-              child: Text('No'.i18n),
-            ),
-            TextButton(
-              onPressed: () {
-                context.pop();
-                FeatureDiscovery.discoverFeatures(context, <String>{
-                  DiscoverableFeature.login.featureId,
-                  DiscoverableFeature.searchInThread.featureId,
-                  DiscoverableFeature.pinToTop.featureId,
-                  DiscoverableFeature.addStoryToFavList.featureId,
-                  DiscoverableFeature.settingsShortcutOnItemScreen.featureId,
-                  DiscoverableFeature.jumpUpButton.featureId,
-                  DiscoverableFeature.jumpDownButton.featureId,
-                });
-              },
-              child: Text('Yes'.i18n),
-            ),
-          ],
-        ),
-      );
-    }
+    final bool splitViewEnabled = context.select(
+      (SplitViewCubit cubit) => cubit.state.enabled,
+    );
+    final Widget layout = splitViewEnabled
+        ? TabletHomeScreen(homeScreen: homeScreen)
+        : MobileHomeScreen(homeScreen: homeScreen);
+    return layout.withHorizontalSafeArea();
   }
 
   void onShareExtensionTapped(List<SharedMediaFile>? event) {

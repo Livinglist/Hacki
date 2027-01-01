@@ -36,6 +36,9 @@ void main() {
         preferenceKey: any(named: 'preferenceKey'),
       ),
     ).thenAnswer((_) async => '');
+    when(
+      repository.initializeTabOrderPreference,
+    ).thenAnswer((_) async => const TabOrderPreference());
     cubit = PreferenceCubit(preferenceRepository: repository);
     await cubit.stream.firstWhere(
       (PreferenceState state) => state.status == Status.success,
@@ -113,6 +116,27 @@ void main() {
     await tester.tap(swap);
     await tester.pumpAndSettle();
     expect(cubit.state.areSlidePanesSwapped, isTrue);
+  });
+
+  testWidgets('the item actions list ignores safe area insets', (
+    WidgetTester tester,
+  ) async {
+    tester.view.padding = const FakeViewPadding(
+      left: 12,
+      top: 44,
+      right: 12,
+      bottom: 34,
+    );
+    addTearDown(tester.view.resetPadding);
+    await pumpSettings(tester);
+
+    expect(
+      tester.getRect(find.byType(ReorderableListView)),
+      Rect.fromPoints(
+        tester.getBottomLeft(find.byType(AppBar)),
+        tester.getBottomRight(find.byType(Scaffold)),
+      ),
+    );
   });
 
   testWidgets('Preview is centered below the list without description text', (
