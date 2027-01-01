@@ -1,7 +1,67 @@
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hacki/config/locator.dart';
+import 'package:hacki/models/models.dart';
+import 'package:hacki/repositories/repositories.dart';
 import 'package:hacki/services/services.dart';
+import 'package:logger/logger.dart';
+import 'package:mocktail/mocktail.dart';
+
+import '../mocks/mocks.dart';
 
 void main() {
+  test('getInfo preserves punctuation and emojis in link previews', () async {
+    final HttpServer server = await HttpServer.bind(
+      InternetAddress.loopbackIPv4,
+      0,
+    );
+    addTearDown(() => server.close(force: true));
+    server.listen((HttpRequest request) {
+      request.response
+        ..headers.contentType = ContentType.html
+        ..write(
+          '<meta property="og:description" '
+          'content="  Hacki&rsquo;s  “What’s New” — don&#39;t miss it… 🚀  ">',
+        )
+        ..close();
+    });
+
+    final Story story = Story.fromJson(<String, dynamic>{
+      'id': 42,
+      'url': 'http://${server.address.address}:${server.port}/',
+    });
+    final MockSembastRepository cache = MockSembastRepository();
+    registerFallbackValue(WebInfo());
+    when(
+      () => cache.getCachedMetadata(key: story.url),
+    ).thenAnswer((_) async => null);
+    when(
+      () => cache.cacheMetadata(
+        key: story.url,
+        info: any(named: 'info'),
+      ),
+    ).thenAnswer((_) async {});
+    locator
+      ..registerSingleton<Logger>(MockLogger())
+      ..registerSingleton<SembastRepository>(cache);
+    addTearDown(locator.reset);
+    addTearDown(WebAnalyzer.cacheMap.clear);
+
+    final InfoBase? info = await WebAnalyzer.getInfo(
+      story: story,
+      offlineReading: false,
+    );
+    expect(
+      info,
+      isA<WebInfo>().having(
+        (WebInfo preview) => preview.description,
+        'description',
+        "Hacki’s “What’s New” — don't miss it… 🚀",
+      ),
+    );
+  });
+
   group('WebAnalyzer.sanitizeText', () {
     test('decodes numeric html entities', () {
       expect(WebAnalyzer.sanitizeText('Foo&#39;s'), "Foo's");
