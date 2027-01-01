@@ -17,6 +17,10 @@ on:
         description: PR head branch name used for the in-app build watermark.
         required: true
         type: string
+    outputs:
+      description:
+        description: TestFlight result for the PR build confirmation.
+        value: ${{ jobs.report_deployment.outputs.description }}
   push:
     branches:
       - master
@@ -51,6 +55,9 @@ jobs:
     concurrency:
       group: testflight-publish
       queue: max
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      build_number: ${{ steps.publish.outputs.build_number }}
 
     env:
       # Point the `ruby/setup-ruby` action at this Gemfile, so it
@@ -70,6 +77,10 @@ jobs:
           submodules: recursive
           fetch-depth: 0
           persist-credentials: false
+      # Fastlane assigns the TestFlight build number independently of pubspec's +suffix.
+      - name: Read app version from the checked-out commit
+        id: version
+        run: awk -F'[ +]+' '/^version:/ { print "version=" $2; exit }' pubspec.yaml >> "$GITHUB_OUTPUT"
       - run: submodules/flutter/bin/flutter doctor
       - run: submodules/flutter/bin/flutter pub get
       - run: submodules/flutter/bin/dart format --set-exit-if-changed lib test integration_test
@@ -122,10 +133,13 @@ jobs:
 
   report_deployment:
     needs: [start_deployment, build_and_publish]
-    if: always() && needs.start_deployment.outputs.deployment_id != ''
+    if: always()
     permissions:
       deployments: write
     uses: ./.github/workflows/report_deployment.yml
     with:
       deployment_id: ${{ needs.start_deployment.outputs.deployment_id }}
+      platform: ios
+      version: ${{ needs.build_and_publish.outputs.version }}
+      build_number: ${{ needs.build_and_publish.outputs.build_number }}
       result: ${{ needs.build_and_publish.result }}
