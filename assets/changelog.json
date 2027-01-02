@@ -738,7 +738,7 @@
   },
   {
     "tag": "v6.1.0",
-    "publishedAt": null,
+    "publishedAt": "2027-01-02T04:30:42Z",
     "notes": "## Added\n\n- Choose “Log in on Hacker News” to complete a CAPTCHA without leaving Hacki.\n- You can now undo a vouch while a story or comment is still dead.\n\n## Changed\n\n- Hacki reuses your Hacker News session when you vote, reply, or submit a story.\n\n## Fixed\n\n- Opening a thread with Show Dead Comments enabled no longer triggers a login or clears your saved session.\n\n**Full Changelog**: https://github.com/Livinglist/Hacki/compare/v6.0.2...v6.1.0",
     "androidNotes": "## Android\n\n- The F-Droid build runs without Google Play services. Comment translation is available only in the Google Play version.",
     "iosNotes": "## iOS\n\n- On iPhone Duo, Split View adapts as you fold or unfold the device. Hacki remembers your selected story when you return to Split View."
