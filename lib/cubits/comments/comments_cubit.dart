@@ -4,7 +4,8 @@ import 'dart:math';
 import 'package:bloc/bloc.dart';
 import 'package:collection/collection.dart';
 import 'package:equatable/equatable.dart';
-import 'package:flutter/rendering.dart' show ScrollDirection;
+import 'package:flutter/rendering.dart'
+    show GrowthDirection, RenderSliver, RenderViewport, ScrollDirection;
 import 'package:flutter/scheduler.dart';
 import 'package:hacki/config/constants.dart';
 import 'package:hacki/config/locator.dart';
@@ -26,6 +27,9 @@ import 'package:rxdart/rxdart.dart';
 import 'package:scrollable_positioned_list/scrollable_positioned_list.dart';
 
 part 'comments_state.dart';
+
+/// Current geometry of a thread row, including which way it grows.
+typedef _CommentPosition = ({double edge, ScrollPosition scroll, bool growsUp});
 
 final Map<int, Map<int, Comment>> _globalItemIdToPreviousCollapseStates =
     <int, Map<int, Comment>>{};
@@ -178,10 +182,12 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
   Map<int, Comment>? _previousCommentStates;
   double inThreadSearchOffset = 0;
 
-  /// Incremented at the start of each programmatic scroll (and on [close]) so a
-  /// superseded scroll does not [ItemScrollController.jumpTo] after a newer
-  /// one has already begun.
+  /// A new jump, collapse or [close] supersedes any pending correction.
   int _scrollGeneration = 0;
+
+  /// A drag cancels collapse corrections without interrupting the navigation
+  /// history bookkeeping for a jump that was already in progress.
+  int _dragGeneration = 0;
   int? _activeScrollGeneration;
   int _historyTrackingGeneration = 0;
   NavigationAnchor? _navigationViewport;
@@ -540,14 +546,21 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
       _previousCommentStates = _globalItemIdToPreviousCollapseStates[item.id];
     }
 
-    if (shouldOnlyShowTargetComment && (targetAncestors?.isNotEmpty ?? false)) {
+    if (shouldOnlyShowTargetComment &&
+        targetAncestors != null &&
+        targetAncestors.isNotEmpty) {
+      // These rows bypass _onCommentFetched, which normally gives each
+      // comment a key for measuring its position in the thread.
+      for (final Comment comment in targetAncestors) {
+        globalKeys.putIfAbsent(comment.id, GlobalKey.new);
+      }
       emit(
         state.copyWith(
           comments: targetAncestors,
           onlyShowTargetComment: true,
           status: CommentsStatus.allLoaded,
           maxLevel: targetAncestors
-              ?.map((Comment c) => c.level)
+              .map((Comment c) => c.level)
               .sorted((int lhs, int rhs) => lhs.compareTo(rhs))
               .last,
         ),
@@ -556,7 +569,7 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
       _streamSubscription =
           _hackerNewsRepository
               .fetchAllCommentsRecursivelyStream(
-                ids: targetAncestors!.last.kids,
+                ids: targetAncestors.last.kids,
                 level: targetAncestors.last.level + 1,
               )
               .asyncMap(toBuildableComment)
@@ -910,6 +923,107 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
   }
 
   bool isCommentLocked(Comment comment) => _lockedCommentId == comment.id;
+
+  /// Keeps the tapped comment in place as its branch closes or opens.
+  ///
+  /// A comment near or above the top still moves down to the usual jump
+  /// position so the reader can see its header after the text shrinks.
+  void toggleCollapse(Comment comment) {
+    final int index = state.comments.indexWhere(
+      (Comment c) => c.id == comment.id,
+    );
+    if (index < 0 || state.comments[index].isHiddenByUser) return;
+    final Comment current = state.comments[index];
+    final int generation = ++_scrollGeneration;
+    final _CommentPosition? position = _commentPosition(current.id);
+
+    if (position != null && itemScrollController.isAttached) {
+      // Rows before the list's center grow upwards. Make the tapped row
+      // the center before its replies disappear so its top stays fixed.
+      final double edge = position.edge;
+      if (position.growsUp) {
+        itemScrollController.jumpTo(index: index + 1, alignment: edge);
+      }
+      unawaited(
+        _restoreCommentPosition(
+          current.id,
+          edge < 0.1 ? _jumpAlignment : edge,
+          generation,
+        ),
+      );
+    }
+    if (current.isCollapsedByUser) {
+      uncollapse(current);
+    } else {
+      collapse(current);
+    }
+  }
+
+  /// Measures the row in the thread viewport. The list's cached positions
+  /// can be stale while [AnimatedCrossFade] resizes a comment.
+  _CommentPosition? _commentPosition(int id) {
+    final BuildContext? context = globalKeys[id]?.currentContext;
+    if (context == null || !context.mounted) return null;
+    final RenderObject? row = context.findRenderObject();
+    if (row is! RenderBox || !row.attached || !row.hasSize) return null;
+    final RenderViewport? viewport = context
+        .findAncestorRenderObjectOfType<RenderViewport>();
+    if (viewport == null || viewport.size.height <= 0) return null;
+    final double top = row.localToGlobal(Offset.zero, ancestor: viewport).dy;
+    if (!top.isFinite) return null;
+    final RenderSliver? sliver = context
+        .findAncestorRenderObjectOfType<RenderSliver>();
+    return (
+      edge: top / viewport.size.height,
+      scroll: Scrollable.of(context).position,
+      growsUp: sliver?.constraints.growthDirection == GrowthDirection.reverse,
+    );
+  }
+
+  /// Corrects drift in either direction without expanding the comment or
+  /// adding a navigation history entry. A refresh can change the row index.
+  Future<void> _restoreCommentPosition(
+    int id,
+    double alignment,
+    int generation,
+  ) async {
+    final int dragGeneration = _dragGeneration;
+    bool isCurrent() =>
+        !isClosed &&
+        generation == _scrollGeneration &&
+        dragGeneration == _dragGeneration &&
+        itemScrollController.isAttached;
+
+    await SchedulerBinding.instance.endOfFrame;
+    if (!isCurrent()) return;
+    await Future<void>.delayed(AppDurations.commentExpansion);
+    for (int attempt = 0; attempt < _maxReanchorAttempts; attempt++) {
+      await SchedulerBinding.instance.endOfFrame;
+      if (!isCurrent()) return;
+      final int index = state.comments.indexWhere((Comment c) => c.id == id);
+      if (index < 0 || state.comments[index].isHiddenByUser) return;
+
+      final _CommentPosition? position = _commentPosition(id);
+      if (position == null) {
+        // Outside the cache, scrollTo builds a second list that can share
+        // GlobalKeys with the first. Bring the row back in the same list.
+        itemScrollController.jumpTo(index: index + 1, alignment: alignment);
+        continue;
+      }
+
+      final double delta = position.edge - alignment;
+      if (delta.abs() < _reanchorTolerance) return;
+      final ScrollPosition scroll = position.scroll;
+      final double target = (scroll.pixels + delta * scroll.viewportDimension)
+          .clamp(scroll.minScrollExtent, scroll.maxScrollExtent);
+      if (target == scroll.pixels) return;
+      await scroll.animateTo(
+        target,
+        duration: AppDurations.ms200,
+        curve: Curves.easeOut,
+      );
+    }
+  }
 
   void collapse(Comment comment) {
     final List<Comment> comments = <Comment>[...state.comments];
@@ -1752,6 +1866,7 @@ class CommentsCubit extends Cubit<CommentsState> with Loggable, BuildableMixin {
             notification.dragDetails != null) ||
         (notification is UserScrollNotification &&
             notification.direction != ScrollDirection.idle)) {
+      if (!_isUserScrolling) _dragGeneration++;
       _lastRootJumpId = null;
       _isUserScrolling = true;
     }
