@@ -86,8 +86,18 @@ void main() {
     final _MockCollapseStateCacheRepository collapseStates =
         _MockCollapseStateCacheRepository();
     when(
+      () => collapseStates.cachedItemIdToPreviousStates,
+    ).thenReturn(<int, Map<int, Comment>>{});
+    when(
       () => collapseStates.saveStoryStates(any(), any()),
     ).thenAnswer((_) async {});
+    final MockHackerNewsRepository repository = MockHackerNewsRepository();
+    when(
+      () => repository.fetchAllCommentsRecursivelyStream(
+        ids: any(named: 'ids'),
+        level: any(named: 'level'),
+      ),
+    ).thenAnswer((_) => const Stream<Comment>.empty());
 
     cubit = CommentsCubit(
       filterCubit: filterCubit,
@@ -104,7 +114,7 @@ void main() {
       defaultCommentsOrder: CommentsOrder.natural,
       commentCache: CommentCache(),
       offlineRepository: _MockOfflineRepository(),
-      hackerNewsRepository: MockHackerNewsRepository(),
+      hackerNewsRepository: repository,
       hackerNewsWebRepository: _MockHackerNewsWebRepository(),
       collapseStateCacheRepository: collapseStates,
       appLifecycleService: appLifecycle,
@@ -118,20 +128,21 @@ void main() {
     await locator.reset();
   });
 
-  void seedThread() {
+  void seedThread({int? parentId}) {
     final List<Comment> comments = <Comment>[
       for (int id = 1; id <= _commentCount; id++)
         () {
+          final bool isReply = parentId != null && id == parentId + 1;
           final String text = 'Comment $id. ${_paragraph * (1 + id % 4)}';
           cubit.globalKeys[id] = GlobalKey(debugLabel: 'comment $id');
           return BuildableComment.fromComment(
             Comment.fromJson(<String, dynamic>{
               'id': id,
-              'parent': _storyId,
+              'parent': isReply ? parentId : _storyId,
               'by': 'someone',
               'text': text,
               'time': 1700000000,
-            }).copyWith(level: 0),
+            }).copyWith(level: isReply ? 1 : 0),
             elements: LinkifierUtils.linkify(text),
           );
         }(),
@@ -259,5 +270,150 @@ void main() {
     await settle(tester);
 
     await expectTextTapKeepsCommentInPlace(tester);
+  });
+
+  testWidgets('a branch above the last jump stays put when toggled', (
+    WidgetTester tester,
+  ) async {
+    const int parentId = 41;
+    seedThread(parentId: parentId);
+    await pumpThread(tester);
+
+    // The parent and its reply are above the row the list is centered on.
+    cubit.itemScrollController.jumpTo(index: parentId + 2, alignment: 0.85);
+    await settle(tester);
+    final Comment parent = cubit.state.comments[parentId - 1];
+    final double top = topOf(tester, parent);
+    expect(top, inExclusiveRange(60, 480));
+
+    for (final bool collapsed in <bool>[true, false]) {
+      await tester.tapAt(Offset(60, top + 10));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 150));
+      expect(topOf(tester, parent), closeTo(top, 1));
+      await settle(tester);
+      expect(cubit.state.comments[parentId - 1].isCollapsedByUser, collapsed);
+      expect(cubit.state.comments[parentId].isHiddenByUser, collapsed);
+      expect(topOf(tester, parent), closeTo(top, 1));
+    }
+  });
+
+  testWidgets('collapsing after scrolling back past the cache keeps the row', (
+    WidgetTester tester,
+  ) async {
+    seedThread();
+    await pumpThread(tester);
+    unawaited(cubit.scrollTo(index: 70, alignment: 0.15));
+    await settle(tester);
+    for (int i = 0; i < 10; i++) {
+      await tester.drag(
+        find.byType(ScrollablePositionedList),
+        const Offset(0, 300),
+      );
+      await tester.pump();
+    }
+    await settle(tester);
+    await expectTextTapKeepsCommentInPlace(tester);
+  });
+
+  testWidgets('corrects again if a row returns during the first scroll', (
+    WidgetTester tester,
+  ) async {
+    seedThread();
+    await pumpThread(tester);
+    cubit.itemScrollController.jumpTo(index: 39, alignment: 0.15);
+    await settle(tester);
+    final Comment target = cubit.state.comments[40];
+    final double top = topOf(tester, target);
+    await tester.tapAt(Offset(60, top + 10));
+    await tester.pump();
+    final CommentsState collapsed = cubit.state;
+    expect(collapsed.comments[40].isCollapsedByUser, isTrue);
+
+    // A refresh removes the preceding row and moves the target up one index.
+    cubit.emit(
+      collapsed.copyWith(
+        comments: List<Comment>.of(collapsed.comments)..removeAt(39),
+      ),
+    );
+    await tester.pump();
+    final double shifted = topOf(tester, target);
+    expect(shifted, lessThan(top));
+
+    // Restore the preceding row partway through the correction. The target
+    // now overshoots, so the list needs to scroll in the opposite direction.
+    await tester.pump(const Duration(milliseconds: 350));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(topOf(tester, target), inExclusiveRange(shifted, top));
+    cubit.emit(collapsed);
+    await tester.pump();
+    expect(topOf(tester, target), greaterThan(top));
+    await settle(tester);
+    expect(topOf(tester, target), closeTo(top, 1));
+    expect(cubit.state.comments[40].isCollapsedByUser, isTrue);
+  });
+
+  testWidgets('brings a linked comment near the top back into view', (
+    WidgetTester tester,
+  ) async {
+    final Comment target = BuildableComment.fromComment(
+      Comment.fromJson(const <String, dynamic>{
+        'id': 41,
+        'parent': _storyId,
+        'by': 'someone',
+        'text': _paragraph,
+        'time': 1700000000,
+      }),
+      elements: LinkifierUtils.linkify(_paragraph),
+    );
+    await cubit.init(
+      shouldOnlyShowTargetComment: true,
+      targetAncestors: <Comment>[target],
+    );
+    await pumpThread(tester);
+    cubit.itemScrollController.jumpTo(index: 1, alignment: 0.05);
+    await settle(tester);
+    await tester.tapAt(Offset(60, topOf(tester, target) + 10));
+    await settle(tester);
+    expect(topOf(tester, target), closeTo(_viewportHeight * 0.15, 1));
+    expect(cubit.state.comments.single.isCollapsedByUser, isTrue);
+  });
+
+  testWidgets('a drag during collapse cancels the pending correction', (
+    WidgetTester tester,
+  ) async {
+    seedThread();
+    await pumpThread(tester);
+    cubit.itemScrollController.jumpTo(index: 41, alignment: 0.05);
+    await settle(tester);
+    final Comment target = cubit.state.comments[40];
+    await tester.tapAt(Offset(60, topOf(tester, target) + 10));
+    await tester.pump();
+    await tester.drag(
+      find.byType(ScrollablePositionedList),
+      const Offset(0, 180),
+    );
+    await settle(tester);
+    expect(topOf(tester, target), greaterThan(_viewportHeight * 0.25));
+  });
+
+  testWidgets('a new jump during collapse wins over the pending correction', (
+    WidgetTester tester,
+  ) async {
+    seedThread();
+    await pumpThread(tester);
+    cubit.itemScrollController.jumpTo(index: 41, alignment: 0.05);
+    await settle(tester);
+    await tester.tapAt(
+      Offset(60, topOf(tester, cubit.state.comments[40]) + 10),
+    );
+    await tester.pump();
+    unawaited(cubit.scrollTo(index: 40, alignment: 0.15));
+    await settle(tester);
+    expect(
+      topOf(tester, cubit.state.comments[39]),
+      closeTo(_viewportHeight * 0.15, 1),
+    );
   });
 }

@@ -12,7 +12,6 @@ import 'package:hacki/services/services.dart';
 import 'package:hacki/utils/utils.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:scrollable_positioned_list/scrollable_positioned_list.dart';
 
 class _MockPreferenceCubit extends MockCubit<PreferenceState>
     implements PreferenceCubit {}
@@ -88,9 +87,6 @@ void main() {
     commentStates = StreamController<CommentsState>.broadcast();
     when(() => comments.collapsedCount(any())).thenReturn((0, 0));
     when(() => comments.isCommentLocked(any())).thenReturn(false);
-    when(
-      () => comments.itemPositionsListener,
-    ).thenReturn(ItemPositionsListener.create());
     service = _FakeTranslationService();
     translation = TranslationCubit(service: service);
     await translation.initialize(targetLanguage: 'fr');
@@ -127,10 +123,9 @@ void main() {
       order: CommentsOrder.natural,
     ).copyWith(comments: <Comment>[comment]);
     whenListen(comments, commentStates.stream, initialState: currentComments);
-    when(() => comments.collapse(any())).thenAnswer((_) => setCollapsed(true));
-    when(
-      () => comments.uncollapse(any()),
-    ).thenAnswer((_) => setCollapsed(false));
+    when(() => comments.toggleCollapse(any())).thenAnswer(
+      (_) => setCollapsed(!currentComments.comments.single.isCollapsedByUser),
+    );
     await tester.pumpWidget(
       MultiBlocProvider(
         providers: <BlocProvider<dynamic>>[
@@ -235,7 +230,7 @@ void main() {
 
     await tester.tap(find.text(_author));
     await tester.pumpAndSettle();
-    verify(() => comments.collapse(any())).called(1);
+    verify(() => comments.toggleCollapse(any())).called(1);
     expect(preview(_translated).hitTestable(), findsOneWidget);
     expect(preview(_source).hitTestable(), findsNothing);
     expect(service.requests, hasLength(1));
@@ -252,7 +247,7 @@ void main() {
 
     await tester.tap(find.text(_author));
     await tester.pumpAndSettle();
-    verify(() => comments.uncollapse(any())).called(1);
+    verify(() => comments.toggleCollapse(any())).called(1);
     expectExpandedBody(tester, _translated);
     expect(service.requests, hasLength(1));
     expect(tester.takeException(), isNull);

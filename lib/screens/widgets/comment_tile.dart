@@ -1,6 +1,3 @@
-import 'dart:async';
-
-import 'package:collection/collection.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_fadein/flutter_fadein.dart';
@@ -14,7 +11,6 @@ import 'package:hacki/screens/widgets/widgets.dart';
 import 'package:hacki/styles/styles.dart';
 import 'package:hacki/utils/utils.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:scrollable_positioned_list/scrollable_positioned_list.dart';
 
 class CommentTile extends StatelessWidget {
   const CommentTile({
@@ -518,38 +514,7 @@ class CommentTile extends StatelessWidget {
       return;
     }
 
-    if (comment.isCollapsedByUser) {
-      commentsCubit.uncollapse(comment);
-    } else {
-      commentsCubit.collapse(comment);
-    }
-
-    final List<Comment> comments = commentsCubit.state.comments;
-    final int indexOfComment = comments.indexWhere(
-      (Comment c) => c.id == comment.id,
-    );
-    if (indexOfComment < comments.length) {
-      final double? leadingEdge = commentsCubit
-          .itemPositionsListener
-          .itemPositions
-          .value
-          .singleWhereOrNull((ItemPosition e) => e.index - 1 == indexOfComment)
-          ?.itemLeadingEdge;
-      final bool willBeOutsideOfScreen =
-          leadingEdge != null && leadingEdge < 0.1;
-
-      if (willBeOutsideOfScreen) {
-        Future<void>.delayed(AppDurations.ms200, () {
-          unawaited(
-            commentsCubit.scrollTo(
-              index: indexOfComment + 1,
-              alignment: 0.15,
-              duration: AppDurations.ms300,
-            ),
-          );
-        });
-      }
-    }
+    commentsCubit.toggleCollapse(comment);
   }
 
   bool _shouldShowLoadButton(BuildContext context) {
